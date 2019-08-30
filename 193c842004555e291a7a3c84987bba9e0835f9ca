@@ -16,6 +16,24 @@
       "revId": "193c842004555e291a7a3c84987bba9e0835f9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab3ee18_112c4e5f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-30T17:43:35Z",
+      "side": 1,
+      "message": "That\u0027s a good point. This records moments before lit-element renders the snackbar that tells users that the issue has been updated. \n\nI moved this to updated(), looking for changedProperties.get(\u0027_issueUpdated\u0027), to record a metric for right after the snackbar renders rather than right before. \n\nThere\u0027s also the 200ms or so timeout after the snackbar renders before it disappears, which I think is okay to omit from the timing. I think right after the snackbar renders is fine since it represents when the user sees a UI confirmation of the edit, which I think maps decently well to when the user would see the old page reload. \n\nIn the old page, the metric wouldn\u0027t be added until the issue detail page rendered footer scripts after a new page load, so the metric ended up adding a lot of DOM loading time and the like that\u0027s not in the new metric. \n\nThe new metric does measure just a bit before UpdateIssue is called and just a bit after. \n\nSo I\u0027d expect this metric would be faster than the old one. But the new page does also do a lot less extra DOM rendering in this case than the old page did, so I feel like that\u0027s representative of a real user experience improvement. \n\nDefinitely open to other thoughts on how this can be improved though.",
+      "parentUuid": "f9a2fde4_e5bfbfff",
+      "revId": "193c842004555e291a7a3c84987bba9e0835f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
