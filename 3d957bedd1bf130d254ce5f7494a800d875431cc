@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "34ae5e98_121a0ac5",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-30T23:46:00Z",
+      "side": 1,
+      "message": "Replaced this with Material Design green. It ends up looking not too different but it does feel slightly friendlier I think: https://screenshot.googleplex.com/MLYWfXn55RR.png",
+      "parentUuid": "b28afe5f_a120e4b4",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17ef523_1290c715",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5e6e63f6_f1b8a392",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-30T23:46:00Z",
+      "side": 1,
+      "message": "For most of Monorail\u0027s UI, I\u0027ve been avoiding shrinking fonts in general, but in this case, it looked odd to have the label font sizes the same. This is cribbed from the old CSS. \n\nems can also do similar things, but I think percents are fine too. Not too many strong opinions on this though. I found a short blog post comparing them: https://kyleschaeffer.com/css-font-size-em-vs-px-vs-pt-vs-percent",
+      "parentUuid": "d17ef523_1290c715",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "915c4acb_75d0862a",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-30T23:26:41Z",
       "side": 1,
       "message": "Just curious: why does it work this way? Seems arbitrary that one word labels get displayed.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2696f02f_c3506306",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-30T23:46:00Z",
+      "side": 1,
+      "message": "Jason would probably know more about this one than me. :) I just copied how the old system worked.",
+      "parentUuid": "915c4acb_75d0862a",
       "range": {
         "startLine": 52,
         "startChar": 6,
