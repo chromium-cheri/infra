@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "37c5bde1_15007cf6",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-30T00:01:04Z",
+      "side": 1,
+      "message": "Good copywriting - I like that you kept the text short. Adding the bug tracker name in a TODO SGTM.",
+      "parentUuid": "712f0540_7cabe888",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0ca695e_88dd2427",
         "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
         "patchSetId": 7
@@ -272,6 +296,30 @@
       "side": 1,
       "message": "One thing I came across but couldn\u0027t get working was hasChanged:\nhttps://lit-element.polymer-project.org/guide/properties#haschanged\n\nWould that work in this case?\n\nI\u0027ll add a TODO.",
       "parentUuid": "eeb232aa_4b618859",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4108403e_8a3d137a",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-30T00:01:04Z",
+      "side": 1,
+      "message": "hasChanged is for overriding the default equals behavior for checking if a property has been updated, to determine if an update() cycle should happen. \n\nie: By default Lit-element essentially does an \"\u003d\u003d\u003d\" between an old property value and a new value to see if a change should trigger an update. hasChanged lets you override that behavior with custom change checking of your own. \n\nI think that\u0027s different than what we want here, which would be more of a function that takes a set and checks if it has any members of a set of keys. (Thinking of it that way, it would probably just be a generic helpers.js function)",
+      "parentUuid": "83515238_d2463d26",
       "range": {
         "startLine": 155,
         "startChar": 4,
