@@ -142,3 +142,15 @@ func newInventoryClient(ctx context.Context, adminService string, authFlags *aut
 
 	return fleet.NewInventoryPRPCClient(&pc), nil
 }
+
+// writeHostInfo writes a JSON-encoded AutotestHostInfo proto to the
+// DUT host info file inside the results directory.
+func writeHostInfo(resultsDir string, dutName string, i *skylab_local_state.AutotestHostInfo) error {
+	p := dutstate.HostInfoFilePath(resultsDir, dutName)
+
+	if err := writeJSONPb(p, i); err != nil {
+		return errors.Annotate(err, "write host info").Err()
+	}
+
+	return nil
+}

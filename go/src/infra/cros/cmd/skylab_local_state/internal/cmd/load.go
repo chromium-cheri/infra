@@ -12,9 +12,6 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/common/errors"
-
-	"infra/libs/skylab/dutstate"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
 )
@@ -154,18 +151,6 @@ func validateLoadRequest(request *skylab_local_state.LoadRequest) error {
 
 	if len(missingArgs) > 0 {
 		return fmt.Errorf("no %s provided", strings.Join(missingArgs, ", "))
-	}
-
-	return nil
-}
-
-// writeHostInfo writes a JSON-encoded AutotestHostInfo proto to the
-// DUT host info file inside the results directory.
-func writeHostInfo(resultsDir string, dutName string, i *skylab_local_state.AutotestHostInfo) error {
-	p := dutstate.HostInfoFilePath(resultsDir, dutName)
-
-	if err := writeJSONPb(p, i); err != nil {
-		return errors.Annotate(err, "write host info").Err()
 	}
 
 	return nil
