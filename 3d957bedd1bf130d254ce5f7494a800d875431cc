@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b28afe5f_a120e4b4",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-30T23:26:41Z",
+      "side": 1,
+      "message": "Is there a chops-green?",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17ef523_1290c715",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-30T23:26:41Z",
+      "side": 1,
+      "message": "Is this the standard way to shrink fonts?",
+      "range": {
+        "startLine": 126,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915c4acb_75d0862a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-30T23:26:41Z",
+      "side": 1,
+      "message": "Just curious: why does it work this way? Seems arbitrary that one word labels get displayed.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
