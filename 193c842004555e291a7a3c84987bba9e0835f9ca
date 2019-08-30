@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9a2fde4_e5bfbfff",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-30T16:39:25Z",
+      "side": 1,
+      "message": "What\u0027s the last update after an edit?  Is the timer including enough of the change to be an apples-to-apples comparison with the EZT page (as much as makes sense given that a SPA works differently)?",
+      "revId": "193c842004555e291a7a3c84987bba9e0835f9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
