@@ -22,6 +22,30 @@
       "revId": "162c920e47070999387af7e64b12578d9924a046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4ddf9a_3a178cae",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-31T00:00:35Z",
+      "side": 1,
+      "message": "It definitely does feel a bit odd to have both the \"raw\" data (queryParams) and derived data (currentQuery) in the same place. \n\nBut Redux selectors are really good about keeping stuff in sync. currentQuery() should recompute anytime queryParams changes in the Redux state. So currentQuery should always be in sync with queryParams since they\u0027re both derived from the same Redux state. \n\nIf you\u0027re ever curious to learn more, Redux has some nice docs on selectors here: https://redux.js.org/recipes/computing-derived-data",
+      "parentUuid": "e4f6ab7d_2ba3b5c0",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 18
+      },
+      "revId": "162c920e47070999387af7e64b12578d9924a046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
