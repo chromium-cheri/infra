@@ -140,6 +140,30 @@
       "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ff10bc8_2ff2bb18",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-31T00:07:58Z",
+      "side": 1,
+      "message": "Well, Key-Value labels get displayed in the Key columns, so they are taken care of.  But, there was no way to show OneWord labels unless I put them in some column.  Gmail\u0027s inbox shows labels on each conversation row near the subject, so it seemed reasonable to put the OneWord labels near the issue summary.   It\u0027s been there since 2005.\nhttps://jrobbins.users.x20web.corp.google.com/www/demetrius/dit-ui-model-1.html\nLater, we implemented the AllLabels column as another way to show labels.",
+      "parentUuid": "2696f02f_c3506306",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "3d957bedd1bf130d254ce5f7494a800d875431cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
