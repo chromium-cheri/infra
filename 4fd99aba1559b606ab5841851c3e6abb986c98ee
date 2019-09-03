@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39f1498f_40ea48ec",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/serialize.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-03T23:08:01Z",
+      "side": 1,
+      "message": "Why don\u0027t you pass the host info file path as part of the request rather than as part of the args? This would simplify the cmd interface.\n\nEven better, you could pass resultsDir instead of the whole path and leverage the dutstate.HostInfoFilePath function (e.g. https://cs.chromium.org/chromium/infra/go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go?l\u003d247\u0026rcl\u003d28811bedc4803429f80375ed646b14285429ef38)\nThat way the recipe doesn\u0027t need to know how to construct a host info file path.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "4fd99aba1559b606ab5841851c3e6abb986c98ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
