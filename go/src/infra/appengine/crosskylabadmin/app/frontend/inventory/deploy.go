@@ -257,39 +257,63 @@ func addManyDUTsToFleet(ctx context.Context, s *gitstore.InventoryStore, nds []*
 	// encountering an error?
 	f := func() error {
 		var hostnames []string
+		var ds []*inventory.CommonDeviceSpecs
+		var ids []string
 		newID := make(map[*inventory.CommonDeviceSpecs]string)
+
+		c := newGlobalInvCache(ctx, s)
+
 		for _, nd := range nds {
-			c := newGlobalInvCache(ctx, s)
-			// Clone device specs before modifications so that changes don't leak
-			// across retries.
-			d := proto.Clone(nd).(*inventory.CommonDeviceSpecs)
+			ds = append(ds, proto.Clone(nd).(*inventory.CommonDeviceSpecs))
+		}
 
-			if err := s.Refresh(ctx); err != nil {
-				return errors.Annotate(err, "add dut to fleet").Err()
-			}
+		if err := s.Refresh(ctx); err != nil {
+			return errors.Annotate(err, "add dut to fleet").Err()
+		}
 
-			hostname := d.GetHostname()
-			hostnames = append(hostnames, hostname)
+		for _, d := range ds {
+			hostnames = append(hostnames, d.GetHostname())
+		}
+
+		for _, hostname := range hostnames {
 			if _, ok := c.hostnameToID[hostname]; ok {
 				return errors.Reason("dut with hostname %s already exists", hostname).Err()
 			}
+		}
 
+		for _, d := range ds {
 			if pickServoPort && !hasServoPortAttribute(d) {
 				if err := assignNewServoPort(s.Lab.Duts, d); err != nil {
 					return errors.Annotate(err, "add dut to fleet").Err()
 				}
 			}
+		}
 
-			id := addDUTToStore(s, d)
+		for _, d := range ds {
+			ids = append(ids, addDUTToStore(s, d))
+		}
+
+		for i := range ids {
+			id := ids[i]
+			nd := nds[i]
 			newID[nd] = id
-			// TODO(ayatane): Implement this better than just regenerating the cache.
-			c = newGlobalInvCache(ctx, s)
+		}
+
+		// TODO(ayatane): Implement this better than just regenerating the cache.
+		c = newGlobalInvCache(ctx, s)
+
+		for _, id := range ids {
 			if _, err := assignDUT(ctx, c, id); err != nil {
 				return errors.Annotate(err, "add dut to fleet").Err()
 			}
 		}
 
-		url, err := s.Commit(ctx, fmt.Sprintf("Add %d new DUT(s) : %s ...", len(hostnames), hostnames[0]))
+		firstHostname := "<empty>"
+		if len(hostnames) > 0 {
+			firstHostname = hostnames[0]
+		}
+
+		url, err := s.Commit(ctx, fmt.Sprintf("Add %d new DUT(s) : %s ...", len(hostnames), firstHostname))
 		if err != nil {
 			return errors.Annotate(err, "add dut to fleet").Err()
 		}
