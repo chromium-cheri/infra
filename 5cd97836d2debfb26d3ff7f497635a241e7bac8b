@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcb0d5ca_9e9e8021",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "components \u003d components or [test_tag_util.DEFAUL_COMPONENT]",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 52
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff6550c_2bb853eb",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "It seems that this is very specific to GPU in the following usages, so it\u0027s better to have GPU be part of the name to be explicit.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4588a0_5f2c846e",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "This can be re-structured to reduce the level of nesting:\n\nif not test_name_util.GTEST_REGEXT.match(normalized_test_name):\n  return None\n\nstep_metadata \u003d step_util...\n...",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 13
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f802ce87_10cee2fa",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "Uses",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 8
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa3a97a9_e8f1f5f4",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "Missing |component_mapping|",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 76
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91839638_1227305c",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "It seems that this should be in the args list.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 75
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d340358a_8de3480b",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "Returns:",
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "269d59f8_320e7ebb",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-03T20:25:37Z",
+      "side": 1,
+      "message": "Returns:",
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
