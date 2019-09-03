@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f665cbef_4b6d5749",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-09-03T20:49:49Z",
+      "side": 1,
+      "message": "Do we want to abbreviate the revision?",
+      "range": {
+        "startLine": 156,
+        "startChar": 21,
+        "endLine": 156,
+        "endChar": 22
+      },
+      "revId": "dd25429288d9b51134558af5cdae93869633c76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1fc7dbb_641d35c6",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-09-03T20:49:49Z",
+      "side": 1,
+      "message": "same here and below. Also, should we show the revision commit date? maybe something like ``chromium/src - d713f16062fe (2019-09-03 20:29 UTC) - /base/``",
+      "range": {
+        "startLine": 4,
+        "startChar": 46,
+        "endLine": 4,
+        "endChar": 54
+      },
+      "revId": "dd25429288d9b51134558af5cdae93869633c76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
