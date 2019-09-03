@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad632b35_d608a48a",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-03T23:44:37Z",
+      "side": 1,
+      "message": "Nit: switch the lines",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "16331fd3112b9e551aa60cd803362cd21cf7ecb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359f483f_e50d43e8",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-03T23:44:37Z",
+      "side": 1,
+      "message": "To reduce indentations, change this to below?\nif not failure_info:\n  return None\n\n...",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 15
+      },
+      "revId": "16331fd3112b9e551aa60cd803362cd21cf7ecb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62aabe5_40d309cf",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-03T23:44:37Z",
+      "side": 1,
+      "message": "nit: performs",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 14
+      },
+      "revId": "16331fd3112b9e551aa60cd803362cd21cf7ecb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115441fa_cbbb42a8",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-03T23:44:37Z",
+      "side": 1,
+      "message": "nit: test",
+      "range": {
+        "startLine": 265,
+        "startChar": 63,
+        "endLine": 265,
+        "endChar": 70
+      },
+      "revId": "16331fd3112b9e551aa60cd803362cd21cf7ecb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
