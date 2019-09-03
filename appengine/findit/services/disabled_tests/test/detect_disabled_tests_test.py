@@ -17,6 +17,7 @@ from model.flake.flake import Flake
 from model.test_inventory import LuciTest
 from services import bigquery_helper
 from services import step_util
+from services import test_tag_util
 from services.disabled_tests import detect_disabled_tests
 
 _DEFAULT_LUCI_PROJECT = 'chromium'
