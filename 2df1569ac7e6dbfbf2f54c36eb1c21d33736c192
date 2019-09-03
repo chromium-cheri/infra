@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7216f41_2d89ed20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-03T21:57:48Z",
+      "side": 1,
+      "message": "could you describe what\u0027s the bug here?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "2df1569ac7e6dbfbf2f54c36eb1c21d33736c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9a59610_a08e9ce2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-03T21:57:48Z",
+      "side": 1,
+      "message": "probably no, but worth asking lab ops if they want partial deployment if some of the hosts are invalid.",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 257,
+        "endChar": 26
+      },
+      "revId": "2df1569ac7e6dbfbf2f54c36eb1c21d33736c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f6ffdc4_bc303aa5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-03T21:57:48Z",
+      "side": 1,
+      "message": "this list, hostnames, is unnecessary.",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 259,
+        "endChar": 24
+      },
+      "revId": "2df1569ac7e6dbfbf2f54c36eb1c21d33736c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00bda36_5cbb2c26",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-03T21:57:48Z",
+      "side": 1,
+      "message": "move this check to next for loop",
+      "range": {
+        "startLine": 279,
+        "startChar": 3,
+        "endLine": 281,
+        "endChar": 4
+      },
+      "revId": "2df1569ac7e6dbfbf2f54c36eb1c21d33736c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81bf6ceb_77db8328",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-03T21:57:48Z",
+      "side": 1,
+      "message": "you can use list ds here",
+      "range": {
+        "startLine": 312,
+        "startChar": 9,
+        "endLine": 312,
+        "endChar": 18
+      },
+      "revId": "2df1569ac7e6dbfbf2f54c36eb1c21d33736c192",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

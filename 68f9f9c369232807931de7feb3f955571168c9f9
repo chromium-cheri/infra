@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af1ffcef_7bb049b8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-03T21:57:48Z",
+      "side": 0,
+      "message": "ah I think it\u0027s the Refresh that discards all of your previously added hosts. It syncs the up-to-date git file to the store s.",
+      "range": {
+        "startLine": 267,
+        "startChar": 13,
+        "endLine": 267,
+        "endChar": 28
+      },
+      "revId": "68f9f9c369232807931de7feb3f955571168c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
