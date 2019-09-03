@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "091f27e1_8b1c9f47",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-03T18:42:24Z",
+      "side": 1,
+      "message": "Identified ..\n\nbut I\u0027d say drop it and focus on context - entry\n\ne.g. DUT: xxx - Needs repair (or whatever)",
+      "range": {
+        "startLine": 410,
+        "startChar": 23,
+        "endLine": 410,
+        "endChar": 31
+      },
+      "revId": "4d96d4583081d33a5cd6dc28cca1de77a34d1961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
