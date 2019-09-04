@@ -48,26 +48,31 @@ func TestBatcherCancellations(t *testing.T) {
 
 		Convey("with a leader request and a bunch of followers", func() {
 			leaderctx, leadercancel := context.WithCancel(ctx)
+			defer leadercancel()
 			nFollowers := 5
 			errs := make([]error, nFollowers+1)
 
-			wg := sync.WaitGroup{}
-			wg.Add(nFollowers + 1)
+			leaderWait := sync.WaitGroup{}
+			leaderWait.Add(1)
 
 			go func() {
 				_, err := batcher.Notify(leaderctx, &swarming.NotifyTasksRequest{})
 				errs[0] = err
-				wg.Done()
+				leaderWait.Done()
 			}()
 			batcher.TBatchWait(1)
 
+			followerWait := sync.WaitGroup{}
+			followerWait.Add(nFollowers)
+
 			followerctx, followercancel := context.WithCancel(ctx)
+			defer followercancel()
 			addFollowers := func() {
 				for i := 0; i < nFollowers; i++ {
 					go func(i int) {
 						_, err := batcher.Notify(followerctx, &swarming.NotifyTasksRequest{})
 						errs[i+1] = err
-						wg.Done()
+						followerWait.Done()
 					}(i)
 				}
 			}
@@ -76,17 +81,18 @@ func TestBatcherCancellations(t *testing.T) {
 				addFollowers()
 				batcher.TBatchWait(nFollowers)
 				leadercancel()
-				wg.Wait()
+				leaderWait.Wait()
+				followerWait.Wait()
 				for _, err := range errs {
 					So(err, ShouldEqual, context.Canceled)
 				}
 			})
 
 			Convey("when the follower contexts are cancelled prior to their being batched, only they are unwound.", func() {
-				followercancel()
 				addFollowers()
-				batcher.TBatchStart()
-				wg.Wait()
+				followercancel()
+				//batcher.TBatchStart()
+				followerWait.Wait()
 				So(errs[0], ShouldBeNil)
 
 				for _, err := range errs[1:] {
