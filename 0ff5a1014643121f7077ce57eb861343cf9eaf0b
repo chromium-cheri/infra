@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b3e1462_e7ab247f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd73580_eafe8b9c",
+      "revId": "0ff5a1014643121f7077ce57eb861343cf9eaf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dda545c4_e25c4b45",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58aaf80_b4436044",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 10
+      },
+      "revId": "0ff5a1014643121f7077ce57eb861343cf9eaf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

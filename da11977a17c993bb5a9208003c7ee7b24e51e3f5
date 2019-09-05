@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0127d53a_82856279",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "Thanks for the review, I forgot to add in the cl description that I also re-arranged a few UI elements from bottom of the file bug page to the top. Since we have a few bug customization UI\u0027s it\u0027s easier if they show up on top of the window instead of the bottom :)",
+      "parentUuid": "d2226522_58c94068",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f14025c_708c41c5",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf6240a_fc164a20",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "I\u0027ve moved the \"description\" textarea to the bottom of the layout, so this change is now highlighting the \"cc\" area.",
+      "parentUuid": "9f14025c_708c41c5",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "558edd26_f139df86",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "512b7e41_33666600",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da1d2f7e_f74bd3db",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0994ae65_b1367647",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da1d2f7e_f74bd3db",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a70b1c63_de5e3b24",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "Yeah, this line triggers the linter for line-too-long, because it exceeds 80 characters. I\u0027m guessing that the linter is newer than this file, and only triggers on changed code. I\u0027ve also reformatted line 142.",
+      "parentUuid": "c4a6b795_d57a45f1",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 8
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "869e1f32_5cd79ec8",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0047edcb_3bcdc458",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-09-05T18:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869e1f32_5cd79ec8",
+      "range": {
+        "startLine": 371,
+        "startChar": 11,
+        "endLine": 371,
+        "endChar": 12
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
