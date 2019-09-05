@@ -22,6 +22,34 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
       },
       /** The bug's description. */
       description: String,
+      /** The bug's projectId. */
+      projectId: {
+        type: String,
+        value: 'chromium',
+      },
+      projectIds: {
+        type: Array,
+        value: [
+          {
+            label: 'chromium',
+          },
+          {
+            label: 'fuchsia',
+          },
+          {
+            label: 'gn',
+          },
+          {
+            label: 'monorail',
+          },
+          {
+            label: 'v8',
+          },
+          {
+            label: 'webrtc',
+          },
+        ],
+      },
       /** The bug's labels. */
       labels: Array,
       /** The bug's cc list. */
@@ -102,6 +130,7 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
       let bugData = {
         Summary: this.$.summary.value,
         Description: this.$.description.value,
+        ProjectId: this.$.projectId.value,
         Cc: selectedUsers,
         Labels: labels,
       }
@@ -110,7 +139,8 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
           .postJSON('/api/v1/filebug/', bugData)
           .then(jsonParsePromise)
           .catch((error) => {
-            this._fileBugErrorMessage = 'Error trying to create new issue: ' + error;
+            this._fileBugErrorMessage = 'Error trying to create new issue: '
+              + error;
           })
           .then(this._fileBugResponse.bind(this));
     }
@@ -120,7 +150,8 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
     if (response.issue && response.issue.id) {
       this.filedBugId = response.issue.id.toString();
     } else {
-       this._fileBugErrorMessage = 'Error, no issue or issue id found: ' + response;
+      this._fileBugErrorMessage = 'Error, no issue or issue id found: '
+        + response;
     }
 
     this.fire('success');
@@ -186,6 +217,9 @@ class SomFileBug extends Polymer.mixinBehaviors([AnnotationManagerBehavior, Post
   }
 
   _computePrioritySelected(itemValue, selectedValue) {
+    return itemValue === selectedValue;
+  }
+  _computeProjectIdSelected(itemValue, selectedValue) {
     return itemValue === selectedValue;
   }
 }
