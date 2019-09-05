@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ce5ef10_0240c795",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-05T20:20:25Z",
+      "side": 1,
+      "message": "I think this is unneccesary. Lookups from this map for a nonexistant key will return \"\" anyway.",
+      "revId": "52f05e0f091e94c36a23085248408a482f9c9f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
