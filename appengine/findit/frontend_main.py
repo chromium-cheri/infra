@@ -26,6 +26,7 @@ from handlers.flake import flake_culprit
 from handlers.flake import list_flakes
 from handlers.flake import triage_flake_analysis
 from handlers.flake.detection import rank_flakes
+from handlers.disabled_tests.detection import display_test_disablement
 from handlers.flake.detection import show_flake
 from handlers.flake.reporting import component_report
 from handlers.flake.reporting import flake_report
@@ -70,6 +71,8 @@ flake_detection_frontend_web_pages_handler_mappings = [
     ('/p/chromium/flake-portal', rank_flakes.RankFlakes),
     ('/p/chromium/flake-portal/flakes', rank_flakes.RankFlakes),
     ('/p/chromium/flake-portal/flakes/occurrences', show_flake.ShowFlake),
+    ('/p/chromium/flake-portal/disabled-tests',
+     display_test_disablement.DisplayTestDisablement),
     ('/p/chromium/flake-portal/analysis', list_flakes.ListFlakes),
     ('/p/chromium/flake-portal/analysis/analyze', check_flake.CheckFlake),
     ('/p/chromium/flake-portal/analysis/culprit', flake_culprit.FlakeCulprit),
