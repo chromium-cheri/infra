@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "816418f6_4cb6b27c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-05T16:11:24Z",
+      "side": 1,
+      "message": "In L 285-286 I chose to ensure components had at least one element to make it easier to call GetTagsForGPUTest in L288 since it takes as input a list of components.",
+      "parentUuid": "9eef02e0_520a3f6c",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 35
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff6550c_2bb853eb",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 6
@@ -139,6 +163,30 @@
       "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b7f4a1_52dd72cd",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-05T16:11:24Z",
+      "side": 1,
+      "message": "Ahh, I see. Thank you.",
+      "parentUuid": "876b5006_48194bc9",
+      "range": {
+        "startLine": 85,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "5cd97836d2debfb26d3ff7f497635a241e7bac8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
