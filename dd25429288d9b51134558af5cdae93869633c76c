@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dbad8916_244d178d",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-05T18:30:11Z",
+      "side": 1,
+      "message": "Done. Changed to first 7 chars to be consistent with code search.",
+      "parentUuid": "f665cbef_4b6d5749",
+      "range": {
+        "startLine": 156,
+        "startChar": 21,
+        "endLine": 156,
+        "endChar": 22
+      },
+      "revId": "dd25429288d9b51134558af5cdae93869633c76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1fc7dbb_641d35c6",
         "filename": "appengine/findit/templates/coverage/summary_view.html",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "dd25429288d9b51134558af5cdae93869633c76c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c6e4d8_1c17bfde",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-05T18:30:11Z",
+      "side": 1,
+      "message": "I agree it\u0027s a good idea, however, now is not the best timing to add more features because our ServeCoverageData handler is in really bad shape (too many levels of nesting), I plan to refactor that code anyway, so will first de-couple project view from summary and file view, and then we can add this timestamp to summary and file view.",
+      "parentUuid": "e1fc7dbb_641d35c6",
+      "range": {
+        "startLine": 4,
+        "startChar": 46,
+        "endLine": 4,
+        "endChar": 54
+      },
+      "revId": "dd25429288d9b51134558af5cdae93869633c76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
