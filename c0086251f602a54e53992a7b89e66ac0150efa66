@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4756a47f_969e5cd4",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "Perhaps also mention why we want to directly use FlakeIssue here? Something like: if a flake is disabled, its flake_issue would be the issue for tracking the disablement.",
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7988a2d8_d8960710",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "Naming nit: disablement_issue_key or something similar? Should be singular.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241900e0_4910fefb",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "re.compile(r\u0027^crbug.com\\/([0-9]+)$\u0027)",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7095f52_d8c12d6f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "if bug and isinstance(bug, basestring):\n  match \u003d _ISSUE_LINK_REGEX.match(bug)\n  if not match:\n   continue\n  issue_id \u003d int(match.groups()[0])\n  ...",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881d78b4_20dbdb45",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "new_issue_keys?",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3df8ae0_f0a9d39d",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "issue_key?",
+      "range": {
+        "startLine": 189,
+        "startChar": 17,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68161377_10880e20",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "I like this, very clear.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 20
+      },
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaba8edd_0c48b6ea",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-05T19:47:02Z",
+      "side": 1,
+      "message": "Are these lines formatted?",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "revId": "c0086251f602a54e53992a7b89e66ac0150efa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
