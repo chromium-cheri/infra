@@ -16,6 +16,24 @@
       "revId": "52f05e0f091e94c36a23085248408a482f9c9f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ca57f16_5738c712",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-05T20:23:30Z",
+      "side": 1,
+      "message": "kk, I\u0027m uncertain of that. Done.",
+      "parentUuid": "3ce5ef10_0240c795",
+      "revId": "52f05e0f091e94c36a23085248408a482f9c9f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
