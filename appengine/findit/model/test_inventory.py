@@ -4,6 +4,8 @@
 
 from google.appengine.ext import ndb
 
+from model.flake.flake_issue import FlakeIssue
+
 
 class DisabledTestVariantsProperty(ndb.JsonProperty):
   """App Engine NDB datastore Property for disabled_test_variants.
@@ -89,6 +91,11 @@ class LuciTest(ndb.Model):
 
   # Time of the most recent update.
   last_updated_time = ndb.DateTimeProperty()
+
+  # The FlakeIssue entities that this disabled test is associated with.
+  # If a Flake is disabled, the same FlakeIssue should be used to track its
+  # disablement.
+  issue_key = ndb.KeyProperty(kind=FlakeIssue, repeated=True)
 
   @ndb.ComputedProperty
   def disabled(self):
