@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2226522_58c94068",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-09-05T02:10:55Z",
+      "side": 1,
+      "message": "There are a lot of formatting changes in this file. Suggest reverting them where possible so your functional changes are easier to see.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f14025c_708c41c5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-09-05T02:10:55Z",
+      "side": 1,
+      "message": "Can you revert the formatting change to the chops-user-input tag? IMO it was more readable before.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512b7e41_33666600",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-09-05T02:10:55Z",
+      "side": 1,
+      "message": "Odd place for a line break. I\u0027d probably break once after \u003cdiv\u003e, once before the \u003ca and once before the \u003c/div\u003e.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 44
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1d2f7e_f74bd3db",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-09-05T02:10:55Z",
+      "side": 1,
+      "message": "Revert whitespace change",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a6b795_d57a45f1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-09-05T02:10:55Z",
+      "side": 1,
+      "message": "this line break seems odd given that there\u0027s a longer line at 142 that\u0027s not broken",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 8
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869e1f32_5cd79ec8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-09-05T02:10:55Z",
+      "side": 1,
+      "message": "Having a tab here seems wrong, can you run gofmt on this?",
+      "range": {
+        "startLine": 371,
+        "startChar": 11,
+        "endLine": 371,
+        "endChar": 12
+      },
+      "revId": "da11977a17c993bb5a9208003c7ee7b24e51e3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
