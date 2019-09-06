@@ -243,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "cc64f3cd_961dba91",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:36:25Z",
+      "side": 1,
+      "message": "Just realized chromium is hardcoded in the urls of flake-portal. So here it should be OK to hardcode chromium as project so far.\n\nIt requires another change to updating all flake-portal related handlers to be able to handle the project in the url schema, but that\u0027s out of this change\u0027s scope.",
+      "parentUuid": "aa6ed6ed_4970c0a4",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf96600_f404a149",
         "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
         "patchSetId": 2
@@ -367,6 +385,29 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f899bc50_5b46a3ee",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:36:25Z",
+      "side": 1,
+      "message": "For disabled test dashboard.",
+      "range": {
+        "startLine": 501,
+        "startChar": 2,
+        "endLine": 501,
+        "endChar": 30
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
