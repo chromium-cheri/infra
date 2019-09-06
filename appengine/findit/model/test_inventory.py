@@ -98,6 +98,10 @@ class LuciTest(ndb.Model):
   # its disablement.
   issue_keys = ndb.KeyProperty(kind=FlakeIssue, repeated=True)
 
+  # Tags that specify the category of the test, e.g. directory, component,
+  # step, test_type.
+  tags = ndb.StringProperty(repeated=True)
+
   @ndb.ComputedProperty
   def disabled(self):
     return bool(self.disabled_test_variants)
