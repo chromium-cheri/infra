@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e5574477_1bf43eed",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T20:42:35Z",
+      "side": 1,
+      "message": "I checked the data, it looks like all tests with non-empty bugs are using expectation files, and all those files I\u0027ve checked are using crbug.com/xxx. So I think supporting crbug.com/xxx should be sufficient.",
+      "parentUuid": "71e26fbf_b4802647",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "3893be8dfdf6f275a79e7f3441ad0fb08ee5c8dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc356863_e5bddbc0",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
