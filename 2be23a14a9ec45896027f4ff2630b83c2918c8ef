@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "740a5150_eda1e361",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/serialize.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-06T00:15:07Z",
+      "side": 1,
+      "message": "remove -request_json",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 59
+      },
+      "revId": "2be23a14a9ec45896027f4ff2630b83c2918c8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b824a1a_b72066d0",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/serialize.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-06T00:15:07Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "2be23a14a9ec45896027f4ff2630b83c2918c8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e638fc48_0fe4d572",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/serialize.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-06T00:15:07Z",
+      "side": 1,
+      "message": "inputPath",
+      "range": {
+        "startLine": 81,
+        "startChar": 24,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "2be23a14a9ec45896027f4ff2630b83c2918c8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73bc2bc_77ba87c7",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/serialize.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-06T00:15:07Z",
+      "side": 1,
+      "message": "Results dir path",
+      "range": {
+        "startLine": 115,
+        "startChar": 37,
+        "endLine": 115,
+        "endChar": 59
+      },
+      "revId": "2be23a14a9ec45896027f4ff2630b83c2918c8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
