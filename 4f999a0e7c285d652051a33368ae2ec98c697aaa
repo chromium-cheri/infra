@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0204c844_54cf617e",
+        "filename": "appengine/monorail/sitewide/hostinghome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-09-06T21:07:45Z",
+      "side": 1,
+      "message": "I was thinking of keeping it for debugging info, at least for a while.",
+      "parentUuid": "d7044274_b5626046",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "4f999a0e7c285d652051a33368ae2ec98c697aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ac21659_9f16e70e",
         "filename": "appengine/monorail/sitewide/test/hostinghome_test.py",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "86126232_1c94a37e",
+        "filename": "appengine/monorail/sitewide/test/hostinghome_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-09-06T21:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ac21659_9f16e70e",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "4f999a0e7c285d652051a33368ae2ec98c697aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d62323c1_59da0f52",
         "filename": "appengine/monorail/sitewide/test/hostinghome_test.py",
         "patchSetId": 1
@@ -70,6 +118,30 @@
       "revId": "4f999a0e7c285d652051a33368ae2ec98c697aaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b0d402_3d2b3bfa",
+        "filename": "appengine/monorail/sitewide/test/hostinghome_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-09-06T21:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62323c1_59da0f52",
+      "range": {
+        "startLine": 129,
+        "startChar": 46,
+        "endLine": 129,
+        "endChar": 55
+      },
+      "revId": "4f999a0e7c285d652051a33368ae2ec98c697aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
