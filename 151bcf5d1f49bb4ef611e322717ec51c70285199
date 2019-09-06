@@ -22,6 +22,53 @@
       "revId": "151bcf5d1f49bb4ef611e322717ec51c70285199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14005fb7_a389d23c",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-06T21:48:56Z",
+      "side": 1,
+      "message": "yup, me too :)",
+      "parentUuid": "17b2281e_c9f33404",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "151bcf5d1f49bb4ef611e322717ec51c70285199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "536039fe_80f57583",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-06T21:48:56Z",
+      "side": 1,
+      "message": "does this really need caps?",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "151bcf5d1f49bb4ef611e322717ec51c70285199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
