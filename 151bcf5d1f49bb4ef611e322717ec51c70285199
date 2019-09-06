@@ -69,6 +69,30 @@
       "revId": "151bcf5d1f49bb4ef611e322717ec51c70285199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2d7daf_a134dc51",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-09-06T21:53:20Z",
+      "side": 1,
+      "message": "Yes, its an enum in proto: https://chromium.googlesource.com/infra/infra/+/HEAD/recipes/recipes/images_builder.proto#23",
+      "parentUuid": "536039fe_80f57583",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "151bcf5d1f49bb4ef611e322717ec51c70285199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
