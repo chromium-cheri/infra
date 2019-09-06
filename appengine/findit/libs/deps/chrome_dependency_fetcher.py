@@ -8,7 +8,10 @@ from libs.deps import dependency
 from libs.deps import deps_parser
 
 _CHROMIUM_ROOT_DIR = 'src'
-_CHROMIUM_REPO_MASTER = 'https://chromium.googlesource.com/chromium/src.git'
+# pylint:disable=line-too-long
+_CHROMIUM_REPO_MASTER = 'https://libassistant-internal.googlesource.com/standalone/src.git'
+
+# pylint:disable=line-too-long
 
 
 class DEPSDownloader(deps_parser.DEPSLoader):
@@ -56,8 +59,14 @@ class ChromeDependencyFetcher(object):
       A map from dependency path to the dependency info.
     """
     deps_repo_info = {'deps_file': 'DEPS'}
-    root_dep = dependency.Dependency(_CHROMIUM_ROOT_DIR, _CHROMIUM_REPO_MASTER,
-                                     revision, **deps_repo_info)
+    new_revision = revision
+    new_revision = '7e1cceb22d8ce9518feaecd4be5aaace40b1eacb'
+    root_dep = dependency.Dependency(
+        _CHROMIUM_ROOT_DIR,
+        _CHROMIUM_REPO_MASTER,
+        #revision, **deps_repo_info)
+        new_revision,
+        **deps_repo_info)
 
     deps_parser.UpdateDependencyTree(root_dep, [platform],
                                      DEPSDownloader(self._get_repository))
