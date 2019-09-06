@@ -226,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "3cc61240_0fd119f6",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:44:40Z",
+      "side": 1,
+      "message": "Since step name is not on the dashboard, perhaps we don\u0027t need to order by step_name. Sorry for the confusion.",
+      "parentUuid": "1a546743_88b6403d",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa6ed6ed_4970c0a4",
         "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
         "patchSetId": 2
@@ -428,6 +452,29 @@
     },
     {
       "key": {
+        "uuid": "39f3d3a3_e4a9bb2a",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:44:40Z",
+      "side": 1,
+      "message": "Not used.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b69958d_23008051",
         "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
         "patchSetId": 2
@@ -444,6 +491,29 @@
         "startChar": 0,
         "endLine": 97,
         "endChar": 130
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d48c652_3b56e643",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:44:40Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 142,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 11
       },
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
