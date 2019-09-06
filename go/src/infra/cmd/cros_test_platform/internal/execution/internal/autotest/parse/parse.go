@@ -7,6 +7,7 @@
 package parse
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -14,6 +15,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 )
 
 const (
@@ -98,10 +100,19 @@ type report struct {
 }
 
 // RunSuite parses the output of run_suite.py.
-func RunSuite(output string) (*steps.ExecuteResponse, error) {
+//
+// Supplied context is used only for logging purposes.
+func RunSuite(ctx context.Context, output string) (*steps.ExecuteResponse, error) {
 	json, err := findJSON(output)
 	if err != nil {
-		return nil, err
+		logging.Errorf(ctx, "encountered error when trying to find run_suite output json; suite likely timed out: %s", err)
+		return &steps.ExecuteResponse{
+			State: &test_platform.TaskState{
+				// TODO(akeshet): Add a new enum entry for TIMED_OUT; this lifecycle
+				// value is inexact.
+				LifeCycle: test_platform.TaskState_LIFE_CYCLE_ABORTED,
+			},
+		}, nil
 	}
 
 	rep, err := parseJSON(json)
