@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "22849c9c_604973ae",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "Why do we need this normalization?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67c9f1a5_02397575",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -117,6 +140,109 @@
     },
     {
       "key": {
+        "uuid": "53140446_72ff1690",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "Consider adding calculated properties for these values, since we\u0027ll need them for ordering anyways.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 65
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858e9044_38bae585",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "If this change can be landed after the FlakeIssue change, do you want to add the issues in the change or make another change?",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eaf7152_2f1e24ea",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a546743_88b6403d",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "I assume the cursor will not work because a lot of entities have the same last_updated_time. You\u0027ll need to add other order_properties, for example normalized_step_name then normalized_test_name.",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6ed6ed_4970c0a4",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "Even though so far all the disabled tests are from chromium, I\u0027d still suggest to query by project.\n\nSo that later if we on-board a new project, the page can still work.\n\nDoing so may also involve index changing.",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cf96600_f404a149",
         "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
         "patchSetId": 2
@@ -163,6 +289,23 @@
     },
     {
       "key": {
+        "uuid": "442a9883_ea17e8ce",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "At the moment variants like: {(\u0027MSan:True\u0027, \u0027os:Mac-11.10\u0027), (\u0027os:Mac123\u0027)} will be changed to [[\u0027MSan:True\u0027, \u0027os:Mac\u0027], [\u0027os:Mac\u0027]], right?\n\nDo you have plan on consolidate this type of cases?",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3a1b6e8_d9083efe",
         "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
         "patchSetId": 2
@@ -174,6 +317,30 @@
       "writtenOn": "2019-09-06T17:18:13Z",
       "side": 1,
       "message": "This is an implementation detail, which doesn\u0027t represent any behavior, please *avoid* testing it, it not only doesn\u0027t provide much value, but also makes it hard to make changes or refactor the code in the future.\n\nhttps://teamgaslight.com/blog/testing-behavior-vs-testing-implementation",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288a22ec_dc4b3b20",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "I think this test is necessary, and also it\u0027s testing behavior.\n\nThere are many different cases for input_test_variants, so it\u0027ll be much easier to list possible cases and examine the output here, rather than below.",
+      "parentUuid": "c3a1b6e8_d9083efe",
       "range": {
         "startLine": 44,
         "startChar": 38,
@@ -200,6 +367,46 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300abed5_939efaff",
+        "filename": "appengine/findit/templates/disabled_test/detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "This page should be registered in cats-app.html.\n\nSee https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/ui/elements/cats-app.html;l\u003d129\n\nAlso, I noticed that the log in tab disappeared on this page. Please let me know if the tab appeared after the registration.",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b69958d_23008051",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-06T18:12:16Z",
+      "side": 1,
+      "message": "Could you tell me what was the error?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 130
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
