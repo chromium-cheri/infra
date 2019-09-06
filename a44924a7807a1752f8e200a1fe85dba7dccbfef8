@@ -68,6 +68,30 @@
       "revId": "a44924a7807a1752f8e200a1fe85dba7dccbfef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e93e2467_1ec5bb74",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-06T23:03:36Z",
+      "side": 1,
+      "message": "yeah, added a comment",
+      "parentUuid": "9c9891de_890f25ab",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 67
+      },
+      "revId": "a44924a7807a1752f8e200a1fe85dba7dccbfef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
