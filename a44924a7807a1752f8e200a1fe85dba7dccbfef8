@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5072bf3b_057e15f2",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-06T18:28:40Z",
+      "side": 1,
+      "message": "eg: https://ci.chromium.org/swarming/task/471cb3daf70e6b10?server\u003dchromium-swarm.appspot.com\n\n~56 sec no-op :(\n\nnot great, but not terrible",
+      "range": {
+        "startLine": 116,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 12
+      },
+      "revId": "a44924a7807a1752f8e200a1fe85dba7dccbfef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7cc7da_a60bc80b",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-06T18:28:40Z",
+      "side": 1,
+      "message": "eg: https://ci.chromium.org/swarming/task/471ca0ee9d25fa10?server\u003dchromium-swarm.appspot.com",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "a44924a7807a1752f8e200a1fe85dba7dccbfef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
