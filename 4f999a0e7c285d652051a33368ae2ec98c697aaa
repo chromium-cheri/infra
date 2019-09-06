@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7044274_b5626046",
+        "filename": "appengine/monorail/sitewide/hostinghome.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-09-06T20:40:54Z",
+      "side": 1,
+      "message": "logging: keep? no keep?\nif we want to keep the logging, could the logging be moved to inside _MaybeRedirectToDomainDefaultProject?\n\nand we could also remove \u0027redirect_msg\u0027 here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "4f999a0e7c285d652051a33368ae2ec98c697aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac21659_9f16e70e",
+        "filename": "appengine/monorail/sitewide/test/hostinghome_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-09-06T20:40:54Z",
+      "side": 1,
+      "message": "\u003e \"configued\" is a possible misspelling of \"configured\".\n\nPlease Fix",
+      "parentUuid": "0409752f_24754299",
+      "range": {
+        "startLine": 119,
+        "startChar": 26,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "4f999a0e7c285d652051a33368ae2ec98c697aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62323c1_59da0f52",
+        "filename": "appengine/monorail/sitewide/test/hostinghome_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-09-06T20:40:54Z",
+      "side": 1,
+      "message": "\u003e \"configued\" is a possible misspelling of \"configured\".\n\nPlease Fix",
+      "parentUuid": "e757cf6a_c72962d2",
+      "range": {
+        "startLine": 129,
+        "startChar": 46,
+        "endLine": 129,
+        "endChar": 55
+      },
+      "revId": "4f999a0e7c285d652051a33368ae2ec98c697aaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
