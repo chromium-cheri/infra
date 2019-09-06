@@ -5,6 +5,7 @@
 package parse_test
 
 import (
+	"context"
 	"fmt"
 	"testing"
 
@@ -18,43 +19,55 @@ import (
 
 func TestFailures(t *testing.T) {
 	Convey("When parsing a run_suite output", t, func() {
+		ctx := context.Background()
 		cases := []struct {
 			description string
 			output      string
+			hasErr      bool
 			errText     string
 		}{
 			{
 				"no json line",
 				"Foo Bar",
+				false,
 				"no start tag in output",
 			},
 			{
 				"end tag before start tag",
 				"#JSON_END#this isn't json#JSON_START#",
+				false,
 				"end tag before start",
 			},
 			{
 				"bad json",
 				"#JSON_START#this isn't json#JSON_END#",
+				true,
 				"invalid json",
 			},
 			{
 				"no return code",
 				"#JSON_START#{}#JSON_END#",
+				true,
 				"return_code not supplied",
 			},
 			{
 				"invalid return code",
 				`#JSON_START#{"return_code": 42}#JSON_END#`,
+				true,
 				"unknown return code 42",
 			},
 		}
 		for _, c := range cases {
 			Convey(fmt.Sprintf("with %s", c.description), func() {
-				result, err := parse.RunSuite(c.output)
+				result, err := parse.RunSuite(ctx, c.output)
 				Convey("then the correct error is returned.", func() {
-					So(result, ShouldBeNil)
-					So(err.Error(), ShouldContainSubstring, c.errText)
+					if c.hasErr {
+						So(result, ShouldBeNil)
+						So(err.Error(), ShouldContainSubstring, c.errText)
+					} else {
+						So(result.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_UNSPECIFIED)
+						So(err, ShouldBeNil)
+					}
 				})
 
 			})
@@ -66,7 +79,8 @@ func TestFullSample(t *testing.T) {
 	failed := &test_platform.TaskState{LifeCycle: test_platform.TaskState_LIFE_CYCLE_COMPLETED, Verdict: test_platform.TaskState_VERDICT_FAILED}
 	passed := &test_platform.TaskState{LifeCycle: test_platform.TaskState_LIFE_CYCLE_COMPLETED, Verdict: test_platform.TaskState_VERDICT_PASSED}
 	Convey("When parsing a maximal run_suite output example of a failed suite", t, func() {
-		result, err := parse.RunSuite(fullSample)
+		ctx := context.Background()
+		result, err := parse.RunSuite(ctx, fullSample)
 		So(err, ShouldBeNil)
 		So(result, ShouldNotBeNil)
 		Convey("then the correct results are returned.", func() {

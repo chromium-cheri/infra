@@ -267,7 +267,7 @@ func (r Runner) collect(ctx context.Context, client swarming.Client, taskID stri
 	}
 
 	output := resps[0].Output
-	response, err := parse.RunSuite(output)
+	response, err := parse.RunSuite(ctx, output)
 	if err != nil {
 		return nil, errors.Annotate(err, "collect results").Err()
 	}

@@ -324,8 +324,18 @@ func TestWaitAndCollect(t *testing.T) {
 			So(run.Response(swarming), ShouldResemble, running)
 		})
 
-		Convey("when the task completes, but no good json is available, then an error is returned and the response is completed with unspecified verdict.", func() {
+		Convey("when the task completes, but no json is available, then no error is returned and the response is aborted with unspecified verdict.", func() {
 			swarming.SetResult(&swarming_api.SwarmingRpcsTaskResult{State: "COMPLETED"})
+			wg.Wait()
+			So(err, ShouldBeNil)
+			resp := run.Response(swarming)
+			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_ABORTED)
+			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_UNSPECIFIED)
+		})
+
+		Convey("when the task completes, and json is malformed, then an error is returned and the response is completed with unspecified verdict.", func() {
+			swarming.SetResult(&swarming_api.SwarmingRpcsTaskResult{State: "COMPLETED"})
+			swarming.SetOutput(`#JSON_START#foo this isn't JSON#JSON_END#`)
 			wg.Wait()
 			So(err, ShouldNotBeNil)
 			resp := run.Response(swarming)
