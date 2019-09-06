@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import logging
 
 from parameterized import parameterized
 
@@ -64,3 +65,15 @@ class TestInventoryTest(TestCase):
 
     test.disabled_test_variants.add(('disabled_test_variant',))
     self.assertTrue(test.disabled)
+
+  def testLuciProject(self):
+    test = LuciTest(key=LuciTest.CreateKey('a', 'b', 'c'))
+    self.assertEqual('a', test.luci_project)
+
+  def testNormalizedStepName(self):
+    test = LuciTest(key=LuciTest.CreateKey('a', 'b', 'c'))
+    self.assertEqual('a', test.luci_project)
+
+  def testNormalizedTestName(self):
+    test = LuciTest(key=LuciTest.CreateKey('a', 'b', 'c'))
+    self.assertEqual('a', test.luci_project)
