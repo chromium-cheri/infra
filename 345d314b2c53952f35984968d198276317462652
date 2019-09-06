@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "52e046fb_239d5500",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-06T15:57:01Z",
+      "side": 1,
+      "message": "I see, I\u0027m having a bit of trouble explaining because the entity itself is called FlakeIssue. Perhaps we can discuss offline the best way to explain.",
+      "parentUuid": "2f8f04f3_01b04060",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 11
+      },
+      "revId": "345d314b2c53952f35984968d198276317462652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "734aad93_59d441e6",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-06T15:57:01Z",
+      "side": 1,
+      "message": "No worries, changed back :)",
+      "parentUuid": "cd383376_16a1e292",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 11
+      },
+      "revId": "345d314b2c53952f35984968d198276317462652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c94c44ae_c06ed448",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 4
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2db64ab3_d7abca0f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-06T15:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94c44ae_c06ed448",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "345d314b2c53952f35984968d198276317462652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2563f594_fb6b4cc3",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "345d314b2c53952f35984968d198276317462652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5d691c_7026979c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-06T15:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2563f594_fb6b4cc3",
+      "range": {
+        "startLine": 159,
+        "startChar": 9,
+        "endLine": 159,
+        "endChar": 18
+      },
+      "revId": "345d314b2c53952f35984968d198276317462652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
