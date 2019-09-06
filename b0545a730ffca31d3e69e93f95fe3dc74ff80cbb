@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b1c092e_caa5b866",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "wrong ordering.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4388c872_0e1e69ae",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "Is it intentional that we\u0027re tying flake and disablement together? My understanding is that disablement is useful to flake from an application-level point of view, but essentially, they\u0027re two different things.",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67c9f1a5_02397575",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "Analyze is too general, based on the docstring, if it\u0027s consolidating test variants, why don\u0027t we name it _ConsolidateTestVariants.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90bcef33_80c201ee",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "I think this method can use more comments, what does consolidate mean? And why do we need it?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b60b46_c0ce8762",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "no need to make any change, but in general, key is an implementation detail, we shouldn\u0027t rely on parsing key to obtain properties, if a property needs to be access externally, it should be stored as a property explicitly.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cf96600_f404a149",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "It\u0027s ok (and even encouraged) to use simple naming in local scope, however, for functions/variables that is passed between files, it\u0027s better to be more verbose.",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a8b03ae_021ff727",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "Is this the same as: \u0027n\u0027: page_size?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 80
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a1b6e8_d9083efe",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "This is an implementation detail, which doesn\u0027t represent any behavior, please *avoid* testing it, it not only doesn\u0027t provide much value, but also makes it hard to make changes or refactor the code in the future.\n\nhttps://teamgaslight.com/blog/testing-behavior-vs-testing-implementation",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba9fe7f_5f780fcd",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "This is a good test, which tests behaviors, and it should already cover the logic in _AnalyzeDisabledVariants.",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f12f0247_935dfd09",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-06T17:18:13Z",
+      "side": 1,
+      "message": "I think \u003d\u003d\u003d is preferred to \u003d\u003d: https://codeburst.io/javascript-double-equals-vs-triple-equals-61d4ce5a121a",
+      "range": {
+        "startLine": 149,
+        "startChar": 31,
+        "endLine": 149,
+        "endChar": 33
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
