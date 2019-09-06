@@ -45,6 +45,29 @@
       "revId": "a44924a7807a1752f8e200a1fe85dba7dccbfef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c9891de_890f25ab",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-09-06T18:52:21Z",
+      "side": 1,
+      "message": "Is this required? Given that full path \u0027chromite_bin_path.join(\u0027cros\u0027) is used in the end",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 67
+      },
+      "revId": "a44924a7807a1752f8e200a1fe85dba7dccbfef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
