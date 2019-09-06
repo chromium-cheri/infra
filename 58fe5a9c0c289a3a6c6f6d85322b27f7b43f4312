@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0942a4e_fc62fd2e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-06T22:59:55Z",
+      "side": 1,
+      "message": "this test should verify there\u0027s no deploy task and no deploy failure, not only no err is raised for DeployDut call, which omits deploy failures actually.",
+      "range": {
+        "startLine": 258,
+        "startChar": 20,
+        "endLine": 258,
+        "endChar": 42
+      },
+      "revId": "58fe5a9c0c289a3a6c6f6d85322b27f7b43f4312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a39124_232fdb92",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-06T22:59:55Z",
+      "side": 1,
+      "message": "So(err, ShouldBeNil)",
+      "range": {
+        "startLine": 275,
+        "startChar": 3,
+        "endLine": 275,
+        "endChar": 28
+      },
+      "revId": "58fe5a9c0c289a3a6c6f6d85322b27f7b43f4312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
