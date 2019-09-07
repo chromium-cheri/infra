@@ -187,6 +187,6 @@ var (
 	syncCountPattern         = regexp.MustCompile(`^\s*SYNC_COUNT\s*=\s*(\d+)\s*`)
 	retriesPattern           = regexp.MustCompile(`^\s*JOB_RETRIES\s*=\s*(\d+)\s*`)
 	dependenciesPattern      = regexp.MustCompile(`^\s*DEPENDENCIES\s*=\s*['"]([\s\w\.,:-]+)['"]\s*`)
-	attributesPattern        = regexp.MustCompile(`^\s*ATTRIBUTES\s*=\s*['"]([\s\w\.,:-]+)['"]\s*`)
+	attributesPattern        = regexp.MustCompile(`^\s*ATTRIBUTES\s*=\s*[\(]?\s*['"]([\s\w\.,:-]+)['"]\s*[\)]?\s*`)
 	suiteDependenciesPattern = regexp.MustCompile(`^\s*args_dict\s*\[\s*['"]suite_dependencies['"]\s*\]\s*=\s*['"]([\s\w\.,:-]+)['"]\s*`)
 )
