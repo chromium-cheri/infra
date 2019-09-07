@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c104b76e_319f60a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-07T03:27:34Z",
+      "side": 1,
+      "message": "Robbie, PTAL dispatcher.Channel usage.\nAviv, please think about constants \u0026 required throughput.\n\nFYI: the meaty part of the code is based on https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/bqlog/bqlog.go",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb244363_c6ebc3ab",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-07T03:27:34Z",
+      "side": 1,
+      "message": "Aviv, what\u0027s the peak rows/s do we expect?\n\nCurrent config below effectively bounds sustained throughput at 100 rows/s, and allows additional 200 in buffer. On uncean shutdown, up to 300 rows may be lost.",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc61058_51ea5c9f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-07T03:27:34Z",
+      "side": 1,
+      "message": "this func is inspired by bqlog https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/bqlog/bqlog.go?l\u003d624\n\nwhat this code truly lacks (vs bqlog) is tsmon monitoring",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43087c75_5d9d6d65",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-07T03:27:34Z",
+      "side": 1,
+      "message": "Aviv, can this be meaningfully tested on -dev? ie will it emit BQ events?",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
