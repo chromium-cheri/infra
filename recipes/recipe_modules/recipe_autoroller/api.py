@@ -294,11 +294,12 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
     roll_result = roll_step.json.output
     picked_details = roll_result['picked_roll_details']
 
-    autoroll_settings = picked_details['spec']['autoroll_recipe_options']
+    repo_spec = picked_details['spec']
+    autoroll_settings = repo_spec.get('autoroll_recipe_options', {})
 
     upload_args = ['--send-mail']
     if roll_result['trivial']:
-      s = autoroll_settings['trivial']
+      s = autoroll_settings.get('trivial', {})
       extra_tbr = s.get('tbr_emails')
       if extra_tbr:
         upload_args.append('--tbrs=%s' % (','.join(extra_tbr)))
@@ -308,7 +309,7 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
       if s.get('automatic_commit'):
         upload_args.append('--use-commit-queue')
     else:
-      s = autoroll_settings['nontrivial']
+      s = autoroll_settings.get('nontrivial', {})
       extra_r = s.get('extra_reviewers')
       if extra_r:
         upload_args.append('--reviewers=%s' % (','.join(extra_r)))
