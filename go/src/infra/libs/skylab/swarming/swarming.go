@@ -67,6 +67,56 @@ func (c *Client) CreateTask(ctx context.Context, req *swarming_api.SwarmingRpcsN
 	return resp, nil
 }
 
+// GetTasksForHost get a task list of a given hostname.
+// retrying transient errors.
+func (c *Client) GetTasksForHost(ctx context.Context, h string, limit int64) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	var bt *swarming_api.SwarmingRpcsBotTasks
+	getResult := func() error {
+		var err error
+		var bl *swarming_api.SwarmingRpcsBotList
+		dims := fmt.Sprintf("dut_name:%s", h)
+		bl, err = c.SwarmingService.Bots.List().Dimensions(dims).Context(ctx).Do()
+		if err != nil {
+			return err
+		}
+		if len(bl.Items) < 1 {
+			return errors.New(fmt.Sprintf("no host matches to %s", h))
+		}
+		botID := bl.Items[0].BotId
+		bt, err = c.SwarmingService.Bot.Tasks(botID).Limit(limit).Context(ctx).Do()
+		return err
+	}
+	if err := callWithRetries(ctx, getResult); err != nil {
+		return nil, errors.Annotate(err, fmt.Sprintf("get tasks for host %s", h)).Err()
+	}
+	return bt.Items, nil
+}
+
+// CancelTask cancels a swarming task by taskID.
+// retrying transient errors.
+func (c *Client) CancelTask(ctx context.Context, taskID string) error {
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	var tc *swarming_api.SwarmingRpcsCancelResponse
+	getResult := func() error {
+		var err error
+		req := &swarming_api.SwarmingRpcsTaskCancelRequest{
+			KillRunning: true,
+		}
+		tc, err = c.SwarmingService.Task.Cancel(taskID, req).Context(ctx).Do()
+		return err
+	}
+	if err := callWithRetries(ctx, getResult); err != nil {
+		return errors.Annotate(err, fmt.Sprintf("cancel task %s", taskID)).Err()
+	}
+	if !tc.Ok {
+		return errors.New(fmt.Sprintf("task %s is not successfully canceled", taskID))
+	}
+	return nil
+}
+
 // GetResults gets results for the tasks with given IDs,
 // retrying transient errors.
 func (c *Client) GetResults(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
