@@ -46,6 +46,30 @@
       "revId": "39b4d2ff9030d3af87603990a5f0bca37dcf389b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba609eab_96a4f7af",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-09T22:19:47Z",
+      "side": 1,
+      "message": "Should it be sth like:\n\nresp, err :\u003d tf.Inventory.GetDeploymentStatus(tf.C, \u0026fleet.GetDeploymentStatusRequest{DeploymentId: response.GetDeploymentID()})\n\nSo(err, ShouldBeNil)\nSo(resp.ChangeUrl, ShouldNotEqual, \"\") . // inventory is added\nSo(resp.TaskUrl, ShouldEqual, \"\")        // deploy task is not created\n\nCreateTask is not called !\u003d no taskURL is set",
+      "parentUuid": "48ab551c_6ace13bc",
+      "range": {
+        "startLine": 274,
+        "startChar": 3,
+        "endLine": 275,
+        "endChar": 44
+      },
+      "revId": "39b4d2ff9030d3af87603990a5f0bca37dcf389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
