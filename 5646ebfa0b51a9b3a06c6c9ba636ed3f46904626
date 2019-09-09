@@ -46,6 +46,30 @@
       "revId": "5646ebfa0b51a9b3a06c6c9ba636ed3f46904626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ae2a564_4f1530e1",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-09-09T18:13:21Z",
+      "side": 1,
+      "message": "The online python API documentation is horrifically out of date; I always have to look at the protobuf source code :(",
+      "parentUuid": "d6c6258d_49fb37b8",
+      "range": {
+        "startLine": 300,
+        "startChar": 18,
+        "endLine": 300,
+        "endChar": 23
+      },
+      "revId": "5646ebfa0b51a9b3a06c6c9ba636ed3f46904626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
