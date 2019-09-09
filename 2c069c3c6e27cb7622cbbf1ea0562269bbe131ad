@@ -22,6 +22,23 @@
       "revId": "2c069c3c6e27cb7622cbbf1ea0562269bbe131ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c40c0b8a_0cf88132",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-09T21:38:34Z",
+      "side": 1,
+      "message": "No need to make any change now, but these tests are getting unmanageable/unmaintainable, one signal is that this test updated \u0027tags\u0027 in multiple places, however, they\u0027re all empty, which shouldn\u0027t affect the test results at all.\n\nPlease checkout https://engdoc.corp.google.com/eng/doc/devguide/coding/testing/unit-testing-best-practices.md?cl\u003dhead\u0026polyglot\u003dpython, in general, your tests or test fixtures should be designed in a way that you only need to do necessary setups.",
+      "revId": "2c069c3c6e27cb7622cbbf1ea0562269bbe131ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
