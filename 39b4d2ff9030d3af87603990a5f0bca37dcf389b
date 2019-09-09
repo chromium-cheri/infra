@@ -70,6 +70,30 @@
       "revId": "39b4d2ff9030d3af87603990a5f0bca37dcf389b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c874272d_c31b0bf2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-09T22:45:50Z",
+      "side": 1,
+      "message": "So, I made the change but I still don\u0027t get it. Why do we want the taskUrl to point to something if no task was created?",
+      "parentUuid": "ba609eab_96a4f7af",
+      "range": {
+        "startLine": 274,
+        "startChar": 3,
+        "endLine": 275,
+        "endChar": 44
+      },
+      "revId": "39b4d2ff9030d3af87603990a5f0bca37dcf389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
