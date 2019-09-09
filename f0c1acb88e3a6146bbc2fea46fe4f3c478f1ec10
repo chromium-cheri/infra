@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cd0cc37b_f967a067",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-09T21:43:28Z",
+      "side": 1,
+      "message": "Please also note that I\u0027m aware that the parameter list is now very long, and that\u0027s something I plan to fix later as well, at this moment, I\u0027d like to focus on simplifying the overall structure, once it\u0027s done, will simplify the syntaxs.",
+      "range": {
+        "startLine": 1063,
+        "startChar": 36,
+        "endLine": 1064,
+        "endChar": 71
+      },
+      "revId": "f0c1acb88e3a6146bbc2fea46fe4f3c478f1ec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa9e7449_fd09b5a9",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
