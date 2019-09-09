@@ -39,6 +39,24 @@
       "revId": "2c069c3c6e27cb7622cbbf1ea0562269bbe131ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c68b58c3_1acbc7b1",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-09T22:07:46Z",
+      "side": 1,
+      "message": "You are correct that these \"tags\" will not affect the behavior. I added them in this CL because this CL dealt with adding \"tags\" to the data model. However, they are not populated until an upcoming CL which is why they are all empty.",
+      "parentUuid": "c40c0b8a_0cf88132",
+      "revId": "2c069c3c6e27cb7622cbbf1ea0562269bbe131ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
