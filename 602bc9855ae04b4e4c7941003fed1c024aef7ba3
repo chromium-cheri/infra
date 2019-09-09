@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10fc41f8_2ab54630",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-09T16:47:53Z",
+      "side": 1,
+      "message": "please verify the changeURL \u0026 taskURL based on the deployment ID in DeployDutResponse.",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 273,
+        "endChar": 23
+      },
+      "revId": "602bc9855ae04b4e4c7941003fed1c024aef7ba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
