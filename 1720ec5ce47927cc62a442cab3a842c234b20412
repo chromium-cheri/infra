@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7f498bc_fa6e946c",
+        "filename": "appengine/findit/model/test/test_inventory_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-09T19:55:05Z",
+      "side": 1,
+      "message": "Haha yes \u003e,\u003c thanks :)",
+      "parentUuid": "0eeeed7b_af5754c9",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "1720ec5ce47927cc62a442cab3a842c234b20412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4742df15_acd46b4b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "1720ec5ce47927cc62a442cab3a842c234b20412",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a79b54_3a4523f1",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-09T19:55:05Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I do think that as the features we are adding are growing it would make sense to make this function more robust.\n\nChanged.",
+      "parentUuid": "4742df15_acd46b4b",
+      "range": {
+        "startLine": 255,
+        "startChar": 21,
+        "endLine": 257,
+        "endChar": 59
+      },
+      "revId": "1720ec5ce47927cc62a442cab3a842c234b20412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
