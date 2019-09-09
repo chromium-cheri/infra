@@ -22,6 +22,30 @@
       "revId": "39b4d2ff9030d3af87603990a5f0bca37dcf389b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ab551c_6ace13bc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-09T22:07:37Z",
+      "side": 1,
+      "message": "I\u0027m confused. I don\u0027t think there should be a taskID since no swarming task is created.\n\nWe check on line 259 that CreateTask is never called.",
+      "parentUuid": "07e9169e_5543bd19",
+      "range": {
+        "startLine": 274,
+        "startChar": 3,
+        "endLine": 275,
+        "endChar": 44
+      },
+      "revId": "39b4d2ff9030d3af87603990a5f0bca37dcf389b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
