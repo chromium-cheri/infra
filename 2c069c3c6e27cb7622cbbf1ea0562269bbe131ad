@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f377c187_f7d011ff",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-09T21:10:59Z",
+      "side": 1,
+      "message": "Or change the parameters above. Not a big deal though.",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 5
+      },
+      "revId": "2c069c3c6e27cb7622cbbf1ea0562269bbe131ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
