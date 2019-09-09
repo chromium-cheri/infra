@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa9e7449_fd09b5a9",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-09-09T21:30:08Z",
+      "side": 1,
+      "message": "I wonder if we should factor out this logic that decides which Entity to get into a separate function.\n\nas it is, this is hard to follow (line 1263 and 1216 are identical... if files do this, if not files do this, if files do this. If not a separate function maybe could this be an if else block?)",
+      "range": {
+        "startLine": 1215,
+        "startChar": 0,
+        "endLine": 1255,
+        "endChar": 28
+      },
+      "revId": "f0c1acb88e3a6146bbc2fea46fe4f3c478f1ec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
