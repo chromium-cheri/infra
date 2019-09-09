@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "1dee7510_f3f7a649",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-09-09T20:29:39Z",
+      "side": 1,
+      "message": "zero defaults shouldn\u0027t need to be specified? If you want a noop fn here, I think you have to supply a noop function.",
+      "range": {
+        "startLine": 91,
+        "startChar": 12,
+        "endLine": 91,
+        "endChar": 15
+      },
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cfc61058_51ea5c9f",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
         "patchSetId": 1
@@ -47,6 +70,52 @@
       "writtenOn": "2019-09-07T03:27:34Z",
       "side": 1,
       "message": "this func is inspired by bqlog https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/bqlog/bqlog.go?l\u003d624\n\nwhat this code truly lacks (vs bqlog) is tsmon monitoring",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d840c51f_a9a1401b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-09-09T20:29:39Z",
+      "side": 1,
+      "message": "fyi, ErrorFn will log the error for you, so maybe just\n\n  return errors.Annotate(err, \"sending to BigQuery\").Err()\n\n?",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 66
+      },
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880ee2e3_97419fa0",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-09-09T20:29:39Z",
+      "side": 1,
+      "message": "I assume all of these are non-nil? Like, if the 3rd row out of 10 fails, InsertErrors has len(1) not len(10)?",
+      "range": {
+        "startLine": 158,
+        "startChar": 37,
+        "endLine": 158,
+        "endChar": 49
+      },
       "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
