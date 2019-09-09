@@ -22,6 +22,30 @@
       "revId": "5646ebfa0b51a9b3a06c6c9ba636ed3f46904626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c6258d_49fb37b8",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-09-09T18:12:28Z",
+      "side": 1,
+      "message": "Oh nice! For some reason I thought I\u0027d looked for a method like this before and it didn\u0027t exist, but I must have been mis-remembering.",
+      "parentUuid": "625adc81_5a9b95a2",
+      "range": {
+        "startLine": 300,
+        "startChar": 18,
+        "endLine": 300,
+        "endChar": 23
+      },
+      "revId": "5646ebfa0b51a9b3a06c6c9ba636ed3f46904626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
