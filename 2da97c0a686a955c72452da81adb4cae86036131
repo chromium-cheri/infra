@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01057387_c541dc9d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-09T22:13:18Z",
+      "side": 1,
+      "message": "Should we include some kind of error so the exit status of the command can be non-zero when one of the subtasks fails?",
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e15fa08_48d4f450",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-09T22:13:18Z",
+      "side": 1,
+      "message": "Should if we return an error if `bl.Items \u003e\u003d 2` as well?",
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
