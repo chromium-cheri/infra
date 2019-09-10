@@ -34,6 +34,24 @@
       "revId": "da45af9809a6471e6bec52e40dcbcb28ecc3a0c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44310b34_1c1f9d29",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-10T22:47:13Z",
+      "side": 1,
+      "message": "I think it\u0027s fine as-is :-)",
+      "parentUuid": "c965b825_56f4699c",
+      "revId": "da45af9809a6471e6bec52e40dcbcb28ecc3a0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
