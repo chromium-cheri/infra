@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b70a70ea_d54561f5",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-09-10T03:08:31Z",
+      "side": 1,
+      "message": "this does not do what was intended.\n\nit returns true for bucket\u003d\u0027a\u0027 and builder\u003d\u0027a\u0027",
+      "revId": "d74b812ab2da4cafc49b71fecaa31b9c6df5d4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c856f804_4d8c5084",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-09-10T03:08:31Z",
+      "side": 1,
+      "message": "same problem here",
+      "range": {
+        "startLine": 796,
+        "startChar": 13,
+        "endLine": 797,
+        "endChar": 76
+      },
+      "revId": "d74b812ab2da4cafc49b71fecaa31b9c6df5d4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
