@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db9dbcaf_5390d6cf",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-10T22:15:44Z",
+      "side": 1,
+      "message": "I wonder if this could be rephrased, but I\u0027m not sure how best to rephrase it. I guess Comments is... a struct for the structured data that can be emitted by shellcheck in JSON form, and it has one field whose value is a sequence of warnings. (But maybe that\u0027s not any clearer than what\u0027s here already, so you can just ignore this.)\n\nActually it\u0027s kind of confusing that it\u0027s called comments and contains warnings, and there are no other type of comments besides warnings, so comments and warnings are kind of synonyms, as far as shellcheck is concerned?",
+      "revId": "da45af9809a6471e6bec52e40dcbcb28ecc3a0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
