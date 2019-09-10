@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "9b0de674_f32c11c0",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-10T02:52:13Z",
+      "side": 1,
+      "message": "10 QPS is for BQ Insert RPCs, each sending up to 100 BQ rows \u003d\u003e 1k rows/s.\n\nDropping data - done, incl. a test. Please, see code diff and LMK WDYT",
+      "parentUuid": "c65850ee_8e874f43",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dee7510_f3f7a649",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
         "patchSetId": 1
@@ -151,6 +169,24 @@
       "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabfb5af_63dd9832",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-10T02:52:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cfc61058_51ea5c9f",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
