@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "251578f2_1f7a3743",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-09-10T03:24:12Z",
+      "side": 1,
+      "message": "Thanks for pointing out this issue. Will send a fix later.",
+      "parentUuid": "b70a70ea_d54561f5",
+      "revId": "d74b812ab2da4cafc49b71fecaa31b9c6df5d4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c856f804_4d8c5084",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 7
