@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "37535688_57d409c6",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-09-10T22:47:48Z",
+      "side": 1,
+      "message": "I believe the purpose of this string is to show where the source code lives, that\u0027s why it uses the gitiles project name.",
+      "parentUuid": "8376d702_44ec01c8",
+      "revId": "e40d2191e544c769175b0202a640c4108632d21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce17e7a4_44a2d790",
         "filename": "appengine/findit/templates/coverage/summary_view.html",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2019-09-10T07:13:30Z",
       "side": 1,
       "message": "there is a quite a bit of copy pasta in these html files. It could be reduced by moving URL generation to Python",
+      "revId": "e40d2191e544c769175b0202a640c4108632d21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c9052fa_bd60549e",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-09-10T22:47:48Z",
+      "side": 1,
+      "message": "+1, and if for some reason URL generation does need to be done in the template it should be behind macros.",
+      "parentUuid": "ce17e7a4_44a2d790",
       "revId": "e40d2191e544c769175b0202a640c4108632d21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
