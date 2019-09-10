@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "c65850ee_8e874f43",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-10T01:38:17Z",
+      "side": 1,
+      "message": "10 QPS? That sounds too low.\n\n45 retries * 50 seconds would be a very severe problem. I\u0027d rather drop data when buffer is full (and set off some alarm bells to investigate). The data is for analytics purposes anyway. It\u0027s more important for qscheduler to stay responsive than to never drop a row.",
+      "parentUuid": "3d4cb621_b9aca140",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dee7510_f3f7a649",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
         "patchSetId": 1
