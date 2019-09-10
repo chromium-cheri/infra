@@ -16,6 +16,24 @@
       "revId": "da45af9809a6471e6bec52e40dcbcb28ecc3a0c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c965b825_56f4699c",
+        "filename": "go/src/infra/tricium/functions/shellcheck/runner/shellcheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2019-09-10T22:24:43Z",
+      "side": 1,
+      "message": "The old JSON looked like:\n[\n  { ... },\n  { ... }\n]\n\nThe new one looks like\n{\n  \"comments\": [\n    { ... },\n    { ... }\n  ]\n}\n\nSo all comments are currently the same thing we used to call warnings.  I think upstream wrapped the list in an object for easier future expansion.  I could also call it something like Result with a field for comments if you think that would be clearer.",
+      "parentUuid": "db9dbcaf_5390d6cf",
+      "revId": "da45af9809a6471e6bec52e40dcbcb28ecc3a0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
