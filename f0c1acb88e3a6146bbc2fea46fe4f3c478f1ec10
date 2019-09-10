@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5c316acb_ed2d3be8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-09-10T01:51:32Z",
+      "side": 1,
+      "message": "simplifies follow up work of unhard-coding",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "f0c1acb88e3a6146bbc2fea46fe4f3c478f1ec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd0cc37b_f967a067",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -22,6 +45,29 @@
       "revId": "f0c1acb88e3a6146bbc2fea46fe4f3c478f1ec10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "930f9e36_0f690e9d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-09-10T01:51:32Z",
+      "side": 1,
+      "message": "\\n for consistency\n\nby adding a comma after `\u003d\u003d builder`",
+      "range": {
+        "startLine": 1073,
+        "startChar": 42,
+        "endLine": 1073,
+        "endChar": 43
+      },
+      "revId": "f0c1acb88e3a6146bbc2fea46fe4f3c478f1ec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
