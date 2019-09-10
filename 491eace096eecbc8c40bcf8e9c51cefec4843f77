@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1decc1ea_16dea5df",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-10T00:58:39Z",
+      "side": 1,
+      "message": "rows/s is approximately bounded above by qscheduler qps (most queries produce no rows; some queries produce 1 row a small fraction of queries will produce multiple rows). \n\nHowever, there will be transients with many events (e.g. when a quota account\u0027s balance crosses some negative threshold, all its running tasks will be reprioritized, leading to potentially 100s of rows at once if that account is running many tasks).\n\nWe\u0027re current\u0027y serving ~10-50 QPS, though I expect we\u0027ll hit ~100-500\n\nI think a sustained rate of 1k rows/s would give adequte safety margin for now.",
+      "parentUuid": "fb244363_c6ebc3ab",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dee7510_f3f7a649",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
         "patchSetId": 1
@@ -181,6 +199,24 @@
       "writtenOn": "2019-09-07T03:27:34Z",
       "side": 1,
       "message": "Aviv, can this be meaningfully tested on -dev? ie will it emit BQ events?",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a33ec2d4_b8eae789",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-10T00:58:39Z",
+      "side": 1,
+      "message": "yes, it emits to its own bq table. https://pantheon.corp.google.com/bigquery?organizationId\u003d433637338589\u0026project\u003dqscheduler-swarming\u0026p\u003dqscheduler-swarming-dev\u0026d\u003dqs_events\u0026page\u003ddataset",
+      "parentUuid": "43087c75_5d9d6d65",
       "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
