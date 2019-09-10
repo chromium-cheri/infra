@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3d4cb621_b9aca140",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-10T01:31:47Z",
+      "side": 1,
+      "message": "changed to 10 QPS \u0026\u0026 max backlog at 100k items.\n\nNote, that if BQ API malfunctions (e.g gives 500s), it will stall qscheduler until 45 retries * 50 second are exhausted.\n\nI could lower max retries to make the stalling less severe at the cost of dropping data. Alternatively, I can also change dispatcher.Channel to just drop old data out right if the buffer of 100k is full.\nWhat\u0027s your call?",
+      "parentUuid": "1decc1ea_16dea5df",
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dee7510_f3f7a649",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
         "patchSetId": 1
@@ -141,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "616ba694_00d5674d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-10T01:31:47Z",
+      "side": 1,
+      "message": "ah, right! I saw this in logs while debugging. Done!",
+      "parentUuid": "d840c51f_a9a1401b",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 66
+      },
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "880ee2e3_97419fa0",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
         "patchSetId": 1
@@ -185,6 +227,30 @@
       "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a19ede1_01a1529f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/ram.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-10T01:31:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b359882_6f512f0a",
+      "range": {
+        "startLine": 158,
+        "startChar": 37,
+        "endLine": 158,
+        "endChar": 49
+      },
+      "revId": "491eace096eecbc8c40bcf8e9c51cefec4843f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
