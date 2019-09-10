@@ -102,7 +102,7 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 			bot3,
 		}
 		getDutName := func(bot *swarming.SwarmingRpcsBotInfo) string {
-			h, err := extractSingleValuedDimension(swarmingDimensionsMap(bot.Dimensions), clients.DutNameDimensionKey)
+			h, err := clients.ExtractSingleValuedDimension(clients.SwarmingDimensionsMap(bot.Dimensions), clients.DutNameDimensionKey)
 			if err != nil {
 				t.Fatalf("fail to extract dut_name for bot %s", bot1.BotId)
 			}
@@ -160,7 +160,7 @@ func TestPushLabstationsForRepair(t *testing.T) {
 			bot2,
 		}
 		getDutName := func(bot *swarming.SwarmingRpcsBotInfo) string {
-			h, err := extractSingleValuedDimension(swarmingDimensionsMap(bot.Dimensions), clients.DutNameDimensionKey)
+			h, err := clients.ExtractSingleValuedDimension(clients.SwarmingDimensionsMap(bot.Dimensions), clients.DutNameDimensionKey)
 			if err != nil {
 				t.Fatalf("fail to extract dut_name for bot %s", bot1.BotId)
 			}

@@ -449,7 +449,6 @@ func GetStateDimension(dims []*swarming.SwarmingRpcsStringListPair) fleet.DutSta
 }
 
 // ExtractSingleValuedDimension extracts one specified dimension from a dimension slice.
-// TODO(xixuan): remove duplicated extractSingleValueDimension in tracker.
 func ExtractSingleValuedDimension(dims strpair.Map, key string) (string, error) {
 	vs, ok := dims[key]
 	if !ok {
@@ -466,7 +465,6 @@ func ExtractSingleValuedDimension(dims strpair.Map, key string) (string, error) 
 }
 
 // SwarmingDimensionsMap converts swarming bot dimensions to a map.
-// TODO(xixuan): remove duplicated warmingDimensionsMap in tracker.
 func SwarmingDimensionsMap(sdims []*swarming.SwarmingRpcsStringListPair) strpair.Map {
 	dims := make(strpair.Map)
 	for _, sdim := range sdims {
