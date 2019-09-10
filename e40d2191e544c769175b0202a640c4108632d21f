@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd12558c_c67290e1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-09-10T07:13:30Z",
+      "side": 1,
+      "message": "here we parse our own url path. Normally this is done using the framework, not ourselves https://webapp2.readthedocs.io/en/latest/guide/routing.html",
+      "revId": "e40d2191e544c769175b0202a640c4108632d21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8376d702_44ec01c8",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-09-10T07:13:30Z",
+      "side": 1,
+      "message": "did this assume that luci project and gitiles project are same thing?",
+      "revId": "e40d2191e544c769175b0202a640c4108632d21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce17e7a4_44a2d790",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-09-10T07:13:30Z",
+      "side": 1,
+      "message": "there is a quite a bit of copy pasta in these html files. It could be reduced by moving URL generation to Python",
+      "revId": "e40d2191e544c769175b0202a640c4108632d21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
