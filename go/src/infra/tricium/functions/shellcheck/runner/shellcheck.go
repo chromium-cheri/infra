@@ -143,7 +143,6 @@ type Warning struct {
 	Level     string `json:"level"`
 	Code      int32  `json:"code"`
 	Message   string `json:"message"`
-	Fix       string `json:"fix"`
 }
 
 // Comments represents a dict containing a list of Warnings emitted by shellcheck.
