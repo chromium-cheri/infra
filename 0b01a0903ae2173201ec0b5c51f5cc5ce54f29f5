@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0706c7e6_6f61a036",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-10T22:34:04Z",
+      "side": 1,
+      "message": "Please check that MaxUnhealthyDuts is non-negative.",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20fba22_4d7e9968",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-10T22:34:04Z",
+      "side": 1,
+      "message": "Consider \"HealthyDutStates is the set of healthy DUT states.\"",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0fc1c6_a5c0d1a6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-10T22:34:04Z",
+      "side": 1,
+      "message": "Nit: can we rename this function and related functions in a separate CL?",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3412283_8336ffb2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-10T22:34:04Z",
+      "side": 1,
+      "message": "This return is not needed.",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0933a1a_0b975802",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-10T22:34:04Z",
+      "side": 1,
+      "message": "Naming the return values here is not necessary.",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48e3a3a_bda8850a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test/test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-10T22:34:04Z",
+      "side": 1,
+      "message": "Does this TODO have a bug number? The same TODO appears in a few places.",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
