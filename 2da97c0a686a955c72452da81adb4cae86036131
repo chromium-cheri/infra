@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "522424ee_1b7da7a0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286f5b7e_36a1ac4c",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff2acaad_178523a7",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2da97c0a686a955c72452da81adb4cae86036131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0755381_e0d97802",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2acaad_178523a7",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d9e5446c_4a51f0fe",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79ffef9_6aec3d14",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06b5b1fe_cd8d6c81",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ed0d4c25_4370baa5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b5b1fe_cd8d6c81",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01057387_c541dc9d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
@@ -105,6 +201,24 @@
       "writtenOn": "2019-09-09T22:13:18Z",
       "side": 1,
       "message": "Should we include some kind of error so the exit status of the command can be non-zero when one of the subtasks fails?",
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6caa958_8dbeba1d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "change it to return when there\u0027s at least one error.",
+      "parentUuid": "01057387_c541dc9d",
       "revId": "2da97c0a686a955c72452da81adb4cae86036131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "de85e204_e8b2e99f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e39bb1c_c1761c48",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7caa3be3_1763a6ea",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "f4c69a76_6a20a757",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7caa3be3_1763a6ea",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e25c7a88_cfeeddac",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
@@ -168,6 +330,30 @@
       "writtenOn": "2019-09-10T03:26:47Z",
       "side": 1,
       "message": "This operation seems risky overall -- we\u0027re likely to cancel a task that was not a lease task to begin with.\n\nInstead, lease tasks should be created with specific well-known tags. And here, you should search for tasks with those tags that are RUNNING/PENDING, and only kill those.",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 27
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7d2aca_7ed3229e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "modified.",
+      "parentUuid": "e25c7a88_cfeeddac",
       "range": {
         "startLine": 83,
         "startChar": 5,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "0d2202f4_06ff5191",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0892f14_8d937967",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 66
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e99b2ff_d7677541",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
@@ -223,6 +433,30 @@
       "revId": "2da97c0a686a955c72452da81adb4cae86036131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefdc4ab_9544a4e0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e99b2ff_d7677541",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "7b8e6fcb_636d84d9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ebf70a6_d253635e",
+      "range": {
+        "startLine": 96,
+        "startChar": 18,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d931169_7c32ab3d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
@@ -260,6 +518,30 @@
       "writtenOn": "2019-09-10T03:26:47Z",
       "side": 1,
       "message": "Doesn\u0027t this create a large log-spam about non-RUNNING tasks for each bot?",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78fb94f_cf293b33",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "7d931169_7c32ab3d",
       "range": {
         "startLine": 98,
         "startChar": 18,
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "4dbf3c46_aff35468",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ee1b297_d4fb64bd",
+      "range": {
+        "startLine": 72,
+        "startChar": 54,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e17a582_1a927155",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 2
@@ -306,6 +612,30 @@
       "writtenOn": "2019-09-10T03:26:47Z",
       "side": 1,
       "message": "- No magic constants please.\n- This function should not have an internal timeout.\n  - Other public functions in this same package do not have internal timeouts.\n  - The caller can set a timeout on the provided ctx, which this function should respect.\n  - layered hard-coded timeouts like this are a premature optimization that make debugging harder without providing much value.",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b3a364_a89bde52",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "If it\u0027s a problem, let\u0027s address it later as other public functions here all have this 60s timeout for RPC calls.",
+      "parentUuid": "6e17a582_1a927155",
       "range": {
         "startLine": 73,
         "startChar": 37,
@@ -341,6 +671,30 @@
     },
     {
       "key": {
+        "uuid": "5244ab46_8d5fde20",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "5d9b9674_fdfa70fc",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e15fa08_48d4f450",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 2
@@ -352,6 +706,24 @@
       "writtenOn": "2019-09-09T22:13:18Z",
       "side": 1,
       "message": "Should if we return an error if `bl.Items \u003e\u003d 2` as well?",
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba586f2_6972e253",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "removed this",
+      "parentUuid": "7e15fa08_48d4f450",
       "revId": "2da97c0a686a955c72452da81adb4cae86036131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -381,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "fcffc890_69cd8b51",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "6d734807_cc4721c7",
+      "range": {
+        "startLine": 85,
+        "startChar": 42,
+        "endLine": 85,
+        "endChar": 52
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60234a73_194ede42",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 2
@@ -392,6 +788,30 @@
       "writtenOn": "2019-09-10T03:26:47Z",
       "side": 1,
       "message": "What if there are more than one? You should error out then as well.\n\n  switch {\n    case len(bl.Items) \u003d\u003d 0:\n      return errors.Reason(...).Err()\n    case len(bl.Items) \u003e 1:\n      return errors.Reason(...).Err()\n    default:\n      // fallthrough\n  }",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 28
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c90355_53c24b0b",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "60234a73_194ede42",
       "range": {
         "startLine": 87,
         "startChar": 11,
@@ -450,6 +870,54 @@
     },
     {
       "key": {
+        "uuid": "7c696801_712c7aaa",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97c76b75_435d3c5c",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e797491_37b58ee3",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "b70ed12c_753dee4c",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62170cfc_48d1cfd6",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 2
@@ -473,6 +941,30 @@
     },
     {
       "key": {
+        "uuid": "ca7b1880_b1db9fb8",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62170cfc_48d1cfd6",
+      "range": {
+        "startLine": 97,
+        "startChar": 47,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1fe9de2_f760a4a9",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 2
@@ -493,6 +985,30 @@
       "revId": "2da97c0a686a955c72452da81adb4cae86036131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57737c00_b7276dd1",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-10T22:34:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1fe9de2_f760a4a9",
+      "range": {
+        "startLine": 100,
+        "startChar": 20,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
