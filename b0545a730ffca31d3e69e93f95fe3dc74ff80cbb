@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "37b50402_78307c22",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-11T17:31:26Z",
+      "side": 1,
+      "message": "Ack. In general, if it\u0027s public method, it\u0027s ok/recommended to make it general to consider future use cases because public methods are NOT expected to change. However, for private methods, it can be changed easily (that\u0027s why testing private methods/implementation details is bad), so from a readability point of view, it\u0027s still better to make it reflect what it does currently.",
+      "parentUuid": "e41d5d1d_76ffe8c6",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90bcef33_80c201ee",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -258,6 +282,30 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe32a7f_9553d796",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-11T17:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5032e869_6b4daf39",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -725,6 +773,30 @@
       "side": 1,
       "message": "Perhaps now that I have edited the documentation the purpose of this function and this test are more clearly conveyed.\n\nThere are more features that I hope to add to this function, this is \"V1\" in a sense.",
       "parentUuid": "288a22ec_dc4b3b20",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afee4cf7_fc9fe559",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-11T17:31:26Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters what we think here, imagine you\u0027re making a library or building a platform that is used by other people, in their eyes, public methods represent behaviors, private methods represent implementation details.\n\nPlease see http://go/unit-test-practices?polyglot\u003dpython#public-apis.",
+      "parentUuid": "29fce7a4_1fa149cf",
       "range": {
         "startLine": 44,
         "startChar": 38,
