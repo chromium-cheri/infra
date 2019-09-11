@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95108267_fc37b782",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T16:30:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccaa43d_41f1ecef",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 11
+      },
+      "revId": "f5915a365a8c6f8d9cefa0f67e794cadd21303e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1224c816_86f8d6c0",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f5915a365a8c6f8d9cefa0f67e794cadd21303e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16960101_163b08b9",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T16:30:35Z",
+      "side": 1,
+      "message": "Discussed offline. Current approach did not work because a flake is sometimes none. Fixed.",
+      "parentUuid": "1224c816_86f8d6c0",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 3
+      },
+      "revId": "f5915a365a8c6f8d9cefa0f67e794cadd21303e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
