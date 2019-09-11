@@ -17,6 +17,12 @@ dispatch:
   - url: "*/disabled-tests/detection/task/*"
     module: disabled-test-detection-backend
 
+  - url: "*/disabled-tests/detection/cron/*"
+    module: disabled-test-detection-backend
+
+  - url: "*/disabled-tests/detection/task/*"
+    module: disabled-test-detection-backend
+
   - url: "*/flake/detection/cron/*"
     module: flake-detection-backend
 
@@ -63,4 +69,8 @@ dispatch:
 
   # This is for the service on flakiness.
   - url: "*/p/chromium/flake*"
+    module: frontend
+
+  # Disabled test dashboard service.
+  - url: "*/p/chromium/disabled-tests"
     module: frontend
