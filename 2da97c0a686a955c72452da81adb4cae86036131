@@ -243,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "9bb4c05b_5917988d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:36:55Z",
+      "side": 1,
+      "message": "what\u0027s the  multi-error  comment?",
+      "parentUuid": "c9241aae_0ac50741",
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e39bb1c_c1761c48",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
