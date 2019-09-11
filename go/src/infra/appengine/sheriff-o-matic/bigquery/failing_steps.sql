@@ -17,8 +17,8 @@ WITH
       "$.mastername") AS mastername,
     ARRAY_AGG(b
     ORDER BY
-      # Latest, meaning sort by commit position if it exists, otherwise by the build number.
-      b.output.gitiles_commit.position DESC, number DESC
+      # Latest, meaning sort by commit position if it exists, otherwise by the build id or number.
+      b.output.gitiles_commit.position DESC, id, number DESC
     LIMIT
       1)[
   OFFSET
@@ -31,7 +31,23 @@ WITH
     1,
     2,
     3,
-    4 )
+    4),
+  recent_tests AS (
+  SELECT
+    tr.build_id,
+    tr.step_name,
+    tr.path,
+    tr.run
+  FROM
+    `test-results-hrd.events.test_results` tr
+  WHERE
+    # Add extra conditions to filter for actual unexpectedly failing tests.
+    tr.run.is_unexpected
+    # This is limited to 1 day of test results because this table is huge
+    # and will cost a lot of money to scan for longer periods of time.
+    # Increase this INTERVAL value only if it turns out that we need test
+    # results from futher than 1 day back in practice.
+    AND _PARTITIONTIME > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY) )
 SELECT
   project,
   bucket,
@@ -40,12 +56,31 @@ SELECT
   b.latest.id,
   JSON_EXTRACT_SCALAR(latest.input.properties,
     "$.mastername") AS mastername,
-  b.latest.output.gitiles_commit,
-  b.latest.input.gitiles_commit input_commit,
-  s.name step
+  s.name step,
+  ANY_VALUE(b.latest.output.gitiles_commit) output_commit,
+  ANY_VALUE(b.latest.input.gitiles_commit) input_commit,
+  STRING_AGG(tr.path, "\n"
+  ORDER BY
+    tr.path
+  LIMIT
+    10) AS test_names_trunc,
+  COUNT(tr.path) AS num_tests
 FROM
   latest_builds b,
   b.latest.steps s
+LEFT OUTER JOIN
+  recent_tests tr
+ON
+  SAFE_CAST(tr.build_id AS int64) = b.latest.id
+  AND tr.step_name = s.name
 WHERE
   b.latest.status = 'FAILURE'
   AND s.status = 'FAILURE'
+GROUP BY
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
