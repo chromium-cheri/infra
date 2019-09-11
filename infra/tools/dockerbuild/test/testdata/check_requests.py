@@ -17,10 +17,7 @@ TEST_CASES = [
     ('https://wrong.host.badssl.com', requests.exceptions.SSLError),
     ('https://self-signed.badssl.com', requests.exceptions.SSLError),
     ('https://untrusted-root.badssl.com', requests.exceptions.SSLError),
-
-    # 'requests' is known to accept revoked certificates.
-    # https://github.com/kennethreitz/requests/issues/3770
-    ('https://revoked.badssl.com', 200),
+    ('https://revoked.badssl.com', requests.exceptions.SSLError),
 ]
 
 
