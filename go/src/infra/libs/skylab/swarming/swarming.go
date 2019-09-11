@@ -55,30 +55,29 @@ func newSwarmingService(ctx context.Context, h *http.Client, server string) (*sw
 // retrying transient errors.
 func (c *Client) CreateTask(ctx context.Context, req *swarming_api.SwarmingRpcsNewTaskRequest) (*swarming_api.SwarmingRpcsTaskRequestMetadata, error) {
 	var resp *swarming_api.SwarmingRpcsTaskRequestMetadata
-	createTask := func() error {
+	createTask := func(ctx context.Context) error {
 		var err error
 		resp, err = c.SwarmingService.Tasks.New(req).Context(ctx).Do()
 		return err
 	}
 
-	if err := callWithRetries(ctx, createTask); err != nil {
+	if err := callWithRetries(ctx, createTask, time.Minute); err != nil {
 		return nil, err
 	}
 	return resp, nil
 }
 
-// GetResults gets results for the tasks with given IDs,
-// retrying transient errors.
+// GetResults gets results for the tasks with given IDs, retrying transient errors.
 func (c *Client) GetResults(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
 	results := make([]*swarming_api.SwarmingRpcsTaskResult, len(IDs))
 	for i, ID := range IDs {
 		var r *swarming_api.SwarmingRpcsTaskResult
-		getResult := func() error {
+		getResult := func(ctx context.Context) error {
 			var err error
 			r, err = c.SwarmingService.Task.Result(ID).Context(ctx).Do()
 			return err
 		}
-		if err := callWithRetries(ctx, getResult); err != nil {
+		if err := callWithRetries(ctx, getResult, time.Minute); err != nil {
 			return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for task %s", ID)).Err()
 		}
 		results[i] = r
@@ -90,12 +89,12 @@ func (c *Client) GetResults(ctx context.Context, IDs []string) ([]*swarming_api.
 // retrying transient errors.
 func (c *Client) GetResultsForTags(ctx context.Context, tags []string) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
 	var results *swarming_api.SwarmingRpcsTaskList
-	getResults := func() error {
+	getResults := func(ctx context.Context) error {
 		var err error
 		results, err = c.SwarmingService.Tasks.List().Tags(tags...).Context(ctx).Do()
 		return err
 	}
-	if err := callWithRetries(ctx, getResults); err != nil {
+	if err := callWithRetries(ctx, getResults, time.Minute); err != nil {
 		return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for tags %s", tags)).Err()
 	}
 
@@ -108,12 +107,12 @@ func (c *Client) GetRequests(ctx context.Context, IDs []string) ([]*swarming_api
 	requests := make([]*swarming_api.SwarmingRpcsTaskRequest, len(IDs))
 	for i, ID := range IDs {
 		var request *swarming_api.SwarmingRpcsTaskRequest
-		getRequest := func() error {
+		getRequest := func(ctx context.Context) error {
 			var err error
 			request, err = c.SwarmingService.Task.Request(ID).Context(ctx).Do()
 			return err
 		}
-		if err := callWithRetries(ctx, getRequest); err != nil {
+		if err := callWithRetries(ctx, getRequest, time.Minute); err != nil {
 			return nil, errors.Annotate(err, fmt.Sprintf("rerun task %s", ID)).Err()
 		}
 		requests[i] = request
@@ -125,12 +124,12 @@ func (c *Client) GetRequests(ctx context.Context, IDs []string) ([]*swarming_api
 // retrying transient errors.
 func (c *Client) GetTaskState(ctx context.Context, ID string) (*swarming_api.SwarmingRpcsTaskStates, error) {
 	var result *swarming_api.SwarmingRpcsTaskStates
-	getState := func() error {
+	getState := func(ctx context.Context) error {
 		var err error
 		result, err = c.SwarmingService.Tasks.GetStates().TaskId(ID).Context(ctx).Do()
 		return err
 	}
-	if err := callWithRetries(ctx, getState); err != nil {
+	if err := callWithRetries(ctx, getState, time.Minute); err != nil {
 		return nil, errors.Annotate(err, fmt.Sprintf("get task state for task ID %s", ID)).Err()
 	}
 	return result, nil
@@ -142,12 +141,12 @@ func (c *Client) GetTaskOutputs(ctx context.Context, IDs []string) ([]*swarming_
 	results := make([]*swarming_api.SwarmingRpcsTaskOutput, len(IDs))
 	for i, ID := range IDs {
 		var result *swarming_api.SwarmingRpcsTaskOutput
-		getResult := func() error {
+		getResult := func(ctx context.Context) error {
 			var err error
 			result, err = c.SwarmingService.Task.Stdout(ID).Context(ctx).Do()
 			return err
 		}
-		if err := callWithRetries(ctx, getResult); err != nil {
+		if err := callWithRetries(ctx, getResult, time.Minute); err != nil {
 			return nil, errors.Annotate(err, fmt.Sprintf("get swarming stdout for task %s", ID)).Err()
 		}
 		results[i] = result
@@ -200,11 +199,41 @@ func errIsTransient(err error) bool {
 
 // callWithRetries calls the given function, retrying transient swarming
 // errors, with swarming-appropriate backoff and delay.
-func callWithRetries(ctx context.Context, f func() error) error {
-	taggedFunc := func() error {
-		return tagErrIfTransient(f())
+//
+// If any call takes more than tryTimeout to return (either with success
+// or error) then its context will be cancelled and the call will be retried.
+func callWithRetries(ctx context.Context, f func(ctx context.Context) error, tryTimeout time.Duration) error {
+
+	tryWithTransientRetires := func(ctx context.Context) error {
+		taggedFunc := func() error {
+			return tagErrIfTransient(f(ctx))
+		}
+		return retry.Retry(ctx, transient.Only(retryParams), taggedFunc, nil)
 	}
-	return retry.Retry(ctx, transient.Only(retryParams), taggedFunc, nil)
+
+	for {
+		innerCtx, cancel := context.WithTimeout(ctx, tryTimeout)
+		err := tryWithTransientRetires(innerCtx)
+		cancel()
+
+		if err == nil {
+			return nil
+		}
+
+		if ctx.Err() != nil {
+			// Parent context expired, leading to inner context failure.
+			// Return inner error.
+			return err
+		}
+
+		if errors.Contains(err, context.DeadlineExceeded) {
+			// Parent context is still alive, inner context hit a deadline;
+			// try again.
+			continue
+		}
+
+		return err
+	}
 }
 
 // TaskURL returns a URL to inspect a task with the given ID.
