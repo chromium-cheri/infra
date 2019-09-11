@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93d45805_7c3da71e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "nit: s/Fail/Failed/",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711ab8bd_23b015db",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "Use errors.MultiError, so you don\u0027t drop any errors on the floor.\n\n  errs :\u003d make(errors.MultiError)\n  ...\n  errs \u003d append(errs, err)\n  ...\n  if errs.First() !\u003d nil {\n    return errs\n  }",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6adb621_07e84df5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "nit: s/kill/killed/",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 35
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452742a7_72bdc46b",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "naming: This name reflects how the return value is used (i.e, the context this CL adds a call to this function). Instead, name the function to reflect what it does. This encourages reuse. How about GetActiveLeaseTasksForHost()",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab49e3a_92c95f97",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "This for loop is repeated here and on line 94. Please extract into a helper function.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7354d9e2_5e4bb6cd",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure you can reuse call once Do() is called. It ought to be OK, but worth checking...",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d5d54a3_c305929b",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "nit: If you rename this function as suggested, this can just say \"active\"",
+      "range": {
+        "startLine": 108,
+        "startChar": 52,
+        "endLine": 108,
+        "endChar": 67
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

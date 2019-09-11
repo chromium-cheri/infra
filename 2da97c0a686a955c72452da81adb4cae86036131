@@ -648,6 +648,30 @@
     },
     {
       "key": {
+        "uuid": "d8b40bce_3dfdfac3",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-11T05:30:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67b3a364_a89bde52",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d9b9674_fdfa70fc",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 2
