@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9963e75_da218d71",
+        "filename": "appengine/findit/handlers/completed_build_pubsub_ingestor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-09-11T21:02:40Z",
+      "side": 1,
+      "message": "Should this be raise? the caller doesn\u0027t seem to do anything with the return value of this function",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "42fcc71e7bde1aff8b991d02a3f0a37a5b7e7e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
