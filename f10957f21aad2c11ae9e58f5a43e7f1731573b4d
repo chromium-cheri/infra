@@ -22,6 +22,30 @@
       "revId": "f10957f21aad2c11ae9e58f5a43e7f1731573b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026fe7a1_c81e2cdd",
+        "filename": ".gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-11T21:43:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "721f8d7c_a5b73465",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "f10957f21aad2c11ae9e58f5a43e7f1731573b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
