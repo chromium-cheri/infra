@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aef39ef5_712d3d86",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-show-columns-dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-09-11T00:51:29Z",
+      "side": 1,
+      "message": "Please add \u0027Stable-Full\u0027\neg: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1001308",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "49a0bb81c24442a7ded33a14308a72c66200669e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
