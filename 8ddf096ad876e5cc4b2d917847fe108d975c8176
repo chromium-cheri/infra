@@ -22,6 +22,53 @@
       "revId": "8ddf096ad876e5cc4b2d917847fe108d975c8176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "090e7973_a4b9c1b2",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-09-11T01:53:07Z",
+      "side": 1,
+      "message": "I don\u0027t think so. You can just pass nil, then.",
+      "parentUuid": "5f267b20_e04d82f6",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "8ddf096ad876e5cc4b2d917847fe108d975c8176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a166377d_b29fefdf",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-09-11T01:53:07Z",
+      "side": 1,
+      "message": "nit; could this be sc.Command.",
+      "range": {
+        "startLine": 80,
+        "startChar": 30,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "8ddf096ad876e5cc4b2d917847fe108d975c8176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
