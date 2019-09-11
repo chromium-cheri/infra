@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80a1eff7_2adb68de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-11T00:33:12Z",
+      "side": 1,
+      "message": "nit (grammar): \"DUT id %s doesn\u0027t match any hostname\". Capitalization of `id/ID` can be whatever though.",
+      "revId": "7c39d36f9596f3167c7b8eb0f91bec1828c1daa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b2e493_98d1aada",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-11T00:33:12Z",
+      "side": 1,
+      "message": "Why are some of the tests 100 minutes for timeout and others 100 seconds?",
+      "revId": "7c39d36f9596f3167c7b8eb0f91bec1828c1daa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aff3fdf_3e5d4e8b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-11T00:33:12Z",
+      "side": 1,
+      "message": "check that this err is nil.",
+      "revId": "7c39d36f9596f3167c7b8eb0f91bec1828c1daa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
