@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "529629cd_e624ee79",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-11T17:05:20Z",
+      "side": 1,
+      "message": "Duplicates?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "a435dab5896fe1ca864ecf35b2d6ba66ab99f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c8d1ff_72d59942",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-11T17:05:20Z",
+      "side": 1,
+      "message": "luci_project, normal_step_name, normal_test_name are calculated properties already, aren\u0027t they?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 16
+      },
+      "revId": "a435dab5896fe1ca864ecf35b2d6ba66ab99f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cf0a729_1f3e87a9",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-11T17:05:20Z",
+      "side": 1,
+      "message": "If page_size is the default value, this parameter should be omitted. \n\n\u0027page_size\u0027: (page_size if page_size !\u003d disabled_test_detection_utils.DEFAULT_PAGE_SIZE else \u0027\u0027)",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "a435dab5896fe1ca864ecf35b2d6ba66ab99f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
