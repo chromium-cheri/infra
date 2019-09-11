@@ -261,6 +261,24 @@
     },
     {
       "key": {
+        "uuid": "9b8b9a28_33279707",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T23:00:47Z",
+      "side": 1,
+      "message": "oops, just saw that... I\u0027m a little blind today..",
+      "parentUuid": "9bb4c05b_5917988d",
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e39bb1c_c1761c48",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
