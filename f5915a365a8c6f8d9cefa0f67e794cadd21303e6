@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ccaa43d_41f1ecef",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-11T02:09:17Z",
+      "side": 1,
+      "message": "File a bug and add a todo about looking for comments posted by bugdroid in the past 7 days?",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 11
+      },
+      "revId": "f5915a365a8c6f8d9cefa0f67e794cadd21303e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1224c816_86f8d6c0",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-11T02:09:17Z",
+      "side": 1,
+      "message": "To make sure your solution work, you\u0027ll need to derive luci_test_keys by unique_flake_keys (not flakes).",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 3
+      },
+      "revId": "f5915a365a8c6f8d9cefa0f67e794cadd21303e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
