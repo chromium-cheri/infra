@@ -225,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "c9241aae_0ac50741",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-11T20:14:39Z",
+      "side": 1,
+      "message": "Done. Prathmesh\u0027s multi-error comment is more current.",
+      "parentUuid": "b6caa958_8dbeba1d",
+      "revId": "2da97c0a686a955c72452da81adb4cae86036131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e39bb1c_c1761c48",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 2
