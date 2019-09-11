@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7e363d55_4f619d44",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0706c7e6_6f61a036",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92e44e36_c735f658",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 11
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "ffabf9e9_9fc1a2b1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e44e36_c735f658",
+      "range": {
+        "startLine": 469,
+        "startChar": 35,
+        "endLine": 469,
+        "endChar": 55
+      },
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b20fba22_4d7e9968",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 11
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "de868448_788bb77c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b20fba22_4d7e9968",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de0fc1c6_a5c0d1a6",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
         "patchSetId": 11
@@ -70,6 +130,24 @@
       "writtenOn": "2019-09-10T22:34:04Z",
       "side": 1,
       "message": "Nit: can we rename this function and related functions in a separate CL?",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da863c9_de57a61b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "is it necessary? The context for my using a new function is:\n\nThis cron job is already removed, it won\u0027t break anything.\nBut ensureCriticalPoolsHealthy is still called by `skylab ensure-pool-healthy`. So I want a new func to first serve the cron job, then migrate skylakb tool to use it, then delete the old ones.",
+      "parentUuid": "de0fc1c6_a5c0d1a6",
       "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "b5a64f53_81c2ff18",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4204fe6_e52f175e",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3412283_8336ffb2",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
         "patchSetId": 11
@@ -110,6 +212,24 @@
       "writtenOn": "2019-09-10T22:34:04Z",
       "side": 1,
       "message": "This return is not needed.",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ef8add_a9d632ac",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "I still want to explicitly return these. The only reason to include these 2 variable names in #39 is the defer function wants \"err\".",
+      "parentUuid": "e3412283_8336ffb2",
       "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -130,6 +250,24 @@
       "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96843fae_2ef91b0d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0933a1a_0b975802",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "5737d6b1_f51b9622",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb48428_4a114236",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d48e3a3a_bda8850a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test/test.go",
         "patchSetId": 11
@@ -167,6 +329,24 @@
       "writtenOn": "2019-09-10T22:34:04Z",
       "side": 1,
       "message": "Does this TODO have a bug number? The same TODO appears in a few places.",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f87c626_68e1eec7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test/test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T21:51:35Z",
+      "side": 1,
+      "message": "hmm, no as I feel it\u0027s too temporary. you should already see the CLs to remove these massive TODO :)",
+      "parentUuid": "d48e3a3a_bda8850a",
       "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
