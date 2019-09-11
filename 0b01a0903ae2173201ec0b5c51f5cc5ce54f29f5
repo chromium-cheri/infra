@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "92e44e36_c735f658",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-11T16:26:02Z",
+      "side": 1,
+      "message": "swarmingDimensionsMap",
+      "range": {
+        "startLine": 469,
+        "startChar": 35,
+        "endLine": 469,
+        "endChar": 55
+      },
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b20fba22_4d7e9968",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 11
@@ -53,6 +76,29 @@
     },
     {
       "key": {
+        "uuid": "e4204fe6_e52f175e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-11T16:26:02Z",
+      "side": 1,
+      "message": "name",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3412283_8336ffb2",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
         "patchSetId": 11
@@ -81,6 +127,29 @@
       "writtenOn": "2019-09-10T22:34:04Z",
       "side": 1,
       "message": "Naming the return values here is not necessary.",
+      "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb48428_4a114236",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-11T16:26:02Z",
+      "side": 1,
+      "message": "were",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 32
+      },
       "revId": "0b01a0903ae2173201ec0b5c51f5cc5ce54f29f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
