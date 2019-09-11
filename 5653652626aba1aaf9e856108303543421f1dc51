@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f07d335a_afb0420a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-11T16:30:34Z",
+      "side": 1,
+      "message": "a little confusing on name since this is a util library and not tied to the client impl.",
+      "range": {
+        "startLine": 296,
+        "startChar": 9,
+        "endLine": 296,
+        "endChar": 16
+      },
+      "revId": "5653652626aba1aaf9e856108303543421f1dc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
