@@ -22,6 +22,30 @@
       "revId": "5653652626aba1aaf9e856108303543421f1dc51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60adcace_ba717be2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-11T22:33:52Z",
+      "side": 1,
+      "message": "Move this function to swarming utils.",
+      "parentUuid": "f07d335a_afb0420a",
+      "range": {
+        "startLine": 296,
+        "startChar": 9,
+        "endLine": 296,
+        "endChar": 16
+      },
+      "revId": "5653652626aba1aaf9e856108303543421f1dc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
