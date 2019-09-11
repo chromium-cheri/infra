@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39eddd6d_7f144c5c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-file-bug.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-09-11T19:59:20Z",
+      "side": 1,
+      "message": "where did you get this list? Does it cover monorail projects for trees besides Fuchsia?",
+      "revId": "17076a9cd7ae71ee3499bfdd04de9da85bb3c1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
