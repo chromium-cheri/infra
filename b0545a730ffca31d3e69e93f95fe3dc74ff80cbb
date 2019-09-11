@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7cfc28da_84d929a0",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1c092e_caa5b866",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4388c872_0e1e69ae",
         "filename": "appengine/findit/frontend_main.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fb9f7d92_91fe1e7e",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4388c872_0e1e69ae",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 46
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22849c9c_604973ae",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-06T18:12:16Z",
       "side": 1,
       "message": "Why do we need this normalization?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d744609_0a32266f",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "For when we display it. It takes something like \u0027os:mac10-11\u0027 and turns it into \u0027os:Mac\u0027.\nI believe this was a request with crbug.com/986898 \n\nI could have misinterpret what we wanted.",
+      "parentUuid": "22849c9c_604973ae",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e41d5d1d_76ffe8c6",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "In the future, this function should be used to analyze and summarize the disabled test variants. For example, For Test 1, variants A, B, C are disabled this mean that they are disabled on all platforms. So instead of displaying\n- Variant A\n- Variant B\n- Variant C\n\nWe just display (for example)\n- Globally Disabled\n\nHowever, that logic is still a WIP and for the meantime it just to \"consolidate\" the platforms. By which we mean instead of listing:\n- os:mac 13-10\n- os:mac 10-11\nWe just list\n- os:mac",
+      "parentUuid": "67c9f1a5_02397575",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90bcef33_80c201ee",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-09-06T17:18:13Z",
       "side": 1,
       "message": "I think this method can use more comments, what does consolidate mean? And why do we need it?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5032e869_6b4daf39",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "I think that \"summarize\" is a better word for the meaning I am trying to convey (as explained in the above comment). I have changed the documentation accordingly. Let me know if more documentation should be added.",
+      "parentUuid": "90bcef33_80c201ee",
       "range": {
         "startLine": 28,
         "startChar": 5,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "18b6ee46_63e01476",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91b60b46_c0ce8762",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53140446_72ff1690",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6a1d0b37_9edbc4ca",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done in CL/1790091",
+      "parentUuid": "53140446_72ff1690",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 65
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "858e9044_38bae585",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -177,6 +345,24 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f978d159_95ff73e9",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "I think I will do it in another change, just to keep this one rolling.",
+      "parentUuid": "858e9044_38bae585",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +386,30 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c39e4106_628fc764",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "We don\u0027t. Removed.",
+      "parentUuid": "8eaf7152_2f1e24ea",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -250,6 +460,30 @@
     },
     {
       "key": {
+        "uuid": "7e0f4509_946b0444",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "You are right that there are problems with the cursor because many entities have the same update time. Perhaps I have sorted alphabetically by test name for now.",
+      "parentUuid": "3cc61240_0fd119f6",
+      "range": {
+        "startLine": 38,
+        "startChar": 10,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa6ed6ed_4970c0a4",
         "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
         "patchSetId": 2
@@ -285,6 +519,24 @@
     },
     {
       "key": {
+        "uuid": "c46985f7_a6bcb0a4",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Perhaps we can think of doing this in another CL.",
+      "parentUuid": "cc64f3cd_961dba91",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cf96600_f404a149",
         "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
         "patchSetId": 2
@@ -305,6 +557,30 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b316537f_c786cad0",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf96600_f404a149",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 10
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -348,6 +624,24 @@
     },
     {
       "key": {
+        "uuid": "ab456746_6ba9ee65",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Still working on a plan. Once it is figured out, the logic for that should also go under \"AnalyzeDisabledVariants\"",
+      "parentUuid": "442a9883_ea17e8ce",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a1b6e8_d9083efe",
         "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
         "patchSetId": 2
@@ -383,6 +677,30 @@
       "side": 1,
       "message": "I think this test is necessary, and also it\u0027s testing behavior.\n\nThere are many different cases for input_test_variants, so it\u0027ll be much easier to list possible cases and examine the output here, rather than below.",
       "parentUuid": "c3a1b6e8_d9083efe",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29fce7a4_1fa149cf",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Perhaps now that I have edited the documentation the purpose of this function and this test are more clearly conveyed.\n\nThere are more features that I hope to add to this function, this is \"V1\" in a sense.",
+      "parentUuid": "288a22ec_dc4b3b20",
       "range": {
         "startLine": 44,
         "startChar": 38,
@@ -435,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "acbdd275_aa7d5ad4",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f899bc50_5b46a3ee",
+      "range": {
+        "startLine": 501,
+        "startChar": 2,
+        "endLine": 501,
+        "endChar": 30
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "300abed5_939efaff",
         "filename": "appengine/findit/templates/disabled_test/detection/display_test_disablement.html",
         "patchSetId": 2
@@ -449,6 +791,24 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c732619f_345d5ae3",
+        "filename": "appengine/findit/templates/disabled_test/detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "I have now registered it, but the log in button is still not showing up. I will do more investigation and upload a solution either in a following patchset or in a following CL.",
+      "parentUuid": "300abed5_939efaff",
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -475,6 +835,30 @@
     },
     {
       "key": {
+        "uuid": "b9df1e7d_e81cb248",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f3d3a3_e4a9bb2a",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b69958d_23008051",
         "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
         "patchSetId": 2
@@ -495,6 +879,30 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af60996_404323c1",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Discussed offline. Fixed.",
+      "parentUuid": "2b69958d_23008051",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 130
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -521,6 +929,30 @@
     },
     {
       "key": {
+        "uuid": "b4e40725_6d7be9d9",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d48c652_3b56e643",
+      "range": {
+        "startLine": 142,
+        "startChar": 9,
+        "endLine": 144,
+        "endChar": 11
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f12f0247_935dfd09",
         "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
         "patchSetId": 2
@@ -541,6 +973,30 @@
       "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0c9edb_40a08d00",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display_test_disablement.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-11T15:51:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12f0247_935dfd09",
+      "range": {
+        "startLine": 149,
+        "startChar": 31,
+        "endLine": 149,
+        "endChar": 33
+      },
+      "revId": "b0545a730ffca31d3e69e93f95fe3dc74ff80cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
