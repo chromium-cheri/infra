@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14dd4569_bc840066",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-11T16:37:43Z",
+      "side": 1,
+      "message": "There is a way to express suggested fixes in Tricium: The Suggestions field of Comment: https://cs.chromium.org/chromium/infra/go/src/infra/tricium/api/v1/data.proto?l\u003d174. Example usage: https://cs.chromium.org/chromium/infra/go/src/infra/tricium/functions/spellchecker/spellchecker.go?l\u003d308\n\nThe only problem is that it\u0027s not currently surfaced in PolyGerrit -- the robot comment feature of in PolyGerrit is still incomplete. At some point in the future, suggestions should be shown (crbug.com/894543). So you could potentially add a note here that could potentially be parsed and added, and this may be helpful sometime in the future :-)",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "93d9bc4637f9cd8822c87d3fa94b961d72439ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
