@@ -53,7 +53,9 @@ type testRun struct {
 	attempts   []*attempt
 }
 
-func (t *testRun) RequestArgs(params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (request.Args, error) {
+const displayNameKey = "label"
+
+func (t *testRun) RequestArgs(ctx context.Context, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (request.Args, error) {
 	isClient, err := t.isClientTest()
 	if err != nil {
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
@@ -70,8 +72,8 @@ func (t *testRun) RequestArgs(params *test_platform.Request_Params, workerConfig
 	}
 
 	kv := getKeyvals(params, parentTaskID)
-	t.addKeyvalsForDisplayName(kv)
 	t.updateWithInvocationKeyvals(kv)
+	kv[displayNameKey] = t.getDisplayName(ctx, kv, params)
 
 	cmd := &worker.Command{
 		TaskName:        t.invocation.Test.Name,
@@ -101,14 +103,39 @@ func (t *testRun) RequestArgs(params *test_platform.Request_Params, workerConfig
 	return args, nil
 }
 
-func (t *testRun) addKeyvalsForDisplayName(kv map[string]string) {
-	const displayNameKey = "label"
-	switch {
-	case t.invocation.DisplayName != "":
-		kv[displayNameKey] = t.invocation.DisplayName
-	default:
-		kv[displayNameKey] = t.invocation.GetTest().GetName()
+const (
+	suiteKey         = "suite"
+	defaultSuiteName = "cros_test_platform"
+)
+
+func (t *testRun) getDisplayName(ctx context.Context, kv map[string]string, params *test_platform.Request_Params) string {
+	if t.invocation.DisplayName != "" {
+		return t.invocation.DisplayName
 	}
+
+	name := t.invocation.GetTest().GetName()
+
+	builds, err := common.ExtractBuilds(params.SoftwareDependencies)
+	// Not a critical error.
+	if err != nil {
+		logging.Warningf(ctx,
+			"get display name: failed to get build due to error %s\n Defaulting to test name: %s",
+			err.Error(), name)
+		return name
+	}
+
+	build := builds.ChromeOS
+	if build == "" {
+		logging.Warningf(ctx, "get display name: build missing. Defaulting to test name: %s", name)
+		return name
+	}
+
+	suite := kv[suiteKey]
+	if suite == "" {
+		suite = defaultSuiteName
+	}
+
+	return build + "/" + suite + "/" + name
 }
 
 func (t *testRun) updateWithInvocationKeyvals(kv map[string]string) {
@@ -216,7 +243,7 @@ func (r *TaskSet) launchAll(ctx context.Context, swarming swarming.Client) error
 }
 
 func (r *TaskSet) launchSingle(ctx context.Context, swarming swarming.Client, tr *testRun) error {
-	args, err := tr.RequestArgs(r.params, r.workerConfig, r.parentTaskID)
+	args, err := tr.RequestArgs(ctx, r.params, r.workerConfig, r.parentTaskID)
 	if err != nil {
 		return errors.Annotate(err, "launch test named %s", tr.invocation.Test.Name).Err()
 	}
