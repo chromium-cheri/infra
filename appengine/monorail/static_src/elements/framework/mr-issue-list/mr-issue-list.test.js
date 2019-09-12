@@ -193,6 +193,61 @@ describe('mr-issue-list', () => {
     assert.equal(labels[1].textContent.trim(), 'one-label');
   });
 
+  it('issues sorted into groups when groups defined', async () => {
+    element.issues = [
+      {ownerRef: {displayName: 'test@example.com'}},
+      {ownerRef: {displayName: 'test@example.com'}},
+      {ownerRef: {displayName: 'other.user@example.com'}},
+      {},
+    ];
+
+    element.columns = ['Owner'];
+    element.groups = ['Owner'];
+
+    await element.updateComplete;
+
+    const owners = element.shadowRoot.querySelectorAll('.col-owner');
+    assert.equal(owners.length, 4);
+
+    const groupHeaders = element.shadowRoot.querySelectorAll(
+        '.group-header');
+    assert.equal(groupHeaders.length, 3);
+
+    assert.include(groupHeaders[0].textContent, 'Owner=test@example.com');
+    assert.include(groupHeaders[1].textContent,
+        'Owner=other.user@example.com');
+    assert.include(groupHeaders[2].textContent, '-has:Owner');
+  });
+
+  it('toggling group hides members', async () => {
+    element.issues = [
+      {ownerRef: {displayName: 'group1@example.com'}},
+      {ownerRef: {displayName: 'group2@example.com'}},
+    ];
+
+    element.columns = ['Owner'];
+    element.groups = ['Owner'];
+
+    await element.updateComplete;
+
+    const issueRows = element.shadowRoot.querySelectorAll('.list-row');
+    assert.equal(issueRows.length, 2);
+
+    assert.isFalse(issueRows[0].hidden);
+    assert.isFalse(issueRows[1].hidden);
+
+    const groupHeaders = element.shadowRoot.querySelectorAll(
+        '.group-header');
+    assert.equal(groupHeaders.length, 2);
+
+    // Toggle first group hidden.
+    groupHeaders[0].click();
+    await element.updateComplete;
+
+    assert.isTrue(issueRows[0].hidden);
+    assert.isFalse(issueRows[1].hidden);
+  });
+
   it('reloadColspec navigates to page with new colspec', () => {
     element.columns = ['ID', 'Summary'];
     element.queryParams = {};
@@ -249,6 +304,16 @@ describe('mr-issue-list', () => {
 
     sinon.assert.calledWith(element._page,
         '/p/chromium/issues/list?sort=-owner%20-summary');
+  });
+
+  it('addGroupBy updates groupby URL param', async () => {
+    element.groups = ['Owner', 'Status'];
+    element.queryParams = {groupby: 'Owner Status'};
+
+    element.addGroupBy('Priority');
+
+    sinon.assert.calledWith(element._page,
+        '/p/chromium/issues/list?groupby=Priority%20Owner%20Status');
   });
 
   it('addColumn adds a column', () => {
