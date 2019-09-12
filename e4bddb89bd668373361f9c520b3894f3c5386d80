@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb5e8733_3f0f25f6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-12T19:37:36Z",
+      "side": 1,
+      "message": "I\u0027d like a function to encapsulate this hack alone.\nI think something like this is better:\n\n  func (t *testRun) addKeyvalsForDisplayName(ctx, kv, params) {\n    if t.invocation.DisplayName !\u003d \"\" {\n      kv[displayName] \u003d t.invocation.DisplayName\n    } else {\n      kv[displayName] \u003d constructDisplayNameFromRequestParams(kv, params)\n    } \n  }\n\n  // ...\n  // This is hack to satisfy tko/parse\u0027s insistence on parsing the display\n  // name keyval to obtain semantic information about the request.\n  // TODO(crbug.com/XXXX): Drop this once result reporting is updated to\n  // stop its dirty parsing of the display name.\n  func constructDisplayNameFromRequestParams(kv, params) {\n    ... // this is not a method.\n  }",
+      "revId": "e4bddb89bd668373361f9c520b3894f3c5386d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c052d595_3abbd7b0",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-12T19:37:36Z",
+      "side": 1,
+      "message": "Drop this comment. It doesn\u0027t add value.",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "e4bddb89bd668373361f9c520b3894f3c5386d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3777063a_96d4f0af",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-12T19:37:36Z",
+      "side": 1,
+      "message": "Capitalize. Log line should be full sentences.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "e4bddb89bd668373361f9c520b3894f3c5386d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
