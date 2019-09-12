@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0bc69c79_62f5b4b3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T20:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32a6fb4_20e5b2d3",
+      "revId": "3efa88174fdf35de596947adde042e735dbf9802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3f9f1ff_97c7f47b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-11T21:37:23Z",
       "side": 1,
       "message": "I think we expect this to be called at most once. Is there a reason to use `AnyTimes` rather than `MinTimes` and `MaxTimes`?",
+      "revId": "3efa88174fdf35de596947adde042e735dbf9802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8810a04f_0347ec26",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T20:10:23Z",
+      "side": 1,
+      "message": "I think it\u0027s just because the author wants to verify the output of a refresh-bots run, not the times of this call.",
+      "parentUuid": "b3f9f1ff_97c7f47b",
       "revId": "3efa88174fdf35de596947adde042e735dbf9802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
