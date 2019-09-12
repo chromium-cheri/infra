@@ -9,6 +9,7 @@ import {fieldTypes, extractTypeForIssue,
   fieldValuesToMap} from 'shared/issue-fields.js';
 import {removePrefix, objectToMap} from 'shared/helpers.js';
 import {issueRefToString} from 'shared/converters.js';
+import {fromShortlink} from 'shared/federated.js';
 import {createReducer, createRequestReducer,
   createKeyedRequestReducer} from './redux-helpers.js';
 import * as project from './project.js';
@@ -67,6 +68,10 @@ const FETCH_COMMENT_REFERENCES_FAILURE = 'FETCH_COMMENT_REFERENCES_FAILURE';
 const FETCH_REFERENCED_USERS_START = 'FETCH_REFERENCED_USERS_START';
 const FETCH_REFERENCED_USERS_SUCCESS = 'FETCH_REFERENCED_USERS_SUCCESS';
 const FETCH_REFERENCED_USERS_FAILURE = 'FETCH_REFERENCED_USERS_FAILURE';
+
+const FETCH_FEDERATED_REFERENCES_START = 'FETCH_FEDERATED_REFERENCES_START';
+const FETCH_FEDERATED_REFERENCES_SUCCESS = 'FETCH_FEDERATED_REFERENCES_SUCCESS';
+const FETCH_FEDERATED_REFERENCES_FAILURE = 'FETCH_FEDERATED_REFERENCES_FAILURE';
 
 const FETCH_RELATED_ISSUES_START = 'FETCH_RELATED_ISSUES_START';
 const FETCH_RELATED_ISSUES_SUCCESS = 'FETCH_RELATED_ISSUES_SUCCESS';
@@ -252,6 +257,10 @@ const requestsReducer = combineReducers({
       FETCH_REFERENCED_USERS_START,
       FETCH_REFERENCED_USERS_SUCCESS,
       FETCH_REFERENCED_USERS_FAILURE),
+  fetchFederatedReferences: createRequestReducer(
+      FETCH_FEDERATED_REFERENCES_START,
+      FETCH_FEDERATED_REFERENCES_SUCCESS,
+      FETCH_FEDERATED_REFERENCES_FAILURE),
   fetchIsStarred: createRequestReducer(
       FETCH_IS_STARRED_START, FETCH_IS_STARRED_SUCCESS,
       FETCH_IS_STARRED_FAILURE),
@@ -600,6 +609,119 @@ export const fetchReferencedUsers = (issue) => async (dispatch) => {
   }
 };
 
+export const fetchFederatedReferences = (issue) => async (dispatch) => {
+  // TODO(CL): test this mf
+  if (!issue) return;
+
+  console.log('debug: returning early in fetchFederatedReferences')
+  return
+
+  dispatch({type: FETCH_FEDERATED_REFERENCES_START});
+
+  console.log(FETCH_FEDERATED_REFERENCES_START)
+
+  // Concat all potential fedrefs together, convert from shortlink to classes,
+  // then fire off a request to fetch the status of each.
+  const fedRefs = []
+    .concat(issue.danglingBlockingRefs)
+    .concat(issue.danglingBlockedOnRefs)
+    .concat([issue.mergedIntoIssueRef])
+    .filter((ref) => ref && ref.extIdentifier);
+
+  const fedRefPromises = fedRefs
+    .map((ref) => fromShortlink(ref.extIdentifier))
+    .map(async (fedRef) => {
+      const isOpen = await fedRef.isOpen();
+      // TODO(CL): Handle API failure
+      return [fedRef.shortlink, isOpen];
+    });
+
+  console.log('fedRefPromises', fedRefPromises)
+
+  const doubles = await Promise.all(fedRefPromises);
+
+  console.log('doubles', doubles)
+  const shortlinkToStatus = new Map(doubles);
+  console.log('shortlinkToStatus', shortlinkToStatus)
+
+  // TODO(CL): apply statuses to refs
+  // this.issue.statusRef.meansOpen = false
+  if (issue.danglingBlockingRefs) {
+    issue.danglingBlockingRefs = issue.danglingBlockingRefs.map((ref) => {
+      if (!ref || !ref.extIdentifier) {
+        return ref;
+      }
+      if (!shortlinkToStatus.has(ref.extIdentifier)) {
+        return ref;
+      }
+      // TODO(CL): Break out into separate fn in order to apply twice
+      // TODO(CL): Switch if statements
+      ref.statusRef = {meansOpen: shortlinkToStatus.get(ref.extIdentifier)};
+      return ref;
+    });
+  }
+
+  if (issue.danglingBlockedOnRefs) {
+    issue.danglingBlockedOnRefs = issue.danglingBlockedOnRefs.map((ref) => {
+      if (!ref || !ref.extIdentifier) {
+        return ref;
+      }
+      if (!shortlinkToStatus.has(ref.extIdentifier)) {
+        return ref;
+      }
+      // TODO(CL): Switch if statements
+      ref.statusRef = {meansOpen: shortlinkToStatus.get(ref.extIdentifier)};
+      return ref;
+    });
+  }
+
+  // TODO(CL): mergedinto
+  /*
+  fedRefs.forEach((fedRef) => {
+    if (!shortlinkToStatus.has(fedRef.shortlink)) {
+      return;
+    }
+    fedRefs.statusRef = {meansOpen: shortlinkToStatus.get(fedRef.shortlink)};
+  });
+  */
+
+  console.log('yeet', issue)
+
+  // TODO: CURRENTLY trying to figure out how to reflect this in the UI...
+
+  // TODO(CL): Dispatch success or failure events
+  dispatch({type: FETCH_FEDERATED_REFERENCES_SUCCESS, issue});
+};
+
+const fetchFederatedReferenceStatuses = async (issue) => {
+  console.log('fetchFederatedReferenceStatuses')
+
+  // Concat all potential fedrefs together, convert from shortlink to classes,
+  // then fire off a request to fetch the status of each.
+  const fedRefs = []
+    .concat(issue.danglingBlockingRefs)
+    .concat(issue.danglingBlockedOnRefs)
+    .concat([issue.mergedIntoIssueRef])
+    .filter((ref) => ref && ref.extIdentifier);
+
+  const fedRefPromises = fedRefs
+    .map((ref) => fromShortlink(ref.extIdentifier))
+    .map(async (fedRef) => {
+      const isOpen = await fedRef.isOpen();
+      // TODO(CL): Handle API failure
+      return [fedRef.shortlink, isOpen];
+    });
+
+  console.log('fedRefPromises', fedRefPromises)
+
+  const doubles = await Promise.all(fedRefPromises);
+
+  console.log('doubles', doubles)
+  const shortlinkToStatus = new Map(doubles);
+  console.log('shortlinkToStatus', shortlinkToStatus)
+  return shortlinkToStatus;
+};
+
 // TODO(zhangtiff): Figure out if we can reduce request/response sizes by
 // diffing issues to fetch against issues we already know about to avoid
 // fetching duplicate info.
@@ -617,10 +739,17 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
     issueRefs: refsToFetch,
   };
   try {
-    const resp = await prpcClient.call(
-        'monorail.Issues', 'ListReferencedIssues', message);
+    const [resp, fedRefStatuses] = await Promise.all([
+      prpcClient.call('monorail.Issues', 'ListReferencedIssues', message),
+      fetchFederatedReferenceStatuses(issue),
+    ]);
+
+    // TODO: not sure if we should call this inline here...
+    // TODO: Speed this up by initiating the call above and only waiting here?
+    //const fedRefStatuses = await ;
 
     const relatedIssues = {};
+    console.log('resp', resp)
 
     const openIssues = resp.openRefs || [];
     const closedIssues = resp.closedRefs || [];
@@ -632,6 +761,16 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
       issue.statusRef.meansOpen = false;
       relatedIssues[issueRefToString(issue)] = issue;
     });
+
+    // TODO: is this okay here?
+    fedRefStatuses.forEach((isOpen, shortlink) => {
+      relatedIssues[shortlink] = {
+        extIdentifier: shortlink,
+        statusRef: {meansOpen: isOpen},
+      };
+    });
+    console.log('relatedIssues', relatedIssues)
+
     dispatch({
       type: FETCH_RELATED_ISSUES_SUCCESS,
       relatedIssues: relatedIssues,
@@ -667,6 +806,7 @@ export const fetch = (message) => async (dispatch) => {
       dispatch(fetchRelatedIssues(issue));
       dispatch(fetchHotlists(message.issueRef));
       dispatch(fetchReferencedUsers(issue));
+      dispatch(fetchFederatedReferences(issue));
       dispatch(user.fetchProjects([issue.reporterRef]));
     }
   } catch (error) {
