@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb11b4be_58f338e1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T22:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93d45805_7c3da71e",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711ab8bd_23b015db",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af95492a_1780c040",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T22:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711ab8bd_23b015db",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ecbad140_792718be",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/release-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T22:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6adb621_07e84df5",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 35
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "452742a7_72bdc46b",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-11T05:30:24Z",
       "side": 1,
       "message": "naming: This name reflects how the return value is used (i.e, the context this CL adds a call to this function). Instead, name the function to reflect what it does. This encourages reuse. How about GetActiveLeaseTasksForHost()",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc43196_ac5f289b",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T22:06:44Z",
+      "side": 1,
+      "message": "nice! done",
+      "parentUuid": "452742a7_72bdc46b",
       "range": {
         "startLine": 72,
         "startChar": 17,
@@ -114,6 +210,30 @@
       "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c1816d_efc60a7c",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T22:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab49e3a_92c95f97",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -160,6 +280,30 @@
       "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d05a66_f20d0ea7",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-12T22:06:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d5d54a3_c305929b",
+      "range": {
+        "startLine": 108,
+        "startChar": 52,
+        "endLine": 108,
+        "endChar": 67
+      },
+      "revId": "a086d508632c0f9b4f6747ffabb1b808dfd25521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
