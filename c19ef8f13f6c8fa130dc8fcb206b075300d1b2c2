@@ -22,6 +22,30 @@
       "revId": "c19ef8f13f6c8fa130dc8fcb206b075300d1b2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a03957f_c26efa4f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-12T20:20:09Z",
+      "side": 1,
+      "message": "added a TODO",
+      "parentUuid": "2eb04add_00904a73",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "c19ef8f13f6c8fa130dc8fcb206b075300d1b2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
