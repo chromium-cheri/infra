@@ -103,6 +103,8 @@ SELECT
   s.builder AS Builder,
   s.mastername AS MasterName,
   s.step AS StepName,
+  s.test_names_trunc as TestNamesTrunc,
+  s.num_tests as NumTests,
   # TODO: rename these ranges and add a diagram to explain what they mean.
   t.latest.id AS BuildIdBegin,
   s.id AS BuildIdEnd,
