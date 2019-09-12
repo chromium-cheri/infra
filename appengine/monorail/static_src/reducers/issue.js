@@ -9,6 +9,7 @@ import {fieldTypes, extractTypeForIssue,
   fieldValuesToMap} from 'shared/issue-fields.js';
 import {removePrefix, objectToMap} from 'shared/helpers.js';
 import {issueRefToString} from 'shared/converters.js';
+import {fromShortlink} from 'shared/federated.js';
 import {createReducer, createRequestReducer,
   createKeyedRequestReducer} from './redux-helpers.js';
 import * as project from './project.js';
@@ -600,6 +601,29 @@ export const fetchReferencedUsers = (issue) => async (dispatch) => {
   }
 };
 
+// TODO(CL): Test this
+const fetchFederatedReferenceStatuses = async (issue) => {
+  // Concat all potential fedrefs together, convert from shortlink to classes,
+  // then fire off a request to fetch the status of each.
+  const fedRefs = []
+    .concat(issue.danglingBlockingRefs)
+    .concat(issue.danglingBlockedOnRefs)
+    .concat([issue.mergedIntoIssueRef])
+    .filter((ref) => ref && ref.extIdentifier);
+
+  const fedRefPromises = fedRefs
+    .map((ref) => fromShortlink(ref.extIdentifier))
+    .map(async (fedRef) => {
+      const isOpen = await fedRef.isOpen();
+      // TODO(CL): Handle API failure
+      return [fedRef.shortlink, isOpen];
+    });
+
+  const doubles = await Promise.all(fedRefPromises);
+  const shortlinkToStatus = new Map(doubles);
+  return shortlinkToStatus;
+};
+
 // TODO(zhangtiff): Figure out if we can reduce request/response sizes by
 // diffing issues to fetch against issues we already know about to avoid
 // fetching duplicate info.
@@ -617,8 +641,11 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
     issueRefs: refsToFetch,
   };
   try {
-    const resp = await prpcClient.call(
-        'monorail.Issues', 'ListReferencedIssues', message);
+    // CL QUESTION: Is this okay?
+    const [resp, fedRefStatuses] = await Promise.all([
+      prpcClient.call('monorail.Issues', 'ListReferencedIssues', message),
+      fetchFederatedReferenceStatuses(issue),
+    ]);
 
     const relatedIssues = {};
 
@@ -632,6 +659,16 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
       issue.statusRef.meansOpen = false;
       relatedIssues[issueRefToString(issue)] = issue;
     });
+
+    // CL QUESTION: is this okay here?
+    // TODO(CL): Add tests
+    fedRefStatuses.forEach((isOpen, shortlink) => {
+      relatedIssues[shortlink] = {
+        extIdentifier: shortlink,
+        statusRef: {meansOpen: isOpen},
+      };
+    });
+
     dispatch({
       type: FETCH_RELATED_ISSUES_SUCCESS,
       relatedIssues: relatedIssues,

@@ -10,6 +10,11 @@ import loadGapi from './gapi-loader';
 
 const GOOGLE_ISSUE_TRACKER_REGEX = /^b\/\d+$/;
 
+// TODO(CL): Prefix b/ name
+const ISSUE_TRACKER_QA_API_ROOT = 'https://test-issuetracker.corp.googleapis.com';
+const DISCOVERY_PATH = '/$discovery/rest';
+const ISSUE_TRACKER_API_VERSION = 'v1';
+
 // Returns if shortlink is valid for any federated tracker.
 export function isShortlinkValid(shortlink) {
   return FEDERATED_TRACKERS.some((TrackerClass) => {
@@ -72,8 +77,8 @@ class FederatedIssue {
     throw new Error('Not implemented.');
   }
 
-  // fetchIssueData must return a Promise that resolves an issue object.
-  async fetchIssueData() {
+  // isOpen returns a Promise that resolves either true or false.
+  async isOpen() {
     throw new Error('Not implemented.');
   }
 }
@@ -96,10 +101,65 @@ export class GoogleIssueTrackerIssue extends FederatedIssue {
     return `https://issuetracker.google.com/issues/${this.issueID}`;
   }
 
-  async fetchIssueData() {
-    await loadGapi();
-    // TODO(crbug.com/monorail/5856): Implement fetching Buganizer issues.
+  async isOpen() {
+    console.log('isOpen(): called, awaiting loadGapi')
+    const userProfile = await loadGapi();
+    console.log('isOpen(): loadGapi returned, profile:', userProfile)
+
+    if (!userProfile) {
+      console.log('isOpen(): no profile, failing open')
+      return true;
+    }
+
+    // DEBUGGING DEBUGGING
+    const res = await loadGoogleIssueTrackerIssue(this.issueID);
+    console.log('isOpen(): response', res);
+    if (!res || !res.result) {
+      // Failing open.
+      return true;
+    }
+
+    // Open issues will not have a `resolvedTime`.
+    return !Boolean(res.result.resolvedTime)
   }
+}
+
+// TODO(CL): Integrate into a UI button. Or expose as global first.
+// TODO(CL): Test logged in/loged out cases...
+window.__doGapiAuth = function () {
+  const auth = gapi.auth2.getAuthInstance();
+  if (!auth) {
+    return;
+  }
+
+  const isSignedIn = auth.currentUser.get().isSignedIn();
+  if (!isSignedIn) {
+    auth.signIn();
+
+    console.log('NEW auth state', auth.currentUser.get().isSignedIn())
+  }
+};
+
+// TODO(CL): Move this...
+window.loadGoogleIssueTrackerIssue = function (bugID) {
+  return new Promise(function(resolve, reject) {
+    console.log('attempting to load issue...', bugID)
+
+    const url = ISSUE_TRACKER_QA_API_ROOT + DISCOVERY_PATH;
+    const version = ISSUE_TRACKER_API_VERSION;
+
+    gapi.client.load(url, version, () => {
+      console.log('gapi client loaded')
+      const request = gapi.client.corp_issuetracker.issues.get({
+        'issueId': bugID,
+      });
+      request.execute((response) => {
+        console.log('got response:', response)
+
+        resolve(response);
+      });
+    });
+  });
 }
 
 
