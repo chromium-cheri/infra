@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abe4c468_aad6c78b",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1327553
+      },
+      "writtenOn": "2019-09-12T17:32:15Z",
+      "side": 1,
+      "message": "The text here seems wrong. \"two\" \u003d\u003e \"four\"",
+      "revId": "127ad59d37ea8180f64909f6e87997d739846762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
