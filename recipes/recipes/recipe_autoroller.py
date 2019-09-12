@@ -125,6 +125,12 @@ def GenTests(api):
   )
 
   yield (
+      test('trivial_custom_tbr_dryrun') +
+      api.recipe_autoroller.roll_data(
+          'build', trivial_commit=False, trivial_dryrun=True)
+  )
+
+  yield (
       test('repo_disabled') +
       api.recipe_autoroller.roll_data(
         'build', disable_reason='I am a water buffalo.')
