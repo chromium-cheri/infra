@@ -22,6 +22,30 @@
       "revId": "64a3feca5b53a6f01e471c96dd69ae6b2e83dc20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4cd2b08_d2e60136",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-12T21:03:07Z",
+      "side": 1,
+      "message": "I just reverted it to how it was before my change. Perhaps, you should ask the author of the original CL (crrev.com/c/1762571) what their motivation was. ;)",
+      "parentUuid": "7b91a468_6d5bad95",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "64a3feca5b53a6f01e471c96dd69ae6b2e83dc20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
