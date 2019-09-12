@@ -13,13 +13,14 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
                       'meep@example.com')
 
   def _autoroll_recipe_options(self, tbr_emails, extra_reviewers,
-                               disable_reason, trivial_commit,
+                               disable_reason, trivial_commit, trivial_dryrun,
                                nontrivial_dryrun):
     return {
       'disable_reason': disable_reason,
       'trivial': {
         'tbr_emails': list(tbr_emails),
         'automatic_commit': trivial_commit,
+        'dry_run': trivial_dryrun,
       },
       'nontrivial': {
         'extra_reviewer_emails': list(extra_reviewers),
@@ -29,7 +30,7 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
 
   def roll_data(self, project, success=True, trivial=True, empty=False,
                 tbr_emails=_TBR_EMAILS, extra_reviewers=_EXTRA_REVIEWERS,
-                disable_reason='', trivial_commit=True, nontrivial_dryrun=True,
+                disable_reason='', trivial_commit=True, trivial_dryrun=False, nontrivial_dryrun=True,
                 include_autoroll_options=True):
     """Returns mock roll and recipes.cfg data for |project|."""
     if empty:
@@ -46,7 +47,7 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
     if include_autoroll_options:
       spec['autoroll_recipe_options'] = self._autoroll_recipe_options(
         tbr_emails, extra_reviewers, disable_reason, trivial_commit,
-        nontrivial_dryrun)
+        trivial_dryrun, nontrivial_dryrun)
 
     ret += self.override_step_data(
       '%s.read recipes.cfg' % project, self.m.json.output(spec))
@@ -104,7 +105,8 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
 
   def recipe_cfg(self, project, tbr_emails=_TBR_EMAILS,
                  extra_reviewers=_EXTRA_REVIEWERS, disable_reason='',
-                 trivial_commit=True, nontrivial_dryrun=True):
+                 trivial_commit=True, trivial_dryrun=False,
+                 nontrivial_dryrun=True):
     """Returns mock recipes.cfg data (only) for |project|.
 
     This is used for tests which abort between the 'read recipes.cfg' step and
@@ -118,6 +120,6 @@ class RecipeAutorollerTestApi(recipe_test_api.RecipeTestApi):
       self.m.json.output({
         'autoroll_recipe_options': self._autoroll_recipe_options(
           tbr_emails, extra_reviewers, disable_reason, trivial_commit,
-          nontrivial_dryrun),
+          trivial_dryrun, nontrivial_dryrun),
       })
     )
