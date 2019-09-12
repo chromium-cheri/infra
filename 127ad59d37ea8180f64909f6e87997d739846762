@@ -16,6 +16,24 @@
       "revId": "127ad59d37ea8180f64909f6e87997d739846762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20b9140e_347623f5",
+        "filename": "go/src/infra/tricium/functions/shellcheck/main_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2019-09-12T23:31:46Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right.  The description was obviously already outdated, so I\u0027ll fix it to something generic next time I touch this.",
+      "parentUuid": "abe4c468_aad6c78b",
+      "revId": "127ad59d37ea8180f64909f6e87997d739846762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
