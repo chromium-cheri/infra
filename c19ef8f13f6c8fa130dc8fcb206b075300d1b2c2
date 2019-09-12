@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2eb04add_00904a73",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-12T20:11:37Z",
+      "side": 1,
+      "message": "don\u0027t you want to make this configurable s.t. you don\u0027t need deployment, perhaps as TODO?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "c19ef8f13f6c8fa130dc8fcb206b075300d1b2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
