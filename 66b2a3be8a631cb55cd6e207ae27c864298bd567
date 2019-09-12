@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "185b42b6_c6dea0a3",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-09-12T19:47:37Z",
+      "side": 1,
+      "message": "Will this return None if the request is for a v2 analysis? That\u0027s what it looks like from where this is called.\n\nCould you clarify this?",
+      "revId": "66b2a3be8a631cb55cd6e207ae27c864298bd567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
