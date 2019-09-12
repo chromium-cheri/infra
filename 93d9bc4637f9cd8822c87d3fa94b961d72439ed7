@@ -22,6 +22,30 @@
       "revId": "93d9bc4637f9cd8822c87d3fa94b961d72439ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccde3717_c1d97c49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2019-09-12T17:02:08Z",
+      "side": 1,
+      "message": "Thanks, I added a TODO to generate Suggestions from the Fix field.",
+      "parentUuid": "14dd4569_bc840066",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "93d9bc4637f9cd8822c87d3fa94b961d72439ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
