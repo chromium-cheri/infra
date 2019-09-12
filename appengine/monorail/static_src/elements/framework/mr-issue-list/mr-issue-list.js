@@ -24,6 +24,12 @@ const COLUMN_DISPLAY_NAMES = {
   'summary': 'Summary + Labels',
 };
 
+/**
+ * Really high cardinality attributes like ID and Summary are unlikely to be
+ * useful if grouped, so it's better to just hide the option.
+ */
+const UNGROUPABLE_COLUMNS = new Set(['id', 'summary']);
+
 export class MrIssueList extends connectStore(LitElement) {
   static get styles() {
     return css`
@@ -74,11 +80,23 @@ export class MrIssueList extends connectStore(LitElement) {
         border-top: none;
         transform: rotate(-45deg);
       }
-      td {
+      td, th.group-header {
         padding: 4px 8px;
         text-overflow: ellipsis;
         border-bottom: var(--chops-normal-border);
         cursor: pointer;
+        font-weight: normal;
+      }
+      .group-header-content {
+        height: 100%;
+        width: 100%;
+        align-items: center;
+        display: flex;
+      }
+      th.group-header i.material-icons {
+        font-size: var(--chops-icon-font-size);
+        color: var(--chops-primary-icon-color);
+        margin-right: 4px;
       }
       td.ignore-navigation {
         cursor: default;
@@ -88,6 +106,7 @@ export class MrIssueList extends connectStore(LitElement) {
         white-space: nowrap;
         text-align: left;
         z-index: 10;
+        border-bottom: var(--chops-normal-border);
       }
       th.first-column {
         padding: 3px 8px;
@@ -140,6 +159,13 @@ export class MrIssueList extends connectStore(LitElement) {
 
   render() {
     const selectAllChecked = this._selectedIssues.some(Boolean);
+
+    // Keep track of all the groups that we've seen so far to create
+    // group headers as needed.
+    const visitedGroups = new Set();
+
+    const {issues} = this;
+
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <tbody>
@@ -163,10 +189,11 @@ export class MrIssueList extends connectStore(LitElement) {
               title="Show columns"
               menuAlignment="right"
               .columns=${this.columns}
+              .queryParams=${this.queryParams}
             ></mr-show-columns-dropdown>
           </th>
         </tr>
-        ${this.issues.map((issue, i) => this._renderRow(issue, i))}
+        ${issues.map((issue, i) => this._renderRow(visitedGroups, issue, i))}
       </tbody>
     `;
   }
@@ -190,7 +217,7 @@ export class MrIssueList extends connectStore(LitElement) {
   }
 
   _headerActions(column, i) {
-    return [
+    const actions = [
       {
         text: 'Sort up',
         handler: () => this.updateSortSpec(column),
@@ -204,17 +231,72 @@ export class MrIssueList extends connectStore(LitElement) {
         text: 'Hide column',
         handler: () => this.removeColumn(i),
       },
-      // TODO(zhangtiff): Add "Group rows" feature.
     ];
+    if (!UNGROUPABLE_COLUMNS.has(column.toLowerCase())) {
+      actions.push({
+        text: 'Group rows',
+        handler: () => this.addGroupBy(column),
+      });
+    }
+    return actions;
   }
 
-  _renderRow(issue, i) {
+  _renderGroupHeader(visitedGroups, groupName) {
+    if (!this.groups.length) return '';
+
+    const groupKey = groupName.toLowerCase();
+
+    const isHidden = this._hiddenGroups.has(groupKey);
+
+    if (visitedGroups.has(groupKey)) return '';
+
+    visitedGroups.add(groupKey);
+
+    return html`
+      <tr>
+        <th
+          class="group-header"
+          colspan="${this.columns.length + 2}"
+          @click=${() => this._toggleGroup(groupKey)}
+          aria-expanded=${(!isHidden).toString()}
+        >
+          <div class="group-header-content">
+            <i
+              class="material-icons"
+              title=${isHidden ? 'Show' : 'Hide'}
+            >${isHidden ? 'add' : 'remove'}</i>
+            ${groupName}
+          </div>
+        </th>
+      </tr>
+    `;
+  }
+
+  _toggleGroup(groupKey) {
+    if (this._hiddenGroups.has(groupKey)) {
+      this._hiddenGroups.delete(groupKey);
+    } else {
+      this._hiddenGroups.add(groupKey);
+    }
+
+    // Lit-element's default hasChanged check does not notice when Sets mutate.
+    this.requestUpdate('_hiddenGroups');
+  }
+
+  _renderRow(visitedGroups, issue, i) {
     const draggable = this.rerankEnabled && this.rerankEnabled(issue);
     const rowSelected = this._selectedIssues[i];
+
+    const groupName = this._groupNameForIssue(issue);
+    const groupKey = groupName.toLowerCase();
+    const isHidden = this._hiddenGroups.has(groupKey);
+
     return html`
+      ${this._renderGroupHeader(visitedGroups, groupName)}
       <tr
         class="row-${i} list-row ${i === this.srcIndex ? 'dragged' : ''}"
         ?selected=${rowSelected}
+        ?hidden=${isHidden}
         draggable=${draggable}
         data-index=${i}
         @dragstart=${this._dragstart}
@@ -229,7 +311,10 @@ export class MrIssueList extends connectStore(LitElement) {
         <td class="first-column ignore-navigation">
           <div class="edit-widget-container">
             ${draggable ? html`
-              <i class="material-icons draggable">drag_indicator</i>
+              <i
+                class="material-icons draggable"
+                title="Drag issue"
+              >drag_indicator</i>
             ` : ''}
             ${this.selectionEnabled ? html`
               <input
@@ -288,12 +373,36 @@ export class MrIssueList extends connectStore(LitElement) {
     return values.join(', ');
   }
 
+  _groupNameForIssue(issue) {
+    const groups = this.groups;
+
+    const keyPieces = [];
+
+    groups.forEach((group) => {
+      const values = stringValuesForIssueField(issue, group, this.projectName,
+          this._fieldDefMap, this._labelPrefixSet);
+      if (!values.length) {
+        keyPieces.push(`-has:${group}`);
+      } else {
+        values.forEach((v) => {
+          keyPieces.push(`${group}=${v}`);
+        });
+      }
+    });
+
+    return keyPieces.join(' ');
+  }
+
   static get properties() {
     return {
       /**
        * Array of columns to display.
        */
       columns: {type: Array},
+      /**
+       * Array of columns that are used as groups for issues.
+       */
+      groups: {type: Array},
       /**
        * List of issues to display.
        */
@@ -320,6 +429,10 @@ export class MrIssueList extends connectStore(LitElement) {
        */
       queryParams: {type: Object},
       /**
+       * Set of group keys that are currently hidden.
+       */
+      _hiddenGroups: {type: Object},
+      /**
        * Array of all selected issues. Each value is either true or false
        * depending on whether the issue at that index is selected.
        */
@@ -344,9 +457,11 @@ export class MrIssueList extends connectStore(LitElement) {
     this.role = 'table';
 
     this.columns = ['ID', 'Summary'];
+    this.groups = [];
 
     this._boundRunNavigationHotKeys = this._runNavigationHotKeys.bind(this);
 
+    this._hiddenGroups = new Set();
 
     this._fieldDefMap = new Map();
     this._labelPrefixSet = new Set();
@@ -386,6 +501,10 @@ export class MrIssueList extends connectStore(LitElement) {
       // to work in the case when the issue list changes. ie: for example if
       // issues are auto-updated to reflect the latest issues matching a query.
       this._selectedIssues = Array(this.issues.length).fill(false);
+
+      // Clear group toggle state when the list of issues changes to prevent an
+      // ever-growing Set size.
+      this._hiddenGroups = new Set();
     }
     super.update(changedProperties);
   }
@@ -423,6 +542,19 @@ export class MrIssueList extends connectStore(LitElement) {
     newSpec.unshift(`${descending ? '-' : ''}${column}`);
 
     this._updateQueryParams({sort: newSpec.join(' ')}, ['start']);
+  }
+
+  /**
+   * Updates the groupby URL parameter to include a new column to group.
+   *
+   * @param {String} column name of the column to be grouped.
+   */
+  addGroupBy(column) {
+    const groups = [...this.groups];
+
+    groups.unshift(column);
+
+    this._updateQueryParams({groupby: groups.join(' ')}, ['start']);
   }
 
   /**
