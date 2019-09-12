@@ -25,11 +25,11 @@ const (
 
 	// PromoteThreshold is the account balance at which the scheduler will consider
 	// promoting jobs.
-	PromoteThreshold = 5.0
+	PromoteThreshold = 600.0
 
 	// DemoteThreshold is the account balance at which the scheduler will consider
 	// demoting jobs.
-	DemoteThreshold = -5.0
+	DemoteThreshold = -600.0
 )
 
 // AccountConfig represents a single account's config. It is the native struct
