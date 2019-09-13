@@ -961,24 +961,68 @@ class ServeCodeCoverageData(BaseHandler):
 
   def _ServePerCLCoverageData(self):
     """Serves per-cl coverage data.
-
+    TODO: update.
     The consumer is assumed to be the code coverage Gerrit plugin, so the format
     of the returned data conforms to:
     https://chromium.googlesource.com/infra/gerrit-plugins/code-coverage/+/213d226a5f1b78c45c91d49dbe32b09c5609e9bd/src/main/resources/static/coverage.js#93
     """
+
+    def _ServeLines(entity):
+      """Serves lines coverage data."""
+      formatted_data = {'files': []}
+      for file_data in entity.data:
+        formatted_data['files'].append({
+            # TODO, verify that all paths start with //.
+            'path':
+                file_data['path'][2:],
+            'lines':
+                code_coverage_util.DecompressLineRanges(file_data['lines']),
+        })
+
+      return {'data': {'data': formatted_data,}, 'allowed_origin': '*'}
+
+    def _ServePercentages(entity):
+      """Serves percentages coverage data."""
+      path_to_abs_percentages = {}
+      path_to_inc_percentages = {}
+      for e in entity.absolute_percentages:
+        path_to_abs_percentages[e.path] = {
+            'covered': e.covered_lines,
+            'total': e.total_lines,
+        }
+      for e in entity.incremental_percentages:
+        path_to_inc_percentages[e.path] = {
+            'covered': e.covered_lines,
+            'total': e.total_lines,
+        }
+
+      formatted_data = {'files': []}
+      for p in path_to_abs_percentages:
+        formatted_data['files'].append({
+            'path': p[2:],
+            'absolute_percentages': path_to_abs_percentages[p],
+            'incremental_percentages': path_to_inc_percentages.get(p, None),
+        })
+
+      return {'data': {'data': formatted_data,}, 'allowed_origin': '*'}
+
     host = self.request.get('host')
     project = self.request.get('project')
     change = int(self.request.get('change'))
     patchset = int(self.request.get('patchset'))
+    data_type = self.request.get('type', 'lines')
 
     logging.info('Serving coverage data for CL:')
     logging.info('host=%s', host)
     logging.info('change=%d', change)
     logging.info('patchset=%d', patchset)
+    logging.info('type=%d', data_type)
 
-    if host and host.replace('-review', '') not in _ALLOWED_GITILES_HOST:
+    if data_type not in ('lines', 'percentages'):
       return BaseHandler.CreateError(
-          error_message='Host "%s" is not whitelisted.' % host,
+          error_message=(
+              'Invalid type: %d, must be "lines" (default) or percentages' %
+              data_type),
           return_code=400,
           allowed_origin='*')
 
@@ -994,7 +1038,7 @@ class ServeCodeCoverageData(BaseHandler):
       # TODO(crbug.com/908609): Switch to 'is_service_enabled'.
       kwargs = {'is_project_supported': False}
       return BaseHandler.CreateError(
-          error_message=('The functionality has been temporarity disabled.'),
+          error_message='The functionality has been temporarity disabled.',
           return_code=400,
           allowed_origin='*',
           **kwargs)
@@ -1039,28 +1083,10 @@ class ServeCodeCoverageData(BaseHandler):
       entity.incremental_percentages = latest_entity.incremental_percentages
       entity.put()
 
-    data = entity.data
-    formatted_data = {'files': []}
-    for file_data in data:
-      path = file_data['path']
-      if path.startswith('//'):  # Check for safe. Old data don't have '//'.
-        path = path[2:]
+    if data_type == 'percentages':
+      return _ServePercentages(entity)
 
-      formatted_data['files'].append({
-          'path': path,
-          'lines': code_coverage_util.DecompressLineRanges(file_data['lines']),
-      })
-
-    return {
-        'data': {
-            'host': host,
-            'project': project,
-            'change': change,
-            'patchset': patchset,
-            'data': formatted_data,
-        },
-        'allowed_origin': '*'
-    }
+    return _ServeLines(entity)
 
   def _ServeProjectViewCoverageData(self, luci_project, host, project, ref,
                                     revision, platform, bucket, builder):
@@ -1072,8 +1098,7 @@ class ServeCodeCoverageData(BaseHandler):
     query = PostsubmitReport.query(
         PostsubmitReport.gitiles_commit.server_host == host,
         PostsubmitReport.gitiles_commit.project == project,
-        PostsubmitReport.bucket == bucket,
-        PostsubmitReport.builder == builder)
+        PostsubmitReport.bucket == bucket, PostsubmitReport.builder == builder)
     order_props = [(PostsubmitReport.commit_timestamp, 'desc')]
     entities, prev_cursor, next_cursor = GetPagedResults(
         query, order_props, cursor, direction, page_size)
