@@ -70,6 +70,30 @@
       "revId": "cff8bd23e7c25172eefa8bc44db32941e20c2196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d932f90f_2a8d84fb",
+        "filename": "recipes/recipe_modules/recipe_autoroller/test_api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-09-13T00:53:18Z",
+      "side": 1,
+      "message": "I did some cleanup so all the arguments aren\u0027t duplicated in 5+ places.",
+      "parentUuid": "e543ee7d_2581198e",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "cff8bd23e7c25172eefa8bc44db32941e20c2196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
