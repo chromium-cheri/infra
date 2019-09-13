@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "862287ae_16463a98",
+        "filename": "go/src/infra/qscheduler/qslib/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-13T00:13:49Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 9,
+        "startChar": 101,
+        "endLine": 9,
+        "endChar": 102
+      },
+      "revId": "ac1a90fad74d38f9c932cf7c524c3693d9f22ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83585fc9_4a3536a0",
+        "filename": "go/src/infra/qscheduler/qslib/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-13T00:13:49Z",
+      "side": 1,
+      "message": "add this -- many think that qscheduler actually always does this\n\n(this is configurable and optional)",
+      "range": {
+        "startLine": 10,
+        "startChar": 115,
+        "endLine": 10,
+        "endChar": 116
+      },
+      "revId": "ac1a90fad74d38f9c932cf7c524c3693d9f22ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c70ae16c_c9324b78",
+        "filename": "go/src/infra/qscheduler/qslib/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-13T00:13:49Z",
+      "side": 1,
+      "message": "woot!",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 91
+      },
+      "revId": "ac1a90fad74d38f9c932cf7c524c3693d9f22ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
