@@ -491,8 +491,6 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
     response = self.test_app.get(request_url)
 
     expected_response_body = json.dumps({
-        'project': 'chromium/src',
-        'host': 'chromium-review.googlesource.com',
         'data': {
             'files': [{
                 'path':
@@ -506,8 +504,6 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
                 }]
             }]
         },
-        'patchset': 4,
-        'change': 138000,
     })
     self.assertEqual(expected_response_body, response.body)
 
@@ -589,8 +585,6 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
     response = self.test_app.get(request_url)
 
     expected_response_body = json.dumps({
-        'project': 'chromium/src',
-        'host': 'chromium-review.googlesource.com',
         'data': {
             'files': [{
                 'path':
@@ -604,8 +598,61 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
                 }]
             }]
         },
-        'patchset': 4,
-        'change': 138000,
+    })
+    self.assertEqual(expected_response_body, response.body)
+
+  def testServeCLPatchCoveragePercentages(self):
+    self.UpdateUnitTestConfigSettings('code_coverage_settings',
+                                      {'serve_presubmit_coverage_data': True})
+
+    host = 'chromium-review.googlesource.com'
+    project = 'chromium/src'
+    change = 138000
+    patchset = 4
+    build_id = 123456789
+    data = [{
+        'path': '//dir/test.cc',
+        'lines': [{
+            'count': 100,
+            'first': 1,
+            'last': 2,
+        }],
+    }]
+    entity = PresubmitCoverageData.Create(
+        server_host=host,
+        change=change,
+        patchset=patchset,
+        build_id=build_id,
+        data=data)
+    entity.absolute_percentages = [
+        CoveragePercentage(
+            path='//dir/test.cc', total_lines=2, covered_lines=1)
+    ]
+    entity.incremental_percentages = [
+        CoveragePercentage(
+            path='//dir/test.cc', total_lines=1, covered_lines=1)
+    ]
+    entity.put()
+
+    request_url = ('/coverage/api/coverage-data?host=%s&project=%s&change=%d'
+                   '&patchset=%d&type=percentages&concise=1') % (
+                       host, project, change, patchset)
+    response = self.test_app.get(request_url)
+
+    expected_response_body = json.dumps({
+        'data': {
+            'files': [{
+                "path": "dir/test.cc",
+                "absolute_percentages": {
+                    "covered": 1,
+                    "total": 2,
+                },
+                "incremental_percentages": {
+                    "covered": 1,
+                    "total": 1,
+                },
+            }]
+        },
     })
     self.assertEqual(expected_response_body, response.body)
 
