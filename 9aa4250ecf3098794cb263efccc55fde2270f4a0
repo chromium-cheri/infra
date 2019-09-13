@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8e9383a_5192de2a",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-13T18:56:57Z",
+      "side": 1,
+      "message": "This internal timeout is now gone from other functions in this module, and is a bad idea anyway.\n\nPlease drop as requested on an earlier patch set.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "9aa4250ecf3098794cb263efccc55fde2270f4a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
