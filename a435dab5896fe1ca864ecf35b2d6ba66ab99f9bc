@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "287b362b_457b15d8",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-13T16:48:18Z",
+      "side": 1,
+      "message": "Ah yes, I must have overlooked it while rebasing. Thank you.",
+      "parentUuid": "529629cd_e624ee79",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "a435dab5896fe1ca864ecf35b2d6ba66ab99f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8c8d1ff_72d59942",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "153f0144_2d12edd3",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-13T16:48:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c8c8d1ff_72d59942",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 16
+      },
+      "revId": "a435dab5896fe1ca864ecf35b2d6ba66ab99f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cf0a729_1f3e87a9",
         "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "a435dab5896fe1ca864ecf35b2d6ba66ab99f9bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6eef475_846e2fba",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/display_test_disablement.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-13T16:48:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf0a729_1f3e87a9",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "a435dab5896fe1ca864ecf35b2d6ba66ab99f9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
