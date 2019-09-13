@@ -46,6 +46,12 @@ type Args struct {
 	ParentTaskID      string
 }
 
+// SwarmingNewTaskRequest returns the Swarming request to create the Skylab
+// task with these arguments.
+func (a *Args) SwarmingNewTaskRequest() (*swarming.SwarmingRpcsNewTaskRequest, error) {
+	return New(*a)
+}
+
 // New creates a new swarming request for the given worker command and parameters.
 func New(args Args) (*swarming.SwarmingRpcsNewTaskRequest, error) {
 	slices, err := getSlices(args.Cmd, args.ProvisionableDimensions, args.Dimensions, args.SchedulableLabels, args.Timeout)
