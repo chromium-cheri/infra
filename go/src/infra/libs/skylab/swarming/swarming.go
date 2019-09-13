@@ -14,6 +14,7 @@ import (
 	"time"
 
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
@@ -153,6 +154,19 @@ func (c *Client) GetTaskOutputs(ctx context.Context, IDs []string) ([]*swarming_
 		results[i] = result
 	}
 	return results, nil
+}
+
+// BotExists checks if an bot exists with the given dimensions.
+func (c *Client) BotExists(ctx context.Context, dims strpair.Map) (bool, error) {
+	call := c.SwarmingService.Bots.List().Dimensions(dims.Format()...).IsDead("FALSE").Limit(1)
+	resp, err := call.Context(ctx).Do()
+	if err != nil {
+		return false, errors.Annotate(err, "bot exists").Err()
+	}
+	if resp == nil {
+		return false, errors.Reason("bot exists: nil RPC response").Err()
+	}
+	return len(resp.Items) > 0, nil
 }
 
 // GetTaskURL gets a URL for the task with the given ID.

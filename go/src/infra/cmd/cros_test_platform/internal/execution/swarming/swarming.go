@@ -9,6 +9,7 @@ import (
 	"context"
 
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/swarming/proto/jsonrpc"
 
@@ -21,10 +22,9 @@ type URLer interface {
 }
 
 // Client defines an interface used to interact with a swarming service.
-//
-// Note: this is a superset of the URLer interface.
 type Client interface {
 	URLer
+	BotExists(context.Context, strpair.Map) (bool, error)
 	CreateTask(context.Context, *swarming_api.SwarmingRpcsNewTaskRequest) (*swarming_api.SwarmingRpcsTaskRequestMetadata, error)
 	GetResults(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskResult, error)
 	GetTaskOutputs(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskOutput, error)
