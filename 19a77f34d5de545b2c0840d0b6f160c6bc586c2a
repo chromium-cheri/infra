@@ -16,6 +16,24 @@
       "revId": "19a77f34d5de545b2c0840d0b6f160c6bc586c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0106bc51_8c9e24a2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-14T01:31:16Z",
+      "side": 1,
+      "message": ":D Thanks for noticing ~ I did try to consider how we could design this component to be re-used across different contexts.",
+      "parentUuid": "7b7a4440_bb196e02",
+      "revId": "19a77f34d5de545b2c0840d0b6f160c6bc586c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
