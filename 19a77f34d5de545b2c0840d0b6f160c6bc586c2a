@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b7a4440_bb196e02",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-09-14T00:44:35Z",
+      "side": 1,
+      "message": "I like the way that you have selectionEnabled and editingEnabled, because they will not be \u003d\u003d for hotlists.",
+      "revId": "19a77f34d5de545b2c0840d0b6f160c6bc586c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
