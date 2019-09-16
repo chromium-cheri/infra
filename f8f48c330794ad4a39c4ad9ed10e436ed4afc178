@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5a23135_d6bf1dbf",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-16T16:10:24Z",
+      "side": 1,
+      "message": "i\u0027m not an expert in tsmon, but why not add a field to here?",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 41
+      },
+      "revId": "f8f48c330794ad4a39c4ad9ed10e436ed4afc178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
