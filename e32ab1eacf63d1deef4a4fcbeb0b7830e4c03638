@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4204794f_a0c3640f",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-16T21:03:22Z",
+      "side": 1,
+      "message": "make this a retryable call just like the others in this library; it\u0027s only a matter of time before swarming returns a transient error for this rpc...",
+      "revId": "e32ab1eacf63d1deef4a4fcbeb0b7830e4c03638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
