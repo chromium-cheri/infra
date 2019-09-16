@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7f95f5a4_60e7b9a0",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-16T17:37:41Z",
+      "side": 1,
+      "message": "See comment below, I want to be able to aggregate by label (even in the presence of duplicate labels on a task) without over-counting the per-account spend.",
+      "parentUuid": "ba757736_5d6a0b8f",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 41
+      },
+      "revId": "f8f48c330794ad4a39c4ad9ed10e436ed4afc178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8f7c561_22d2b032",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "f8f48c330794ad4a39c4ad9ed10e436ed4afc178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece05077_83d529af",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-16T17:37:41Z",
+      "side": 1,
+      "message": "Yes, this is why I\u0027m adding this as a new metric instead of as a new label to the existing counterAccountSpend metric above. The purpose of this metric is be aggregated by label.",
+      "parentUuid": "d8f7c561_22d2b032",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "f8f48c330794ad4a39c4ad9ed10e436ed4afc178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
