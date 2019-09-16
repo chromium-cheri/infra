@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bc41f7f_591cd126",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-16T20:58:49Z",
+      "side": 1,
+      "message": "not sure what this means. Does this mean label-pool is included, or excluded?\n\nUpon rereading, I think I understand. This is the set of dimensions that will always be required, exluding provisionable labels.\n\nIn that case, this is precisely the same as the dimension set from the final slice of the task request; so makes more sense to me to implement this as a function of the task request not of the args struct. Arg struct to -\u003e slice logic already exists in the the request formulation logic, this logic is slightly duplicate to that and extra maintenance.",
+      "revId": "25d742851942d88b64df6d1ec9de8d355e29a3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
