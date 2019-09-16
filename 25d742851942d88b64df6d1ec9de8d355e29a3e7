@@ -16,6 +16,24 @@
       "revId": "25d742851942d88b64df6d1ec9de8d355e29a3e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbf8f651_def2a5d7",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-16T21:00:03Z",
+      "side": 1,
+      "message": "* except for the dut_state dimension.\n\nBut I still stand by my statement that this should be implented on requests, not args.",
+      "parentUuid": "2bc41f7f_591cd126",
+      "revId": "25d742851942d88b64df6d1ec9de8d355e29a3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
