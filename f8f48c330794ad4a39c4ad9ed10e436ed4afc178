@@ -22,6 +22,30 @@
       "revId": "f8f48c330794ad4a39c4ad9ed10e436ed4afc178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba757736_5d6a0b8f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-09-16T16:42:38Z",
+      "side": 1,
+      "message": "JFYI, Adding a metric field is safe\nhttp://shortn/_ENMj9JPTt0\n\nThe monitoring system doesn\u0027t support back-fill. but I don\u0027t think it would cause any issues in this particular context.",
+      "parentUuid": "b5a23135_d6bf1dbf",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 41
+      },
+      "revId": "f8f48c330794ad4a39c4ad9ed10e436ed4afc178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
