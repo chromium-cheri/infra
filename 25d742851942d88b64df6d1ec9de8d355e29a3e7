@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5066a3d9_fc2484c2",
+        "filename": "go/src/infra/libs/skylab/request/request_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-16T17:19:19Z",
+      "side": 0,
+      "message": "This test was wrong, because it never actually verified anything about s1* (the arguments to compare() are unused. Only s0* captured variables are used).",
+      "range": {
+        "startLine": 61,
+        "startChar": 20,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "25d742851942d88b64df6d1ec9de8d355e29a3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d62ca7b7_7f7924bd",
+        "filename": "go/src/infra/libs/skylab/request/request_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-16T17:19:19Z",
+      "side": 0,
+      "message": "This test was brittle to the order of returned dimensions.",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "25d742851942d88b64df6d1ec9de8d355e29a3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
