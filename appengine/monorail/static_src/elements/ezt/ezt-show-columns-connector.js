@@ -25,6 +25,7 @@ export class EztShowColumnsConnector extends connectStore(LitElement) {
       <mr-show-columns-dropdown
         .columns=${this.columns}
         .queryParams=${this.queryParams}
+        .phaseNames=${this.phaseNames}
         .onHideColumn=${(name) => this.onHideColumn(name)}
         .onShowColumn=${(name) => this.onShowColumn(name)}
       ></mr-show-columns-dropdown>
@@ -36,8 +37,10 @@ export class EztShowColumnsConnector extends connectStore(LitElement) {
       initialColumns: {type: Array},
       hiddenColumns: {type: Object},
       columns: {type: Array},
+      phaseNames: {type: Array},
       queryParams: {type: Object},
       colspec: {type: String},
+      phasespec: {type: String},
     };
   }
 
@@ -59,6 +62,10 @@ export class EztShowColumnsConnector extends connectStore(LitElement) {
   get initialColumns() {
     // EZT will always pass in a colspec.
     return this.colspec.split(COLSPEC_DELIMITER_REGEX);
+  }
+
+  get phaseNames() {
+    return this.phasespec.split(COLSPEC_DELIMITER_REGEX);
   }
 
   onHideColumn(colName) {
