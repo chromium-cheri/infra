@@ -22,6 +22,30 @@
       "revId": "db418cc908486be2e8c91f755b13916c5cf6879f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfe6d5d_ed7918bc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-17T23:35:06Z",
+      "side": 1,
+      "message": "Instead of fixing this inside of the parse library, let\u0027s fix it in the caller the parse.RunSuite(...).\n\nIf parse.RunSuite() returns an error of any kind, then that caller should debug log the entire output.",
+      "parentUuid": "0a60b86b_08dddadd",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "db418cc908486be2e8c91f755b13916c5cf6879f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
