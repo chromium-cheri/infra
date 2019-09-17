@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8492126_7daed03b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-17T18:59:07Z",
+      "side": 0,
+      "message": "I don\u0027t see where this check has gone. This is a check of the global number of retries in this taskset.",
+      "revId": "fb758f97438e0e5cf7a3eca738c203a1e5a1dad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
