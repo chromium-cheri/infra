@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ababbf8_413b5d16",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-17T22:27:47Z",
+      "side": 1,
+      "message": "As discussed here: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1003874#c3",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 5
+      },
+      "revId": "7df642fbc83c2d812d08482384ff22a4df7531b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
