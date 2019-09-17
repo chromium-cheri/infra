@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e67b0b28_73cf5c68",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-17T21:07:07Z",
+      "side": 1,
+      "message": "A note on motivation for the feature as it exists: it might be desirable (e.g. in forthcoming multi-execute work) to have several executuions running concurrently, and have the caller be able to periodically query their status and log it, by getting their response-so-far, by calling Response()",
+      "parentUuid": "24794a89_1838c6e0",
+      "revId": "43d1e232029c84fd404a3ee035930ceedca45c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65d1cce4_1a913425",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
         "patchSetId": 1
