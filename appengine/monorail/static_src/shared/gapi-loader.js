@@ -12,18 +12,31 @@
 
 import * as signin from '@chopsui/chops-signin';
 
-// loadGapi loads window.gapi and returns a logged in user object or null.
-export default async function loadGapi() {
-  // Prevent gapi.js from being loaded multiple times.
-  if (window.__gapiLoadStarted) {
-    return;
-  }
-  window.__gapiLoadStarted = true;
+const BUGANIZER_SCOPE = 'https://www.googleapis.com/auth/buganizer';
 
+// loadGapi loads window.gapi and returns a logged in user object or null.
+export default function loadGapi() {
+  // Validate client_id exists.
   if (!CS_env.gapi_client_id) {
     throw new Error('Cannot find gapi.js client id');
   }
 
-  signin.init(CS_env.gapi_client_id);
-  return await signin.getUserProfileAsync();
+  // Prevent gapi.js from being loaded multiple times.
+  if (window.__gapiLoadPromise) {
+    return window.__gapiLoadPromise;
+  }
+
+
+  window.__gapiLoadPromise = new Promise((resolve) => {
+    // Simulate for testing.
+    if (CS_env.gapi_client_id === 'test_mode') {
+      setTimeout(() => resolve({}), 100);
+      return;
+    }
+
+    signin.init(CS_env.gapi_client_id, ['client'], [BUGANIZER_SCOPE]);
+    signin.getUserProfileAsync().then(resolve);
+  });
+
+  return window.__gapiLoadPromise;
 }

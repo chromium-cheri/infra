@@ -675,7 +675,7 @@ describe('issue', () => {
       });
 
       it('star', async () => {
-        const testIssue = {projectName: 'proj', localId: 1, starCount: 1};
+        const testIssue = {projectName: 'proj', localId: 1, star: 1};
         const issueRef = issueToIssueRef(testIssue);
         const action = issue.star(issueRef, false);
 
@@ -700,6 +700,57 @@ describe('issue', () => {
           ref: 'proj:1',
           starred: false,
           requestKey: 'proj:1',
+        });
+      });
+
+      describe('fetchRelatedIssues', () => {
+        beforeEach(() => {
+          window.CS_env = {gapi_client_id: 'test_mode'};
+          const response = {
+            result: {
+              resolvedTime: 12345,
+            },
+          };
+          const getSpy = sinon.stub().returns({
+            execute: (cb) => cb(response),
+          });
+          window.gapi = {
+            client: {
+              load: (_url, _version, cb) => cb(),
+              corp_issuetracker: {issues: {get: getSpy}},
+            },
+          };
+          prpcCall.callsFake(() => {
+            return {
+              openRefs: [],
+              closedRefs: [],
+            };
+          });
+        });
+
+        it('fetches federated references', async () => {
+          const testIssue = {
+            projectName: 'proj',
+            localId: 1,
+            danglingBlockingRefs: [{extIdentifier: 'b/1234'}],
+          };
+
+          const action = issue.fetchRelatedIssues(testIssue, false);
+          await action(dispatch);
+
+          sinon.assert.calledWith(dispatch, {
+            type: 'FETCH_RELATED_ISSUES_START',
+          });
+
+          sinon.assert.calledWith(dispatch, {
+            type: 'FETCH_RELATED_ISSUES_SUCCESS',
+            relatedIssues: {
+              'b/1234': {
+                extIdentifier: 'b/1234',
+                statusRef: {meansOpen: false},
+              },
+            },
+          });
         });
       });
     });

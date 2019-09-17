@@ -64,10 +64,14 @@ describe('GoogleIssueTrackerIssue', () => {
     });
   });
 
-  describe('fetchIssueData', () => {
+  describe('isOpen', () => {
+    beforeEach(() => {
+      window.CS_env = {gapi_client_id: 'test_mode'};
+    });
+
     it('Returns a Promise', () => {
       const issue = new GoogleIssueTrackerIssue('b/1234');
-      const actual = issue.fetchIssueData();
+      const actual = issue.isOpen();
       assert.instanceOf(actual, Promise);
     });
   });
