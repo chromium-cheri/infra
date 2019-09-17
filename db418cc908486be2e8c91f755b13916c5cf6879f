@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a60b86b_08dddadd",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-17T17:31:16Z",
+      "side": 1,
+      "message": "(1) extract this debug logging into a helper function.\n(2) it\u0027s worthwhile logging similarly when there is no end tag (but log starting at the start_tag?), or when end \u003c before start (log both near start_tag and end_tag?)",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "db418cc908486be2e8c91f755b13916c5cf6879f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
