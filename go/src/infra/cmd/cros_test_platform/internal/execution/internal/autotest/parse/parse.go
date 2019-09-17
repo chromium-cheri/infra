@@ -17,8 +17,9 @@ import (
 )
 
 const (
-	startTag = "#JSON_START#"
-	endTag   = "#JSON_END#"
+	startTag  = "#JSON_START#"
+	endTag    = "#JSON_END#"
+	prefixLen = 200
 )
 
 type returnCode int
@@ -115,7 +116,15 @@ func RunSuite(output string) (*steps.ExecuteResponse, error) {
 func findJSON(output string) (string, error) {
 	start := strings.Index(output, startTag)
 	if start == -1 {
-		return "", errors.Reason("no start tag in output").Err()
+		wouldTruncate := len(output) > prefixLen
+		msg := ""
+		if wouldTruncate {
+			leadingPrefix := output[0:prefixLen]
+			msg = fmt.Sprintf("no start tag in output. Output starts with: %s...", leadingPrefix)
+		} else {
+			msg = fmt.Sprintf("no start tag in output. Output is: %s", output)
+		}
+		return "", errors.Reason(msg).Err()
 	}
 
 	end := strings.Index(output, endTag)
