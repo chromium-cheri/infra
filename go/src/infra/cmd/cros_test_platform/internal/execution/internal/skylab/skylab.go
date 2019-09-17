@@ -98,6 +98,36 @@ func (t *testRun) AttemptedAtLeastOnce() bool {
 	return len(t.attempts) > 0
 }
 
+func (t *testRun) LaunchAttempt(ctx context.Context, client swarming.Client) error {
+	req, err := t.Args.SwarmingNewTaskRequest()
+	if err != nil {
+		return errors.Annotate(err, "launch attempt for %s", t.invocation.Test.Name).Err()
+	}
+	resp, err := client.CreateTask(ctx, req)
+	if err != nil {
+		return errors.Annotate(err, "launch attempt for %s", t.invocation.Test.Name).Err()
+	}
+	logging.Infof(ctx, "Launched attempt for %s as task %s", t.invocation.Test.Name, client.GetTaskURL(resp.TaskId))
+	t.attempts = append(t.attempts, &attempt{taskID: resp.TaskId})
+	return nil
+}
+
+// Completed determines whether we have completed an attempt for this test.
+func (t *testRun) Completed() bool {
+	a := t.GetLatestAttempt()
+	if a == nil {
+		return false
+	}
+	return a.complete()
+}
+
+func (t *testRun) GetLatestAttempt() *attempt {
+	if len(t.attempts) == 0 {
+		return nil
+	}
+	return t.attempts[len(t.attempts)-1]
+}
+
 func (t *testRun) RequestArgs(ctx context.Context, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (request.Args, error) {
 	isClient, err := t.isClientTest()
 	if err != nil {
@@ -288,27 +318,10 @@ var isClientTest = map[build_api.AutotestTest_ExecutionEnvironment]bool{
 
 func (r *TaskSet) launchAll(ctx context.Context, client swarming.Client) error {
 	for _, testRun := range r.testRuns {
-		if err := r.launchSingle(ctx, client, testRun); err != nil {
+		if err := testRun.LaunchAttempt(ctx, client); err != nil {
 			return err
 		}
 	}
-	return nil
-}
-
-func (r *TaskSet) launchSingle(ctx context.Context, client swarming.Client, tr *testRun) error {
-	req, err := tr.Args.SwarmingNewTaskRequest()
-	if err != nil {
-		return errors.Annotate(err, "launch test named %s", tr.invocation.Test.Name).Err()
-	}
-
-	resp, err := client.CreateTask(ctx, req)
-	if err != nil {
-		return errors.Annotate(err, "launch test named %s", tr.invocation.Test.Name).Err()
-	}
-
-	logging.Infof(ctx, "Launched test named %s as task %s", tr.invocation.Test.Name, client.GetTaskURL(resp.TaskId))
-
-	tr.attempts = append(tr.attempts, &attempt{taskID: resp.TaskId})
 	return nil
 }
 
@@ -332,17 +345,17 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 	complete = true
 
 	for _, testRun := range r.testRuns {
-		attempts := testRun.attempts
-		latestAttempt := attempts[len(attempts)-1]
-		if latestAttempt.complete() {
+		if testRun.Completed() {
 			continue
 		}
+
+		latestAttempt := testRun.GetLatestAttempt()
 
 		if err := r.fetchResults(ctx, latestAttempt, client, gf); err != nil {
 			return false, errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
 		}
 
-		if !latestAttempt.complete() {
+		if !testRun.Completed() {
 			complete = false
 			continue
 		}
@@ -356,7 +369,7 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 		if shouldRetry {
 			complete = false
 			logging.Debugf(ctx, "Retrying %s", testRun.invocation.Test.Name)
-			if err := r.launchSingle(ctx, client, testRun); err != nil {
+			if err := testRun.LaunchAttempt(ctx, client); err != nil {
 				return false, errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
 			}
 			r.retries++
