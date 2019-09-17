@@ -226,22 +226,13 @@ func (c *Client) GetTaskOutputs(ctx context.Context, IDs []string) ([]*swarming_
 
 // BotExists checks if an bot exists with the given dimensions.
 func (c *Client) BotExists(ctx context.Context, dims []*swarming_api.SwarmingRpcsStringPair) (bool, error) {
-	var resp *swarming_api.SwarmingRpcsBotList
-	err := callWithRetries(ctx, func() error {
-		call := c.SwarmingService.Bots.List().Dimensions(flattenStringPairs(dims)...).IsDead("FALSE").Limit(1)
-		r, err := call.Context(ctx).Do()
-		if err != nil {
-			return errors.Annotate(err, "bot exists").Err()
-		}
-		if resp == nil {
-			return errors.Reason("bot exists: nil RPC response").Err()
-		}
-		// Assign to captured variable only on success.
-		resp = r
-		return nil
-	})
+	call := c.SwarmingService.Bots.List().Dimensions(flattenStringPairs(dims)...).IsDead("FALSE").Limit(1)
+	resp, err := call.Context(ctx).Do()
 	if err != nil {
-		return false, err
+		return false, errors.Annotate(err, "bot exists").Err()
+	}
+	if resp == nil {
+		return false, errors.Reason("bot exists: nil RPC response").Err()
 	}
 	return len(resp.Items) > 0, nil
 }
