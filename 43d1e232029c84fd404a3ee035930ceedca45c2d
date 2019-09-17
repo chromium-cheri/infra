@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "278e3e46_8e03b23f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-17T20:57:34Z",
+      "side": 1,
+      "message": "The test does not fail, but tests the wrong thing some of the time.\n\nWhy would the intent be to test what Response() returns while LaunchAndWait() is in-flight? LaunchAndWait() and Response() are never intended to be called concurrently by the clients (If they were, you\u0027d have to be a lot more careful about concurrency. And there are no clients calling them concurrently, so YAGNI).\n\nThe reasonable intent here is that if somebody calls LaunchAndWait(), then cancels the context after some time (timeout) and if the tasks at that point were all running, the Response() should be correct.\n\nBut that is difficult to setup, since there is no way to cancel the context after LaunchAndWait() runs.",
+      "parentUuid": "ea075582_8105cac4",
+      "revId": "43d1e232029c84fd404a3ee035930ceedca45c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65d1cce4_1a913425",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "43d1e232029c84fd404a3ee035930ceedca45c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040820e2_a9b2171f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-17T20:57:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65d1cce4_1a913425",
+      "revId": "43d1e232029c84fd404a3ee035930ceedca45c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
