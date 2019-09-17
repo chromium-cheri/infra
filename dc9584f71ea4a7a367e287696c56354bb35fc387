@@ -304,6 +304,30 @@
       "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b9823de_a2711e8b",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T19:00:02Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "94b5b44e_a14ff5c9",
+      "range": {
+        "startLine": 382,
+        "startChar": 9,
+        "endLine": 382,
+        "endChar": 30
+      },
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
