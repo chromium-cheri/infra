@@ -50,10 +50,7 @@ type testRun struct {
 	invocation  *steps.EnumerationResponse_AutotestInvocation
 	Args        request.Args
 	maxAttempts int
-	// Do not read from or mutate attempts without holding appropriate lock
-	// on l.
-	attempts []*attempt
-	l        sync.RWMutex
+	attempts    attempts
 }
 
 func newTestRun(ctx context.Context, invocation *steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (*testRun, error) {
@@ -90,21 +87,8 @@ func maxIntIfZero(v int32) int {
 	return int(v)
 }
 
-func (t *testRun) addAttempt(a *attempt) {
-	t.l.Lock()
-	t.attempts = append(t.attempts, a)
-	t.l.Unlock()
-}
-
-func (t *testRun) getAttempts() []*attempt {
-	t.l.RLock()
-	val := t.attempts
-	t.l.RUnlock()
-	return val
-}
-
 func (t *testRun) AttemptsRemaining() int {
-	r := t.maxAttempts - len(t.getAttempts())
+	r := t.maxAttempts - t.attempts.Count()
 	if r > 0 {
 		return r
 	}
@@ -112,7 +96,7 @@ func (t *testRun) AttemptsRemaining() int {
 }
 
 func (t *testRun) AttemptedAtLeastOnce() bool {
-	return len(t.getAttempts()) > 0
+	return t.attempts.Count() > 0
 }
 
 func (t *testRun) RequestArgs(ctx context.Context, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (request.Args, error) {
@@ -265,6 +249,55 @@ func (a *attempt) complete() bool {
 	return a.autotestResult != nil
 }
 
+// attempts is an attempt slice with methods for safe concurrent access.
+type attempts struct {
+	data []*attempt
+	l    sync.RWMutex
+}
+
+// GetLatest returns the latest attempt.
+//
+// It is safe to call GetLatest concurrently.
+//
+// Note that attempt itself is not safe for concurrent access.
+// Clients should treat the returned attempt as immutable.
+func (as *attempts) GetLatest() *attempt {
+	as.l.Lock()
+	defer as.l.Unlock()
+	if len(as.data) == 0 {
+		return nil
+	}
+	return as.data[len(as.data)-1]
+}
+
+// Count returns the number of attempts in the slice.
+//
+// It is safe to call Count concurrently.
+func (as *attempts) Count() int {
+	as.l.Lock()
+	defer as.l.Unlock()
+	return len(as.data)
+}
+
+// Add adds the given attempt to attempts.
+//
+// It is safe to call Add concurrently.
+//
+// Add takes ownership of the provided attempt.
+// Do not modify the attempt after calling Add().
+func (as *attempts) Add(a *attempt) {
+	as.l.Lock()
+	defer as.l.Unlock()
+	as.data = append(as.data, a)
+}
+
+// Slice returns the underlying attempt slice.
+//
+// It is *not* safe to call Slice concurrently with any attempts methods.
+func (as *attempts) Slice() []*attempt {
+	return as.data
+}
+
 // NewTaskSet creates a new TaskSet.
 func NewTaskSet(ctx context.Context, tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (*TaskSet, error) {
 	testRuns := make([]*testRun, len(tests))
@@ -325,7 +358,7 @@ func (r *TaskSet) launchSingle(ctx context.Context, client swarming.Client, tr *
 
 	logging.Infof(ctx, "Launched test named %s as task %s", tr.invocation.Test.Name, client.GetTaskURL(resp.TaskId))
 
-	tr.addAttempt(&attempt{taskID: resp.TaskId})
+	tr.attempts.Add(&attempt{taskID: resp.TaskId})
 	return nil
 }
 
@@ -349,8 +382,7 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 	complete = true
 
 	for _, testRun := range r.testRuns {
-		attempts := testRun.getAttempts()
-		latestAttempt := attempts[len(attempts)-1]
+		latestAttempt := testRun.attempts.GetLatest()
 		if latestAttempt.complete() {
 			continue
 		}
@@ -434,8 +466,7 @@ func (r *TaskSet) shouldRetry(tr *testRun) (bool, error) {
 		return false, nil
 	}
 
-	attempts := tr.getAttempts()
-	latestAttempt := attempts[len(attempts)-1]
+	latestAttempt := tr.attempts.GetLatest()
 	switch verdict := flattenToVerdict(latestAttempt.autotestResult.GetTestCases()); verdict {
 	case test_platform.TaskState_VERDICT_UNSPECIFIED:
 		fallthrough
