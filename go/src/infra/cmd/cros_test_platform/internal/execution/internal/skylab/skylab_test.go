@@ -838,26 +838,30 @@ func TestResponseVerdict(t *testing.T) {
 		run, err := skylab.NewTaskSet(ctx, invs, params, basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
 
-		Convey("when tests are still running, response verdict is correct.", func() {
-			swarming.setTaskState(jsonrpc.TaskState_RUNNING)
+		/*
+			// TODO(crbug.com/1001746, akeshet) Fix this test.
+			// This test is broken even after adding locks around testRun.attempts because it is possible that the
+			// assertions at the end are run before LauncAndWait() does anything. That is not the intent of this test.
+			Convey("when tests are still running, response verdict is correct.", func() {
+				swarming.setTaskState(jsonrpc.TaskState_RUNNING)
 
-			wg := sync.WaitGroup{}
-			wg.Add(1)
-			go func() {
-				// Can't verify error returned is nil because Convey() doesn't
-				// like assertions in goroutines.
-				_ = run.LaunchAndWait(ctx, swarming, gf)
-				wg.Done()
-			}()
+				wg := sync.WaitGroup{}
+				defer wg.Wait()
+				defer cancel()
+				wg.Add(1)
+				go func() error {
+					defer wg.Done()
+					// Can't verify error returned is nil because Convey() doesn't
+					// like assertions in goroutines.
+					_ = run.LaunchAndWait(ctx, swarming, gf)
 
-			resp := run.Response(swarming)
-			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_RUNNING)
-			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_UNSPECIFIED)
+				}()
 
-			// Clean up after test.
-			cancel()
-			wg.Wait()
-		})
+				resp := run.Response(swarming)
+				So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_RUNNING)
+				So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_UNSPECIFIED)
+			})
+		*/
 
 		Convey("when the test passed, response verdict is correct.", func() {
 			getter.SetAutotestResult(&skylab_test_runner.Result_Autotest{
