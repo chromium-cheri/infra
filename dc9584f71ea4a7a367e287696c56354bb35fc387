@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98cfbbc2_32be1a96",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T01:09:26Z",
+      "side": 1,
+      "message": "if test_tags has been updated here, why do we need to return it and update it again at caller side?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 18
+      },
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b55c70fe_585c4153",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T01:09:26Z",
+      "side": 1,
+      "message": "Add the special case of gpu_tests?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 72
+      },
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7191dc92_9128df62",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T01:09:26Z",
+      "side": 1,
+      "message": "This only works for component, but not other location-based tags, right?",
+      "range": {
+        "startLine": 176,
+        "startChar": 37,
+        "endLine": 176,
+        "endChar": 56
+      },
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a755e40e_cae505a3",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T01:09:26Z",
+      "side": 1,
+      "message": "We should only do this for layout tests, since there\u0027s no location info for disabled gtests.",
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f730b6ce_1e457722",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T01:09:26Z",
+      "side": 1,
+      "message": "Update args here?",
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8927b866_dcfd0a2e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T01:09:26Z",
+      "side": 1,
+      "message": "Do you have logging in you staging version to verify garbage collection helps?",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 14
+      },
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320b8c07_f3c42ef9",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-17T01:09:26Z",
+      "side": 1,
+      "message": "check local tags is not empty? So that if we have the backfill task for gtests, their tags will not be erased.",
+      "range": {
+        "startLine": 382,
+        "startChar": 9,
+        "endLine": 382,
+        "endChar": 30
+      },
+      "revId": "dc9584f71ea4a7a367e287696c56354bb35fc387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
