@@ -136,7 +136,7 @@ func TestLaunch(t *testing.T) {
 					"--suite_name", "cros_test_platform",
 					"--pool", "cq",
 					"-w", "foo-afe-host",
-					"--timeout_mins", "60",
+					"--timeout_mins", "55",
 					"--suite_args_json",
 					`{"args_dict_json":"{\"job_keyvals\":{\"k1\":\"v1\"},\"name\":\"cros_test_platform\",\"test_names\":[\"test1\",\"test2\"]}"}`,
 				}
@@ -179,7 +179,7 @@ func TestLaunchLegacy(t *testing.T) {
 					"--suite_name", "legacy_suite",
 					"--pool", "cq",
 					"-w", "foo-afe-host",
-					"--timeout_mins", "60",
+					"--timeout_mins", "55",
 					"--suite_args_json", "{}",
 				}
 				So(cmd, ShouldResemble, expected)
