@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb66705_35c8ea6e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-17T19:39:50Z",
+      "side": 1,
+      "message": "These should live on the same line as the previous line.\n\nhttp://google.github.io/styleguide/pyguide.html#383-functions-and-methods",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "8b9a9e1cb1862df07e5c1cd219d1bf446e178c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ad55aad_76430d6f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-17T19:39:50Z",
+      "side": 1,
+      "message": "Sam here.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 5
+      },
+      "revId": "8b9a9e1cb1862df07e5c1cd219d1bf446e178c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5457032_787d59af",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-17T19:39:50Z",
+      "side": 1,
+      "message": "Here.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 5
+      },
+      "revId": "8b9a9e1cb1862df07e5c1cd219d1bf446e178c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
