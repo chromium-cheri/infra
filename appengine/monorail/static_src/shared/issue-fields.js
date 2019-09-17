@@ -211,9 +211,9 @@ export const DEFAULT_ISSUE_FIELD_LIST = defaultIssueFields.map(
     (field) => field.fieldName);
 
 // TODO(zhangtiff): Integrate this logic with Redux selectors.
-export const stringValuesForIssueField = (issue, fieldName, projectName,
+export const stringValuesForIssueField = (issue, columnName, projectName,
     fieldDefMap = new Map(), labelPrefixFields = new Set()) => {
-  const fieldKey = fieldName.toLowerCase();
+  let fieldKey = columnName.toLowerCase();
 
   // Look at whether the field is a built in field first.
   if (defaultIssueFieldMap.has(fieldKey)) {
@@ -239,10 +239,18 @@ export const stringValuesForIssueField = (issue, fieldName, projectName,
   }
 
   // Handle custom fields.
+  let fieldValueKey = columnName.toLowerCase();
+  if (fieldKey.includes('.')) {
+    let phaseName;
+    [phaseName, fieldKey] = fieldKey.split('.');
+    // key for fieldValues Map contain the phaseName, if any.
+    fieldValueKey = `${fieldKey} ${phaseName}`;
+  }
   if (fieldDefMap.has(fieldKey)) {
     const fieldValuesMap = fieldValuesToMap(issue.fieldValues);
-    if (fieldValuesMap.has(fieldKey)) {
-      return fieldValuesMap.get(fieldKey);
+    console.log(fieldValuesMap);
+    if (fieldValuesMap.has(fieldValueKey)) {
+      return fieldValuesMap.get(fieldValueKey);
     }
   }
 
