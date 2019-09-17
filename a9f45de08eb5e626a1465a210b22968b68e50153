@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92297f51_14a489e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-17T17:31:37Z",
+      "side": 1,
+      "message": "\u003e \"unparseable\" is a possible misspelling of \"unparsable\".\n\nPlease Fix",
+      "parentUuid": "39a0c555_712ace4b",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "a9f45de08eb5e626a1465a210b22968b68e50153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
