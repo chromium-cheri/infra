@@ -69,6 +69,7 @@
   * [third_party_packages:examples/ninja](#recipes-third_party_packages_examples_ninja) &mdash; Recipe for 'ninja' building.
   * [third_party_packages:examples/python](#recipes-third_party_packages_examples_python) &mdash; Recipe for 'python' building.
   * [third_party_packages:examples/swig](#recipes-third_party_packages_examples_swig) &mdash; Recipe for 'swig' building.
+  * [tricium_analyze](#recipes-tricium_analyze)
   * [tricium_noop](#recipes-tricium_noop) &mdash; Recipe for Tricium that outputs no results.
   * [update_submodules_mirror](#recipes-update_submodules_mirror)
   * [windows_sdk:examples/full](#recipes-windows_sdk_examples_full)
@@ -1201,6 +1202,11 @@ During testing, it may be useful to focus on building Swig. This can be done by
 running this recipe module directly.
 
 &mdash; **def [RunSteps](/recipes/recipe_modules/third_party_packages/examples/swig.py#43)(api, dry_run):**
+### *recipes* / [tricium\_analyze](/recipes/recipes/tricium_analyze.py)
+
+[DEPS](/recipes/recipes/tricium_analyze.py#16): [build/chromium][build/recipe_modules/chromium], [build/chromium\_checkout][build/recipe_modules/chromium_checkout], [build/code\_coverage][build/recipe_modules/code_coverage], [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/gerrit][depot_tools/recipe_modules/gerrit], [depot\_tools/tryserver][depot_tools/recipe_modules/tryserver], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/tricium][recipe_engine/recipe_modules/tricium]
+
+&mdash; **def [RunSteps](/recipes/recipes/tricium_analyze.py#226)(api):**
 ### *recipes* / [tricium\_noop](/recipes/recipes/tricium_noop.py)
 
 [DEPS](/recipes/recipes/tricium_noop.py#12): [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/tricium][recipe_engine/recipe_modules/tricium]
@@ -1267,6 +1273,7 @@ Runs a step which adds a link to the current CL if there is one.
 [build/recipe_modules/chromite]: https://chromium.googlesource.com/chromium/tools/build.git/+/0bd6eda4506601346e049665edef38461025fc23/scripts/slave/README.recipes.md#recipe_modules-chromite
 [build/recipe_modules/chromium]: https://chromium.googlesource.com/chromium/tools/build.git/+/0bd6eda4506601346e049665edef38461025fc23/scripts/slave/README.recipes.md#recipe_modules-chromium
 [build/recipe_modules/chromium_checkout]: https://chromium.googlesource.com/chromium/tools/build.git/+/0bd6eda4506601346e049665edef38461025fc23/scripts/slave/README.recipes.md#recipe_modules-chromium_checkout
+[build/recipe_modules/code_coverage]: https://chromium.googlesource.com/chromium/tools/build.git/+/0bd6eda4506601346e049665edef38461025fc23/scripts/slave/README.recipes.md#recipe_modules-code_coverage
 [build/recipe_modules/docker]: https://chromium.googlesource.com/chromium/tools/build.git/+/0bd6eda4506601346e049665edef38461025fc23/scripts/slave/README.recipes.md#recipe_modules-docker
 [build/recipe_modules/gae_sdk]: https://chromium.googlesource.com/chromium/tools/build.git/+/0bd6eda4506601346e049665edef38461025fc23/scripts/slave/README.recipes.md#recipe_modules-gae_sdk
 [build/recipe_modules/goma]: https://chromium.googlesource.com/chromium/tools/build.git/+/0bd6eda4506601346e049665edef38461025fc23/scripts/slave/README.recipes.md#recipe_modules-goma
