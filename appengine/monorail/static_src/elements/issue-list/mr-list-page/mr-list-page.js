@@ -166,6 +166,7 @@ export class MrListPage extends connectStore(LitElement) {
     return html`
       <mr-issue-list
         .issues=${this.issues}
+        .phaseNames=${this.allIssuePhaseNames}
         .projectName=${this.projectName}
         .queryParams=${this.queryParams}
         .columns=${this.columns}
@@ -248,6 +249,7 @@ export class MrListPage extends connectStore(LitElement) {
   static get properties() {
     return {
       issues: {type: Array},
+      allIssuePhaseNames: {type: Array},
       totalIssues: {type: Number},
       queryParams: {type: Object},
       projectName: {type: String},
@@ -268,6 +270,7 @@ export class MrListPage extends connectStore(LitElement) {
   constructor() {
     super();
     this.issues = [];
+    this.allIssuePhaseNames = [];
     this.fetchingIssueList = false;
     this.selectedIssues = [];
     this.queryParams = {};
@@ -338,6 +341,7 @@ export class MrListPage extends connectStore(LitElement) {
 
     this.issues = (issue.issueList(state) || []);
     this.totalIssues = (issue.totalIssues(state) || 0);
+    this.allIssuePhaseNames = (issue.issueListPhaseNames(state) || []);
     this.fetchingIssueList = issue.requests(state).fetchIssueList.requesting;
 
     this.currentQuery = project.currentQuery(state);
