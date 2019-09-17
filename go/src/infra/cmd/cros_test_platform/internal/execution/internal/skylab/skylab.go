@@ -46,7 +46,6 @@ type TaskSet struct {
 }
 
 type testRun struct {
-	invocation  *steps.EnumerationResponse_AutotestInvocation
 	Args        request.Args
 	maxAttempts int
 	runnable    bool
@@ -54,8 +53,8 @@ type testRun struct {
 }
 
 func newTestRun(ctx context.Context, invocation *steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (*testRun, error) {
-	t := testRun{invocation: invocation, runnable: true}
-	a, err := t.RequestArgs(ctx, params, workerConfig, parentTaskID)
+	t := testRun{runnable: true}
+	a, err := requestArgs(ctx, invocation, params, workerConfig, parentTaskID)
 	if err != nil {
 		return nil, errors.Annotate(err, "new test run").Err()
 	}
@@ -87,6 +86,10 @@ func maxIntIfZero(v int32) int {
 	return int(v)
 }
 
+func (t *testRun) Name() string {
+	return t.Args.Cmd.TaskName
+}
+
 func (t *testRun) AttemptsRemaining() int {
 	r := t.maxAttempts - len(t.attempts)
 	if r > 0 {
@@ -116,13 +119,13 @@ func (t *testRun) ValidateDependencies(ctx context.Context, client swarming.Clie
 func (t *testRun) LaunchAttempt(ctx context.Context, client swarming.Client) error {
 	req, err := t.Args.SwarmingNewTaskRequest()
 	if err != nil {
-		return errors.Annotate(err, "launch attempt for %s", t.invocation.Test.Name).Err()
+		return errors.Annotate(err, "launch attempt for %s", t.Name()).Err()
 	}
 	resp, err := client.CreateTask(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "launch attempt for %s", t.invocation.Test.Name).Err()
+		return errors.Annotate(err, "launch attempt for %s", t.Name()).Err()
 	}
-	logging.Infof(ctx, "Launched attempt for %s as task %s", t.invocation.Test.Name, client.GetTaskURL(resp.TaskId))
+	logging.Infof(ctx, "Launched attempt for %s as task %s", t.Name(), client.GetTaskURL(resp.TaskId))
 	t.attempts = append(t.attempts, &attempt{taskID: resp.TaskId})
 	return nil
 }
@@ -147,7 +150,7 @@ func (t *testRun) TaskResult(urler swarming.URLer) []*steps.ExecuteResponse_Task
 	if !t.runnable {
 		return []*steps.ExecuteResponse_TaskResult{
 			{
-				Name: t.invocation.Test.Name,
+				Name: t.Name(),
 				State: &test_platform.TaskState{
 					LifeCycle: test_platform.TaskState_LIFE_CYCLE_REJECTED,
 					Verdict:   test_platform.TaskState_VERDICT_UNSPECIFIED,
@@ -158,7 +161,7 @@ func (t *testRun) TaskResult(urler swarming.URLer) []*steps.ExecuteResponse_Task
 
 	ret := make([]*steps.ExecuteResponse_TaskResult, len(t.attempts))
 	for i, a := range t.attempts {
-		ret[i] = toTaskResult(t.invocation.Test.Name, a, i, urler)
+		ret[i] = toTaskResult(t.Name(), a, i, urler)
 	}
 	return ret
 }
@@ -170,8 +173,8 @@ func (t *testRun) GetLatestAttempt() *attempt {
 	return t.attempts[len(t.attempts)-1]
 }
 
-func (t *testRun) RequestArgs(ctx context.Context, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (request.Args, error) {
-	isClient, err := t.isClientTest()
+func requestArgs(ctx context.Context, invocation *steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (request.Args, error) {
+	isClient, err := isClientTest(invocation)
 	if err != nil {
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
 	}
@@ -187,19 +190,19 @@ func (t *testRun) RequestArgs(ctx context.Context, params *test_platform.Request
 	}
 
 	kv := getKeyvals(params, parentTaskID)
-	t.updateWithInvocationKeyvals(kv)
-	t.addKeyvalsForDisplayName(ctx, kv, params)
+	updateWithInvocationKeyvals(kv, invocation)
+	addKeyvalsForDisplayName(ctx, kv, params, invocation)
 
 	cmd := &worker.Command{
-		TaskName:        t.invocation.Test.Name,
+		TaskName:        invocation.Test.Name,
 		ClientTest:      isClient,
 		OutputToIsolate: true,
-		TestArgs:        t.invocation.TestArgs,
+		TestArgs:        invocation.TestArgs,
 		Keyvals:         kv,
 	}
 	cmd.Config(wrap(workerConfig))
 
-	labels, err := toInventoryLabels(params, t.invocation.Test.Dependencies)
+	labels, err := toInventoryLabels(params, invocation.Test.Dependencies)
 	if err != nil {
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
 	}
@@ -218,16 +221,25 @@ func (t *testRun) RequestArgs(ctx context.Context, params *test_platform.Request
 	return args, nil
 }
 
-func (t *testRun) addKeyvalsForDisplayName(ctx context.Context, kv map[string]string, params *test_platform.Request_Params) {
+func isClientTest(invocation *steps.EnumerationResponse_AutotestInvocation) (bool, error) {
+	switch invocation.Test.ExecutionEnvironment {
+	case build_api.AutotestTest_EXECUTION_ENVIRONMENT_CLIENT:
+		return true, nil
+	case build_api.AutotestTest_EXECUTION_ENVIRONMENT_SERVER:
+		return false, nil
+	default:
+		return false, errors.Reason("unknown exec environment %s", invocation.Test.ExecutionEnvironment).Err()
+	}
+}
+
+func addKeyvalsForDisplayName(ctx context.Context, kv map[string]string, params *test_platform.Request_Params, invocation *steps.EnumerationResponse_AutotestInvocation) {
 	const displayNameKey = "label"
 
-	if t.invocation.DisplayName != "" {
-		kv[displayNameKey] = t.invocation.DisplayName
+	if invocation.DisplayName != "" {
+		kv[displayNameKey] = invocation.DisplayName
 		return
 	}
-
-	testName := t.invocation.GetTest().GetName()
-	kv[displayNameKey] = constructDisplayNameFromRequestParams(ctx, kv, params, testName)
+	kv[displayNameKey] = constructDisplayNameFromRequestParams(ctx, kv, params, invocation.GetTest().GetName())
 }
 
 const (
@@ -262,8 +274,8 @@ func constructDisplayNameFromRequestParams(ctx context.Context, kv map[string]st
 	return build + "/" + suite + "/" + testName
 }
 
-func (t *testRun) updateWithInvocationKeyvals(kv map[string]string) {
-	for k, v := range t.invocation.GetResultKeyvals() {
+func updateWithInvocationKeyvals(kv map[string]string, invocation *steps.EnumerationResponse_AutotestInvocation) {
+	for k, v := range invocation.GetResultKeyvals() {
 		if _, ok := kv[k]; !ok {
 			kv[k] = v
 		}
@@ -283,14 +295,6 @@ func getKeyvals(params *test_platform.Request_Params, parentTaskID string) map[s
 		keyvals["parent_job_id"] = parentTaskID
 	}
 	return keyvals
-}
-
-func (t *testRun) isClientTest() (bool, error) {
-	isClient, ok := isClientTest[t.invocation.Test.ExecutionEnvironment]
-	if !ok {
-		return false, errors.Reason("unknown exec environment %s", t.invocation.Test.ExecutionEnvironment).Err()
-	}
-	return isClient, nil
 }
 
 func swarmingTags(cmd *worker.Command, conf *config.Config_SkylabWorker, params *test_platform.Request_Params) []string {
@@ -411,11 +415,6 @@ func (r *TaskSet) LaunchAndWait(ctx context.Context, client swarming.Client, gf 
 	return r.wait(ctx, client, gf)
 }
 
-var isClientTest = map[build_api.AutotestTest_ExecutionEnvironment]bool{
-	build_api.AutotestTest_EXECUTION_ENVIRONMENT_CLIENT: true,
-	build_api.AutotestTest_EXECUTION_ENVIRONMENT_SERVER: false,
-}
-
 func (r *TaskSet) launchAll(ctx context.Context, client swarming.Client) error {
 	for _, testRun := range r.testRuns {
 		runnable, err := testRun.ValidateDependencies(ctx, client)
@@ -467,7 +466,7 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 			continue
 		}
 
-		logging.Debugf(ctx, "Task %s (%s) completed with verdict %s", latestAttempt.taskID, testRun.invocation.Test.Name, latestAttempt.Verdict())
+		logging.Debugf(ctx, "Task %s (%s) completed with verdict %s", latestAttempt.taskID, testRun.Name(), latestAttempt.Verdict())
 
 		shouldRetry, err := r.shouldRetry(testRun)
 		if err != nil {
@@ -475,13 +474,13 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 		}
 		if shouldRetry {
 			complete = false
-			logging.Debugf(ctx, "Retrying %s", testRun.invocation.Test.Name)
+			logging.Debugf(ctx, "Retrying %s", testRun.Name())
 			if err := testRun.LaunchAttempt(ctx, client); err != nil {
 				return false, errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
 			}
 			r.retries++
 		} else {
-			logging.Debugf(ctx, "Not retrying %s", testRun.invocation.Test.Name)
+			logging.Debugf(ctx, "Not retrying %s", testRun.Name())
 		}
 	}
 
