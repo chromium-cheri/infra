@@ -184,6 +184,7 @@ export class MrIssueList extends connectStore(LitElement) {
               menuAlignment="right"
               .columns=${this.columns}
               .queryParams=${this.queryParams}
+              .phaseNames=${this.phaseNames}
             ></mr-show-columns-dropdown>
           </th>
         </tr>
@@ -399,6 +400,10 @@ export class MrIssueList extends connectStore(LitElement) {
        */
       issues: {type: Array},
       /**
+       * List of unique phase names for all phases in issues.
+       */
+      phaseNames: {type: Array},
+      /**
        * A function that takes in an issue and computes whether
        * reranking should be enabled for a given issue.
        */
@@ -446,6 +451,7 @@ export class MrIssueList extends connectStore(LitElement) {
   constructor() {
     super();
     this.issues = [];
+    this.phaseNames = [];
     this._selectedIssues = new Set();
     this.selectionEnabled = false;
     this.starringEnabled = false;

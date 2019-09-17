@@ -98,6 +98,7 @@ const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
     issues: Array,
     progress: Number,
     totalResults: Number,
+    phaseNames: Array,
   }
   comments: Array,
   commentReferences: Object,
@@ -314,6 +315,7 @@ export const hotlists = (state) => state.issue.hotlists;
 export const issueList = (state) => state.issue.issueList.issues;
 export const totalIssues = (state) => state.issue.issueList.totalResults;
 export const issueListProgress = (state) => state.issue.issueList.progress;
+export const issueListPhaseNames = (state) => state.issue.issueList.phaseNames;
 export const issueLoaded = (state) => state.issue.issueLoaded;
 export const permissions = (state) => state.issue.permissions;
 export const presubmitResponse = (state) => state.issue.presubmitResponse;
@@ -700,7 +702,6 @@ export const fetchIssueList =
     let totalIssues;
     let totalCalls;
     const itemsPerCall = (pagination.maxItems || 1000);
-
     const can = Number.parseInt(params.can) || undefined;
 
     dispatch({type: FETCH_ISSUE_LIST_START});
@@ -724,6 +725,20 @@ export const fetchIssueList =
       issuesByRequest[0] = issueList.issues;
       issueLimit = issueList.totalResults;
 
+      // create list of unique phase names for all issue phases.
+      const addUniquePhaseNames = (issues) => {
+        const phaseNamesSet = new Set();
+        issues.forEach(({phases}) => {
+          if (phases) {
+            phases.forEach(({phaseRef: {phaseName}}) => {
+              phaseNamesSet.add(phaseName.toLowerCase());
+            });
+          }
+        });
+        return Array.from(phaseNamesSet);
+      };
+      issueList.phaseNames = addUniquePhaseNames(issuesByRequest[0]);
+
       // determine correct issues to load and number of calls to be made.
       if (issueLimit > (itemsPerCall * maxCalls)) {
         totalIssues = itemsPerCall * maxCalls;
@@ -739,7 +754,6 @@ export const fetchIssueList =
       } else {
         issueList.progress = 1;
       }
-
       dispatch({type: FETCH_ISSUE_LIST_UPDATE, issueList});
 
       // remaining api calls are made.
@@ -767,7 +781,7 @@ export const fetchIssueList =
       }
 
       await Promise.all(promises);
-
+      issueList.phaseNames = addUniquePhaseNames(issueList.issues);
       dispatch({type: FETCH_ISSUE_LIST_SUCCESS, issueList});
     } catch (error) {
       dispatch({type: FETCH_ISSUE_LIST_FAILURE, error});
