@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b67b9a4_20a4b6ec",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-17T19:41:22Z",
+      "side": 1,
+      "message": "only need an RLock and RUnlock here.\n\nSame in Count.\n\nOr, simplify your life and use a regular mutex instead of RWMutex if you don\u0027t care about allowing simultaneous readers. Probably not worth the complexity for negligible performance gain.",
+      "revId": "dc15136d107c16d60308db914ef3968cae05dcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d91d28_f887a240",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-17T19:41:22Z",
+      "side": 1,
+      "message": "Confusing, when all other methods are concurrency safe. Why not just make it concurrency safe, and have it return a reslice of the slice?",
+      "revId": "dc15136d107c16d60308db914ef3968cae05dcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
