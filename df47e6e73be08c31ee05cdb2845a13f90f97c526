@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e268994_b4e1ad97",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T16:51:59Z",
+      "side": 1,
+      "message": "It would be more standard to do the computation for phase names from an issue list in this selector rather than in the action creator for issue list. \n\nSelectors automatically memo-ize and cache values based on state changes, so if phase names are computed in a selector, they will only be re-computed when the issue list actually changes, otherwise the cached version of the computed data will be used, so doing lots of computations in selectors can still be efficient. \n\nThe code should look similar either way, but one advantage of putting this sort of logic in selectors is that it makes things easier to test and edit, since logic is split into smaller functions (instead of having a lot happen in fetchIssueList).",
+      "revId": "df47e6e73be08c31ee05cdb2845a13f90f97c526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
