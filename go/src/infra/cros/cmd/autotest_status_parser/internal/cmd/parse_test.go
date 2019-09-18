@@ -26,35 +26,87 @@ func TestParseResultsFile(t *testing.T) {
 			// the first three strings in a line represent the test status, test
 			// directory and test name (see README.md for a detailed description).
 			input := `
-START	IgnoredDir	Ignored	Ignore lines not starting with "END ".
-GOOD	IgnoredDir	Ignored
-END GOOD	PassDir	Pass
-END GOOD	----	Directoryless	Tests may have no dir.
-END WARN	WarnDir	Warn	WARN is a passing status.
-END FAIL	FailDir	Fail
-END ERROR	ErrorDir	Error
-END WEIRD	WeirdDir	WeirdStatus	Report unknown status strings as failing.
-END FAIL	NamelessDir	----	Fall back to dir name for nameless tests.
-				END FAIL	ManyTabsDir	ManyTabs	Ignore initial tabs.
-END FAIL	----	----	Ignore tests without a name and a dir.
-END FAIL	----	reboot	Ignore tests named reboot.
-END GOOD	Ignore incomplete lines.
-  AutoservRunError: command execution error
+START	Ingored	Pass
+	GOOD	Ignored	Ignored	Comments about "GOOD" tests are ignored.
+END GOOD	Ignored	Ignored
+
+Tests may have no dir.
+START	----	Directoryless
+	GOOD	----	----
+END GOOD	----	----
+
+Fall back to dir name for nameless tests.
+START	NamelessDir	----
+	GOOD	----	----
+END GOOD	----	----	
+
+WARN is a passing status.
+START	----	Warn	This comment is ignored.
+	INFO	----	----	INFO comments are ignored.
+	WARN	----	----	This comment is ignored.	This is a warning.
+END WARN	----	----	This comment is also ignored.
+
+START	----	Fail
+	FAIL	----	----	Something failed.
+END FAIL	----	----
+
+START	----	Error
+	ERROR	----	----	An error occured.
+	ERROR	----	----	There's more to say about the error.
+END ERROR	----	----
+
+Report unknown status strings as failing.
+START	----	WeirdStatus
+	WEIRD	----	----	Comments about unrecognized status values are ignored.
+END WEIRD	----	----
+
+Ignore tests without a name and a dir.
+START	----	----
+	FAIL	SomeDir	SomeName	Something failed.
+END FAIL	----	----
+
+Ignore tests named reboot.
+START	----	reboot
+	FAIL	----	----
+END FAIL	----	----
+
+The "END ..." event defines the verdict.
+Tests may have no dir.
+START	----	Contradictory
+	FAIL	----	----	This test actually succeeds.
+END GOOD	----	----
+
+START	----	NestedTest
+	START	----	SubTest
+		WARN	----	----	A subtest warning.
+	END WARN	----	----
+	FAIL	----	----	An error of the outer test.
+END FAIL	----	----
+
+Declare tests that START but don't END failed.
+START	----	CrashedOuter
+	START	----	CrashedInner
+		WARN	----	----	Something bad is happening.
+	AutoservRunError: command execution error
   stderr:
   This is ignored.`
 			got := parseResultsFile(input)
 
 			want := []*skylab_test_runner.Result_Autotest_TestCase{
-				testCase("Pass", true),
-				testCase("Directoryless", true),
-				testCase("Warn", true),
-				testCase("Fail", false),
-				testCase("Error", false),
-				testCase("WeirdStatus", false),
-				testCase("NamelessDir", false),
-				testCase("ManyTabs", false),
+				testCase("Pass", true, ""),
+				testCase("Directoryless", true, ""),
+				testCase("NamelessDir", true, ""),
+				testCase("Warn", true, "This is a warning.\n"),
+				testCase("Fail", false, "Something failed.\n"),
+				testCase("Error", false, "An error occured.\nThere's more to say about the error.\n"),
+				testCase("WeirdStatus", false, ""),
+				testCase("Contradictory", true, "This test actually succeeds.\n"),
+				testCase("SubTest", true, "A subtest warning.\n"),
+				testCase("NestedTest", false, "An error of the outer test.\n"),
+				testCase("CrashedInner", false, "Something bad is happening.\n"),
+				testCase("CrashedOuter", false, ""),
 			}
-			So(want, ShouldResemble, got)
+			So(got, ShouldResemble, want)
 		})
 }
 
@@ -64,7 +116,7 @@ func TestEmptyResultFile(t *testing.T) {
 		got := parseResultsFile(input)
 
 		want := []*skylab_test_runner.Result_Autotest_TestCase(nil)
-		So(want, ShouldResemble, got)
+		So(got, ShouldResemble, want)
 	})
 }
 
@@ -126,10 +178,11 @@ func TestEmptyExitStatusFile(t *testing.T) {
 		})
 }
 
-func testCase(name string, passed bool) *skylab_test_runner.Result_Autotest_TestCase {
+func testCase(name string, passed bool, summary string) *skylab_test_runner.Result_Autotest_TestCase {
 	output := skylab_test_runner.Result_Autotest_TestCase{
-		Name:    name,
-		Verdict: verdict[passed],
+		Name:                 name,
+		Verdict:              verdict[passed],
+		HumanReadableSummary: summary,
 	}
 	return &output
 }
