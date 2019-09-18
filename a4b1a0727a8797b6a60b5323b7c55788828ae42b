@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "0fcc7403_6120a442",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T20:24:52Z",
+      "side": 1,
+      "message": "LGTM, thanks for making the names clearer!",
+      "parentUuid": "a478bf3d_6c5c357c",
+      "revId": "a4b1a0727a8797b6a60b5323b7c55788828ae42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cb4f1be_a576ad2d",
         "filename": "appengine/monorail/static_src/shared/issue-fields.js",
         "patchSetId": 3
