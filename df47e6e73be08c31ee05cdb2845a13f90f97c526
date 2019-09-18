@@ -16,6 +16,24 @@
       "revId": "df47e6e73be08c31ee05cdb2845a13f90f97c526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf7384f_5b3dd5b1",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T17:18:47Z",
+      "side": 1,
+      "message": "Another advantage to doing this in selectors that I wanted to point out is that it allows us to keep our Redux state lean, rather than storing extra copies of data that can be derived from other data. \n\nIf issue list data is stored directly as Redux state data, then we have to manually make sure the computed phase names are re-calculated every time the issue list data changes. This is easy when we only have one action creator that changes issue list, but it could get hard to maintain if we add more. \n\nHere\u0027s links to some official Redux docs with a bit more context: \n\n- https://redux.js.org/recipes/computing-derived-data - This doc explains some best practices for handling derived data and talks about selectors a bit. \n- https://redux.js.org/recipes/structuring-reducers/normalizing-state-shape - This doc explains a bit why it\u0027s useful not to have duplicate versions of the same data and how to use selectors to avoid this.",
+      "parentUuid": "9e268994_b4e1ad97",
+      "revId": "df47e6e73be08c31ee05cdb2845a13f90f97c526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
