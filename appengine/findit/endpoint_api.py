@@ -15,6 +15,7 @@ import logging
 
 import endpoints
 from google.appengine.api import taskqueue
+from google.appengine.ext import ndb
 from google.protobuf import json_format
 from google.protobuf.field_mask_pb2 import FieldMask
 from protorpc import messages
@@ -37,7 +38,9 @@ from libs.cache_decorator import Cached
 from model import analysis_approach_type
 from model.base_build_model import BaseBuildModel
 from model.flake.analysis.flake_analysis_request import FlakeAnalysisRequest
+from model.flake.flake_issue import FlakeIssue
 from model.suspected_cl_confidence import SuspectedCLConfidence
+from model.test_inventory import LuciTest
 from model.wf_analysis import WfAnalysis
 from model.wf_suspected_cl import WfSuspectedCL
 from model.wf_swarming_task import WfSwarmingTask
@@ -149,6 +152,28 @@ class _Build(messages.Message):
 
 class _FlakeAnalysis(messages.Message):
   queued = messages.BooleanField(1, required=True)
+
+
+class _DisabledTestVariant(messages.Message):
+  variant = messages.StringField(1, repeated=True)
+
+
+class _DisabledTestData(messages.Message):
+  luci_project = messages.StringField(1, required=True)
+  normalized_test_name = messages.StringField(2, required=True)
+  normalized_step_name = messages.StringField(3, required=True)
+  disabled_test_variants = messages.MessageField(
+      _DisabledTestVariant, 4, repeated=True)
+
+
+class _DisabledTestsResponse(messages.Message):
+  test_data = messages.MessageField(_DisabledTestData, 1, repeated=True)
+
+
+class _DisabledTestsRequest(messages.Message):
+  include_tags = messages.StringField(1, repeated=True)
+  exclude_tags = messages.StringField(2, repeated=True)
+  name_only = messages.BooleanField(3, default=False)
 
 
 @Cached(
@@ -847,3 +872,61 @@ class FindItApi(remote.Service):
         build_count_with_v1_responses)
     return findit_result.BuildFailureAnalysisResponseCollection(
         responses=results)
+
+  def _GetTestsByTags(self, tags_to_include, tags_to_exclude):
+    disabled_test_query = LuciTest.query(LuciTest.disabled == True)
+    for tag in tags_to_include:
+      disabled_test_query = disabled_test_query.filter(LuciTest.tags == tag)
+    if not tags_to_exclude:
+      return disabled_test_query.fetch()
+
+    return [
+        test for test in disabled_test_query
+        if not any(tag in tags_to_exclude for tag in test.tags)
+    ]
+
+  def _CreateDisabledTestsResponse(self, disabled_tests, name_only):
+    tests = []
+    for test in disabled_tests:
+      test_data = _DisabledTestData(
+          luci_project=test.luci_project,
+          normalized_step_name=test.normalized_step_name,
+          normalized_test_name=test.normalized_test_name,
+      )
+      if name_only:
+        tests.append(test_data)
+        continue
+
+      disabled_test_variants = []
+      for variant in test.disabled_test_variants:
+        variant = [configuration for configuration in variant]
+        disabled_test_variants.append(_DisabledTestVariant(variant=variant))
+      test_data.disabled_test_variants = disabled_test_variants
+      tests.append(test_data)
+    return tests
+
+  @gae_ts_mon.instrument_endpoint()
+  @endpoints.method(
+      _DisabledTestsRequest,
+      _DisabledTestsResponse,
+      path='disabledtests',
+      name='disabledtests')
+  def GetFilteredDisabledTests(self, request):
+    """Returns disabled tests that satisfy the provided filters.
+
+    Currently supports filtering by tags.
+      - include_tags: return tests which contain all the tags in include_tags.
+      - exlcude_tags: do not return tests which contain any tag in exclude_tags.
+      - if no tags are specified, the default is to return all disabled tests.
+
+    Args:
+      request (_DisabledTestsRequest): Specifices which filters to apply.
+
+    Returns:
+      _DisabledTestsResponse: a list of disabled tests.
+    """
+    _ValidateOauthUser()
+
+    tests = self._GetTestsByTags(request.include_tags, request.exclude_tags)
+    test_data = self._CreateDisabledTestsResponse(tests, request.name_only)
+    return _DisabledTestsResponse(test_data=test_data)

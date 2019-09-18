@@ -11,6 +11,7 @@ import re
 from buildbucket_proto.build_pb2 import Build
 from buildbucket_proto.build_pb2 import BuilderID
 from google.appengine.api import taskqueue
+from google.appengine.ext import ndb
 import webtest
 
 from testing_utils import testing
@@ -25,6 +26,8 @@ from libs import analysis_status
 from model import analysis_approach_type
 from model.base_build_model import BaseBuildModel
 from model.base_suspected_cl import RevertCL
+from model.flake.flake_issue import FlakeIssue
+from model.test_inventory import LuciTest
 from model.wf_analysis import WfAnalysis
 from model.wf_suspected_cl import WfSuspectedCL
 from model.wf_swarming_task import WfSwarmingTask
@@ -1563,3 +1566,129 @@ class FinditApiTest(testing.EndpointsTestCase):
     mock_logging.assert_called_once_with(
         '%d build failure(s), while findit_v2 can provide results for%d, and'
         ' findit_v1 can provide results for %d.', 2, 0, 1)
+
+  @mock.patch.object(endpoint_api, '_ValidateOauthUser')
+  def testGetFilteredDisabledTestsNoTags(self, _):
+    response = self.call_api(
+        'GetFilteredDisabledTests',
+        body={
+            'include_tags': [],
+            'exclude_tags': [],
+        })
+    self.assertEqual(200, response.status_int)
+    self.assertIsNone(response.json_body.get('test_data'))
+
+  @mock.patch.object(endpoint_api, '_ValidateOauthUser')
+  def testGetFilteredDisabledTestsNameOnly(self, _):
+    test_1 = LuciTest(
+        key=LuciTest.CreateKey('chromium', 'normal_step1', 'test_1'),
+        disabled_test_variants={('config1',)},
+        issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
+        tags=[
+            'component::mock_component',
+            'step::mock_step (with patch)',
+            'test_type::mock_step',
+        ])
+    test_1.put()
+    test_2 = LuciTest(
+        key=LuciTest.CreateKey('chromium', 'normal_step2', 'test_2'),
+        disabled_test_variants={('config1',)},
+        issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
+        tags=[
+            'component::mock_component',
+            'step::mock_step (without patch)',
+            'test_type::mock_step',
+        ])
+    test_2.put()
+    test_3 = LuciTest(
+        key=LuciTest.CreateKey('chromium', 'normal_step3', 'test_3'),
+        disabled_test_variants=set(),
+        issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
+        tags=[
+            'component::mock_component',
+            'test_type::mock_step',
+        ])
+    test_3.put()
+
+    request_body = {
+        'include_tags': [
+            'component::mock_component',
+            'test_type::mock_step',
+        ],
+        'exclude_tags': ['step::mock_step (with patch)',],
+        'name_only': True
+    }
+    expected_test = {
+        'luci_project': 'chromium',
+        'normalized_step_name': 'normal_step2',
+        'normalized_test_name': 'test_2'
+    }
+    response = self.call_api('GetFilteredDisabledTests', body=request_body)
+    self.assertEqual(200, response.status_int)
+
+    actual_test_data = response.json_body.get('test_data', [])
+    self.assertEqual(1, len(actual_test_data))
+    self.assertIn(expected_test, actual_test_data)
+
+  @mock.patch.object(endpoint_api, '_ValidateOauthUser')
+  def testGetFilteredDisabledTestsNoTags(self, _):
+    response = self.call_api(
+        'GetFilteredDisabledTests',
+        body={
+            'include_tags': [],
+            'exclude_tags': [],
+        })
+    self.assertEqual(200, response.status_int)
+    self.assertIsNone(response.json_body.get('test_data'))
+
+  # pylint: disable=line-too-long
+  @mock.patch.object(endpoint_api, '_ValidateOauthUser')
+  def testGetFilteredDisabledTests(self, _):
+    test_1 = LuciTest(
+        key=LuciTest.CreateKey('chromium', 'normal_step1', 'test_1'),
+        disabled_test_variants={('config1',)},
+        tags=[
+            'component::mock_component',
+            'step::mock_step (with patch)',
+            'test_type::mock_step',
+        ])
+    test_1.put()
+    test_2 = LuciTest(
+        key=LuciTest.CreateKey('chromium', 'normal_step2', 'test_2'),
+        disabled_test_variants={('config1',)},
+        tags=[
+            'component::mock_component',
+            'step::mock_step (without patch)',
+            'test_type::mock_step',
+        ])
+    test_2.put()
+    test_3 = LuciTest(
+        key=LuciTest.CreateKey('chromium', 'normal_step3', 'test_3'),
+        disabled_test_variants=set(),
+        tags=[
+            'component::mock_component',
+            'test_type::mock_step',
+        ])
+    test_3.put()
+
+    request_body = {
+        'include_tags': [
+            'component::mock_component',
+            'test_type::mock_step',
+        ],
+        'exclude_tags': ['step::mock_step (with patch)',],
+    }
+    expected_test = {
+        'luci_project': 'chromium',
+        'normalized_step_name': 'normal_step2',
+        'normalized_test_name': 'test_2',
+        'disabled_test_variants': [{
+            'variant': ['config1'],
+        },],
+    }
+    response = self.call_api('GetFilteredDisabledTests', body=request_body)
+    self.assertEqual(200, response.status_int)
+
+    actual_test_data = response.json_body.get('test_data', [])
+    self.assertEqual(1, len(actual_test_data))
+    self.assertIn(expected_test, actual_test_data)
