@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5293929_787bf2c8",
+        "filename": "appengine/monorail/static_src/elements/ezt/ezt-show-columns-connector.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T22:08:20Z",
+      "side": 1,
+      "message": "Nit: I made this mistake first with initialColumns and columns, so my bad. But since there are getters for these values, the property definitions aren\u0027t needed. The getters end up overriding the properties.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "c61f206a0d9dfa04a8e5be035843be3c0ed257a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d3f423_788ce62f",
+        "filename": "appengine/monorail/static_src/elements/ezt/ezt-show-columns-connector.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T22:08:20Z",
+      "side": 1,
+      "message": "Just to make sure I understand this CL correctly, is this value meant to be used in a later CL? I tried searching for it, but it seems to be unused.",
+      "revId": "c61f206a0d9dfa04a8e5be035843be3c0ed257a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
