@@ -21,6 +21,7 @@ package scheduler
 
 import (
 	"context"
+	"sync"
 	"testing"
 	"time"
 
@@ -47,12 +48,12 @@ func TestClone(t *testing.T) {
 			// Null out memoization fields.
 			for _, t := range s.state.queuedRequests {
 				t.memoizedFanoutGroup = ""
-				t.fanoutGroupIsMemoized = false
+				t.memoizeFanoutGroupOnce = sync.Once{}
 			}
 			for _, w := range s.state.workers {
 				if !w.IsIdle() {
 					w.runningTask.request.memoizedFanoutGroup = ""
-					w.runningTask.request.fanoutGroupIsMemoized = false
+					w.runningTask.request.memoizeFanoutGroupOnce = sync.Once{}
 				}
 			}
 

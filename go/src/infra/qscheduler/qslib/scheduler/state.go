@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"infra/qscheduler/qslib/protos"
@@ -84,8 +85,8 @@ type TaskRequest struct {
 	// without being matched to a worker.
 	examinedTime time.Time
 
-	fanoutGroupIsMemoized bool
-	memoizedFanoutGroup   fanoutGroup
+	memoizedFanoutGroup    fanoutGroup
+	memoizeFanoutGroupOnce sync.Once
 }
 
 // ConfirmedTime returns the latest time at which the task request's state was
@@ -111,28 +112,23 @@ func requestProto(r *TaskRequest, mb *mapBuilder) *protos.TaskRequest {
 // and provisionable labels, and thus identifies the fanout group to be
 // used for this account.
 func (t *TaskRequest) fanoutGroup() fanoutGroup {
-	if t.fanoutGroupIsMemoized {
-		return t.memoizedFanoutGroup
-	}
+	t.memoizeFanoutGroupOnce.Do(func() {
+		if t.AccountID == "" {
+			return
+		}
+		provisionable := make([]string, len(t.ProvisionableLabels))
+		copy(provisionable, t.ProvisionableLabels)
+		sort.Strings(provisionable)
 
-	if t.AccountID == "" {
-		t.memoizedFanoutGroup = ""
-		t.fanoutGroupIsMemoized = true
-		return t.memoizedFanoutGroup
-	}
+		elems := []string{string(t.AccountID)}
+		elems = append(elems, provisionable...)
+		// This separator is just an arbitrary string that is very unlikely to be
+		// encountered in the wild in account IDs or provisionable labels.
+		const separator = "$;~$"
 
-	provisionable := make([]string, len(t.ProvisionableLabels))
-	copy(provisionable, t.ProvisionableLabels)
-	sort.Strings(provisionable)
+		t.memoizedFanoutGroup = fanoutGroup(strings.Join(elems, separator))
+	})
 
-	elems := []string{string(t.AccountID)}
-	elems = append(elems, provisionable...)
-	// This separator is just an arbitrary string that is very unlikely to be
-	// encountered in the wild in account IDs or provisionable labels.
-	const separator = "$;~$"
-
-	t.memoizedFanoutGroup = fanoutGroup(strings.Join(elems, separator))
-	t.fanoutGroupIsMemoized = true
 	return t.memoizedFanoutGroup
 }
 
