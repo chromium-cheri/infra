@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3e449187_f8c9ea1a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2019-09-18T23:11:42Z",
+      "side": 1,
+      "message": "Done. Thank you so much for the explanation. :)",
+      "parentUuid": "08cb85db_7f00d2ec",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76f4747_5b73d6ab",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 5
