@@ -19,6 +19,41 @@
     },
     {
       "key": {
+        "uuid": "11247bb3_f2104e2c",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T00:36:36Z",
+      "side": 1,
+      "message": "Yeah, feel free to delete this. Right now, it\u0027s up to the UI using Redux to figure out how to display errors, so whether we display pRPC errors to users is a bit inconsistent. \n\nI\u0027d like to eventually design a system where we can throw errors in the frontend and different levels of the UI can \"catch\" those errors. \n\nFor example, something like if the issue detail page renders a pRPC error inline within the issue page, then the error stops propagating. Otherwise, all pRPC errors by default should show up in toasts or a similar UI element. But I haven\u0027t designed or coded this yet - just throwing that idea out there, so you can think about how we can improve frontend error handling too too!",
+      "parentUuid": "ba64d3a5_24ea1fdd",
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d46c491_dcfa9488",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T00:36:36Z",
+      "side": 1,
+      "message": "Thanks for writing action creator tests! :D",
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f29996ed_5a8cc65b",
         "filename": "appengine/monorail/static_src/shared/gapi-loader.js",
         "patchSetId": 1
@@ -35,6 +70,53 @@
         "startChar": 4,
         "endLine": 35,
         "endChar": 5
+      },
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e1f5062_b7e5c0f1",
+        "filename": "appengine/monorail/static_src/shared/gapi-loader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T00:36:36Z",
+      "side": 1,
+      "message": "If this is just for testing, some thoughts: \n\n- Could we try having the tests use sinon\u0027s fake server to replace the real server?\n https://sinonjs.org/releases/latest/fake-xhr-and-server/ \n- Is there another intermediate level we could somehow stub this request at? ie: could we somehow stub signin.init or change the server scope to localhost or similar? If we can\u0027t directly stub signin, one pattern that could be used is allowing loadGapi to take in an optional argument to override signin. eg, something like: \n\nexport default function loadGapi(signinImpl \u003d signin)",
+      "parentUuid": "f29996ed_5a8cc65b",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5579351_aaef532e",
+        "filename": "appengine/monorail/static_src/shared/gapi-loader.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T00:36:36Z",
+      "side": 1,
+      "message": "This will override window.CS_env for all future tests.\n\nUsing this approach, we probably want to make sure we add an afterEach hook that restores window.CS_env to its state from before the test.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 50
       },
       "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
