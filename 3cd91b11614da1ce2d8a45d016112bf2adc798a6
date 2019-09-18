@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe4ec955_fecf3b35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "1. Avoid go links in public CLs.\n2. Avoid demo links in the commit message because commit message will stay forever, however, the demo link is temporary.\n\nIn general, demo links are better to be shared via cl comments or cl replies.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6a3bd83_d7c68894",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "No need to make any change, but wanted to share a general tip on how to write comments in the future: whenever you write a comment, pretend that you\u0027re someone who reads the code for the first time in his/her life, and see if it makes sense. Specifically, for this comment, it\u0027s useless for someone who doesn\u0027t have the context as it doesn\u0027t explain what a disabled test\u0027s data looks like, and that\u0027s the most interesting part.\n\nNote that the same principle applies to writing code.",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e26e3dd_9de41dc9",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "Is this new line necessary?",
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccf1483_55f8f2b0",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "trailing \",\" for consistency.",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 83
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b361bbbc_b4903a5d",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "Why is this one two-way biding? Will the UI allow editing the issue id?",
+      "range": {
+        "startLine": 32,
+        "startChar": 43,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f8ac3d_84a295e2",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "Reduce the #whitespaces to 2 for consistency.",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee09069_f282d548",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "Add two spaces\u0027 indentation.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9f1853_aae85664",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "unnecessary whitespace?",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ee4db0_f0f86f9d",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "Is this the same as?\nreturn (disabled_test.issues \u0026\u0026 disabled_test.issues.length \u003e 0)",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 82
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd78c9c8_5bf16412",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-18T16:21:57Z",
+      "side": 1,
+      "message": "one more space\u0027s indentation.",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
