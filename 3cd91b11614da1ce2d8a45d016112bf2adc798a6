@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "c6cddf99_076ae061",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-18T17:58:36Z",
+      "side": 1,
+      "message": "Doesn\u0027t hurt to keep it, right?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13657707_3aaf7214",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-18T17:58:36Z",
+      "side": 1,
+      "message": "to save one level of indentation:\nif not issue:\n  continue\n...",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e26e3dd_9de41dc9",
         "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
         "patchSetId": 2
