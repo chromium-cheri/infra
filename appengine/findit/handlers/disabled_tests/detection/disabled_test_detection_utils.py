@@ -5,6 +5,8 @@
 
 import re
 
+from model.flake.flake_issue import FlakeIssue
+
 DEFAULT_PAGE_SIZE = 100
 _TEST_FILTER_NAME = 'test'
 
@@ -66,5 +68,18 @@ def GenerateDisabledTestsData(disabled_tests):
     disabled_test_dict = disabled_test.to_dict()
     disabled_test_dict['disabled_test_variants'] = _SummarizeDisabledVariants(
         disabled_test_dict['disabled_test_variants'])
+    del disabled_test_dict['issue_keys']
+    disabled_test_dict['issues'] = []
+    for issue_key in disabled_test.issue_keys:
+      issue = issue_key.get()
+      if issue:
+        issue_dict = {
+            'issue_link':
+                FlakeIssue.GetLinkForIssue(issue.monorail_project,
+                                           issue.issue_id),
+            'issue_id':
+                issue.issue_id
+        }
+        disabled_test_dict['issues'].append(issue_dict)
     disabled_tests_data.append(disabled_test_dict)
   return disabled_tests_data
