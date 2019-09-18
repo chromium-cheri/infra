@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ce9caa7_0dc441bf",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T17:00:17Z",
+      "side": 1,
+      "message": "Nit: PHASEFIELD -\u003e PHASE_FIELD?",
+      "revId": "a4b1a0727a8797b6a60b5323b7c55788828ae42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f30d3ff8_43c65d98",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T17:00:17Z",
+      "side": 1,
+      "message": "Nit: Can this stay a const?",
+      "revId": "a4b1a0727a8797b6a60b5323b7c55788828ae42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cb4f1be_a576ad2d",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T17:00:17Z",
+      "side": 1,
+      "message": "Would it make sense to check if the fieldKey includes PHASEFIELD_COL_DELIMITER_REGEX so that we only have the format for phase fields hard-coded in one place?",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 28
+      },
+      "revId": "a4b1a0727a8797b6a60b5323b7c55788828ae42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44afc34c_dda09dab",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T17:00:17Z",
+      "side": 1,
+      "message": "Nit: We have a helper function for generating this key: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/shared/metadata-helpers.js?l\u003d39 \n\nUsing it will make it easier to change the key format in the future if we need.",
+      "revId": "a4b1a0727a8797b6a60b5323b7c55788828ae42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
