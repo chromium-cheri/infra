@@ -70,6 +70,30 @@
       "revId": "39573da8b491936f653dc25c800421c079f2bf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6bd46ac_46ff0a4e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-18T17:59:27Z",
+      "side": 1,
+      "message": "The \"test NA\" functionality is not implemented yet (see crbug.com/846770). Now that I think about it we want a new separate value Result_Autotest_TestCase_VERDICT_NO_VERDICT for that behavior and declare failure for Result_Autotest_TestCase_VERDICT_UNDEFINED.\nRight now Result_Autotest_TestCase_VERDICT_UNDEFINED occurs only when something bad happened to results.json.",
+      "parentUuid": "14ba9d8b_f22f86f8",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 52
+      },
+      "revId": "39573da8b491936f653dc25c800421c079f2bf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
