@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "80379e2d_4b79a496",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T22:10:38Z",
+      "side": 1,
+      "message": "Definitely should have a way to suppress or explicitly decide which errors show up in the UI. (thought for a client error, there should probably ideally be some sort of user visible message saying that the request failed, even if the reason is hidden, which does bring up the design consideration that user errors and programmer errors will often be different)\n\nThere\u0027s not an easy way right now, unfortunately, to do something in particular with all Redux errors (unless we chose to remove all try/catches or something) because Redux errors are currently each mostly a bunch of different variables that happen to be in the Redux state, usually with \"Error\" as a suffix. There\u0027s not a specific error pipeline or anything like that yet. \n\nIt\u0027d be nice to have something like that though! I like the idea of passing errors through clientmon as well, at least if they\u0027re unhandled errors. One trickiness to consider with errors + Redux is that the action creator async code itself runs separately from the code that dispatches an action. Which means that if you throw an error in an async action creator, it won\u0027t make its way to back to the code that originally called the action creator. There\u0027s probably patterns people have come up for this though! I haven\u0027t looked too deeply myself. \n\nThings to discuss in a possible future design doc!",
+      "parentUuid": "ea243c00_a0f47011",
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d46c491_dcfa9488",
         "filename": "appengine/monorail/static_src/reducers/issue.test.js",
         "patchSetId": 1
