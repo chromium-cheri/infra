@@ -16,6 +16,24 @@
       "revId": "a645079484630050678bf050da432a5108f3b231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fea315_9b386cb2",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-18T19:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25665ea5_d7b51ab6",
+      "revId": "a645079484630050678bf050da432a5108f3b231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

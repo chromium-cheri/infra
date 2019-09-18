@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "560d2bb9_f9132a83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-18T19:42:30Z",
+      "side": 1,
+      "message": "Ooh, very cool. My workflow so far has been copypasting slightly modded commands scraped from CQ+1 runs. This looks way more convenient. :)\n\nTo clarify, the specific type of testing I have in mind is having Tricium make actual comments on the CL. So, more ensuring that everything\u0027s hooked up properly than \"does this recipe not crash and burn?\"",
+      "parentUuid": "337ac8cb_1d6b64ad",
+      "range": {
+        "startLine": 14,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a231fae_9948e484",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -53,6 +77,24 @@
       "writtenOn": "2019-09-17T23:41:36Z",
       "side": 1,
       "message": "Hm, AFAIK usually scripts inside of \"resources\" directories in recipes are usually used only in that recipe; I think if we want to use it for multiple builders we may want to move it somewhere else, although I\u0027m not sure whether the best way to do that will be to move it to a shared recipe module, or something else.",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "963af4d4_612b79d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-18T19:42:30Z",
+      "side": 1,
+      "message": "Good point. I\u0027m personally happy to worry about this particular bit when it actually becomes a problem, so I\u0027m leaning towards keeping tricium_clang_tidy.py in tricium_analyze.resources for now. Should be easy enough to `git mv` when/if necessary",
+      "parentUuid": "497b4047_7893b147",
       "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "94c2b271_1f17c46f",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-18T19:42:30Z",
+      "side": 1,
+      "message": "https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1005370 -- thanks!",
+      "parentUuid": "e2133747_8c23c60a",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f81835e5_f8990e16",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 6
@@ -131,6 +191,30 @@
       "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55cdb435_f2cee26b",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-18T19:42:30Z",
+      "side": 1,
+      "message": "I am one with the yapf and the yapf is one with me :)\n\nI added a .style.yapf in my top-level infra/ dir so I can be more consistent with the desired style here. Happy to add similar ones wherever if you\u0027re interested.",
+      "parentUuid": "f81835e5_f8990e16",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "a54248aa_e90b2f5d",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-18T19:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875622d1_aa956bfd",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 7
+      },
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd69d99_c233316c",
         "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
         "patchSetId": 6
@@ -171,6 +279,24 @@
       "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61706d75_a6a8f91e",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-18T19:42:30Z",
+      "side": 1,
+      "message": "Yeah, good call. Refactored a bit here and added tests. They don\u0027t cover as much as I\u0027d ideally like since py2 lacks a good built-in mocking module IIRC. Please let me know if you\u0027d like better coverage.",
+      "parentUuid": "8bd69d99_c233316c",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
