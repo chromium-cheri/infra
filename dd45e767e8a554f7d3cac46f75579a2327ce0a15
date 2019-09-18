@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01118d59_bb95210b",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-18T18:47:01Z",
+      "side": 1,
+      "message": "is this necessary? defensive programming can be dangerous by obscuring failures. let\u0027s just let the parser panic in such a case.\n\nSame in other methods.",
+      "revId": "dd45e767e8a554f7d3cac46f75579a2327ce0a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30cfd0d0_f94e422d",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-18T18:47:01Z",
+      "side": 1,
+      "message": "s/Ingored/Ignored",
+      "revId": "dd45e767e8a554f7d3cac46f75579a2327ce0a15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
