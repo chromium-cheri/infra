@@ -98,6 +98,7 @@ const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
     issues: Array,
     progress: Number,
     totalResults: Number,
+    phaseNames: Array,
   }
   comments: Array,
   commentReferences: Object,
@@ -314,6 +315,7 @@ export const hotlists = (state) => state.issue.hotlists;
 export const issueList = (state) => state.issue.issueList.issues;
 export const totalIssues = (state) => state.issue.issueList.totalResults;
 export const issueListProgress = (state) => state.issue.issueList.progress;
+export const issueListPhaseNames = (state) => state.issue.issueList.phaseNames;
 export const issueLoaded = (state) => state.issue.issueLoaded;
 export const permissions = (state) => state.issue.permissions;
 export const presubmitResponse = (state) => state.issue.presubmitResponse;
@@ -767,6 +769,17 @@ export const fetchIssueList =
       }
 
       await Promise.all(promises);
+
+      // create list of unique phase names for all issue phases.
+      const phaseNamesSet = new Set();
+      issueList.issues.forEach(({phases}) => {
+        if (phases) {
+          phases.forEach(({phaseRef: {phaseName}}) => {
+            phaseNamesSet.add(phaseName.toLowerCase());
+          });
+        }
+      });
+      issueList.phaseNames = [...Array.from(phaseNamesSet)];
 
       dispatch({type: FETCH_ISSUE_LIST_SUCCESS, issueList});
     } catch (error) {

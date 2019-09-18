@@ -482,7 +482,9 @@ describe('issue', () => {
     it('fetchIssueList makes several calls to ListIssues', async () => {
       prpcCall.callsFake(() => {
         return {
-          issues: [{localId: 1}, {localId: 2}, {localId: 3}],
+          issues: [
+            {localId: 1, phases: [{phaseRef: {phaseName: 'chicken-phase'}}]},
+            {localId: 2}, {localId: 3}],
           totalResults: 6,
         };
       });
@@ -495,11 +497,14 @@ describe('issue', () => {
       sinon.assert.calledWith(dispatch, {
         type: 'FETCH_ISSUE_LIST_SUCCESS',
         issueList: {
-          issues:
-            [{localId: 1}, {localId: 2}, {localId: 3},
-              {localId: 1}, {localId: 2}, {localId: 3}],
+          issues: [
+            {localId: 1, phases: [{phaseRef: {phaseName: 'chicken-phase'}}]},
+            {localId: 2}, {localId: 3},
+            {localId: 1, phases: [{phaseRef: {phaseName: 'chicken-phase'}}]},
+            {localId: 2}, {localId: 3}],
           progress: 1,
           totalResults: 6,
+          phaseNames: ['chicken-phase'],
         },
       });
     });
@@ -521,6 +526,7 @@ describe('issue', () => {
           issues: [{localId: 1}, {localId: 2}, {localId: 3}],
           progress: 1,
           totalResults: 6,
+          phaseNames: [],
         },
       });
     });
@@ -538,6 +544,35 @@ describe('issue', () => {
           issues: [],
           progress: 1,
           totalResults: 0,
+          phaseNames: [],
+        },
+      });
+    });
+
+    it('calculates the correct phaseNames', async () => {
+      const issues = [
+        {localId: 1, phases: [{phaseRef: {phaseName: 'chicken-phase'}}]},
+        {localId: 2, phases: [{phaseRef: {phaseName: 'chicken-PHASE'}},
+          {phaseRef: {phaseName: 'cow-phase'}}]},
+      ];
+      prpcCall.callsFake(() => {
+        return {
+          issues: issues,
+          totalResults: 2,
+        };
+      });
+
+      const dispatch = sinon.stub();
+      const action = issue.fetchIssueList({}, 'chromium', {maxItems: 2}, 1);
+      await action(dispatch);
+
+      sinon.assert.calledWith(dispatch, {
+        type: 'FETCH_ISSUE_LIST_SUCCESS',
+        issueList: {
+          issues: issues,
+          progress: 1,
+          totalResults: 2,
+          phaseNames: ['chicken-phase', 'cow-phase'],
         },
       });
     });
@@ -554,6 +589,7 @@ describe('issue', () => {
         issueList: {
           issues: [],
           progress: 1,
+          phaseNames: [],
         },
       });
     });
