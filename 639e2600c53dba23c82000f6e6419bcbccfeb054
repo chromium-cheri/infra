@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "337ac8cb_1d6b64ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-18T01:10:09Z",
+      "side": 1,
+      "message": "Have you been using led? (https://cs.chromium.org/chromium/infra/go/src/infra/tools/led/main.go?rcl\u003d2bbbc853f25b8d7de401b8585b83150206065593\u0026l\u003d56)\n\nIt\u0027s how I do all my recipe development/testing/debugging.",
+      "range": {
+        "startLine": 14,
+        "startChar": 35,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a231fae_9948e484",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -36,6 +59,23 @@
     },
     {
       "key": {
+        "uuid": "88aa3dcb_aea468b7",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-18T01:10:09Z",
+      "side": 1,
+      "message": "Since this doesn\u0027t depend on anything in infra/infra.git (or any of its downstream repos), and since it looks very coupled to chromium builders, this should move to tools/build.git, where all of chromium\u0027s builder/recipe configs live. ie:\nhttps://chromium.googlesource.com/chromium/tools/build/+/master/scripts/slave/recipes/\n\n@Quinten, feel free to disagree. A case could be made that we\u0027d want this recipe to live in the same repo as tricium server code (which I believe is infra/infra.git). But then again we have a tricium recipe_module in the recipe_engine, so that kinda renders that point moot..",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c7487b3_122aae7b",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 6
@@ -47,6 +87,47 @@
       "writtenOn": "2019-09-17T23:41:36Z",
       "side": 1,
       "message": "I think it should probably be a separate/custom builder. In fuchsia it is also in a separate bucket called \"tricium\" too (https://ci.chromium.org/p/fuchsia/builders/tricium/tricium).\n\nI\u0027m not completely sure right now what\u0027s the best way to set it up though.",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2133747_8c23c60a",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-18T01:10:09Z",
+      "side": 1,
+      "message": "+1\n\nFortunately, me/agable\u0027s team are very proficient at spinning up at new chromium builders. So feel free to file a bug under component:Infra\u003eClient\u003eChrome and we can throw one together for you.",
+      "parentUuid": "1c7487b3_122aae7b",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f81835e5_f8990e16",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-18T01:10:09Z",
+      "side": 1,
+      "message": "Note that chromium\u0027s python style guide (and most/all of its infra repos) uses 2-space indents instead of 4-space. See https://chromium.googlesource.com/chromium/src/+/master/styleguide/python/python.md\nSo it\u0027s worth conforming to all our other recipe code and go with 2.\n\nDifferent from CrOS, I know :)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
       "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
