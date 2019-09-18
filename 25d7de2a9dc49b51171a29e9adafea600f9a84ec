@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1373ba94_faa860d4",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-18T21:56:44Z",
+      "side": 1,
+      "message": "IMO, labelling a comment from Tricium as \"error\" seems strange for some reason, although I see that you\u0027re indicating that different things are different severity levels...\n\nMaybe it\u0027s because, to me, \"error\" sounds like a program did something unexpected -- rather than a human doing something that we want to discourage.",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "25d7de2a9dc49b51171a29e9adafea600f9a84ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03f0522b_c69cb61f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-18T21:56:44Z",
+      "side": 1,
+      "message": "// Line comments\nare used in most Go code (even when the comment is more than one line, like here).",
+      "revId": "25d7de2a9dc49b51171a29e9adafea600f9a84ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a30d1e9a_7ddfe142",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-18T21:56:44Z",
+      "side": 1,
+      "message": "This could be package-private (now \u003d time.Now).",
+      "revId": "25d7de2a9dc49b51171a29e9adafea600f9a84ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7111ad69_59c7676c",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-18T21:56:44Z",
+      "side": 1,
+      "message": "This might be trickier :-P I guess to avoid relying on an external service, you could potentially assume on the fact that milestones should be 6 weeks apart. Not sure if that\u0027s a good idea though.",
+      "revId": "25d7de2a9dc49b51171a29e9adafea600f9a84ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
