@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "08cb85db_7f00d2ec",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-18T23:07:52Z",
+      "side": 1,
+      "message": "The line appears unindented because it\u0027s part of a literal multi-line string, and we don\u0027t want the tab included in the string.\n\n(There are format tools for go (gofmt), and this file is formatted.)",
+      "parentUuid": "3ba4d174_d58a4bbf",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76f4747_5b73d6ab",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-18T23:07:52Z",
+      "side": 1,
+      "message": "I think these spaces at EOL can be removed - I believe the message would appear the same without the space at the end of the line, since there\u0027s a newline right after it.",
+      "range": {
+        "startLine": 34,
+        "startChar": 95,
+        "endLine": 34,
+        "endChar": 96
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8324e4a0_c4808464",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 5
@@ -39,6 +80,30 @@
       "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae5b36f_56b96082",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-18T23:07:52Z",
+      "side": 1,
+      "message": "Reported not useful -- I wonder whether we want to update spellchecker to stop flagging \"hist\"...",
+      "parentUuid": "f2d8d0fe_f5523669",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
