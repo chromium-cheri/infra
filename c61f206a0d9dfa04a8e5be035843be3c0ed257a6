@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3839992_186e1ade",
+        "filename": "appengine/monorail/static_src/elements/ezt/ezt-show-columns-connector.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-09-18T22:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5293929_787bf2c8",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "c61f206a0d9dfa04a8e5be035843be3c0ed257a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5d3f423_788ce62f",
         "filename": "appengine/monorail/static_src/elements/ezt/ezt-show-columns-connector.js",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "c61f206a0d9dfa04a8e5be035843be3c0ed257a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4885c6fc_6d3820f5",
+        "filename": "appengine/monorail/static_src/elements/ezt/ezt-show-columns-connector.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-09-18T22:13:45Z",
+      "side": 1,
+      "message": "yes, this will be used like so:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1809485/6/appengine/monorail/static_src/elements/ezt/ezt-show-columns-connector.js",
+      "parentUuid": "c5d3f423_788ce62f",
+      "revId": "c61f206a0d9dfa04a8e5be035843be3c0ed257a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
