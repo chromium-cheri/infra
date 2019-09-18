@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "228c8671_f74ada40",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-18T19:40:40Z",
+      "side": 1,
+      "message": "Whoops, I missed that assignment. Re-reading it does make me realize that maybe we could make this a bit clearer to follow. What do you think about: \n\n- Rename fieldKey on this line to columnKey (since it\u0027s a full column name, not necessarily a field name)\n- Rename fieldKey below to fieldName and make both fieldName and phaseName consts. ie: \n const [phaseName, fieldName] \u003d columnKey.split(PHASEFIELD_COL_DELIMITER_REGEX);",
+      "parentUuid": "61db098f_f1a2d1ec",
+      "revId": "a4b1a0727a8797b6a60b5323b7c55788828ae42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cb4f1be_a576ad2d",
         "filename": "appengine/monorail/static_src/shared/issue-fields.js",
         "patchSetId": 3
