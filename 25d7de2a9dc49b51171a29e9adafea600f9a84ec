@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d04566ab_fa5c7ad3",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2019-09-18T22:33:22Z",
+      "side": 1,
+      "message": "Agreed, maybe WARNING (if it\u0027s blocking issue) or INFO (if it\u0027s not blocking). \n\nMake sure updating the variable names as well.",
+      "parentUuid": "1373ba94_faa860d4",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "25d7de2a9dc49b51171a29e9adafea600f9a84ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03f0522b_c69cb61f",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 4
