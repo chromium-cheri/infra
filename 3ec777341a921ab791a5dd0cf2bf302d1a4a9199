@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f99a7db8_19e039f5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-18T21:24:55Z",
+      "side": 1,
+      "message": "This is the bug. cmd.Config creation generates a logdog URL with a random string.\nThis is very non-obvious, will take an AI to fix that as well.",
+      "range": {
+        "startLine": 108,
+        "startChar": 5,
+        "endLine": 108,
+        "endChar": 11
+      },
+      "revId": "3ec777341a921ab791a5dd0cf2bf302d1a4a9199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
