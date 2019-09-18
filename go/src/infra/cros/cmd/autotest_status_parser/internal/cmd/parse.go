@@ -194,15 +194,19 @@ func getPrejobVerdict(prejobDir string) skylab_test_runner.Result_Prejob_Step_Ve
 // parseResultsFile extracts all test case results from contents of a
 // status.log file.
 func parseResultsFile(contents string) []*skylab_test_runner.Result_Autotest_TestCase {
+	var stack testCaseStack
 	lines := strings.Split(contents, "\n")
 	testCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 
 	for _, line := range lines {
-		testCase := parseLine(line)
+		testCase := stack.parseLine(line)
 		if testCase != nil {
 			testCases = append(testCases, testCase)
 		}
 	}
+
+	testCases = append(testCases, stack.flush()...)
+
 	// Stay consistent with the default value which is nil.
 	if len(testCases) == 0 {
 		return nil
@@ -210,33 +214,137 @@ func parseResultsFile(contents string) []*skylab_test_runner.Result_Autotest_Tes
 	return testCases
 }
 
-// parseLine decides whether a given line of status.log contains a test case
-// verdict and if so converts it into a TestCase proto.
-func parseLine(line string) *skylab_test_runner.Result_Autotest_TestCase {
-	parts := strings.Split(strings.Trim(line, "\t"), "\t")
-	if !strings.HasPrefix(parts[0], verdictStringPrefix) {
-		return nil
+type testCaseStack struct {
+	testCases []skylab_test_runner.Result_Autotest_TestCase
+}
+
+// pop removes the top test case in the stack and returns it.
+func (s *testCaseStack) pop() *skylab_test_runner.Result_Autotest_TestCase {
+	if s == nil {
+		panic("the test case stack is nil")
 	}
+
+	if len(s.testCases) == 0 {
+		panic("attempted to pop from an empty stack")
+	}
+
+	r := s.testCases[len(s.testCases)-1]
+	s.testCases = s.testCases[:len(s.testCases)-1]
+	return &r
+}
+
+// push adds a test case with a given name to the stack.
+func (s *testCaseStack) push(name string) {
+	if s == nil {
+		panic("the test case stack is nil")
+	}
+
+	tc := skylab_test_runner.Result_Autotest_TestCase{
+		Name: name,
+	}
+	s.testCases = append(s.testCases, tc)
+}
+
+// addSummary appends a string to the human_readable_summary of the top
+// test case in the stack.
+func (s *testCaseStack) addSummary(summary string) {
+	if s == nil {
+		panic("the test case stack is nil")
+	}
+
+	// Ignore comments that do not correspond to a specific test case.
+	if len(s.testCases) == 0 {
+		return
+	}
+	if summary == "" {
+		return
+	}
+
+	s.testCases[len(s.testCases)-1].HumanReadableSummary += summary + "\n"
+}
+
+// flush pops all test cases currently in the stack, declares them failed and
+// returns them.
+func (s *testCaseStack) flush() []*skylab_test_runner.Result_Autotest_TestCase {
+	if s == nil {
+		panic("the test case stack is nil")
+	}
+
+	r := make([]*skylab_test_runner.Result_Autotest_TestCase, len(s.testCases))
+	for i, stc := range s.testCases {
+		// Assignment creates a copy.
+		tc := stc
+		tc.Verdict = skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL
+		r[len(s.testCases)-i-1] = &tc
+	}
+	s.testCases = nil
+	return r
+}
+
+// parseLine parses a given line of status.log. If the line is
+// - the final event of a test case, the top test case is removed from the
+//   stack and returned;
+// - the starting event of a test case, a new test case is pushed onto the
+//   stack and nil is returned;
+// - a status update event, the summary of the top test case in the stack is
+// 	 updated and nil is returned.
+func (s *testCaseStack) parseLine(line string) *skylab_test_runner.Result_Autotest_TestCase {
+	if s == nil {
+		panic("the test case stack is nil")
+	}
+
+	parts := strings.Split(strings.Trim(line, "\t"), "\t")
 	if len(parts) < 3 {
 		return nil
 	}
 
-	testCaseName := parts[2] // Declared test name if any.
-	if testCaseName == undefinedName {
-		// Use subdir name if declared name not available.
-		testCaseName = parts[1]
-	}
-	if testCaseName == undefinedName || testCaseName == "reboot" {
-		// Ignore unnamed and reboot test case substeps.
-		return nil
+	switch {
+	case isStartingEvent(parts[0]):
+		testCaseName := parts[2] // Declared test name if any.
+		if testCaseName == undefinedName {
+			// Use subdir name if declared name not available.
+			testCaseName = parts[1]
+		}
+		s.push(testCaseName)
+
+	case isFinalEvent(parts[0]):
+		tc := s.pop()
+
+		if tc == nil {
+			return nil
+		}
+		if tc.Name == undefinedName || tc.Name == "reboot" {
+			// Ignore unnamed and reboot test case substeps.
+			return nil
+		}
+
+		tc.Verdict = parseVerdict(parts[0])
+		return tc
+
+	case isStatusUpdateEvent(parts[0]):
+		s.addSummary(parts[len(parts)-1])
 	}
 
-	verdict := parseVerdict(parts[0])
-	testCase := skylab_test_runner.Result_Autotest_TestCase{
-		Name:    testCaseName,
-		Verdict: verdict,
+	return nil
+}
+
+// True for the event string from the first line of a test case.
+func isStartingEvent(event string) bool {
+	return event == "START"
+}
+
+// True for the event string from the final line of a test case.
+func isFinalEvent(event string) bool {
+	return strings.HasPrefix(event, verdictStringPrefix)
+}
+
+// True for an event string that may contain a failure/warning reason.
+func isStatusUpdateEvent(event string) bool {
+	switch event {
+	case "FAIL", "WARN", "ERROR", "ABORT", "TEST_NA":
+		return true
 	}
-	return &testCase
+	return false
 }
 
 // parseVerdict converts a verdict string from status.log (e.g. "END GOOD",
@@ -247,6 +355,7 @@ func parseVerdict(verdict string) skylab_test_runner.Result_Autotest_TestCase_Ve
 	case "GOOD", "WARN":
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
 	}
+	// TODO(crbug.com/846770): deal with TEST_NA separately.
 	return skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL
 }
 
