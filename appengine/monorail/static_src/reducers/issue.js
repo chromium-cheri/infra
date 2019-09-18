@@ -98,6 +98,7 @@ const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
     issues: Array,
     progress: Number,
     totalResults: Number,
+    phaseNames: Array,
   }
   comments: Array,
   commentReferences: Object,
@@ -327,7 +328,6 @@ export const issueListPhaseNames = createSelector(issueList, (issueList) => {
   }
   return Array.from(phaseNamesSet);
 });
-
 
 export const issueLoaded = (state) => state.issue.issueLoaded;
 export const permissions = (state) => state.issue.permissions;
@@ -715,7 +715,6 @@ export const fetchIssueList =
     let totalIssues;
     let totalCalls;
     const itemsPerCall = (pagination.maxItems || 1000);
-
     const can = Number.parseInt(params.can) || undefined;
 
     dispatch({type: FETCH_ISSUE_LIST_START});
@@ -754,7 +753,6 @@ export const fetchIssueList =
       } else {
         issueList.progress = 1;
       }
-
       dispatch({type: FETCH_ISSUE_LIST_UPDATE, issueList});
 
       // remaining api calls are made.
@@ -782,6 +780,17 @@ export const fetchIssueList =
       }
 
       await Promise.all(promises);
+
+      // create list of unique phase names for all issue phases.
+      const phaseNamesSet = new Set();
+      issueList.issues.forEach(({phases}) => {
+        if (phases) {
+          phases.forEach(({phaseRef: {phaseName}}) => {
+            phaseNamesSet.add(phaseName.toLowerCase());
+          });
+        }
+      });
+      issueList.phaseNames = Array.from(phaseNamesSet);
 
       dispatch({type: FETCH_ISSUE_LIST_SUCCESS, issueList});
     } catch (error) {
