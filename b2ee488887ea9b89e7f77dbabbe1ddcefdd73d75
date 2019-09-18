@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6181f451_62c474a3",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-18T18:17:11Z",
+      "side": 1,
+      "message": "Explain that because in the future we need to run a separate job to get location-based tags for Gtests?",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 57
+      },
+      "revId": "b2ee488887ea9b89e7f77dbabbe1ddcefdd73d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b2e02c_afa2a48c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-18T18:17:11Z",
+      "side": 1,
+      "message": "nit: add one empty line before this",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 9
+      },
+      "revId": "b2ee488887ea9b89e7f77dbabbe1ddcefdd73d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02373a44_f7deda77",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-18T18:17:11Z",
+      "side": 1,
+      "message": "Nit: to reduce indentation:\n\n  if not test_name_util.GTEST_REGEX.match(test.normalized_test_name):\n    return bool(new_tags.symmetric_difference(test.tags))\n  \n  existing_step_based_tags \u003d {\n        tag for tag in test.tags if tag.split(\u0027::\u0027)[0] in _STEP_BASED_TAGS\n  }\n  new_step_based_tags \u003d {\n        tag for tag in new_tags if tag.split(\u0027::\u0027)[0] in _STEP_BASED_TAGS\n  }\n  return bool(\n        new_step_based_tags.symmetric_difference(existing_step_based_tags))\n  return bool(new_tags.symmetric_difference(test.tags))",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 0
+      },
+      "revId": "b2ee488887ea9b89e7f77dbabbe1ddcefdd73d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9807162_0e9a91e4",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-18T18:17:11Z",
+      "side": 1,
+      "message": "It seems that in the code, all tests that are not gpu_test nor gtest will follow this rule, so we need to make it clear here. I think in general that\u0027s correct since except gpu_test, gtest and wlt, other test types are simply using \u0027UNKNOWN\u0027 as the component and we can just keep that.",
+      "range": {
+        "startLine": 336,
+        "startChar": 6,
+        "endLine": 338,
+        "endChar": 26
+      },
+      "revId": "b2ee488887ea9b89e7f77dbabbe1ddcefdd73d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b304adf_17885cec",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-18T18:17:11Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "b2ee488887ea9b89e7f77dbabbe1ddcefdd73d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
