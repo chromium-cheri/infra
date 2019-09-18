@@ -8,10 +8,12 @@ import {store, connectStore} from 'reducers/base.js';
 import * as user from 'reducers/user.js';
 import * as issue from 'reducers/issue.js';
 import * as project from 'reducers/project.js';
+import * as sitewide from 'reducers/sitewide';
 import 'elements/chops/chops-button/chops-button.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import {fromShortlink} from 'shared/federated';
 
 /**
  * `<mr-cue>`
@@ -29,6 +31,7 @@ export class MrCue extends connectStore(LitElement) {
     this.nondismissible = false;
     this.hidden = this._shouldBeHidden(this.signedIn, this.prefsLoaded,
         this.cuePrefName, this.message);
+    this.gapiIsLoggedIn = false;
   }
 
   static get properties() {
@@ -37,7 +40,9 @@ export class MrCue extends connectStore(LitElement) {
       referencedUsers: {type: Object},
       user: {type: Object},
       cuePrefName: {type: String},
+      fedRefShortlink: {type: String},
       nondismissible: {type: Boolean},
+      gapiIsLoggedIn: {type: Boolean},
       prefs: {type: Object},
       prefsLoaded: {type: Boolean},
       jumpLocalId: {type: Number},
@@ -135,9 +140,27 @@ export class MrCue extends connectStore(LitElement) {
       }
     } else if (this.cuePrefName === 'federated_reference') {
       // TODO(jeffcarp): Include the name of the tracker.
-      return html`
-        This references an issue in another tracker.
-      `;
+      const fedRef = fromShortlink(this.fedRefShortlink);
+      let loginLink;
+      if (!this.gapiIsLoggedIn) {
+        loginLink = html`
+          <br /><br />
+          Googlers: to see open/closed status,
+          <span @click=${() => store.dispatch(sitewide.initGapiLogin())}>
+            sign in here
+          </span>.
+        `;
+      }
+      if (fedRef) {
+        return html`
+          This references an issue in the ${fedRef.trackerName} issue tracker.
+          ${loginLink}
+        `;
+      } else {
+        return html`
+          This references an issue in another tracker.
+        `;
+      }
     }
   }
 
@@ -201,6 +224,7 @@ export class MrCue extends connectStore(LitElement) {
     this.prefs = user.prefs(state);
     this.signedIn = this.user && this.user.userId;
     this.prefsLoaded = user.user(state).prefsLoaded;
+    this.gapiIsLoggedIn = sitewide.gapiIsLoggedIn(state);
 
     const queryString = window.location.search.substring(1);
     const queryParams = qs.parse(queryString);

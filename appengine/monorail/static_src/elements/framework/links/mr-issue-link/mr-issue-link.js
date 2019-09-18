@@ -39,6 +39,7 @@ export class MrIssueLink extends LitElement {
         <mr-dropdown icon="info_outline" menuAlignment="left">
           <mr-cue
             cuePrefName="federated_reference"
+            fedRefShortlink=${this.issue.extIdentifier}
             nondismissible>
           </mr-cue>
         </mr-dropdown>

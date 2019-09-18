@@ -5,6 +5,7 @@
 import {combineReducers} from 'redux';
 import {createSelector} from 'reselect';
 import {createReducer, createRequestReducer} from './redux-helpers.js';
+import loadGapi from 'shared/gapi-loader';
 import {prpcClient} from 'prpc-client-instance.js';
 
 // Actions
@@ -15,11 +16,16 @@ const GET_SERVER_STATUS_START = 'GET_SERVER_STATUS_START';
 const GET_SERVER_STATUS_SUCCESS = 'GET_SERVER_STATUS_SUCCESS';
 const GET_SERVER_STATUS_FAILURE = 'GET_SERVER_STATUS_FAILURE';
 
+const GAPI_LOGIN_START = 'GAPI_LOGIN_START';
+export const GAPI_LOGIN_SUCCESS = 'GAPI_LOGIN_SUCCESS';
+const GAPI_LOGIN_FAILURE = 'GAPI_LOGIN_FAILURE';
+
 /* State Shape
 {
   bannerMessage: String,
   bannerTime: Number,
   readOnly: Boolean,
+  gapiIsLoggedIn: Boolean,
   queryParams: Object,
   requests: {
     serverStatus: Object,
@@ -43,6 +49,10 @@ const readOnlyReducer = createReducer(false, {
     (_state, action) => action.serverStatus.readOnly || false,
 });
 
+const gapiIsLoggedInReducer = createReducer(false, {
+  [GAPI_LOGIN_SUCCESS]: (_state, action) => action.gapiIsLoggedIn || false,
+});
+
 const queryParamsReducer = createReducer({}, {
   [SET_QUERY_PARAMS]: (_state, action) => action.queryParams || {},
 });
@@ -57,6 +67,7 @@ const requestsReducer = combineReducers({
 export const reducer = combineReducers({
   bannerMessage: bannerMessageReducer,
   bannerTime: bannerTimeReducer,
+  gapiIsLoggedIn: gapiIsLoggedInReducer,
   readOnly: readOnlyReducer,
   queryParams: queryParamsReducer,
 
@@ -73,6 +84,8 @@ export const readOnly = createSelector(sitewide,
     (sitewide) => sitewide.readOnly);
 export const queryParams = createSelector(sitewide,
     (sitewide) => sitewide.queryParams || {});
+export const gapiIsLoggedIn = createSelector(sitewide,
+    (sitewide) => sitewide.gapiIsLoggedIn);
 
 export const requests = createSelector(sitewide,
     (sitewide) => sitewide.requests || {});
@@ -95,5 +108,23 @@ export const getServerStatus = () => async (dispatch) => {
     dispatch({type: GET_SERVER_STATUS_SUCCESS, serverStatus});
   } catch (error) {
     dispatch({type: GET_SERVER_STATUS_FAILURE, error});
+  }
+};
+
+export const initGapiLogin = () => async (dispatch) => {
+  dispatch({type: GAPI_LOGIN_START});
+
+  try {
+    // TODO(CL): Probably remove this one? Or have it in a different creator?
+    const profile = await loadGapi();
+    console.log('initGapiLogin->profile', profile)
+    // TODO(CL): if profile, skip signIn
+
+    gapi.auth2.getAuthInstance().signIn();
+
+    dispatch({type: GAPI_LOGIN_SUCCESS, gapiIsLoggedIn: true});
+  } catch (error) {
+    console.error('initGapiLogin error', error)
+    dispatch({type: GAPI_LOGIN_FAILURE, error});
   }
 };
