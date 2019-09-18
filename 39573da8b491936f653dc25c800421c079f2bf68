@@ -46,6 +46,30 @@
       "revId": "39573da8b491936f653dc25c800421c079f2bf68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14ba9d8b_f22f86f8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-18T05:07:27Z",
+      "side": 1,
+      "message": "@Alex: I\u0027d like to understand the reason behind this branch, and fix if there is no good reason to drop the ball here.",
+      "parentUuid": "bbd621c0_2887c477",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 52
+      },
+      "revId": "39573da8b491936f653dc25c800421c079f2bf68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
