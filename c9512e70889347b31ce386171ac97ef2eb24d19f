@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ea243c00_a0f47011",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-18T21:02:10Z",
+      "side": 1,
+      "message": "Ok good to know! That sounds reasonable, although there are some errors that we probably don\u0027t want to surface to the UI but do want to send to ourselves (I\u0027m thinking about gapi.js failing due to a client_id issue for example). Could we pipe all errors from Redux to Monorail\u0027s JS error handler?\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/static/js/framework/clientmon.js?type\u003dcs\u0026q\u003dmonorail+window+error+lang:%5Ejavascript$\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d40",
+      "parentUuid": "11247bb3_f2104e2c",
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d46c491_dcfa9488",
         "filename": "appengine/monorail/static_src/reducers/issue.test.js",
         "patchSetId": 1
@@ -101,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "36861720_bef00322",
+        "filename": "appengine/monorail/static_src/shared/gapi-loader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-18T21:02:10Z",
+      "side": 1,
+      "message": "I tried for the life of me to stub signin or signin.init, but I couldn\u0027t find a way to do it working around JS modules, since each file seems to have its own reference to the module. One way it could be done that you suggested earlier would be having a global singleton, but I think the signinImpl override seems a bit cleaner. I\u0027ll implement that. LMKWYT.",
+      "parentUuid": "3e1f5062_b7e5c0f1",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5579351_aaef532e",
         "filename": "appengine/monorail/static_src/shared/gapi-loader.test.js",
         "patchSetId": 1
@@ -121,6 +163,30 @@
       "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a609f75e_91e6e8bf",
+        "filename": "appengine/monorail/static_src/shared/gapi-loader.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-18T21:02:10Z",
+      "side": 1,
+      "message": "Done - and done in federated.test.js as well",
+      "parentUuid": "a5579351_aaef532e",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
