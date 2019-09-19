@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab5bacfa_517dcd41",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-19T21:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161d98d4_89523db0",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da8ec162_848f9ede",
         "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc360d6_6677a742",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-19T21:45:49Z",
+      "side": 1,
+      "message": "You\u0027re right.  I found examples on the issues page of this.\n\nDone.",
+      "parentUuid": "da8ec162_848f9ede",
+      "range": {
+        "startLine": 73,
+        "startChar": 83,
+        "endLine": 73,
+        "endChar": 93
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1fa1f733_137ddbb7",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-19T21:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0d4290_aca7808c",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77b7f60d_90e9bb27",
         "filename": "appengine/monorail/tracker/tablecell.py",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38468694_61ed3932",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-19T21:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b7f60d_90e9bb27",
+      "range": {
+        "startLine": 202,
+        "startChar": 15,
+        "endLine": 202,
+        "endChar": 33
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "8e8ab89a_95464aa4",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-19T21:45:49Z",
+      "side": 1,
+      "message": "Hmm.  I searched the code for callers of IssueRefView.  I found none in the production code, only in the test code!\n\nhttps://cs.chromium.org/search/?q\u003dissuerefview+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026type\u003dcs\n\nThat code also computes the URL as a string instead of using the FormatRelativeIssueURL function as I did below.\n\nIn chat, we agreed that it\u0027s best to just delete that unused class.  I will do it in a different CL.",
+      "parentUuid": "e86be72b_7a0e81f8",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 10
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21834bbb_a60993ed",
         "filename": "appengine/monorail/tracker/tablecell.py",
         "patchSetId": 10
@@ -137,6 +257,30 @@
       "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "895546df_ec7e5dcb",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-19T21:45:49Z",
+      "side": 1,
+      "message": "Sure!  It even reduces the number of lines of code.\n\nDone.",
+      "parentUuid": "21834bbb_a60993ed",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 38
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
