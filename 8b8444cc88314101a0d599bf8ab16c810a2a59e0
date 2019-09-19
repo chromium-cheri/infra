@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8798ae6e_f193eb7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:55:05Z",
+      "side": 1,
+      "message": "added comment to fanoutGroup definition.",
+      "parentUuid": "96c730a3_51ec3adc",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "8b8444cc88314101a0d599bf8ab16c810a2a59e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "742a8338_d013e38a",
         "filename": "go/src/infra/qscheduler/qslib/profiler/visualize.sh",
         "patchSetId": 4
@@ -49,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a64023e7_cddce210",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/visualize.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "742a8338_d013e38a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "8b8444cc88314101a0d599bf8ab16c810a2a59e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39a5c8b_4e97552d",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 4
@@ -69,6 +117,30 @@
       "revId": "8b8444cc88314101a0d599bf8ab16c810a2a59e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e657293_a2263496",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39a5c8b_4e97552d",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 32
+      },
+      "revId": "8b8444cc88314101a0d599bf8ab16c810a2a59e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
