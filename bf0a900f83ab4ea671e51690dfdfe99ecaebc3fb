@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44157b98_61f32ebc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:54:00Z",
+      "side": 1,
+      "message": "don\u0027t fully understand the benefit of the map here (isn\u0027t the string value the same as key.id from CommonDeviceSpecs)?",
+      "range": {
+        "startLine": 258,
+        "startChar": 138,
+        "endLine": 258,
+        "endChar": 141
+      },
+      "revId": "bf0a900f83ab4ea671e51690dfdfe99ecaebc3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006caea9_c48217a6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:54:00Z",
+      "side": 1,
+      "message": "redundant data structures?",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 290,
+        "endChar": 7
+      },
+      "revId": "bf0a900f83ab4ea671e51690dfdfe99ecaebc3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
