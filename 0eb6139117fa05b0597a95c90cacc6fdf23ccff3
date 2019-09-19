@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a15006ce_f448d667",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T21:41:24Z",
+      "side": 1,
+      "message": "(Note though that for Go it\u0027s fairly common to declare regexp at the top-level like this:\nhttps://cs.chromium.org/search/?q\u003dvar+regexp.MustCompile) Adding /* const */ is pretty rare, so I personally think it\u0027s unnecessary.",
+      "parentUuid": "03b47d54_7796bef9",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4d64ca8_37b2c72b",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 9

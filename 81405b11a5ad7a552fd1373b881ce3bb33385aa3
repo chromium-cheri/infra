@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1f549f9_42b1e9c2",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T21:41:24Z",
+      "side": 1,
+      "message": "Note: Since these are being used for finding matches in single lines, this should behave the same as ^, which I think is more common.",
+      "range": {
+        "startLine": 51,
+        "startChar": 49,
+        "endLine": 51,
+        "endChar": 51
+      },
+      "revId": "81405b11a5ad7a552fd1373b881ce3bb33385aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ff2b1a4_810708ea",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T21:41:24Z",
+      "side": 1,
+      "message": "Nit: Capitalize",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 6
+      },
+      "revId": "81405b11a5ad7a552fd1373b881ce3bb33385aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc8eeb6_16d84317",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T21:41:24Z",
+      "side": 1,
+      "message": "Note that this will result in a INFO/FYI comment being posted on just about every single histogram change -- not sure how noisy this will end up being.",
+      "revId": "81405b11a5ad7a552fd1373b881ce3bb33385aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8297dbf9_2087dafe",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T21:41:24Z",
+      "side": 1,
+      "message": "New tests still look good",
+      "revId": "81405b11a5ad7a552fd1373b881ce3bb33385aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
