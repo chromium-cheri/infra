@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eefba675_c5a62210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T22:42:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure, but I think it may make sense to put a bunch more of the logic in tricium_clang_tidy.py. Thoughts:\n\n - If tricium_analyze.py is meant to be very general, then very little clang-tidy-specific stuff should be there\n - It might be easier to unit-test stuff in tricium_clang_tidy.py?\n - _add_clang_tidy_comments is quite long right now so extracting some things away from there might be a good idea\n\nAlthough, tricium_clang_tidy.py doesn\u0027t have access directly to the tricium recipe engine, and so maybe it shouldn\u0027t need to know much about Tricium comment formats. Although, perhaps it could do most of the processing converting clang-tidy diagnostics to Tricium comments, and output a file with messages, paths, and comment line/col numbers.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a890e23_dd1234b0",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T22:42:28Z",
+      "side": 1,
+      "message": "To be clear, these offsets are absolute character locations in a file, like, say \"the 4323th character\", and this is necessary since clang-tidy gives file offsets intead of line/col numbers?\n\nAlso, clang-tidy gives file offsets for the start of the section that the diagnostic applies to, but not the end?",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a7c102_3e1dce0e",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T22:42:28Z",
+      "side": 1,
+      "message": "If start_line \u003d\u003d end_line and start_char \u003d\u003d end_char, then this will be a range comment with an empty range, which may or may not be what you want.\n\n(Note also that a line comment may be made by only specifying start_line and leaving everything else as zero.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54480076_0f7fd09b",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T22:42:28Z",
+      "side": 1,
+      "message": "Thought #1: If more of this logic was in tricium_clang_tidy.py, and that file wrote logs to stdout, then the logging would be in the expected place - in the stdout logs of the step where that script is run.\n\nBut for displaying extra information from within a recipe, it looks like there are a couple things you can do that involve changing steps_result.presentation, e.g.:\n\nhttps://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/step/examples/full.py?l\u003d71",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 47
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

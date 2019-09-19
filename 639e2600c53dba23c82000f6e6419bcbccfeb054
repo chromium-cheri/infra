@@ -118,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "858f9a74_1020695c",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T22:42:28Z",
+      "side": 1,
+      "message": "Yep, my main reason for suggesting infra/infra was just because the Tricium server code is there. But the server code and this code won\u0027t depend on each other, so I guess that\u0027s not a really compelling reason.\n\nSo, moving back to tools/build SGTM :-P",
+      "parentUuid": "88aa3dcb_aea468b7",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c7487b3_122aae7b",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 6
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "Yeah, good call. Refactored a bit here and added tests. They don\u0027t cover as much as I\u0027d ideally like since py2 lacks a good built-in mocking module IIRC. Please let me know if you\u0027d like better coverage.",
       "parentUuid": "8bd69d99_c233316c",
+      "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "130c1884_15fb891c",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-19T22:42:28Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "parentUuid": "61706d75_a6a8f91e",
       "revId": "639e2600c53dba23c82000f6e6419bcbccfeb054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
