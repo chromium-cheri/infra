@@ -22,6 +22,30 @@
       "revId": "e34f9a329ec7e59e487cbfedb932d71270ce7335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14973b47_de041c36",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-19T16:18:16Z",
+      "side": 1,
+      "message": "Sorry, missed this comment earlier! I like the suggestion in this comment: using any() seems slightly easier to understand immediately when scanning then iterative or checks.",
+      "parentUuid": "b681162d_72096bbd",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 30
+      },
+      "revId": "e34f9a329ec7e59e487cbfedb932d71270ce7335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
