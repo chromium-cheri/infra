@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb4f747_f04972fd",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:42:24Z",
+      "side": 1,
+      "message": "also confusing since this is not realistic, but understand the generalization\n\nusing real/fake (fakeboard-release/R00-0000000) would go a long way here",
+      "range": {
+        "startLine": 123,
+        "startChar": 55,
+        "endLine": 123,
+        "endChar": 68
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a60de76_cff5f9dc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:42:24Z",
+      "side": 1,
+      "message": "this example is confusing since it looks like the same pattern (string contexts), but is used in different ways to drive tasks",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9435cd4f_471fee7d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:42:24Z",
+      "side": 1,
+      "message": "Better comments in the code are preferred over a heavy explanation of the nuance on the CL (that I\u0027ll never find again later)",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3879566_5f83f7a0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:42:24Z",
+      "side": 1,
+      "message": "updated comment",
+      "range": {
+        "startLine": 112,
+        "startChar": 21,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b8d6c2_83eb0c5d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:42:24Z",
+      "side": 1,
+      "message": "an example of the generated unique string in comments would go a long way here\n\nbefore, this would be:\n\nQSAccountId$;~$coral-release/R77-12222\n\nand now?:\n\nQSAccountId$;~$provisionable-cros-version:coral-release/R77-12222$;~$dut_state:ready$;~$pool:chromeOsSkylab$;~$....",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 7
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4d3f714_c696c8b4",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:42:24Z",
+      "side": 1,
+      "message": "IIUC, we don\u0027t care that # base labels could be big/arbitrary as we add more task request criteria (e.g. perf or better test planning/scheduling)\n\ne.g.\nmem_size, cpu_speed, sku, etc...",
+      "range": {
+        "startLine": 122,
+        "startChar": 26,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
