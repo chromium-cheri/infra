@@ -17,8 +17,8 @@ package scheduler
 import (
 	"context"
 	"fmt"
+	"hash/fnv"
 	"sort"
-	"strings"
 	"time"
 
 	"infra/qscheduler/qslib/protos"
@@ -55,7 +55,7 @@ type state struct {
 
 // fanoutGroup identifies the group (for a given request) over which per-account
 // per-image fanout limits will be enforced.
-type fanoutGroup string
+type fanoutGroup uint64
 
 // TaskRequest represents a queued or running task TaskRequest.
 type TaskRequest struct {
@@ -107,16 +107,15 @@ func requestProto(r *TaskRequest, mb *mapBuilder) *protos.TaskRequest {
 	}
 }
 
-// fanoutGroup returns a string that uniquely identifies this task's account
-// and provisionable labels, and thus identifies the fanout group to be
-// used for this account.
+// fanoutGroup returns a unique identifier of this task's account and labels,
+// and thus identifies the fanout group to be used for this account.
 func (t *TaskRequest) fanoutGroup() fanoutGroup {
 	if t.fanoutGroupIsMemoized {
 		return t.memoizedFanoutGroup
 	}
 
 	if t.AccountID == "" {
-		t.memoizedFanoutGroup = ""
+		t.memoizedFanoutGroup = 0
 		t.fanoutGroupIsMemoized = true
 		return t.memoizedFanoutGroup
 	}
@@ -127,11 +126,12 @@ func (t *TaskRequest) fanoutGroup() fanoutGroup {
 	elems = append(elems, t.BaseLabels...)
 	sort.Strings(elems[1:])
 
-	// This separator is just an arbitrary string that is very unlikely to be
-	// encountered in the wild in account IDs or provisionable labels.
-	const separator = "$;~$"
+	h := fnv.New64()
+	for _, elem := range elems {
+		h.Write([]byte(elem))
+	}
 
-	t.memoizedFanoutGroup = fanoutGroup(strings.Join(elems, separator))
+	t.memoizedFanoutGroup = fanoutGroup(h.Sum64())
 	t.fanoutGroupIsMemoized = true
 	return t.memoizedFanoutGroup
 }
