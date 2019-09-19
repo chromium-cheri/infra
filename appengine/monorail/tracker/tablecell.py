@@ -15,7 +15,9 @@ from third_party import ezt
 
 from framework import framework_constants
 from framework import table_view_helpers
+from framework import urls
 from tracker import tracker_bizobj
+from tracker import tracker_helpers
 
 # pylint: disable=unused-argument
 
@@ -205,12 +207,20 @@ class TableCellBlockedOn(table_view_helpers.TableCell):
     default_pn = issue.project_name
     # TODO(jrobbins): in cross-project searches, leave default_pn = None.
     values = [
-        tracker_bizobj.FormatIssueRef(
-            (ref_issue.project_name, ref_issue.local_id),
-            default_project_name=default_pn)
+        {
+            "id": tracker_bizobj.FormatIssueRef(
+                (ref_issue.project_name, ref_issue.local_id),
+                default_project_name=default_pn),
+            "href": tracker_helpers.FormatRelativeIssueURL(
+                ref_issue.project_name,
+                urls.ISSUE_DETAIL,
+                id=ref_issue.local_id),
+            "closed": not tracker_helpers.MeansOpenInProject(
+                ref_issue.status, _kw["config"])
+        }
         for ref_issue in ref_issues]
     table_view_helpers.TableCell.__init__(
-        self, table_view_helpers.CELL_TYPE_ATTR, values)
+        self, table_view_helpers.CELL_TYPE_ISSUES, values)
 
 
 class TableCellBlocking(table_view_helpers.TableCell):
@@ -222,12 +232,20 @@ class TableCellBlocking(table_view_helpers.TableCell):
     default_pn = issue.project_name
     # TODO(jrobbins): in cross-project searches, leave default_pn = None.
     values = [
-        tracker_bizobj.FormatIssueRef(
-            (ref_issue.project_name, ref_issue.local_id),
-            default_project_name=default_pn)
+        {
+            "id": tracker_bizobj.FormatIssueRef(
+                (ref_issue.project_name, ref_issue.local_id),
+                default_project_name=default_pn),
+            "href": tracker_helpers.FormatRelativeIssueURL(
+                ref_issue.project_name,
+                urls.ISSUE_DETAIL,
+                id=ref_issue.local_id),
+            "closed": not tracker_helpers.MeansOpenInProject(
+                ref_issue.status, _kw["config"])
+        }
         for ref_issue in ref_issues]
     table_view_helpers.TableCell.__init__(
-        self, table_view_helpers.CELL_TYPE_ATTR, values)
+        self, table_view_helpers.CELL_TYPE_ISSUES, values)
 
 
 class TableCellBlocked(table_view_helpers.TableCell):
