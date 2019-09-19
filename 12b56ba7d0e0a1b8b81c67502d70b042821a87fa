@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9887635_393a369d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:41:56Z",
+      "side": 1,
+      "message": "I\u0027ll update the strings to be a little more evocative. I\u0027ve been avoiding using chromeos-isms because the qscheduler is, in principle, generic.",
+      "parentUuid": "0eb4f747_f04972fd",
+      "range": {
+        "startLine": 123,
+        "startChar": 55,
+        "endLine": 123,
+        "endChar": 68
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a60de76_cff5f9dc",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-19T15:42:24Z",
       "side": 1,
       "message": "this example is confusing since it looks like the same pattern (string contexts), but is used in different ways to drive tasks",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 21
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "984c0534_7debd649",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:41:56Z",
+      "side": 1,
+      "message": "Not sure I understand.\n\nThe point is that the base labels between tasks are differing in this test, while the provisionable labels are the same between them. Suggestions on how to improve clarity?",
+      "parentUuid": "5a60de76_cff5f9dc",
       "range": {
         "startLine": 124,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "86e0108a_5428b13b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:41:56Z",
+      "side": 1,
+      "message": "Improved the comment a bit, lmk what you think.",
+      "parentUuid": "9435cd4f_471fee7d",
+      "range": {
+        "startLine": 111,
+        "startChar": 25,
+        "endLine": 111,
+        "endChar": 31
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3879566_5f83f7a0",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b2da3e_f96810d2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3879566_5f83f7a0",
+      "range": {
+        "startLine": 112,
+        "startChar": 21,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5ba97e5c_96ea7c1f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:41:56Z",
+      "side": 1,
+      "message": "the details of the string are really an implementation detail; callers just need to know that it is uniquely determined from account and labels.",
+      "parentUuid": "69b8d6c2_83eb0c5d",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 7
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d3f714_c696c8b4",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-09-19T15:42:24Z",
       "side": 1,
       "message": "IIUC, we don\u0027t care that # base labels could be big/arbitrary as we add more task request criteria (e.g. perf or better test planning/scheduling)\n\ne.g.\nmem_size, cpu_speed, sku, etc...",
+      "range": {
+        "startLine": 122,
+        "startChar": 26,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "12b56ba7d0e0a1b8b81c67502d70b042821a87fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a7da5f_c1bfaeb8",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T19:41:56Z",
+      "side": 1,
+      "message": "agreed, we want to include them all in this calculation regardless of how many there are.\n\nIs action required on this comment?",
+      "parentUuid": "a4d3f714_c696c8b4",
       "range": {
         "startLine": 122,
         "startChar": 26,
