@@ -2,6 +2,42 @@
   "comments": [
     {
       "key": {
+        "uuid": "47f1a0cb_0d6151c7",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188376df_7bbaf60a",
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a549554_5ccec138",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c136f1_a38a9895",
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e285d88_08774cf2",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 1
@@ -22,6 +58,48 @@
       "revId": "2e923eb99030a1670bf365c9735506b783212103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4e6b4a_09a7df1d",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "I actually changed the structure a bit. It still defaults to the equivalent to name only.",
+      "parentUuid": "3e285d88_08774cf2",
+      "range": {
+        "startLine": 176,
+        "startChar": 47,
+        "endLine": 176,
+        "endChar": 52
+      },
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "658a42f3_74767960",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6031ab9_92155488",
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +149,54 @@
     },
     {
       "key": {
+        "uuid": "8a110112_d347e2af",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "c58ea990_26d2b686",
+      "range": {
+        "startLine": 902,
+        "startChar": 8,
+        "endLine": 902,
+        "endChar": 15
+      },
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28747660_d72abe90",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. There are already function which do that define in\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py\nShould I move it to model/test_inventory so it can be used in both places? Or do you have another suggestion?",
+      "parentUuid": "24416a7c_852c88a1",
+      "range": {
+        "startLine": 901,
+        "startChar": 0,
+        "endLine": 902,
+        "endChar": 62
+      },
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28338015_5d25e322",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 1
@@ -91,6 +217,72 @@
       "revId": "2e923eb99030a1670bf365c9735506b783212103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "199edd0f_d3e6b1bb",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "I have changed the function name.",
+      "parentUuid": "28338015_5d25e322",
+      "range": {
+        "startLine": 906,
+        "startChar": 11,
+        "endLine": 906,
+        "endChar": 16
+      },
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf94afc2_78702416",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec57742_4cc362d2",
+      "range": {
+        "startLine": 923,
+        "startChar": 39,
+        "endLine": 923,
+        "endChar": 49
+      },
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81cbda5f_e475693b",
+        "filename": "appengine/findit/test/findit_api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T02:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c39cc1b_ef16cc38",
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
