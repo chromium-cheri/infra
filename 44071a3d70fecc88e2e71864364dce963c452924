@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d08e14a7_99e8e6d5",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T22:44:12Z",
+      "side": 1,
+      "message": "FWIU operating on a query is using it like an iterator. I chose to use the iterator in the counts because it would avoid storing the all the tests in memory when we really only want to count them. Perhaps this is not common practice. I have changed it to operate on the fetched results.",
+      "parentUuid": "b9061e61_d77e0f56",
+      "range": {
+        "startLine": 890,
+        "startChar": 25,
+        "endLine": 890,
+        "endChar": 44
+      },
+      "revId": "44071a3d70fecc88e2e71864364dce963c452924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a10e33d_4f245a7c",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "44071a3d70fecc88e2e71864364dce963c452924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3788c1_8a9793bf",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T22:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a10e33d_4f245a7c",
+      "range": {
+        "startLine": 894,
+        "startChar": 6,
+        "endLine": 894,
+        "endChar": 27
+      },
+      "revId": "44071a3d70fecc88e2e71864364dce963c452924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
