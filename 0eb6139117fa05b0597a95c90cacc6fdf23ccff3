@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0c4cb234_86dee184",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2019-09-19T20:36:08Z",
+      "side": 1,
+      "message": "// Prefer using line comment.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17883ff7_3164305e",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 9
