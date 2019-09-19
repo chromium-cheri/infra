@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17883ff7_3164305e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T20:32:15Z",
+      "side": 1,
+      "message": "By the way, are these still used?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d58ace55_343f96a2",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T20:32:15Z",
+      "side": 1,
+      "message": "Could these patterns all be declared as const, or does that not compile in Go? Logically, these are constants, even though they are more complex objects rather than primitives.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d64ca8_37b2c72b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T20:32:15Z",
+      "side": 1,
+      "message": "nit: perhaps prefix this name with \"Has\" to emphasize that it\u0027s a boolean?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ca183b_2264588f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T20:32:15Z",
+      "side": 1,
+      "message": "Optional: We could just move the createExpiryComment() call to be inline in the append(), and omit this local variable.",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 15
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f278e34f_6b49f4c1",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T20:32:15Z",
+      "side": 1,
+      "message": "Optional nit: I\u0027d move this assertion up a bit, either by one line or by two. To me, that feels like it would result in this comment being slightly less of an interruption in the flow of the imperative block of code that it\u0027s currently in the middle of.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 2
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e814c1_ed9f77c9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T20:32:15Z",
+      "side": 1,
+      "message": "nit: Please start comments with a capital letter",
+      "range": {
+        "startLine": 280,
+        "startChar": 3,
+        "endLine": 280,
+        "endChar": 14
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
