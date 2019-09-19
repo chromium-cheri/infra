@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e387d5a_948b06eb",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-19T16:16:55Z",
+      "side": 1,
+      "message": "All the methods of testCaseStack are private(). I strongly recommend adding Public() functions and using only those from other code even within the same package.\n\nAdding testCaseStack.Public() will not make them visible outside the package since the type is private anyway, but it forces a clear boundary between logic inside testCaseStack and its users. It also makes it trivial to move testCaseStack to another package at some point if it makes sense.",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "a67eda55705113e61fa853b7c98a049e2216c01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b400f1_368b4e56",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-19T16:16:55Z",
+      "side": 1,
+      "message": "At first sight, this comment seems to be repeating what I expect to see in the function body (it describes in detail what the function does, not why it does that). It\u0027s better to drop such comments and instead use well named helper functions to make the body of this function read almost like the pseudocode in this comment.\n\nSecondly, this method does at least two things -- parse a line, and return a fully parsed test case, if any. Because of this double responsibility, you need to describe in detail what this method does. Instead, split it into two methods:\n\n  // ParseLine() parses a line from status.log in the context of the current test case stack.\n  func ParseLine(line string) \n\n  // PopFullyParsedTestCase returns pops the top test case of the stack, if it is fully parsed.\n  // If the top of the stack is only partially parsed, this function returns nil.\n  func PopFullyParsedTestCase() *skylab_test_runner.Result_Autotest_TestCase",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 33
+      },
+      "revId": "a67eda55705113e61fa853b7c98a049e2216c01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

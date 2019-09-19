@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e21cff00_d1d9d0ac",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-19T16:16:55Z",
+      "side": 0,
+      "message": "I strongly recommend splitting this into individual test cases. \n\nWhen this test fails, it\u0027s useful to have not think at all to know what failed.\nYou don\u0027t want to look at a huge deep-compare diff to figure out which case failed.\n\nIn fact, having used Convey() in crosskylabadmin, I\u0027ve abandoned it in favour of the vanilla go testing framework. Table driven cases, with sub-test per case works far better in my opinion than Convey. The ability to deeply nest Convey() blocks to tell a story only leads to huge and difficult to maintain unittest code.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "bc8b0d43c045203c1d38e148e7b43cb7279ae36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
