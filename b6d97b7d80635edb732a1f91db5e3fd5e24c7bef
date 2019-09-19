@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f99fb81e_cafdfc91",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-09-19T23:36:43Z",
+      "side": 1,
+      "message": "Would this if-statement condition always be true now?  You have no corresponding if-statement in the for-loop for removed_fvs_by_id.",
+      "revId": "b6d97b7d80635edb732a1f91db5e3fd5e24c7bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
