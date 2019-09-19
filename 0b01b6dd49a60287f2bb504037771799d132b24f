@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56cc4946_8b3835a2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-19T01:41:51Z",
+      "side": 1,
+      "message": "now fanout group is kinda different from these two fields.\n\nI usually assume Go structs goroutine-unsafe by default unless (stated otherwise || there is a clearly intended mutex field).\nBefore this CL: my guess is that the struct is not goroutine-safe.\nAfter this CL: I\u0027m very confused.\nWould it make sense to document clearly which fields are immutable and what is goroutine safe?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 23
+      },
+      "revId": "0b01b6dd49a60287f2bb504037771799d132b24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
