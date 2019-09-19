@@ -6,13 +6,17 @@ package main
 
 import (
 	"bufio"
+	"encoding/json"
 	"encoding/xml"
 	"flag"
 	"fmt"
+	"io/ioutil"
 	"log"
+	"net/http"
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -74,6 +78,17 @@ type HistMetadata struct {
 	HistogramLineNum   int
 	OwnerLineNum       int
 	NeverExpiryComment bool
+}
+
+// Milestone contains the date of a particular milestone
+type Milestone struct {
+	MStone int    `json:"mstone"`
+	Date   string `json:"branch_point"`
+}
+
+// MStones contains a list of milestones
+type MStones struct {
+	Milestones []Milestone `json:"mstones"`
 }
 
 func main() {
@@ -218,21 +233,20 @@ func checkExpiry(path string, histogram Histogram, histMetadata *HistMetadata) [
 		if dateMatch {
 			inputDate, err := time.Parse("2006-01-02", expiry)
 			if err != nil {
-				log.Fatalf("Failed to parse expiry date")
+				log.Fatalf("Failed to parse expiry date: %v", err)
 			}
-			dateDiff := int(inputDate.Sub(now()).Hours()/24) + 1
-			if dateDiff <= 0 {
-				primaryComment.Message = pastExpiryWarning
-				logMessage = "[WARNING]: Expiry in past"
-			} else if dateDiff >= 365 {
-				primaryComment.Message = farExpiryWarning
-				logMessage = "[WARNING]: Expiry past one year"
-			} else {
-				primaryComment.Message = fmt.Sprintf("[INFO]: Expiry date is in %d days", dateDiff)
-				logMessage = primaryComment.Message
-			}
+			processExpiryDateDiff(inputDate, primaryComment, &logMessage)
 		} else if milestoneMatch {
-			// TODO: check that milestone is within time limit
+			mstone, err := strconv.Atoi(expiry[1:])
+			if err != nil {
+				log.Fatalf("Failed to convert input milestone to integer: %v", err)
+			}
+			milestone := getMilestoneDate(mstone)
+			inputDate, err := time.Parse("2006-01-02T15:04:05", milestone.Date)
+			if err != nil {
+				log.Fatalf("Failed to parse milestone stable date: %v", err)
+			}
+			processExpiryDateDiff(inputDate, primaryComment, &logMessage)
 		} else {
 			primaryComment.Message = badExpiryError
 			logMessage = "[ERROR]: Expiry condition badly formatted"
@@ -246,6 +260,45 @@ func checkExpiry(path string, histogram Histogram, histMetadata *HistMetadata) [
 	}
 	log.Printf("ADDING Comment for %s at line %d: %s", histogram.Name, primaryComment.StartLine, logMessage)
 	return expiryComments
+}
+
+func processExpiryDateDiff(inputDate time.Time, primaryComment *tricium.Data_Comment, logMessage *string) {
+	dateDiff := int(inputDate.Sub(now()).Hours()/24) + 1
+	if dateDiff <= 0 {
+		primaryComment.Message = pastExpiryWarning
+		*logMessage = "[WARNING]: Expiry in past"
+	} else if dateDiff >= 365 {
+		primaryComment.Message = farExpiryWarning
+		*logMessage = "[WARNING]: Expiry past one year"
+	} else {
+		primaryComment.Message = fmt.Sprintf("[INFO]: Expiry date is in %d days", dateDiff)
+		*logMessage = primaryComment.Message
+	}
+}
+
+func getMilestoneDate(mstone int) Milestone {
+	url := fmt.Sprintf("https://chromiumdash.appspot.com/fetch_milestone_schedule?mstone=%d", mstone)
+	milestoneClient := http.Client{
+		Timeout: time.Second * 2,
+	}
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		log.Fatalf("Failed to create HTTP request to get milestone date: %v", err)
+	}
+	res, err := milestoneClient.Do(req)
+	if err != nil {
+		log.Fatalf("Failed to get milestone date from HTTP: %v", err)
+	}
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		log.Fatalf("Failed to read HTTP response for milestone date: %v", err)
+	}
+	newMStones := MStones{}
+	err = json.Unmarshal(body, &newMStones)
+	if err != nil {
+		log.Fatalf("Failed to unmarshal JSON for milestone date: %v", err)
+	}
+	return newMStones.Milestones[0]
 }
 
 func createExpiryComment(message string, path string, histMetadata *HistMetadata) *tricium.Data_Comment {

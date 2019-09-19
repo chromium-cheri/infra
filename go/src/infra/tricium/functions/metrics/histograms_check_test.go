@@ -14,7 +14,7 @@ import (
 
 func analyzeTestFile(t *testing.T, name string) []*tricium.Data_Comment {
 	// Mock current time for testing
-	now = func() time.Time { return time.Date(2019, time.January, 1, 0, 0, 0, 0, time.UTC) }
+	now = func() time.Time { return time.Date(2019, time.September, 18, 0, 0, 0, 0, time.UTC) }
 	f, err := os.Open("test/src/" + name)
 	if err != nil {
 		t.Errorf("Failed to open %s: %v", name, err)
@@ -36,6 +36,18 @@ func TestHistogramsCheck(t *testing.T) {
 		results := analyzeTestFile(t, "good_individuals.xml")
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			expiryInfo("good_individuals.xml"),
+		})
+	})
+
+	Convey("Analyze XML file with no errors: milestone expiry", t, func() {
+		results := analyzeTestFile(t, "good_milestone.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
+				Message:   fmt.Sprintf("[INFO]: Expiry date is in 30 days"),
+				StartLine: 3,
+				Path:      "good_milestone.xml",
+			},
 		})
 	})
 
@@ -153,6 +165,18 @@ func TestHistogramsCheck(t *testing.T) {
 		})
 	})
 
+	Convey("Analyze XML file with badly formatted expiry: similar to milestone", t, func() {
+		results := analyzeTestFile(t, "unformatted_milestone.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
+				Message:   badExpiryError,
+				StartLine: 3,
+				Path:      "unformatted_milestone.xml",
+			},
+		})
+	})
+
 	Convey("Analyze XML file with expiry in past", t, func() {
 		results := analyzeTestFile(t, "past_expiry.xml")
 		So(results, ShouldResemble, []*tricium.Data_Comment{
@@ -161,6 +185,18 @@ func TestHistogramsCheck(t *testing.T) {
 				Message:   pastExpiryWarning,
 				StartLine: 3,
 				Path:      "past_expiry.xml",
+			},
+		})
+	})
+
+	Convey("Analyze XML file with expiry in past: milestone", t, func() {
+		results := analyzeTestFile(t, "past_milestone.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
+				Message:   pastExpiryWarning,
+				StartLine: 3,
+				Path:      "past_milestone.xml",
 			},
 		})
 	})
@@ -176,12 +212,24 @@ func TestHistogramsCheck(t *testing.T) {
 			},
 		})
 	})
+
+	Convey("Analyze XML file with expiry in over one year: milestone", t, func() {
+		results := analyzeTestFile(t, "over_year_milestone.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
+				Message:   farExpiryWarning,
+				StartLine: 3,
+				Path:      "over_year_milestone.xml",
+			},
+		})
+	})
 }
 
 func expiryInfo(path string) *tricium.Data_Comment {
 	return &tricium.Data_Comment{
 		Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
-		Message:   fmt.Sprintf("[INFO]: Expiry date is in 364 days"),
+		Message:   fmt.Sprintf("[INFO]: Expiry date is in 104 days"),
 		StartLine: 3,
 		Path:      path,
 	}
