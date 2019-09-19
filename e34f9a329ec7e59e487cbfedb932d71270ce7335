@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b681162d_72096bbd",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-19T13:35:56Z",
+      "side": 1,
+      "message": "I could also write this.  Let me know which you prefer.\n\nharmonized_means_open \u003d {\n      status: any([stat.means_open\n                   for config in config_list\n                   for stat in config.well_known_statuses\n                   if stat.status \u003d\u003d status])\n      for status in harmonized_status_names}",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 30
+      },
+      "revId": "e34f9a329ec7e59e487cbfedb932d71270ce7335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
