@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44fa17dd_f38ae9f2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-09-19T15:44:42Z",
+      "side": 1,
+      "message": "this is expected?",
+      "range": {
+        "startLine": 14,
+        "startChar": 76,
+        "endLine": 14,
+        "endChar": 77
+      },
+      "revId": "243a570d79cb352afb7ebd3cf832a27ca8111f46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
