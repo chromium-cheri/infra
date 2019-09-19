@@ -16,6 +16,24 @@
       "revId": "fb758f97438e0e5cf7a3eca738c203a1e5a1dad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67df2686_7a4a994a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-19T04:13:31Z",
+      "side": 0,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/1809584/1/go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go#78",
+      "parentUuid": "c8492126_7daed03b",
+      "revId": "fb758f97438e0e5cf7a3eca738c203a1e5a1dad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
