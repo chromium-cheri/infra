@@ -22,6 +22,30 @@
       "revId": "facaaf948d581f2bd1f2bd569a329374f012e940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c23745_71cc9cd7",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-09-19T19:11:53Z",
+      "side": 1,
+      "message": "Actually, since these are populated from a map, there are no duplicate .Name values. I just removed this part of the sort function.  Now it is much more efficient.",
+      "parentUuid": "ef7c1dc6_584256ad",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 73
+      },
+      "revId": "facaaf948d581f2bd1f2bd569a329374f012e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
