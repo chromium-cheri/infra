@@ -34,6 +34,24 @@
       "revId": "fb758f97438e0e5cf7a3eca738c203a1e5a1dad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbcf45d2_2d03bca8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-19T16:35:59Z",
+      "side": 0,
+      "message": "I still don\u0027t understand. That code looks like it is overriding the test\u0027s local max with global max, if global max is set. That\u0027s not the correct behavior.\n\nGlobal max is supposed to limit the number of cumulative retries across all tasks.",
+      "parentUuid": "67df2686_7a4a994a",
+      "revId": "fb758f97438e0e5cf7a3eca738c203a1e5a1dad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
