@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9eee0f94_94ec2121",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-19T21:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce60be5_c1b991b9",
+      "revId": "7df642fbc83c2d812d08482384ff22a4df7531b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac276961_948b0a42",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "7df642fbc83c2d812d08482384ff22a4df7531b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c049ffce_45210315",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-19T21:46:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac276961_948b0a42",
+      "revId": "7df642fbc83c2d812d08482384ff22a4df7531b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
