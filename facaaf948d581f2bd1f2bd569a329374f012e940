@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef7c1dc6_584256ad",
+        "filename": "go/src/infra/appengine/test-results/frontend/event_logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-19T18:54:51Z",
+      "side": 1,
+      "message": "this is inefficient. Iterating in for loop and comparing element by element is much better, unless you know there are just a few values.",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 73
+      },
+      "revId": "facaaf948d581f2bd1f2bd569a329374f012e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
