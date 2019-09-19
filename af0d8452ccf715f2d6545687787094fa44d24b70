@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8b11737c_9310767e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d label this as a \"[WARNING]\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ba4d174_d58a4bbf",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 5
@@ -102,6 +125,29 @@
     },
     {
       "key": {
+        "uuid": "af1252e0_642c9521",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d label this as a \"[WARNING]\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8324e4a0_c4808464",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 5
@@ -119,6 +165,114 @@
         "endLine": 37,
         "endChar": 73
       },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9fb71d_2e4ecf9f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "Let\u0027s phrase this as \"[ERROR] Please specify an expiry condition for this histogram: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry\"",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba7e0d1_1f3b47ab",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "Let\u0027s phrase this as \"[ERROR] Could not parse histogram expiry. Please format as YYYY-MM-DD or MXX: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry\"",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b3cc76_b61628f2",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "Let\u0027s phrase this as: \"[WARNING] This expiry date is in the past. Did you mean to set an expiry date in the future?\"",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9ab2f7_36c70e3d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "Let\u0027s phase this as \"[WARNING] It\u0027s a best practice to choose an expiry that is at most one year out: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry\"",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb33dd61_05965457",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: Let\u0027s phrase this as \"double-check\", and add a link to the expiry docs at the end of the message",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e2c2c4_86058e8b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "Let\u0027s include a link to the expiry docs here, too",
       "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -146,6 +300,184 @@
       "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5195578d_3ac47925",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "[Tangent] I dunno. I guess in most languages other than Go, we\u0027d name this \"HistogramMetadata\", so this wouldn\u0027t come up as an issue, right? Not clear whether we should optimize the SpellChecker differently for Go somehow – there will probably be lots of words that are truncated, which wouldn\u0027t be reasonable spellings in other languages.",
+      "parentUuid": "3ae5b36f_56b96082",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d943f507_8988dbd9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "Optional: Given that this entire fine deals with histograms, I think it might be fine to simply name the variable \"metadata\", and possibly name the type \"Metadata\" as well. (But, I\u0027m not super familiar with Go best practices and conventions, so maybe there\u0027s a Go-specific reason to prefer the current naming?)",
+      "range": {
+        "startLine": 153,
+        "startChar": 51,
+        "endLine": 153,
+        "endChar": 63
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726f10dd_e677a577",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: Perhaps read this from the `comment` instead? That\u0027s probably a bit more general, so we can use that pattern everywhere.",
+      "range": {
+        "startLine": 175,
+        "startChar": 69,
+        "endLine": 175,
+        "endChar": 94
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97092db0_9bba243a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: It seems like we don\u0027t actually use the Data_Comment object until the very end. Perhaps it would be a bit cleaner to just keep track of the message for most of the function, and then create the Data_Comment object just when it\u0027s needed?",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8951d4e_bd8e78fc",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: Mebbe declare this just above where it\u0027s first used?",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39736153_b26464e4",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: I\u0027d give a name to this constant, e.g. `const formatString :\u003d \"2006-01-02\"`. Otherwise, it\u0027s a bit surprising why we\u0027re choosing a date in 2006 all of a sudden.",
+      "range": {
+        "startLine": 219,
+        "startChar": 32,
+        "endLine": 219,
+        "endChar": 44
+      },
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67dba170_d514bb9b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "Does this actually need to be a fatal failure for the analyzer? What\u0027s an example of something that might cause this to fail? It seems ok to keep as a fatal failure if it\u0027s essentially an assertion about this code\u0027s invariants.",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363b234a_c4571d37",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "I think we can actually assert that the primary message is non-empty, right?",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af9417a_d7fdee57",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: Should this be within the if-stmt immediately above? (Might be moot given the comment above, though)",
+      "revId": "af0d8452ccf715f2d6545687787094fa44d24b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

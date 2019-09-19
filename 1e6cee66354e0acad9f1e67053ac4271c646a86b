@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ef0443f_8e9306b8",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "nit: Let\u0027s name this defaultExpiryInfo or something like that",
+      "range": {
+        "startLine": 229,
+        "startChar": 5,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "1e6cee66354e0acad9f1e67053ac4271c646a86b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

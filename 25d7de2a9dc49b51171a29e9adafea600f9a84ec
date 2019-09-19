@@ -133,6 +133,24 @@
       "revId": "25d7de2a9dc49b51171a29e9adafea600f9a84ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84a1d2ba_ad4b00d7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T00:30:08Z",
+      "side": 1,
+      "message": "We definitely don\u0027t want to assume that milestones are 6 weeks apart, as this assumption would frequently break. For example, milestones around holidays are spaced further apart.\n\nWe might want to consider doing something more like an automated process that periodically checks in updates to the Tricium repository, rather than doing a live HTTP request every time. But, this is probably an ok starting point.",
+      "parentUuid": "7111ad69_59c7676c",
+      "revId": "25d7de2a9dc49b51171a29e9adafea600f9a84ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
