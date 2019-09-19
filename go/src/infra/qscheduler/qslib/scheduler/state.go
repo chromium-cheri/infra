@@ -116,12 +116,12 @@ func (t *TaskRequest) fanoutGroup() fanoutGroup {
 		if t.AccountID == "" {
 			return
 		}
-		provisionable := make([]string, len(t.ProvisionableLabels))
-		copy(provisionable, t.ProvisionableLabels)
-		sort.Strings(provisionable)
+		elems := make([]string, 1, 1+len(t.ProvisionableLabels)+len(t.BaseLabels))
+		elems[0] = string(t.AccountID)
+		elems = append(elems, t.ProvisionableLabels...)
+		elems = append(elems, t.BaseLabels...)
+		sort.Strings(elems[1:])
 
-		elems := []string{string(t.AccountID)}
-		elems = append(elems, provisionable...)
 		// This separator is just an arbitrary string that is very unlikely to be
 		// encountered in the wild in account IDs or provisionable labels.
 		const separator = "$;~$"
