@@ -2,6 +2,8 @@ package frontend
 
 import (
 	"fmt"
+	"sort"
+	"strings"
 	"time"
 
 	"github.com/golang/protobuf/proto"
@@ -95,6 +97,7 @@ func createTestResultEvents(c context.Context, f *model.FullResult, p *UploadPar
 				Name:   name,
 				Values: values,
 			})
+			sort.Sort(byArtifactValues(testRun.Artifacts))
 		}
 
 		startTime, err := ptypes.TimestampProto(time.Unix(int64(f.SecondsEpoch), 0))
@@ -131,6 +134,19 @@ func createTestResultEvents(c context.Context, f *model.FullResult, p *UploadPar
 	}
 
 	return tres, nil
+}
+
+type byArtifactValues []*gen.Artifact
+
+func (a byArtifactValues) Len() int      { return len(a) }
+func (a byArtifactValues) Swap(i, j int) { a[i], a[j] = a[j], a[i] }
+func (a byArtifactValues) Less(i, j int) bool {
+	if a[i].Name != a[j].Name {
+		return a[i].Name < a[j].Name
+	}
+	sort.Strings(a[i].Values)
+	sort.Strings(a[j].Values)
+	return strings.Join(a[i].Values, "\n") < strings.Join(a[j].Values, "\n")
 }
 
 func testResultType(t string) (gen.ResultType, error) {
