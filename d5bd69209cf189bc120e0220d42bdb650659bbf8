@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ed09559_3f3ca11c",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T23:01:56Z",
+      "side": 1,
+      "message": "Quinten, bumping this comment in case it got lost amidst the many others.",
+      "parentUuid": "2355e2a2_31212bc3",
+      "revId": "d5bd69209cf189bc120e0220d42bdb650659bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5af98fd4_8c587e75",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 7
