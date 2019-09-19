@@ -1729,6 +1729,21 @@ class IssueServiceTest(unittest.TestCase):
     actual = self.services.issue._ConsolidateAmendments(amendments)
     self.assertEqual(amendments, actual)
 
+  def testConsolidateAmendments_CustomFieldsMulti(self):
+    amendments = [
+      tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
+                            custom_field_name='a', oldvalue='old a'),
+      tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
+                            custom_field_name='a', newvalue='new a'),
+      tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
+                            custom_field_name='b', oldvalue='old b')]
+    actual = self.services.issue._ConsolidateAmendments(amendments)
+    self.assertEqual(actual, [
+        tracker_pb2.Amendment(
+            field=tracker_pb2.FieldID('CUSTOM'), custom_field_name='a',
+            newvalue='new a', oldvalue='old a'),
+        amendments[2]])
+
   def testConsolidateAmendments_SortAmmendments(self):
     amendments = [
         tracker_pb2.Amendment(field=tracker_pb2.FieldID('STATUS'),

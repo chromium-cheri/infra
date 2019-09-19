@@ -2278,14 +2278,17 @@ class IssueService(object):
     for amendment in amendments:
       key = amendment.field, amendment.custom_field_name
       fields_dict.setdefault(key, []).append(amendment)
-    for (field, _custom_name), sorted_amendments in sorted(fields_dict.items()):
+    for (field, _custom_name), amendments in fields_dict.items():
       new_amendment = tracker_pb2.Amendment()
       new_amendment.field = field
+      new_amendment.newvalue = ''
+      new_amendment.oldvalue = ''
+      sorted_amendments = sorted(amendments, key=lambda a : a.newvalue)
       for amendment in sorted_amendments:
         if amendment.newvalue is not None:
-          new_amendment.newvalue = amendment.newvalue
+          new_amendment.newvalue += (' ' + amendment.newvalue)
         if amendment.oldvalue is not None:
-          new_amendment.oldvalue = amendment.oldvalue
+          new_amendment.oldvalue += (' ' + amendment.oldvalue)
         if amendment.added_user_ids:
           new_amendment.added_user_ids.extend(amendment.added_user_ids)
         if amendment.removed_user_ids:
