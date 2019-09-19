@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6816499d_721c033d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Makes perfect sense. I have shared the actual link in a reply.",
+      "parentUuid": "fe4ec955_fecf3b35",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6a3bd83_d7c68894",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-18T16:21:57Z",
       "side": 1,
       "message": "No need to make any change, but wanted to share a general tip on how to write comments in the future: whenever you write a comment, pretend that you\u0027re someone who reads the code for the first time in his/her life, and see if it makes sense. Specifically, for this comment, it\u0027s useless for someone who doesn\u0027t have the context as it doesn\u0027t explain what a disabled test\u0027s data looks like, and that\u0027s the most interesting part.\n\nNote that the same principle applies to writing code.",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a57a784_747ecb1b",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Thanks for the tip :) I have gone ahead and updated the comment to hopefully make it more clear to future readers.",
+      "parentUuid": "d6a3bd83_d7c68894",
       "range": {
         "startLine": 64,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ed44b74d_78860783",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6cddf99_076ae061",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13657707_3aaf7214",
         "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "050aaa12_20105967",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/disabled_test_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13657707_3aaf7214",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e26e3dd_9de41dc9",
         "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
         "patchSetId": 2
@@ -108,6 +204,24 @@
       "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d285a5d6_fd10004c",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "FWIU parameterized is a third party import\n\nThe other times I have seen it used there has been a new line before. ie: https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/cr-buildbucket/legacy/test/api_test.py?q\u003dparameterized\u0026ss\u003dchromium%2Fcodesearch%2Finfra%2Finfra",
+      "parentUuid": "3e26e3dd_9de41dc9",
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "d77a1784_e8c8d48e",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/test/disabled_test_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccf1483_55f8f2b0",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 83
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b361bbbc_b4903a5d",
         "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
         "patchSetId": 2
@@ -154,6 +292,30 @@
       "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8397d1_e683a1c1",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "It won\u0027t. Thanks for bringing this to my attention. Changed.",
+      "parentUuid": "b361bbbc_b4903a5d",
+      "range": {
+        "startLine": 32,
+        "startChar": 43,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "25c23c2a_ebd7704f",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f8ac3d_84a295e2",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ee09069_f282d548",
         "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
         "patchSetId": 2
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "30cf4bd6_dba079c0",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee09069_f282d548",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec9f1853_aae85664",
         "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
         "patchSetId": 2
@@ -223,6 +433,30 @@
       "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11901894_fd7735ec",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec9f1853_aae85664",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -269,6 +503,54 @@
       "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ddff32_7953fea2",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd78c9c8_5bf16412",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c86c34a0_1fef6a1d",
+        "filename": "appengine/findit/ui/elements/disabled_test_detection/display-test-disablement-item.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-19T15:12:22Z",
+      "side": 1,
+      "message": "Looks like it works equivalently. Changed.",
+      "parentUuid": "d3ee4db0_f0f86f9d",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 82
+      },
+      "revId": "3cd91b11614da1ce2d8a45d016112bf2adc798a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
