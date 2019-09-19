@@ -1725,9 +1725,31 @@ class IssueServiceTest(unittest.TestCase):
       tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
                             custom_field_name='a', oldvalue='old a'),
       tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
+                            custom_field_name='a', newvalue='new a'),
+      tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
                             custom_field_name='b', oldvalue='old b')]
     actual = self.services.issue._ConsolidateAmendments(amendments)
-    self.assertEqual(amendments, actual)
+    self.assertEqual(actual, [
+        tracker_pb2.Amendment(
+            field=tracker_pb2.FieldID('CUSTOM'), custom_field_name='a',
+            newvalue='new a', oldvalue='old a'),
+        amendments[2]])
+
+  # See bug monorail:6373.
+  def testConsolidateAmendments_CustomFieldsMultivaluedCase(self):
+    amendments = [
+      tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
+                            custom_field_name='a', newvalue='2 4'),
+      tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
+                            custom_field_name='a', newvalue='-9 -3'),
+      tracker_pb2.Amendment(field=tracker_pb2.FieldID('CUSTOM'),
+                            custom_field_name='b', oldvalue='old b')]
+    actual = self.services.issue._ConsolidateAmendments(amendments)
+    self.assertItemsEqual(actual, [
+        tracker_pb2.Amendment(
+            field=tracker_pb2.FieldID('CUSTOM'), custom_field_name='a',
+            newvalue='-9 -3 2 4'),
+        amendments[2]])
 
   def testConsolidateAmendments_SortAmmendments(self):
     amendments = [
@@ -1749,7 +1771,7 @@ class IssueServiceTest(unittest.TestCase):
         tracker_pb2.Amendment(field=tracker_pb2.FieldID('LABELS'),
             oldvalue='Type-Defect', newvalue='-Type-Defect Type-Enhancement')]
     actual = self.services.issue._ConsolidateAmendments(amendments)
-    self.assertEqual(expected, actual)
+    self.assertItemsEqual(expected, actual)
 
   def testDeserializeComments_Empty(self):
     comments = self.services.issue._DeserializeComments([], [], [], [], [], [])
