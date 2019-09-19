@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b0bc200_6a1c085d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T23:12:09Z",
+      "side": 1,
+      "message": "nit: I\u0027d move this to be declared inline, like the other messages are.",
+      "revId": "ad1593b3d55d3c4e29f6141bac56765e882531bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac07269f_f28632e9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T23:12:09Z",
+      "side": 1,
+      "message": "nit: I\u0027d name this \"getMilestoneDateImpl\". It\u0027s a common pattern to have an interface and a concrete implementation of the interface, and to name these Foo and FooImpl",
+      "range": {
+        "startLine": 67,
+        "startChar": 20,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "ad1593b3d55d3c4e29f6141bac56765e882531bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d5a98d_42ed0c99",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T23:12:09Z",
+      "side": 1,
+      "message": "nit: I\u0027d name this \"Milestones\"; though again, perhaps there\u0027s a Go convention that strongly prefers shorter names over clearer names. (IMO it\u0027s worth three extra characters to be clearer; but I know that I also generally have a preference toward clarity over brevity.)",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 12
+      },
+      "revId": "ad1593b3d55d3c4e29f6141bac56765e882531bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee04c0a_f50ff9ba",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T23:12:09Z",
+      "side": 1,
+      "message": "Instead of returning zero in case of an error, I\u0027d recommend following the seemingly common Go convention of returning a non-nil error.",
+      "revId": "ad1593b3d55d3c4e29f6141bac56765e882531bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f48528e_57bb11b9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T23:12:09Z",
+      "side": 1,
+      "message": "Was this for local debugging? If we keep this log stmt, I think it would be helpful to add a bit more context to it, e.g. \"Fetched branch date \u003cdate\u003e for milestone \u003cNN\u003e\"",
+      "revId": "ad1593b3d55d3c4e29f6141bac56765e882531bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d82fdce_4b43a654",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-19T23:12:09Z",
+      "side": 1,
+      "message": "Let\u0027s add two more tests:\n  * One for simulating if fetching the data fails, i.e., the server doesn\u0027t respond or responds with malformed data.\n  * Another to verify that we can parse a 3-digit milestone as well as a two-digit milestone, since we\u0027ll reach triple digits within the next couple of years.",
+      "revId": "ad1593b3d55d3c4e29f6141bac56765e882531bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
