@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "03b47d54_7796bef9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2019-09-19T21:02:18Z",
+      "side": 1,
+      "message": "We can\u0027t declare a const regex in golang, but probably we can put /* const */ in front of the variable name. \ne.g.\n  /* const */ histogramStartPattern     \u003d regexp.MustCompile(`\\A\u003chistogram(\\s|\u003e)`)",
+      "parentUuid": "1c98d60c_945fc71f",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "0eb6139117fa05b0597a95c90cacc6fdf23ccff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4d64ca8_37b2c72b",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 9
