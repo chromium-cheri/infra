@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "161d98d4_89523db0",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-19T17:12:16Z",
+      "side": 1,
+      "message": "Nit: Could we indent these attributes one level?",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da8ec162_848f9ede",
+        "filename": "appengine/monorail/templates/tracker/issue-list-body.ezt",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-19T17:12:16Z",
+      "side": 1,
+      "message": "Nit: Is underline necessary in addition to the strikethrough? In most of the current UI, we usually omit the underline when displaying a line-through for closed issues.",
+      "range": {
+        "startLine": 73,
+        "startChar": 83,
+        "endLine": 73,
+        "endChar": 93
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0d4290_aca7808c",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-19T17:12:16Z",
+      "side": 1,
+      "message": "This could probably be renamed to something more general like _make_issue_views?",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b7f60d_90e9bb27",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-19T17:12:16Z",
+      "side": 1,
+      "message": "Nit: Since issue is only used to retrieve a project_name here, could we instead make this function takes only the default project name and have callers pass in issue.project_name?",
+      "range": {
+        "startLine": 202,
+        "startChar": 15,
+        "endLine": 202,
+        "endChar": 33
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e86be72b_7a0e81f8",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-19T17:12:16Z",
+      "side": 1,
+      "message": "The opened_dict vs closed_dict approach is a bit awkward when you have the full issue data with status on hand for each of these issues, but there is some existing code you can re-use for this functionality in the form of class IssueRefView: https://cs.chromium.org/chromium/infra/appengine/monorail/tracker/tracker_views.py?l\u003d148",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 10
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21834bbb_a60993ed",
+        "filename": "appengine/monorail/tracker/tablecell.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-19T17:12:16Z",
+      "side": 1,
+      "message": "Optional consideration: Should this functionality also be added to the the MergedInto table cell as well since that also displays an issue reference?",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 38
+      },
+      "revId": "f51d4669b71c0190d4caee9162cc9072ede4a732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
