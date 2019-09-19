@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9061e61_d77e0f56",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-19T17:46:33Z",
+      "side": 1,
+      "message": "this is just a query, you should operate on the fetched results, right?\n\nSame in _GetTestCountsForTags",
+      "range": {
+        "startLine": 890,
+        "startChar": 25,
+        "endLine": 890,
+        "endChar": 44
+      },
+      "revId": "44071a3d70fecc88e2e71864364dce963c452924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a10e33d_4f245a7c",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-19T17:46:33Z",
+      "side": 1,
+      "message": "This function and _GetTestsByTags have shared logic, so it\u0027s better to refactor them.\n\ndef _GetLuciTestQuery(self, tags_to_include):\n  disabled_test_query \u003d LuciTest.query(LuciTest.disabled \u003d\u003d True)  # pylint: disable\u003dsingleton-comparison\n    for tag in tags_to_include:\n      disabled_test_query \u003d disabled_test_query.filter(LuciTest.tags \u003d\u003d tag)\n  return disabled_test_query\n\ndef _FilterOutLuciTestsByExclusiveTags(disabled_test_query, tags_to_exclude):\n  luci_tests \u003d disabled_test_query.fetch()\n  return [\n        test for test in disabled_test_query\n        if not any(tag in tags_to_exclude for tag in test.tags)\n    ]\n\ndef _GetLuciTestsByTags(self, tags_to_include, tags_to_exclude):\n    disabled_test_query \u003d self._GetLuciTestQuery(tags_to_include)\n    if not tags_to_exclude:\n      return disabled_test_query.fetch()\n\n    return self._FilterOutLuciTestsByExclusiveTags(disabled_test_query, tags_to_exclude)\n\ndef _GetLuciTestCountByTags(self, tags_to_include, tags_to_exclude):\n    disabled_test_query \u003d self._GetLuciTestQuery(tags_to_include)\n    if not tags_to_exclude:\n      return disabled_test_query.count()\n\n    return len(self._FilterOutLuciTestsByExclusiveTags(disabled_test_query, tags_to_exclude))",
+      "range": {
+        "startLine": 894,
+        "startChar": 6,
+        "endLine": 894,
+        "endChar": 27
+      },
+      "revId": "44071a3d70fecc88e2e71864364dce963c452924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

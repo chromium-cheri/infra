@@ -197,6 +197,30 @@
     },
     {
       "key": {
+        "uuid": "e75a1677_502b911a",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-19T17:46:33Z",
+      "side": 1,
+      "message": "Yeah moving the function to model sgtm.",
+      "parentUuid": "28747660_d72abe90",
+      "range": {
+        "startLine": 901,
+        "startChar": 0,
+        "endLine": 902,
+        "endChar": 62
+      },
+      "revId": "2e923eb99030a1670bf365c9735506b783212103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28338015_5d25e322",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 1
