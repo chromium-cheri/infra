@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44de8fee_1c696a23",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-20T22:10:13Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease Fix",
+      "parentUuid": "ee3c4175_962197bf",
+      "range": {
+        "startLine": 157,
+        "startChar": 18,
+        "endLine": 157,
+        "endChar": 18
+      },
+      "revId": "0ef5efd2152f75b61b24dfffb85f7d8956979336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62b974f1_b832b8d1",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-20T22:10:13Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease Fix",
+      "parentUuid": "bf52b797_78123e30",
+      "range": {
+        "startLine": 163,
+        "startChar": 71,
+        "endLine": 163,
+        "endChar": 71
+      },
+      "revId": "0ef5efd2152f75b61b24dfffb85f7d8956979336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
