@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abd9c512_105a20b5",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-20T01:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e387d5a_948b06eb",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "a67eda55705113e61fa853b7c98a049e2216c01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b400f1_368b4e56",
         "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a67eda55705113e61fa853b7c98a049e2216c01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34d94f5_9d891059",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-20T01:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6b400f1_368b4e56",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 33
+      },
+      "revId": "a67eda55705113e61fa853b7c98a049e2216c01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
