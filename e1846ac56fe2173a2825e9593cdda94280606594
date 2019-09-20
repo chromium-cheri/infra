@@ -81,6 +81,24 @@
       "revId": "e1846ac56fe2173a2825e9593cdda94280606594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a78797c_c06b0c17",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-20T03:10:59Z",
+      "side": 1,
+      "message": "Yes that\u0027s what I meant :)",
+      "parentUuid": "93ecf8a3_188b87dc",
+      "revId": "e1846ac56fe2173a2825e9593cdda94280606594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
