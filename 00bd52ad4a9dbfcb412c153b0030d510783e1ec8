@@ -16,6 +16,24 @@
       "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41985b9c_57b5ee8a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-20T18:47:54Z",
+      "side": 1,
+      "message": "We\u0027ve seen most users use MM/YYYY format for the obsolete date. Happy to change to a different format if you all think that would be better.",
+      "parentUuid": "53c11ec5_01fd3e5b",
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
