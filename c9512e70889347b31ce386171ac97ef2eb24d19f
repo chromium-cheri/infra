@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "48b1ae6c_928c1099",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-20T19:50:08Z",
+      "side": 1,
+      "message": "Yup, that makes sense! Or a new error cue maybe with a red warning symbol. \n\nOr if there\u0027s not really a good way to display the error inline next to the bugs in the UI, it\u0027d be totally cool to use an error toast! We have a chops-toast component already but haven\u0027t styled it to work for errors - but that would be something we could re-use to display errors in a lot of other contexts as well!",
+      "parentUuid": "73978433_9f2c49ad",
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d46c491_dcfa9488",
         "filename": "appengine/monorail/static_src/reducers/issue.test.js",
         "patchSetId": 1
