@@ -74,6 +74,41 @@ func (is *ServerImpl) GetDutInfo(ctx context.Context, req *fleet.GetDutInfoReque
 	}, nil
 }
 
+// ListDuts implements the methdod from fleet.InventoryServer interface
+func (is *ServerImpl) ListDuts(ctx context.Context, req *fleet.ListDutsRequest) (resp *fleet.ListDutsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	var pred func(dut *inventory.DeviceUnderTest) bool
+	// TODO(gregorynisbet): we only need the hostname and dut_id.
+	// storing the rest is wasteful
+	var duts []*inventory.DeviceUnderTest
+	resp = &fleet.ListDutsResponse{}
+
+	if err = req.Validate(); err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	}
+
+	pred = func(dut *inventory.DeviceUnderTest) bool {
+		return true
+	}
+
+	duts, err = dsinventory.GetFilteredDUTs(ctx, pred)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, dut := range duts {
+		newItem := &fleet.ListDutsResponse_Item{}
+		newItem.Hostname = *dut.Common.Hostname
+		newItem.DutId = *dut.Common.Id
+		resp.Items = append(resp.Items, newItem)
+	}
+
+	return resp, nil
+}
+
 // GetDroneConfig implements the method from fleet.InventoryServer interface.
 func (is *ServerImpl) GetDroneConfig(ctx context.Context, req *fleet.GetDroneConfigRequest) (resp *fleet.GetDroneConfigResponse, err error) {
 	defer func() {

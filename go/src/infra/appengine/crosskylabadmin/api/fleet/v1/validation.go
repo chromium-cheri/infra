@@ -141,6 +141,18 @@ func (r *GetDutInfoRequest) Validate() error {
 	return nil
 }
 
+// Validate a ListDutsRequest. A ListDutsRequest is valid if it has at least one field
+// that would substantially limit the overall number of DUTs to be listed.
+func (r *ListDutsRequest) Validate() error {
+	// Note: servo_type on its own is not a sufficient query
+	// TODO(gregorynisbet): revisit this design decision
+	// TODO(gregorynisbet): compare Model, Pool, Board, ServoType to a fix list of types.
+	if r.Model == "" && r.Pool == "" && r.Board == "" {
+		return errors.New("must provide at least one of {Model, Board, Pool}")
+	}
+	return nil
+}
+
 // Validate returns an error if r is invalid.
 func (r *DutSelector) Validate() error {
 	if r.Id == "" && r.Hostname == "" && r.Model == "" {

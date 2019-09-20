@@ -91,6 +91,11 @@ service Inventory {
   // the inventory data.
   rpc GetDutInfo(GetDutInfoRequest) returns (GetDutInfoResponse);
 
+  // ListDuts returns a list of DUTs given some criteria.
+  //
+  // This RPC returns a possibly stale list of many DUTs.
+  rpc ListDuts(ListDutsRequest) returns (ListDutsResponse);
+
   // GetDroneConfig returns the inventory configuration for a drone.
   //
   // This RPC returns possibly cached data.

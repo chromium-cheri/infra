@@ -77,6 +77,48 @@ func GetSerializedDUTByID(ctx context.Context, id string) (dut *DeviceUnderTest,
 	return getDUT(ctx, e)
 }
 
+// GetFilteredDUTs filters DUTs by a predicate and return the inflated DUT.
+func GetFilteredDUTs(ctx context.Context, f func(*inventory.DeviceUnderTest) bool) (data []*inventory.DeviceUnderTest, rerr error) {
+	// TODO(gregorynisbet): provide maxlen parameter and truncate output?
+	defer func() {
+		if rerr != nil {
+			rerr = errors.Annotate(rerr, "get filtered DUTs").Err()
+		}
+	}()
+
+	data = make([]*inventory.DeviceUnderTest, 0)
+	rerr = nil
+	q := datastore.NewQuery(cachedInventoryDutKind)
+	// TODO(gregorynisbet): memory usage.
+	// There's probably a way to use Run to get a stream of results so we never
+	// keep too much in memory at one time
+	var es []*dutEntity
+	if err := datastore.GetAll(ctx, q, &es); err != nil {
+		return nil, err
+	}
+	for i, e := range es {
+		if e == nil {
+			return nil, errors.New("Impossible. datastore.Getall handed GetFilteredDUTs a nil serialized DUT")
+		}
+		sdut, err := getDUT(ctx, e)
+		if err != nil {
+			return nil, err
+		}
+		dut := &inventory.DeviceUnderTest{}
+		err = proto.Unmarshal(sdut.Data, dut)
+		if err != nil {
+			return nil, err
+		}
+		if f(dut) {
+			data = append(data, dut)
+			// TODO(gregorynisbet) I'm concerned about potential memory usage, drop DUTs as
+			// we process them.
+			es[i] = nil
+		}
+	}
+	return data, nil
+}
+
 // GetSerializedDUTByHostname gets the cached, serialized inventory.DeviceUnderTest for a DUT.
 func GetSerializedDUTByHostname(ctx context.Context, hostname string) (data *DeviceUnderTest, rerr error) {
 	defer func() {
