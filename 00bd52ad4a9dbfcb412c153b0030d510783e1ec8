@@ -34,6 +34,24 @@
       "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de580de_92b75ac7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-20T22:55:42Z",
+      "side": 1,
+      "message": "I just expect that later there will be people who add obsolete messages with different date formats, and the warning as is wouldn\u0027t be helpful in those cases.\n\nJust looking through the current histograms.xml I see lots of different kinds of messages:\n\n Removed April 2019\n Deprecated 2019-09 in favour of ...\n Removed from the code in July 2019.\n Removed 2019-03.\n Removed 2018-02-06.\n Deprecated 11/17, no longer used.\n Deprecated May 2018\n Removed as of 18/1/2019.\n\nIt might be kind of annoying to match all possible date formats... there are a few different things you could do, i.e.\n\n 1. just search for a year and warn that it doesn\u0027t look like there\u0027s a date or month if there\u0027s no year.\n\n 2. Or, match more types of dates with a more complex regexp\n\n 3. Or standardize format and suggest the user use a particular format. If you do standardize it doesn\u0027t have to be the more American MM/YYYY style.",
+      "parentUuid": "41985b9c_57b5ee8a",
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
