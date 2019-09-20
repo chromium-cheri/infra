@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82d32576_380d666c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-20T22:32:10Z",
+      "side": 1,
+      "message": "This is now called F4_HIGHMEM\n\nhttps://cloud.google.com/appengine/docs/standard/\n\nAlso, why bump it all the way up. F2 should be enough, given that we hit ~282M",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "a079612018ed324eab97707d34bea657a2418181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
