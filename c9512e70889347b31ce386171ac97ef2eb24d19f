@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "73978433_9f2c49ad",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-20T00:02:23Z",
+      "side": 1,
+      "message": "Ack - good to know! Still learning Redux but I think I follow you. For this feature specifically I guess in a future CL I can store error state in a new variable on state and surface it maybe in the mr-cue card...",
+      "parentUuid": "80379e2d_4b79a496",
+      "revId": "c9512e70889347b31ce386171ac97ef2eb24d19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d46c491_dcfa9488",
         "filename": "appengine/monorail/static_src/reducers/issue.test.js",
         "patchSetId": 1
