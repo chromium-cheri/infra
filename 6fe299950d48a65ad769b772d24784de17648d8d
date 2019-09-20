@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30fd5f46_79d95193",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:51:48Z",
+      "side": 1,
+      "message": "actually, as there\u0027s need to list DUT based on inventory, plus you already have the previous 2 CLs, I think this sub-cmd can be modified to dut-list-in-inventory, and have a dut-list-in-swarming to query swarming instead.",
+      "parentUuid": "480377c3_4a50764f",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "6fe299950d48a65ad769b772d24784de17648d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9c3c4d6_d78d954d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/dut-list.go",
         "patchSetId": 1
