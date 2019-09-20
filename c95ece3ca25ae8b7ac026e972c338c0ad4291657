@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4c50adf_55ee316d",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-20T15:16:39Z",
+      "side": 1,
+      "message": "nit: This comment adds nothing to the code below. It says what the code does (I can read the code for that) not why.\n\nInstead, replace with a well-named helper function, e.g.: isLegalTestCaseName(testCase.Name)",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 50
+      },
+      "revId": "c95ece3ca25ae8b7ac026e972c338c0ad4291657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
