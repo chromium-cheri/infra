@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "631be216_25d9220f",
+        "filename": "go/src/infra/tricium/functions/metrics/test/tricium/data/files.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-20T00:44:48Z",
+      "side": 1,
+      "message": "nit: Let\u0027s sort this list alphabetically",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "4efaed35246a9bb2055105891fc77a1183f84ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
