@@ -22,6 +22,30 @@
       "revId": "a079612018ed324eab97707d34bea657a2418181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2f920a_5d7dc2a5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T22:47:53Z",
+      "side": 1,
+      "message": "hmm, why in app.yaml, F4_1G is still shown: https://cloud.google.com/appengine/docs/standard/go112/config/appref\n\nI thought F4_HIGHMEM is the explainable name of F4_1G.\n\nAs duts are migrating, memory usage is increased largely:\nhttps://pantheon.corp.google.com/appengine?organizationId\u003d433637338589\u0026project\u003dchromeos-skylab-bot-fleet\u0026serviceId\u003ddefault\u0026duration\u003dP30D\u0026graph\u003dAE_MEMORY_USAGE\n\n512M is not enough. Based on current average usage (~0.5G), 2G for whole migration seems more reasonable.",
+      "parentUuid": "82d32576_380d666c",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "a079612018ed324eab97707d34bea657a2418181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
