@@ -517,6 +517,9 @@ message RemoveDutsFromDronesResponse {
     // drone_hostname is the hostname of the drone that it the Dut was removed
     // from.
     string drone_hostname = 2;
+
+    // dut_hostname is the hostname of the DUT that was removed.
+    string dut_hostname = 3;
   }
 
   // removed is the set of Duts that were removed.

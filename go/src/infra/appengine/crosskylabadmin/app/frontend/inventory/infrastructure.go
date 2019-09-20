@@ -235,6 +235,8 @@ func (dr *dutRemover) removeDUT(ctx context.Context, r *fleet.RemoveDutsFromDron
 	if err != nil {
 		return nil, err
 	}
+	// TODO(gregorynisbet): Does this code here mean that attempting to remove a
+	// nonexistent DUT is not an error?
 	srv, ok := dr.droneForDUT[rr.dutID]
 	if !ok {
 		return nil, nil
@@ -250,6 +252,7 @@ func (dr *dutRemover) removeDUT(ctx context.Context, r *fleet.RemoveDutsFromDron
 	return &fleet.RemoveDutsFromDronesResponse_Item{
 		DutId:         rr.dutID,
 		DroneHostname: srv.GetHostname(),
+		DutHostname:   r.GetDutHostname(),
 	}, nil
 }
 
