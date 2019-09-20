@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3206a6ba_d406e941",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:53:55Z",
+      "side": 1,
+      "message": "Add unittest for the final return of RemoveDutsFromDrones.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 36
+      },
+      "revId": "53a005dc04731fff619b741f092912c1bea32ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
