@@ -47,6 +47,29 @@
       "revId": "0ef5efd2152f75b61b24dfffb85f7d8956979336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37acb29_9d5ae0ff",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-20T22:12:50Z",
+      "side": 1,
+      "message": "I encourage table-driven tests for these.\n\nanyway, don\u0027t have to add churn right now.",
+      "range": {
+        "startLine": 178,
+        "startChar": 5,
+        "endLine": 178,
+        "endChar": 22
+      },
+      "revId": "0ef5efd2152f75b61b24dfffb85f7d8956979336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
