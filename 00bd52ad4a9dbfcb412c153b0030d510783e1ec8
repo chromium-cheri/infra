@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53c11ec5_01fd3e5b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-20T18:43:04Z",
+      "side": 1,
+      "message": "It\u0027s interesting that the expiry rate format is YYYY-MM-DD (international ISO format) whereas obsolete date is MM/YYYY (the conventional format common in the US).\n\nAre people allowed to express the date/month as YYYY-MM or YYYY-MM-DD?",
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

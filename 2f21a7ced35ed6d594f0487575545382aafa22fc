@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "ad599cd5_7a6d1da5",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-20T18:43:04Z",
+      "side": 1,
+      "message": "So far it looks like most end with period, unless it ends with colon (:) followed by a URL, although oneOwnerError and firstOwnerTeamError ends with a URL followed by a period.\n\nI believe that the URLs should be linkified properly even if they end with a URL, so it would be fine to make them all end with a period, *or* either a period or a URL with no period as long as it\u0027s consistent :-)",
+      "parentUuid": "2b1ba936_a48b7d82",
+      "revId": "2f21a7ced35ed6d594f0487575545382aafa22fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5146ce5_06ec19e1",
         "filename": "go/src/infra/tricium/functions/metrics/test/src/good.xml",
         "patchSetId": 1
