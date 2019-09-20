@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa55086d_fee17aaf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T22:53:11Z",
+      "side": 1,
+      "message": "suggested by \"If instance_class is set to F2 or higher, you can optimize your instances by setting max_concurrent_requests to a value higher than 10, which is the default.\"",
+      "range": {
+        "startLine": 5,
+        "startChar": 2,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "567de7f8edaba15ded9236b5427d7748939247e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
