@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7aecfa87_8d5f8cf7",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-20T00:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a99c727_92c7e1fd",
+      "range": {
+        "startLine": 888,
+        "startChar": 6,
+        "endLine": 888,
+        "endChar": 35
+      },
+      "revId": "e1846ac56fe2173a2825e9593cdda94280606594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de0fb614_67dc1313",
         "filename": "appengine/findit/model/test_inventory.py",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "e1846ac56fe2173a2825e9593cdda94280606594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ecf8a3_188b87dc",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-09-20T00:55:31Z",
+      "side": 1,
+      "message": "I moved it outside the class. Let me know if I didn\u0027t interpret what you meant correctly.",
+      "parentUuid": "de0fb614_67dc1313",
+      "revId": "e1846ac56fe2173a2825e9593cdda94280606594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
