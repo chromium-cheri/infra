@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a99c727_92c7e1fd",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-20T00:14:58Z",
+      "side": 1,
+      "message": "_FilterOutDisabledTestsByExclusiveTags?",
+      "range": {
+        "startLine": 888,
+        "startChar": 6,
+        "endLine": 888,
+        "endChar": 35
+      },
+      "revId": "e1846ac56fe2173a2825e9593cdda94280606594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de0fb614_67dc1313",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-09-20T00:14:58Z",
+      "side": 1,
+      "message": "Since this is a helper function, perhaps make it a function outside of the class?",
+      "revId": "e1846ac56fe2173a2825e9593cdda94280606594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
