@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
-import {arrayDifference, hasPrefix, objectToMap, equalsIgnoreCase,
+import {arrayDifference, setHasAny, hasPrefix, objectToMap, equalsIgnoreCase,
   immutableSplice, userIsMember, urlWithNewParams} from './helpers.js';
 
 
@@ -39,6 +39,27 @@ describe('arrayDifference', () => {
     assert.deepEqual(arrayDifference(['a', 'b'], ['A']), ['a', 'b']);
     assert.deepEqual(arrayDifference(['a', 'b'], ['A'], equalsIgnoreCase),
         ['b']);
+  });
+});
+
+describe('setHasAny', () => {
+  it('empty set never has any values', () => {
+    assert.isFalse(setHasAny(new Set(), []));
+    assert.isFalse(setHasAny(new Set(), ['test']));
+    assert.isFalse(setHasAny(new Set(), ['nope', 'yup', 'no']));
+  });
+
+  it('false when no values found', () => {
+    assert.isFalse(setHasAny(new Set(['hello', 'world']), []));
+    assert.isFalse(setHasAny(new Set(['hello', 'world']), ['wor']));
+    assert.isFalse(setHasAny(new Set(['test']), ['other', 'values']));
+    assert.isFalse(setHasAny(new Set([1, 2, 3]), [4, 5, 6]));
+  });
+
+  it('true when values found', () => {
+    assert.isTrue(setHasAny(new Set(['hello', 'world']), ['world']));
+    assert.isTrue(setHasAny(new Set([1, 2, 3]), [3, 4, 5]));
+    assert.isTrue(setHasAny(new Set([1, 2, 3]), [1, 3]));
   });
 });
 
