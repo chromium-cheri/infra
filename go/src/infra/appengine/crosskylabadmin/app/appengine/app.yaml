@@ -1,5 +1,6 @@
 service: default
 runtime: go111
+instance_class: F4_HIGHMEM
 
 handlers:
 - url: /internal/.*
