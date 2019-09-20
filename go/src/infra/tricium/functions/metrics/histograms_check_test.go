@@ -273,6 +273,33 @@ func TestHistogramsCheck(t *testing.T) {
 			},
 		})
 	})
+
+	// OBSOLETE tests - Good obsolete messages are in good.xml and good_milestone.xml
+	Convey("Analyze XML file with no date in obsolete message", t, func() {
+		results := analyzeTestFile(t, "obsolete_no_date.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Obsolete"),
+				Message:   obsoleteDateError,
+				StartLine: 4,
+				Path:      "obsolete_no_date.xml",
+			},
+			defaultExpiryInfo("obsolete_no_date.xml"),
+		})
+	})
+
+	Convey("Analyze XML file with badly formatted date in obsolete message", t, func() {
+		results := analyzeTestFile(t, "obsolete_unformatted_date.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Obsolete"),
+				Message:   obsoleteDateError,
+				StartLine: 4,
+				Path:      "obsolete_unformatted_date.xml",
+			},
+			defaultExpiryInfo("obsolete_unformatted_date.xml"),
+		})
+	})
 }
 
 func defaultExpiryInfo(path string) *tricium.Data_Comment {

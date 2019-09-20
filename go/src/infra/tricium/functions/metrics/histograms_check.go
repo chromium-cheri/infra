@@ -27,6 +27,7 @@ const (
 	category            = "Metrics"
 	histogramEndTag     = "</histogram>"
 	ownerStartTag       = "<owner"
+	obsoleteStartTag    = "<obsolete"
 	dateFormat          = "2006-01-02"
 	dateMilestoneFormat = "2006-01-02T15:04:05"
 
@@ -50,6 +51,9 @@ such as <!-- expires-never: \"heartbeat\" metric (internal: go/uma-heartbeats) -
 https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry`
 	milestoneFailure = `[WARNING] Tricium failed to fetch milestone branch date.
 Please double-check that this milestone is correct, because the tool is currently not able to check for you.`
+
+	// WIP: Messages
+	obsoleteDateError = `[ERROR] Obsolete message should provide date formatted as MM/YYYY or M*`
 )
 
 var (
@@ -58,8 +62,10 @@ var (
 	histogramStartPattern     = regexp.MustCompile(`^<histogram(\s|>)`)
 	neverExpiryCommentPattern = regexp.MustCompile(`^<!--\s?expires-never`)
 	// Match date patterns of format YYYY-MM-DD
-	expiryDatePattern      = regexp.MustCompile(`^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$`)
-	expiryMilestonePattern = regexp.MustCompile(`^M([0-9]{2,3})$`)
+	expiryDatePattern        = regexp.MustCompile(`^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$`)
+	expiryMilestonePattern   = regexp.MustCompile(`^M([0-9]{2,3})$`)
+	obsoleteDatePattern      = regexp.MustCompile(`(0?[1-9]|10|11|12)/[0-9]{4}`)
+	obsoleteMilestonePattern = regexp.MustCompile(`M([0-9]{2,3})`)
 
 	// Now is an alias for time.Now, can be overwritten by tests
 	now              = time.Now
@@ -81,6 +87,7 @@ type Histogram struct {
 type Metadata struct {
 	HistogramLineNum      int
 	OwnerLineNum          int
+	ObsoleteLineNum       int
 	HasNeverExpiryComment bool
 }
 
@@ -161,6 +168,8 @@ func analyzeFile(scanner *bufio.Scanner, path string) []*tricium.Data_Comment {
 			if metadata.OwnerLineNum == histogramStart {
 				metadata.OwnerLineNum = lineNum
 			}
+		} else if strings.HasPrefix(line, obsoleteStartTag) {
+			metadata.ObsoleteLineNum = lineNum
 		} else if neverExpiryCommentPattern.MatchString(line) {
 			metadata.HasNeverExpiryComment = true
 		}
@@ -180,6 +189,9 @@ func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*triciu
 		comments = append(comments, comment)
 	}
 	if comment := checkNonTeamOwner(path, histogram, metadata); comment != nil {
+		comments = append(comments, comment)
+	}
+	if comment := checkObsolete(path, histogram, metadata); comment != nil {
 		comments = append(comments, comment)
 	}
 	if expiryComments := checkExpiry(path, histogram, metadata); expiryComments != nil {
@@ -213,6 +225,22 @@ func createOwnerComment(message string, path string, metadata *Metadata) *triciu
 		Path:      path,
 		StartLine: int32(metadata.OwnerLineNum),
 	}
+}
+
+func checkObsolete(path string, histogram Histogram, metadata *Metadata) *tricium.Data_Comment {
+	if histogram.Obsolete != "" &&
+		!obsoleteDatePattern.MatchString(histogram.Obsolete) &&
+		!obsoleteMilestonePattern.MatchString(histogram.Obsolete) {
+		comment := &tricium.Data_Comment{
+			Category:  fmt.Sprintf("%s/%s", category, "Obsolete"),
+			Message:   obsoleteDateError,
+			Path:      path,
+			StartLine: int32(metadata.ObsoleteLineNum),
+		}
+		log.Printf("ADDING Comment for %s at line %d: %s", histogram.Name, comment.StartLine, "[ERROR]: Obsolete no date")
+		return comment
+	}
+	return nil
 }
 
 func checkExpiry(path string, histogram Histogram, metadata *Metadata) []*tricium.Data_Comment {
