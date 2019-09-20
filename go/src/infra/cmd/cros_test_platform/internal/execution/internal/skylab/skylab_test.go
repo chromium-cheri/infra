@@ -573,7 +573,7 @@ func extractKeyvalsArgument(cmd string) string {
 	return m[1]
 }
 
-func passingResult() *skylab_test_runner.Result_Autotest {
+func passingResultXKCD() *skylab_test_runner.Result_Autotest {
 	return &skylab_test_runner.Result_Autotest{
 		Incomplete: false,
 		TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
@@ -582,11 +582,36 @@ func passingResult() *skylab_test_runner.Result_Autotest {
 	}
 }
 
-func failingResult() *skylab_test_runner.Result_Autotest {
+func failingResultXKCD() *skylab_test_runner.Result_Autotest {
 	return &skylab_test_runner.Result_Autotest{
 		Incomplete: false,
 		TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
 			{Name: "foo", Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL},
+		},
+	}
+}
+
+func passingResult() *skylab_test_runner.Result {
+	return &skylab_test_runner.Result{
+		Harness: &skylab_test_runner.Result_AutotestResult{AutotestResult: passingResultXKCD()},
+	}
+}
+
+func failingResult() *skylab_test_runner.Result {
+	return &skylab_test_runner.Result{
+		Harness: &skylab_test_runner.Result_AutotestResult{AutotestResult: failingResultXKCD()},
+	}
+}
+
+func prejobFailureResult() *skylab_test_runner.Result {
+	return &skylab_test_runner.Result{
+		Prejob: &skylab_test_runner.Result_Prejob{
+			Step: []*skylab_test_runner.Result_Prejob_Step{
+				{
+					Name:    "some_prejob_step",
+					Verdict: skylab_test_runner.Result_Prejob_Step_VERDICT_FAIL,
+				},
+			},
 		},
 	}
 }
@@ -681,8 +706,8 @@ func TestRetries(t *testing.T) {
 		cases := []struct {
 			name        string
 			invocations []*steps.EnumerationResponse_AutotestInvocation
-			// autotestResult will be returned by all attempts of this test.
-			autotestResult *skylab_test_runner.Result_Autotest
+			// result will be returned by all attempts of this test.
+			result         *skylab_test_runner.Result
 			retryParams    *test_platform.Request_Params_Retry
 			testAllowRetry bool
 			testMaxRetry   int32
@@ -691,9 +716,9 @@ func TestRetries(t *testing.T) {
 			expectedRetryCount int
 		}{
 			{
-				name:           "1 test; no retry configuration in test or request params",
-				invocations:    invocationsWithServerTests("name1"),
-				autotestResult: failingResult(),
+				name:        "1 test; no retry configuration in test or request params",
+				invocations: invocationsWithServerTests("name1"),
+				result:      failingResult(),
 
 				expectedRetryCount: 0,
 			},
@@ -705,7 +730,7 @@ func TestRetries(t *testing.T) {
 				},
 				testAllowRetry: true,
 				testMaxRetry:   1,
-				autotestResult: passingResult(),
+				result:         passingResult(),
 
 				expectedRetryCount: 0,
 			},
@@ -717,7 +742,7 @@ func TestRetries(t *testing.T) {
 				},
 				testAllowRetry: true,
 				testMaxRetry:   1,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 0,
 			},
@@ -729,7 +754,7 @@ func TestRetries(t *testing.T) {
 				},
 				testAllowRetry: true,
 				testMaxRetry:   1,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 1,
 			},
@@ -740,7 +765,7 @@ func TestRetries(t *testing.T) {
 					Allow: true,
 				},
 				testAllowRetry: false,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 0,
 			},
@@ -752,7 +777,7 @@ func TestRetries(t *testing.T) {
 				},
 				testAllowRetry: true,
 				testMaxRetry:   10,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 10,
 			},
@@ -764,7 +789,7 @@ func TestRetries(t *testing.T) {
 					Max:   5,
 				},
 				testAllowRetry: true,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 5,
 			},
@@ -777,7 +802,7 @@ func TestRetries(t *testing.T) {
 				},
 				testAllowRetry: true,
 				testMaxRetry:   7,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 5,
 			},
@@ -790,7 +815,7 @@ func TestRetries(t *testing.T) {
 				},
 				testAllowRetry: true,
 				testMaxRetry:   5,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 5,
 			},
@@ -802,14 +827,39 @@ func TestRetries(t *testing.T) {
 					Max:   5,
 				},
 				testAllowRetry: true,
-				autotestResult: failingResult(),
+				result:         failingResult(),
 
 				expectedRetryCount: 5,
+			},
+			{
+				name:        "1 test that fails provision; retries globally disabled",
+				invocations: invocationsWithServerTests("name1"),
+				retryParams: &test_platform.Request_Params_Retry{
+					Allow: false,
+				},
+				testAllowRetry: true,
+				result:         prejobFailureResult(),
+
+				expectedRetryCount: 0,
+			},
+			{
+				name:        "1 test that fails provision; retries allowed globall but disable for test",
+				invocations: invocationsWithServerTests("name1"),
+				retryParams: &test_platform.Request_Params_Retry{
+					Allow: true,
+					Max:   3,
+				},
+				testAllowRetry: false,
+				result:         prejobFailureResult(),
+
+				// Prejob failures are not ascribed to the test. Thus the test
+				// is retried even though the test disables retries.
+				expectedRetryCount: 3,
 			},
 		}
 		for _, c := range cases {
 			Convey(c.name, func() {
-				getter.SetAutotestResult(c.autotestResult)
+				getter.SetResult(c.result)
 				params.Retry = c.retryParams
 				for _, inv := range c.invocations {
 					inv.Test.AllowRetries = c.testAllowRetry
