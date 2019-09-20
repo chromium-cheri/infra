@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11a4ac40_4deac63a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:50:11Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 57
+      },
+      "revId": "f95a48245bdff11cd0268b9101bb16cc1d2e287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8007c37b_be560d73",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:50:11Z",
+      "side": 1,
+      "message": "I think there\u0027s no need to do this. The worst case is there\u0027s not DUTs in the returned list.",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 86
+      },
+      "revId": "f95a48245bdff11cd0268b9101bb16cc1d2e287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e110b74_c78625f0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory/duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:50:11Z",
+      "side": 1,
+      "message": "what does it mean?",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 70
+      },
+      "revId": "f95a48245bdff11cd0268b9101bb16cc1d2e287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e3c8db1_636e18f7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory/duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:50:11Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this. We can solve this by getting a stream of results like you mentioned above.",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 116,
+        "endChar": 14
+      },
+      "revId": "f95a48245bdff11cd0268b9101bb16cc1d2e287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7dd0a8_c49ba367",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:50:11Z",
+      "side": 1,
+      "message": "Add unittest.",
+      "range": {
+        "startLine": 78,
+        "startChar": 22,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "f95a48245bdff11cd0268b9101bb16cc1d2e287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f24e6ec2_a9058817",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:50:11Z",
+      "side": 1,
+      "message": "I think it\u0027s OK, probably we want to show more later.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "f95a48245bdff11cd0268b9101bb16cc1d2e287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d310a57_1aedcd29",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-20T20:50:11Z",
+      "side": 1,
+      "message": "you don\u0027t filter anything here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "f95a48245bdff11cd0268b9101bb16cc1d2e287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
