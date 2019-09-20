@@ -50,21 +50,21 @@ func mockMilestoneDate(milestone int) (time.Time, error) {
 }
 
 func TestHistogramsCheck(t *testing.T) {
-	Convey("Analyze XML file with no errors", t, func() {
+	Convey("Analyze XML file with obsolete message and no errors", t, func() {
 		results := analyzeTestFile(t, "good.xml")
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfo("good.xml"),
 		})
 	})
 
-	Convey("Analyze XML file with no errors: both owners individuals", t, func() {
+	Convey("Analyze XML file with no obsolete message and no errors: both owners individuals", t, func() {
 		results := analyzeTestFile(t, "good_individuals.xml")
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfo("good_individuals.xml"),
 		})
 	})
 
-	Convey("Analyze XML file with no errors: milestone expiry", t, func() {
+	Convey("Analyze XML file with obsolete milestone message and no errors: milestone expiry", t, func() {
 		results := analyzeTestFile(t, "good_milestone.xml")
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
@@ -271,6 +271,33 @@ func TestHistogramsCheck(t *testing.T) {
 				StartLine: 3,
 				Path:      "milestone_fetch_failed.xml",
 			},
+		})
+	})
+
+	// OBSOLETE tests - Good obsolete messages are in good.xml and good_milestone.xml
+	Convey("Analyze XML file with no date in obsolete message", t, func() {
+		results := analyzeTestFile(t, "obsolete_no_date.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Obsolete"),
+				Message:   obsoleteDateError,
+				StartLine: 4,
+				Path:      "obsolete_no_date.xml",
+			},
+			defaultExpiryInfo("obsolete_no_date.xml"),
+		})
+	})
+
+	Convey("Analyze XML file with badly formatted date in obsolete message", t, func() {
+		results := analyzeTestFile(t, "obsolete_unformatted_date.xml")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Obsolete"),
+				Message:   obsoleteDateError,
+				StartLine: 4,
+				Path:      "obsolete_unformatted_date.xml",
+			},
+			defaultExpiryInfo("obsolete_unformatted_date.xml"),
 		})
 	})
 }
