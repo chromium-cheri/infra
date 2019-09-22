@@ -32,7 +32,7 @@ import (
 func GetDeviceSpecs(initial *inventory.DeviceUnderTest, helpText string, promptFunc PromptFunc, validateFunc SpecsValidationFunc) (*inventory.DeviceUnderTest, error) {
 	s := deviceSpecsGetter{
 		inputFunc: func(initial []byte) ([]byte, error) {
-			return textEditorInput(initial, "dutspecs.*.js")
+			return TextEditorInput(initial, "dutspecs.*.js")
 		},
 		promptFunc:   promptFunc,
 		validateFunc: validateFunc,
