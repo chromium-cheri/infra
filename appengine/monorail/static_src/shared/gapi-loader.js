@@ -13,6 +13,7 @@
 import * as signin from '@chopsui/chops-signin';
 
 const BUGANIZER_SCOPE = 'https://www.googleapis.com/auth/buganizer';
+const RESTRICT_TO_DOMAIN = '@google.com';
 
 // loadGapi loads window.gapi and returns a logged in user object or null.
 // Allows overriding signinImpl for testing.
@@ -29,7 +30,16 @@ export default function loadGapi(signinImpl=signin) {
 
   window.__gapiLoadPromise = new Promise((resolve) => {
     signinImpl.init(CS_env.gapi_client_id, ['client'], [BUGANIZER_SCOPE]);
-    signinImpl.getUserProfileAsync().then(resolve);
+    signinImpl.getUserProfileAsync().then((profile) => {
+      // Only allow google.com profiles through currently.
+      if (profile
+          && profile.getEmail instanceof Function
+          && profile.getEmail().endsWith(RESTRICT_TO_DOMAIN)) {
+        resolve(profile);
+      } else {
+        resolve();
+      }
+    });
   });
 
   return window.__gapiLoadPromise;

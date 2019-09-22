@@ -13,9 +13,11 @@ import {fromShortlink} from 'shared/federated.js';
 import {createReducer, createRequestReducer,
   createKeyedRequestReducer} from './redux-helpers.js';
 import * as project from './project.js';
+import * as sitewide from 'reducers/sitewide.js';
 import * as user from './user.js';
 import {fieldValueMapKey} from 'shared/metadata-helpers.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import loadGapi from 'shared/gapi-loader';
 
 // Actions
 const SET_ISSUE_REF = 'SET_ISSUE_REF';
@@ -616,7 +618,7 @@ export const fetchReferencedUsers = (issue) => async (dispatch) => {
   }
 };
 
-export const fetchFederatedReferenceStatuses = async (issue) => {
+export const fetchFederatedReferenceStatuses = (issue) => async (dispatch) => {
   // Concat all potential fedrefs together, convert from shortlink to classes,
   // then fire off a request to fetch the status of each.
   const fedRefs = []
@@ -631,15 +633,23 @@ export const fetchFederatedReferenceStatuses = async (issue) => {
   if (fedRefs.length === 0) {
     return new Map();
   }
+  const profile = await loadGapi();
+
+  dispatch({
+    type: sitewide.GAPI_LOGIN_SUCCESS,
+    gapiIsLoggedIn: Boolean(profile),
+  });
 
   const fedRefPromises = fedRefs.map((fedRef) => fedRef.isOpen());
   const results = await Promise.all(fedRefPromises);
+
+  // TODO(jeffcarp): Expand this to capture the issue summary as well.
+  // Sounds like it'd be more appropriate to put that in a reducer?
 
   // Create a map of {extIdentifier -> isOpen}.
   const shortlinkToStatus = new Map(results.map((result, i) => {
     return [fedRefs[i].shortlink, result];
   }));
-
   return shortlinkToStatus;
 };
 
@@ -648,6 +658,7 @@ export const fetchFederatedReferenceStatuses = async (issue) => {
 // fetching duplicate info.
 export const fetchRelatedIssues = (issue) => async (dispatch) => {
   if (!issue) return;
+
   dispatch({type: FETCH_RELATED_ISSUES_START});
 
   const refsToFetch = (issue.blockedOnIssueRefs || []).concat(
@@ -660,10 +671,10 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
     issueRefs: refsToFetch,
   };
   try {
-    // TODO(jeffcarp): Fetch these separately and combine results.
+    // TODO(jeffcarp): Split into 2 action creators, resolve separately.
     const [resp, fedRefStatuses] = await Promise.all([
       prpcClient.call('monorail.Issues', 'ListReferencedIssues', message),
-      fetchFederatedReferenceStatuses(issue),
+      dispatch(fetchFederatedReferenceStatuses(issue)),
     ]);
 
     const relatedIssues = {};
