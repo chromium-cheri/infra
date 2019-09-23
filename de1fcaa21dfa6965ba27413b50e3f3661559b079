@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "611818f8_8fbbd5d3",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-23T22:18:33Z",
+      "side": 1,
+      "message": "Nit: .js?",
+      "range": {
+        "startLine": 15,
+        "startChar": 54,
+        "endLine": 15,
+        "endChar": 70
+      },
+      "revId": "de1fcaa21dfa6965ba27413b50e3f3661559b079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d16bc7_4558802b",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-23T22:18:33Z",
+      "side": 1,
+      "message": "This logic feels a bit specific for mr-cue - I\u0027m a bit worried about that growing mr-cue to have lots of case specific functionality could get confusing. Thoughts?\n\nHere\u0027s some possible suggestions for how this could be done differently: \n\n- One possibility could be to add a \u003cslot\u003e to mr-cue to allow a user of mr-cue to add any arbitrary markup to its content, then the federated shortlink logic could live outside of the core mr-cue code. Sub-classing is also an alternative to slots that might be nice if it feels more maintainable to still have this code split up into a separate file. ie: MrFederatedReferenceCue extends MrCue {}. In a subclassing model, I think I\u0027d want the code to e refactored like so: \n - mr-cue - base cue element that basically only has styles and a function to define its markup. Maybe a dismiss button that can take an arbitrary event handler.\n - mr-user-preference-cue - Basically what mr-cue is right now. Extends mr-cue and handles displaying cues that are toggled based on user preferences. \n - mr-federated-reference-cue - A cue with custom logic for handling federated references. \n- Since I think CSS is one of the main places where the federated issue cue re-uses code from mr-cue, if we wanted, we could try to export mr-cue\u0027s CSS so that it could be re-used in the federated issue reference. ie: \"const MR_CUE_STYLES \u003d css`:host(mr-cue), .mr-cue { /* styles here*/ }`;\" (the :host(mr-cue) selector applies the style to the :host element of the style user, only if that host is mr-cue, then the .mr-cue class allows sharing the style with elements with class mr-cue).",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "de1fcaa21dfa6965ba27413b50e3f3661559b079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea14128_6ffe8a2d",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-23T22:18:33Z",
+      "side": 1,
+      "message": "Nit: .js",
+      "range": {
+        "startLine": 19,
+        "startChar": 40,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "de1fcaa21dfa6965ba27413b50e3f3661559b079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f5ea6d2_4ad62717",
+        "filename": "appengine/monorail/static_src/reducers/user.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-23T22:18:33Z",
+      "side": 1,
+      "message": "Nit: .js",
+      "revId": "de1fcaa21dfa6965ba27413b50e3f3661559b079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2abfe5c_9c63e5ad",
+        "filename": "appengine/monorail/static_src/shared/federated.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-23T22:18:33Z",
+      "side": 1,
+      "message": "Nit: .js",
+      "revId": "de1fcaa21dfa6965ba27413b50e3f3661559b079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
