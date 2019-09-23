@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53f293bf_801b3d3a",
+        "filename": "infra/services/cros_docker/host.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-09-23T18:32:16Z",
+      "side": 1,
+      "message": "You need to also chmod 700 ~/.ssh or it will never be used.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "46b3fd7ee764dfc029d6ca50b1da73259c554cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
