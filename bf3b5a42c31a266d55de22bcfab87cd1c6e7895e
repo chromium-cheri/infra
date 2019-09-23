@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7d5cab8_081ee1ca",
+        "filename": "infra/services/cros_docker/host.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-09-23T20:23:13Z",
+      "side": 1,
+      "message": "Of course you had to mock me with this!  Why not just add this below:\n\nSSH_DIR \u003d os.path.expanduser(\u0027~chrome-bot/.ssh\u0027)\nSSH_CONFIG_FILE_PATH \u003d os.path.join(SSH_DIR, \u0027config\u0027)\n\n... instead of a whole module included?  If you want to use getpwnam then you should update SSH_CONFIG_FILE_PATH to use that instead since it *is* more accurate than just hard coding and assuming.",
+      "revId": "bf3b5a42c31a266d55de22bcfab87cd1c6e7895e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
