@@ -16,6 +16,24 @@
       "revId": "bf3b5a42c31a266d55de22bcfab87cd1c6e7895e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69519f4b_1b877a94",
+        "filename": "infra/services/cros_docker/host.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-23T20:29:00Z",
+      "side": 1,
+      "message": "I don\u0027t understand your comment. How would the \"os.chown()\" call be crafted without pwd? Please elaborate.",
+      "parentUuid": "e7d5cab8_081ee1ca",
+      "revId": "bf3b5a42c31a266d55de22bcfab87cd1c6e7895e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
