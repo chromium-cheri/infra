@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79f86035_73ddd096",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "s, err :\u003d c.getSpecs(a)",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 24
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63aff0bd_ef3e36f6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "please move MSCVSpecs-related function to device_specs as it\u0027s part of userinput.",
+      "range": {
+        "startLine": 316,
+        "startChar": 5,
+        "endLine": 316,
+        "endChar": 17
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d6508b2_9d398173",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "redundant.",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 340,
+        "endChar": 28
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237ccc23_37300e86",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "as I understand, effectiveHeader should always equal to as it\u0027s validated in validateSameStringArray. Why not use mcsvFields everywhere?",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 30
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012c72be_88a6fedb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "It only passes everything when linum \u003d 1?",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 17
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "134bcb85_ad0bce70",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "move this to a checkAndValidateHeader func for potential unittest/more sanity checks.",
+      "range": {
+        "startLine": 360,
+        "startChar": 3,
+        "endLine": 369,
+        "endChar": 4
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc3ad03_5d66c217",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "duplication. This will be validated in validateMcsvRecord().",
+      "range": {
+        "startLine": 400,
+        "startChar": 2,
+        "endLine": 401,
+        "endChar": 81
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1540c830_00659763",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "I think this and the folloing checks are redundant. The header is controlled by us, please add a unittest to verify mcsvFields is correct and matches to mcsvRecord.\n\nOnce it\u0027s pre-defined, it shouldn\u0027t contain duplicated hosts.",
+      "range": {
+        "startLine": 405,
+        "startChar": 3,
+        "endLine": 409,
+        "endChar": 4
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22578af1_36036c20",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "Skip returning error as I don\u0027t think it will raise one",
+      "range": {
+        "startLine": 459,
+        "startChar": 79,
+        "endLine": 459,
+        "endChar": 84
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4eb1920_a2a35de7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "kv :\u003d *inventory.KeyValue{\n    Key: ***,\n    Value: ***,\n}",
+      "range": {
+        "startLine": 460,
+        "startChar": 1,
+        "endLine": 462,
+        "endChar": 18
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb938e4d_2d8b20ff",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "no error will be raised.",
+      "range": {
+        "startLine": 467,
+        "startChar": 79,
+        "endLine": 467,
+        "endChar": 84
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68564d8c_2a5ea4ad",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "no extra info than the code itself. please removed these comments.",
+      "range": {
+        "startLine": 469,
+        "startChar": 1,
+        "endLine": 469,
+        "endChar": 12
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7751285_f04a98b9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "this is truncated?",
+      "range": {
+        "startLine": 499,
+        "startChar": 1,
+        "endLine": 500,
+        "endChar": 2
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7630ab_e819ac49",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-23T19:09:51Z",
+      "side": 1,
+      "message": "why this will be a problem?",
+      "range": {
+        "startLine": 504,
+        "startChar": 3,
+        "endLine": 504,
+        "endChar": 62
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
