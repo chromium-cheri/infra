@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "f1214b91_035918e7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-23T21:44:11Z",
+      "side": 1,
+      "message": "Let\u0027s phrase as something like:\n\n\"[WARNING] When marking a histogram as \u003cobsolete\u003e, please document when the histogram was removed, either as a date in MM/YYYY format, or a milestone in MXX format.\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 93
+      },
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8baabb53_52747bdf",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-23T21:44:11Z",
+      "side": 1,
+      "message": "nit: This is more of a WARNING",
+      "range": {
+        "startLine": 56,
+        "startChar": 23,
+        "endLine": 56,
+        "endChar": 28
+      },
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53c11ec5_01fd3e5b",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 2
@@ -49,6 +95,70 @@
       "side": 1,
       "message": "I just expect that later there will be people who add obsolete messages with different date formats, and the warning as is wouldn\u0027t be helpful in those cases.\n\nJust looking through the current histograms.xml I see lots of different kinds of messages:\n\n Removed April 2019\n Deprecated 2019-09 in favour of ...\n Removed from the code in July 2019.\n Removed 2019-03.\n Removed 2018-02-06.\n Deprecated 11/17, no longer used.\n Deprecated May 2018\n Removed as of 18/1/2019.\n\nIt might be kind of annoying to match all possible date formats... there are a few different things you could do, i.e.\n\n 1. just search for a year and warn that it doesn\u0027t look like there\u0027s a date or month if there\u0027s no year.\n\n 2. Or, match more types of dates with a more complex regexp\n\n 3. Or standardize format and suggest the user use a particular format. If you do standardize it doesn\u0027t have to be the more American MM/YYYY style.",
       "parentUuid": "41985b9c_57b5ee8a",
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9be3acb_d2bd9c93",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-23T21:44:11Z",
+      "side": 1,
+      "message": "Being flexible is nice; and I think we\u0027re also willing to standardize somewhat to avoid making this check too complex.\n\nOne thought is that we could implement the check as:\n  * Scan for a milestone string, M\\d{2,3}\n  * If there is no milestone specified, scan for a 4-digit year and a 2-digit or spelled-out month.\n\nThat should cover pretty much all of the common formats. It doesn\u0027t cover 11/17, but I think that\u0027s fine – we can be dogmatic about using a 4-digit year. (It also happens to cover 18/1/2019 only by accident, since it\u0027s the day rather than the month that uses two digits. I think that\u0027s ok as well; it\u0027s easy to implement this way, and we just want to nudge people toward including dates that we can more or less identify programatically.)",
+      "parentUuid": "1de580de_92b75ac7",
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8420277_41f43392",
+        "filename": "go/src/infra/tricium/functions/metrics/test/src/good_date.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-23T21:44:11Z",
+      "side": 1,
+      "message": "I wouldn\u0027t add an obsolete message to these existing examples. Instead, let\u0027s add a separate good_obsolete_date.xml\n\n(It might also be helpful to structure the test files into subdirectories for better organization)",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 23
+      },
+      "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc9f3807_990bcef7",
+        "filename": "go/src/infra/tricium/functions/metrics/test/src/good_milestone.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-23T21:44:11Z",
+      "side": 1,
+      "message": "(ditto)",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 23
+      },
       "revId": "00bd52ad4a9dbfcb412c153b0030d510783e1ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
