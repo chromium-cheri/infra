@@ -12,6 +12,7 @@ import 'elements/chops/chops-button/chops-button.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import {fromShortlink, GoogleIssueTrackerIssue} from 'shared/federated';
 
 /**
  * `<mr-cue>`
@@ -37,6 +38,7 @@ export class MrCue extends connectStore(LitElement) {
       referencedUsers: {type: Object},
       user: {type: Object},
       cuePrefName: {type: String},
+      fedRefShortlink: {type: String},
       nondismissible: {type: Boolean},
       prefs: {type: Object},
       prefsLoaded: {type: Boolean},
@@ -134,10 +136,41 @@ export class MrCue extends connectStore(LitElement) {
           `;
       }
     } else if (this.cuePrefName === 'federated_reference') {
-      // TODO(jeffcarp): Include the name of the tracker.
-      return html`
-        This references an issue in another tracker.
-      `;
+      const fedRef = fromShortlink(this.fedRefShortlink);
+      if (fedRef && fedRef instanceof GoogleIssueTrackerIssue) {
+        let authLink;
+        if (this.user && this.user.gapiEmail) {
+          authLink = html`
+            <br /><br />
+            <a href="#"
+              @click=${() => store.dispatch(user.initGapiLogout())}
+              >Sign out</a>
+            <br />
+            <small>(for references only)</small>
+          `;
+        } else {
+          const clickLoginHandler = async () => {
+            await store.dispatch(user.initGapiLogin(this.issue));
+            // Re-fetch related issues.
+            store.dispatch(issue.fetchRelatedIssues(this.issue));
+          };
+          authLink = html`
+            <br /><br />
+            Googlers, to enable viewing status & title,
+            <a href="#"
+              @click=${clickLoginHandler}
+              >sign in here</a> with your Google email.
+          `;
+        }
+        return html`
+          This references an issue in the ${fedRef.trackerName} issue tracker.
+          ${authLink}
+        `;
+      } else {
+        return html`
+          This references an issue in another tracker. Status not displayed.
+        `;
+      }
     }
   }
 
