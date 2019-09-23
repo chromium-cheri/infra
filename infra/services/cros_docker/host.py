@@ -42,6 +42,8 @@ def read_device_list(path_to_list):
 
 
 def should_write_ssh_config():
+  if not os.path.exists(os.path.dirname(SSH_CONFIG_FILE_PATH)):
+    os.mkdir(os.path.dirname(SSH_CONFIG_FILE_PATH))
   if not os.path.exists(SSH_CONFIG_FILE_PATH):
     logging.warning('~/.ssh/config file does not exist. Creating it.')
     return True
