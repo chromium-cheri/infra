@@ -22,6 +22,30 @@
       "revId": "46b3fd7ee764dfc029d6ca50b1da73259c554cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df64ca97_33c8d846",
+        "filename": "infra/services/cros_docker/host.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-23T19:14:43Z",
+      "side": 1,
+      "message": "You are incorrect sir. It\u0027s on 776 on one bot and is using it fine.\n\nBut changed it to 750 (what my glinux ssh dir is set at) and chown\u0027ed anyway.",
+      "parentUuid": "53f293bf_801b3d3a",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "46b3fd7ee764dfc029d6ca50b1da73259c554cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
