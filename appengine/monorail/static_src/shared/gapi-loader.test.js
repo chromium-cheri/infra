@@ -6,11 +6,15 @@ import {assert} from 'chai';
 import sinon from 'sinon';
 import loadGapi from './gapi-loader.js';
 
-describe('loadGapi', () => {
+describe.only('loadGapi', () => {
+  let profileToReturn;
   beforeEach(() => {
     window.CS_env = {gapi_client_id: 'rutabaga'};
     // Pre-load gapi with a fake signin object to prevent loading the
     // real gapi.js.
+    profileToReturn = {
+      getEmail: () => 'rutabaga@rutabaga.com',
+    };
     loadGapi({
       init: () => {},
       getUserProfileAsync: () => Promise.resolve({}),
@@ -23,9 +27,7 @@ describe('loadGapi', () => {
 
   it('errors out if no client_id', () => {
     window.CS_env.gapi_client_id = undefined;
-    assert.throws(() => {
-      loadGapi();
-    });
+    assert.throws(() => loadGapi());
   });
 
   it('returns the same promise when called multiple times', () => {
@@ -34,5 +36,18 @@ describe('loadGapi', () => {
 
     assert.strictEqual(callOne, callTwo);
     assert.instanceOf(callOne, Promise);
+  });
+
+  it('returns nothing for non-allowed domains', () => {
+    const profile = loadGapi();
+    assert.equal(profile, null);
+  });
+
+  it('returns a profile for allowed domains', () => {
+    profileToReturn = {
+      getEmail: () => 'rutabaga@google.com',
+    };
+    const profile = loadGapi();
+    assert.equal(profile, profileToReturn);
   });
 });

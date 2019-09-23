@@ -8,10 +8,12 @@ import {store, connectStore} from 'reducers/base.js';
 import * as user from 'reducers/user.js';
 import * as issue from 'reducers/issue.js';
 import * as project from 'reducers/project.js';
+import * as sitewide from 'reducers/sitewide';
 import 'elements/chops/chops-button/chops-button.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import {fromShortlink, GoogleIssueTrackerIssue} from 'shared/federated';
 
 /**
  * `<mr-cue>`
@@ -29,6 +31,7 @@ export class MrCue extends connectStore(LitElement) {
     this.nondismissible = false;
     this.hidden = this._shouldBeHidden(this.signedIn, this.prefsLoaded,
         this.cuePrefName, this.message);
+    this.gapiIsLoggedIn = false;
   }
 
   static get properties() {
@@ -37,7 +40,9 @@ export class MrCue extends connectStore(LitElement) {
       referencedUsers: {type: Object},
       user: {type: Object},
       cuePrefName: {type: String},
+      fedRefShortlink: {type: String},
       nondismissible: {type: Boolean},
+      gapiIsLoggedIn: {type: Boolean},
       prefs: {type: Object},
       prefsLoaded: {type: Boolean},
       jumpLocalId: {type: Number},
@@ -134,10 +139,36 @@ export class MrCue extends connectStore(LitElement) {
           `;
       }
     } else if (this.cuePrefName === 'federated_reference') {
-      // TODO(jeffcarp): Include the name of the tracker.
-      return html`
-        This references an issue in another tracker.
-      `;
+      const fedRef = fromShortlink(this.fedRefShortlink);
+      if (fedRef && fedRef instanceof GoogleIssueTrackerIssue) {
+        let authLink;
+        if (this.gapiIsLoggedIn) {
+          authLink = html`
+            <br /><br />
+            <a href="#"
+              @click=${() => store.dispatch(issue.initGapiLogout())}
+              >Sign out</a>
+            <br />
+            <small>(for references only)</small>
+          `;
+        } else {
+          authLink = html`
+            <br /><br />
+            Googlers, to enable viewing status & title,
+            <a href="#"
+              @click=${() => store.dispatch(issue.initGapiLogin(this.issue))}
+              >sign in here</a> with your Google email.
+          `;
+        }
+        return html`
+          This references an issue in the ${fedRef.trackerName} issue tracker.
+          ${authLink}
+        `;
+      } else {
+        return html`
+          This references an issue in another tracker. Status not displayed.
+        `;
+      }
     }
   }
 
@@ -201,6 +232,7 @@ export class MrCue extends connectStore(LitElement) {
     this.prefs = user.prefs(state);
     this.signedIn = this.user && this.user.userId;
     this.prefsLoaded = user.user(state).prefsLoaded;
+    this.gapiIsLoggedIn = Boolean(issue.gapiEmail(state));
 
     const queryString = window.location.search.substring(1);
     const queryParams = qs.parse(queryString);

@@ -16,6 +16,7 @@ import * as project from './project.js';
 import * as user from './user.js';
 import {fieldValueMapKey} from 'shared/metadata-helpers.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import loadGapi, {fetchGapiEmail} from 'shared/gapi-loader';
 
 // Actions
 const SET_ISSUE_REF = 'SET_ISSUE_REF';
@@ -85,6 +86,14 @@ const UPDATE_APPROVAL_START = 'UPDATE_APPROVAL_START';
 const UPDATE_APPROVAL_SUCCESS = 'UPDATE_APPROVAL_SUCCESS';
 const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
 
+const GAPI_LOGIN_START = 'GAPI_LOGIN_START';
+const GAPI_LOGIN_SUCCESS = 'GAPI_LOGIN_SUCCESS';
+const GAPI_LOGIN_FAILURE = 'GAPI_LOGIN_FAILURE';
+
+const GAPI_LOGOUT_START = 'GAPI_LOGOUT_START';
+const GAPI_LOGOUT_SUCCESS = 'GAPI_LOGOUT_SUCCESS';
+const GAPI_LOGOUT_FAILURE = 'GAPI_LOGOUT_FAILURE';
+
 /* State Shape
 {
   issueRef: {
@@ -108,6 +117,7 @@ const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
   permissions: Array,
   presubmitResponse: Object,
   predictedComponent: String,
+  gapiEmail: String,
 
   requests: {
     fetch: Object,
@@ -218,6 +228,11 @@ const permissionsReducer = createReducer([], {
   [FETCH_PERMISSIONS_SUCCESS]: (_state, action) => action.permissions,
 });
 
+const gapiEmailReducer = createReducer('', {
+  [GAPI_LOGIN_SUCCESS]: (_state, action) => action.email || '',
+  [GAPI_LOGOUT_SUCCESS]: (_state, action) => action.email || '',
+});
+
 const requestsReducer = combineReducers({
   fetch: createRequestReducer(
       FETCH_START, FETCH_SUCCESS, FETCH_FAILURE),
@@ -290,6 +305,7 @@ export const reducer = combineReducers({
   predictedComponent: predictedComponentReducer,
 
   requests: requestsReducer,
+  gapiEmail: gapiEmailReducer,
 });
 
 // Selectors
@@ -331,6 +347,8 @@ export const issueListPhaseNames = createSelector(issueList, (issueList) => {
 
 
 export const issueLoaded = (state) => state.issue.issueLoaded;
+// TODO(CL): Seems weird to have this on issue...
+export const gapiEmail = (state) => state.issue.gapiEmail;
 export const permissions = (state) => state.issue.permissions;
 export const presubmitResponse = (state) => state.issue.presubmitResponse;
 export const predictedComponent = (state) => state.issue.predictedComponent;
@@ -616,7 +634,7 @@ export const fetchReferencedUsers = (issue) => async (dispatch) => {
   }
 };
 
-export const fetchFederatedReferenceStatuses = async (issue) => {
+export const fetchFederatedReferenceStatuses = (issue) => async (dispatch) => {
   // Concat all potential fedrefs together, convert from shortlink to classes,
   // then fire off a request to fetch the status of each.
   const fedRefs = []
@@ -626,20 +644,29 @@ export const fetchFederatedReferenceStatuses = async (issue) => {
       .filter((ref) => ref && ref.extIdentifier)
       .map((ref) => fromShortlink(ref.extIdentifier))
       .filter((fedRef) => fedRef);
-
+  console.log('fedrefs!', fedRefs)
   // If no FedRefs, return empty Map.
   if (fedRefs.length === 0) {
     return new Map();
   }
 
+  // If already logged in, dispatch login success event.
+  const email = await fetchGapiEmail();
+  dispatch({
+    type: GAPI_LOGIN_SUCCESS,
+    email: email,
+  });
+
   const fedRefPromises = fedRefs.map((fedRef) => fedRef.isOpen());
   const results = await Promise.all(fedRefPromises);
+  console.log('results', results)
+  // TODO(jeffcarp): Expand this to capture the issue summary as well.
+  // Sounds like it'd be more appropriate to put that in a reducer?
 
   // Create a map of {extIdentifier -> isOpen}.
   const shortlinkToStatus = new Map(results.map((result, i) => {
     return [fedRefs[i].shortlink, result];
   }));
-
   return shortlinkToStatus;
 };
 
@@ -648,6 +675,7 @@ export const fetchFederatedReferenceStatuses = async (issue) => {
 // fetching duplicate info.
 export const fetchRelatedIssues = (issue) => async (dispatch) => {
   if (!issue) return;
+
   dispatch({type: FETCH_RELATED_ISSUES_START});
 
   const refsToFetch = (issue.blockedOnIssueRefs || []).concat(
@@ -660,10 +688,10 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
     issueRefs: refsToFetch,
   };
   try {
-    // TODO(jeffcarp): Fetch these separately and combine results.
+    // TODO(jeffcarp): Split into 2 action creators, resolve separately.
     const [resp, fedRefStatuses] = await Promise.all([
       prpcClient.call('monorail.Issues', 'ListReferencedIssues', message),
-      fetchFederatedReferenceStatuses(issue),
+      dispatch(fetchFederatedReferenceStatuses(issue)),
     ]);
 
     const relatedIssues = {};
@@ -691,6 +719,7 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
       relatedIssues: relatedIssues,
     });
   } catch (error) {
+    console.error('what up', error)
     dispatch({type: FETCH_RELATED_ISSUES_FAILURE, error});
   };
 };
@@ -995,4 +1024,40 @@ export const convert = (message) => async (dispatch) => {
   } catch (error) {
     dispatch({type: CONVERT_FAILURE, error: error});
   };
+};
+
+export const initGapiLogin = (issue=null) => async (dispatch) => {
+  dispatch({type: GAPI_LOGIN_START});
+
+  try {
+    await loadGapi();
+    gapi.auth2.getAuthInstance().signIn().then(async () => {
+      const email = await fetchGapiEmail();
+      dispatch({type: GAPI_LOGIN_SUCCESS, email: email});
+
+      console.log('will re-fire federated references?', issue)
+      if (issue) {
+        dispatch(fetchRelatedIssues(issue));
+      }
+    });
+  } catch (error) {
+    // TODO(jeffcarp): Pop up a message that signIn failed.
+    console.error(error)
+    dispatch({type: GAPI_LOGIN_FAILURE, error});
+  }
+};
+
+export const initGapiLogout = () => async (dispatch) => {
+  dispatch({type: GAPI_LOGOUT_START});
+
+  try {
+    await loadGapi();
+    gapi.auth2.getAuthInstance().signOut().then(() => {
+      dispatch({type: GAPI_LOGOUT_SUCCESS, email: ''});
+    });
+  } catch (error) {
+    // TODO(jeffcarp): Pop up a message that signOut failed.
+    console.error(error)
+    dispatch({type: GAPI_LOGOUT_FAILURE, error});
+  }
 };
