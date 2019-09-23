@@ -34,6 +34,24 @@
       "revId": "bf3b5a42c31a266d55de22bcfab87cd1c6e7895e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0faa71bd_1a26af87",
+        "filename": "infra/services/cros_docker/host.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-09-23T20:42:49Z",
+      "side": 1,
+      "message": "bc line 12: `SSH_CONFIG_FILE_PATH \u003d os.path.expanduser(\u0027~chrome-bot/.ssh/config\u0027)`\n\nSo you could just follow suit and os.chown(os.path.expanduser(\u0027~chrome-bot/.ssh\u0027), 0o700), but pwd is the correct way to resolve this directory, so to be pedantically correct, you should update line 12 to use pwd.getpwnam instead of the hard coded default that assumes location.",
+      "parentUuid": "69519f4b_1b877a94",
+      "revId": "bf3b5a42c31a266d55de22bcfab87cd1c6e7895e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
