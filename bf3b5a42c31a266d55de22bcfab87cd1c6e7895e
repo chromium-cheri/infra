@@ -70,6 +70,24 @@
       "revId": "bf3b5a42c31a266d55de22bcfab87cd1c6e7895e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263e73b2_5b10dcda",
+        "filename": "infra/services/cros_docker/host.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-09-23T21:34:43Z",
+      "side": 1,
+      "message": "chrome_bot.pw_dir \u003d\u003d homedir from /etc/passwd (more official than just hardcoding ~chrome-bot).  I meant use that instead of the hardcoded \u0027~chrome-bot` in line 12 since /etc/passwd is the true source.\n\nPW_CHROME_BOT \u003d pwd.getpwnam(\u0027chrome-bot\u0027)\nSSH_DIR \u003d os.path.join(PW_CHROME_BOT.pw_dir, \u0027.ssh\u0027)\nSSH_CONFIG_FILE_PATH \u003d os.path.join(SSH_DIR, \u0027config\u0027)\n\nI don\u0027t really care if you do this though.  But it\u0027s cleaner...",
+      "parentUuid": "f10d2805_630ab5e4",
+      "revId": "bf3b5a42c31a266d55de22bcfab87cd1c6e7895e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
