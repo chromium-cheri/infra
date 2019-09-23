@@ -46,6 +46,30 @@
       "revId": "46b3fd7ee764dfc029d6ca50b1da73259c554cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fdf0d21_fcf0b6a3",
+        "filename": "infra/services/cros_docker/host.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-09-23T19:36:33Z",
+      "side": 1,
+      "message": "Actually not entirely incorrect. (https://help.ubuntu.com/community/SSH/OpenSSH/Keys). But, It is probably dependent on OS.",
+      "parentUuid": "df64ca97_33c8d846",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "46b3fd7ee764dfc029d6ca50b1da73259c554cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
