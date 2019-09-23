@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3bbae49_6664ec5d",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-23T18:10:41Z",
+      "side": 1,
+      "message": "Nit: /\\-approver$/ -\u003e /\\-approver$/i to make this case insensitive?",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "5774662efd5f35c07bae43504c4eff0993295023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed7ea99_9a599230",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-23T18:10:41Z",
+      "side": 1,
+      "message": "These Maps seem to be generated so that a specific key can be looked up - would it make sense to simplify these functions to look up a specific approver or approval value given an issue + fieldName instead? (we could add maps for looking up these values multiple times later if we end up needing them)",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "5774662efd5f35c07bae43504c4eff0993295023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
