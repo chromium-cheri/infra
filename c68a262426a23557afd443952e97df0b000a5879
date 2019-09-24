@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9e30bb2_f4b8b38a",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-09-24T07:29:52Z",
+      "side": 1,
+      "message": "use ${{platform}} like\nhttps://cs.chromium.org/chromium/src/DEPS?l\u003d584\u0026rcl\u003d7058303f8b5157f2164de63a26571d2e38d6a0f5",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "c68a262426a23557afd443952e97df0b000a5879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
