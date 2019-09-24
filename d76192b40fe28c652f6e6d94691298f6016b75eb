@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16ef4ced_689b8816",
+        "filename": "go/src/infra/libs/skylab/multibot/multibot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-09-24T21:55:20Z",
+      "side": 1,
+      "message": "The point of MultiBotHostInfo is multibot support, so I don\u0027t see what you\u0027re getting at. I\u0027d define MultiBotHostInfo here if I could.",
+      "parentUuid": "0aa28db0_924432a2",
+      "revId": "d76192b40fe28c652f6e6d94691298f6016b75eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95c9a92e_2afa2a8c",
         "filename": "go/src/infra/libs/skylab/multibot/multibot.go",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "d76192b40fe28c652f6e6d94691298f6016b75eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29301f3_a8dbc2cb",
+        "filename": "go/src/infra/libs/skylab/multibot/multibot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-09-24T21:55:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95c9a92e_2afa2a8c",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "d76192b40fe28c652f6e6d94691298f6016b75eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
