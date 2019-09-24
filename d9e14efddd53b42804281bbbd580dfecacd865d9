@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f48b312_3260f7df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-24T18:07:55Z",
+      "side": 1,
+      "message": "Fair. I tried to whittle down the size of _add_clang_tidy_comments() by moving some of it into tricium_clang_tidy.py. Once we figure out a good path forward for delivering clang-tidy, we\u0027ll also be able to hack out the \u0027build clang-tidy\u0027 step, which will be nice.\n\nOnce all of that\u0027s done, it should be more on the order of ~60 lines, which isn\u0027t _too_ terrible IMO, since this is now contains the entirety of our clang-tidy-specific logic.\n\n\u003e Although, tricium_clang_tidy.py doesn\u0027t have access directly to the tricium recipe engine, and so maybe it shouldn\u0027t need to know much about Tricium comment formats\n\n+1.\n\nAfter my newest patchset, the only obvious way I can see to further shrink _add_clang_tidy_comments down is collapsing the output of tricium_clang_tidy.py into \"here\u0027s a list of `diagnostic` objects that you should feed directly into add_comment\". IMO, for the intended use-case of a bot that monitors the overall health of clang-tidy, keeping failed_cc_files/timed_out_cc_files split out is a good thing. WDYT?",
+      "parentUuid": "eefba675_c5a62210",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a890e23_dd1234b0",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c59a2d7_2276e692",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-24T18:07:55Z",
+      "side": 1,
+      "message": "\u003e To be clear, these offsets are absolute character locations in a file, like, say \"the 4323th character\", and this is necessary since clang-tidy gives file offsets intead of line/col numbers?\n\nYes. Clang-tidy\u0027s YAML format only deals in those, AFAICT. The number of off-by-ones possible here sadden me, but I can\u0027t figure out a better way :)\n\n\u003e Also, clang-tidy gives file offsets for the start of the section that the diagnostic applies to, but not the end?\n\nCorrect AFAICT. Tidy\u0027s YAML bits are fed `TranslationUnitDiagnostics`, which boils down to a list of DiagnosticMessages (plus other things, but that\u0027s irrelevant). DiagnosticMessages only have file path + file offset info: https://github.com/llvm/llvm-project/blob/master/clang/include/clang/Tooling/Core/Diagnostic.h#L43-L44",
+      "parentUuid": "9a890e23_dd1234b0",
+      "range": {
+        "startLine": 57,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ce92da93_4f5f69c6",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-24T18:07:55Z",
+      "side": 1,
+      "message": "I assume https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#comment-range is what this ultimately turns into if we do a range comment? \n\nIn that case, yeah, since we don\u0027t have range info, dropping the column and going to a line comment seems like our best bet here, sadly.",
+      "parentUuid": "e1a7c102_3e1dce0e",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54480076_0f7fd09b",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 7
@@ -91,6 +163,90 @@
       "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707cc9a1_793b3555",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-24T18:07:55Z",
+      "side": 1,
+      "message": "If the stdout of tricium_clang_tidy.py lands in our logs, that sounds like exactly what I want :)\n\nMoved there -- thanks",
+      "parentUuid": "54480076_0f7fd09b",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 47
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "721b5ca9_b80b1a65",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-24T18:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80aa5bb5_2a391633",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44dba63e_797640c2",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-24T18:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af124ec_a0a55cb0",
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f952d15_ffd24c93",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-24T18:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76bb2cd2_f0652299",
+      "revId": "d9e14efddd53b42804281bbbd580dfecacd865d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
