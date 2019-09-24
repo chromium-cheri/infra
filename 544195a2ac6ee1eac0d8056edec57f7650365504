@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ea69b9_5cbc5dad",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-24T17:35:14Z",
+      "side": 1,
+      "message": "Rather than running this logic to replicate a link click, would it be sufficient to have if (target.tagName \u003d\u003d \"A) cause an early return before preventDefault() is called? \n\nThat would allow us to use the native browser link clicking functionality instead which should simplify the code some.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "544195a2ac6ee1eac0d8056edec57f7650365504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
