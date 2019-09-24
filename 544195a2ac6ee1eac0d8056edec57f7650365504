@@ -70,6 +70,30 @@
       "revId": "544195a2ac6ee1eac0d8056edec57f7650365504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "923f0320_5be26485",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-24T20:40:26Z",
+      "side": 1,
+      "message": "Done.  I tested that clicking on the links works.  I also put a breakpoint into this _handleResultsClick function and in the Chrome console I printed the value of `event.defaultPrevented`.  It was true in all cases of clicking on the row, middle-click on the row, and click/middle-click on the bug ID in the row.  Seems fine.",
+      "parentUuid": "5da0fd41_cba5e67b",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "544195a2ac6ee1eac0d8056edec57f7650365504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
