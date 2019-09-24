@@ -8,7 +8,6 @@ package app
 
 import (
 	"bytes"
-	"compress/gzip"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -319,12 +318,7 @@ func ninjalogFetch(ctx context.Context, logPath string) (*ninjalog.NinjaLog, err
 		return nil, err
 	}
 	defer r.Close()
-
-	rd, err := gzip.NewReader(r)
-	if err != nil {
-		return nil, err
-	}
-	nl, err := ninjalog.Parse(logPath, rd)
+	nl, err := ninjalog.Parse(logPath, r)
 	return nl, err
 }
 
