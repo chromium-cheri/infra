@@ -337,16 +337,11 @@ func (t *testRun) ValidateDependencies(ctx context.Context, client swarming.Clie
 }
 
 func (t *testRun) LaunchAttempt(ctx context.Context, client swarming.Client) error {
-	req, err := t.Args.SwarmingNewTaskRequest()
-	if err != nil {
-		return errors.Annotate(err, "launch attempt for %s", t.Name()).Err()
+	a := attempt{args: t.Args}
+	if err := a.Launch(ctx, client); err != nil {
+		return err
 	}
-	resp, err := client.CreateTask(ctx, req)
-	if err != nil {
-		return errors.Annotate(err, "launch attempt for %s", t.Name()).Err()
-	}
-	logging.Infof(ctx, "Launched attempt for %s as task %s", t.Name(), client.GetTaskURL(resp.TaskId))
-	t.attempts = append(t.attempts, &attempt{taskID: resp.TaskId})
+	t.attempts = append(t.attempts, &a)
 	return nil
 }
 
@@ -418,12 +413,31 @@ func (t *testRun) GetLatestAttempt() *attempt {
 }
 
 type attempt struct {
+	args   request.Args
 	taskID string
 	state  jsonrpc.TaskState
 	// Note: If we ever begin supporting other harnesses's result formats
 	// then this field will change to a *skylab_test_runner.Result.
 	// For now, the autotest-specific variant is more convenient.
 	autotestResult *skylab_test_runner.Result_Autotest
+}
+
+func (a *attempt) TaskName() string {
+	return a.args.Cmd.TaskName
+}
+
+func (a *attempt) Launch(ctx context.Context, client swarming.Client) error {
+	req, err := a.args.SwarmingNewTaskRequest()
+	if err != nil {
+		return errors.Annotate(err, "launch attempt for %s", a.TaskName()).Err()
+	}
+	resp, err := client.CreateTask(ctx, req)
+	if err != nil {
+		return errors.Annotate(err, "launch attempt for %s", a.TaskName()).Err()
+	}
+	a.taskID = resp.TaskId
+	logging.Infof(ctx, "Launched attempt for %s as task %s", a.TaskName(), client.GetTaskURL(a.taskID))
+	return nil
 }
 
 // Completed returns whether the current attempt is complete.
