@@ -22,6 +22,30 @@
       "revId": "544195a2ac6ee1eac0d8056edec57f7650365504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b144b783_9d43f0ae",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-24T19:47:57Z",
+      "side": 1,
+      "message": "Yes!  Good comment.  But it\u0027s complicated.\n\nClick for all the rows of the table is handled but this function.  It is attached by `_addClickListener` on line 61 below.\n\nThat function is here:\n\nhttps://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/static/js/framework/framework-display.js#141\n\nIt is calling preventDefault, so actually the preventDefault() on line 43 is doing nothing.  I could remove it if you like.\n\nI was trying to do \"computehref\".  Now that I think about it, however, I think that I *don\u0027t* need \"computehref\".  \"computehref\" is there so that when you click on row #123, the detail view shows that you are on bug 123 in the sequence of bugs.  But if you are clicking on a Blocking/BlockedOn, you aren\u0027t really part of the list.  So I think that it\u0027s best for me to remove the \"computehref\" class.  Then the code here will just go directly to the href without preventDefault():\n\nhttps://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/static/js/framework/framework-display.js#147\n\nI\u0027ll do this now and test it.",
+      "parentUuid": "75ea69b9_5cbc5dad",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "544195a2ac6ee1eac0d8056edec57f7650365504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
