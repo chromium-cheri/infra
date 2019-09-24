@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caf0d8e1_9d7d57a0",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-24T22:11:20Z",
+      "side": 1,
+      "message": "nit: api.path is preferred over using os.path directly (going through the recipe module gives it control over platform-dependent test data)",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f7db98a_dfe5d87f",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-24T22:11:20Z",
+      "side": 1,
+      "message": "nit: I like seeing all the chromium recipe boilerplate (ie: all the set_config(), configure_bot(), checkout(), etc etc) stuff in the top-level RunSteps() method\n\nCould you reasonably break _add_clang_tidy_comments() into different, more-targeted methods, and move these couple lines to RunSteps()? I think it\u0027d make it a bit easier to follow",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcabfd83_bdf840d2",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-24T22:11:20Z",
+      "side": 1,
+      "message": "I wouldn\u0027t suspect this bit to be necessary. That is, I\u0027d suspect get_files_affected_by_patch() to always return valid files.\n\nDid you see instances where it returned non existent files? Might want to throw up a code comment mentioning where/how.",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 7
+      },
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c34cd4_1c3c21eb",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-24T22:11:20Z",
+      "side": 1,
+      "message": "We\u0027re generally trying to avoid checking in more test expectations to the repo (ie: all the json files here). So unless you\u0027re manually looking at the contents of the json, could you drop them via \"post_process.DropExpectation\"? And also add post_process.StatusSuccess or Failure for the ones you expect to pass/fail.\n\nAnd if you are looking at the json files, could you express what you\u0027re looking for the json via various post_process calls? (There\u0027s a whole bunch, and you can combine them to verify most everything.)",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
