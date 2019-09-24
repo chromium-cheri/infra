@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aa28db0_924432a2",
+        "filename": "go/src/infra/libs/skylab/multibot/multibot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-24T21:44:33Z",
+      "side": 1,
+      "message": "This function belongs in the skylab_local_state package, possibly as a method of MultiBotHostInfo. It\u0027s related to MultiBotHostInfo, not to multibot support.",
+      "revId": "d76192b40fe28c652f6e6d94691298f6016b75eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c9a92e_2afa2a8c",
+        "filename": "go/src/infra/libs/skylab/multibot/multibot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-24T21:44:33Z",
+      "side": 1,
+      "message": "nit: This is too verbose.\nI\u0027d just say \"WriteHostInfo writes JSON-encoded host info to a well-known file in the provided directory\".",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "d76192b40fe28c652f6e6d94691298f6016b75eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
