@@ -36,9 +36,11 @@ def AnalyzeCompileFailure(context, build, compile_steps):
     (bool): Returns True if a new analysis starts, otherwise False.
   """
   luci_project = context.luci_project_name
-  if luci_project == 'chromium':
-    logging.warning('Findit does not support chromium project in v2.')
-    return False
+  # Commenting out the following three lines temporarily to test chromium
+  # compile failure analysis:
+  # if luci_project == 'chromium':
+    # logging.warning('Findit does not support chromium project in v2.')
+    # return False
 
   project_api = projects.GetProjectAPI(luci_project)
 
