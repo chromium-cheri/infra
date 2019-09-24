@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2413e7e6_a9b78291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-09-24T07:35:03Z",
+      "side": 1,
+      "message": "did you confirm this works for log uploaded from bots?",
+      "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ba91d6_36cc30f1",
+        "filename": "go/src/infra/appengine/chromium_build_stats/logstore/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-09-24T07:35:03Z",
+      "side": 1,
+      "message": "https://cloud.google.com/storage/docs/transcoding#content-type_vs_content-encoding\nFollowing good practice didn\u0027t fix this?\n```\nContent-Type: text/plain\nContent-Encoding: gzip\n```",
+      "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
