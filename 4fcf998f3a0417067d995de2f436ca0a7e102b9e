@@ -16,6 +16,24 @@
       "revId": "4fcf998f3a0417067d995de2f436ca0a7e102b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c2fd1c_a7ddd947",
+        "filename": "infra/libs/buildbucket/proto/compile.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-09-24T23:17:16Z",
+      "side": 1,
+      "message": "this is a good idea; I\u0027ll keep it in mind for the next time we have to touch this.",
+      "parentUuid": "bfc384b7_7eac6f18",
+      "revId": "4fcf998f3a0417067d995de2f436ca0a7e102b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
