@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2d6283f_f5a5f21a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-24T22:16:23Z",
+      "side": 1,
+      "message": "Optional: Because all of the short month names are substrings of the long names, and we\u0027re only scanning for matching substrings anyway, we can omit the long month names.",
+      "range": {
+        "startLine": 70,
+        "startChar": 79,
+        "endLine": 70,
+        "endChar": 191
+      },
+      "revId": "54fa19b1c34ee5a9db97151711296a3d020f2c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1fb432_d22c5ee2",
+        "filename": "go/src/infra/tricium/functions/metrics/test/src/good/good_date.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-24T22:16:23Z",
+      "side": 1,
+      "message": "nit: I would suggest moving this into the expiry/ directory, rather than having a separate directory for all of the good inputs.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "54fa19b1c34ee5a9db97151711296a3d020f2c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
