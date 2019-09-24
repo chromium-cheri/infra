@@ -32,11 +32,13 @@ export class MrCue extends connectStore(LitElement) {
   }
 
   static get properties() {
+    // TODO: Factor non-general properties into subclasses.
     return {
       issue: {type: Object},
       referencedUsers: {type: Object},
       user: {type: Object},
       cuePrefName: {type: String},
+      fedRefShortlink: {type: String},
       nondismissible: {type: Boolean},
       prefs: {type: Object},
       prefsLoaded: {type: Boolean},
@@ -133,11 +135,6 @@ export class MrCue extends connectStore(LitElement) {
           To find issues containing "${this.jumpLocalId}", use quotes.
           `;
       }
-    } else if (this.cuePrefName === 'federated_reference') {
-      // TODO(jeffcarp): Include the name of the tracker.
-      return html`
-        This references an issue in another tracker.
-      `;
     }
   }
 
