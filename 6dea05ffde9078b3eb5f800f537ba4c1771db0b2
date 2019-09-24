@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22a00deb_6992388b",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-24T14:04:39Z",
+      "side": 1,
+      "message": "What about naming it \"luci-py-try-xenial-64\" so we can slowly but surely migrate away from raw presubmit?",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "6dea05ffde9078b3eb5f800f537ba4c1771db0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e48f058_c9a8cb88",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-24T14:04:39Z",
+      "side": 1,
+      "message": "Use () instead of [], otherwise my grep for TODOs wouldn\u0027t work.",
+      "revId": "6dea05ffde9078b3eb5f800f537ba4c1771db0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40695564_6061ea23",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-24T14:04:39Z",
+      "side": 1,
+      "message": "You meant to move just before line 56?\n\nUnless you meant to use 0 instead of 100?",
+      "revId": "6dea05ffde9078b3eb5f800f537ba4c1771db0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
