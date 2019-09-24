@@ -95,6 +95,7 @@ func main() {
 		Files:         copyFiles(tempDir, *outputDir, files),
 		CommitMessage: input.CommitMessage,
 	}
+	output.Patch = getLastPatch(tempDir, files, input)
 
 	// Write Tricium output FILES data.
 	p, err := tricium.WriteDataType(*outputDir, output)
@@ -102,6 +103,33 @@ func main() {
 		log.Fatalf("Failed to write FILES data: %v", err)
 	}
 	log.Printf("Wrote RESULTS data to path %q.", p)
+}
+
+func getLastPatch(dir string, files []*tricium.Data_File, input *tricium.Data_GitFileDetails) string {
+	var patch string
+	diffCmd := exec.Command("git", "diff", "FETCH_HEAD~", "FETCH_HEAD", "--")
+	for _, file := range files {
+		diffCmd.Args = append(diffCmd.Args, file.Path)
+	}
+	cmds := []*exec.Cmd{
+		exec.Command("git", "fetch", "--depth=2", "--no-tags",
+			"--no-recurse-submodules", input.Repository, input.Ref),
+		diffCmd,
+	}
+	for _, c := range cmds {
+		var stdout, stderr bytes.Buffer
+		c.Dir = dir
+		c.Stderr = &stderr
+		c.Stdout = &stdout
+		log.Printf("Running cmd: %s", c.Args)
+		if err := c.Run(); err != nil {
+			log.Fatalf("Failed to run command %s\n%v\nStderr: %s", c.Args, err, stderr.String())
+		}
+		if c.Args[1] == "diff" {
+			patch = stdout.String()
+		}
+	}
+	return patch
 }
 
 // filterSkippedFiles filters out files we don't want to analyze.
