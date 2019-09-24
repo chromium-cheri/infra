@@ -6,7 +6,9 @@ package cmd
 
 import (
 	"context"
+	"encoding/csv"
 	"fmt"
+	"io"
 	"os"
 	"strings"
 
@@ -58,8 +60,61 @@ https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/l
 		c.Flags.BoolVar(&c.skipImageDownload, "skip-image-download", false, `Some DUT preparation steps require downloading OS image onto an external drive
 connected to the DUT. This flag disables the download, instead using whatever
 image is already downloaded onto the external drive.`)
+		c.Flags.BoolVar(&c.mcsv, "m", false, `interpret the specs file as a CSV of DUT descriptions.`)
 		return c
 	},
+}
+
+var mcsvFields = []string{
+	"host",
+	"board",
+	"model",
+	"servo_host",
+	"servo_port",
+	"servo_serial",
+	"powerunit_hostname",
+	"powerunit_outlet",
+}
+
+const mcsvFieldsPrompt = `host,board,model,servo_host,servo_port,servo_serial,powerunit_hostname,powerunit_outlet`
+
+type mcsvRecord struct {
+	host              string
+	board             string
+	model             string
+	servoHost         string
+	servoPort         string
+	servoSerial       string
+	powerunitHostname string
+	powerunitOutlet   string
+}
+
+func validateMcsvRecord(rec *mcsvRecord) error {
+	if rec.host == "" {
+		return errors.New("host cannot be empty")
+	}
+	if rec.board == "" {
+		return errors.New("board cannot be empty")
+	}
+	if rec.model == "" {
+		return errors.New("model cannot be empty")
+	}
+	if rec.servoHost == "" {
+		return errors.New("servo_host cannot be empty")
+	}
+	if rec.servoPort == "" {
+		return errors.New("servo_port cannot be empty")
+	}
+	if rec.servoSerial == "" {
+		return errors.New("servo_serial cannot be empty")
+	}
+	if rec.powerunitHostname == "" {
+		return errors.New("powerunit_hostname cannot be empty")
+	}
+	if rec.powerunitOutlet == "" {
+		return errors.New("powerunit_outlet cannot be empty")
+	}
+	return nil
 }
 
 type addDutRun struct {
@@ -68,6 +123,7 @@ type addDutRun struct {
 	envFlags     envFlags
 	newSpecsFile string
 	tail         bool
+	mcsv         bool
 
 	skipInstallOS       bool
 	skipInstallFirmware bool
@@ -84,6 +140,8 @@ func (c *addDutRun) Run(a subcommands.Application, args []string, env subcommand
 }
 
 func (c *addDutRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+	var specs []*inventory.DeviceUnderTest
+	var err error
 	if len(args) > 0 {
 		return NewUsageError(c.Flags, "unexpected positional args: %s", args)
 	}
@@ -100,11 +158,27 @@ func (c *addDutRun) innerRun(a subcommands.Application, args []string, env subco
 		Options: site.DefaultPRPCOptions,
 	})
 
-	specs, err := c.getSpecs(a)
-	if err != nil {
-		return err
+	if c.mcsv {
+		var text string
+		text, err = userinput.GetMCSVText(c.newSpecsFile, mcsvFieldsPrompt)
+		if err != nil {
+			return err
+		}
+		specs, err = parseMCSV(text)
+		if err != nil {
+			return err
+		}
+	} else {
+		s, err := c.getSpecs(a)
+		if err != nil {
+			return err
+		}
+		specs = []*inventory.DeviceUnderTest{s}
 	}
-	setIgnoredID(specs)
+
+	for _, spec := range specs {
+		setIgnoredID(spec)
+	}
 
 	deploymentID, err := c.triggerDeploy(ctx, ic, specs)
 	if err != nil {
@@ -174,17 +248,29 @@ func (c *addDutRun) getSpecs(a subcommands.Application) (*inventory.DeviceUnderT
 	return specs, nil
 }
 
+func serializeMany(specs []*inventory.DeviceUnderTest) ([][]byte, error) {
+	var out [][]byte
+	for _, spec := range specs {
+		serialized, err := proto.Marshal(spec.GetCommon())
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, serialized)
+	}
+	return out, nil
+}
+
 // triggerDeploy kicks off a DeployDut attempt via crosskylabadmin.
 //
 // This function returns the deployment task ID for the attempt.
-func (c *addDutRun) triggerDeploy(ctx context.Context, ic fleet.InventoryClient, specs *inventory.DeviceUnderTest) (string, error) {
-	serialized, err := proto.Marshal(specs.GetCommon())
+func (c *addDutRun) triggerDeploy(ctx context.Context, ic fleet.InventoryClient, specs []*inventory.DeviceUnderTest) (string, error) {
+	serialized, err := serializeMany(specs)
 	if err != nil {
 		return "", errors.Annotate(err, "trigger deploy").Err()
 	}
 
 	resp, err := ic.DeployDut(ctx, &fleet.DeployDutRequest{
-		NewSpecs: [][]byte{serialized},
+		NewSpecs: serialized,
 		Actions: &fleet.DutDeploymentActions{
 			StageImageToUsb:  c.stageImageToUsb(),
 			InstallFirmware:  !c.skipInstallFirmware,
@@ -232,4 +318,159 @@ func mustParseSpec(text string) *inventory.DeviceUnderTest {
 		panic(fmt.Sprintf("internal error - failed to parse spec: %s", err))
 	}
 	return &spec
+}
+
+// parseMCSV takes a file in MCSV format and converts it into a list of inventory.DeviceUnderTest's
+func parseMCSV(text string) ([]*inventory.DeviceUnderTest, error) {
+	var out []*inventory.DeviceUnderTest
+
+	effectiveHeader := mcsvFields
+
+	reader := strings.NewReader(text)
+	csvReader := csv.NewReader(reader)
+
+	for linum := 1; ; linum++ {
+		rec, err := csvReader.Read()
+		if err == io.EOF {
+			return out, nil
+		}
+		if err != nil {
+			e := errors.Annotate(err, fmt.Sprintf("malformed csv line %d", linum)).Err()
+			return nil, e
+		}
+		// if linum is 1, determine whether this is a header
+		if linum == 1 {
+			isHeader, err := classifyPossibleHeader(rec)
+			if err != nil {
+				return nil, err
+			}
+
+			if isHeader {
+				effectiveHeader = rec
+				continue
+			}
+		}
+		mcsvRecord, err := parseMcsvRecord(effectiveHeader, rec)
+		if err != nil {
+			return nil, errors.Annotate(err, fmt.Sprintf(`malformed entry for csv file on line %d`, linum)).Err()
+		}
+		err = validateMcsvRecord(mcsvRecord)
+		if err != nil {
+			return nil, errors.Annotate(err, fmt.Sprintf(`nonconforming entry for csv file on line %d`, linum)).Err()
+		}
+		dut, err := deviceUnderTestOfMcsvRecord(mcsvRecord)
+		if err != nil {
+			return nil, errors.Annotate(err, fmt.Sprintf(`internal error for csv file on line %d`, linum)).Err()
+		}
+		out = append(out, dut)
+	}
+}
+
+func classifyPossibleHeader(rec []string) (bool, error) {
+	if len(rec) == 0 {
+		return false, nil
+	}
+	if rec[0] != "host" {
+		return false, nil
+	}
+	return true, validateSameStringArray(mcsvFields, rec)
+}
+
+func parseMcsvRecord(header []string, rec []string) (*mcsvRecord, error) {
+	var out *mcsvRecord
+	if len(header) != len(rec) {
+		return nil, errors.New(fmt.Sprintf("length mismatch: expected (%d) actual (%d)", len(header), len(rec)))
+	}
+	for i := range header {
+		name := header[i]
+		value := rec[i]
+		switch name {
+		case "host":
+			if out.host == "" {
+				out.host = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field host at position %d`, i))
+			}
+		case "model":
+			if out.model == "" {
+				out.model = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field model at position %d`, i))
+			}
+		case "board":
+			if out.model == "" {
+				out.board = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field board at position %d`, i))
+			}
+		case "servo_host", "servoHost":
+			if out.servoHost == "" {
+				out.servoHost = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field servo_host at position %d`, i))
+			}
+		case "servo_port", "servoPort":
+			if out.servoHost == "" {
+				out.servoHost = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field servo_port at position %d`, i))
+			}
+		case "servo_serial", "servoSerial":
+			if out.servoSerial == "" {
+				out.servoSerial = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field servo_serial at position %d`, i))
+			}
+		case "powerunit_hostname", "powerunitHostname":
+			if out.powerunitHostname == "" {
+				out.powerunitHostname = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field powerunit_hostname at position %d`, i))
+			}
+		case "powerunit_outlet", "powerunitOutlet":
+			if out.powerunitOutlet == "" {
+				out.powerunitOutlet = value
+			} else {
+				return nil, errors.New(fmt.Sprintf(`duplicate field powerunit_outlet at position %d`, i))
+			}
+		default:
+			return nil, errors.New(fmt.Sprintf(`unknown field: %s`, name))
+		}
+	}
+	return out, nil
+}
+
+func dutAddAttribute(dut *inventory.DeviceUnderTest, key string, value string) {
+	kv := &inventory.KeyValue{
+		Key:   &key,
+		Value: &value,
+	}
+	dut.Common.Attributes = append(dut.Common.Attributes, kv)
+	return
+}
+
+func deviceUnderTestOfMcsvRecord(rec *mcsvRecord) (*inventory.DeviceUnderTest, error) {
+	var out *inventory.DeviceUnderTest
+	out.Common.Hostname = &rec.host
+	out.Common.Labels.Board = &rec.board
+	out.Common.Labels.Model = &rec.model
+	dutAddAttribute(out, `servo_host`, rec.servoHost)
+	dutAddAttribute(out, `servo_port`, rec.servoPort)
+	dutAddAttribute(out, `servo_serial`, rec.servoSerial)
+	dutAddAttribute(out, `powerunit_hostname`, rec.powerunitHostname)
+	dutAddAttribute(out, `powerunit_outlet`, rec.powerunitOutlet)
+	return out, nil
+}
+
+func validateSameStringArray(expected []string, actual []string) error {
+	if len(expected) != len(actual) {
+		return errors.New("length mismatch")
+	}
+	for i, e := range expected {
+		a := actual[i]
+		if e != a {
+			return fmt.Errorf("item mismatch at position (%d) expected (%s) got (%s)", i, e, a)
+		}
+	}
+	return nil
 }

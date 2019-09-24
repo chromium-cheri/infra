@@ -6,6 +6,7 @@ package userinput
 
 import (
 	"infra/libs/skylab/inventory"
+	"io/ioutil"
 	"regexp"
 	"strings"
 
@@ -32,7 +33,7 @@ import (
 func GetDeviceSpecs(initial *inventory.DeviceUnderTest, helpText string, promptFunc PromptFunc, validateFunc SpecsValidationFunc) (*inventory.DeviceUnderTest, error) {
 	s := deviceSpecsGetter{
 		inputFunc: func(initial []byte) ([]byte, error) {
-			return textEditorInput(initial, "dutspecs.*.js")
+			return TextEditorInput(initial, "dutspecs.*.js")
 		},
 		promptFunc:   promptFunc,
 		validateFunc: validateFunc,
@@ -138,6 +139,29 @@ func getExample() (string, error) {
 		return "", errors.Annotate(err, "get example").Err()
 	}
 	return t, nil
+}
+
+// GetMCSVText accepts a prompt and possibly a path and returns the text of the
+// provided CSV file
+func GetMCSVText(specsFile string, mcsvFieldsPrompt string) (string, error) {
+	var text string
+	if specsFile == "" {
+		rawText, err := TextEditorInput([]byte(mcsvFieldsPrompt), `minimal-dutspecs.*.csv`)
+		if err != nil {
+			return "", err
+		}
+		text = string(rawText)
+	} else {
+		rawText, err := ioutil.ReadFile(specsFile)
+		if err != nil {
+			return "", err
+		}
+		text = string(rawText)
+	}
+	if text == "" {
+		return "", errors.New(`mcsv file cannot be empty`)
+	}
+	return text, nil
 }
 
 func serialize(dut *inventory.DeviceUnderTest) (string, error) {
