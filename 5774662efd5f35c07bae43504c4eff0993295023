@@ -45,6 +45,30 @@
       "revId": "5774662efd5f35c07bae43504c4eff0993295023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a724283c_5107faba",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-09-24T15:49:14Z",
+      "side": 1,
+      "message": "Are you saying, instead of first returning maps then finding the values within the maps, just directly try to find and return the value?\n\nIf so, this would relate to a question I was going to ask after this CL:\nFor getting custom field values, (and now approver and approval statuses), have we considered, passing in the fieldValues Map (and approversMap, approvalstatusMap) to stringValuesForIssueField instead of potentially recalculating it more than once?\n\nThis would only be a waste if the list is only showing non-custom field columns. But I think such cases are low.",
+      "parentUuid": "1ed7ea99_9a599230",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "5774662efd5f35c07bae43504c4eff0993295023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
