@@ -22,6 +22,30 @@
       "revId": "c68a262426a23557afd443952e97df0b000a5879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b48ad4_947b95c2",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-24T07:37:50Z",
+      "side": 1,
+      "message": "Moved this change to https://crrev.com/c/1820340",
+      "parentUuid": "d9e30bb2_f4b8b38a",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "c68a262426a23557afd443952e97df0b000a5879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
