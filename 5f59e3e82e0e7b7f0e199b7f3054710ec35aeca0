@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "fdf4f7cf_32aedbb3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-24T17:07:36Z",
+      "side": 1,
+      "message": "by looking at how it\u0027s used, I don\u0027t see it\u0027s used anywhere.",
+      "parentUuid": "5e984b37_423ca98f",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 340,
+        "endChar": 28
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "237ccc23_37300e86",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "I\u0027m going to add the ability to reorder the columns in the future.",
       "parentUuid": "237ccc23_37300e86",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 30
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e904db28_bd1b1bc8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-24T17:07:36Z",
+      "side": 1,
+      "message": "Let\u0027s encourage users to follow the order and use mcsvFields everywhere then.",
+      "parentUuid": "26741faf_8f97d81c",
       "range": {
         "startLine": 342,
         "startChar": 1,
@@ -366,6 +414,30 @@
       "side": 1,
       "message": "The `header` can be provided by the user. I think it is prudent to check it here.",
       "parentUuid": "1540c830_00659763",
+      "range": {
+        "startLine": 405,
+        "startChar": 3,
+        "endLine": 409,
+        "endChar": 4
+      },
+      "revId": "5f59e3e82e0e7b7f0e199b7f3054710ec35aeca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d18e26c6_383e4aca",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-24T17:07:36Z",
+      "side": 1,
+      "message": "Let\u0027s check if header is not equal to mscvFields, raise error for users, instead of allowing users to arbitrarily custom the header.",
+      "parentUuid": "06e0e099_057de1af",
       "range": {
         "startLine": 405,
         "startChar": 3,
