@@ -46,6 +46,30 @@
       "revId": "544195a2ac6ee1eac0d8056edec57f7650365504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da0fd41_cba5e67b",
+        "filename": "appengine/monorail/templates/tracker/issue-list-js.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-24T20:05:53Z",
+      "side": 1,
+      "message": "That\u0027s a lot simpler! Thank you - I think we should go ahead and remove the extra preventDefault(). It is a bit confusing that it doesn\u0027t do anything.",
+      "parentUuid": "b144b783_9d43f0ae",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "544195a2ac6ee1eac0d8056edec57f7650365504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
