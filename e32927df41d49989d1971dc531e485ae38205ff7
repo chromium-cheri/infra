@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828ce2d4_02e165ea",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-09-24T06:16:44Z",
+      "side": 1,
+      "message": "This won\u0027t break normal ninja_log path behavior?",
+      "revId": "e32927df41d49989d1971dc531e485ae38205ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
