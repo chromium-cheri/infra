@@ -16,6 +16,24 @@
       "revId": "e32927df41d49989d1971dc531e485ae38205ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f814c0_8ce098a5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-09-24T06:36:48Z",
+      "side": 1,
+      "message": "hmm. really bad.\nuploader didn\u0027t set content-encoding?",
+      "parentUuid": "828ce2d4_02e165ea",
+      "revId": "e32927df41d49989d1971dc531e485ae38205ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
