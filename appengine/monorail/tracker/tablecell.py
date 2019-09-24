@@ -197,20 +197,20 @@ class TableCellOwnerLastVisit(table_view_helpers.TableCellDate):
     table_view_helpers.TableCellDate.__init__(
         self, last_visit, days_only=True)
 
-
-def _make_issue_views(default_pn, config, ref_issues):
-  return [
-      {"id": tracker_bizobj.FormatIssueRef(
+def _make_issue_view(default_pn, config, viewable_iids_set, ref_issue):
+  viewable = ref_issue.issue_id in viewable_iids_set
+  return {
+      "id": tracker_bizobj.FormatIssueRef(
           (ref_issue.project_name, ref_issue.local_id),
           default_project_name=default_pn),
-       "href": tracker_helpers.FormatRelativeIssueURL(
-           ref_issue.project_name,
-           urls.ISSUE_DETAIL,
-           id=ref_issue.local_id),
-       "closed": not tracker_helpers.MeansOpenInProject(
-           ref_issue.status, config),
-       "title": ref_issue.summary,}
-      for ref_issue in ref_issues]
+      "href": tracker_helpers.FormatRelativeIssueURL(
+          ref_issue.project_name,
+          urls.ISSUE_DETAIL,
+          id=ref_issue.local_id),
+      "closed": ezt.boolean(viewable and
+                 not tracker_helpers.MeansOpenInProject(
+                     ref_issue.status, config)),
+      "title": ref_issue.summary if viewable else ""}
 
 class TableCellBlockedOn(table_view_helpers.TableCell):
   """TableCell subclass for listing issues the current issue is blocked on."""
@@ -218,9 +218,12 @@ class TableCellBlockedOn(table_view_helpers.TableCell):
   def __init__(self, issue, related_issues=None, **_kw):
     ref_issues = [related_issues[iid] for iid in issue.blocked_on_iids
                   if iid in related_issues]
-    values = _make_issue_views(issue.project_name, _kw["config"], ref_issues)
+    values = [_make_issue_view(issue.project_name, _kw["config"],
+                                _kw["viewable_iids_set"], ref_issue)
+              for ref_issue in ref_issues]
+    values.sort(key=lambda x: (x.get("closed", False), x["id"]))
     table_view_helpers.TableCell.__init__(
-        self, table_view_helpers.CELL_TYPE_ISSUES, values)
+        self, table_view_helpers.CELL_TYPE_ISSUES, values, sort_values=False)
 
 
 class TableCellBlocking(table_view_helpers.TableCell):
@@ -229,9 +232,12 @@ class TableCellBlocking(table_view_helpers.TableCell):
   def __init__(self, issue, related_issues=None, **_kw):
     ref_issues = [related_issues[iid] for iid in issue.blocking_iids
                   if iid in related_issues]
-    values = _make_issue_views(issue.project_name, _kw["config"], ref_issues)
+    values = [_make_issue_view(issue.project_name, _kw["config"],
+                                _kw["viewable_iids_set"], ref_issue)
+              for ref_issue in ref_issues]
+    values.sort(key=lambda x: (x.get("closed", False), x["id"]))
     table_view_helpers.TableCell.__init__(
-        self, table_view_helpers.CELL_TYPE_ISSUES, values)
+        self, table_view_helpers.CELL_TYPE_ISSUES, values, sort_values=False)
 
 
 class TableCellBlocked(table_view_helpers.TableCell):
@@ -253,7 +259,8 @@ class TableCellMergedInto(table_view_helpers.TableCell):
   def __init__(self, issue, related_issues=None, **_kw):
     if issue.merged_into:
       ref_issue = related_issues[issue.merged_into]
-      values = _make_issue_views(issue.project_name, _kw["config"], [ref_issue])
+      values = [_make_issue_view(issue.project_name, _kw["config"],
+                                  _kw["viewable_iids_set"], ref_issue)]
     else:   # Note: None means not merged into any issue.
       values = []
     table_view_helpers.TableCell.__init__(
