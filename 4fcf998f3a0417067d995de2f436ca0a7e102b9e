@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfc384b7_7eac6f18",
+        "filename": "infra/libs/buildbucket/proto/compile.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-09-24T22:48:48Z",
+      "side": 1,
+      "message": "Could have something like:\n\nPROTO_DIRS \u003d [\n  {\u0027dir\u0027: os.path.join(LUCI_GO_DIR, \u0027grpc\u0027, \u0027proto\u0027), \u0027suffix\u0027: \u0027.proto\u0027},\n  {\u0027dir\u0027: os.path.join(LUCI_GO_DIR, \u0027buildbucket\u0027, \u0027proto\u0027), \u0027suffix\u0027: \u0027.proto\u0027},\n  {\u0027dir\u0027: os.path.join(LUCI_GO_DIR, \u0027swarming\u0027, \u0027proto\u0027, \u0027api\u0027), \u0027suffix\u0027: \u0027swarming.proto\u0027},\n]\n\nSo you don\u0027t have to change two places each time.",
+      "revId": "4fcf998f3a0417067d995de2f436ca0a7e102b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
