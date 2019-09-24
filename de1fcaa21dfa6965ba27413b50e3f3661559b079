@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6e5fbe05_f5b8c8a5",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-24T21:27:43Z",
+      "side": 1,
+      "message": "Awesome, thanks for adding subclassing! Looks pretty good to me but went ahead and added a few comments for some stuff.",
+      "parentUuid": "63392848_885d8c2a",
+      "range": {
+        "startLine": 139,
+        "startChar": 6,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "de1fcaa21dfa6965ba27413b50e3f3661559b079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ea14128_6ffe8a2d",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 6
