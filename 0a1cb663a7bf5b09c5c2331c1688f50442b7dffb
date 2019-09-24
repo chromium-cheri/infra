@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9204eebf_b69cc2e5",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-09-24T20:13:03Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to commit this change, do you think it\u0027s okay to deploy a tainted version of this module only temporarily to make the remote script work?",
+      "revId": "0a1cb663a7bf5b09c5c2331c1688f50442b7dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
