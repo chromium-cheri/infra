@@ -38,6 +38,34 @@ _MSG_INVALID_PROJECT_NAME = 'Invalid project name'
 _MSG_MISSING_PROJECT_SUMMARY = 'Missing project summary'
 
 
+import base64
+import json
+import webapp2
+
+class PushChange(webapp2.RequestHandler):
+  def post(self, **kwargs):
+    try:
+      message = json.loads(self.request.body)['message']
+      messageType = message['attributes']['event_type']
+      logging.info('lemur-messageType=%s', messageType)
+      if messageType != 'RefUpdate':
+        return
+      data = json.loads(base64.b64decode(message['data']))
+      logging.info(json.dumps(data, indent=2))
+      masterUpdate = data['refUpdateEvent']['refUpdates'].get(
+          'refs/heads/master')
+      if not masterUpdate:
+        return
+      repo = data['name'][len('projects/chromium-gerrit/repos/'):]
+      logging.info('repo=%s', repo)
+      logging.info('newRef=%s', masterUpdate['newId'])
+      logging.warning(
+          'https://chromium.googlesource.com/%s/+/%s', repo,
+          masterUpdate['newId'])
+    except Exception as e:
+      logging.error(e)
+
+
 class ProjectCreate(servlet.Servlet):
   """Shows a page with a simple form to create a project."""
 

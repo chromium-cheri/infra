@@ -334,6 +334,9 @@ class ServletRegistry(object):
   def _RegisterSitewideHandlers(self):
     """Register page and form handlers that aren't associated with projects."""
     self._SetupServlets({
+        '/push-change': projectcreate.PushChange,
+    })
+    self._SetupServlets({
         urls.PROJECT_CREATE: projectcreate.ProjectCreate,
         # The user settings page is a site-wide servlet, not under /u/.
         urls.USER_SETTINGS: usersettings.UserSettings,
