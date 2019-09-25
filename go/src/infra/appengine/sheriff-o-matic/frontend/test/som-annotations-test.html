@@ -4,6 +4,7 @@
 <script src="/bower_components/web-component-tester/browser.js"></script>
 <link rel="import" href="/bower_components/iron-test-helpers/iron-test-helpers.html">
 <link rel="import" href="/elements/som-annotations/som-annotations.html">
+
 <test-fixture id="basic">
   <template>
     <som-annotations></som-annotations>
@@ -257,7 +258,20 @@
       );
     });
 
-    test('save bug saves an annotation', function() {
+    test('click file bugs with defaults', (done) => {
+      flush(() => {
+        element._fileBugModel = [{ title: 'bug summary' }];
+        element._fileBugCallBack = null;
+        element._fileBugClicked();
+        expect(element.$.fileBug.$.projectId.value).equal('chromium');
+        expect(element.$.fileBug.$.priority.value).equal('Pri-2');
+        expect(element.$.fileBug.$.summary.value).equal('bug summary');
+
+        done();
+      });
+    });
+
+    test('save bug saves an annotation', function () {
       let sendStub = sinon.stub(element, 'sendAnnotation');
       sendStub.onCall(0).returns({
           then: (f) => {
