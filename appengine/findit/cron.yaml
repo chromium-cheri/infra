@@ -51,3 +51,7 @@ cron:
   schedule: every 6 hours
   retry_parameters:
     job_retry_limit: 0
+
+- description: Poll libassistant coverage builds
+  url: /coverage/cron/poll-coverage-builds
+  schedule: every 10 minutes

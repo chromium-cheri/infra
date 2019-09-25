@@ -8,6 +8,9 @@ import json
 import re
 import urllib
 
+from google.appengine.api import app_identity
+
+from gae_libs.appengine_util import IsInternalInstance
 from libs.gitiles import commit_util
 from libs.gitiles import diff
 from libs.gitiles.blame import Blame
@@ -27,6 +30,12 @@ REVERTED_REVISION_PATTERN = re.compile(
 TIMEZONE_PATTERN = re.compile('[-+]\d{4}$')
 CACHE_EXPIRE_TIME_SECONDS = 24 * 60 * 60
 _DEFAULT_REF = 'refs/heads/master'
+
+
+def _GetAccessToken():
+  auth_scopes = 'https://www.googleapis.com/auth/gerritcodereview'
+  auth_token, _ = app_identity.get_access_token(auth_scopes)
+  return auth_token
 
 
 class GitilesRepository(GitRepository):
@@ -78,7 +87,12 @@ class GitilesRepository(GitRepository):
     # Gerrit prepends )]}' to json-formatted response.
     prefix = ')]}\'\n'
 
-    status_code, content, _response_headers = self.http_client.Get(url, params)
+    headers = {}
+    if IsInternalInstance():
+      headers['Authorization'] = 'Bearer {}'.format(_GetAccessToken())
+
+    status_code, content, _response_headers = self.http_client.Get(
+        url, params, headers=headers)
     if status_code != 200:
       return None
     elif not content or not content.startswith(prefix):
@@ -87,8 +101,11 @@ class GitilesRepository(GitRepository):
     return json.loads(content[len(prefix):])
 
   def _SendRequestForTextResponse(self, url):
+    headers = {}
+    if IsInternalInstance():
+      headers['Authorization'] = 'Bearer {}'.format(_GetAccessToken())
     status_code, content, _response_headers = self.http_client.Get(
-        url, {'format': 'text'})
+        url, {'format': 'text'}, headers=headers)
     if status_code != 200:
       return None
     return base64.b64decode(content)

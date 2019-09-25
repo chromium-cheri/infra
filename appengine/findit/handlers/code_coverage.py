@@ -14,8 +14,12 @@ import re
 import time
 import urlparse
 import zlib
+import datetime
 
 import cloudstorage
+
+from buildbucket_proto import common_pb2
+from buildbucket_proto.build_pb2 import BuilderID
 
 from google.appengine.api import taskqueue
 from google.appengine.api import users
@@ -26,6 +30,7 @@ from google.protobuf import json_format
 from common import monitoring
 from common.findit_http_client import FinditHttpClient
 from common.waterfall.buildbucket_client import GetV2Build
+from common.waterfall.buildbucket_client import SearchV2BuildsOnBuilder
 from gae_libs.appengine_util import IsInternalInstance
 from gae_libs.caches import PickledMemCache
 from gae_libs.dashboard_util import GetPagedResults
@@ -302,6 +307,10 @@ def _GetMatchedDependencyRepository(report, file_path):  # pragma: no cover.
   if not dependency or dependency.server_host not in _ALLOWED_GITILES_HOST:
     return None
 
+  # diki
+  if dependency.server_host == 'libassistant-internal.googlesource.com':
+    dependency.path = '//libassistant/internal/'
+
   return dependency
 
 
@@ -487,8 +496,64 @@ class FetchSourceFile(BaseHandler):
     _WriteFileContentToGs(gs_path, file_content)
 
 
+class PollCoverageBuilds(BaseHandler):
+  PERMISSION_LEVEL = Permission.ANYONE
+
+  def HandlePost(self):
+    """Query the coverage builds from BuildBucket."""
+    #diki
+    project = 'cast-chromecast-internal'
+    bucket = 'master.tryserver.cast-chromecast-internal.gce'
+    absolute_builder_name = 'libassistant-absolute_coverage'
+    incremental_builder_name = 'libassistant-incremental_coverage'
+    absolute_builder = BuilderID(
+        project=project, bucket=bucket, builder=absolute_builder_name)
+    incremental_builder = BuilderID(
+        project=project, bucket=bucket, builder=incremental_builder_name)
+    now = datetime.datetime.now()
+    today = datetime.datetime(now.year, now.month, now.day)
+    logging.info('today = %s' % today)
+
+    absolute_search_builds_response = SearchV2BuildsOnBuilder(
+        absolute_builder,
+        status=common_pb2.SUCCESS,
+        create_time_range=(today, None))
+
+    incremental_search_builds_response = SearchV2BuildsOnBuilder(
+        incremental_builder,
+        status=common_pb2.SUCCESS,
+        create_time_range=(today, None))
+
+    for build in absolute_search_builds_response.builds:
+      build_id = build.id
+      try:
+        taskqueue.add(
+            name='coveragedata-%s' % build_id,  # Avoid duplicate tasks.
+            url='/coverage/task/process-data/build/%s' % build_id,
+            target='code-coverage-backend',  # Always use the default version.
+            queue_name='code-coverage-process-data')
+      except (taskqueue.TombstonedTaskError, taskqueue.TaskAlreadyExistsError):
+        logging.warning('diki, Build %s was already scheduled to be processed',
+                        build_id)
+
+    for build in incremental_search_builds_response.builds:
+      build_id = build.id
+      try:
+        taskqueue.add(
+            name='coveragedata-%s' % build_id,  # Avoid duplicate tasks.
+            url='/coverage/task/process-data/build/%s' % build_id,
+            target='code-coverage-backend',  # Always use the default version.
+            queue_name='code-coverage-process-data')
+      except (taskqueue.TombstonedTaskError, taskqueue.TaskAlreadyExistsError):
+        logging.warning('diki, Build %s was already scheduled to be processed',
+                        build_id)
+
+  def HandleGet(self):
+    return self.HandlePost()  # For local testing purpose.
+
+
 class ProcessCodeCoverageData(BaseHandler):
-  PERMISSION_LEVEL = Permission.APP_SELF
+  PERMISSION_LEVEL = Permission.ANYONE
 
   def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
                                  builder, build_id):
@@ -826,7 +891,7 @@ def _IsServePresubmitCoverageDataEnabled():
   """
   # Unless the flag is explicitly set, assuming disabled by default.
   return waterfall_config.GetCodeCoverageSettings().get(
-      'serve_presubmit_coverage_data', False)
+      'serve_presubmit_coverage_data', True)
 
 
 def _GetBanner(project):
@@ -1135,14 +1200,16 @@ class ServeCodeCoverageData(BaseHandler):
                                      400)
     luci_project = match.group(1)
 
-    host = self.request.get('host', 'chromium.googlesource.com')
-    project = self.request.get('project', 'chromium/src')
+    #host = self.request.get('host', 'chromium.googlesource.com')
+    host = self.request.get('host', 'libassistant-internal.googlesource.com')
+    #project = self.request.get('project', 'chromium/src')
+    project = self.request.get('project', 'libassistant/internal')
     ref = self.request.get('ref', 'refs/heads/master')
 
     revision = self.request.get('revision')
     path = self.request.get('path')
     data_type = self.request.get('data_type')
-    platform = self.request.get('platform', 'linux')
+    platform = self.request.get('platform', 'libassistant')
     list_reports = self.request.get('list_reports', False)
     if isinstance(list_reports, str):
       list_reports = (list_reports.lower() == 'true')
@@ -1277,7 +1344,7 @@ class ServeCodeCoverageData(BaseHandler):
       else:
         # If metadata['revision'] is empty, it means that the file is not
         # a source file.
-        file_content = None
+        file_content = _GetFileContentFromGitiles(report, path, revision)
 
       if not file_content:
         line_to_data[1]['line'] = '!!!!No source code available!!!!'
