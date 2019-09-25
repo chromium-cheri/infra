@@ -35,7 +35,8 @@ def presubmit(
       vpython_spec_path=None,
 
       os=None,
-      experiment_percentage=None
+      experiment_percentage=None,
+      add_to_cq=True
   ):
   """Defines a try builder that runs 'run_presubmit' recipe."""
   props = {
@@ -59,12 +60,13 @@ def presubmit(
       },
       task_template_canary_percentage = 30,
   )
-  luci.cq_tryjob_verifier(
-      builder = name,
-      cq_group = cq_group,
-      disable_reuse = True,
-      experiment_percentage = experiment_percentage,
-  )
+  if add_to_cq:
+    luci.cq_tryjob_verifier(
+        builder = name,
+        cq_group = cq_group,
+        disable_reuse = True,
+        experiment_percentage = experiment_percentage,
+    )
 
 
 build = struct(
