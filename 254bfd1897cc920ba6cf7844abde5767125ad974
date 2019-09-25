@@ -22,6 +22,29 @@
       "revId": "254bfd1897cc920ba6cf7844abde5767125ad974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d37843_1429212d",
+        "filename": "infra/config/subprojects/depot_tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-09-25T00:26:07Z",
+      "side": 1,
+      "message": "why not just use experiment_percentage\u003d\u003csomething\u003e instead of adding add_to_cq?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "254bfd1897cc920ba6cf7844abde5767125ad974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
