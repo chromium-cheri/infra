@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c780127a_59db2156",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T23:34:18Z",
+      "side": 1,
+      "message": "Good catch -- done",
+      "parentUuid": "8c4010e0_e2aae492",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 58
+      },
+      "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2c55fcd_33dc17b8",
         "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092d3d3c_2c0b6073",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T23:34:18Z",
+      "side": 1,
+      "message": "...I may or may not have originally written tct.py in python3 :)\n\nAdded a test runner so we keep some degree of py3 compat going forward -- happy to remove if it\u0027s too hacky. It also runs under both py2 and py3.",
+      "parentUuid": "b2c55fcd_33dc17b8",
+      "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +127,30 @@
       "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fdb16b4_1daec759",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T23:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc2fa42a_8c3363ba",
+      "range": {
+        "startLine": 502,
+        "startChar": 4,
+        "endLine": 504,
+        "endChar": 15
+      },
+      "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
