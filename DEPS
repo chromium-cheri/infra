@@ -18,6 +18,17 @@ deps = {
      "{chromium_git}/infra/luci/luci-py@" +
      "9735c0ede6c63532c869d8ecd4a2a81be469c8aa",
 
+  "infra/luci/appengine/swarming/ui2/nodejs/": {
+    "packages": [
+      {
+        "package": "infra/nodejs/nodejs/${{platform}}",
+        "version": "node_version:10.15.3",
+      }
+    ],
+    "dep_type": "cipd",
+    "condition": "checkout_linux or checkout_mac",
+  },
+
   # This unpinned dependency is present because it is used by the trybots for
   # the recipes-py repo; They check out infra with this at HEAD, and then apply
   # the patch to it and run verifications within that copy of the repo. They
@@ -146,4 +157,4 @@ hooks = [
   },
 ]
 
-recursedeps = ['build', 'infra/luci']
+recursedeps = ['build']
