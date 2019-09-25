@@ -38,6 +38,30 @@ _MSG_INVALID_PROJECT_NAME = 'Invalid project name'
 _MSG_MISSING_PROJECT_SUMMARY = 'Missing project summary'
 
 
+import base64
+import json
+import webapp2
+import urllib2
+
+class PushChange(webapp2.RequestHandler):
+  def post(self, **kwargs):
+    try:
+      message = json.loads(self.request.body)['message']
+      logging.info(message)
+      messageType = message['attributes']['event_type']
+      if messageType != 'RefUpdate':
+        return
+      data = json.loads(base64.b64decode(message['data']))
+      logging.info(data)
+      masterUpdate = data['refUpdateEvent']['refUpdates'].get(
+          'refs/heads/master')
+      if not masterUpdate:
+        return
+      repo = data['name'][len('projects/chromium-gerrit/repos/'):]
+    except Exception as e:
+      logging.error(e)
+
+
 class ProjectCreate(servlet.Servlet):
   """Shows a page with a simple form to create a project."""
 

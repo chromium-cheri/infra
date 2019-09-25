@@ -25,6 +25,8 @@ PEOPLE_DETAIL = '/people/detail'
 ADMIN_META = '/admin'
 ADMIN_ADVANCED = '/adminAdvanced'
 
+GERRIT_PUSH_CHANGE = '/push-change'
+
 # URLs of user pages, relative to either /u/userid or /u/username
 # TODO(jrobbins): Add /u/userid as the canonical URL in metadata.
 USER_PROFILE = '/'

@@ -62,6 +62,7 @@ from services import cachemanager_svc
 from services import client_config_svc
 
 from sitewide import custom_404
+from sitewide import gerrit
 from sitewide import groupadmin
 from sitewide import groupcreate
 from sitewide import groupdetail
@@ -333,6 +334,9 @@ class ServletRegistry(object):
 
   def _RegisterSitewideHandlers(self):
     """Register page and form handlers that aren't associated with projects."""
+    self._SetupServlets({
+        urls.GERRIT_PUSH_CHANGE: gerrit.PushChange,
+    })
     self._SetupServlets({
         urls.PROJECT_CREATE: projectcreate.ProjectCreate,
         # The user settings page is a site-wide servlet, not under /u/.
