@@ -5,8 +5,11 @@
 import base64
 from datetime import datetime
 import json
+import logging
 import re
 import urllib
+
+from google.appengine.api import app_identity
 
 from libs.gitiles import commit_util
 from libs.gitiles import diff
@@ -78,7 +81,14 @@ class GitilesRepository(GitRepository):
     # Gerrit prepends )]}' to json-formatted response.
     prefix = ')]}\'\n'
 
-    status_code, content, _response_headers = self.http_client.Get(url, params)
+    auth_scopes = 'https://www.googleapis.com/auth/gerritcodereview'
+    auth_token, _ = app_identity.get_access_token(auth_scopes)
+    headers = {
+        'Authorization': 'Bearer {}'.format(auth_token),
+    }
+
+    status_code, content, _response_headers = self.http_client.Get(
+        url, params, headers=headers)
     if status_code != 200:
       return None
     elif not content or not content.startswith(prefix):
@@ -87,8 +97,13 @@ class GitilesRepository(GitRepository):
     return json.loads(content[len(prefix):])
 
   def _SendRequestForTextResponse(self, url):
+    auth_scopes = 'https://www.googleapis.com/auth/gerritcodereview'
+    auth_token, _ = app_identity.get_access_token(auth_scopes)
+    headers = {
+        'Authorization': 'Bearer {}'.format(auth_token),
+    }
     status_code, content, _response_headers = self.http_client.Get(
-        url, {'format': 'text'})
+        url, {'format': 'text'}, headers=headers)
     if status_code != 200:
       return None
     return base64.b64decode(content)
