@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af90b00_e0d819fa",
+        "filename": "infra/config/subprojects/depot_tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-09-25T00:25:26Z",
+      "side": 1,
+      "message": "Is there a way to make it run on CQ by default, but not block submission?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "254bfd1897cc920ba6cf7844abde5767125ad974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
