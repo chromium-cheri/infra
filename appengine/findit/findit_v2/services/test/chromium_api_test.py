@@ -277,7 +277,8 @@ class ChromiumProjectAPITest(unittest.TestCase):
                     },
                     'last_passed_build': None
                 }
-            }
+            },
+            'last_passed_build': None
         }
     }
 
@@ -359,7 +360,8 @@ class ChromiumProjectAPITest(unittest.TestCase):
                     },
                     'last_passed_build': None
                 }
-            }
+            },
+            'last_passed_build': None
         }
     }
 
@@ -424,7 +426,8 @@ class ChromiumProjectAPITest(unittest.TestCase):
                     },
                     'last_passed_build': None
                 }
-            }
+            },
+            'last_passed_build': None
         },
         'compile-like-step': {
             'failures': {
@@ -439,7 +442,8 @@ class ChromiumProjectAPITest(unittest.TestCase):
                     },
                     'last_passed_build': None
                 }
-            }
+            },
+            'last_passed_build': None
         }
     }
 
@@ -458,6 +462,7 @@ class ChromiumProjectAPITest(unittest.TestCase):
         'master': 'chromium.linux',
         'builder': 'Linux Builder'
     })
+    self.assertEqual(props['mastername'], 'chromium.linux')
     self.assertEqual(
         sorted(props['compile_targets']), ['bad_target1', 'bad_tests'])
 
@@ -490,6 +495,7 @@ class ChromiumProjectAPITest(unittest.TestCase):
         'master': 'chromium.linux',
         'builder': 'Linux Tests'
     })
+    self.assertEqual(props['mastername'], 'chromium.linux')
     self.assertEqual(props['tests'], {
         'complexitor_tests': ['TestTrueNatureOf42', 'ValidateFTLCommunication']
     })
