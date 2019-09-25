@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c365fbb_0d3e7e4b",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1116294
+      },
+      "writtenOn": "2019-09-25T13:28:13Z",
+      "side": 1,
+      "message": "Excitingly, this is wrong.\n\nFrom a public slack channel:\n----------------------------------\nTo understand the composition of build numbers:\n8 - the major version (Xcode 8)\nS - a specific release (eg .0, .1, .2, etc)\n128 - the approximate nightly build number\nd - a “revision” number\nSo if the current version is “8S201h”, you can do a quick diff and see that “8S128d” would been from at least 2+ months ago (201 - 128 \u003d 78), which would put it in the late June timeframe, so Beta 1 or Beta 2 would be a good guess\n----------------------------------\n\nToday\u0027s Xcode 11.1 GM has a build number of 11a1027, vs Xcode 11 which has a build number of 11a420a.  If they had licenses to accept, this would fail.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "130d07b76e4576ce300a4a4d4e6505b0b4b585ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
