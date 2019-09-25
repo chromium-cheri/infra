@@ -178,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "a13327ac_97512f11",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-25T17:40:56Z",
+      "side": 1,
+      "message": "At least, add test for mscvFields to make sure it\u0027s valid.",
+      "parentUuid": "32f792a8_be80dab8",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "c5d80639c4369950aab23f6eac4235915b8c9b5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee5cafd_c64609d2",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4f61225_f0f24b3f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-25T17:40:56Z",
+      "side": 1,
+      "message": "This seems should apply to both mcsv \u0026 non-mcsv.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 3
+      },
+      "revId": "d870df53e98beadf46488cfa209c565500d90650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f453b1a_42073d14",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-25T17:40:56Z",
+      "side": 1,
+      "message": "based on your definition, the order is (expected, actual), so it should be (mscvFields, rec).",
+      "range": {
+        "startLine": 197,
+        "startChar": 34,
+        "endLine": 197,
+        "endChar": 49
+      },
+      "revId": "d870df53e98beadf46488cfa209c565500d90650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4991c40d_a824fe2f",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-25T17:40:56Z",
+      "side": 1,
+      "message": "if err :\u003d validateSameStringArray(*, *); err !\u003d nil {\n...\n}",
+      "range": {
+        "startLine": 197,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 11
+      },
+      "revId": "d870df53e98beadf46488cfa209c565500d90650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
