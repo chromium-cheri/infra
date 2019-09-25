@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "478ef693_250b0426",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-09-25T18:26:26Z",
+      "side": 1,
+      "message": "I added a check to make sure that mcsvFields is consistent with mcsvFieldsPrompt ... \n\nbut I\u0027m not sure what I should do to verify that mcsvFields is consistent with the rest of the program overall.",
+      "parentUuid": "a13327ac_97512f11",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 30
+      },
+      "revId": "c5d80639c4369950aab23f6eac4235915b8c9b5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee5cafd_c64609d2",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
