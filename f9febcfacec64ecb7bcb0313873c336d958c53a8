@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "22062b2a_cfca12f1",
+        "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-09-25T22:35:20Z",
+      "side": 1,
+      "message": "That\u0027s a lot of required args. Test platform would strongly prefer a proto input for two reasons:\n- In the current state it\u0027s easy introduce wrong-args-order bugs.\n- It\u0027s hard to modify this list of required arguments without breaking all upstream clients. With proto it\u0027s possible to have two tool versions with slightly different proto interfaces compatible with the same upstream version.\n\nIf for your use cases it makes more sense to have a long list of args then, perhaps, allow either a single proto input or a long list of args.\n\nExample of using a proto input in `phosphorus prejob`: https://cs.chromium.org/chromium/infra/go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go?l\u003d24\u0026rcl\u003de157ea8e0dc8df81fde70b894ecf292adad93693\nThis is the proto in question:\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/chromiumos/infra/proto/src/test_platform/phosphorus/prejob.proto\nThis is the tool test platform will be using for provision until you finish the new tool.\n(phosphorus \u003d a very slimmed down fork of lucifer)",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 110
+      },
+      "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "343c20b9_f64ca95c",
         "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
         "patchSetId": 2
