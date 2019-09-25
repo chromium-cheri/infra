@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "233daaee_b23d5354",
+        "filename": "recipes/recipes/luci_py.expected/ci.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-25T14:42:26Z",
+      "side": 1,
+      "message": "Side note: If we map nodejs in luci/DEPS, then we don\u0027t need an infra.git checkout. It\u0027d make things faster.",
+      "range": {
+        "startLine": 8,
+        "startChar": 116,
+        "endLine": 8,
+        "endChar": 165
+      },
+      "revId": "5c410c2705b7c054749a1b20e897bdd7991e26a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3210ad3e_340c55d2",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 16
