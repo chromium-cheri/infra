@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "8f312b6b_9b08bb10",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-25T17:32:14Z",
+      "side": 1,
+      "message": "Yep; just tested this on this CL.\n\nAfter fetching patchset 2 for this CL, FETCH_HEAD~ is 0cceb3e1 (Roll recipe dependencies (trivial).) which is the Parent revision of this change (according to the special Commit Message file).",
+      "parentUuid": "8da1a1a0_eb859b42",
+      "range": {
+        "startLine": 110,
+        "startChar": 55,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "a4f7f7a8a5c184ff3a2bcbee8ce5bed165ad1e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "573f1813_d72dbf6f",
         "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
         "patchSetId": 1
