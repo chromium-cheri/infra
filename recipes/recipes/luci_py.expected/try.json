@@ -110,6 +110,28 @@
     ]
   },
   {
+    "cmd": [
+      "npm",
+      "ci"
+    ],
+    "cwd": "[START_DIR]/luci/appengine/swarming/ui2",
+    "env": {
+      "PATH": "[START_DIR]/luci/appengine/swarming/ui2/nodejs/bin:<PATH>"
+    },
+    "name": "swarming-ui npm install"
+  },
+  {
+    "cmd": [
+      "make",
+      "test"
+    ],
+    "cwd": "[START_DIR]/luci/appengine/swarming/ui2",
+    "env": {
+      "PATH": "[START_DIR]/luci/appengine/swarming/ui2/nodejs/bin:<PATH>"
+    },
+    "name": "swarming-ui run tests"
+  },
+  {
     "name": "$result"
   }
 ]
