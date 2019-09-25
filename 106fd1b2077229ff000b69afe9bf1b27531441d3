@@ -251,6 +251,30 @@
     },
     {
       "key": {
+        "uuid": "d0dda8de_24ad6af9",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-25T16:42:42Z",
+      "side": 1,
+      "message": "Ahh that make sense. Thnx for the comment.",
+      "parentUuid": "3e1b8abd_9beb9f9f",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 7
+      },
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90c34cd4_1c3c21eb",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 8
@@ -280,6 +304,24 @@
       "side": 1,
       "message": "Yeah, I was kinda confused as to what I should check where/how -- thanks for the direction, and please let me know if it\u0027s standard to do more or less `post_process`ing",
       "parentUuid": "90c34cd4_1c3c21eb",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fabf930_9c3746dd",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-25T16:42:42Z",
+      "side": 1,
+      "message": "Much better :)",
+      "parentUuid": "b31d622e_c1100abc",
       "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

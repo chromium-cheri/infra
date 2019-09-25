@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c4010e0_e2aae492",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-25T16:42:42Z",
+      "side": 1,
+      "message": "Not used?",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 58
+      },
+      "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c55fcd_33dc17b8",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-25T16:42:42Z",
+      "side": 1,
+      "message": "nit: Can you confirm that this script is compatible w/ both python2 and python3? We\u0027re in the process of trying to move all our stuff over to py3; we\u0027ve got a lot of work to do, but any bit helps ;)",
+      "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15ddc24_161367b5",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-25T16:42:42Z",
+      "side": 1,
+      "message": "👀",
+      "range": {
+        "startLine": 428,
+        "startChar": 23,
+        "endLine": 429,
+        "endChar": 40
+      },
+      "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc2fa42a_8c3363ba",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-09-25T16:42:42Z",
+      "side": 1,
+      "message": "nit: you can use `parser.error(...)` instead which should all 3 of these lines in one",
+      "range": {
+        "startLine": 502,
+        "startChar": 4,
+        "endLine": 504,
+        "endChar": 15
+      },
+      "revId": "e6b8f974eaae2e5d4dffb65a1e77f896e9af1b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
