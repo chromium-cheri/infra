@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a05e2b5f_3ebebf91",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-25T15:35:06Z",
+      "side": 1,
+      "message": "that will be renamed later?\n\nAnother option:\n  sep.join((_KITCHEN_CHECKOUT, \u0027luciexe\u0027))",
+      "range": {
+        "startLine": 443,
+        "startChar": 27,
+        "endLine": 443,
+        "endChar": 34
+      },
+      "revId": "f67b94384266dbcbccc65849acb45067fd1a5290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
