@@ -15,6 +15,11 @@ def RunSteps(api):
   api.bot_update.ensure_checkout()
   # TODO(tandrii): trigger tests without PRESUBMIT.py; https://crbug.com/917479
 
+  cwd = api.path['checkout'].join('appengine', 'swarming', 'ui2')
+  with api.context(env=env, cwd=cwd):
+    api.step('swarming-ui npm install', ['./nodejs/bin/npm', 'ci'])
+    api.step('swarming-ui run tests', ['make', 'test'])
+
 
 def GenTests(api):
   yield (
