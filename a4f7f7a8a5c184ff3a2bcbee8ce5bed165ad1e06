@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f41e026f_833117fa",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-25T00:25:23Z",
+      "side": 1,
+      "message": "nit: Let\u0027s add a comment explaining what this contains.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "a4f7f7a8a5c184ff3a2bcbee8ce5bed165ad1e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da1a1a0_eb859b42",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-25T00:25:23Z",
+      "side": 1,
+      "message": "Just to confirm: Which revision is FETCH_HEAD~? In a CL that has multiple patchsets uploaded, we always want to diff against the base revision for the purposes of the analyzer. Is that what this will do?",
+      "range": {
+        "startLine": 110,
+        "startChar": 55,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "a4f7f7a8a5c184ff3a2bcbee8ce5bed165ad1e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573f1813_d72dbf6f",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-09-25T00:25:23Z",
+      "side": 1,
+      "message": "Do we want to record an error if the diff is missing?",
+      "revId": "a4f7f7a8a5c184ff3a2bcbee8ce5bed165ad1e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
