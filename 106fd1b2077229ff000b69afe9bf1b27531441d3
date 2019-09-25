@@ -2,6 +2,114 @@
   "comments": [
     {
       "key": {
+        "uuid": "d5320846_93cfe755",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "985ae903_1ef732e0",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d75c379_60ff9c8c",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55637a14_2ca0af3e",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4d97ebc_15b3bb93",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4619aae8_5b2c864b",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6f5c577_efbd685f",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f538d835_ca455fa5",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ef1bdf3_bf064188",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ed4c432_fde48353",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d498408c_a89dd9b0",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54d4f901_9898aeb0",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caf0d8e1_9d7d57a0",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 8
@@ -22,6 +130,30 @@
       "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb723074_7a0440a3",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done\n\nLooks like there\u0027s no `api.path.relpath`, so I\u0027m leaving that as-is",
+      "parentUuid": "caf0d8e1_9d7d57a0",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -48,6 +180,30 @@
     },
     {
       "key": {
+        "uuid": "7ef9b674_18e3e590",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4f7db98a_dfe5d87f",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcabfd83_bdf840d2",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 8
@@ -71,6 +227,30 @@
     },
     {
       "key": {
+        "uuid": "3e1b8abd_9beb9f9f",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "get_files_affected_by_patch() appears to return files which were removed by a patch. e.g. (error message isn\u0027t great -- sorry), https://logs.chromium.org/logs/chromium/led/gbiv_google.com/173f05610010b974822f768e9800f46fd7dd31e49c8d853f8c10488d95454a90/+/steps/RECIPE_CRASH__Uncaught_exception_/0/stdout given https://chromium-review.googlesource.com/c/chromium/src/+/1824417\n\nComment added.",
+      "parentUuid": "fcabfd83_bdf840d2",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 7
+      },
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90c34cd4_1c3c21eb",
         "filename": "recipes/recipes/tricium_analyze.py",
         "patchSetId": 8
@@ -85,6 +265,42 @@
       "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31d622e_c1100abc",
+        "filename": "recipes/recipes/tricium_analyze.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Yeah, I was kinda confused as to what I should check where/how -- thanks for the direction, and please let me know if it\u0027s standard to do more or less `post_process`ing",
+      "parentUuid": "90c34cd4_1c3c21eb",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b09b90d_2c7553e6",
+        "filename": "recipes/recipes/tricium_analyze.resources/tricium_clang_tidy_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-09-25T01:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d17c8e_32210193",
+      "revId": "106fd1b2077229ff000b69afe9bf1b27531441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
