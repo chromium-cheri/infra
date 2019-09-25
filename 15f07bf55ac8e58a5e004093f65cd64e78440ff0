@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e9f44373_1c5fec79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-09-25T03:55:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c58f0a3_2355bc00",
+      "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27ba91d6_36cc30f1",
         "filename": "go/src/infra/appengine/chromium_build_stats/logstore/upload.go",
         "patchSetId": 5
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "I don\u0027t think so. it will enable trans coding, so we\u0027ll get \"gzip: invalid header\" by gzip.NewReader.\n\nmaybe, we should use \"Content-Type: application/gzip\" instead?",
       "parentUuid": "27ba91d6_36cc30f1",
+      "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b615e62_53749e3a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/logstore/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-09-25T03:55:05Z",
+      "side": 1,
+      "message": "I\u0027m fine if that works.",
+      "parentUuid": "87e7f81f_386e05f4",
       "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
