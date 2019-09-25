@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c58f0a3_2355bc00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-09-25T03:40:34Z",
+      "side": 1,
+      "message": "yes, on chromium-build-stats-staging.",
+      "parentUuid": "2413e7e6_a9b78291",
+      "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27ba91d6_36cc30f1",
         "filename": "go/src/infra/appengine/chromium_build_stats/logstore/upload.go",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-24T07:35:03Z",
       "side": 1,
       "message": "https://cloud.google.com/storage/docs/transcoding#content-type_vs_content-encoding\nFollowing good practice didn\u0027t fix this?\n```\nContent-Type: text/plain\nContent-Encoding: gzip\n```",
+      "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e7f81f_386e05f4",
+        "filename": "go/src/infra/appengine/chromium_build_stats/logstore/upload.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-09-25T03:40:34Z",
+      "side": 1,
+      "message": "I don\u0027t think so. it will enable trans coding, so we\u0027ll get \"gzip: invalid header\" by gzip.NewReader.\n\nmaybe, we should use \"Content-Type: application/gzip\" instead?",
+      "parentUuid": "27ba91d6_36cc30f1",
       "revId": "15f07bf55ac8e58a5e004093f65cd64e78440ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
