@@ -22,6 +22,30 @@
       "revId": "07f28b35fc57bddf9944f85486bc73d37fc47c67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9df50d3_a2b56da1",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-25T02:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f459006_390eda35",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "07f28b35fc57bddf9944f85486bc73d37fc47c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

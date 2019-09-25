@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5740a842_eb697eff",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-25T02:04:14Z",
+      "side": 1,
+      "message": "Sounds good to me",
+      "parentUuid": "22a00deb_6992388b",
+      "range": {
+        "startLine": 51,
+        "startChar": 24,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "6dea05ffde9078b3eb5f800f537ba4c1771db0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e48f058_c9a8cb88",
         "filename": "infra/config/subprojects/luci-py.star",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "60190966_5f6c72eb",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-25T02:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e48f058_c9a8cb88",
+      "revId": "6dea05ffde9078b3eb5f800f537ba4c1771db0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40695564_6061ea23",
         "filename": "infra/config/subprojects/luci-py.star",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "6dea05ffde9078b3eb5f800f537ba4c1771db0b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2546d4c4_010652ba",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-25T02:04:14Z",
+      "side": 1,
+      "message": "Fixed the comment",
+      "parentUuid": "40695564_6061ea23",
+      "revId": "6dea05ffde9078b3eb5f800f537ba4c1771db0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
