@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b9a0b847_5f533d10",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-09-26T17:55:15Z",
+      "side": 1,
+      "message": "Thanks, updated.",
+      "parentUuid": "13f90789_a34e73cc",
+      "revId": "d32acc1555e0dd67376ad7d97352f8adfea591a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b5c76db_452180b5",
         "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-09-26T17:35:56Z",
       "side": 1,
       "message": "this code is duplicated. can we undup it?",
+      "revId": "d32acc1555e0dd67376ad7d97352f8adfea591a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7166486f_0f394c11",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-09-26T17:55:15Z",
+      "side": 1,
+      "message": "do you prefer to return a header instead of token?",
+      "parentUuid": "4b5c76db_452180b5",
       "revId": "d32acc1555e0dd67376ad7d97352f8adfea591a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
