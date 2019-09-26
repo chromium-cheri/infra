@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "546d6690_073907fb",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-26T21:15:30Z",
+      "side": 1,
+      "message": "Remember to remove commented-out code before committing",
+      "revId": "95a537a62c70944841c769fe3512c7e680284aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5dd83ee_e89be92b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-26T21:15:30Z",
+      "side": 1,
+      "message": "You may also want to use https://godoc.org/go.chromium.org/luci/common/data/stringset if it makes things simpler.",
+      "revId": "95a537a62c70944841c769fe3512c7e680284aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
