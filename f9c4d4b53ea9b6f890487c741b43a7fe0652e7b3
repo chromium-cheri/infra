@@ -22,6 +22,30 @@
       "revId": "f9c4d4b53ea9b6f890487c741b43a7fe0652e7b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35f0526_3dff8931",
+        "filename": "infra/libs/buildbucket/proto/project_config_pb2.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-26T01:33:06Z",
+      "side": 1,
+      "message": "yup, i accidentally included these by running `make test`. Reverting.",
+      "parentUuid": "ace707b0_501da249",
+      "range": {
+        "startLine": 409,
+        "startChar": 12,
+        "endLine": 409,
+        "endChar": 43
+      },
+      "revId": "f9c4d4b53ea9b6f890487c741b43a7fe0652e7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
