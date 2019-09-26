@@ -1,0 +1,100 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88938d9d_3017a9fc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-09-26T20:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ffa879_6fe26fa1",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "8c49ef65488a07f0fd1b67bb2b9f462bc2f31a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d59e4b2_8e119861",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-09-26T20:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc627e77_cd316270",
+      "range": {
+        "startLine": 15,
+        "startChar": 48,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "8c49ef65488a07f0fd1b67bb2b9f462bc2f31a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0732f222_21f1c842",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-09-26T20:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fccb4e2_72eaadb1",
+      "range": {
+        "startLine": 16,
+        "startChar": 48,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "8c49ef65488a07f0fd1b67bb2b9f462bc2f31a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444b2409_d7c70491",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-09-26T20:12:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8649162d_42da08b3",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 17,
+        "endChar": 61
+      },
+      "revId": "8c49ef65488a07f0fd1b67bb2b9f462bc2f31a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
