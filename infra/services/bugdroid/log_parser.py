@@ -9,7 +9,8 @@ from collections import defaultdict
 
 
 BUG_LINE_REGEX = re.compile(
-    r'(?m)^(?P<flag>[>\s]*(?:BUGS?|ISSUE|Bugs?) *[ :=] *)(?P<data>.*)$')
+    r'(?m)^(?P<flag>[>\s]*(?P<keyword>BUGS?|ISSUE|Bugs?|Fixed|FIXED) *[ :=] *)'
+    r'(?P<data>.*)$')
 
 PROJECT_NAME_REGEX = r'(?P<project>[a-z0-9][-a-z0-9]*[a-z0-9])'
 BUG_NUMBER_REGEX = r'(?P<bugnum>[0-9]+)'
@@ -72,7 +73,8 @@ def get_issues(log_entry, default_project): # pragma: no cover
       then assume it belongs in this project.
 
   Returns:
-    Dictionary of {'project': [list, of, bug, numbers]}.
+    Dictionary of {'bugs': {'project': [list, of, bug, numbers]},
+                   'fixed': {'project': [list, of, bug, numbers]}}
 
   Supported Identifier Syntax:
   ----------------------------
@@ -99,7 +101,7 @@ def get_issues(log_entry, default_project): # pragma: no cover
   if not log_entry.msg:
     return {}
 
-  bug_dict = defaultdict(set)
+  bug_dict, fixed_dict = defaultdict(set), defaultdict(set)
   default_project = normalize_project_name(default_project)
 
   bug_lines = [m.groupdict() for m in
@@ -126,8 +128,12 @@ def get_issues(log_entry, default_project): # pragma: no cover
         bugnum = m.groupdict().get('bugnum')
         # Only check for None, since empty project name is the default.
         bug_dict[bugproject].add(bugnum)
+        if line.get('keyword') in ('Fixed', 'FIXED'):
+          fixed_dict[bugproject].add(bugnum)
         line_project = bugproject
 
-  rtn = {proj: sorted([int(b.strip()) for b in bugs])
-         for proj, bugs in bug_dict.iteritems()}
-  return rtn
+  bugs = {proj: sorted([int(b.strip()) for b in bugs])
+          for proj, bugs in bug_dict.iteritems()}
+  fixed = {proj: sorted([int(f.strip()) for f in fixed])
+           for proj, fixed in fixed_dict.iteritems()}
+  return {'bugs': bugs, 'fixed': fixed}
