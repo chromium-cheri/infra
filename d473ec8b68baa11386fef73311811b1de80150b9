@@ -22,6 +22,30 @@
       "revId": "d473ec8b68baa11386fef73311811b1de80150b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59585acb_22374466",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/setup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-09-26T21:20:49Z",
+      "side": 1,
+      "message": "Oh, is that why things use innerRun? That makes sense. Done.",
+      "parentUuid": "aa897900_7a15df68",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "d473ec8b68baa11386fef73311811b1de80150b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
