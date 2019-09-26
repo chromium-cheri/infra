@@ -5,6 +5,7 @@
 DEPS = [
   'depot_tools/bot_update',
   'depot_tools/gclient',
+  'depot_tools/git',
   'recipe_engine/buildbucket',
   'recipe_engine/context',
   'recipe_engine/path',
@@ -29,6 +30,8 @@ def RunSwarmingUITests(api):
   paths_to_add = [api.path.pathsep.join([str(node_path)])]
   env_prefixes = {'PATH': paths_to_add}
   with api.context(env_prefixes=env_prefixes, cwd=ui_dir):
+    api.step('swarming-ui build assets', ['make', 'release'])
+    api.git('diff-index', '--quiet', 'HEAD')
     api.step('swarming-ui install node modules', ['npm', 'ci'])
     api.step('swarming-ui run tests', ['make', 'test'])
 

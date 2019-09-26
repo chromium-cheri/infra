@@ -111,6 +111,35 @@
   },
   {
     "cmd": [
+      "make",
+      "release"
+    ],
+    "cwd": "[START_DIR]/infra/luci/appengine/swarming/ui2",
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/infra/luci/appengine/swarming/ui2/nodejs/bin"
+      ]
+    },
+    "name": "swarming-ui build assets"
+  },
+  {
+    "cmd": [
+      "git",
+      "diff-index",
+      "--quiet",
+      "HEAD"
+    ],
+    "cwd": "[START_DIR]/infra/luci/appengine/swarming/ui2",
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/infra/luci/appengine/swarming/ui2/nodejs/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "git diff-index"
+  },
+  {
+    "cmd": [
       "npm",
       "ci"
     ],
