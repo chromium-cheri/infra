@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c42aae5a_05c231ea",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T21:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5272a35e_e4548cfc",
+      "revId": "a7815b38ef1f212a4a85ef970f0b456d525031a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b9f58fa_97756166",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d070ea03_09144d8b",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T21:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84907520_2af324a0",
+      "revId": "a7815b38ef1f212a4a85ef970f0b456d525031a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2304f9ed_6370f8bd",
         "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
         "patchSetId": 4
@@ -68,6 +104,24 @@
       "revId": "a7815b38ef1f212a4a85ef970f0b456d525031a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc71dfec_551881c8",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T21:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2304f9ed_6370f8bd",
+      "revId": "a7815b38ef1f212a4a85ef970f0b456d525031a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5be1afdd_74703ef2",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T21:36:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986255fd_d4bf5cfb",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "057001dda6c5dd7c14cbdaa53077b2c35c6eb08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abb3368e_32e06a1c",
         "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
         "patchSetId": 3
