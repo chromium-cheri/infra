@@ -80,6 +80,7 @@ message Data {
     repeated File files = 3;
 
     string commit_message = 4;
+    string patch = 5;
   }
 
   message File {
