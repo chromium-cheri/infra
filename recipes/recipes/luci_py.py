@@ -5,6 +5,7 @@
 DEPS = [
   'depot_tools/bot_update',
   'depot_tools/gclient',
+  'depot_tools/git',
   'recipe_engine/buildbucket',
   'recipe_engine/context',
   'recipe_engine/path',
@@ -24,13 +25,24 @@ def RunSteps(api):
 
 
 def RunSwarmingUITests(api):
-  ui_dir = api.path['checkout'].join('luci', 'appengine', 'swarming', 'ui2')
-  node_path = ui_dir.join('nodejs', 'bin')
-  paths_to_add = [api.path.pathsep.join([str(node_path)])]
-  env_prefixes = {'PATH': paths_to_add}
-  with api.context(env_prefixes=env_prefixes, cwd=ui_dir):
-    api.step('swarming-ui install node modules', ['npm', 'ci'])
-    api.step('swarming-ui run tests', ['make', 'test'])
+  with api.step.nest('swarming-ui'):
+    ui_dir = api.path['checkout'].join('luci', 'appengine', 'swarming', 'ui2')
+    node_path = ui_dir.join('nodejs', 'bin')
+    paths_to_add = [api.path.pathsep.join([str(node_path)])]
+    env_prefixes = {'PATH': paths_to_add}
+    with api.context(env_prefixes=env_prefixes, cwd=ui_dir):
+      api.step('install node modules', ['npm', 'ci'])
+      _steps_check_diffs_on_ui_assets(api)
+      api.step('run tests', ['make', 'test'])
+
+def _steps_check_diffs_on_ui_assets(api):
+    api.step('build assets', ['make', 'release'])
+    try:
+      api.git('diff-index', '--quiet', 'HEAD')
+    except api.step.StepFailure as f:
+      # display diffs in stdout
+      api.git('diff-index', 'HEAD')
+      raise f
 
 
 def GenTests(api):
