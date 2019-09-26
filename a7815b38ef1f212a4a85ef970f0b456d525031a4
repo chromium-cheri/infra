@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b9f58fa_97756166",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-26T20:49:41Z",
+      "side": 1,
+      "message": "I\u0027m still not comfortable with \"patch is sometime there, sometime\u0027s not\".\n\nAt the very least, this should be documented in the proto. When should it be present, why would it not be?\n\nIf we decide the long term plan is to force a recipe, then we should document this here.",
+      "revId": "a7815b38ef1f212a4a85ef970f0b456d525031a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2304f9ed_6370f8bd",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-09-26T20:49:41Z",
+      "side": 1,
+      "message": "This is not used anywhere.",
+      "revId": "a7815b38ef1f212a4a85ef970f0b456d525031a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
