@@ -70,6 +70,24 @@
       "revId": "d9e3ad1adde4bb4ace9dadba74d91aff3383b2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b9f823_1267e1b2",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-26T00:10:44Z",
+      "side": 1,
+      "message": "Thanks for the comments. will exclude windows, then.",
+      "parentUuid": "a49d247e_12c1f6bc",
+      "revId": "d9e3ad1adde4bb4ace9dadba74d91aff3383b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
