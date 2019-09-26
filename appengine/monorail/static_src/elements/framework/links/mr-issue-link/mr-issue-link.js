@@ -6,7 +6,7 @@ import {LitElement, html, css} from 'lit-element';
 import {ifDefined} from 'lit-html/directives/if-defined';
 import {issueRefToString, issueRefToUrl} from 'shared/converters.js';
 import '../../mr-dropdown/mr-dropdown.js';
-import '../../../help/mr-cue/mr-cue.js';
+import '../../../help/mr-cue/mr-fed-ref-cue.js';
 
 /**
  * `<mr-issue-link>`
@@ -19,10 +19,6 @@ export class MrIssueLink extends LitElement {
     return css`
       a[is-closed] {
         text-decoration: line-through;
-      }
-      mr-cue {
-        margin: 0;
-        font-size: var(--chops-main-font-size);
       }
       mr-dropdown {
         width: var(--chops-main-font-size);
@@ -41,10 +37,11 @@ export class MrIssueLink extends LitElement {
           icon="info_outline"
           menuAlignment="left"
         >
-          <mr-cue
+          <mr-fed-ref-cue
             cuePrefName="federated_reference"
+            fedRefShortlink=${this.issue.extIdentifier}
             nondismissible>
-          </mr-cue>
+          </mr-fed-ref-cue>
         </mr-dropdown>
       `;
     }
