@@ -16,6 +16,8 @@ class BugLineParserTest(unittest.TestCase):
         (123, 'BUG=123'),
         (124, 'Bug: 124'),
         ('chromium:125', 'Bugs: chromium:125'),
+        (126, 'FIXED=126'),
+        ('chromium:127', 'Fixed: 127'),
     ]:
       m = log_parser.BUG_LINE_REGEX.match(bug_line)
       self.assertIsNotNone(m, '"%s" line must be matched' % bug_line)
@@ -29,6 +31,9 @@ class BugLineParserTest(unittest.TestCase):
         'BUGr=123',
         'BUGS/124',
         'someBugs:',
+        'someFixed:',
+        'FIXEDr=135',
+        'FIXEDS/159',
     ]:
       m = log_parser.BUG_LINE_REGEX.match(bug_line)
       self.assertIsNone(m, '"%s" line must not be matched (got %s)' %
@@ -42,6 +47,12 @@ class BugLineParserTest(unittest.TestCase):
         ({'proj': [123]}, 'Bug: proj:123'),
         ({'proj': [123]}, 'Bug: proj:#123'),
         ({'proj': [123]}, 'Bug: crbug.com/proj/123'),
+        ({'default': [124]}, 'Fixed: 124'),
+        ({'default': [125]}, 'Fixed: proj:125'),
+        ({'default': [126]}, 'Fixed: crbug.com/126'),
+        ({'proj': [127]}, 'Fixed: proj:127'),
+        ({'proj': [128]}, 'Fixed: proj:#128'),
+        ({'proj': [129]}, 'Fixed: crbug.com/proj/129'),
     ]
     for expected, bug_line in test_cases:
       log_entry = LogEntry(msg=bug_line)
@@ -55,6 +66,12 @@ class BugLineParserTest(unittest.TestCase):
         'Bug: invalid_name:123',
         'Bug: proj:#123.5',
         'Bug: foocrbug.com/proj/123',
+        'Fixed: foo123',
+        'Fixed: 123.5',
+        'Fixed: foocrbug.com/123',
+        'Fixed: invalid_name:123',
+        'Fixed: proj:#123.5',
+        'Fixed: foocrbug.com/proj/123',
     ]
     for bug_line in test_cases:
       log_entry = LogEntry(msg=bug_line)

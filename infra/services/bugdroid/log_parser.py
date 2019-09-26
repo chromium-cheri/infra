@@ -9,7 +9,8 @@ from collections import defaultdict
 
 
 BUG_LINE_REGEX = re.compile(
-    r'(?m)^(?P<flag>[>\s]*(?:BUGS?|ISSUE|Bugs?) *[ :=] *)(?P<data>.*)$')
+    r'(?m)^(?P<flag>[>\s]*(?P<keyword>BUGS?|ISSUE|Bugs?|Fixed|FIXED) *[ :=] *)'
+    r'(?P<data>.*)$')
 
 PROJECT_NAME_REGEX = r'(?P<project>[a-z0-9][-a-z0-9]*[a-z0-9])'
 BUG_NUMBER_REGEX = r'(?P<bugnum>[0-9]+)'
@@ -125,9 +126,10 @@ def get_issues(log_entry, default_project): # pragma: no cover
         bugproject = normalize_project_name(bugproject)
         bugnum = m.groupdict().get('bugnum')
         # Only check for None, since empty project name is the default.
-        bug_dict[bugproject].add(bugnum)
+        fixed = item.get('keyword') in ['Fixed', 'FIXED']
+        bug_dict[bugproject].add({'bugnum': bugnum, 'fixed': fixed})
         line_project = bugproject
 
-  rtn = {proj: sorted([int(b.strip()) for b in bugs])
+  rtn = {proj: sorted([int(b['bugnum'].strip()) for b in bugs])
          for proj, bugs in bug_dict.iteritems()}
   return rtn
