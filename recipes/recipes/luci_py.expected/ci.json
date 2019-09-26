@@ -66,6 +66,13 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "swarming-ui",
+    "~followup_annotations": [
+      "@@@STEP_FAILURE@@@"
+    ]
+  },
+  {
     "cmd": [
       "npm",
       "ci"
@@ -76,12 +83,15 @@
         "[START_DIR]/infra/luci/appengine/swarming/ui2/nodejs/bin"
       ]
     },
-    "name": "swarming-ui install node modules"
+    "name": "swarming-ui.install node modules",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
   },
   {
     "cmd": [
       "make",
-      "test"
+      "release"
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming/ui2",
     "env_prefixes": {
@@ -89,9 +99,55 @@
         "[START_DIR]/infra/luci/appengine/swarming/ui2/nodejs/bin"
       ]
     },
-    "name": "swarming-ui run tests"
+    "name": "swarming-ui.build assets",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
   },
   {
+    "cmd": [
+      "git",
+      "diff",
+      "--exit-code",
+      "HEAD"
+    ],
+    "cwd": "[START_DIR]/infra/luci/appengine/swarming/ui2",
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/infra/luci/appengine/swarming/ui2/nodejs/bin"
+      ]
+    },
+    "infra_step": true,
+    "name": "swarming-ui.git diff",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_FAILURE@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "import sys; sys.exit(1)"
+    ],
+    "cwd": "[START_DIR]/infra/luci/appengine/swarming/ui2",
+    "env_prefixes": {
+      "PATH": [
+        "[START_DIR]/infra/luci/appengine/swarming/ui2/nodejs/bin"
+      ]
+    },
+    "name": "swarming-ui.DIFF DETECTED IN BUILT ASSETS",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_TEXT@<br/>Please run `make release` to update assets<br/>@@@",
+      "@@@STEP_FAILURE@@@"
+    ]
+  },
+  {
+    "failure": {
+      "failure": {},
+      "humanReason": "Step('swarming-ui.DIFF DETECTED IN BUILT ASSETS') (retcode: 1)"
+    },
     "name": "$result"
   }
 ]
