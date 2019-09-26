@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e023e6dd_293acc8d",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-26T17:54:27Z",
+      "side": 1,
+      "message": "Oh, I don\u0027t know why I hadn\u0027t thought of this -- if the info contains a *path* to the patch, then there\u0027s no size issue, as it\u0027s not actually in the files.json that\u0027s output, but is instead kept together with the files on isolated server.\n\nSo perhaps we don\u0027t need to have a size limit?\n\nOne possible issue with outputting the diff as a patch file is that we should consider whether there might ever be a possible file name conflict, e.g. what happens if the change itself contains a file called \"diff.patch\" at the repo root?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "057001dda6c5dd7c14cbdaa53077b2c35c6eb08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb3368e_32e06a1c",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-26T17:54:27Z",
+      "side": 1,
+      "message": "why rm?",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 11
+      },
+      "revId": "057001dda6c5dd7c14cbdaa53077b2c35c6eb08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
