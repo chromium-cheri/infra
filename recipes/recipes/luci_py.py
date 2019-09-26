@@ -29,6 +29,12 @@ def RunSwarmingUITests(api):
   paths_to_add = [api.path.pathsep.join([str(node_path)])]
   env_prefixes = {'PATH': paths_to_add}
   with api.context(env_prefixes=env_prefixes, cwd=ui_dir):
+    api.step('node version', ['node', '--version'])
+    api.step('which node', ['which', 'node'])
+    api.step('npm version', ['npm', '--version'])
+    api.step('which npm', ['which', 'npm'])
+    api.step('npx version', ['npx', '--version'])
+    api.step('which npx', ['which', 'npx'])
     api.step('swarming-ui install node modules', ['npm', 'ci'])
     api.step('swarming-ui run tests', ['make', 'test'])
 
