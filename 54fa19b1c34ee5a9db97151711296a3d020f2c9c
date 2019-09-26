@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f88dcb22_af3fbdec",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T18:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43bcb6ad_cb8ac3c9",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "54fa19b1c34ee5a9db97151711296a3d020f2c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28bde16a_dfcbad10",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "bc265138_94e665f6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T18:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d6283f_f5a5f21a",
+      "range": {
+        "startLine": 70,
+        "startChar": 79,
+        "endLine": 70,
+        "endChar": 191
+      },
+      "revId": "54fa19b1c34ee5a9db97151711296a3d020f2c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef1fb432_d22c5ee2",
         "filename": "go/src/infra/tricium/functions/metrics/test/src/good/good_date.xml",
         "patchSetId": 3
@@ -91,6 +139,30 @@
       "revId": "54fa19b1c34ee5a9db97151711296a3d020f2c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc32201_b6605fc3",
+        "filename": "go/src/infra/tricium/functions/metrics/test/src/good/good_date.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T18:53:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1fb432_d22c5ee2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "54fa19b1c34ee5a9db97151711296a3d020f2c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
