@@ -16,6 +16,24 @@
       "revId": "ddd475a6fbbac9c9ae42675ea74e853193905dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d1bd92_b1d43895",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/setup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-09-26T23:17:15Z",
+      "side": 1,
+      "message": "The name is the ID, so no.\nLogging to stderr on success makes sense, done.",
+      "parentUuid": "c6619573_7d1b4246",
+      "revId": "ddd475a6fbbac9c9ae42675ea74e853193905dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
