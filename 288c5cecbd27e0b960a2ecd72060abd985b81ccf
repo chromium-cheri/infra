@@ -16,6 +16,24 @@
       "revId": "288c5cecbd27e0b960a2ecd72060abd985b81ccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796c46c9_e92c6278",
+        "filename": "infra/services/bugdroid/log_parser.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002115
+      },
+      "writtenOn": "2019-09-26T19:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5996a0c0_055446dc",
+      "revId": "288c5cecbd27e0b960a2ecd72060abd985b81ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
