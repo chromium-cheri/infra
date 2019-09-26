@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ed1b1d5_f8d8619d",
+        "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-09-26T01:28:37Z",
+      "side": 1,
+      "message": "Thanks for the detail comments, but regarding passing a json file, that\u0027s what I want to avoid.\n\nI change the options to flags, that can make it more clear and avoid wrong order issue.",
+      "parentUuid": "22062b2a_cfca12f1",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 110
+      },
+      "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "343c20b9_f64ca95c",
         "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79692ff7_17d6f593",
+        "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-09-26T01:28:37Z",
+      "side": 1,
+      "message": "Ack. For now, there\u0027s no requirement for other formats. Could add it back when the requirement comes.",
+      "parentUuid": "343c20b9_f64ca95c",
+      "range": {
+        "startLine": 40,
+        "startChar": 38,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e9bc98c0_e2b51752",
+        "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-09-26T01:28:37Z",
+      "side": 1,
+      "message": "What we can do here is limited: 1) some data cannot be verified until we talks to it, e.g. board; 2) we shouldn\u0027t suppose some args must be in some format, e.g. DUT hostname name can be any valid hostname, not have to be like chromeosA-rowB-rackC-hostD. 3) We break the version into small pieces, so we don\u0027t need to assume it has to be like \"eve-release/R12-34567.8.9\".\n\nWe may do better checking later, but for now, I think it should be good enough.",
+      "parentUuid": "3e93697e_08e2abbc",
+      "range": {
+        "startLine": 82,
+        "startChar": 23,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "134dcd00_8caaa36e",
         "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2ef1cbf2_0302b288",
+        "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-09-26T01:28:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "134dcd00_8caaa36e",
+      "range": {
+        "startLine": 84,
+        "startChar": 110,
+        "endLine": 84,
+        "endChar": 118
+      },
+      "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf98862f_39d1c545",
         "filename": "go/src/infra/cros/cmd/dut_task/main.go",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-09-25T21:46:31Z",
       "side": 1,
       "message": "I\u0027m not sure this is a good name. Looks like it\u0027s some tasks running on a DUT. But we already abuse task to swarming task in skylab world.",
+      "range": {
+        "startLine": 23,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23001499_bc5546a6",
+        "filename": "go/src/infra/cros/cmd/dut_task/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-09-26T01:28:37Z",
+      "side": 1,
+      "message": "Any suggestions on the name? We can use something like \u0027provision_dut\u0027 but that means we need another command to reboot a DUT.",
+      "parentUuid": "bf98862f_39d1c545",
       "range": {
         "startLine": 23,
         "startChar": 31,
