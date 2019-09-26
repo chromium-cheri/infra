@@ -133,18 +133,24 @@ def RunSteps(api):
       chromite_bin_path = cros_checkout_path.join('chromite', 'bin')
       # `cros flash` repeatedly enters and exits the chroot, and so needs
       # chromite's bin/ on PATH to call cros_sdk.
-      with api.context(env_prefixes={'PATH': [chromite_bin_path]}):
-        arg_list = [
-          'flash',
-          CROS_DUT_HOSTNAME,
-          img_path,
-          '--disable-rootfs-verification',  # Needed to add ssh ID below.
-          '--clobber-stateful',  # Fully wipe the device.
-          '--clear-cache',  # Don't keep old image files lying around.
-          '--force',  # Force yes to all Y/N prompts.
-          '--debug',  # More verbose logging.
-        ]
-        api.python('flash DUT', chromite_bin_path.join('cros'), arg_list)
+      for _ in xrange(3):
+        with api.context(env_prefixes={'PATH': [chromite_bin_path]}):
+          arg_list = [
+            'flash',
+            CROS_DUT_HOSTNAME,
+            img_path,
+            '--disable-rootfs-verification',  # Needed to add ssh ID below.
+            '--clobber-stateful',  # Fully wipe the device.
+            '--clear-cache',  # Don't keep old image files lying around.
+            '--force',  # Force yes to all Y/N prompts.
+            '--debug',  # More verbose logging.
+          ]
+          flash_result = api.python('flash DUT', chromite_bin_path.join('cros'),
+                                    arg_list, ok_ret='all')
+        if not flash_result.retcode:
+          break
+    if flash_result.retcode:
+      raise api.step.StepFailure("Exhausted all 'flash DUT' attempts.")
 
   # Reauthorize the host's ssh identity with the DUT via ssh-copy-id, using
   # sshpass to pass in the root password.
@@ -222,6 +228,20 @@ def GenTests(api):
     api.test('missing_props') +
     api.platform('linux', 64) +
     api.properties() +
+    api.post_process(post_process.StatusFailure) +
+    api.post_process(post_process.DropExpectation)
+  )
+
+  yield (
+    api.test('flash_failure') +
+    api.platform('linux', 64) +
+    api.properties(
+        gs_image_bucket='cros-image-bucket',
+        gs_image_path='some/image/path.bin',
+    ) +
+    api.override_step_data('flash DUT', retcode=1) +
+    api.override_step_data('flash DUT (2)', retcode=1) +
+    api.override_step_data('flash DUT (3)', retcode=1) +
     api.post_process(post_process.StatusFailure) +
     api.post_process(post_process.DropExpectation)
   )
