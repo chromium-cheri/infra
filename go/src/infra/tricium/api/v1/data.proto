@@ -80,6 +80,9 @@ message Data {
     repeated File files = 3;
 
     string commit_message = 4;
+    
+    // Path to patch from the root of the isolated input.
+    string patch = 5;
   }
 
   message File {
