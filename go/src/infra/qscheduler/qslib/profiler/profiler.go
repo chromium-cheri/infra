@@ -138,9 +138,6 @@ func RunSimulation(params SimulationParams) {
 	t := time.Now()
 	state := newStateWithAccount(ctx, params.StateParams, t)
 
-	// The preemption pass of scheduler has not yet been optimized for
-	// large state size. Disable it for simulation purposes.
-	state.Config().DisablePreemption = true
 	state.Config().BotExpiration = time.Hour * 100
 
 	labels := labelCorpus(params.StateParams.LabelCorpusSize)
