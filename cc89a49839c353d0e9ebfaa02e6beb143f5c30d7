@@ -22,6 +22,30 @@
       "revId": "cc89a49839c353d0e9ebfaa02e6beb143f5c30d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18be1f81_aa81e115",
+        "filename": "appengine/monorail/api/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-09-26T21:11:05Z",
+      "side": 1,
+      "message": "The first bullet could be \"allowed client ID or email\".\n\nThe third way is to set a test account header when running locally only, as used by test_call described below.",
+      "parentUuid": "b97f9486_b3787ab2",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "cc89a49839c353d0e9ebfaa02e6beb143f5c30d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
