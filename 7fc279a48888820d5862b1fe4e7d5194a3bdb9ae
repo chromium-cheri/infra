@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "285e744e_842ee2a0",
+        "filename": "infra/tools/bot_setup/start/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-09-26T06:21:04Z",
+      "side": 1,
+      "message": "Sana, do we still need this? I thought on GCE-P, this is not relevant.",
+      "revId": "7fc279a48888820d5862b1fe4e7d5194a3bdb9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
