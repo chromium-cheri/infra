@@ -58,6 +58,9 @@ type schedulerRun struct {
 	// idleWorkers is a collection of currently idle workers.
 	idleWorkers map[WorkerID]*Worker
 
+	// runningWorkers is a collection of currently running workers.
+	runningWorkers map[WorkerID]*Worker
+
 	// matchableRequestsPerPriority is a per-priority matchableRequestList.
 	//
 	// It takes into account throttling of any requests whose account was
@@ -142,22 +145,22 @@ func (run *schedulerRun) updateExaminedTimes() {
 
 // newRun initializes a scheduler pass.
 func (s *Scheduler) newRun() *schedulerRun {
-	// Note: We are using len(s.state.workers) as a capacity hint for this map. In reality,
-	// that is the upper bound, and in normal workload (in which fleet is highly utilized) most
-	// scheduler passes will have only a few idle workers.
 	idleWorkers := make(map[WorkerID]*Worker, len(s.state.workers))
+	runningWorkers := make(map[WorkerID]*Worker, len(s.state.workers))
 	fanoutCounter := newFanoutCounter(s.config)
 
 	for wid, w := range s.state.workers {
 		if w.IsIdle() {
 			idleWorkers[wid] = w
 		} else {
+			runningWorkers[wid] = w
 			fanoutCounter.count(w.runningTask.request)
 		}
 	}
 
 	return &schedulerRun{
 		idleWorkers:                  idleWorkers,
+		runningWorkers:               runningWorkers,
 		matchableRequestsPerPriority: s.prioritizeRequests(fanoutCounter),
 		fanoutCounter:                fanoutCounter,
 		scheduler:                    s,
@@ -220,27 +223,34 @@ func computeMatch(w *Worker, r *TaskRequest) match {
 	}
 }
 
+
+
 // computeIdleWorkerMatches computes the match lists for all idle workers, against
 // requests at the given priority.
 func (run *schedulerRun) computeIdleWorkerMatches(priority Priority) map[WorkerID]matchList {
-	matchesPerWorker := make(map[WorkerID]matchList, len(run.idleWorkers))
+	return computeWorkerRequestMatches(run.matchableRequestsPerPriority[priority], run.idleWorkers)
+}
+
+// computeWorkerRequestMatches computes the match lists for all provided workers,
+// against the provided requests.
+func computeWorkerRequestMatches(requests matchableRequestList, workers map[WorkerID]*Worker) map[WorkerID]matchList {
+	matchesPerWorker := make(map[WorkerID]matchList, len(workers))
 	type widAndItem struct {
 		wid     WorkerID
 		matches []requestAndMatch
 	}
-	mChan := make(chan widAndItem, len(run.idleWorkers))
-	candidates := run.matchableRequestsPerPriority[priority]
-	for wid, w := range run.idleWorkers {
+	mChan := make(chan widAndItem, len(workers))
+	for wid, w := range workers {
 		go func(wid WorkerID, w *Worker) {
-			matches := computeMatchList(w, candidates)
+			matches := computeMatchList(w, requests)
 			mChan <- widAndItem{wid: wid, matches: matches}
 		}(wid, w)
 	}
-	for len(matchesPerWorker) < len(run.idleWorkers) {
+	for len(matchesPerWorker) < len(workers) {
 		item := <-mChan
 		matchesPerWorker[item.wid] = item.matches
 	}
-	return matchesPerWorker
+	return matchesPerWorker	
 }
 
 // computeMatchList computes the match level for all given requests against a
