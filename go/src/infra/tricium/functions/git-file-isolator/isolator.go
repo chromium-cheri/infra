@@ -13,12 +13,19 @@ import (
 	"os"
 	"os/exec"
 	"path"
+	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 
 	"go.chromium.org/luci/common/data/stringset"
 
 	tricium "infra/tricium/api/v1"
+)
+
+const (
+	patchName  = "diff.patch"
+	patchLimit = 1000
 )
 
 func main() {
@@ -89,11 +96,15 @@ func main() {
 		log.Fatalf("Failed to run command: %v, cmd: %s", err, c.Args)
 	}
 
+	getLastPatch(tempDir, files, input)
+	files = append(files, &tricium.Data_File{Path: patchName})
+
 	// Copy files to output directory for isolation.
 	log.Printf("Copying from %q to %q.", tempDir, *outputDir)
 	output := &tricium.Data_Files{
 		Files:         copyFiles(tempDir, *outputDir, files),
 		CommitMessage: input.CommitMessage,
+		Patch:         patchName,
 	}
 
 	// Write Tricium output FILES data.
@@ -102,6 +113,49 @@ func main() {
 		log.Fatalf("Failed to write FILES data: %v", err)
 	}
 	log.Printf("Wrote RESULTS data to path %q.", p)
+}
+
+func getLastPatch(dir string, files []*tricium.Data_File, input *tricium.Data_GitFileDetails) {
+	fetchCmd := exec.Command("git", "fetch", "--depth=2", "--no-tags",
+		"--no-recurse-submodules", input.Repository, input.Ref)
+	runCmd(fetchCmd, dir)
+
+	diffFiles := []string{"FETCH_HEAD~", "FETCH_HEAD", "--"}
+	for _, file := range files {
+		diffFiles = append(diffFiles, file.Path)
+	}
+
+	// Figure out how large diff is
+	diffStatCmd := exec.Command("git", "diff", "--shortstat")
+	diffStatCmd.Args = append(diffStatCmd.Args, diffFiles...)
+	out := runCmd(diffStatCmd, dir)
+	nums := regexp.MustCompile("[0-9]+").FindAllString(out, -1)
+	if len(nums) != 3 {
+		log.Fatalf("Failed to get length of diff")
+	}
+	linesAdded, _ := strconv.Atoi(nums[1])
+	linesDeleted, _ := strconv.Atoi(nums[2])
+
+	if linesAdded+linesDeleted > patchLimit {
+		log.Printf("Diff is too large to be uploaded to Tricium server, creating an empty file")
+		runCmd(exec.Command("touch", patchName), dir)
+	} else {
+		totalDiffCmd := exec.Command("git", "diff", "--output="+patchName)
+		totalDiffCmd.Args = append(totalDiffCmd.Args, diffFiles...)
+		runCmd(totalDiffCmd, dir)
+	}
+}
+
+func runCmd(c *exec.Cmd, dir string) string {
+	var stderr bytes.Buffer
+	c.Dir = dir
+	c.Stderr = &stderr
+	log.Printf("Running cmd: %s", c.Args)
+	out, err := c.Output()
+	if err != nil {
+		log.Fatalf("Failed to run command %s\n%v\nStderr: %s", c.Args, err, stderr.String())
+	}
+	return string(out)
 }
 
 // filterSkippedFiles filters out files we don't want to analyze.
