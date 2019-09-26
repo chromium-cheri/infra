@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae1110fe_2764c331",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T18:37:09Z",
+      "side": 1,
+      "message": "Okay, I removed the size limit. Would it be sufficient to create a more unique name for the patch (i.e. tricium_generated_diff.patch) and possibly add a random number to the name as well?",
+      "parentUuid": "e023e6dd_293acc8d",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "057001dda6c5dd7c14cbdaa53077b2c35c6eb08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abb3368e_32e06a1c",
         "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "057001dda6c5dd7c14cbdaa53077b2c35c6eb08d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62f7dd1_284c3420",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T18:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb3368e_32e06a1c",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 11
+      },
+      "revId": "057001dda6c5dd7c14cbdaa53077b2c35c6eb08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
