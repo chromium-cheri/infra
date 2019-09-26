@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c284e46_d0fabb79",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-26T21:49:47Z",
+      "side": 1,
+      "message": "I think we\u0027ll also want to make sure that the patch is not listed in the Files field here, otherwise all analyzers will analyze this file. Perhaps remove it inside of copyFiles, or perhaps move the call to copyFiles above and then remove it here?",
+      "revId": "86f86e668ff864fe6dd6c05354f28c1f097ebad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
