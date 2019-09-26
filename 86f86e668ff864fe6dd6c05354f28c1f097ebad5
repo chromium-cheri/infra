@@ -16,6 +16,24 @@
       "revId": "86f86e668ff864fe6dd6c05354f28c1f097ebad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9be209e_8a89c13f",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-26T21:57:59Z",
+      "side": 1,
+      "message": "I\u0027m confused -- if I don\u0027t copy the patch into the output directory, how will I be able to access the file with the patch in my analyzer?",
+      "parentUuid": "4c284e46_d0fabb79",
+      "revId": "86f86e668ff864fe6dd6c05354f28c1f097ebad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
