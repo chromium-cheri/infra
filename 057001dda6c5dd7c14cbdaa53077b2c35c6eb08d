@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "986255fd_d4bf5cfb",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-26T21:09:09Z",
+      "side": 1,
+      "message": "Hmm, having a changing name would complicate things a bit.\n\nMy thought for a simple solution is:\n\n (1) Use a pretty unique looking name, tricium_generated_diff.patch seems OK.\n (2) If there\u0027s a conflict, let the patch override the file contents, and remove the special file from the files list. If someone makes a CL with thet special file name, then that file will not be checked.\n\nA more complicated solution would be to keep trying to find a new path/filename if there\u0027s a conflict. Probably not worth it, especially given that this whole thing is meant to be a temporary solution.",
+      "parentUuid": "ae1110fe_2764c331",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "057001dda6c5dd7c14cbdaa53077b2c35c6eb08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abb3368e_32e06a1c",
         "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
         "patchSetId": 3
