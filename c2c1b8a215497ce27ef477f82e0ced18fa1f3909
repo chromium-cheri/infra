@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db8b2259_df526b19",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-09-26T18:59:01Z",
+      "side": 1,
+      "message": "Why not call it parseColSpec()?  The current name lacks any reference to \"column\" so it is not clear what is being specified.  I realize that this is used for both the columns shown and the groups and sorting, but those are done by column names, so no need to avoid the term \"column\".",
+      "revId": "c2c1b8a215497ce27ef477f82e0ced18fa1f3909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
