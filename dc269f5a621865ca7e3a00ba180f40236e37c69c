@@ -16,6 +16,24 @@
       "revId": "dc269f5a621865ca7e3a00ba180f40236e37c69c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a501ac3c_b8caf213",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-26T16:15:29Z",
+      "side": 1,
+      "message": "I checked document and found a place where handle process error.\n\nhttps://cs.chromium.org/chromium/infra/recipes/recipes/recipe_roll_tryjob.py?type\u003dcs\u0026q\u003dok_ret\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026g\u003d0\u0026l\u003d188\n\nWill also add iannucci@ to reviewers.",
+      "parentUuid": "a572eb89_3181d5a7",
+      "revId": "dc269f5a621865ca7e3a00ba180f40236e37c69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
