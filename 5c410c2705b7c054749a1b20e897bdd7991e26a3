@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c410295c_2b05c86f",
+        "filename": "recipes/recipes/luci_py.expected/ci.json",
+        "patchSetId": 16
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-26T00:46:30Z",
+      "side": 1,
+      "message": "How can I change the checkout? Would I need to move recipes from infra.git to luci-py.git?",
+      "parentUuid": "233daaee_b23d5354",
+      "range": {
+        "startLine": 8,
+        "startChar": 116,
+        "endLine": 8,
+        "endChar": 165
+      },
+      "revId": "5c410c2705b7c054749a1b20e897bdd7991e26a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3210ad3e_340c55d2",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 16
@@ -39,6 +63,24 @@
       "revId": "5c410c2705b7c054749a1b20e897bdd7991e26a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "781616b2_67b7e827",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-26T00:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3210ad3e_340c55d2",
+      "revId": "5c410c2705b7c054749a1b20e897bdd7991e26a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "5c410c2705b7c054749a1b20e897bdd7991e26a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e264cbcf_758b63e3",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-26T00:46:30Z",
+      "side": 1,
+      "message": "Changed the message to be more explaining.",
+      "parentUuid": "49ed8110_068d33ba",
+      "range": {
+        "startLine": 33,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "5c410c2705b7c054749a1b20e897bdd7991e26a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
