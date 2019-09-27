@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c516f00_62597548",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "inventory.split_inventory stutters.\n\ninventory.multifile works better.\n\nIn any case, this is a transient flag that I expect you to remove once the new feature has stabilized, so I care less. (psst... please do remove this flag soon)",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 22
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716d849c_d903322f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Document this field. In particular, I have no idea what the key in this map is.\n\nThe usage below suggests that this is the path to the file where the DUT\u0027s inventory data is stored, relative the git project root.\nBut I\u0027m not sure...",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d165d79_f15cdf3b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Docstring doesn\u0027t document how this is different from SplitInventory()",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211b9374_030bf529",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Why are you copying fetchFilesFromGitiles()?\n(+ this implementation inlines some useful functions, so is worse than the original)\n\nThe only difference I see is the check on line 94\n\nEDIT:\nAh, I understand. extractGitilesArchive() accepts a whitlist of paths to read, but you want that + any path that is a DUT path.\n\nInstead of duplicating code, change fetchFilesFromGitiles() and extractGitilesArchive() to accept a function:\n\n  pathFilter func(string) bool\n\npathFilter should return true for paths that should be extracted, and false otherwise.\n\nNow, you can pass in a function that matches against the whitelist as well as allows dut-name.prototxt files.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 4
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707a8c1e_0bb600eb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "The arguments / return type of this function are very non-trivial. Please document.",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9263e45a_43073951",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Incorrect annotation. Here and below.",
+      "range": {
+        "startLine": 77,
+        "startChar": 36,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78ee010_e3e82c23",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "This check is identical to the check on line 172",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87aa52d7_398dd590",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "(!a \u0026\u0026 !b) is easier to understand for humans than !(a || b)",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f0cae2_195180df",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Please copy the warning about Commit() invalidating the store.",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43c83f3_f0dc7231",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 75,
+        "startChar": 61,
+        "endLine": 75,
+        "endChar": 64
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d56dee_ee2641a8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "CommitAll() is a bad name. \nBefore your CL Commit() was also committing everything.\nI\u0027d instead name this Commit() and rename the older method to LegacyCommit()",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10af869_e7b3a4b5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Please split this out into some helper methods. The function body is not very readable.",
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b6f228d_86df003e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Er... you just created this path on the line above. How can this path be invalid?\n\nThis sounds like you\u0027re writing a unittest in prod code :P",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1989637f_70915049",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "Same naming suggestion as above. Name this Refresh(), rename older function to LegacyRefresh()",
+      "range": {
+        "startLine": 218,
+        "startChar": 25,
+        "endLine": 218,
+        "endChar": 35
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee73378_8d5a07ce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-09-27T17:43:18Z",
+      "side": 1,
+      "message": "What about the LabDataPath\n\nShouldn\u0027t you ignore that as well?\n\nAnd you how will you migrate the inventory data from single-file to per-dut-file?\nFor the migration, you\u0027ll need to be able to read single-file, but commit per-dut-file\n\nFor a possible rollback, you\u0027ll need to be able to read per-dut-file, but write single-file.",
+      "range": {
+        "startLine": 232,
+        "startChar": 28,
+        "endLine": 232,
+        "endChar": 50
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
