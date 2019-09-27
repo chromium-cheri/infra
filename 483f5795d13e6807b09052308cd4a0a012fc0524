@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6235b788_86a46bf1",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-27T18:23:40Z",
+      "side": 0,
+      "message": "FYI I reinstated this test in the next CL (I\u0027ll send after this lands). I had to refactor chops-signin into a singleton which I didn\u0027t want to tack onto this CL since it\u0027s already XL.",
+      "revId": "483f5795d13e6807b09052308cd4a0a012fc0524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

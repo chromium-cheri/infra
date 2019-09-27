@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e2c4ce6_243fa34e",
+        "filename": "appengine/monorail/static_src/reducers/user.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-27T18:23:40Z",
+      "side": 1,
+      "message": "Updated this to match Promise return type.",
+      "range": {
+        "startLine": 295,
+        "startChar": 12,
+        "endLine": 295,
+        "endChar": 21
+      },
+      "revId": "9b7ca59b64e5402505256ffa9320bb88a9a8742a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
