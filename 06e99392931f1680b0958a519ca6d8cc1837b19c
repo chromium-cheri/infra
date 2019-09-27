@@ -34,6 +34,24 @@
       "revId": "06e99392931f1680b0958a519ca6d8cc1837b19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b601cd_c38821ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-27T05:07:46Z",
+      "side": 1,
+      "message": "I reproduced it locally by checking out the code in the same way with bot.\n\n`git status` \"shows\" files, but only staged ones.\nSo `git diff` should show nothing after running make release.\n\nIf `make release` makes some diffs, they will be found by `git diff` like captures below.\n\nBefore running make release\nhttp://screen/fE0nu7OjT78\n\nAfter running make release\nhttp://screen/WNqA0cbGgS6",
+      "parentUuid": "cbbb210c_150de327",
+      "revId": "06e99392931f1680b0958a519ca6d8cc1837b19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
