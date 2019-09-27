@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "40895b77_c1a34e4b",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-27T18:59:14Z",
+      "side": 1,
+      "message": "Lol, z-index is tricky to make easy to reason about for sure. I often end up putting 1000 ish for something I want to have always on top of other things and like 10 ish for something I want to have \n\nIn practice, I don\u0027t sweat z-index so much because... stacking contexts usually mean that z-indices are not as global as they might seem at first. ie: even if a z-index is set to 1,000,000 on an element in a stacking context that\u0027s \"behind\" another, the z-index will never make that element go in front of the other. But it\u0027d still be nice to have more standard values. \n\nFiled an issue to track this: https://crbug.com/monorail/6426",
+      "parentUuid": "b4365e1e_9acb5777",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "3d3d18c5704332e13b89440e343dfc7c1f6b479c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab62c7c_70f23bae",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-27T18:31:26Z",
       "side": 1,
       "message": "If this is an int would it make the code more readable to say `\u0026\u0026 this.totalIssues !\u003d\u003d 0`? Same for the conditional below.",
+      "range": {
+        "startLine": 132,
+        "startChar": 34,
+        "endLine": 132,
+        "endChar": 50
+      },
+      "revId": "3d3d18c5704332e13b89440e343dfc7c1f6b479c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae01f56_8b24c79e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-27T18:59:14Z",
+      "side": 1,
+      "message": "That\u0027s a good question - We do this sort of check a lot in the code with eg: \"if (!arr.length)\" statements, so I\u0027m inclined to want to keep it this way for now since it matches the style in the rest of the code base, but I\u0027d definitely like to think about whether we like this style in general. \n\nWith a bit of looking up: \n\n- https://google.github.io/styleguide/jsguide.html#features-equality-checks mentions using !\u003d\u003d and \u003d\u003d\u003d though I\u0027m not sure if this case counts as that. I guess it\u0027s an equality check to a Boolean, but it\u0027s not 100% clear to me if that\u0027s the intent of the guide. \n- The Polymer project tends to be inconsistent on this point. (eg: lines 51 and 65 https://github.com/Polymer/pwa-starter-kit/blob/1ce1702f7141c715ca718a52c1fa45e18fa806cf/src/components/shop-cart.js#L65 )\n\nI\u0027m kind of indecisive myself as well. Eventually we should probably make our own JS style guide so that we can come up with solid decisions on what we should do for these things. Thanks for bringing up this point!",
+      "parentUuid": "6ab62c7c_70f23bae",
       "range": {
         "startLine": 132,
         "startChar": 34,
