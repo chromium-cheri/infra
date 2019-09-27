@@ -25,6 +25,7 @@ import (
 	"infra/appengine/crosskylabadmin/app/clients/mock"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 	"infra/libs/skylab/inventory"
 
 	"github.com/golang/mock/gomock"
@@ -138,6 +139,16 @@ type testInventoryDut struct {
 func setGitilesDUTs(c context.Context, g *fakes.GitilesClient, duts []testInventoryDut) error {
 	return g.SetInventory(config.Get(c).Inventory, fakes.InventoryData{
 		Lab: inventoryBytesFromDUTs(duts),
+	})
+}
+
+func setSplittedGitilesDuts(c context.Context, g *fakes.GitilesClient, duts []testInventoryDut) error {
+	dmap := make(map[string][]byte, len(duts))
+	for _, dut := range duts {
+		dmap[gitstore.InvPathForDut(dut.hostname)] = []byte(fmt.Sprintf(dutFmt, dut.hostname, dut.id, dut.pool, dut.model))
+	}
+	return g.SetSplittedInventory(config.Get(c).Inventory, fakes.InventoryData{
+		Duts: dmap,
 	})
 }
 

@@ -15,10 +15,15 @@
 package gitstore
 
 import (
+	"fmt"
+	"regexp"
+	"strings"
+
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/libs/skylab/inventory"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/proto/gitiles"
 	"golang.org/x/net/context"
@@ -67,16 +72,110 @@ func (e emptyError) Error() string {
 	return e.err.Error()
 }
 
-// Commit commits the current inventory data in the store to git.
-//
-// Successful Commit() invalidates the data cached in InventoryStore().
-// To continue using the store, call Refresh() again.
-func (g *InventoryStore) Commit(ctx context.Context, reason string) (string, error) {
+// CommitAll commits the current inventory data in the store ti git, replacing Commit().
+func (g *InventoryStore) CommitAll(ctx context.Context, reason string) (string, error) {
 	if g.latestSHA1 == "" {
 		return "", errors.New("can not commit invalid store")
 	}
 
 	ic := config.Get(ctx).Inventory
+	changed := make(map[string]string)
+
+	checkForRemoval := make(map[string]bool, len(g.latestFiles))
+	for p := range g.latestFiles {
+		checkForRemoval[p] = false
+	}
+
+	for _, dut := range g.Lab.GetDuts() {
+		h := dut.GetCommon().GetHostname()
+		p := InvPathForDut(h)
+		if !validateInvPathForDut(p) {
+			logging.Debugf(ctx, "invalid path for host %s", h)
+		}
+
+		oneDutLab := &inventory.Lab{
+			Duts: []*inventory.DeviceUnderTest{dut},
+		}
+		ls, err := inventory.WriteLabToString(oneDutLab)
+		if err != nil {
+			return "", errors.Annotate(err, "inventory store commit").Err()
+		}
+		if ls != g.latestFiles[p] {
+			changed[p] = ls
+		}
+		checkForRemoval[p] = true
+	}
+	is, err := inventory.WriteInfrastructureToString(g.Infrastructure)
+	if err != nil {
+		return "", errors.Annotate(err, "inventory store commit").Err()
+	}
+	if is != g.latestFiles[ic.InfrastructureDataPath] {
+		changed[ic.InfrastructureDataPath] = is
+	}
+	checkForRemoval[ic.InfrastructureDataPath] = true
+
+	for p, checked := range checkForRemoval {
+		if !checked {
+			changed[p] = ""
+		}
+	}
+
+	if len(changed) == 0 {
+		return "", emptyError{errors.New("inventory store commit: nothing to commit")}
+	}
+
+	cn, err := commitFileContents(ctx, g.gerritC, ic.Project, ic.Branch, g.latestSHA1, reason, changed)
+	if err != nil {
+		return "", errors.Annotate(err, "inventory store commit").Err()
+	}
+
+	u, err := changeURL(ic.GerritHost, ic.Project, cn)
+	if err != nil {
+		return "", errors.Annotate(err, "inventory store commit").Err()
+	}
+
+	// Successful commit implies our refreshed data is not longer current, so
+	// the store cache is invalid.
+	g.clear()
+	return u, err
+}
+
+// regexp for chromeos15/chromeos15-XXX.textpb
+const crosPrefix = `chromeos`
+const invRegexp = `chromeos[0-9]+\/.*-.*\.textpb`
+
+// InvPathForDut generates path for a given DUT.
+func InvPathForDut(hostname string) string {
+	l := strings.Split(hostname, "-")
+	var path string
+	if len(l) == 0 || !strings.HasPrefix(l[0], crosPrefix) {
+		path = "chromeos0"
+	} else {
+		path = l[0]
+	}
+	return fmt.Sprintf("%s/%s.textpb", path, hostname)
+}
+
+func validateInvPathForDut(p string) bool {
+	invRe := regexp.MustCompile(invRegexp)
+	return invRe.MatchString(p)
+}
+
+// Commit commits the current inventory data in the store to git.
+//
+// Successful Commit() invalidates the data cached in InventoryStore().
+// To continue using the store, call Refresh() again.
+// TODO(xixuan): remove Commit once inventory file is sharded.
+func (g *InventoryStore) Commit(ctx context.Context, reason string) (string, error) {
+	ic := config.Get(ctx).Inventory
+	if ic.GetSplitInventory() {
+		return g.CommitAll(ctx, reason)
+	}
+
+	if g.latestSHA1 == "" {
+		return "", errors.New("can not commit invalid store")
+	}
+
 	changed := make(map[string]string)
 
 	ls, err := inventory.WriteLabToString(g.Lab)
@@ -115,8 +214,8 @@ func (g *InventoryStore) Commit(ctx context.Context, reason string) (string, err
 	return u, err
 }
 
-// Refresh populates inventory data in the store from git.
-func (g *InventoryStore) Refresh(ctx context.Context) (rerr error) {
+// RefreshAll populates all device data in the store from git, replacing Refresh().
+func (g *InventoryStore) RefreshAll(ctx context.Context) (rerr error) {
 	defer func() {
 		if rerr != nil {
 			g.clear()
@@ -124,6 +223,59 @@ func (g *InventoryStore) Refresh(ctx context.Context) (rerr error) {
 	}()
 
 	ic := config.Get(ctx).Inventory
+	var err error
+	g.latestSHA1, err = fetchLatestSHA1(ctx, g.gitilesC, ic.Project, ic.Branch)
+	if err != nil {
+		return errors.Annotate(err, "inventory store refresh").Err()
+	}
+
+	nonDutsPath := []string{ic.InfrastructureDataPath}
+	pmap := make(map[string]bool)
+	for _, p := range nonDutsPath {
+		pmap[p] = true
+	}
+	g.latestFiles, err = fetchAllFromGitiles(ctx, g.gitilesC, ic.Project, g.latestSHA1, pmap)
+	if err != nil {
+		return errors.Annotate(err, "inventory store refresh").Err()
+	}
+
+	// Parse infrastructure
+	data, ok := g.latestFiles[ic.InfrastructureDataPath]
+	if !ok {
+		return errors.New("No infrastructure data in inventory")
+	}
+	g.Infrastructure = &inventory.Infrastructure{}
+	if err := inventory.LoadInfrastructureFromString(data, g.Infrastructure); err != nil {
+		return errors.Annotate(err, "inventory store refresh").Err()
+	}
+
+	g.Lab = &inventory.Lab{}
+	for p, data := range g.latestFiles {
+		if pmap[p] {
+			continue
+		}
+		oneDutLab := &inventory.Lab{}
+		if err := inventory.LoadLabFromString(data, oneDutLab); err != nil {
+			return errors.Annotate(err, "cannot dump text").Err()
+		}
+		g.Lab.Duts = append(g.Lab.Duts, oneDutLab.Duts...)
+	}
+	return nil
+}
+
+// Refresh populates inventory data in the store from git.
+func (g *InventoryStore) Refresh(ctx context.Context) (rerr error) {
+	ic := config.Get(ctx).Inventory
+	if ic.GetSplitInventory() {
+		return g.RefreshAll(ctx)
+	}
+
+	defer func() {
+		if rerr != nil {
+			g.clear()
+		}
+	}()
+
 	// TODO(pprabhu) Replace these checks with config validation.
 	if ic.LabDataPath == "" {
 		return errors.New("no lab data file path provided in config")

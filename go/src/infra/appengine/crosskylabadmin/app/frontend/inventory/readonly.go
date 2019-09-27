@@ -133,9 +133,11 @@ func (is *ServerImpl) UpdateCachedInventory(ctx context.Context, req *fleet.Upda
 	if err != nil {
 		return nil, err
 	}
+
 	if err := store.Refresh(ctx); err != nil {
 		return nil, err
 	}
+
 	duts := dutsInCurrentEnvironment(ctx, store.Lab.GetDuts())
 	if err := dsinventory.UpdateDUTs(ctx, duts); err != nil {
 		return nil, err

@@ -183,6 +183,7 @@ func (is *ServerImpl) DeleteDuts(ctx context.Context, req *fleet.DeleteDutsReque
 			return err2
 		}
 		removedDUTs := removeDUTWithHostnames(s, req.Hostnames)
+		var url string
 		url, err2 := s.Commit(ctx, fmt.Sprintf("delete %d duts", len(removedDUTs)))
 		if gitstore.IsEmptyErr(err2) {
 			return nil
