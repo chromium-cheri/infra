@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "7db1254a_553be746",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-27T18:48:03Z",
+      "side": 1,
+      "message": "This looks identical to SetInventory()",
+      "parentUuid": "6d165d79_f15cdf3b",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "211b9374_030bf529",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
         "patchSetId": 2
@@ -255,6 +279,30 @@
     },
     {
       "key": {
+        "uuid": "89c02edd_a10a9ccb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-27T18:48:03Z",
+      "side": 1,
+      "message": "I don\u0027t see why this is a public method, when it\u0027s called from Commit.  This could be a private method, and if/when we delete the old commit logic we can just inline the body of the private method into Commit.  Same with RefreshAll.",
+      "parentUuid": "e5d56dee_ee2641a8",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a10af869_e7b3a4b5",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
         "patchSetId": 2
@@ -288,6 +336,75 @@
         "startChar": 2,
         "endLine": 92,
         "endChar": 32
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e0b3cf_5cab4a02",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-27T18:48:03Z",
+      "side": 1,
+      "message": "This is oddly named, since we remove the DUTs/files NOT in checkForRemoval",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b438d9_fb997b15",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-27T18:48:03Z",
+      "side": 1,
+      "message": "Avoid el variable name",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff28ff45_c8314d47",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-27T18:48:03Z",
+      "side": 1,
+      "message": "I think other (or misc, or etc) is a better name since these devices may not be in a \"chrome os lab\" conceptually.",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 19
       },
       "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -335,6 +452,23 @@
         "endLine": 232,
         "endChar": 50
       },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d51841_71c506f4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-27T18:48:03Z",
+      "side": 1,
+      "message": "You can just use a map literal instead of constructing it dynamically with a loop",
       "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
