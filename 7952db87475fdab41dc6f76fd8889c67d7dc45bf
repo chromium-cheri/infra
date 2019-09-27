@@ -34,6 +34,24 @@
       "revId": "7952db87475fdab41dc6f76fd8889c67d7dc45bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fcddc98_51dfdbd4",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-09-27T18:15:39Z",
+      "side": 0,
+      "message": "That seems reasonable to me. I\u0027m okay with leaving this bit untested given that.",
+      "parentUuid": "75e5655d_62e457de",
+      "revId": "7952db87475fdab41dc6f76fd8889c67d7dc45bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
