@@ -150,7 +150,7 @@
       "git",
       "diff",
       "--exit-code",
-      "HEAD"
+      "dist"
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming/ui2",
     "env_prefixes": {
