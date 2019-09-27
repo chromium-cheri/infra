@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4365e1e_9acb5777",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-27T18:31:26Z",
+      "side": 1,
+      "message": "Do we have a standard set of z-index values? I remember engineers at a certain large tech company a while back discussing how different teams got into a z-index arms race 😄. I don\u0027t think that would happen here but it might be conceptually easier to group z-indexes into a handful of layers? E.g. --chops-z-index-layer-1 to --chops-z-index-layer-5. Not at all expected for this CL. Just random potentially bad ideas.",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "3d3d18c5704332e13b89440e343dfc7c1f6b479c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab62c7c_70f23bae",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-27T18:31:26Z",
+      "side": 1,
+      "message": "If this is an int would it make the code more readable to say `\u0026\u0026 this.totalIssues !\u003d\u003d 0`? Same for the conditional below.",
+      "range": {
+        "startLine": 132,
+        "startChar": 34,
+        "endLine": 132,
+        "endChar": 50
+      },
+      "revId": "3d3d18c5704332e13b89440e343dfc7c1f6b479c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
