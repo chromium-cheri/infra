@@ -6,6 +6,7 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"encoding/json"
 	"encoding/xml"
 	"flag"
@@ -14,11 +15,15 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/waigani/diffparser"
+	"go.chromium.org/luci/common/data/stringset"
 
 	tricium "infra/tricium/api/v1"
 )
@@ -55,6 +60,9 @@ Please double-check that this milestone is correct, because the tool is currentl
 please document when the histogram was removed,
 either as a date including a 2-digit month and 4-digit year,
 or a milestone in MXX format.`
+	removedHistogramError = `"[ERROR]: Do not delete %s from histograms.xml. 
+Instead, mark unused histograms as obsolete and annotate them with the date or milestone in the <obsolete> tag entry:
+https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries"`
 )
 
 var (
@@ -93,6 +101,7 @@ type Metadata struct {
 	OwnerLineNum          int
 	ObsoleteLineNum       int
 	HasNeverExpiryComment bool
+	HistogramBytes        []byte
 }
 
 // Milestone contains the date of a particular milestone
@@ -105,6 +114,20 @@ type Milestone struct {
 type Milestones struct {
 	Milestones []Milestone `json:"mstones"`
 }
+
+type diffsPerFile struct {
+	addedLines   map[string][]int
+	removedLines map[string][]int
+}
+
+type changeMode int
+
+const (
+	// ADDED means a line was modified or added to file
+	ADDED changeMode = iota
+	// REMOVED means a line was removed from file
+	REMOVED
+)
 
 func main() {
 	inputDir := flag.String("input", "", "Path to root of Tricium input")
@@ -122,16 +145,37 @@ func main() {
 
 	results := &tricium.Data_Results{}
 
-	files, err := tricium.FilterFiles(input.Files, "*.xml")
+	filesChanged, err := getDiffsPerFile(filepath.Join(*inputDir, input.Patch))
 	if err != nil {
-		log.Fatalf("Failed to filter files: %v", err)
+		log.Fatalf("Failed to get diffs per file: %v", err)
 	}
-	for _, file := range files {
-		log.Printf("ANALYZING File: %s", file.Path)
-		p := filepath.Join(*inputDir, file.Path)
-		f := openFileOrDie(p)
-		defer closeFileOrDie(f)
-		results.Comments = append(results.Comments, analyzeFile(bufio.NewScanner(f), p)...)
+
+	// Set up the temporary directory where we'll put original files
+	// The temporary directory should be cleaned up before exiting.
+	tempDir, err := ioutil.TempDir(*inputDir, "get-original-file")
+	if err != nil {
+		log.Fatalf("Failed to setup temporary directory: %v", err)
+	}
+	defer func() {
+		if err = os.RemoveAll(tempDir); err != nil {
+			log.Fatalf("Failed to clean up temporary directory %q: %v", tempDir, err)
+		}
+	}()
+	log.Printf("Created temporary directory %q.", tempDir)
+
+	// Only add .xml files to filePaths
+	var filePaths []string
+	for _, file := range input.Files {
+		if !file.IsBinary && filepath.Ext(file.Path) == ".xml" {
+			filePaths = append(filePaths, filepath.Join(*inputDir, file.Path))
+		}
+	}
+
+	// Original files will be put into tempDir
+	getOriginalFiles(filePaths, tempDir, filepath.Join(*inputDir, input.Patch))
+
+	for _, filePath := range filePaths {
+		results.Comments = append(results.Comments, analyzeFile(filePath, tempDir, filesChanged)...)
 	}
 
 	// Write Tricium RESULTS data.
@@ -142,7 +186,95 @@ func main() {
 	log.Printf("Wrote RESULTS data to path %q.", path)
 }
 
-func analyzeFile(scanner *bufio.Scanner, path string) []*tricium.Data_Comment {
+func getDiffsPerFile(patchPath string) (*diffsPerFile, error) {
+	patch, err := ioutil.ReadFile(patchPath)
+	if err != nil {
+		return &diffsPerFile{}, err
+	}
+	diff, err := diffparser.Parse(string(patch))
+	if err != nil {
+		return &diffsPerFile{}, err
+	}
+	dFiles := &diffsPerFile{
+		addedLines:   map[string][]int{},
+		removedLines: map[string][]int{},
+	}
+	for _, diffFile := range diff.Files {
+		if diffFile.Mode == diffparser.DELETED {
+			continue
+		}
+		for _, hunk := range diffFile.Hunks {
+			for _, line := range hunk.WholeRange.Lines {
+				if line.Mode == diffparser.ADDED {
+					dFiles.addedLines[diffFile.NewName] = append(dFiles.addedLines[diffFile.NewName], line.Number)
+				} else if line.Mode == diffparser.REMOVED {
+					dFiles.removedLines[diffFile.NewName] = append(dFiles.removedLines[diffFile.NewName], line.Number)
+				}
+			}
+		}
+	}
+	return dFiles, nil
+}
+
+// getOriginalFiles gets files in parent commit, before the patch, and puts them in tempDir
+func getOriginalFiles(filePaths []string, tempDir string, patchPath string) {
+	var cmds []*exec.Cmd
+	filesToCopy := append(filePaths, patchPath)
+	for _, filePath := range filesToCopy {
+		fileDir, _ := filepath.Split(filePath)
+		cmds = append(cmds, exec.Command("mkdir", "-p", "--", fileDir))
+		cmds = append(cmds, exec.Command("cp", "../../"+filePath, fileDir))
+	}
+	cmds = append(cmds, exec.Command("patch", "-p1", "-R", "--input="+patchPath))
+	for _, c := range cmds {
+		var stderr bytes.Buffer
+		c.Dir = tempDir
+		c.Stderr = &stderr
+		log.Printf("Running cmd: %s", c.Args)
+		if err := c.Run(); err != nil {
+			log.Fatalf("Failed to run command %s\n%v\nStderr: %s", c.Args, err, stderr.String())
+		}
+	}
+}
+
+func analyzeFile(inputPath string, tempDir string, filesChanged *diffsPerFile) []*tricium.Data_Comment {
+	log.Printf("ANALYZING File: %s", inputPath)
+	var allComments []*tricium.Data_Comment
+	var currComments []*tricium.Data_Comment
+	addedHistograms := make(stringset.Set)
+	removedHistograms := make(stringset.Set)
+	// If file has added lines
+	if _, found := filesChanged.addedLines[inputPath]; found {
+		f := openFileOrDie(inputPath)
+		defer closeFileOrDie(f)
+		currComments, addedHistograms = analyzeChangedLines(bufio.NewScanner(f), inputPath, filesChanged.addedLines[inputPath], ADDED)
+		if currComments != nil {
+			allComments = append(allComments, currComments...)
+		}
+	}
+	// If file has removed lines
+	if _, found := filesChanged.removedLines[inputPath]; found {
+		tempPath := filepath.Join(tempDir, inputPath)
+		f := openFileOrDie(tempPath)
+		defer closeFileOrDie(f)
+		currComments, removedHistograms = analyzeChangedLines(bufio.NewScanner(f), tempPath, filesChanged.removedLines[inputPath], REMOVED)
+		if currComments != nil {
+			allComments = append(allComments, currComments...)
+		}
+	}
+	for _, histogram := range removedHistograms.Difference(addedHistograms).ToSlice() {
+		comment := &tricium.Data_Comment{
+			Category: fmt.Sprintf("%s/%s", category, "Removed"),
+			Message:  fmt.Sprintf(removedHistogramError, histogram),
+			Path:     inputPath,
+		}
+		log.Printf("ADDING Comment for %s: %s", histogram, "[ERROR]: Removed Histogram")
+		allComments = append(allComments, comment)
+	}
+	return allComments
+}
+
+func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int, mode changeMode) ([]*tricium.Data_Comment, stringset.Set) {
 	var comments []*tricium.Data_Comment
 	// Struct that holds line numbers of different tags in histogram
 	var metadata *Metadata
@@ -150,8 +282,16 @@ func analyzeFile(scanner *bufio.Scanner, path string) []*tricium.Data_Comment {
 	var currHistogram []byte
 	// Start line number for current histogram
 	var histogramStart int
+	// If any line in the histogram showed up as an added line in the diff
+	var histogramChanged bool
+	changedHistograms := make(stringset.Set)
 	lineNum := 1
+	changedIndex := 0
 	for scanner.Scan() {
+		if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
+			histogramChanged = true
+			changedIndex++
+		}
 		line := strings.TrimSpace(scanner.Text())
 		if currHistogram != nil {
 			// Add line to currHistogram if currently between some histogram tags
@@ -164,10 +304,18 @@ func analyzeFile(scanner *bufio.Scanner, path string) []*tricium.Data_Comment {
 			currHistogram = scanner.Bytes()
 		} else if strings.HasPrefix(line, histogramEndTag) {
 			// Analyze entire histogram after histogram end tag is encountered
-			if comment := checkHistogram(path, currHistogram, metadata); comment != nil {
-				comments = append(comments, comment...)
+			if histogramChanged {
+				newHistogram := bytesToHistogram(currHistogram, metadata)
+				_ = changedHistograms.Add(newHistogram.Name)
+				// Only check new (added) histograms are correct
+				if mode == ADDED {
+					if comment := checkHistogram(path, currHistogram, metadata); comment != nil {
+						comments = append(comments, comment...)
+					}
+				}
 			}
 			currHistogram = nil
+			histogramChanged = false
 		} else if strings.HasPrefix(line, ownerStartTag) {
 			if metadata.OwnerLineNum == histogramStart {
 				metadata.OwnerLineNum = lineNum
@@ -179,16 +327,12 @@ func analyzeFile(scanner *bufio.Scanner, path string) []*tricium.Data_Comment {
 		}
 		lineNum++
 	}
-	return comments
+	return comments, changedHistograms
 }
 
 func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*tricium.Data_Comment {
-	var histogram Histogram
-	if err := xml.Unmarshal(histBytes, &histogram); err != nil {
-		log.Printf("WARNING: Failed to unmarshal histogram at line %d", metadata.HistogramLineNum)
-		return nil
-	}
 	var comments []*tricium.Data_Comment
+	histogram := bytesToHistogram(histBytes, metadata)
 	if comment := checkNumOwners(path, histogram, metadata); comment != nil {
 		comments = append(comments, comment)
 	}
@@ -202,6 +346,14 @@ func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*triciu
 		comments = append(comments, expiryComments...)
 	}
 	return comments
+}
+
+func bytesToHistogram(histBytes []byte, metadata *Metadata) Histogram {
+	var histogram Histogram
+	if err := xml.Unmarshal(histBytes, &histogram); err != nil {
+		log.Printf("WARNING: Failed to unmarshal histogram at line %d", metadata.HistogramLineNum)
+	}
+	return histogram
 }
 
 func checkNumOwners(path string, histogram Histogram, metadata *Metadata) *tricium.Data_Comment {
