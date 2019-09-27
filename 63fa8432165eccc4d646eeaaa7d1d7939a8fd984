@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abab7c19_4c45dc16",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-27T20:52:35Z",
+      "side": 1,
+      "message": "Please add a new line after.",
+      "revId": "63fa8432165eccc4d646eeaaa7d1d7939a8fd984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33cac3f7_a767e29f",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-09-27T20:52:35Z",
+      "side": 1,
+      "message": "This empty seems unnecessary.",
+      "revId": "63fa8432165eccc4d646eeaaa7d1d7939a8fd984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
