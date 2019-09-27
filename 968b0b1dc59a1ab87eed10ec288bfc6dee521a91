@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0b63ad9_6c1529aa",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-27T04:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1852b110_c3eeddbf",
+      "range": {
+        "startLine": 124,
+        "startChar": 68,
+        "endLine": 124,
+        "endChar": 78
+      },
+      "revId": "968b0b1dc59a1ab87eed10ec288bfc6dee521a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a47f9c_46243935",
         "filename": "appengine/monorail/tracker/test/tablecell_test.py",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-09-26T19:29:52Z",
       "side": 1,
       "message": "Thanks for adding a test case for the Permission Denied case.",
+      "revId": "968b0b1dc59a1ab87eed10ec288bfc6dee521a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f9f0d98_78c92f10",
+        "filename": "appengine/monorail/tracker/test/tablecell_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-27T04:05:28Z",
+      "side": 1,
+      "message": "Of course!  If I\u0027m going to write the code, might as well write the test, too!\n\nThere are permission denied tests above, also, for BlockedOn and Blocking.  I added an issue to these tests that is restricted.  Notice how the title is empty and closed it always None when restricted, even though the issue is marked \"Fixed\" so it ought to be `\u0027closed\u0027: \u0027yes\u0027`",
+      "parentUuid": "a5a47f9c_46243935",
       "revId": "968b0b1dc59a1ab87eed10ec288bfc6dee521a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
