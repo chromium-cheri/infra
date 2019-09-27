@@ -39,6 +39,7 @@ https://chromium.googlesource.com/chromiumos/infra/proto/+/master/src/test_platf
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.Flags.StringVar(&c.inputPath, "input_json", "", "Path that contains JSON encoded test_platform.steps.SchedulerTrafficSplitRequest")
 		c.Flags.StringVar(&c.outputPath, "output_json", "", "Path where JSON encoded test_platform.steps.SchedulerTrafficSplitResponse should be written.")
+		c.Flags.BoolVar(&c.multiRequest, "multi_request", false, "If true, handle multiple requests at once (transitional flag: crbug.com/1008135).")
 		return c
 	},
 }
@@ -47,8 +48,9 @@ type schedulerTrafficSplitRun struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
 
-	inputPath  string
-	outputPath string
+	multiRequest bool
+	inputPath    string
+	outputPath   string
 }
 
 func (c *schedulerTrafficSplitRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -81,6 +83,24 @@ func (c *schedulerTrafficSplitRun) innerRun(a subcommands.Application, args []st
 		return err
 	}
 	return writeResponse(c.outputPath, resp, nil)
+}
+
+func (c *schedulerTrafficSplitRun) readRequests(path string) (*steps.SchedulerTrafficSplitRequests, error) {
+	if c.multiRequest {
+		var requests steps.SchedulerTrafficSplitRequests
+		if err := readRequest(c.inputPath, &requests); err != nil {
+			return nil, err
+		}
+		return &requests, nil
+	}
+	var request steps.SchedulerTrafficSplitRequest
+	if err := readRequest(c.inputPath, &request); err != nil {
+		return nil, err
+	}
+	return &steps.SchedulerTrafficSplitRequests{
+		Requests: []*steps.SchedulerTrafficSplitRequest{&request},
+	}, nil
+
 }
 
 func (c *schedulerTrafficSplitRun) processCLIArgs(args []string) error {
