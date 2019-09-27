@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "545207a3_a6cb62ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T05:51:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48d052e0_4c2ff957",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "ba5cb38d38463be356a23549f2d4d10b5227a59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e6659f_314f3456",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T05:51:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d26444_581ab538",
+      "range": {
+        "startLine": 176,
+        "startChar": 14,
+        "endLine": 176,
+        "endChar": 22
+      },
+      "revId": "ba5cb38d38463be356a23549f2d4d10b5227a59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc8113e2_a1c8328c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T05:51:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cdc60e8_a559eac1",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "ba5cb38d38463be356a23549f2d4d10b5227a59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
