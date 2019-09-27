@@ -258,6 +258,30 @@
       "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61611c44_c91af5b1",
+        "filename": "go/src/infra/cros/cmd/dut_task/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-09-27T23:54:35Z",
+      "side": 1,
+      "message": "I renamed it \u0027provision_dut\u0027 that should be better.",
+      "parentUuid": "ec91aed7_b04f6b8e",
+      "range": {
+        "startLine": 23,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "f9febcfacec64ecb7bcb0313873c336d958c53a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
