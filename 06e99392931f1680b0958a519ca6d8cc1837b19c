@@ -52,6 +52,29 @@
       "revId": "06e99392931f1680b0958a519ca6d8cc1837b19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d72a7ab_434d6c54",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-09-27T05:34:09Z",
+      "side": 1,
+      "message": "better to take diff for entire repository?",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "06e99392931f1680b0958a519ca6d8cc1837b19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
