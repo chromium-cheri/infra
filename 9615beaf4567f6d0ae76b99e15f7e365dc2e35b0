@@ -22,6 +22,30 @@
       "revId": "9615beaf4567f6d0ae76b99e15f7e365dc2e35b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77be6b29_45b2f563",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-27T07:03:59Z",
+      "side": 1,
+      "message": "Oops, removed it.",
+      "parentUuid": "237fe476_dff6bc3d",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "9615beaf4567f6d0ae76b99e15f7e365dc2e35b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
