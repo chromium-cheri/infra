@@ -16,6 +16,24 @@
       "revId": "7952db87475fdab41dc6f76fd8889c67d7dc45bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75e5655d_62e457de",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-09-27T13:50:21Z",
+      "side": 0,
+      "message": "I\u0027m not sure how I could make a test that would be useful.  Most of the functions that it calls are mocked out because they are tested elsewhere.  And FilterOutNonViewableIssues is tested elsewhere.  So any test that I write will just be to check that the input issue ids are equal to the output issue ids.\n\nLet\u0027s look at GetAllowedIssues and think about which behavior we\u0027d want to check that could potentially break.",
+      "parentUuid": "63d135e0_8e11e304",
+      "revId": "7952db87475fdab41dc6f76fd8889c67d7dc45bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
