@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e0eb98a_776f3799",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-27T21:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0d07100_9778f4e5",
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acb3f839_1f67ed54",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9924576b_14936d89",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-27T21:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb3f839_1f67ed54",
+      "range": {
+        "startLine": 158,
+        "startChar": 35,
+        "endLine": 158,
+        "endChar": 68
+      },
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "422658d9_3bb49ee8",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "9fc0b578_0f36f0d4",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-27T21:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "422658d9_3bb49ee8",
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "556dee8c_f145fc9a",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
@@ -73,6 +133,24 @@
       "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79599e3c_d9c12b8f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-09-27T21:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556dee8c_f145fc9a",
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
