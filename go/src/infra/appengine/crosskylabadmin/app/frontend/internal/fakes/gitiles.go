@@ -85,9 +85,50 @@ func (g *GitilesClient) DownloadFile(ctx context.Context, in *gitiles.DownloadFi
 type InventoryData struct {
 	Lab            []byte
 	Infrastructure []byte
+	Duts           map[string][]byte
 }
 
 const fullPerm = 0777
+
+// SetSplitInventory sets the serialized inventory data as the inventory
+// archive returned from gitiles.
+func (g *GitilesClient) SetSplitInventory(ic *config.Inventory, data InventoryData) error {
+	var buf bytes.Buffer
+	gw := gzip.NewWriter(&buf)
+	tw := tar.NewWriter(gw)
+
+	for path, dut := range data.Duts {
+		if err := tw.WriteHeader(&tar.Header{
+			Name: path,
+			Mode: fullPerm,
+			Size: int64(len(dut)),
+		}); err != nil {
+			return err
+		}
+		if _, err := tw.Write(dut); err != nil {
+			return err
+		}
+	}
+
+	if err := tw.WriteHeader(&tar.Header{
+		Name: ic.InfrastructureDataPath,
+		Mode: fullPerm,
+		Size: int64(len(data.Infrastructure)),
+	}); err != nil {
+		return err
+	}
+	if _, err := tw.Write(data.Infrastructure); err != nil {
+		return err
+	}
+	if err := tw.Close(); err != nil {
+		return err
+	}
+	if err := gw.Close(); err != nil {
+		return err
+	}
+	g.Archived[projectRefKey(ic.Project, ic.Branch)] = buf.Bytes()
+	return nil
+}
 
 // SetInventory sets the serialized lab and infrastructure data as the inventory
 // archive returned from gitiles.

@@ -64,6 +64,46 @@ func fetchLatestSHA1(ctx context.Context, gc gitiles.GitilesClient, project stri
 	return resp.Log[0].GetId(), nil
 }
 
+func fetchAllFromGitiles(ctx context.Context, gc gitiles.GitilesClient, project string, ref string, additionalPaths map[string]bool) (map[string]string, error) {
+	res := make(map[string]string)
+	contents, err := obtainGitilesBytes(ctx, gc, project, ref)
+	if err != nil {
+		return res, err
+	}
+
+	abuf := bytes.NewBuffer(contents)
+	gr, err := gzip.NewReader(abuf)
+	if err != nil {
+		return res, errors.Annotate(err, "extract gitiles archive").Err()
+	}
+	defer gr.Close()
+
+	tr := tar.NewReader(gr)
+
+	for {
+		h, err := tr.Next()
+		switch {
+		case err == io.EOF:
+			// Scanned all files.
+			return res, nil
+		case err != nil:
+			return res, errors.Annotate(err, "extract gitiles archive").Err()
+		default:
+			// good case.
+		}
+		if !(validateInvPathForDut(h.Name) || additionalPaths[h.Name]) {
+			logging.Debugf(ctx, "Unmatched file path: %s", h.Name)
+			continue
+		}
+		logging.Debugf(ctx, "file: %s, size: %s", h.Name, humanize.Bytes(uint64(h.Size)))
+		data := make([]byte, h.Size)
+		if _, err := io.ReadFull(tr, data); err != nil {
+			return res, errors.Annotate(err, "extract gitiles archive").Err()
+		}
+		res[h.Name] = string(data)
+	}
+}
+
 // fetchFilesFromGitiles fetches file contents from gitiles.
 //
 // project is the git project to fetch from.
