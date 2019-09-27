@@ -75,6 +75,30 @@
       "revId": "06e99392931f1680b0958a519ca6d8cc1837b19c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b4b39f_b8256264",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-09-27T06:04:05Z",
+      "side": 1,
+      "message": "I worry that unexpected diffs on something like package-lock.json...\nBut yeah, changed it to check all diffs.",
+      "parentUuid": "4d72a7ab_434d6c54",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "06e99392931f1680b0958a519ca6d8cc1837b19c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
