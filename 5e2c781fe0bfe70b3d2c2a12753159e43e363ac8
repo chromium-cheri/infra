@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d07100_9778f4e5",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-27T18:29:37Z",
+      "side": 1,
+      "message": "(or modified, I believe, right?)",
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb3f839_1f67ed54",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-27T18:29:37Z",
+      "side": 1,
+      "message": "-\u003e \"where we\u0027ll put the original files.\"",
+      "range": {
+        "startLine": 158,
+        "startChar": 35,
+        "endLine": 158,
+        "endChar": 68
+      },
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "422658d9_3bb49ee8",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-27T18:29:37Z",
+      "side": 1,
+      "message": "I think that by definition we can assume that every file in `files` is changed, if there is a file in `files` that doesn\u0027t have any added/removed lines in the diff, then something unexpected has happened.",
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "556dee8c_f145fc9a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-09-27T18:29:37Z",
+      "side": 1,
+      "message": "I think it may be helpful to add a short function comment, at least saying that by \"original\" files we mean \"file content before the change\", or \"file content in parent commit\" or something like that.",
+      "revId": "5e2c781fe0bfe70b3d2c2a12753159e43e363ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
