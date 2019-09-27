@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5141df9_7d598d33",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "yep totally agree with you, after this is done, this config will be deleted.",
+      "parentUuid": "6c516f00_62597548",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 22
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "716d849c_d903322f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-27T17:43:18Z",
       "side": 1,
       "message": "Document this field. In particular, I have no idea what the key in this map is.\n\nThe usage below suggests that this is the path to the file where the DUT\u0027s inventory data is stored, relative the git project root.\nBut I\u0027m not sure...",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c31689_78ae90a8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done. (you\u0027re absolutely right haha)",
+      "parentUuid": "716d849c_d903322f",
       "range": {
         "startLine": 88,
         "startChar": 1,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "1645a2e8_611760c4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done. SetInventory will be removed after fully landing \u0026 verifying this change.",
+      "parentUuid": "6d165d79_f15cdf3b",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "211b9374_030bf529",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
         "patchSetId": 2
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ec8ba579_dab14acb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "hmm, I intended to fully delete the old code when the per-file inventory work is finished. And just leave this fetchAllFromGitiles for 2 months more until inventory V2 is landed. So you see many copied code here since I don\u0027t want to think about the structures when deleting them.\n\nbut yeah pathFilter is a good idea. Changed accordingly.",
+      "parentUuid": "211b9374_030bf529",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 4
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9263e45a_43073951",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
         "patchSetId": 2
@@ -161,6 +257,30 @@
       "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692dbbaa_d19fe881",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9263e45a_43073951",
+      "range": {
+        "startLine": 77,
+        "startChar": 36,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +330,54 @@
     },
     {
       "key": {
+        "uuid": "895dd1cd_d15f2eed",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a78ee010_e3e82c23",
+      "range": {
+        "startLine": 94,
+        "startChar": 40,
+        "endLine": 94,
+        "endChar": 55
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26bf10ed_40b72968",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87aa52d7_398dd590",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4f0cae2_195180df",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
         "patchSetId": 2
@@ -253,6 +421,54 @@
       "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703bbf46_c984049e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e43c83f3_f0dc7231",
+      "range": {
+        "startLine": 75,
+        "startChar": 61,
+        "endLine": 75,
+        "endChar": 64
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a194769_e21262f0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f0cae2_195180df",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -303,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "0ec38ef4_2604f5e5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "yep that\u0027s the plan. CommitAll \u0026 RefreshAll will be renamed to Commit() and Refresh(). \n\nChange it to private method as this *temporary* name doesn\u0027t matter too much.",
+      "parentUuid": "89c02edd_a10a9ccb",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a10af869_e7b3a4b5",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
         "patchSetId": 2
@@ -320,6 +560,24 @@
     },
     {
       "key": {
+        "uuid": "0754e087_ad1b5e5c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10af869_e7b3a4b5",
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b6f228d_86df003e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
         "patchSetId": 2
@@ -331,6 +589,30 @@
       "writtenOn": "2019-09-27T17:43:18Z",
       "side": 1,
       "message": "Er... you just created this path on the line above. How can this path be invalid?\n\nThis sounds like you\u0027re writing a unittest in prod code :P",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "728988ea_89d64bab",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "correct.. remove the validation.",
+      "parentUuid": "4b6f228d_86df003e",
       "range": {
         "startLine": 91,
         "startChar": 2,
@@ -366,6 +648,30 @@
     },
     {
       "key": {
+        "uuid": "162f63e7_6931ae55",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "rename to checked",
+      "parentUuid": "c3e0b3cf_5cab4a02",
+      "range": {
+        "startLine": 117,
+        "startChar": 25,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50b438d9_fb997b15",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
         "patchSetId": 2
@@ -386,6 +692,30 @@
       "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24007ebc_404e9889",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b438d9_fb997b15",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -412,6 +742,30 @@
     },
     {
       "key": {
+        "uuid": "d3c69544_00e132d8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff28ff45_c8314d47",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1989637f_70915049",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
         "patchSetId": 2
@@ -423,6 +777,30 @@
       "writtenOn": "2019-09-27T17:43:18Z",
       "side": 1,
       "message": "Same naming suggestion as above. Name this Refresh(), rename older function to LegacyRefresh()",
+      "range": {
+        "startLine": 218,
+        "startChar": 25,
+        "endLine": 218,
+        "endChar": 35
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf958043_acacc3ea",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "change it to private.",
+      "parentUuid": "1989637f_70915049",
       "range": {
         "startLine": 218,
         "startChar": 25,
@@ -458,6 +836,30 @@
     },
     {
       "key": {
+        "uuid": "d8886cf8_8b0dca5b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "we already have per-dut-file committed in repo. So the migration is basically\n1) manually update per-dut-file via script and commit.\n2) switch the config, to read from per-dut-file \u0026 write to per-dut-file.\n3) if sth\u0027s wrong, switch it back to read from one-file \u0026 write to one-file.\n\n2) to 3) may miss some labels but I\u0027m ok for it.",
+      "parentUuid": "cee73378_8d5a07ce",
+      "range": {
+        "startLine": 232,
+        "startChar": 28,
+        "endLine": 232,
+        "endChar": 50
+      },
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75d51841_71c506f4",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
         "patchSetId": 2
@@ -472,6 +874,24 @@
       "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8dadd24_8782a7e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T22:44:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d51841_71c506f4",
+      "revId": "7dcf9a534db657039b77e7162467ec67e80ddd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
