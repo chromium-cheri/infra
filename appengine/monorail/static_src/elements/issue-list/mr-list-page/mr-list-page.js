@@ -210,7 +210,7 @@ export class MrListPage extends connectStore(LitElement) {
             <mr-dropdown
               icon="more_vert"
               menuAlignment="left"
-              title="More actions..."
+              label="More actions..."
               .items=${this._moreActions}
             ></mr-dropdown>
           ` : ''}
