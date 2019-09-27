@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49759ef2_85b0f61f",
+        "filename": "go/src/infra/cros/cmd/dut_task/internal/cmd/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-09-27T16:53:55Z",
+      "side": 1,
+      "message": "Is this cmd designed to be used internally only or also for users? If it\u0027s latter, I doubt whether user know the build_type \u0026 release.",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 107
+      },
+      "revId": "0b58afe40ec037b75ad065a22ca22c2ff38db2e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
