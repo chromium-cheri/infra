@@ -185,6 +185,7 @@ func (c *cmdLaunch) Run(a subcommands.Application, args []string, env subcommand
 				"version": u.RecipeCIPDSource.Version,
 			}
 		}
+		u.RecipeProperties = make(map[string]interface{})
 		u.RecipeProperties["$recipe_engine/led"] = ledProperties
 		return nil
 	})
