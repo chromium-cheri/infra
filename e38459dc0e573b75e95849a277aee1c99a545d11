@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6610ead1_0227d2f7",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-09-28T17:12:43Z",
+      "side": 1,
+      "message": "this is probably going to break the majority of use cases of led; you need to do this ONLY if it\u0027s uninitialized",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 20
+      },
+      "revId": "e38459dc0e573b75e95849a277aee1c99a545d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
