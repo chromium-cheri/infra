@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2b375d7_b69f03b6",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-28T01:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd13b24d_2740dfe2",
+      "range": {
+        "startLine": 600,
+        "startChar": 14,
+        "endLine": 600,
+        "endChar": 20
+      },
+      "revId": "c999482df4df584085451e8944a19c09011ff545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89380f55_f825d2f7",
         "filename": "appengine/monorail/static_src/shared/gapi-loader.test.js",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "c999482df4df584085451e8944a19c09011ff545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdb3857_4f5661fc",
+        "filename": "appengine/monorail/static_src/shared/gapi-loader.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-09-28T01:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89380f55_f825d2f7",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 73
+      },
+      "revId": "c999482df4df584085451e8944a19c09011ff545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
