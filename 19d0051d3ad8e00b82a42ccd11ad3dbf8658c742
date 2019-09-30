@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4be89928_2cc47fd5",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-09-30T05:27:48Z",
+      "side": 1,
+      "message": "http.StatusNotAcceptable\nhttps://tools.ietf.org/html/rfc7231#section-6.5.6 ?\n\nor http.StatusUnsupportedMediaType\nhttps://tools.ietf.org/html/rfc7231#section-6.5.13 ?",
+      "revId": "19d0051d3ad8e00b82a42ccd11ad3dbf8658c742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
