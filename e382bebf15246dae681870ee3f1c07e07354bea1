@@ -53,6 +53,23 @@
     },
     {
       "key": {
+        "uuid": "ab7bb2c6_2ee14134",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "forgot to delete? no more paths arg",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bad176ce_eb4b83c8",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
         "patchSetId": 4
@@ -81,6 +98,223 @@
       "writtenOn": "2019-09-30T19:24:09Z",
       "side": 1,
       "message": "This is just\n\n return validateInvPathForDut(path) || additionalPaths[path]",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e78979_11cc6e75",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "Don\u0027t need to validate this?",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221c9ba3_45888498",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "I don\u0027t think checked is even necessary?  Just set changed to \"\" for everything and del(changed, k) if the file didn\u0027t change.\n\n--------------------------\n\nThis looks very odd in Go since the default value for missing keys is false already.  I think it\u0027s clearer if you invert it\n\nchecked -\u003e toDelete\nset all of them to true\nthen do del(toDelete, key) or toDelete[key] \u003d false when checking the files",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882f9b82_1fd2d341",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "what path?  make comment more explicit.",
+      "range": {
+        "startLine": 162,
+        "startChar": 27,
+        "endLine": 162,
+        "endChar": 31
+      },
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "407a99e5_ad5d52b9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "This should be at the top level so you aren\u0027t recompiling the regexp on every single function call, this is expensive.",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 39
+      },
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e40f27b_8cc5c418",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "This memory allocation is wasted because LoadLabFromString will ignore this and re-allocate a Lab{}",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3fd10c_0353a624",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "I don\u0027t see three DUTs here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "524d1bb8_2c801d39",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "These are still not chagned?",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7faafb8_2ee23b4c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "TEsting wrong commit method?",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 28
+      },
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e164a5e3_24c44561",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "You dropped this comment",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6257d34b_242bdd9d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "comment is missing info.  It should mention getting info for one DUT from one file.",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000ac299_417f7e92",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T22:36:45Z",
+      "side": 1,
+      "message": "You deleted the other tests from the original test, like get by hostname",
       "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
