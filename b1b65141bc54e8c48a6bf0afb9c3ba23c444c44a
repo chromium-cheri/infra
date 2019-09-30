@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5f67f1c_6ad29242",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-30T19:23:21Z",
+      "side": 1,
+      "message": "The fact that this is necessary suggests SchedulerTrafficSplitRequests has the wrong nesting. Really, it should have a single Config field, and a (potentially) repeated request-scoped field with the non-config parameters.",
+      "revId": "b1b65141bc54e8c48a6bf0afb9c3ba23c444c44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d4040cd_bd772e4c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-09-30T19:23:21Z",
+      "side": 1,
+      "message": "typo: multi_request",
+      "revId": "b1b65141bc54e8c48a6bf0afb9c3ba23c444c44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
