@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d492c29c_f64d4f84",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T19:24:09Z",
+      "side": 1,
+      "message": "Link to the bug or include more description for what this does/why it\u0027s here.",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79c3381_85489e5d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T19:24:09Z",
+      "side": 1,
+      "message": "Mention that this replaces the Lab field and why.",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98599692_8a490ced",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T19:24:09Z",
+      "side": 1,
+      "message": "You can factor out the WriteHeader, Write lines to a separate function.  This block of code is repeated a lot.\n\nfunc writeTarFile(tw *tar.Writer, path string, data []bytes) error",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad176ce_eb4b83c8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T19:24:09Z",
+      "side": 1,
+      "message": "What is this, debugging?",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a4e7c8_5a331064",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-09-30T19:24:09Z",
+      "side": 1,
+      "message": "This is just\n\n return validateInvPathForDut(path) || additionalPaths[path]",
+      "revId": "e382bebf15246dae681870ee3f1c07e07354bea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
