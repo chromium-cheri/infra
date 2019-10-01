@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c878f1b9_01eecbf4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/autotest-execute.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-01T19:48:38Z",
+      "side": 1,
+      "message": "consider:\n\nswitch len(requests) {\n case 0:\n   // return error zero requests\n case 1:\n   // pass\n default:\n   // return error toomany\n}",
+      "revId": "1a79f983b726c485791f4f13ffe457d0a61519a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2208ca14_36c5a54b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common-execute.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-01T19:48:38Z",
+      "side": 1,
+      "message": "suggest also adding the flag in this CL, since you\u0027re already adding the struct parameter above",
+      "revId": "1a79f983b726c485791f4f13ffe457d0a61519a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
