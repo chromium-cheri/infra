@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4343d32f_69717701",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/autotest-execute.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-01T20:36:20Z",
+      "side": 1,
+      "message": "Nack. I don\u0027t like fallthrough clause followed by non-trivial default.",
+      "parentUuid": "c878f1b9_01eecbf4",
+      "revId": "1a79f983b726c485791f4f13ffe457d0a61519a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2208ca14_36c5a54b",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common-execute.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "1a79f983b726c485791f4f13ffe457d0a61519a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8e069d_eb719446",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common-execute.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-01T20:36:20Z",
+      "side": 1,
+      "message": "Thanks. That was definitely the intention.",
+      "parentUuid": "2208ca14_36c5a54b",
+      "revId": "1a79f983b726c485791f4f13ffe457d0a61519a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
