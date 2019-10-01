@@ -102,7 +102,7 @@ func (c *commonExecuteRun) writeResponseWithError(resps []*steps.ExecuteResponse
 		)
 	}
 	if len(resps) > 1 {
-		panic(fmt.Sprintf("multiple responses without -multi_request: %s", resps))
+		panic(fmt.Sprintf("multiple responses without -mult_request: %s", resps))
 	}
 	return writeResponseWithError(c.outputPath, resps[0], err)
 }
