@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "714bb7e6_0fe50af3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-01T04:28:29Z",
+      "side": 1,
+      "message": "NIT: case doesn\u0027t match `commitAll`.",
+      "revId": "da73df98c488b449463dfd06db7a2c42dd6213a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
