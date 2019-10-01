@@ -16,6 +16,24 @@
       "revId": "99f05c8112685cb7178212bde9f749cb8afc39e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2acfc726_810d6ea0",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common-execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-01T20:38:16Z",
+      "side": 1,
+      "message": "Done, that was some weird rebase error stemming from the fact that I hadn\u0027t uploaded a new patch set yet.",
+      "parentUuid": "ae818555_47dfbdc4",
+      "revId": "99f05c8112685cb7178212bde9f749cb8afc39e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
