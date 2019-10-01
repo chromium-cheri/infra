@@ -124,22 +124,23 @@ class SomBugQueue extends Polymer.Element {
   }
 
   _computeBugsByPriority(bugs) {
-    // update last updated time as relative time
-    for(var i = 0; i < bugs.length; i++) {
+    // Update last updated time as relative time
+    for (let i = 0; i < bugs.length; i++) {
       if (bugs[i].updated) {
         bugs[i].updated = moment.tz(bugs[i].updated, 'Atlantic/Reykjavik').fromNow();
       }
     }
-    let buckets = bugs.reduce((function(obj, b) {
-                                let p = this._computePriority(b);
-                                if (!(p in obj)) {
-                                  obj[p] = [b];
-                                } else {
-                                  obj[p].push(b);
-                                }
-                                return obj;
-                              }).bind(this),
-                              {});
+    // Order bugs by priority and place in respective buckets.
+    const buckets = bugs.reduce((function(_bugsByBuckets, _bug) {
+      const _priority = this._computePriority(_bug);
+      if (_priority in _bugsByBuckets) {
+        obj[_priority].push(_bug);
+      } else {
+        obj[_priority] = [_bug];
+      }
+      return _bugsByBuckets;
+    }).bind(this),
+    {});
 
     // Flatten the buckets into an array for use in dom-repeat.
     let result = Object.keys(buckets).sort().map(function(key) {
@@ -151,9 +152,10 @@ class SomBugQueue extends Polymer.Element {
   _computeHideBugQueue(bugQueueLabel) {
     // No loading or empty message is shown unless a bug queue exists.
     return !bugQueueLabel || bugQueueLabel === '' ||
-           bugQueueLabel === 'Performance-Sheriff-BotHealth';
+      bugQueueLabel === 'Performance-Sheriff-BotHealth';
   }
 
+  // Returns bug priority as an integer or [UNSET_PRIORITY].
   _computePriority(bug) {
     if (!bug || !bug.labels) {
       return this.UNSET_PRIORITY;
