@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7653256e_a247d26d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-01T14:55:44Z",
+      "side": 1,
+      "message": "Yes, the config is repeated in all the steps.\n\n- The steps\u0027 inputs can be updated to pull out the common config later, once all the steps have uniformly moved to using repeated requests all the time (i.e., one functional migration at a time).\n- I need to think more about what the repeated Requests in the API should look like, since I don\u0027t want repeated changes to the clients.",
+      "parentUuid": "c5f67f1c_6ad29242",
+      "revId": "b1b65141bc54e8c48a6bf0afb9c3ba23c444c44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d4040cd_bd772e4c",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "b1b65141bc54e8c48a6bf0afb9c3ba23c444c44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40853e81_f90df7b6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-01T14:55:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d4040cd_bd772e4c",
+      "revId": "b1b65141bc54e8c48a6bf0afb9c3ba23c444c44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
