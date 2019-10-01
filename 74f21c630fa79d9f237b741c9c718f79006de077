@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35a5fe05_470cef32",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-01T20:02:59Z",
+      "side": 1,
+      "message": "I think this introduces a race between LaunchAndWait and Response.\n\nElaborated below.",
+      "revId": "74f21c630fa79d9f237b741c9c718f79006de077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb4c9ac_8b9aff1e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-01T20:02:59Z",
+      "side": 1,
+      "message": "If we successfully launch a retry there, then testRun.Completed() will go from true to false.\n\nThat means that Runner.Complete could intermittently be true.\n\nIf we are willing to abandon concurrency safety of Runner\u0027s methods, then that\u0027s probably fine. But I\u0027m also concerned that there could be some corner case in which we end up with Runner having the wrong Complete value. What happens if we attempt to launch a retry, but LaunchAttempt reutnrs an error? What value of Completed() do we expect, and what do we get?",
+      "revId": "74f21c630fa79d9f237b741c9c718f79006de077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
