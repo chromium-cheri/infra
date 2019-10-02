@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ee321da_7b1e1739",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-02T06:03:22Z",
+      "side": 1,
+      "message": "Are these fields used elsewhere? If not, can we just populate them with the build number?",
+      "range": {
+        "startLine": 221,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 13
+      },
+      "revId": "40c94af76a6ec586763da347d4dad4c9e53addfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2147e598_6fe6df79",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-02T06:03:22Z",
+      "side": 1,
+      "message": "Nit: I\u0027d probably rename this to FirstFailureBuildNumber (and the other one to LatestFailureBuildNumber), it reads slightly better.",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 24
+      },
+      "revId": "40c94af76a6ec586763da347d4dad4c9e53addfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
