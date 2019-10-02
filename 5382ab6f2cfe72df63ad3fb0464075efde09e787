@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b694c8c_2db05dbd",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-10-02T17:22:15Z",
+      "side": 1,
+      "message": "This is written to stdout if -json-output\u003d- is used.",
+      "parentUuid": "f9a10ccd_a160509c",
+      "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c67c0d34_48eda286",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
         "patchSetId": 1
@@ -59,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "0963f2fb_4d246a64",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-10-02T17:22:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85fbd95a_ca3b11d3",
+      "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83fe9273_29ae0406",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
         "patchSetId": 1
@@ -73,6 +109,24 @@
       "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4041842_c6082b07",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-10-02T17:22:15Z",
+      "side": 1,
+      "message": "If the build failed, \u0027img\u0027 is nil and this code won\u0027t be hit.",
+      "parentUuid": "83fe9273_29ae0406",
+      "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
