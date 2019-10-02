@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b176788_05dfacb2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-10-02T17:32:14Z",
+      "side": 1,
+      "message": "note about the utility of build numbers aside, this record won\u0027t contain anything unless the views in ../../bigquery/ update to include this information.  The analyzer will likely fail if it tries to execute this as-is.",
+      "revId": "40c94af76a6ec586763da347d4dad4c9e53addfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ee321da_7b1e1739",
         "filename": "go/src/infra/monitoring/messages/alerts.go",
         "patchSetId": 4
@@ -37,6 +54,30 @@
       "side": 1,
       "message": "Not sure if they are used somewhere else, but I think we can have a future usage for the build IDs (maybe link directly to the build or query the build info based on buildID?), that\u0027s why I choose not to remove them.",
       "parentUuid": "0ee321da_7b1e1739",
+      "range": {
+        "startLine": 221,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 13
+      },
+      "revId": "40c94af76a6ec586763da347d4dad4c9e53addfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f73fb0c_41fea306",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-10-02T17:32:14Z",
+      "side": 1,
+      "message": "Thanks for fixing this comment, I believe you have it correct. \n\nNote about build numbers vs build IDs, in case it isn\u0027t clear:\n\nNot all LUCI builds have build numbers. The concept of a Build Number (a monotonically increasing int, scoped to builder) is a vestige of buildbot, and is not native to buildbucket. \n\nIn buildbot days, SoM used build numbers for ordering builds (to identify ranges etc). Build *bucket* abandoned that concept and introduced its own build IDs, which are monotonically *decreasing* ints (nodir@ can explain why the direction change).\n\nIn addition to sorting in the opposite direction from build numbers, build IDs can have arbitrarily large gaps. This makes calculations like \"how many builds in a row have failed\" difficult to calculate based only on build IDs. So they\u0027re fine for sorting, but not so great for estimating the number of elapsed builds.",
+      "parentUuid": "5623eb29_022388a8",
       "range": {
         "startLine": 221,
         "startChar": 1,
