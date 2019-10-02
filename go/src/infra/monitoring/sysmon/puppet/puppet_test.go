@@ -93,6 +93,8 @@ func TestMetrics(t *testing.T) {
 			So(events.Get(c, "success"), ShouldEqual, 2)
 			So(events.Get(c, "total"), ShouldEqual, 0)
 
+			So(failure.Get(c, "failure"), ShouldBeTrue)
+
 			So(resources.Get(c, "changed"), ShouldEqual, 1)
 			So(resources.Get(c, "failed"), ShouldEqual, 2)
 			So(resources.Get(c, "failed_to_restart"), ShouldEqual, 3)
