@@ -199,11 +199,17 @@ class ToBuildProtosTests(testing.AppengineTestCase):
 
   def test_infra(self):
     bundle = test_util.build_bundle(
-        infra=dict(swarming=dict(hostname='swarming.example.com'))
+        infra=dict(swarming=dict(hostname='different.example.com'))
     )
     bundle.put()
     actual = self.to_proto(bundle.build, load_infra=True)
-    self.assertEqual(actual.infra.swarming.hostname, 'swarming.example.com')
+    self.assertEqual(actual.infra.swarming.hostname, 'different.example.com')
+
+  def test_infra_is_none_smoke(self):
+    bundle = test_util.build_bundle()
+    bundle.infra.infra = None
+    bundle.put()
+    actual = self.to_proto(bundle.build, load_infra=True)
 
   def test_load_bundle_with_build_id(self):
     bundle = test_util.build_bundle(id=1)

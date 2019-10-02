@@ -618,7 +618,7 @@ class BuildBundle(BuildBundleBase):
     if load_tags:
       self.build.tags_to_protos(dest.tags)
 
-    if self.infra:
+    if self.infra and self.infra.infra:
       dest.infra.ParseFromString(self.infra.infra)
 
     if self.steps:
