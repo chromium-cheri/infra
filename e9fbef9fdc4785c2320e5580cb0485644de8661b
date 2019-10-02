@@ -16,6 +16,402 @@
       "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18129b29_2097268a",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "Hmm, why is this directory in .gitignore?",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 11
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4857a791_7ad9ec46",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Are the extra quotes around this error needed? (Otherwise, I think the wording here is great!)",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c07cb3_1661d44a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: \"a file\"; ditto below",
+      "range": {
+        "startLine": 126,
+        "startChar": 48,
+        "endLine": 126,
+        "endChar": 52
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c3f120_595da6c1",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "This is such a nice feature of Go \u003d)",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 4
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82604b65_eae81c51",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Add a brief docstring for this function",
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d9db64_1022403c",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: I\u0027d name this either \"diffs\" or \"files\"; I think the \"d\" in \"dFiles\" is probably not providing enough semantic content to be worthwhile. (Though, as always, I\u0027ll add the caveat that I\u0027m still not super comfortable with the idiomatic Go style for variable names, so perhaps a different person would disagree with this suggestion.)",
+      "range": {
+        "startLine": 198,
+        "startChar": 1,
+        "endLine": 198,
+        "endChar": 7
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b49579b_d306adf9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Hmm, is there not a more succinct way to tell Go to default-initialize the fields of a struct? (Genuine question; I\u0027m not familiar enough with Go to be sure either way. But, it does seem surprisingly verbose, especially for a language that goes out of its way to be terse in other respects.)",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 35
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0578ff_d4ac8b7b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Can we define these variables closer to where they are used? For currComments, I would just name that variable \"comments\", and define two separate variables with that name, one for each call to the sub-functions",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 41
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78487f36_cdefec6e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: I think we can omit this if-stmt. Without it, if the file has no changed lines, we\u0027d just be passing an empty array as the list of lines, which I think works fine, right?\n\n(In general, it\u0027s nice to avoid if stmts that are equivalent to no-op loops over empty arrays, because it leads to slightly simpler and less-indented code, which tends to be a bit easier to read)",
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573f0512_c31e933e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: When can currComments be nil? It seems like we could structure the code so that it would return an empty array instead, and always be able to safely call append, without the need for an if-stmt?",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 17
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75f77c20_ad9a909a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: This actually tracks either added or removed, depending on the mode, right?",
+      "range": {
+        "startLine": 285,
+        "startChar": 49,
+        "endLine": 285,
+        "endChar": 54
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7210ccc4_1b2b8134",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Perhaps name this \"histogram\" or \"changedHistogram\"? IIUC, it could be either a new or an existing histogram, depending on the mode.",
+      "range": {
+        "startLine": 308,
+        "startChar": 4,
+        "endLine": 308,
+        "endChar": 16
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67625734_805fd55a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Does Go actually require you to explicitly declare that the return value is ignored like this? Seems a bit surprising... (but, again, I\u0027m far from expert in Go)",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 8
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4736f3_689953cf",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "Should this be a fatal failure? If not, it seems like we\u0027d want to handle the error somewhere, right? Right now it looks like this could cause weird behavior in the analyzer, if we fail to deserialize a histogram but then try to use the result as though it were successfully deserialized",
+      "range": {
+        "startLine": 354,
+        "startChar": 6,
+        "endLine": 354,
+        "endChar": 12
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f029d98_228ad46a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure, but I think we probably don\u0027t want any log stmts from running tests, so that a successful test run doesn\u0027t have any distracting output",
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03e629b_3f29b77a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: On line 240, this same concept is named \"fullPath\", which I think is a bit clearer. Let\u0027s use that name consistently within this file",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 11
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942112ee_374934bc",
+        "filename": "go/src/infra/tricium/functions/metrics/test/src/expiry/good_date.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Revert?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 23
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecbd078c_1727e780",
+        "filename": "go/src/infra/tricium/functions/metrics/test/src/expiry/milestone/good_milestone.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-02T00:09:15Z",
+      "side": 1,
+      "message": "nit: Revert?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 23
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
