@@ -619,6 +619,9 @@ class BuildBundle(BuildBundleBase):
       self.build.tags_to_protos(dest.tags)
 
     if self.infra:
+      import logging
+      logging.warn('%s | %s %s', self.infra, type(self.infra.infra),
+                   self.infra.infra)
       dest.infra.ParseFromString(self.infra.infra)
 
     if self.steps:
