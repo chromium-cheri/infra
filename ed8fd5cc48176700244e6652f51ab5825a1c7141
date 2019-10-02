@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99114b70_4e96fa16",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-02T05:42:18Z",
+      "side": 1,
+      "message": "Was this intentionally left in, or is it temporary debugging that should be removed?",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 25
+      },
+      "revId": "ed8fd5cc48176700244e6652f51ab5825a1c7141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
