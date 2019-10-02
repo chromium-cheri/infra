@@ -255,6 +255,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   _commentForBug(alerts) {
     return alerts.reduce((comment, alert) => {
+      console.log(alert);
       let result = alert.title + '\n\n';
       if (alert.extension) {
         if (alert.extension.builders &&
