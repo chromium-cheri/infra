@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f9a10ccd_a160509c",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-02T16:41:50Z",
+      "side": 1,
+      "message": "I like writing dense json when written to a file and indented json when written to stdout.",
+      "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c67c0d34_48eda286",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
         "patchSetId": 1
@@ -22,6 +39,40 @@
       "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85fbd95a_ca3b11d3",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-02T16:41:50Z",
+      "side": 1,
+      "message": "Frankly I\u0027d just use r.Image at the 3 places but it\u0027s not a big deal.",
+      "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fe9273_29ae0406",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-02T16:41:50Z",
+      "side": 1,
+      "message": "But isn\u0027t the URL invalid if the build failed?",
+      "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
