@@ -377,6 +377,25 @@ export class MrIssueList extends connectStore(LitElement) {
     `;
   }
 
+  _renderReferencedIssues(issues) {
+    const values = issues.map((x, i, arr) => {
+      if (this._refs.has(x.projectName + ':' + x.localId)) {
+        return html`<mr-issue-link
+                      .projectName=${this.projectName}
+                      .issue=${this._refs.get(x.projectName + ':' + x.localId)}
+                      short></mr-issue-link>
+                      ${i<arr.length-1?', ':''}`;
+      } else {
+        return html`<mr-issue-link
+                      .projectName=${this.projectName}
+                      .issue=${x}
+                      short></mr-issue-link>
+                      ${i<arr.length-1?', ':''}`;
+      }
+    });
+    return html`${values}`;
+  }
+
   _renderCell(column, issue) {
     // Fields that need to render more than strings happen first.
     switch (column.toLowerCase()) {
@@ -399,6 +418,10 @@ export class MrIssueList extends connectStore(LitElement) {
             >${label}</a>
           `)}
         `;
+      case 'blockedon':
+        return this._renderReferencedIssues(issue.blockedOnIssueRefs || []);
+      case 'blocking':
+        return this._renderReferencedIssues(issue.blockingIssueRefs || []);
     }
     const values = stringValuesForIssueField(issue, column, this.projectName,
         this._fieldDefMap, this._labelPrefixSet);
@@ -471,6 +494,7 @@ export class MrIssueList extends connectStore(LitElement) {
        * List of unique phase names for all phases in issues.
        */
       _phaseNames: {type: Array},
+      _refs: {type: Object},
     };
   };
 
@@ -506,6 +530,8 @@ export class MrIssueList extends connectStore(LitElement) {
 
     // Expose page.js for stubbing.
     this._page = page;
+
+    this._refs = new Map();
   };
 
   stateChanged(state) {
@@ -543,6 +569,34 @@ export class MrIssueList extends connectStore(LitElement) {
       this._hiddenGroups = new Set();
 
       this._lastSelectedCheckbox = -1;
+      let refsToFetch = new Set();
+      for (const issue of this.issues) {
+        for (const blockedOnIssue of (issue.blockedOnIssueRefs || [])) {
+          refsToFetch.add(blockedOnIssue);
+        }
+        for (const blockingIssue of (issue.blockingIssueRefs || [])) {
+          refsToFetch.add(blockingIssue);
+        }
+        if (issue.mergedIntoIssueRef &&
+            !issue.mergedIntoIssueRef.extIdentifier) {
+          refsToFetch.add(issue.mergedIntoIssueRef);
+        }
+      }
+      refsToFetch = [...refsToFetch];
+      prpcClient.call('monorail.Issues', 'ListReferencedIssues', {
+        issueRefs: refsToFetch,
+      }).then((x) => {
+        this._refs = new Map();
+        for (const issue of x.openRefs) {
+          // TODO(eyalsoha): Why isn't ListReferencedIssues giving me this?
+          issue.statusRef.meansOpen = true;
+          this._refs.set(issue.projectName + ':' + issue.localId, issue);
+        }
+        for (const issue of x.closedRefs) {
+          issue.statusRef.meansOpen = false;
+          this._refs.set(issue.projectName + ':' + issue.localId, issue);
+        }
+      });
     }
 
     const valuesByColumnArgs = ['issues', 'columns', 'projectName',
