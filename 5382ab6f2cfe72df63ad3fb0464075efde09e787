@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8a6c8526_3ae1a354",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-02T17:23:46Z",
+      "side": 1,
+      "message": "It\u0027d be nice if the output wasn\u0027t indented when written to disk.",
+      "parentUuid": "7b694c8c_2db05dbd",
+      "revId": "5382ab6f2cfe72df63ad3fb0464075efde09e787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c67c0d34_48eda286",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
         "patchSetId": 1
