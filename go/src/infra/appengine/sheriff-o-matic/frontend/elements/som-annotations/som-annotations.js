@@ -259,12 +259,15 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       if (alert.extension) {
         if (alert.extension.builders &&
             alert.extension.builders.length > 0) {
-          result += 'Builders failed on: ';
+          var failuresInfo = [];
           for (let i in alert.extension.builders) {
-            result += '\n- ' + alert.extension.builders[i].name + ': \n  ' +
-                      alert.extension.builders[i].url;
+            var s = 'Builder: ' + alert.extension.builders[i].name;
+            s += '\n'  + alert.extension.builders[i].url;
+            s += '\n' + 'First failing build:';
+            s += '\n' + alert.extension.builders[i].first_failure_url;
+            failuresInfo.push(s);
           }
-          result += '\n\n';
+          result += 'List failed builders: \n\n' + failuresInfo.join('\n--------------------\n') + '\n\n';
         }
         if (alert.extension.reasons &&
             alert.extension.reasons.length > 0) {

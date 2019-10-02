@@ -79,6 +79,17 @@ func TestGenerateBuilderURL(t *testing.T) {
 	})
 }
 
+func TestGenerateBuildURL(t *testing.T) {
+	Convey("Test build url", t, func() {
+		project := "chromium"
+		bucket := "ci"
+		builderName := "Win"
+		buildNumber := int64(12345)
+		url := generateBuildURL(project, bucket, builderName, buildNumber)
+		So(url, ShouldEqual, "https://ci.chromium.org/p/chromium/builders/ci/Win/12345")
+	})
+}
+
 func TestProcessBQResults(t *testing.T) {
 	ctx := context.Background()
 	ctx = gologger.StdConfig.Use(ctx)
