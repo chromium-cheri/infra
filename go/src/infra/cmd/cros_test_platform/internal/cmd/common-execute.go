@@ -15,23 +15,27 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cmd/cros_test_platform/internal/execution"
 	"infra/cmd/cros_test_platform/internal/execution/isolate"
+	"infra/cmd/cros_test_platform/internal/site"
 	"infra/libs/skylab/common/errctx"
 	"infra/libs/skylab/swarming"
 )
 
 type commonExecuteRun struct {
 	subcommands.CommandRunBase
+	authFlags    authcli.Flags
 	inputPath    string
 	outputPath   string
 	multiRequest bool
 }
 
 func (c *commonExecuteRun) addFlags() {
+	c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 	c.Flags.StringVar(&c.inputPath, "input_json", "", "Path to JSON ExecuteRequest to read.")
 	c.Flags.StringVar(&c.outputPath, "output_json", "", "Path to JSON ExecuteResponse to write.")
 	c.Flags.BoolVar(&c.multiRequest, "multi_request", false, "If true, handle multiple requests at once (transitional flag: crbug.com/1008135).")
@@ -115,6 +119,19 @@ func (c *commonExecuteRun) handleRequest(ctx context.Context, maximumDuration ti
 	return runner.Response(t), err
 }
 
+func (c *commonExecuteRun) swarmingClient(ctx context.Context, cfg *config.Config_Swarming) (*swarming.Client, error) {
+	logging.Debugf(ctx, "Creating swarming client from config %v", cfg)
+	hClient, err := newAuthenticatedHTTPClient(ctx, &c.authFlags)
+	if err != nil {
+		return nil, err
+	}
+	client, err := swarming.New(ctx, hClient, cfg.Server)
+	if err != nil {
+		return nil, err
+	}
+	return client, nil
+}
+
 func httpClient(ctx context.Context, authJSONPath string) (*http.Client, error) {
 	// TODO(akeshet): Specify ClientID and ClientSecret fields.
 	options := auth.Options{
@@ -127,19 +144,4 @@ func httpClient(ctx context.Context, authJSONPath string) (*http.Client, error) 
 		return nil, errors.Annotate(err, "create http client").Err()
 	}
 	return h, nil
-}
-
-func swarmingClient(ctx context.Context, c *config.Config_Swarming) (*swarming.Client, error) {
-	logging.Debugf(ctx, "Creating swarming client from config %v", c)
-	hClient, err := httpClient(ctx, c.AuthJsonPath)
-	if err != nil {
-		return nil, err
-	}
-
-	client, err := swarming.New(ctx, hClient, c.Server)
-	if err != nil {
-		return nil, err
-	}
-
-	return client, nil
 }

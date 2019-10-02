@@ -74,7 +74,7 @@ func (c *skylabExecuteRun) innerRun(a subcommands.Application, args []string, en
 
 	request := requests[0]
 	cfg := request.Config
-	client, err := swarmingClient(ctx, cfg.SkylabSwarming)
+	client, err := c.swarmingClient(ctx, cfg.SkylabSwarming)
 	if err != nil {
 		return err
 	}
