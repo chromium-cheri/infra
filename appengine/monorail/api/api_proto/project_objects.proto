@@ -118,6 +118,10 @@ message PresentationConfig {
 // Next available tag: 2
 message TemplateDef {
   string template_name = 1;
+  string content = 2;
+  string summary = 3;
+  bool summary_edit_required = 4;
+  UserRef owner = 5;
   // TODO(jojwang): Add approvals and phases.
   // TODO(jojwang): Add other fields.
 }

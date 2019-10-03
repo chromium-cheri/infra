@@ -1662,6 +1662,8 @@ class ConverterFunctionsTest(unittest.TestCase):
         (1234, settings.max_artifact_search_results_per_page),
         converters.IngestPagination(pagination))
 
+  # TODO(jojwang): add testConvertStatusRef
+
   def testConvertStatusDef(self):
     """We can convert a status definition to protoc."""
     status_def = tracker_pb2.StatusDef(status='Started')
@@ -1916,17 +1918,39 @@ class ConverterFunctionsTest(unittest.TestCase):
         self.project, self.config, self.users_by_id, labels_by_id)
     self.assertEqual(3, len(actual.field_defs))
 
-  def testConvertTemplates_Normal(self):
+  def testConvertProjectTemplateDefs_Normal(self):
     """We can convert protoc TemplateDefs."""
+    self.config.component_defs = [
+        tracker_pb2.ComponentDef(component_id=1, path="dude"),
+        tracker_pb2.ComponentDef(component_id=2, path="earwax"),
+    ]
+    status_def_1 = tracker_pb2.StatusDef(status='New', means_open=True)
+    status_def_2 = tracker_pb2.StatusDef(status='Old', means_open=False)
+    self.config.well_known_statuses.extend([status_def_1, status_def_2])
+    self.services.user.TestAddUser('admin1@example.com', 222)
+    self.services.user.TestAddUser('admin2@example.com', 333)
+    self.services.user.TestAddUser('approver1@example.com', 444)
+    self.services.user.TestAddUser('approver2@example.com', 555)
+    self.services.user.TestAddUser('approver3@example.com', 666)
+    field_values = []
+    phases = []
+    approval_values = []
     templates = [
-        tracker_pb2.TemplateDef(name='Chicken'),
+        tracker_pb2.TemplateDef(
+            name='Chicken', content='description', summary='summary',
+            summary_must_be_edited=True, owner_id=111, status='New',
+            labels=['label-1', 'label-2', 'chicken'], members_only=True,
+            owner_defaults_to_member=True, admin_ids=[222, 333],
+            field_values=field_values, component_ids=[1, 2],
+            component_required=True, phases=phases,
+            approval_values=approval_values),
         tracker_pb2.TemplateDef(name='Kale')]
     actual = converters.ConvertTemplates(templates)
     expected = [project_objects_pb2.TemplateDef(template_name='Chicken'),
                 project_objects_pb2.TemplateDef(template_name='Kale')]
     self.assertEqual(actual, expected)
 
-  def testConvertTemplates_Empty(self):
+  def testConvertTemplateDefs_NoEmpty(self):
     """We can convert an empty list of protoc TemplateDefs."""
     actual = converters.ConvertTemplates([])
     self.assertEqual(actual, [])
