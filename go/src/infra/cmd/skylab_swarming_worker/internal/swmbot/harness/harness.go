@@ -207,7 +207,11 @@ func (u labelUpdater) update(dutID string, old *inventory.SchedulableLabels, new
 	}
 	resp, err := client.UpdateDutLabels(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "update inventory labels").Err()
+		// TODO(gregorynisbet): still return successfully even if
+		// updating the labels failed
+		log.Printf("update inventory labels failed, continuing anyway")
+		log.Printf("inventory failure %v\n", err)
+		return nil
 	}
 	if url := resp.GetUrl(); url != "" {
 		log.Printf("Updated DUT labels at %s", url)
