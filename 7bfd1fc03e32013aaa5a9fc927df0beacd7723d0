@@ -1,0 +1,116 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "021db573_6f22e11c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-03T07:18:05Z",
+      "side": 1,
+      "message": "\u003e \u0027failuresInfo\u0027 is never reassigned. Use \u0027const\u0027 instead.\n\u003e To disable, add: // eslint-disable-line prefer-const\n\nPlease Fix",
+      "parentUuid": "46d71d6d_bedbff33",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 275,
+        "endChar": 26
+      },
+      "revId": "7bfd1fc03e32013aaa5a9fc927df0beacd7723d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e39021_9b8d2806",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-03T07:18:05Z",
+      "side": 1,
+      "message": "While you\u0027re here, might as well change this to:\n\nfor (const builder of alert.extension.builders) {\n  failuresInfo.push(this._builderFailureInfo(builder));\n}\n\nSee https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "range": {
+        "startLine": 276,
+        "startChar": 15,
+        "endLine": 276,
+        "endChar": 48
+      },
+      "revId": "7bfd1fc03e32013aaa5a9fc927df0beacd7723d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a1141a_a10a6976",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-03T07:18:05Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 16 spaces but found 14.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "c7744159_a9e4237b",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 14
+      },
+      "revId": "7bfd1fc03e32013aaa5a9fc927df0beacd7723d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d17ebfd_164c4280",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-03T07:18:05Z",
+      "side": 1,
+      "message": "nit: \"List of failed builders\"",
+      "range": {
+        "startLine": 280,
+        "startChar": 21,
+        "endLine": 280,
+        "endChar": 32
+      },
+      "revId": "7bfd1fc03e32013aaa5a9fc927df0beacd7723d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b95451_07dc18c1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-03T07:18:05Z",
+      "side": 1,
+      "message": "\u003e This line has a length of 88. Maximum allowed is 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "b3d511e8_2cc31201",
+      "revId": "7bfd1fc03e32013aaa5a9fc927df0beacd7723d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
