@@ -59,6 +59,8 @@ type AccountConfig struct {
 	// If DisableFreeTasks is true, then jobs for this account will not start
 	// running if they would be run at FreeBucket priority.
 	DisableFreeTasks bool
+	// Description to track the account.
+	AccountDescription string
 }
 
 // BestPriorityFor determines the highest available priority for a quota
