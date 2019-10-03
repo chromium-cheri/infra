@@ -73,6 +73,14 @@ func updateDeviceConfigCronHandler(c *router.Context) (err error) {
 		updateDeviceConfigCronHandlerTick.Add(c.Context, 1, err == nil)
 	}()
 	inv := createInventoryServer(c)
+
+	cfg := config.Get(c.Context)
+
+	if cfg.RpcControl != nil && cfg.RpcControl.GetDisablePushBotsForAdminTasks() {
+		logging.Infof(c.Context, "UpdateDeviceConfig is disabled via config.")
+		return nil
+	}
+
 	if _, err := inv.UpdateDeviceConfig(c.Context, &fleet.UpdateDeviceConfigRequest{}); err != nil {
 		logging.Errorf(c.Context, "fail to update device config: %s", err.Error())
 		return err
