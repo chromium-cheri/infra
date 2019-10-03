@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00c74513_c0f18afe",
+        "filename": "infra/services/bugdroid/bugdroid.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-10-03T00:43:46Z",
+      "side": 1,
+      "message": "This is no longer just project_bugs, maybe we rename it\n\nproject_issue_data ?",
+      "revId": "261defcf4bcb99d9e5b717bb5a31e92226544326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae56979_8f284854",
+        "filename": "infra/services/bugdroid/log_parser.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-10-03T00:43:46Z",
+      "side": 1,
+      "message": "Can you update this documentation to reference \"Fixed:\" as well.",
+      "revId": "261defcf4bcb99d9e5b717bb5a31e92226544326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647fd76c_a4e6863f",
+        "filename": "infra/services/bugdroid/log_parser.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-10-03T00:43:46Z",
+      "side": 1,
+      "message": "I presume Fixed:project:n will also work since this is fitting into the existing bug system.",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "261defcf4bcb99d9e5b717bb5a31e92226544326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359e275f_111b48fe",
+        "filename": "infra/services/bugdroid/log_parser.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-10-03T00:43:46Z",
+      "side": 1,
+      "message": "I think it\u0027s worth commenting that \n\nbug_dict is all issues mentioned on BUG and FIXED lines\nfixed_dict is only issues mentioned in FIXED lines\n\nbecause from naming alone I might guess they are associated with the log lines without reading closely. Honestly better naming also might be a good/better solution.\n\nall_issues_dict \nfixed_dict \n\n?",
+      "revId": "261defcf4bcb99d9e5b717bb5a31e92226544326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
