@@ -130,14 +130,16 @@ type annotationRemove struct {
 // number.
 func validBug(bug string) (string, error) {
 	urlBug := bug
-	if !strings.HasPrefix(bug, "https://") {
+	if !strings.HasPrefix(bug, "http") {
 		urlBug = "https://" + urlBug
 	}
 
 	parsed, err := url.Parse(urlBug)
 	if err == nil {
 		// Example: bugs.chromium.org?id=123
-		if strings.Contains(parsed.Host, "bugs.chromium.org") {
+		// Example: bugs.fuchsia.dev/p/fuchsia/issues/detail?id=37615
+		if strings.Contains(parsed.Host, "bugs.chromium.org") ||
+			strings.Contains(parsed.Host, "bugs.fuchsia.dev") {
 			params, err := url.ParseQuery(parsed.RawQuery)
 			if err == nil {
 				if id, ok := params["id"]; ok {
@@ -145,8 +147,10 @@ func validBug(bug string) (string, error) {
 				}
 			}
 		}
-		// Example: crbug.com/123
-		if strings.Contains(parsed.Host, "crbug.com") {
+		// Example: crbug.com/123,
+		// Example: fxb/37615
+		if strings.Contains(parsed.Host, "crbug.com") ||
+			strings.Contains(parsed.Host, "fxb") {
 			bug = strings.Replace(parsed.Path, "/", "", -1)
 		}
 	}

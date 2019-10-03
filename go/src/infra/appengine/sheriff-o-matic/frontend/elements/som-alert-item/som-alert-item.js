@@ -230,7 +230,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
     this.fire('remove-bug', {
       bug: String(bug.id),
       summary: bug.summary,
-      url: 'https://crbug.com/' + bug.id,
+      url: 'https://crbug.com/' + bug.projectId + '/' + bug.id,
     });
   }
 

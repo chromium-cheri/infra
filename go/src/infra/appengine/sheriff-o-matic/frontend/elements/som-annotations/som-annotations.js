@@ -163,7 +163,6 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     this.sendAnnotation(alert.key, detail.type, detail.change)
         .then((response) => {})
         .catch((error) => {
-          let old = this.annotationError;
           this.annotationError.message = error;
           this.notifyPath('annotationError.message');
         });
@@ -240,17 +239,19 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     let promises = this._fileBugModel.map((alert) => {
       return this.sendAnnotation(alert.key, 'add', data);
     })
-    Promise.all(promises).then(
-        (response) => {
-    this.$.fileBug.showBugFiledDialog();
+    return Promise.all(promises).then(
+      (response) => {
+        this.$.fileBug.showBugFiledDialog();
 
-          if (this._fileBugCallback) {
-            this._fileBugCallback();
-          }
-        }, (error) => {
-          this.$.fileBug.fileBugErrorMessage = error;
-        });
-    return response;
+        if (this._fileBugCallback) {
+          this._fileBugCallback();
+        }
+        return response;
+      },
+      (error) => {
+        this.$.fileBug.fileBugErrorMessage = error;
+        return error;
+      });
   }
 
   _commentForBug(alerts) {
@@ -321,7 +322,9 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       return this.sendAnnotation(alert.key, 'add', data);
     });
     Promise.all(promises).then(
-        (response) => {
+      (response) => {
+        console.log('---------------');
+        console.log(response);
           this._bugErrorMessage = '';
           this.$.bug.value = '';
           this.$.bugDialog.close();
@@ -330,7 +333,9 @@ class SomAnnotations extends Polymer.mixinBehaviors(
             this._fileBugCallback();
           }
         },
-        (error) => {
+      (error) => {
+        console.log('---------------');
+        console.log(error);
           this._bugErrorMessage = error;
         });
   }
