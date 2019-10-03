@@ -88,7 +88,7 @@ func (ah *AnnotationHandler) GetAnnotationsHandler(ctx *router.Context, activeKe
 
 	annotations = filterAnnotations(annotations, activeKeys)
 
-	meta, err := ah.getAnnotationsMetaData(c)
+	meta, err := ah.getAnnotationsMetaData(ctx)
 
 	if err != nil {
 		logging.Errorf(c, "while fetching annotation metadata")
@@ -109,13 +109,14 @@ func (ah *AnnotationHandler) GetAnnotationsHandler(ctx *router.Context, activeKe
 	w.Write(data)
 }
 
-func (ah *AnnotationHandler) getAnnotationsMetaData(c context.Context) (map[string]monorail.Issue, error) {
+func (ah *AnnotationHandler) getAnnotationsMetaData(ctx *router.Context) (map[string]monorail.Issue, error) {
+	c := ctx.Context
 	item, err := memcache.GetKey(c, annotationsCacheKey)
 	val := make(map[string]monorail.Issue)
 
 	if err == memcache.ErrCacheMiss {
 		logging.Warningf(c, "No annotation metadata in memcache, refreshing...")
-		val, err = ah.refreshAnnotations(c, nil)
+		val, err = ah.refreshAnnotations(ctx, nil)
 
 		if err != nil {
 			return nil, err
@@ -134,7 +135,7 @@ func (ah *AnnotationHandler) getAnnotationsMetaData(c context.Context) (map[stri
 func (ah *AnnotationHandler) RefreshAnnotationsHandler(ctx *router.Context) {
 	c, w := ctx.Context, ctx.Writer
 
-	bugMap, err := ah.refreshAnnotations(c, nil)
+	bugMap, err := ah.refreshAnnotations(ctx, nil)
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
 		return
@@ -151,7 +152,9 @@ func (ah *AnnotationHandler) RefreshAnnotationsHandler(ctx *router.Context) {
 }
 
 // Update the cache for annotation bug data.
-func (ah *AnnotationHandler) refreshAnnotations(c context.Context, a *model.Annotation) (map[string]monorail.Issue, error) {
+func (ah *AnnotationHandler) refreshAnnotations(ctx *router.Context, a *model.Annotation) (map[string]monorail.Issue, error) {
+	c, p := ctx.Context, ctx.Params
+
 	q := datastore.NewQuery("Annotation")
 	results := []*model.Annotation{}
 	datastore.GetAll(c, q, &results)
@@ -174,8 +177,9 @@ func (ah *AnnotationHandler) refreshAnnotations(c context.Context, a *model.Anno
 	// Sort so that tests are consistent.
 	sort.Strings(bugsSlice)
 	mq = fmt.Sprintf("%s%s", mq, strings.Join(bugsSlice, ","))
+	monorailProjectID := ah.Bqh.mapTreeNameToProjectID(p.ByName("tree"))
+	issues, err := ah.Bqh.getBugsFromMonorail(c, mq, monorailProjectID, monorail.IssuesListRequest_ALL)
 
-	issues, err := ah.Bqh.getBugsFromMonorail(c, mq, monorail.IssuesListRequest_ALL)
 	if err != nil {
 		logging.Errorf(c, "error getting bugs from monorail: %v", err)
 		return nil, err
@@ -223,6 +227,9 @@ func (ah *AnnotationHandler) PostAnnotationsHandler(ctx *router.Context) {
 
 	req := &postRequest{}
 	err := json.NewDecoder(r.Body).Decode(req)
+	logging.Debugf(c, "======= PostAnnotationsHandler")
+
+	// logging.Debugf(c, req.Data)
 	if err != nil {
 		errStatus(c, w, http.StatusBadRequest, fmt.Sprintf("while decoding request: %s", err))
 		return
@@ -261,6 +268,7 @@ func (ah *AnnotationHandler) PostAnnotationsHandler(ctx *router.Context) {
 	// The annotation probably doesn't exist if we're adding something.
 	data := bytes.NewReader([]byte(*req.Data))
 	if action == "add" {
+		logging.Debugf(c, "======= PostAnnotationsHandler add")
 		needRefresh, err = annotation.Add(c, data)
 	} else if action == "remove" {
 		needRefresh, err = annotation.Remove(c, data)
@@ -288,12 +296,12 @@ func (ah *AnnotationHandler) PostAnnotationsHandler(ctx *router.Context) {
 	// code to still run even if this fails.
 	if needRefresh {
 		logging.Infof(c, "Refreshing annotation metadata, due to a stateful modification.")
-		m, err = ah.refreshAnnotations(c, annotation)
+		m, err = ah.refreshAnnotations(ctx, annotation)
 		if err != nil {
 			logging.Errorf(c, "while refreshing annotation cache on post: %s", err)
 		}
 	} else {
-		m, err = ah.getAnnotationsMetaData(c)
+		m, err = ah.getAnnotationsMetaData(ctx)
 		if err != nil {
 			logging.Errorf(c, "while getting annotation metadata: %s", err)
 		}

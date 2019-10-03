@@ -139,7 +139,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
       if (annotation.bugData && bug in annotation.bugData) {
         return annotation.bugData[bug];
       }
-      return {'id': bug};
+      return { 'id': bug };
     });
   }
 
@@ -230,7 +230,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
     this.fire('remove-bug', {
       bug: String(bug.id),
       summary: bug.summary,
-      url: 'https://crbug.com/' + bug.id,
+      url: 'https://crbug.com/' + bug.projectId + '/' + bug.id,
     });
   }
 
