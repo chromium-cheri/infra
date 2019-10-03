@@ -35,6 +35,8 @@ var ModAccount = &subcommands.Command{
 		c.Flags.Var(nullableInt32Value(&c.fanout), "fanout", "Maximum number of concurrent tasks that account will pay for.")
 		c.Flags.Var(nullableBoolValue(&c.disableFreeTasks), "disable-free-tasks", "Disallow the account from running free tasks.")
 		c.Flags.BoolVar(&c.resetBalance, "reset-balance", false, "Reset the account's balance to 0.")
+		
+		c.Flags.StringVar(&c.accountDescription, "account-descripiton", "account", "Description to the account.")
 		return c
 	},
 }
@@ -49,6 +51,7 @@ type modAccountRun struct {
 	fanout           *int32
 	disableFreeTasks *bool
 	resetBalance     bool
+	accountDescription string
 }
 
 // validate validates command line arguments.
@@ -92,6 +95,7 @@ func (c *modAccountRun) Run(a subcommands.Application, args []string, env subcom
 		AccountId:    accountID,
 		PoolId:       poolID,
 		ResetBalance: c.resetBalance,
+		AccountDescription: c.accountDescription,
 	}
 
 	if c.fanout != nil {
