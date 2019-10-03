@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a059a1bc_9e204084",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-03T00:22:53Z",
+      "side": 1,
+      "message": "\u003e Unused import sys.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "9b51f416_04076b46",
+      "revId": "2d0d64601db6979a70ec77de6ad28f1014a24c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e727f3ce_a5090df7",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-03T00:22:53Z",
+      "side": 1,
+      "message": "futures",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 9
+      },
+      "revId": "2d0d64601db6979a70ec77de6ad28f1014a24c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
