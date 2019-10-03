@@ -33,6 +33,24 @@
       "revId": "74f21c630fa79d9f237b741c9c718f79006de077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c897b6_40e3f12a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-03T17:43:57Z",
+      "side": 1,
+      "message": "Re: Concurrency, Ack. I\u0027m labouring under the assumption that nothing here is safe w.r.t. concurrently calling LaunchAndWait() and Responses() My past CLs have built on that assumption and I\u0027m leveraging that again here. There is also no need for concurrent access there.\n\nRe: Complete() when retry LaunchAttempt() fails -- this is a fair concern. My reading once again of attempt.Completed() suggests that Completed() is only ever true when (1) final attempt has completed, or (2) an attempt launch failed -- but in that case, the use of Completed() is consistent with the meaning.\n\nAt the same time, I\u0027ll keep an eye out to simplify this further so we don\u0027t have the testRun.Completed() flip-flopping that you mentioned.",
+      "parentUuid": "3fb4c9ac_8b9aff1e",
+      "revId": "74f21c630fa79d9f237b741c9c718f79006de077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
