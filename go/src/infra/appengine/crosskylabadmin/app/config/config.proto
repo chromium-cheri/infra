@@ -158,7 +158,7 @@ message Inventory {
   google.protobuf.Duration dut_info_cache_validity = 9;
 
   // update_limit_per_minute is used to rate limit some inventory updates.
-  int32 update_limit_per_minute = 10;
+  int32 update_limit_per_minute = 1;
 
   // Queen service to push inventory to.
   string queen_service = 11;
