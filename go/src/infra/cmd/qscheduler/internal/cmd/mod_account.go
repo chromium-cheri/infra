@@ -35,6 +35,7 @@ var ModAccount = &subcommands.Command{
 		c.Flags.Var(nullableInt32Value(&c.fanout), "fanout", "Maximum number of concurrent tasks that account will pay for.")
 		c.Flags.Var(nullableBoolValue(&c.disableFreeTasks), "disable-free-tasks", "Disallow the account from running free tasks.")
 		c.Flags.BoolVar(&c.resetBalance, "reset-balance", false, "Reset the account's balance to 0.")
+		c.Flags.StringVar(&c.accountDescription, "account-descripiton", "account", "Description to the account.")
 		return c
 	},
 }
@@ -44,11 +45,12 @@ type modAccountRun struct {
 	authFlags authcli.Flags
 	envFlags  envFlags
 
-	chargeRates      []string
-	chargeTime       *float32
-	fanout           *int32
-	disableFreeTasks *bool
-	resetBalance     bool
+	chargeRates        []string
+	chargeTime         *float32
+	fanout             *int32
+	disableFreeTasks   *bool
+	resetBalance       bool
+	accountDescription string
 }
 
 // validate validates command line arguments.
@@ -105,6 +107,9 @@ func (c *modAccountRun) Run(a subcommands.Application, args []string, env subcom
 	}
 	if len(chargeRateFloats) > 0 {
 		req.ChargeRate = chargeRateFloats
+	}
+	if len(c.accountDescription) > 0 {
+		req.AccountDescription = &wrappers.StringValue{c.accountDescription}
 	}
 
 	_, err = adminClient.ModAccount(ctx, req)
