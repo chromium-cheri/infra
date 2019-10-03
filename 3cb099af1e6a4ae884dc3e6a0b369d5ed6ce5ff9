@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29167484_7da8723c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-03T23:19:26Z",
+      "side": 0,
+      "message": "I think it makes more sense to handle this error at the caller of update()\n\nChanging the error behavior here violates the implied API of this method.",
+      "revId": "3cb099af1e6a4ae884dc3e6a0b369d5ed6ce5ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
