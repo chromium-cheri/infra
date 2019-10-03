@@ -35,6 +35,7 @@ var ModAccount = &subcommands.Command{
 		c.Flags.Var(nullableInt32Value(&c.fanout), "fanout", "Maximum number of concurrent tasks that account will pay for.")
 		c.Flags.Var(nullableBoolValue(&c.disableFreeTasks), "disable-free-tasks", "Disallow the account from running free tasks.")
 		c.Flags.BoolVar(&c.resetBalance, "reset-balance", false, "Reset the account's balance to 0.")
+		c.Flags.Var(nullableStringValue(&c.description), "description", "Attach a descrpiton for an account. '' empty string could reset the description.")
 		return c
 	},
 }
@@ -49,6 +50,7 @@ type modAccountRun struct {
 	fanout           *int32
 	disableFreeTasks *bool
 	resetBalance     bool
+	description      *string
 }
 
 // validate validates command line arguments.
@@ -57,7 +59,7 @@ func (c *modAccountRun) validate(args []string) error {
 		return errors.New("not enough arguments")
 	}
 
-	if len(args) > 2 {
+	if len(args) > 3 {
 		return errors.New("too many arguments")
 	}
 
@@ -105,6 +107,9 @@ func (c *modAccountRun) Run(a subcommands.Application, args []string, env subcom
 	}
 	if len(chargeRateFloats) > 0 {
 		req.ChargeRate = chargeRateFloats
+	}
+	if c.description != nil {
+		req.Description = &wrappers.StringValue{Value: *c.description}
 	}
 
 	_, err = adminClient.ModAccount(ctx, req)
