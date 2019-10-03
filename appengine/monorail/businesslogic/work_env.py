@@ -870,7 +870,11 @@ class WorkEnv(object):
                  items_per_page, paginate_start, url_params, can,
                  group_by_spec, sort_spec, use_cached_searches,
                  display_mode=None, project=None):
-    """Do an issue search w/ mc + passed in args to return a pipeline object."""
+    """Do an issue search w/ mc + passed in args to return a pipeline object.
+       If there are errors, the pipeline search will never be executed and
+       pipeline's visible_results and allowed_results will be None rather
+       than an empty array.
+    """
     # Permission to view a project is checked in Frontendsearchpipeline().
     # Individual results are filtered by permissions in SearchForIIDs().
 
