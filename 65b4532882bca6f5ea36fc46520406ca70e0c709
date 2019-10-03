@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c3433a8_ec3b0ca3",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-03T11:55:50Z",
+      "side": 1,
+      "message": "Q. does Puppet reset the value of failure when a puppet runs successfully?\n\nAt 00:00, a run failed. \u003d\u003e failure:1, success:0\nAt 00:10, a run failed. \u003d\u003e failure:2, success:0\nAt 00:20, a run succeeded \u003d\u003e\n  failure: 2, success:1 OR\n  failure: 0, success:1?",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "65b4532882bca6f5ea36fc46520406ca70e0c709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
