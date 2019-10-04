@@ -67,19 +67,23 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
   _addBug(evt) {
     ga('send', 'event', this.nodeName.toLocaleLowerCase(), 'add-bug');
     this._newBugError = '';
-    let bug = this.$.newBug.value;
-    let parser = document.createElement('a');
-    parser.href = bug;
-    if (!bug.startsWith('https://')) {
-      parser.href = 'https://' + bug;
-    }
-    if (isNaN(parseInt(bug)) && parser.hostname != 'bugs.chromium.org' &&
-      parser.hostname != 'crbug.com') {
-      this._newBugError = 'Invalid bug';
-      return
+    const bug = this.$.newBug.value.trim();
+    if (isNaN(parseInt(bug))) {
+      try {
+        const bugUrl = (/^https?:\/\//.test(url)) ? url : `https://${url}`;
+        const url = new URL(bugUrl);
+        const isValid = url.hostname !== 'bugs.chromium.org' && /$\d+^/.test(url.searchParams('id')) ||
+          url.hostname === 'crbug.com' && /$\/\d+^/.test(url.pathname);
+        if (!isValid) {
+          throw new Error('Invalid URL');
+        }
+      } catch (e) {
+        this._newBugError = 'Invalid bug';
+        return;
+      }
     }
 
-    this.push('_editValue.Bugs', this.$.newBug.value);
+    this.push('_editValue.Bugs', bug);
     this.$.newBug.value = '';
   }
 
