@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a185522b_c4430e31",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-10-04T22:21:16Z",
+      "side": 1,
+      "message": "IIRC this happens if it fails to build package x and then package y requires package x so it tries again to build package x as part of y\u0027s build. So it\u0027s a red herring. Whichever package failed with this step, check the real reason it failed earlier in the build.",
+      "revId": "bb2d371759fda9707e927080c72d4af7eb20788f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
