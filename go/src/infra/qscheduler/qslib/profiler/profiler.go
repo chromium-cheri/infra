@@ -73,7 +73,7 @@ func newStateWithAccount(ctx context.Context, params StateParams, t time.Time) *
 		for j := range chargeRate {
 			chargeRate[j] = rand.Float32() * params.ChargeRateMax
 		}
-		accountConfig := scheduler.NewAccountConfig(params.Fanout, params.ChargeTime, chargeRate, false)
+		accountConfig := scheduler.NewAccountConfig(params.Fanout, params.ChargeTime, chargeRate, false, accountDescription(i))
 		accountConfig.DisableFreeTasks = params.DisableFreeTasks
 
 		state.AddAccount(ctx, accountName(i), accountConfig, nil)
@@ -83,6 +83,10 @@ func newStateWithAccount(ctx context.Context, params StateParams, t time.Time) *
 
 func accountName(i int) scheduler.AccountID {
 	return scheduler.AccountID(fmt.Sprintf("account%d", i))
+}
+
+func accountDescription(i int) string {
+	return fmt.Sprintf("Description for account%d", i)
 }
 
 func labelCorpus(size int) []string {
