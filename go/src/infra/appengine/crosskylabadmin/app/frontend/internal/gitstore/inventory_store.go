@@ -124,9 +124,11 @@ func (g *InventoryStore) commitAll(ctx context.Context, reason string) (string, 
 	g.commitInfrastructure(ctx, changed, toDelete, ic.InfrastructureDataPath)
 
 	// For removal
-	for p, delete := range toDelete {
-		if delete {
-			changed[p] = ""
+	for p, shouldDelete := range toDelete {
+		if shouldDelete {
+			// TODO(gregorynisbet): instead of deleting, commit a valid-but-empty protobuf.
+			// empty files cause gerrit to reject the diff as ill-formed.
+			changed[p] = "duts {\n}\n"
 		}
 	}
 
@@ -271,7 +273,13 @@ func (g *InventoryStore) refreshAll(ctx context.Context) (rerr error) {
 		if err := inventory.LoadLabFromString(data, &oneDutLab); err != nil {
 			return errors.Annotate(err, "cannot dump text").Err()
 		}
-		g.Lab.Duts = append(g.Lab.Duts, oneDutLab.Duts...)
+		for _, dut := range oneDutLab.Duts {
+			// a DUT with an empty hostname is a deleted DUT
+			// TODO(gregorynisbet): remove this check
+			if dut.Common.Hostname != nil && *dut.Common.Hostname != "" {
+				g.Lab.Duts = append(g.Lab.Duts, dut)
+			}
+		}
 	}
 	return nil
 }
