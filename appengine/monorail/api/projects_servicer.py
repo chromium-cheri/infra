@@ -62,11 +62,13 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
     project = self._GetProject(mc, request)
 
     with work_env.WorkEnv(mc, self.services) as we:
+      config = we.GetProjectConfig(project.project_id)
       templates = we.ListProjectTemplates(project)
 
     with mc.profiler.Phase('converting to response objects'):
       response = projects_pb2.ListProjectTemplatesResponse(
-          templates=converters.ConvertTemplates(templates))
+          templates=converters.ConvertProjectTemplateDefs(
+              templates, {}, config))
 
     return response
 
