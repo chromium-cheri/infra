@@ -92,7 +92,7 @@ done
 
 set -x
 # pick a super-vanilla builder
-led get-builder -canary 'luci.infra.try:Infra Presubmit' | \
+led get-builder -canary 'luci.infra.try:infra-try-presubmit' | \
   # Remove the first task slice; we don't want its named cache entry for the
   # builder, and swarming prevents us from triggering a task with two identical
   # task slices (which, if we remove the named cache, the two slices will be the
