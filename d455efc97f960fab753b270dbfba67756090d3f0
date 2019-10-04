@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35319ebc_cda9bb3e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-04T04:55:33Z",
+      "side": 1,
+      "message": "I think if you just set this._newBugError \u003d \u0027Invalid bug\u0027 and return here it is a bit easier to read. throw an exception and catch it immediately looks a bit weird\n\nOr maybe better if you can extract line 73 - 76 to a function, like \"generateURLFromBug(bug)\", expect it to throw and exception, and we can catch the exception here? The good thing is that we can unittest the function easily.",
+      "revId": "d455efc97f960fab753b270dbfba67756090d3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
