@@ -88,6 +88,34 @@ func TestStoreValidityWithNewInventory(t *testing.T) {
 						So(err, ShouldNotBeNil)
 					})
 				})
+
+				Convey("addNonEmptyDut with empty DUT does not modify lab", func() {
+					fi := "a non-empty id"
+					fh := ""
+					store.Lab = &inventory.Lab{}
+					So(len(store.Lab.Duts), ShouldEqual, 0)
+					addNonEmptyDut(store, &inventory.DeviceUnderTest{
+						Common: &inventory.CommonDeviceSpecs{
+							Id:       &fi,
+							Hostname: &fh,
+						},
+					})
+					So(len(store.Lab.Duts), ShouldEqual, 0)
+				})
+
+				Convey("addNonEmptyDut with nonempty DUT does modify lab", func() {
+					fi := "aaaa"
+					fh := "aaaa"
+					store.Lab = &inventory.Lab{}
+					So(len(store.Lab.Duts), ShouldEqual, 0)
+					addNonEmptyDut(store, &inventory.DeviceUnderTest{
+						Common: &inventory.CommonDeviceSpecs{
+							Id:       &fi,
+							Hostname: &fh,
+						},
+					})
+					So(len(store.Lab.Duts), ShouldEqual, 1)
+				})
 			})
 		})
 	})

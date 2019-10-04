@@ -124,9 +124,11 @@ func (g *InventoryStore) commitAll(ctx context.Context, reason string) (string, 
 	g.commitInfrastructure(ctx, changed, toDelete, ic.InfrastructureDataPath)
 
 	// For removal
-	for p, delete := range toDelete {
-		if delete {
-			changed[p] = ""
+	for p, shouldDelete := range toDelete {
+		if shouldDelete {
+			// TODO(gregorynisbet): instead of deleting, commit a valid-but-empty protobuf.
+			// empty files cause gerrit to reject the diff as ill-formed.
+			changed[p] = "duts {\n}\n"
 		}
 	}
 
@@ -271,9 +273,32 @@ func (g *InventoryStore) refreshAll(ctx context.Context) (rerr error) {
 		if err := inventory.LoadLabFromString(data, &oneDutLab); err != nil {
 			return errors.Annotate(err, "cannot dump text").Err()
 		}
-		g.Lab.Duts = append(g.Lab.Duts, oneDutLab.Duts...)
+		for _, dut := range oneDutLab.Duts {
+			if _, err := addNonEmptyDut(g, dut); err != nil {
+				return err
+			}
+		}
 	}
 	return nil
+}
+
+// addNonEmptyDut adds a nonempty-dut to the lab.
+// returns false if the action was a no-op, true otherwise
+func addNonEmptyDut(g *InventoryStore, dut *inventory.DeviceUnderTest) (bool, error) {
+	if g == nil {
+		return false, fmt.Errorf("inventoryStore cannot be nil")
+	}
+	if dut == nil {
+		return false, fmt.Errorf("DeviceUnderTest cannot be nil")
+	}
+	if dut.Common.Hostname == nil {
+		return false, nil
+	}
+	if *dut.Common.Hostname == "" {
+		return false, nil
+	}
+	g.Lab.Duts = append(g.Lab.Duts, dut)
+	return true, nil
 }
 
 // Refresh populates inventory data in the store from git.
