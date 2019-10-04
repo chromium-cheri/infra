@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1be85c31_b62a4d1d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-04T06:22:08Z",
+      "side": 1,
+      "message": "since paths is iterable this will probably fail (\"too many formatting arguments\"). Try \n\n  \"%s\" % (paths,)",
+      "range": {
+        "startLine": 193,
+        "startChar": 33,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "56c51682016b91125ad966c7b2db5506dc7b3e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
