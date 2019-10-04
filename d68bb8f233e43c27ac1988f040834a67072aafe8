@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aebeb15_cfce99cb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-04T18:29:13Z",
+      "side": 1,
+      "message": "why if we have empty dut, this will return err? I think we should log and skip.",
+      "range": {
+        "startLine": 277,
+        "startChar": 16,
+        "endLine": 277,
+        "endChar": 30
+      },
+      "revId": "d68bb8f233e43c27ac1988f040834a67072aafe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b646964_f76c4ed5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/inventory_store_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-04T18:29:13Z",
+      "side": 1,
+      "message": "It\u0027s not enough. You have to built-in a file with contents you want, let gerrit read, and verify it\u0027s not added, like other unittests.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 70
+      },
+      "revId": "d68bb8f233e43c27ac1988f040834a67072aafe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
