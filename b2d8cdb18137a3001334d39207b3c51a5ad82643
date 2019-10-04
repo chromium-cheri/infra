@@ -16,6 +16,24 @@
       "revId": "b2d8cdb18137a3001334d39207b3c51a5ad82643",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06c1e9c8_03609c37",
+        "filename": "3pp/openssl/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-10-04T15:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89290bbd_f6374a67",
+      "revId": "b2d8cdb18137a3001334d39207b3c51a5ad82643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
