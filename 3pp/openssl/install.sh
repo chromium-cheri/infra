@@ -25,7 +25,7 @@ case $OSTYPE in
         TARGET="linux-mips32"
         ;;
       mips-*)
-        TARGET="linux-mips64"
+        TARGET="linux-mips32"
         ;;
       *) # should apply to aarch64
         TARGET="linux-${CROSS_TRIPLE%%-*}"
