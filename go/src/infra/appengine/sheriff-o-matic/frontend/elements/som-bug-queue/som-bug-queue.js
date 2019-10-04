@@ -17,7 +17,7 @@ class SomBugQueue extends Polymer.Element {
       bugs: {
         type: Array,
         notify: true,
-        computed: '_computeBugs(_bugQueueJson, _uncachedBugsJson)',
+        computed: '_computeBugQueueBugs(_bugQueueJson, _uncachedBugsJson)',
       },
       treeDisplayName: String,
       _activeRequests: Object,
@@ -112,38 +112,52 @@ class SomBugQueue extends Polymer.Element {
     this.refresh();
   }
 
-  _computeBugs(bugQueueJson, uncachedBugsJson) {
+  _computeBugQueueBugs(bugQueueJson, uncachedBugsJson) {
+    console.log('==== DEBUG _computeBugQueueBugs bugQueueJson ');
+    console.log(bugQueueJson);
+    console.log('==== DEBUG _computeBugQueueBugs uncachedBugsJson ');
+    console.log(uncachedBugsJson);
     let hasBugJson = bugQueueJson && bugQueueJson.items;
+    console.log('==== DEBUG _computeBugQueueBugs hasBugJson ');
+    console.log(hasBugJson);
+
     let hasUncachedJson = uncachedBugsJson && uncachedBugsJson.items;
     if (!hasBugJson && !hasUncachedJson) {
       return [];
     } else if (!hasUncachedJson) {
+      console.log('==== DEBUG _computeBugQueueBugs bugQueueJson.items ');
+      console.log(bugQueueJson.items);
+
       return bugQueueJson.items;
     }
+    console.log('==== DEBUG _computeBugQueueBugs uncachedBugsJson.items ');
+    console.log(uncachedBugsJson.items);
+
     return uncachedBugsJson.items;
   }
 
   _computeBugsByPriority(bugs) {
-    // update last updated time as relative time
-    for(var i = 0; i < bugs.length; i++) {
+    // Update last updated time as relative time
+    for (let i = 0; i < bugs.length; i++) {
       if (bugs[i].updated) {
         bugs[i].updated = moment.tz(bugs[i].updated, 'Atlantic/Reykjavik').fromNow();
       }
     }
-    let buckets = bugs.reduce((function(obj, b) {
-                                let p = this._computePriority(b);
-                                if (!(p in obj)) {
-                                  obj[p] = [b];
-                                } else {
-                                  obj[p].push(b);
-                                }
-                                return obj;
-                              }).bind(this),
-                              {});
+    // Order bugs by priority and place in respective buckets.
+    const buckets = bugs.reduce((function (_bugsByBuckets, _bug) {
+      const _priority = this._computePriority(_bug);
+      if (_priority in _bugsByBuckets) {
+        _bugsByBuckets[_priority].push(_bug);
+      } else {
+        _bugsByBuckets[_priority] = [_bug];
+      }
+      return _bugsByBuckets;
+    }).bind(this),
+      {});
 
     // Flatten the buckets into an array for use in dom-repeat.
-    let result = Object.keys(buckets).sort().map(function(key) {
-      return {'priority': key, 'bugs': buckets[key]};
+    let result = Object.keys(buckets).sort().map(function (key) {
+      return { 'priority': key, 'bugs': buckets[key] };
     });
     return result;
   }
@@ -151,9 +165,10 @@ class SomBugQueue extends Polymer.Element {
   _computeHideBugQueue(bugQueueLabel) {
     // No loading or empty message is shown unless a bug queue exists.
     return !bugQueueLabel || bugQueueLabel === '' ||
-           bugQueueLabel === 'Performance-Sheriff-BotHealth';
+      bugQueueLabel === 'Performance-Sheriff-BotHealth';
   }
 
+  // Returns bug priority as an integer or [UNSET_PRIORITY].
   _computePriority(bug) {
     if (!bug || !bug.labels) {
       return this.UNSET_PRIORITY;
@@ -180,7 +195,7 @@ class SomBugQueue extends Polymer.Element {
     bugQueueLabel = bugQueueLabel || '';
     return labels.filter((label) => {
       return label.toLowerCase() != bugQueueLabel.toLowerCase() &&
-             !label.match(/^Pri-(\d)$/);
+        !label.match(/^Pri-(\d)$/);
     });
   }
 
@@ -225,7 +240,7 @@ class SomBugQueue extends Polymer.Element {
 
       collapse.opened = false;
       this.shadowRoot.querySelector('#toggleIconPri' + pri).icon =
-          this._computeCollapseIcon(collapse.opened);
+        this._computeCollapseIcon(collapse.opened);
     }
   }
 
@@ -237,7 +252,7 @@ class SomBugQueue extends Polymer.Element {
 
       collapse.opened = true;
       this.shadowRoot.querySelector('#toggleIconPri' + pri).icon =
-          this._computeCollapseIcon(collapse.opened);
+        this._computeCollapseIcon(collapse.opened);
     }
 
     this._opened = true;
@@ -254,7 +269,7 @@ class SomBugQueue extends Polymer.Element {
       collapse.toggle();
 
       this.shadowRoot.querySelector('#toggleIconPri' + pri).icon =
-          this._computeCollapseIcon(collapse.opened);
+        this._computeCollapseIcon(collapse.opened);
     }
   }
 
