@@ -124,9 +124,11 @@ func (g *InventoryStore) commitAll(ctx context.Context, reason string) (string, 
 	g.commitInfrastructure(ctx, changed, toDelete, ic.InfrastructureDataPath)
 
 	// For removal
-	for p, delete := range toDelete {
-		if delete {
-			changed[p] = ""
+	for p, shouldDelete := range toDelete {
+		if shouldDelete {
+			// TODO(gregorynisbet): instead of deleting, commit a valid-but-empty protobuf.
+			// empty files cause gerrit to reject the diff as ill-formed.
+			changed[p] = "duts {\n}\n"
 		}
 	}
 
