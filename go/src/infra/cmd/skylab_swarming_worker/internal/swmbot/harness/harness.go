@@ -122,12 +122,17 @@ func (i *Info) loadDUTInfo(ctx context.Context, b *swmbot.Info) *inventory.Devic
 	}
 	var s *dutinfo.Store
 	if i.fetchFreshDUTInfo {
-		s, i.err = dutinfo.LoadFresh(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update)
+		var err error
+		s, err = dutinfo.LoadFresh(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update)
+		if err != nil {
+			log.Infof("error when updating labels %v", err)
+		}
 	} else {
-		s, i.err = dutinfo.LoadCached(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update)
-	}
-	if i.err != nil {
-		return nil
+		var err error
+		s, err = dutinfo.LoadCached(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update)
+		if err != nil {
+			log.Infof("error when updating labels %v", err)
+		}
 	}
 	i.closers = append(i.closers, s)
 	return s.DUT
