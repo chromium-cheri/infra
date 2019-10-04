@@ -22,6 +22,30 @@
       "revId": "131d3a3c485938167b6f58aacdba49a466ecc9c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0924eae0_2864784e",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-04T17:04:45Z",
+      "side": 1,
+      "message": "yep; will do",
+      "parentUuid": "681c0ea1_55e0429f",
+      "range": {
+        "startLine": 99,
+        "startChar": 39,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "131d3a3c485938167b6f58aacdba49a466ecc9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
