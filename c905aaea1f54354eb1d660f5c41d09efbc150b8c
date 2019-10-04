@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d1afc023_50f4877a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-04T02:22:03Z",
+      "side": 1,
+      "message": "there is nothing wrong with reviewing not familiar code; you should always exercise judgement before approving such code regardless of whether you are OWNER or not.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "c905aaea1f54354eb1d660f5c41d09efbc150b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e29cd05_4fb8ef0c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -13,6 +36,29 @@
       "writtenOn": "2019-10-04T02:20:08Z",
       "side": 1,
       "message": "nit: for future, try to keep \u003c\u003d70 chars so it looks good in logs (sadly Gerrit UI doesn\u0027t enforce this)",
+      "revId": "c905aaea1f54354eb1d660f5c41d09efbc150b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbcdd95_ee969479",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-04T02:22:03Z",
+      "side": 1,
+      "message": "in that case, ask for OWNERS approval from who actually owns that code.",
+      "range": {
+        "startLine": 11,
+        "startChar": 80,
+        "endLine": 11,
+        "endChar": 138
+      },
       "revId": "c905aaea1f54354eb1d660f5c41d09efbc150b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
