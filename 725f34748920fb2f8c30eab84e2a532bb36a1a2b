@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "83cfb740_9b96332a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-04T20:41:55Z",
+      "side": 1,
+      "message": "This name is way too generic. The `skylab` tool unfortunately does lots of things (including creating ctp builds...)\n\nIt\u0027s not obvious what JSON you\u0027re talking about without further context.\n\nPerhaps validate-dut-inventory-json ?\n\nAlso, your usage line should at least show that you expect 1 (more?) postitional arg which is the path to the file to validate.",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c99caa_7de139a3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-04T20:41:55Z",
+      "side": 1,
+      "message": "nit: \"error validating %s\" is more in-line with what the command claims to be.",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4dd9a1e_09029a3d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-04T20:41:55Z",
+      "side": 1,
+      "message": "Perhaps \"Successfully validated %s\"\n\nThink about what the output will look like to a user who hasn\u0027t read your source code.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e39b3c94_bb524e6b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-04T20:41:55Z",
+      "side": 1,
+      "message": "*Always* return non-0 on errors.",
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97b038ec_02a12f68",
         "filename": "go/src/infra/cmd/skylab/main.go",
         "patchSetId": 4
