@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e660cc8_3193a167",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-04T01:21:39Z",
+      "side": 1,
+      "message": "GetDisableUpdateDeviceConfig",
+      "range": {
+        "startLine": 79,
+        "startChar": 44,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "8c4cc364aa8119c840b360aefedff739b7eb288a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
