@@ -69,6 +69,7 @@ func getApplication() *cli.Application {
 			cmd.InternalVerifyInventory,
 			cmd.WaitTask,
 			cmd.WaitTasks,
+			cmd.ValidateJSON,
 		},
 	}
 }
