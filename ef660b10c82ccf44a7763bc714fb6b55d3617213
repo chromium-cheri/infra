@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b41a95_657c8a73",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-10-04T20:26:32Z",
+      "side": 1,
+      "message": "Does python complain if you do `_, _`?",
+      "range": {
+        "startLine": 1644,
+        "startChar": 7,
+        "endLine": 1644,
+        "endChar": 32
+      },
+      "revId": "ef660b10c82ccf44a7763bc714fb6b55d3617213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2e40603_00cc610f",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-10-04T20:26:32Z",
+      "side": 1,
+      "message": "Should we add a comment on how obscured_email is truncated?",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 25
+      },
+      "revId": "ef660b10c82ccf44a7763bc714fb6b55d3617213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78ba62e_14d52939",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-10-04T20:26:32Z",
+      "side": 1,
+      "message": "truncated",
+      "range": {
+        "startLine": 154,
+        "startChar": 29,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "ef660b10c82ccf44a7763bc714fb6b55d3617213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
