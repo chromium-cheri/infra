@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eabe41fb_31c43acf",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-04T20:33:18Z",
+      "side": 1,
+      "message": "python doesn\u0027t complain.\nBut this is something I prefer. \nI think when something returns several values and some are unused, we should still state what the values are. \nI think this is useful in helping people become familiar with the code in general and if one day, one of the unused variables is needed,\nyou can easily see that it\u0027s already returned by some method you already call, rather than going through codesearch to figure out how to get what you need.",
+      "parentUuid": "d4b41a95_657c8a73",
+      "range": {
+        "startLine": 1644,
+        "startChar": 7,
+        "endLine": 1644,
+        "endChar": 32
+      },
+      "revId": "ef660b10c82ccf44a7763bc714fb6b55d3617213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2e40603_00cc610f",
         "filename": "appengine/monorail/framework/framework_views.py",
         "patchSetId": 1
@@ -68,6 +92,54 @@
       "revId": "ef660b10c82ccf44a7763bc714fb6b55d3617213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bbe450_543ef6ae",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-04T20:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78ba62e_14d52939",
+      "range": {
+        "startLine": 154,
+        "startChar": 29,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "ef660b10c82ccf44a7763bc714fb6b55d3617213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "701f049e_4199ca78",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-04T20:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e40603_00cc610f",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 25
+      },
+      "revId": "ef660b10c82ccf44a7763bc714fb6b55d3617213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
