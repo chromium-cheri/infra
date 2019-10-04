@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3dab85b8_8d489d6b",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-04T08:26:30Z",
+      "side": 1,
+      "message": "\u003e\u003e What happens here if there is no data.Events?\n\nhttp://shortn/_dIsbpOhXZM\nI believe this code can be written as following.\n```\ncount, exist :\u003d data.Events[\"failure\"]\nfailure.Set(c, !exist || count \u003e 0) \n```\n\n\u003e\u003e When the run catastrophically fails, there is no defined Events section:\nDoes puppet_last_run_summary.yaml get truncated at any condition? e.g., reboot",
+      "parentUuid": "a0653224_a84debd3",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 32
+      },
+      "revId": "65b4532882bca6f5ea36fc46520406ca70e0c709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c3433a8_ec3b0ca3",
         "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "65b4532882bca6f5ea36fc46520406ca70e0c709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8970873_3600a78f",
+        "filename": "go/src/infra/monitoring/sysmon/puppet/puppet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-04T08:26:30Z",
+      "side": 1,
+      "message": "I see. Thanks for a response with much detail.",
+      "parentUuid": "80466a64_75dd9483",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 2
+      },
+      "revId": "65b4532882bca6f5ea36fc46520406ca70e0c709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
