@@ -25,6 +25,80 @@
     },
     {
       "key": {
+        "uuid": "d993a8ea_662d7cdc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-04T20:46:00Z",
+      "side": 1,
+      "message": "what is this?  PATH...?  Should be like manpage synopsis.",
+      "range": {
+        "startLine": 23,
+        "startChar": 27,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c5b93b_7292f1fc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-04T20:46:00Z",
+      "side": 1,
+      "message": "You don\u0027t need this since you don\u0027t need to auth to anything.",
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52996aeb_1c85b788",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-04T20:46:00Z",
+      "side": 1,
+      "message": "You don\u0027t need this since you aren\u0027t touching dev/prod envs",
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d40552a_c94174a7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-04T20:46:00Z",
+      "side": 1,
+      "message": "same as above",
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0c99caa_7de139a3",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
         "patchSetId": 4
@@ -41,6 +115,52 @@
         "startChar": 27,
         "endLine": 44,
         "endChar": 41
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f8f0fd_4605eaff",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-04T20:46:00Z",
+      "side": 1,
+      "message": "You should use a.GetErr() and a.GetOut() for all printing.  This includes the Printf\u0027s below.",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb54438_30f75db2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-04T20:46:00Z",
+      "side": 1,
+      "message": "You can use a bytes.Reader.  Doing a roundtrip through a string is unnecessary.",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 52
       },
       "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -65,6 +185,23 @@
         "endLine": 55,
         "endChar": 18
       },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66196d58_abc70d56",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-04T20:46:00Z",
+      "side": 1,
+      "message": "CLI utility design comments:\n\nShould return non-zero if there are any errors.  Consider how easy it is to use the output in a pipeline.  Generally some kind of tab separated format or column based format is easier to process.",
       "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
