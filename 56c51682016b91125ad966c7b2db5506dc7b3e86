@@ -22,6 +22,30 @@
       "revId": "56c51682016b91125ad966c7b2db5506dc7b3e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117fcf5e_86d232a4",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-10-04T06:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be85c31_b62a4d1d",
+      "range": {
+        "startLine": 193,
+        "startChar": 33,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "56c51682016b91125ad966c7b2db5506dc7b3e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
