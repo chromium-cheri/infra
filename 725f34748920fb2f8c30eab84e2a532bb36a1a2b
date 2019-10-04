@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6e02703b_75f2fa70",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-04T20:56:02Z",
+      "side": 1,
+      "message": "changed name to `validate-new-dut-json`.\n\nchanged usage string.\n\nDone.",
+      "parentUuid": "83cfb740_9b96332a",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0c5b93b_7292f1fc",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
         "patchSetId": 4
@@ -145,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "1d2fb35c_8dbda3e3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-04T20:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c99caa_7de139a3",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bb54438_30f75db2",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
         "patchSetId": 4
@@ -208,6 +256,30 @@
     },
     {
       "key": {
+        "uuid": "11dc9fb2_b0a9daa4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-04T20:56:02Z",
+      "side": 1,
+      "message": "Ack.\n\nThis is intentional. the output is intended to be easy to consume with a script, and also make it visually marked what content is dynamic by wrapping the dynamic content in parens.",
+      "parentUuid": "e4dd9a1e_09029a3d",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e39b3c94_bb524e6b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
         "patchSetId": 4
@@ -222,6 +294,24 @@
       "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70329fff_c9d3a5f4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/validate-json.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-04T20:56:02Z",
+      "side": 1,
+      "message": "Done\n\nI\u0027m using the exit status 2 for cases where all the files exist and are valid JSON, but there is at least one json file that is malformed.",
+      "parentUuid": "e39b3c94_bb524e6b",
+      "revId": "725f34748920fb2f8c30eab84e2a532bb36a1a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
