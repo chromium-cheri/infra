@@ -66,21 +66,32 @@ class SomEditExpectationForm extends Polymer.LegacyElementMixin(Polymer.Element)
 
   _addBug(evt) {
     ga('send', 'event', this.nodeName.toLocaleLowerCase(), 'add-bug');
-    this._newBugError = '';
-    let bug = this.$.newBug.value;
-    let parser = document.createElement('a');
-    parser.href = bug;
-    if (!bug.startsWith('https://')) {
-      parser.href = 'https://' + bug;
-    }
-    if (isNaN(parseInt(bug)) && parser.hostname != 'bugs.chromium.org' &&
-      parser.hostname != 'crbug.com') {
+    if (!this._isValidBugStr(this.$.newBug.value.trim())) {
       this._newBugError = 'Invalid bug';
-      return
+      return;
     }
 
-    this.push('_editValue.Bugs', this.$.newBug.value);
+    this._newBugError = '';
+    this.push('_editValue.Bugs', bug);
     this.$.newBug.value = '';
+  }
+
+  _isValidBugStr(bugStr) {
+    if (/^\d+$/.test(bugStr)) {
+      return true;
+    }
+
+    const bugUrl = (/^https?:\/\//.test(bug)) ? bug : `https://${bug}`;
+    let url;
+    try {
+      url = new URL(bugUrl);
+    } catch (_) {
+      return false;
+    }
+    const isValid =
+      url.hostname !== 'bugs.chromium.org' && /$\d+^/.test(url.searchParams('id')) || // eslint-disable-line max-len
+      url.hostname === 'crbug.com' && /$\/\d+^/.test(url.pathname);
+    return isValid;
   }
 
   _expects(item, val) {
