@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e29cd05_4fb8ef0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-04T02:20:08Z",
+      "side": 1,
+      "message": "nit: for future, try to keep \u003c\u003d70 chars so it looks good in logs (sadly Gerrit UI doesn\u0027t enforce this)",
+      "revId": "c905aaea1f54354eb1d660f5c41d09efbc150b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
