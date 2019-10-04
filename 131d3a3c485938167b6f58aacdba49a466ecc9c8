@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "681c0ea1_55e0429f",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-04T16:53:06Z",
+      "side": 1,
+      "message": "this can also be replaced by early opts, so long as \"verbose\" doesn\u0027t spam stdout.",
+      "range": {
+        "startLine": 99,
+        "startChar": 39,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "131d3a3c485938167b6f58aacdba49a466ecc9c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
