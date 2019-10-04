@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd6032d0_24c76955",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-04T01:33:10Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease Fix",
+      "parentUuid": "aee56676_9c31268c",
+      "range": {
+        "startLine": 129,
+        "startChar": 243,
+        "endLine": 129,
+        "endChar": 243
+      },
+      "revId": "91212c150b54aa17f6b092ad86e566147b0e032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
