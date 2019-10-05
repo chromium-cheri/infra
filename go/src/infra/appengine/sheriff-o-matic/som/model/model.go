@@ -25,7 +25,6 @@ import (
 	"go.chromium.org/gae/service/info"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
@@ -98,11 +97,18 @@ type Annotation struct {
 	Tree             *datastore.Key `gae:"$parent"`
 	KeyDigest        string         `gae:"$id"`
 	Key              string         `gae:",noindex" json:"key"`
-	Bugs             []string       `gae:",noindex" json:"bugs"`
+	Bugs             []MonorailBug  `gae:",noindex" json:"bugs"`
 	Comments         []Comment      `gae:",noindex" json:"comments"`
 	SnoozeTime       int            `json:"snoozeTime"`
 	GroupID          string         `gae:",noindex" json:"group_id"`
 	ModificationTime time.Time
+}
+
+// MonorailBug stores data to differentiate bugs by projects.
+type MonorailBug struct {
+	BugID     string `json:"id"`        // This should match monorail.Issue.id
+	ProjectID string `json:"projectId"` // This should match monorail.Issue.projectId
+	InputURL  string `json:"input_url"` // This is used when user adds a bug via URL input
 }
 
 // Comment is the format for the data in the Comments property of an Annotation
@@ -113,50 +119,147 @@ type Comment struct {
 }
 
 type annotationAdd struct {
-	Time     int      `json:"snoozeTime"`
-	Bugs     []string `json:"bugs"`
-	Comments []string `json:"comments"`
-	GroupID  string   `json:"group_id"`
+	Time     int           `json:"snoozeTime"`
+	Bugs     []MonorailBug `json:"bugs"`
+	Comments []string      `json:"comments"`
+	GroupID  string        `json:"group_id"`
 }
 
 type annotationRemove struct {
-	Time     bool     `json:"snoozeTime"`
-	Bugs     []string `json:"bugs"`
-	Comments []int    `json:"comments"`
-	GroupID  bool     `json:"group_id"`
+	Time     bool          `json:"snoozeTime"`
+	Bugs     []MonorailBug `json:"bugs"`
+	Comments []int         `json:"comments"`
+	GroupID  bool          `json:"group_id"`
 }
 
-// Extracts the bug id from a URL or returns the input if the user entered a
-// number.
-func validBug(bug string) (string, error) {
-	urlBug := bug
-	if !strings.HasPrefix(bug, "https://") {
-		urlBug = "https://" + urlBug
-	}
-
-	parsed, err := url.Parse(urlBug)
+// Parses the url query and reads the numerical string that represents a bug id.
+// Returns an empty and error if no bug id is found.
+func getBugIDFromURLQuery(query string) (string, error) {
+	params, err := url.ParseQuery(query)
 	if err == nil {
-		// Example: bugs.chromium.org?id=123
-		if strings.Contains(parsed.Host, "bugs.chromium.org") {
-			params, err := url.ParseQuery(parsed.RawQuery)
-			if err == nil {
-				if id, ok := params["id"]; ok {
-					bug = id[0]
-				}
+		if id, ok := params["id"]; ok {
+			v, convertionError := strconv.Atoi(id[0])
+			if convertionError == nil && v != 0 {
+				return id[0], nil
 			}
-		}
-		// Example: crbug.com/123
-		if strings.Contains(parsed.Host, "crbug.com") {
-			bug = strings.Replace(parsed.Path, "/", "", -1)
+			return "", fmt.Errorf("Cannot convert '%s' to integer", id[0])
 		}
 	}
+	return "", fmt.Errorf("Cannot find bug id from query '%s'", query)
+}
 
-	_, err = strconv.Atoi(bug)
-	if err == nil {
-		return bug, nil
+// Parses the url path and reads the numerical string that represents a bug id.
+// Returns an empty and error if no bug id is found.
+func getBugIDFromURLPath(path string) (string, error) {
+	bugID := strings.Replace(path, "/", "", -1)
+	v, err := strconv.Atoi(bugID)
+
+	if err == nil && v != 0 {
+		return bugID, nil
+	}
+	return "", fmt.Errorf("Cannot convert '%s' to integer", bugID)
+}
+
+// Get bugId from both url Path and url Query.
+func getBugIDFromURL(path string, query string) (string, error) {
+	if bugFromPath, pathError := getBugIDFromURLPath(path); pathError == nil {
+		return bugFromPath, nil
 	}
 
-	return "", fmt.Errorf("Invalid bug '%s'", bug)
+	if bugFromQuery, queryError := getBugIDFromURLQuery(query); queryError == nil {
+		return bugFromQuery, nil
+	}
+	return "", fmt.Errorf("Invalid bug input")
+}
+
+// Extracts the bug id from a URL or return an error.
+// We use MonorailBug struct to represent both linking a bug via url or filing a new bug
+// via our fileBug ui flow (then link to it).
+//
+// Only two possible scenarios can happen:
+// 1. User links a bug via the "Link Bug" button, this will populate the InputURL.
+// 2. User files a bug via the "File Bug" button, this will populate both BugID and ProjectID.
+func checkAndGetBug(newBug MonorailBug) (MonorailBug, error) {
+	var bug MonorailBug
+
+	if newBug.BugID == "" && newBug.ProjectID == "" {
+		// This is the "Link Bug" flow.
+		urlBug := newBug.InputURL
+		if !strings.HasPrefix(urlBug, "http") {
+			urlBug = "https://" + urlBug
+		}
+
+		parsed, parseError := url.Parse(urlBug)
+		if parseError != nil {
+			return bug, parseError
+		}
+
+		switch parsed.Host {
+		case "bugs.fuchsia.dev":
+			if bugID, err := getBugIDFromURL(parsed.Path, parsed.RawQuery); err == nil {
+				bug = MonorailBug{
+					BugID:     bugID,
+					ProjectID: "fuchsia",
+				}
+				return bug, nil
+			}
+			return bug, fmt.Errorf("Cannot find bugId from url: '%s'", newBug.InputURL)
+		case "bugs.chromium.org":
+			if bugID, err := getBugIDFromURL(parsed.Path, parsed.RawQuery); err == nil {
+				bug = MonorailBug{
+					BugID:     bugID,
+					ProjectID: "chromium",
+				}
+				return bug, nil
+			}
+			return bug, fmt.Errorf("Cannot find bugId from url: '%s'", newBug.InputURL)
+		case "fxb":
+			if bugID, err := getBugIDFromURLPath(parsed.Path); err == nil {
+				bug = MonorailBug{
+					BugID:     bugID,
+					ProjectID: "fuchsia",
+				}
+				return bug, nil
+			}
+			return bug, fmt.Errorf("Cannot parse bugId from path: '%s'", parsed.Path)
+		case "crbug.com":
+			if bugID, err := getBugIDFromURLPath(parsed.Path); err == nil {
+				bug = MonorailBug{
+					BugID:     bugID,
+					ProjectID: "chromium",
+				}
+				return bug, nil
+			}
+			return bug, fmt.Errorf("Cannot parse bugId from path: '%s'", parsed.Path)
+		default:
+			return bug, fmt.Errorf("Invalid bug host: '%s', expect a valid URL", parsed.Host)
+		}
+	} else {
+		// This is the "File Bug" flow.
+		// Not doing anything here.
+		if v, err := strconv.Atoi(newBug.BugID); err == nil && v != 0 {
+			return newBug, nil
+		}
+		return bug, fmt.Errorf("Invalid id from bug: '%s'", newBug.BugID)
+	}
+}
+
+func appendToBugList(knownBugs []MonorailBug, newBug MonorailBug) []MonorailBug {
+	for _, knownBug := range knownBugs {
+		if knownBug.BugID == newBug.BugID && knownBug.ProjectID == newBug.ProjectID {
+			return knownBugs
+		}
+	}
+	return append(knownBugs, newBug)
+}
+
+func removeFromBugList(knownBugs []MonorailBug, bugToRemove MonorailBug) []MonorailBug {
+	for i, knownBug := range knownBugs {
+		if knownBug.BugID == bugToRemove.BugID && knownBug.ProjectID == bugToRemove.ProjectID {
+			return append(knownBugs[:i], knownBugs[i+1:]...)
+		}
+	}
+	return knownBugs
 }
 
 // Add adds some data to an annotation. Returns true if a refresh of annotation
@@ -169,9 +272,8 @@ func (a *Annotation) Add(c context.Context, r io.Reader) (bool, error) {
 	if err != nil {
 		return needRefresh, err
 	}
-
 	for i, bug := range change.Bugs {
-		newBug, err := validBug(bug)
+		newBug, err := checkAndGetBug(bug)
 		if err != nil {
 			return needRefresh, err
 		}
@@ -185,11 +287,13 @@ func (a *Annotation) Add(c context.Context, r io.Reader) (bool, error) {
 		modified = true
 	}
 
+	// Check if changed bugs are new, and append to annotation Bugs list.
 	if change.Bugs != nil {
-		oldBugs := stringset.NewFromSlice(a.Bugs...)
-		newBugs := stringset.NewFromSlice(append(a.Bugs, change.Bugs...)...)
-		if newBugs.Difference(oldBugs).Len() != 0 {
-			a.Bugs = newBugs.ToSlice()
+		oldBugsCount := len(a.Bugs)
+		for _, newBug := range change.Bugs {
+			a.Bugs = appendToBugList(a.Bugs, newBug)
+		}
+		if oldBugsCount != len(a.Bugs) {
 			needRefresh = true
 			modified = true
 		}
@@ -220,7 +324,13 @@ func (a *Annotation) Add(c context.Context, r io.Reader) (bool, error) {
 
 	evt := createAnnotationEvent(c, a, gen.SOMAnnotationEvent_ADD)
 	evt.User = user.Email()
-	evt.Bugs = change.Bugs
+	for _, changedBug := range change.Bugs {
+		evt.Bugs = append(evt.Bugs, &gen.SOMAnnotationEvent_MonorailBug{
+			BugId:     changedBug.BugID,
+			ProjectId: changedBug.ProjectID,
+			InputUrl:  changedBug.InputURL,
+		})
+	}
 	if ts, err := intToTimestamp(a.SnoozeTime); err != nil {
 		evt.SnoozeTime = ts
 	} else {
@@ -276,11 +386,9 @@ func (a *Annotation) Remove(c context.Context, r io.Reader) (bool, error) {
 	}
 
 	if change.Bugs != nil {
-		set := stringset.NewFromSlice(a.Bugs...)
 		for _, bug := range change.Bugs {
-			set.Del(bug)
+			a.Bugs = removeFromBugList(a.Bugs, bug)
 		}
-		a.Bugs = set.ToSlice()
 		modified = true
 	}
 
@@ -307,7 +415,13 @@ func (a *Annotation) Remove(c context.Context, r io.Reader) (bool, error) {
 	user := auth.CurrentIdentity(c)
 	evt := createAnnotationEvent(c, a, gen.SOMAnnotationEvent_DELETE)
 	evt.User = user.Email()
-	evt.Bugs = change.Bugs
+	for _, changedBug := range change.Bugs {
+		evt.Bugs = append(evt.Bugs, &gen.SOMAnnotationEvent_MonorailBug{
+			BugId:     changedBug.BugID,
+			ProjectId: changedBug.ProjectID,
+			InputUrl:  changedBug.InputURL,
+		})
+	}
 	if ts, err := intToTimestamp(a.SnoozeTime); err == nil {
 		evt.SnoozeTime = ts
 	} else {
