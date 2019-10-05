@@ -99,7 +99,6 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   fetch() {
     this.annotationError.action = 'Fetching all annotations';
     this.fetchAnnotations().catch((error) => {
-      let old = this.annotationError;
       this.annotationError.message = error;
       this.notifyPath('annotationError.message');
     });
@@ -163,7 +162,6 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     this.sendAnnotation(alert.key, detail.type, detail.change)
         .then((response) => {})
         .catch((error) => {
-          let old = this.annotationError;
           this.annotationError.message = error;
           this.notifyPath('annotationError.message');
         });
@@ -176,6 +174,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   handleLinkBug(alerts, callback) {
+    console.log("++++++++++++ handleLinkBug +++++++++++");
     this._fileBugCallback = callback;
     this._fileBugModel = alerts;
 
@@ -187,6 +186,8 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   handleFileBug(alerts, callback) {
+    console.log("++++++++++++ handleFileBug +++++++++++");
+
     this._fileBugCallback = callback;
     this._fileBugModel = alerts;
 
@@ -208,8 +209,13 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   handleRemoveBug(alert, detail) {
+    console.log("++++++++++++ handleRemoveBug +++++++++++");
+
     this.$.removeBugDialog.open();
-    this._removeBugModel = Object.assign({alert: alert}, detail);
+    this._removeBugModel = Object.assign({ alert: alert }, detail);
+    console.log(alert);
+    console.log(detail);
+
     this._removeBugErrorMessage = '';
   }
 
@@ -235,25 +241,36 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   ////////////////////// Bugs ///////////////////////////
 
   _linkNewBug() {
+    console.log("++++++++++++ _linkNewBug +++++++++++");
+
     // TODO(zhangtiff): Move annotation creation to the backend.
-    let data = {bugs: [this.$.fileBug.filedBugId]};
+    let data = {
+      bugs: [{
+        id: this.$.fileBug.filedBugId,
+        projectId: this.$.fileBug.projectId
+      }]
+    };
+
+    console.log("++++++++++ _linkNewBug " + this.$.fileBug.filedBugId)
     let promises = this._fileBugModel.map((alert) => {
       return this.sendAnnotation(alert.key, 'add', data);
     })
     Promise.all(promises).then(
-        (response) => {
-    this.$.fileBug.showBugFiledDialog();
+      (response) => {
+        this.$.fileBug.showBugFiledDialog();
 
-          if (this._fileBugCallback) {
-            this._fileBugCallback();
-          }
-        }, (error) => {
-          this.$.fileBug.fileBugErrorMessage = error;
-        });
+        if (this._fileBugCallback) {
+          this._fileBugCallback();
+        }
+      }, (error) => {
+        this.$.fileBug.fileBugErrorMessage = error;
+      });
     return response;
   }
 
   _commentForBug(alerts) {
+    console.log("++++++++++++ _commentForBug +++++++++++");
+
     return alerts.reduce((comment, alert) => {
       let result = alert.title + '\n\n';
       if (alert.extension) {
@@ -288,26 +305,42 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   _fileBugClicked() {
+    console.log("++++++++++++ _fileBugClicked +++++++++++");
+
     this.$.bugDialog.close();
     this.handleFileBug(this._fileBugModel, this._fileBugCallBack);
   }
 
   _removeBug() {
+    console.log("++++++++++++ _removeBug +++++++++++");
+
     let model = this._removeBugModel;
-    let data = {bugs: [model.bug]};
+    console.log(model);
+    console.log(model.bug);
+
+    let data = {
+      bugs: [{
+        id: model.bug,
+        projectId: model.project
+      }]
+    };
     this.sendAnnotation(model.alert.key, 'remove', data)
-        .then(
-            (response) => {
-              this.$.removeBugDialog.close();
-              this._removeBugErrorMessage = '';
-            },
-            (error) => {
-              this._removeBugErrorMessage = error;
-            });
+      .then(
+          (response) => {
+            this.$.removeBugDialog.close();
+            this._removeBugErrorMessage = '';
+          },
+          (error) => {
+            this._removeBugErrorMessage = error;
+          });
   }
 
   _saveBug() {
-    let data = {bugs: [this.$.bug.value.trim()]};
+    console.log("++++++++++++ _saveBug ");
+
+    let data = {bugs: [{input_url: this.$.bug.value.trim()}]};
+    console.log("++++++++++++ _saveBug " + this.$.bug.value.trim());
+
     if (this.$.autosnooze.checked) {
       let autosnoozeTime = parseInt(this.$.autosnoozeTime.value, 10);
       if (isNaN(autosnoozeTime)) {
@@ -317,22 +350,32 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       let snoozeTime = autosnoozeTime || this._defaultSnoozeTime;
       data.snoozeTime = Date.now() + ONE_MIN_MS * snoozeTime;
     }
+
+    ////////////////// Bug /////////////////////
+    console.log("++++++++++++ _saveBug ++++");
+    console.log(data);
+    console.log(alert.key);
+
     let promises = this._fileBugModel.map((alert) => {
       return this.sendAnnotation(alert.key, 'add', data);
     });
     Promise.all(promises).then(
-        (response) => {
-          this._bugErrorMessage = '';
-          this.$.bug.value = '';
-          this.$.bugDialog.close();
+      (response) => {
+        console.log('---------------');
+        console.log(response);
+        this._bugErrorMessage = '';
+        this.$.bug.value = '';
+        this.$.bugDialog.close();
 
-          if (this._fileBugCallback) {
-            this._fileBugCallback();
-          }
-        },
-        (error) => {
-          this._bugErrorMessage = error;
-        });
+        if (this._fileBugCallback) {
+          this._fileBugCallback();
+        }
+      },
+      (error) => {
+        console.log('---------------');
+        console.log(error);
+        this._bugErrorMessage = error;
+      });
   }
 
   ////////////////////// Snooze ///////////////////////////
