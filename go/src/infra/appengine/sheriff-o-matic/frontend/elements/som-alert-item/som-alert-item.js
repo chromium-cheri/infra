@@ -132,14 +132,28 @@ class SomAlertItem extends Polymer.mixinBehaviors(
   }
 
   _computeBugs(annotation) {
-    // bugData is a map with the bug ids used as keys.
+    // this is a list of type model.MonorailBugs
     let bugs = annotation.bugs;
+
     if (!bugs) return [];
     return bugs.map((bug) => {
-      if (annotation.bugData && bug in annotation.bugData) {
-        return annotation.bugData[bug];
+      console.log("DEBUG DEBUG _computeBugs 222 ")
+      console.log(annotation.bugData.length)
+      for (let i = 0; i < annotation.bugData.length; i++) {
+        console.log('-=-=-=-=-')
+        console.log(annotation.bugData[i])
       }
-      return {'id': bug};
+
+      if (annotation.bugData && bug.id in annotation.bugData) {
+        // Returns a bug of type monorail.Issue
+        console.log("DEBUG DEBUG _computeBugs 333 == returning monorail bugs")
+        return annotation.bugData[bug.id];
+      }
+      console.log("DEBUG DEBUG _computeBugs 444 == returning custom monorail bugs")
+      console.log(bug)
+
+      // Returns a bug of type model.MonorailBugs
+      return bug;
     });
   }
 
@@ -227,10 +241,13 @@ class SomAlertItem extends Polymer.mixinBehaviors(
 
   _removeBug(evt) {
     let bug = evt.model.bug;
+    console.log('-------- som-slert-item ------- _removeBug')
+    console.log(bug)
     this.fire('remove-bug', {
       bug: String(bug.id),
       summary: bug.summary,
-      url: 'https://crbug.com/' + bug.id,
+      project: String(bug.projectId),
+      url: 'https://crbug.com/' + bug.projectId + '/' + bug.id,
     });
   }
 
