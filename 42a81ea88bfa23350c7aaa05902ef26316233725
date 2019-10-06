@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fddcb41a_241cc4d7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-06T05:24:40Z",
+      "side": 1,
+      "message": "Nit: Just do a return here\n\nDo you mean \n(url.hostname \u003d\u003d\u003d \u0027bugs.chromium.org\u0027 \u0026\u0026 /^\\d+$/.test(url.searchParams.get(\u0027id\u0027)) ) || (url.hostname \u003d\u003d\u003d \u0027crbug.com\u0027 \u0026\u0026 /^\\/\\d+$/.test(url.pathname))\n\nI am not sure about the precedence here, but maybe you can put the brackets, for readability?",
+      "revId": "42a81ea88bfa23350c7aaa05902ef26316233725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
