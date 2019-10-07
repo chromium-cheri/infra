@@ -64,9 +64,9 @@ class WorkEnvTest(unittest.TestCase):
     self.admin_user = self.services.user.TestAddUser(
         'admin@example.com', 444)
     self.admin_user.is_site_admin = True
-    self.services.user.TestAddUser('user_111@example.com', 111)
-    self.services.user.TestAddUser('user_222@example.com', 222)
-    self.services.user.TestAddUser('user_333@example.com', 333)
+    self.user_1 = self.services.user.TestAddUser('user_111@example.com', 111)
+    self.user_2 = self.services.user.TestAddUser('user_222@example.com', 222)
+    self.user_3 = self.services.user.TestAddUser('user_333@example.com', 333)
     self.mr = testing_helpers.MakeMonorailRequest(project=self.project)
     self.mr.perms = permissions.READ_ONLY_PERMISSIONSET
 
@@ -3191,6 +3191,30 @@ class WorkEnvTest(unittest.TestCase):
     with self.assertRaises(features_svc.NoSuchHotlistException):
       with self.work_env as we:
         _actual = we.GetHotlist(999)
+
+  def testTransferHotlistOwnership(self):
+    """We can transfer ownership of a hotlist."""
+    pass
+
+  def testTransferHotlistOwnership_NoPermission(self):
+    """We only let hotlist owners transfer hotlist ownership."""
+    pass
+
+  def testTransferHotlistOwnership_RejectNewOwner(self):
+    """We reject attempts when new owner already owns a
+       hotlist with the same name."""
+    owner_ids = [self.user_1.user_id]
+    hotlist = self.work_env.services.features.CreateHotlist(
+        self.cnxn, 'SameName', 'Summary', 'Description',
+        owner_ids, [], False)
+    _other_hotlist = self.work_env.services.features.CreateHotlist(
+        self.cnxn, 'SameName', 'summary', 'description',
+        [self.user_2.user_id], [], False)
+
+    with self.assertRaises(exceptions.InputException):
+      with self.work_env as we:
+        we.TransferHotlistOwnership(
+            hotlist.hotlist_id, self.user_2.user_id, True)
 
   def testListHotlistsByUser_Normal(self):
     self.work_env.services.features.CreateHotlist(
