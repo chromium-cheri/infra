@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d02a8631_be31c7c9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "It\u0027s not customary to have variable names this long in Go but don\u0027t worry about it.",
+      "range": {
+        "startLine": 248,
+        "startChar": 45,
+        "endLine": 248,
+        "endChar": 62
+      },
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3fcec7f_07f50c67",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "The condition is unnecessary. You could do:\n\n  allComments \u003d append(allComments, findRemovedHistograms(inputPath, addedHistograms, removedHistograms)...)\n\nsame below.",
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba588e11_be91e91a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "FYI, I often do instead:\n\n  changedNamespaces :\u003d stringset.Set{}\n\nbut since it\u0027s already the make() style in this file, it\u0027s fine too.",
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cfebde5_6e3ccdc5",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "SplitN(histogram.Name, \".\", 2)",
+      "range": {
+        "startLine": 300,
+        "startChar": 25,
+        "endLine": 300,
+        "endChar": 30
+      },
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76c7039_0d0ddd8a",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "Same",
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582c5647_08f985a3",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "I\u0027d recommend to do a sort.Strings() on the slice, so it\u0027s always in the same order, and not random. Same on line 519.",
+      "range": {
+        "startLine": 505,
+        "startChar": 72,
+        "endLine": 505,
+        "endChar": 82
+      },
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e17ca852_cf2bc4d4",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "Why not inline Removed?",
+      "range": {
+        "startLine": 507,
+        "startChar": 29,
+        "endLine": 507,
+        "endChar": 31
+      },
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "220349ec_c49788e7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 378,
+        "startChar": 31,
+        "endLine": 378,
+        "endChar": 33
+      },
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "510e425e_c26436b8",
+        "filename": "go/src/infra/tricium/functions/metrics/test/src/namespace/add_namespace.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T16:59:46Z",
+      "side": 1,
+      "message": "I\u0027ll have to ask you to rename the directory \u0027test\u0027 to \u0027testdata\u0027. That\u0027s the customary way to keep test data files in Go.\nSadly, this is only documented when you run \u0027go help test\u0027. Shrug.",
+      "revId": "521ca29ae4bb2c8b81e5c588d6b176b3b8ccdab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
