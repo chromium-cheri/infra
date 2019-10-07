@@ -4,14 +4,14 @@
 
 .PHONY: test clean
 
-histograms-check:
-	go build -o histograms_check
+metrics-analyzer:
+	go build -o metrics_analyzer
 
-test: histograms-check
-	./histograms_check -input=test -output=out
+test: metrics-analyzer
+	./metrics_analyzer -input=test -output=out
 
 unit-test:
-	go test histograms_check_test.go histograms_check.go
+	go test histograms_check_test.go config_check_test.go metrics_analyzer.go histograms_check.go config_check.go
 
 clean:
-	rm -rf out histograms-check
+	rm -rf out metrics_analyzer
