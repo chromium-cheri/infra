@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ddd637e_0a0f14b1",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "issue.fetchRelatedIssues already does something like this but I couldn\u0027t figure out how to use it!  Do you know how?  Looks like it uses the `dispatch` function but I didn\u0027t understand it.",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 584,
+        "endChar": 7
+      },
+      "revId": "affdf5e84a8e28f0dff2e704db750952d2b2af65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

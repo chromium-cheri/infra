@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b70bd151_e10c2d61",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83919e9_d70a9059",
+      "range": {
+        "startLine": 381,
+        "startChar": 31,
+        "endLine": 381,
+        "endChar": 32
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4f4cb38_ba062133",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442ae3d4_efc03ab9",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4f4cb38_ba062133",
+      "range": {
+        "startLine": 382,
+        "startChar": 25,
+        "endLine": 382,
+        "endChar": 56
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "623fde04_2fcf634d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3853fe_991298c4",
+      "range": {
+        "startLine": 387,
+        "startChar": 22,
+        "endLine": 387,
+        "endChar": 49
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f00af4e_6a7653cb",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "dbc53f1a_58a046f6",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f00af4e_6a7653cb",
+      "range": {
+        "startLine": 383,
+        "startChar": 8,
+        "endLine": 393,
+        "endChar": 49
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3963e73_6a72b6e8",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cab8804_756beaaf",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "First part done.\n\nNot sure about how we ought to use ISSUE_TYPE but I agree, it\u0027s a good idea!",
+      "parentUuid": "c3963e73_6a72b6e8",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 75
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +274,53 @@
       "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278c5370_54c891e0",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "It would be nice if `ListReferencedIssues` would just set the meansOpen for each returned issue.  It could continue to return a pair of lists but the issues inside them could be tagged correctly.",
+      "parentUuid": "800a2975_454f011b",
+      "range": {
+        "startLine": 594,
+        "startChar": 10,
+        "endLine": 594,
+        "endChar": 75
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3db7960_65f7ac40",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-07T16:03:45Z",
+      "side": 1,
+      "message": "I expected ListReferencedIssues to give me this but it doesn\u0027t.  Is this a bug in the server?",
+      "range": {
+        "startLine": 595,
+        "startChar": 10,
+        "endLine": 595,
+        "endChar": 44
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
