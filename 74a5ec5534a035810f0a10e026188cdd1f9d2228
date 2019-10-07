@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fea34b1_4083db6a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T18:39:05Z",
+      "side": 1,
+      "message": "Nit: Remove these? (and below)",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 44
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51fc6ff1_205c7846",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T18:39:05Z",
+      "side": 1,
+      "message": "Optional consideration for SoM\u0027s frontend codebase. If you wanted, you could use:\n\nthis.dispatchEvent(new Event(\u0027remove-bug\u0027, {/* eventInit here... */}));\n\nthis.dispatchEvent is a native Web Components API whereas this.fire is a Polymer specific API that becomes deprecated with LitElement. So this syntax could make a potential future upgrade smoother. But I don\u0027t think it\u0027s a big deal either way because it\u0027s not too hard to change if you decide to upgrade to Lit-Element in the future.",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5e4446_ee92f279",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.html",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T18:39:05Z",
+      "side": 1,
+      "message": "Bug URL or number perhaps? If we can, I think it\u0027d be good to support multiple input formats. \n\nprojectName:issueId (ie: chromium:1234), for example, is also a pretty standard way of accepting bug IDs with project names throughout Monorail and other tools like Gerrit.",
+      "range": {
+        "startLine": 119,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa3a3d84_98d08a5e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T18:39:05Z",
+      "side": 1,
+      "message": "Nit: One semicolon?",
+      "range": {
+        "startLine": 300,
+        "startChar": 36,
+        "endLine": 300,
+        "endChar": 38
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab6898f_2830d757",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T18:39:05Z",
+      "side": 1,
+      "message": "Is this URL necessary? Since the issue URL can be derived from the issue id and project name, I don\u0027t think we need to store this - I don\u0027t think the format the user originally entered the issue in necessarily needs to be preserved.",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b433f1ad_90758fec",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T18:39:05Z",
+      "side": 1,
+      "message": "Some naming nits that are probably outside the scope of the CL since it looks like this might extend to code outside of this CL. If we can, I\u0027d like to do: \n\n- BugId -\u003e LocalId or just Id\n- ProjectID -\u003e ProjectName\n\nThese are the terms Monorail uses within itself for these concepts, so I think having some consistency in naming is nice, but it\u0027s not a super big deal either way.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 1
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e8690f3_8f323f58",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T18:39:05Z",
+      "side": 1,
+      "message": "Could we do this processing on the frontend? I\u0027d rather have an API endpoint that takes in \"pure data\" including only an issue Id and a project Name and have the frontend run validation against the user input. There are a lot of advantages to this: \n\n- No server roundtrip required to show the user formatting errors. ie: if the user messes up the URL format, the frontend can immediately tell the user there\u0027s a problem without having to wait for the network. \n- Easier to extend the frontend to do things like handle new input formats. \n- Less data being sent to and from the server for messages + errors.\n\nWe\u0027d still need the server to validate if an issue exists, but the frontend could take the load off of some other checks.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 1
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
