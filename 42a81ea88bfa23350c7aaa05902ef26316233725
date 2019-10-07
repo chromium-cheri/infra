@@ -16,6 +16,24 @@
       "revId": "42a81ea88bfa23350c7aaa05902ef26316233725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cf3854_03177346",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-10-07T22:32:26Z",
+      "side": 1,
+      "message": "Yes. I think it\u0027s clear enough that `\u0026\u0026` evaluates before `||` though. I always used\nthis kind of `disjunctive normal form` with line break after each `||`. Each line is a valid condition and satisfying any line would make the entire expression true. I find this form quite readable and don\u0027t really need brackets. In fact, I would argue that finding the matching bracket could be hard.\nThat\u0027s just my personal preference though. Let me know if you think otherwise.",
+      "parentUuid": "fddcb41a_241cc4d7",
+      "revId": "42a81ea88bfa23350c7aaa05902ef26316233725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
