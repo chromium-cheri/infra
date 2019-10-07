@@ -1,0 +1,12 @@
+diff --git a/ncurses/base/MKlib_gen.sh b/ncurses/base/MKlib_gen.sh
+index 4f7f19de..b512af4f 100755
+--- a/ncurses/base/MKlib_gen.sh
++++ b/ncurses/base/MKlib_gen.sh
+@@ -505,4 +505,6 @@ $preprocessor $TMP 2>/dev/null \
+ 	-e 's/^[ 	]*#/#/' \
+ 	-e '/#ident/d' \
+ 	-e '/#line/d' \
+-| sed -f $ED4
++| sed -f $ED4 \
++| sed -e '/^ mouse_trafo (int/,/^ z)$/c #undef mouse_trafo\n mouse_trafo (int * a1, int * a2, NCURSES_BOOL z)'
++# Above is to remove multi line macro usage not working on old compiler.
