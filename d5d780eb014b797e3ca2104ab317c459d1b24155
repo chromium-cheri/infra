@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d088f3_3c25b446",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-07T17:40:03Z",
+      "side": 1,
+      "message": "\u003e Exactly one space required after comma.\n\u003e To disable, add: # pylint: disable\u003dbad-whitespace\n\nPlease Fix",
+      "parentUuid": "f7f341c5_8508c884",
+      "revId": "d5d780eb014b797e3ca2104ab317c459d1b24155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
