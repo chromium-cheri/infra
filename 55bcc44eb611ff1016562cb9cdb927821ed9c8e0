@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43a174b4_acb3c63a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/args_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-07T18:04:00Z",
+      "side": 1,
+      "message": "Maybe add a comment why a copy needs to be created to avoid future refactorings introducing the same bug.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 67
+      },
+      "revId": "55bcc44eb611ff1016562cb9cdb927821ed9c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
