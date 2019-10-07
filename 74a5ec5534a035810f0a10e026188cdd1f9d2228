@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4648a5c1_edf9d2a6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-07T22:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fea34b1_4083db6a",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 44
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51fc6ff1_205c7846",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d36ec8_38c9cb87",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-07T22:36:34Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I replaced this.fire(...) with this.dispathEvent(new CustomEvent(...)).",
+      "parentUuid": "51fc6ff1_205c7846",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ec94a265_aa649862",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-07T22:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3a3d84_98d08a5e",
+      "range": {
+        "startLine": 300,
+        "startChar": 36,
+        "endLine": 300,
+        "endChar": 38
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab6898f_2830d757",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 11
@@ -114,6 +186,30 @@
       "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d169dea7_e294448a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-07T22:36:34Z",
+      "side": 1,
+      "message": "Yeah, I also thought about this. The InputURL is used to store data when the user links a bug via the \"Link Bug\" UI. When that happens, we don\u0027t know which project the bug belongs to, and it might not be sufficient to assume that all bugs linked in fuchsia tree will only be fuchsia bugs and similarly for chromium. It is possible that infrastructure bugs (i.e LUCI, BuildBucket, FindIt) will impact multiple trees. However, this design will require that the end user provide information on the project id, so possible choices are:\n\nchromium:1234 \u003d\u003e maps to chromium\ncrbug.com/1234 \u003d\u003e maps to chromium\nbugs.chromium.org/1234 \u003d\u003e maps to chromium\nbugs.chromium.org/detail?id\u003d1234 \u003d\u003e maps to chromium\n\nfuchsia:1234 \u003d\u003e maps to fuchsia\nfxb/1234 \u003d\u003e maps to fuchsia\nbugs.fuchsia.dev/1234 \u003d\u003e maps to fuchsia\nbugs.fuchsia.dev/detail?id\u003d1234 \u003d\u003e maps to fuchsia",
+      "parentUuid": "dab6898f_2830d757",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
