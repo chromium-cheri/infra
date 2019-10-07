@@ -156,6 +156,9 @@ func TestCreateListDeleteAccount(t *testing.T) {
 						So(resp.Accounts, ShouldHaveLength, 1)
 					})
 				})
+				Convey("when ModAccount is called to update the account", func() {
+					So(err, ShouldBeNil)
+				})
 				Convey("when ModAccount is called to delete the account", func() {
 					req := &qscheduler.DeleteAccountRequest{
 						PoolId:    poolID,
