@@ -2249,14 +2249,17 @@
     "name": "building tool.fetch sources.find patches in patches",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
+      "@@@STEP_LOG_LINE@glob@[CACHE]\\builder\\package_repo\\tool\\patches\\archive.tgz@@@",
       "@@@STEP_LOG_END@glob@@@"
     ]
   },
   {
     "cmd": [
-      "git",
-      "apply",
-      "-v"
+      "patch",
+      "--verbose",
+      "-p1",
+      "-i",
+      "[CACHE]\\builder\\package_repo\\tool\\patches\\archive.tgz"
     ],
     "cwd": "[START_DIR]\\3pp\\wd\\tool\\windows-amd64\\1.5.0-rc1\\checkout\\src\\go.repo\\tool",
     "env": {
@@ -2268,8 +2271,7 @@
       "_3PP_TOOL_PLATFORM": "windows-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
     },
-    "infra_step": true,
-    "name": "building tool.fetch sources.git apply",
+    "name": "building tool.fetch sources.apply patches",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@"
     ]

@@ -268,6 +268,8 @@ def GenTests(api):
       ), api.cipd.example_describe(
         '3pp/tools/already_uploaded/%s' % plat,
         version='version:1.5.0-rc1', test_data_tags=['version:1.5.0-rc1']))
+      + api.step_data('building tool.fetch sources.find patches in patches',
+                      api.file.glob_paths(['archive.tgz']))
     )
 
     if plat_name != 'win':
