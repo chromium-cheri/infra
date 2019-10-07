@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f90e44d5_34a9c546",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-07T18:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e511de82_faec1161",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "629aaa5f_4056cf79",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daaa7b73_88b50267",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-07T18:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "629aaa5f_4056cf79",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ad5a4ee9_fe9673bb",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-07T18:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f78c2c4_fa3327ab",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdec1a7b_77de32c0",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
         "patchSetId": 10
@@ -64,6 +118,24 @@
       "writtenOn": "2019-10-07T17:33:58Z",
       "side": 1,
       "message": "(everywhere)\n\nDo not use log.Fatalf(), use t.Fatalf(). https://golang.org/pkg/testing/#T.Fatalf\nDo not use log.Printf(), use t.Logf(). https://golang.org/pkg/testing/#T.Logf",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03ab194_e67e2cb5",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-07T18:46:06Z",
+      "side": 1,
+      "message": "Is there any way I can change mockMilestoneDate (which mocks the getMilestoneDate function) to take in t *testing.T so I can call t.Fatalf() in that function?",
+      "parentUuid": "bdec1a7b_77de32c0",
       "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
