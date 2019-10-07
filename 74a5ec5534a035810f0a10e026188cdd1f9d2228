@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c2c32c93_ab905bfc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T22:40:51Z",
+      "side": 1,
+      "message": "I think I may be confused on some details of the design here - would the ProjectID field provide the project that a bug is associated with?",
+      "parentUuid": "d169dea7_e294448a",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b433f1ad_90758fec",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 11
