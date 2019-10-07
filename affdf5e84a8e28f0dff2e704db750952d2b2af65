@@ -22,6 +22,30 @@
       "revId": "affdf5e84a8e28f0dff2e704db750952d2b2af65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22da76ad_49683242",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T21:11:02Z",
+      "side": 1,
+      "message": "Yup, it\u0027s an async action creator using Redux-Thunk. The syntax is a bit odd when you first see it, but it\u0027s something like: \n\nstore.dispatch(fetchRelatedIssues(issue));\n\nie: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/help/mr-cue/mr-fed-ref-cue.js?l\u003d59 \n\nWhere: \n\n- store is a variable for Monorail\u0027s current Redux store, imported from reducers/base.js\n- dispatch is a function to run a specific action to mutate the Redux store. \n- fetchRelatedIssues is a function that generates an async function that can be run by a dispatch call. (This is where Redux-Thunk adds syntactic sugar to allow dispatch to run this sort of syntax). \n\nThe general idea to to allow running several batched Redux actions in a single function call to allow encapsulating the state changes that happen when running async code. ie: a typical async request will have multiple states including in-flight (request was sent but no response yet), success (server responded with data), and error (server responded with error), and it\u0027s nice to be able to package all of that into one shared function. \n\nJust in case more context is helpful, this was a helpful post I once read on \"why Thunks\": https://stackoverflow.com/questions/34570758/why-do-we-need-middleware-for-async-flow-in-redux/34599594#34599594 \n\nTL;DR - This style is mostly syntactic sugar to allow consistently dispatching both async and non-async actions in Redux.",
+      "parentUuid": "4ddd637e_0a0f14b1",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 584,
+        "endChar": 7
+      },
+      "revId": "affdf5e84a8e28f0dff2e704db750952d2b2af65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -301,6 +301,30 @@
     },
     {
       "key": {
+        "uuid": "3f02c618_d12b7a8e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T21:11:02Z",
+      "side": 1,
+      "message": "I\u0027d agree with this API change. A lot of the API was developed before work on the frontend was started, so we didn\u0027t always make the best calls on what the frontend needed. \n\nThis format would feel more canonical and less bespoke even though it duplicates data a bit more.",
+      "parentUuid": "278c5370_54c891e0",
+      "range": {
+        "startLine": 594,
+        "startChar": 10,
+        "endLine": 594,
+        "endChar": 75
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3db7960_65f7ac40",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -312,6 +336,30 @@
       "writtenOn": "2019-10-07T16:03:45Z",
       "side": 1,
       "message": "I expected ListReferencedIssues to give me this but it doesn\u0027t.  Is this a bug in the server?",
+      "range": {
+        "startLine": 595,
+        "startChar": 10,
+        "endLine": 595,
+        "endChar": 44
+      },
+      "revId": "183598e69ccb9539f9cdd791f2834b6c01aa3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88d6959a_3d04e358",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-07T21:11:02Z",
+      "side": 1,
+      "message": "(See comment thread above. It\u0027s an intentional API choice but a confusing one)",
+      "parentUuid": "b3db7960_65f7ac40",
       "range": {
         "startLine": 595,
         "startChar": 10,
