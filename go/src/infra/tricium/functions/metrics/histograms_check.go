@@ -63,6 +63,7 @@ or a milestone in MXX format.`
 	removedHistogramError = `[ERROR]: Do not delete %s from histograms.xml. 
 Instead, mark unused histograms as obsolete and annotate them with the date or milestone in the <obsolete> tag entry:
 https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries`
+	addedNamespaceWarning = `[WARNING]: Are you sure you want to add the namespace %s to histograms.xml?`
 )
 
 var (
@@ -244,27 +245,24 @@ func analyzeFile(inputPath string, tempDir string, filesChanged *diffsPerFile) [
 	f := openFileOrDie(inputPath)
 	defer closeFileOrDie(f)
 	// Analyze added lines in file (if any)
-	comments, addedHistograms := analyzeChangedLines(bufio.NewScanner(f), inputPath, filesChanged.addedLines[inputPath], ADDED)
+	comments, addedHistograms, addedNamespaces, namespaceLineNums := analyzeChangedLines(bufio.NewScanner(f), inputPath, filesChanged.addedLines[inputPath], ADDED)
 	allComments = append(allComments, comments...)
 	// Analyze removed lines in file (if any)
 	tempPath := filepath.Join(tempDir, inputPath)
 	oldFile := openFileOrDie(tempPath)
 	defer closeFileOrDie(oldFile)
-	_, removedHistograms := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[inputPath], REMOVED)
+	_, removedHistograms, removedNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[inputPath], REMOVED)
 	// Identify any removed histograms
-	for _, histogram := range removedHistograms.Difference(addedHistograms).ToSlice() {
-		comment := &tricium.Data_Comment{
-			Category: fmt.Sprintf("%s/%s", category, "Removed"),
-			Message:  fmt.Sprintf(removedHistogramError, histogram),
-			Path:     inputPath,
-		}
-		log.Printf("ADDING Comment for %s: %s", histogram, "[ERROR]: Removed Histogram")
-		allComments = append(allComments, comment)
+	if comments = findRemovedHistograms(inputPath, addedHistograms, removedHistograms); comments != nil {
+		allComments = append(allComments, comments...)
+	}
+	if comments = findAddedNamespaces(inputPath, addedNamespaces, removedNamespaces, namespaceLineNums); comments != nil {
+		allComments = append(allComments, comments...)
 	}
 	return allComments
 }
 
-func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int, mode changeMode) ([]*tricium.Data_Comment, stringset.Set) {
+func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int, mode changeMode) ([]*tricium.Data_Comment, stringset.Set, stringset.Set, map[string]int) {
 	var comments []*tricium.Data_Comment
 	// Struct that holds line numbers of different tags in histogram
 	var metadata *Metadata
@@ -275,6 +273,8 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 	// If any line in the histogram showed up as an added or removed line in the diff
 	var histogramChanged bool
 	changedHistograms := make(stringset.Set)
+	changedNamespaces := make(stringset.Set)
+	namespaceLineNums := make(map[string]int)
 	lineNum := 1
 	changedIndex := 0
 	for scanner.Scan() {
@@ -297,6 +297,9 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			if histogramChanged {
 				histogram := bytesToHistogram(currHistogram, metadata)
 				changedHistograms.Add(histogram.Name)
+				namespace := strings.Split(histogram.Name, ".")[0]
+				changedNamespaces.Add(namespace)
+				namespaceLineNums[namespace] = metadata.HistogramLineNum
 				// Only check new (added) histograms are correct
 				if mode == ADDED {
 					if comment := checkHistogram(path, currHistogram, metadata); comment != nil {
@@ -317,7 +320,7 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 		}
 		lineNum++
 	}
-	return comments, changedHistograms
+	return comments, changedHistograms, changedNamespaces, namespaceLineNums
 }
 
 func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*tricium.Data_Comment {
@@ -495,6 +498,35 @@ func createExpiryComment(message string, path string, metadata *Metadata) *trici
 		Path:      path,
 		StartLine: int32(metadata.HistogramLineNum),
 	}
+}
+
+func findRemovedHistograms(path string, addedHistograms stringset.Set, removedHistograms stringset.Set) []*tricium.Data_Comment {
+	var comments []*tricium.Data_Comment
+	for _, histogram := range removedHistograms.Difference(addedHistograms).ToSlice() {
+		comment := &tricium.Data_Comment{
+			Category: fmt.Sprintf("%s/%s", category, "Removed"),
+			Message:  fmt.Sprintf(removedHistogramError, histogram),
+			Path:     path,
+		}
+		log.Printf("ADDING Comment for %s: %s", histogram, "[ERROR]: Removed Histogram")
+		comments = append(comments, comment)
+	}
+	return comments
+}
+
+func findAddedNamespaces(path string, addedNamespaces stringset.Set, removedNamespaces stringset.Set, namespaceLineNums map[string]int) []*tricium.Data_Comment {
+	var comments []*tricium.Data_Comment
+	for _, namespace := range addedNamespaces.Difference(removedNamespaces).ToSlice() {
+		comment := &tricium.Data_Comment{
+			Category:  fmt.Sprintf("%s/%s", category, "Namespace"),
+			Message:   fmt.Sprintf(addedNamespaceWarning, namespace),
+			Path:      path,
+			StartLine: int32(namespaceLineNums[namespace]),
+		}
+		log.Printf("ADDING Comment for %s at line %d: %s", namespace, comment.StartLine, "[WARNING]: Added Namespace")
+		comments = append(comments, comment)
+	}
+	return comments
 }
 
 func openFileOrDie(path string) *os.File {
