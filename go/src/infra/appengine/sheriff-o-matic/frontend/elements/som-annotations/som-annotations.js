@@ -99,7 +99,6 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   fetch() {
     this.annotationError.action = 'Fetching all annotations';
     this.fetchAnnotations().catch((error) => {
-      let old = this.annotationError;
       this.annotationError.message = error;
       this.notifyPath('annotationError.message');
     });
@@ -163,7 +162,6 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     this.sendAnnotation(alert.key, detail.type, detail.change)
         .then((response) => {})
         .catch((error) => {
-          let old = this.annotationError;
           this.annotationError.message = error;
           this.notifyPath('annotationError.message');
         });
@@ -236,7 +234,13 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   _linkNewBug() {
     // TODO(zhangtiff): Move annotation creation to the backend.
-    let data = {bugs: [this.$.fileBug.filedBugId]};
+    const data = {
+      bugs: [{
+        id: this.$.fileBug.filedBugId,
+        projectId: this.$.fileBug.projectId,
+      }]
+    };
+
     let promises = this._fileBugModel.map((alert) => {
       return this.sendAnnotation(alert.key, 'add', data);
     })
@@ -293,8 +297,13 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   _removeBug() {
-    let model = this._removeBugModel;
-    let data = {bugs: [model.bug]};
+    const model = this._removeBugModel;
+    const data = {
+      bugs: [{
+        id: model.bug,
+        projectId: model.project,
+      }]
+    };
     this.sendAnnotation(model.alert.key, 'remove', data)
         .then(
             (response) => {
@@ -307,7 +316,8 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   _saveBug() {
-    let data = {bugs: [this.$.bug.value.trim()]};
+    const data = {bugs: [{input_url: this.$.bug.value.trim()}]};
+
     if (this.$.autosnooze.checked) {
       let autosnoozeTime = parseInt(this.$.autosnoozeTime.value, 10);
       if (isNaN(autosnoozeTime)) {
@@ -317,6 +327,7 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       let snoozeTime = autosnoozeTime || this._defaultSnoozeTime;
       data.snoozeTime = Date.now() + ONE_MIN_MS * snoozeTime;
     }
+
     let promises = this._fileBugModel.map((alert) => {
       return this.sendAnnotation(alert.key, 'add', data);
     });
