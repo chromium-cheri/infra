@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e511de82_faec1161",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 10
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T17:33:58Z",
+      "side": 1,
+      "message": "Why is this file being created?\n\nCould you make the related test case output in a temporary directory instead?",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "629aaa5f_4056cf79",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T17:33:58Z",
+      "side": 1,
+      "message": "This check is unnecessary when using the ellipsis form on the next line.",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f78c2c4_fa3327ab",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T17:33:58Z",
+      "side": 1,
+      "message": "Please move everything to testdata, as noted on https://polymer2-chromium-review.googlesource.com/c/infra/infra/+/1844346",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdec1a7b_77de32c0",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-07T17:33:58Z",
+      "side": 1,
+      "message": "(everywhere)\n\nDo not use log.Fatalf(), use t.Fatalf(). https://golang.org/pkg/testing/#T.Fatalf\nDo not use log.Printf(), use t.Logf(). https://golang.org/pkg/testing/#T.Logf",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
