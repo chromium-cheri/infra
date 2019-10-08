@@ -108,9 +108,8 @@ func (r *TaskSet) CheckTasksAndRetry(ctx context.Context, client swarming.Client
 				return errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
 			}
 			r.retries++
-		} else {
-			logging.Debugf(ctx, "Not retrying %s", testRun.Name)
-		}
+		} 
+		// if the test completed, we should emit a log here.
 	}
 	return nil
 }
