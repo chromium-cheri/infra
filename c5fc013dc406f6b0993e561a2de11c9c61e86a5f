@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b2c40348_a239ecea",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "That\u0027s the plan.",
+      "parentUuid": "6e6d5e97_8ad57576",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "022e261a_d8db185d",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee61acb_e0ec27e7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022e261a_d8db185d",
+      "range": {
+        "startLine": 103,
+        "startChar": 82,
+        "endLine": 103,
+        "endChar": 100
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "564d3515_39423858",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1643d073_25fc6f27",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 4
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b02e8a30_530c666c",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26a832f_9987aeec",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b02e8a30_530c666c",
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "c4573752_d3465d58",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa8474c6_55687d41",
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efe6e13f_0d04f5f7",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
         "patchSetId": 2
@@ -116,6 +224,30 @@
       "writtenOn": "2019-10-08T21:22:15Z",
       "side": 1,
       "message": "Would we worthwhile adding an object to take care of this, like lucifer does.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5774bb_c732aff1",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Soon we\u0027ll transition away from ssw, so all of this is temporary. I don\u0027t think it\u0027s worth adding the logdog object.",
+      "parentUuid": "efe6e13f_0d04f5f7",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "bec67ab9_6f89bdb5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Do you have examples of how to do that? Currently ssw doesn\u0027t use logging.* at all.",
+      "parentUuid": "7650d655_0fac9968",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f51e5fab_99d92424",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
         "patchSetId": 2
@@ -165,6 +321,24 @@
       "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc094d2c_4c870535",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51e5fab_99d92424",
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "cceb67e7_ff63775f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76c57c4d_4814861e",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9edd2b85_efa011ad",
         "filename": "go/src/infra/libs/skylab/sideeffects/config.go",
         "patchSetId": 2
@@ -211,6 +409,30 @@
       "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b99d95_8456661d",
+        "filename": "go/src/infra/libs/skylab/sideeffects/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-08T23:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9edd2b85_efa011ad",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
