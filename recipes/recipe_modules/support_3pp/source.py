@@ -225,4 +225,8 @@ def _do_checkout(api, workdir, spec, version):
         'find patches in %s' % patch_dir,
         spec.host_dir.join(*(patch_dir.split('/'))), '*'))
     with api.context(cwd=checkout_dir):
-      api.git('apply', '-v', *patches)
+      for patch in patches:
+        # Do not use `git apply` here, because `git apply` does not work when
+        # run_locally.sh is used.
+        apply_cmd = ['patch', '--verbose', '-p1', '-i', patch]
+        api.step('apply patche', apply_cmd)
