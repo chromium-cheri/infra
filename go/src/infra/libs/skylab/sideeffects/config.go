@@ -14,6 +14,9 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/side_effects"
 )
 
+// ConfigFileName describes the file containing the side_effects.Config JSONpb.
+const ConfigFileName = "side_effects_config.json"
+
 // ValidateConfig checks the presence of all required fields in
 // side_effects.Config and the existence of all required files.
 func ValidateConfig(c *side_effects.Config) error {

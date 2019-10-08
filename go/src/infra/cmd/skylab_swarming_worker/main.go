@@ -73,6 +73,7 @@ type args struct {
 	xTestArgs           string
 	deployActions       string
 	isolatedOutdir      string
+	sideEffectsConfig   string
 }
 
 func parseArgs() *args {
@@ -98,6 +99,8 @@ func parseArgs() *args {
 		"Actions to execute for a deploytask")
 	flag.StringVar(&a.isolatedOutdir, "isolated-outdir", "",
 		"Directory to place isolated output into. Generate no isolated output if not set.")
+	flag.StringVar(&a.sideEffectsConfig, "side-effect-config", "",
+		"JSONpb string of side_effects.Config to be dropped into the results directory. Nothing is dropped if empty.")
 	flag.Parse()
 
 	return a
@@ -143,6 +146,13 @@ func mainInner(a *args) error {
 		ta.LogDogFile = fifoPath
 	}
 
+	if a.sideEffectsConfig != "" {
+		err = dropSideEffectsConfig(a.sideEffectsConfig, i.ResultsDir, annotWriter)
+		if err != nil {
+			return err
+		}
+	}
+
 	luciferErr := runLuciferTask(i, a, annotWriter, ta)
 
 	if luciferErr != nil {
@@ -173,6 +183,7 @@ func mainInner(a *args) error {
 		annotations.StepLink(annotWriter, "Task results (Stainless)", i.Info.Task.StainlessURL())
 		annotations.StepClosed(annotWriter)
 	}
+
 	if err := i.Close(); err != nil {
 		return err
 	}
