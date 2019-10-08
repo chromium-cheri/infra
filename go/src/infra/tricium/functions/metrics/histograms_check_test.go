@@ -56,6 +56,8 @@ func mockMilestoneDate(milestone int) (time.Time, error) {
 		date, _ = time.Parse(dateMilestoneFormat, "2019-07-25T00:00:00")
 	case 79:
 		date, _ = time.Parse(dateMilestoneFormat, "2019-10-17T00:00:00")
+	case 83:
+		date, _ = time.Parse(dateMilestoneFormat, "2020-04-23T00:00:00")
 	case 87:
 		date, _ = time.Parse(dateMilestoneFormat, "2020-10-22T00:00:00")
 	case 101:
@@ -200,9 +202,21 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
-				Message:   fmt.Sprintf("[INFO]: Expiry date is in 30 days"),
+				Message:   fmt.Sprintf("[INFO]: Expiry date is in 30 days."),
 				StartLine: 3,
 				Path:      "test/src/expiry/milestone/good_milestone.xml",
+			},
+		})
+	})
+
+	Convey("Analyze XML file with no errors: good milestone expiry, but greater than 6 months out", t, func() {
+		results := analyzeXMLTestFile(t, "expiry/milestone/over_6months_milestone.xml", emptyPatch, tempDir, singleEnums)
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
+				Message:   fmt.Sprintf("[INFO]: Expiry date is in 219 days.") + changeMilestoneExpiry,
+				StartLine: 3,
+				Path:      "test/src/expiry/milestone/over_6months_milestone.xml",
 			},
 		})
 	})
@@ -224,7 +238,7 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
-				Message:   farExpiryWarning,
+				Message:   farExpiryWarning + changeMilestoneExpiry,
 				StartLine: 3,
 				Path:      "test/src/expiry/milestone/over_year_milestone.xml",
 			},
@@ -236,7 +250,7 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
-				Message:   farExpiryWarning,
+				Message:   farExpiryWarning + changeMilestoneExpiry,
 				StartLine: 3,
 				Path:      "test/src/expiry/milestone/over_year_milestone_3.xml",
 			},
@@ -287,7 +301,7 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
-				Message:   fmt.Sprintf("[INFO]: Expiry date is in 30 days"),
+				Message:   fmt.Sprintf("[INFO]: Expiry date is in 30 days."),
 				StartLine: 3,
 				Path:      "test/src/obsolete/good_obsolete_milestone.xml",
 			},
@@ -495,7 +509,7 @@ func defaultExpiryInfo(path string) *tricium.Data_Comment {
 func defaultExpiryInfoLine(path string, startLine int) *tricium.Data_Comment {
 	return &tricium.Data_Comment{
 		Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
-		Message:   fmt.Sprintf("[INFO]: Expiry date is in 104 days"),
+		Message:   fmt.Sprintf("[INFO]: Expiry date is in 104 days."),
 		StartLine: int32(startLine),
 		Path:      path,
 	}
