@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f8393e8_fd5b83ef",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-bug-manager-behavior.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-08T05:00:27Z",
+      "side": 1,
+      "message": "suggestion: could this just go in AnnotationManagerBehavior?",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 15
+      },
+      "revId": "853d55d55061c1e08f117280b02e4410952e4d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

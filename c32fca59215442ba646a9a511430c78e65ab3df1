@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9544371f_03eeaedc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-08T05:00:27Z",
+      "side": 1,
+      "message": "Out of curiosity, why disable the linter here rather than just adding a line break?",
+      "range": {
+        "startLine": 763,
+        "startChar": 89,
+        "endLine": 763,
+        "endChar": 119
+      },
+      "revId": "c32fca59215442ba646a9a511430c78e65ab3df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c3673d1_207260ba",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-08T05:00:27Z",
+      "side": 1,
+      "message": "How expensive are these \"compute\" methods? Should we just be attaching the bug numbers and descriptions to the alert somehow instead of recomputing it every time?",
+      "range": {
+        "startLine": 763,
+        "startChar": 45,
+        "endLine": 763,
+        "endChar": 62
+      },
+      "revId": "c32fca59215442ba646a9a511430c78e65ab3df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
