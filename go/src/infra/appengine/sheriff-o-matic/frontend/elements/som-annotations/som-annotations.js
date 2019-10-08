@@ -8,6 +8,9 @@ const DefaultSnoozeTimes = {
 
 const ONE_MIN_MS = 1000 * 60;
 
+// TODO(yuanzhi) Consider construct this list from a monorail query.
+const MONORAIL_PROJECTS = ['chromium', 'fuchsia', 'gn', 'monorail', 'v8', 'webrtc'];
+
 class SomAnnotations extends Polymer.mixinBehaviors(
     [AnnotationManagerBehavior, PostBehavior, AlertTypeBehavior], Polymer.Element) {
 
@@ -99,7 +102,6 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   fetch() {
     this.annotationError.action = 'Fetching all annotations';
     this.fetchAnnotations().catch((error) => {
-      let old = this.annotationError;
       this.annotationError.message = error;
       this.notifyPath('annotationError.message');
     });
@@ -163,7 +165,6 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     this.sendAnnotation(alert.key, detail.type, detail.change)
         .then((response) => {})
         .catch((error) => {
-          let old = this.annotationError;
           this.annotationError.message = error;
           this.notifyPath('annotationError.message');
         });
@@ -236,7 +237,13 @@ class SomAnnotations extends Polymer.mixinBehaviors(
 
   _linkNewBug() {
     // TODO(zhangtiff): Move annotation creation to the backend.
-    let data = {bugs: [this.$.fileBug.filedBugId]};
+    const data = {
+      bugs: [{
+        id: this.$.fileBug.filedBugId,
+        projectId: this.$.fileBug.projectId,
+      }]
+    };
+
     let promises = this._fileBugModel.map((alert) => {
       return this.sendAnnotation(alert.key, 'add', data);
     })
@@ -306,8 +313,13 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   _removeBug() {
-    let model = this._removeBugModel;
-    let data = {bugs: [model.bug]};
+    const model = this._removeBugModel;
+    const data = {
+      bugs: [{
+        id: model.bug,
+        projectId: model.project,
+      }]
+    };
     this.sendAnnotation(model.alert.key, 'remove', data)
         .then(
             (response) => {
@@ -319,8 +331,118 @@ class SomAnnotations extends Polymer.mixinBehaviors(
             });
   }
 
+  // Parse URL to get bug id if its in the query segment.
+  // ex: crbug.com/issues/detail?id=123 will return 123
+  _getBugIDFromURLQuery(url) {
+    var _params = new URLSearchParams(url.search);
+    if (_params.has('id') && !isNaN(parseInt(_params.get('id')))) {
+      return _params.get('id');
+    }
+    return NaN;
+  }
+
+  // Parse URL to get bug id if its the last path segment
+  // ex: crbug.com/123 will return 123
+  _getBugIDFromURLPath(url) {
+    var pathName = url.pathname;
+    var bugId = pathName.substring(pathName.lastIndexOf('/') + 1);
+    return isNaN(parseInt(bugId)) ? NaN : bugId;
+  }
+
+  // Parse URL to read back bug id as a numerical string.
+  _getBugIDFromURL(url) {
+    var bugId = this._getBugIDFromURLPath(url);
+    return isNaN(bugId) ? this._getBugIDFromURLQuery(url) : bugId;
+  }
+
+  // Parse for input if its in the format
+  // project:bug (ex: chromium:1234)
+  _getBugIDFromString(input) {
+    var fields = input.split(':');
+    if (!input.startsWith("http") && fields.length == 2 && MONORAIL_PROJECTS.includes(fields[0])) {
+      return isNaN(parseInt(fields[1])) ? [] : fields;
+    }
+    return [];
+  }
+
+  // Parse the url object to read back the project name
+  // ex: crbug.com/p/monorail/123 will return monorail
+  // ex: crbug.com/123 will return chromium
+  _getProjectNameFromUrl(url) {
+    var projectName = '';
+    var paths = url.pathname.split('/');
+    if (paths.includes('p')) {
+      projectName = paths[paths.indexOf('p') + 1];
+    }
+    return projectName == undefined ? "chromium" : projectName;
+  }
+
+  // Checks if url begins with http or https, if not, prepend "http://".
+  _cleanupUrl(url) {
+    if (!/^https?:\/\//i.test(url)) {
+      url = 'http://' + url;
+    }
+    return url;
+  }
+
+  _getBugDataFromURL(url) {
+    var projectName = '';
+    var bugID = '';
+
+    // Check if input is in the format "chromium:1234"
+    var bugInfo = this._getBugIDFromString(url);
+    if (bugInfo.length == 2) {
+      projectName = bugInfo[0];
+      bugID = bugInfo[1];
+    } else if (!isNaN(parseInt(url))) {
+      // If input is numerical, default to chromium project.
+      projectName = "chromium";
+      bugID = url;
+    }
+    else {
+      // If input is url, parse both path and query fields for project and bug id.
+      const _url = new URL(this._cleanupUrl(url));
+      switch (_url.hostname) {
+        case "fxb":
+        case "bugs.fuchsia.dev":
+          projectName = "fuchsia";
+          break;
+        case "crbug.com":
+        case "crbug":
+        case "bugs.chromium.org":
+          // Parse url path for project
+          projectName = this._getProjectNameFromUrl(_url);
+          break;
+        default:
+          projectName = "chromium";
+      }
+      bugID = this._getBugIDFromURL(_url);
+      if (isNaN(bugID)) {
+        throw Error('Input ' + url + ' is not a valid Bug ID or URL. ' +
+          'Allowed formats are: \n' +
+          ' <id> (ex:1234, defaults to chromium project) \n' +
+          ' <project>:<id> (ex: chromium:1234) \n' +
+          ' <hostName>/<id> (ex: bugs.chromium.org/1234) \n' +
+          ' <shortName>/<id> (ex: crbugs.com/1234) \n' +
+          ' <FullURL> (ex: https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id=1234) \n');
+      }
+    }
+    return {
+      bugs: [{
+        id: bugID,
+        projectId: projectName,
+      }]
+    }
+  }
+
   _saveBug() {
-    let data = {bugs: [this.$.bug.value.trim()]};
+    var data;
+    try {
+      data = this._getBugDataFromURL(this.$.bug.value.trim());
+    } catch (e) {
+      this._bugErrorMessage = e;
+      return;
+    }
     if (this.$.autosnooze.checked) {
       let autosnoozeTime = parseInt(this.$.autosnoozeTime.value, 10);
       if (isNaN(autosnoozeTime)) {
