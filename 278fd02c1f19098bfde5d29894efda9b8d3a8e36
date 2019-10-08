@@ -139,6 +139,24 @@
       "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3453101_ba52674f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-08T12:49:19Z",
+      "side": 1,
+      "message": "Yes, by declaring mockMilestoneDate() inside this function, so the closure contains the variable `t`.",
+      "parentUuid": "b03ab194_e67e2cb5",
+      "revId": "278fd02c1f19098bfde5d29894efda9b8d3a8e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
