@@ -45,6 +45,54 @@
       "revId": "c32fca59215442ba646a9a511430c78e65ab3df1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35300a88_86879e57",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-10-08T05:54:25Z",
+      "side": 1,
+      "message": "they are not expensive, considering the number of bugs attached to one alert usually is pretty low.\nI\u0027d love to move bug ID and description to alert too. But mainly for readability rather than speed. But having annotation as a separate entity instead of being a set of properties of alert seems to be done on purpose. So I didn\u0027t comment to that change.\nBut yeah, I\u0027m happy to make annotation a property of alert and get rid of the compute methods entirely.",
+      "parentUuid": "5c3673d1_207260ba",
+      "range": {
+        "startLine": 763,
+        "startChar": 45,
+        "endLine": 763,
+        "endChar": 62
+      },
+      "revId": "c32fca59215442ba646a9a511430c78e65ab3df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7462c3fe_00d700fb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-view/som-alert-view.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-10-08T05:54:25Z",
+      "side": 1,
+      "message": "I tried adding line breaks but honestly I don\u0027t feel it\u0027s more readable. And previously I thought the 80-column limit is a project specific config rather than a company-wide style guide. Still, I feel 80-column to be quite limiting.\nI\u0027ll leave it there for now. If we commit to getting rid of all the compute methods, we may not need to disable it at all. If not, I\u0027ll fix it later.",
+      "parentUuid": "9544371f_03eeaedc",
+      "range": {
+        "startLine": 763,
+        "startChar": 89,
+        "endLine": 763,
+        "endChar": 119
+      },
+      "revId": "c32fca59215442ba646a9a511430c78e65ab3df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
