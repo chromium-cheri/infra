@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 """An example of using Remote API to query datastore on live App Engine."""
 
+import datetime
 import os
 import sys
 
@@ -16,9 +17,33 @@ from local_libs import remote_api  # pylint: disable=W
 # Set up the Remote API to use services on the live App Engine.
 remote_api.EnableFinditRemoteApi()
 
-from model.wf_step import WfStep
+from common.waterfall import failure_type
+from model.wf_analysis import WfAnalysis
+from model import result_status
 
-step = WfStep.Get('chromium.memory', 'Linux ASan Tests (sandboxed)', 11413,
-                  'browser_tests')
-with open('/tmp/step.log', 'w') as f:
-  f.write(step.log_data)
+query = WfAnalysis.query(
+    WfAnalysis.result_status == result_status.FOUND_UNTRIAGED,
+    WfAnalysis.build_start_time >= datetime.datetime(2019, 1, 1, 0, 0, 0))
+
+builders = set()
+
+timeout = datetime.datetime.now() + datetime.timedelta(seconds=15)
+it = query.iter()
+for a in it:
+  print '.',
+  sys.stdout.flush()
+  if (a.build_failure_type == failure_type.COMPILE and
+      a.builder_name not in builders):
+    print ''
+    print a.builder_name
+    builders.add(a.builder_name)
+    print datetime.datetime.now() - timeout
+  if timeout < datetime.datetime.now():
+    print "Reached end of allowed time, dumping results early"
+    break
+  if not it.probably_has_next():
+    print "Reached end of results in query, dumping full results"
+    break
+
+with open('whitelist.txt', 'w') as f:
+  f.writelines(b + '\n' for b in sorted(builders))
