@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "fa73aced_df269023",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-08T19:53:36Z",
+      "side": 1,
+      "message": "Thanks, I removed InputURL from the MonorailBug proto. I also moved the bug input parsing from model.go to som-annotation.js. This also allow us to clean up some backend code.\n\nThe new behavior is that we would accept the following types of bug inputs:\n\n1. a number (ex: 123), this will default to \"chromium\"\n2. a short url (ex: crbug/123, fxb/123), this will map to \"chromium\" or \"fuchsia\".\n3. a url (long and short) with project parameter (ex: crbug/p/monorail/123, crbug/p/fuchsia/123), this will respect the project parameter, so that would be \"monorail\" for first example and \"fuchsia\" for second example.\n4. a url (long and short) with bug id in the query field (ex: crbug/detail?id\u003d123), this will map to \"chromium\" with bug id 123.\n5. colon delimited input (ex: fuchsia:123, monorail:123, chromium:123).\n\nI think this give us all the options to map bugs to its respective projectId, and the original behavior is preserved.",
+      "parentUuid": "40b3847c_04b4d5de",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b433f1ad_90758fec",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 11
