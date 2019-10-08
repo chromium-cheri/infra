@@ -83,3 +83,21 @@ func TestAccountAdvanceWithOverflow(t *testing.T) {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)
 	}
 }
+
+// TestAddAccountDescription tests that if a string of description could
+// be added to AccountConfig struct.
+func TestAddAccountDescription(t *testing.T) {
+	t.Parallel()
+	expect := "foo"
+
+	config := &AccountConfig{
+		ChargeRate:       Balance{1, 2, 3},
+		MaxChargeSeconds: 10,
+	}
+	AddAccountDescription(config, expect)
+	actual := config.AccountDescription
+
+	if diff := pretty.Compare(actual, expect); diff != "" {
+		t.Errorf("Unexpected diff (-got +want): %s", diff)
+	}
+}
