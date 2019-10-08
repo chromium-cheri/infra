@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "40b3847c_04b4d5de",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-08T16:29:16Z",
+      "side": 1,
+      "message": "Thanks for explaining! \n\nI think I understand a bit better now - since bugs.fuchsia.dev and bugs.chromium.org are the same instance of Monorail with different domains configured per project (bugs.fuchsia.dev/p/fuchsia and bugs.chromium.org/p/fuchsia are the same project), could we get away with hard-coding a mapping of certain projects to different domains?\n\nie: the default domain is bugs.chromium.org, but if the project is fuschia, we use bugs.fuschia.dev\n\nIf we do that, then I think we could get away with just storing a ProjectID and BugID for each bug and handle computing the URL for issues based on the ProjectID and BugID. One advantage of doing things this way is that it would make it easier to update the URLs if domains end up changing more in the future. One disadvantage is that having a hard-coded mapping wouldn\u0027t adapt as quickly if Monorail ends up expanding domain redirects a lot more and wouldn\u0027t work at all if we have to start adding multiple instances of Monorail, but I think those things are unlikely to happen in the near future. Your call though. \n\nThis point does make me realize that our new domain redirect system in Monorail makes external links a bit more complicated than before, which adds complexity for clients like Sheriff-o-Matic. Maybe in the future, we can use shared code to make those sort of cases easier to handle consistently.",
+      "parentUuid": "5dd3261e_1b5964f8",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 9
+      },
+      "revId": "74a5ec5534a035810f0a10e026188cdd1f9d2228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b433f1ad_90758fec",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 11
