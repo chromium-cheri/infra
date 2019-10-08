@@ -34,6 +34,24 @@
       "revId": "42a81ea88bfa23350c7aaa05902ef26316233725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992688ef_366bb068",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-test-expectations/som-edit-expectation-form.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-10-08T00:31:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4cf3854_03177346",
+      "revId": "42a81ea88bfa23350c7aaa05902ef26316233725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
