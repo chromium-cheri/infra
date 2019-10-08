@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e6d5e97_8ad57576",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "When we move Skylab to a recipe, it would be nice to pull these out of builder properties / isolates.",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022e261a_d8db185d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "This reads weird. Perhaps: \"No file is created if empty\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 82,
+        "endLine": 103,
+        "endChar": 100
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1643d073_25fc6f27",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "if err :\u003d dropSideEffectConfig(...); err !\u003d nil {\n  ...\n}",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 4
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02e8a30_530c666c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "Add new line between gihub.com/... deps and local paths (go.chromium.org, infra)",
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8474c6_55687d41",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "remove newline",
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efe6e13f_0d04f5f7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "Would we worthwhile adding an object to take care of this, like lucifer does.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7650d655_0fac9968",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "Should set this up such that logging.Infof(ctx, ...) sends logs to the right logdog stream.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f51e5fab_99d92424",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "remove spurious newline. Here and everywhere below this line in this function. I don\u0027t think they help readability. The trailing closing brackets already create enough visual separation.",
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c57c4d_4814861e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "I\u0027m a little unhappy that this function returns an error as well as has a side effect. Even though more verbose, I\u0027d prefer:\n\n  err :\u003d errors.Wrap(err, \"drop side_effects.Config\")\n  logErrorToLogdog(err)\n  return err\n\nOr a deffered function to do it just once:\n\n  func dropSideEffectsConfig(...) (err error) {\n    defer func() {\n      if err !\u003d nil {\n        logErrorToLogdog(err)\n      }\n    }()\n\n    ...\n    return errors.Wrap(err, \"drop side_effects.Config\")\n    ...\n\n  }",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9edd2b85_efa011ad",
+        "filename": "go/src/infra/libs/skylab/sideeffects/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-08T21:22:15Z",
+      "side": 1,
+      "message": "Exported constants are often a red flag.\n\nWhy isn\u0027t the function to write side effects in the sideeffects package?\n\n  sideffects.WriteToDisk(resultsdir string, contents string) error\n\nAll the logdog manipulation should still stay out of this package, but writing the file to disk should be handled in here so that you don\u0027t have to export the well-known filename as a constant.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
