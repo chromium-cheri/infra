@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22de1251_441fe597",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-08T18:10:53Z",
+      "side": 1,
+      "message": "Could you do this first before creating the temporary directory, so you could return early if no xml file is modified (?)",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e894a990_0e6b04d9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-08T18:10:53Z",
+      "side": 1,
+      "message": "Please in general follow the comment style described at https://blog.golang.org/godoc-documenting-go-code",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e219b9_48e56df0",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-08T18:10:53Z",
+      "side": 1,
+      "message": "do not make the file executable. You could stat the source file if you want but it\u0027s not a big deal, 0o644 will do.",
+      "range": {
+        "startLine": 257,
+        "startChar": 44,
+        "endLine": 257,
+        "endChar": 48
+      },
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ed962d_02e433a7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-08T18:10:53Z",
+      "side": 1,
+      "message": "Please sort the list, so the comments are always in order. This is for reproducibility in general.",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844ce577_4a4e9c51",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-08T18:10:53Z",
+      "side": 1,
+      "message": "you want to use filepath.Join() so it works correctly on Windows.",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a0faec_9077907c",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-08T18:10:53Z",
+      "side": 1,
+      "message": "Same for all paths.",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
