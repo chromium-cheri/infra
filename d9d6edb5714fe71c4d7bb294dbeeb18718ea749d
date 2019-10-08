@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d54f9cd5_c9ade157",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/cron.yaml",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-08T23:36:48Z",
+      "side": 1,
+      "message": "Thanks for adding this. Just as an FYI (no action required on this CL): since this cron is kind of flaky, I think long-term, one possible solution to this problem would be to use Monorail\u0027s API directly to get bug metadata - That probably would be more reliable than storing duplicates of the data in Sheriff-o-Matic and would more gracefully handle issues on different projects and the like. \n\nThere\u0027s an OKR for Monorail this quarter to open up our pRPC API to other clients, so maybe Sheriff-o-Matic could start using that later on to make some of these integrations easier. This also has potential to help with things like Sheriff-o-Matic\u0027s user autocomplete, etc.",
+      "revId": "d9d6edb5714fe71c4d7bb294dbeeb18718ea749d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69f3ff63_1e98e00c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-08T23:36:48Z",
+      "side": 1,
+      "message": "Thanks for updating this in more places in the codebase.",
+      "revId": "d9d6edb5714fe71c4d7bb294dbeeb18718ea749d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
