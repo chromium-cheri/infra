@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "183c151c_57f140cd",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-09T19:43:35Z",
+      "side": 1,
+      "message": "drop the if check, it is unnecessary. Just unconditionally set c.Description.\n\nAlso, instead of first calling NewAccountConfig and then modifiny the config, just add a Description argument to NewAccountConfig. You\u0027ll have to update a bunch of callers, but that\u0027s still preferrable.",
+      "revId": "289674b6fe5604e7736fde335c275b17af2d6875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71c83387_c557c087",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/config.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-09T19:43:35Z",
+      "side": 1,
+      "message": "this wont be necessary once you add argument to NewAccountConfig",
+      "revId": "289674b6fe5604e7736fde335c275b17af2d6875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
