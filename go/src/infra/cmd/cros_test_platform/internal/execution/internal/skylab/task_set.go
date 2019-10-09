@@ -103,27 +103,46 @@ func (r *TaskSet) CheckTasksAndRetry(ctx context.Context, client swarming.Client
 			return errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
 		}
 		if shouldRetry {
+			// Not sure here. An error or emit a log?
+			if r.shouldNotRetryAttemptedAtLeastOnce(testRun) {
+				logging.Debugf(ctx, "Not retrying %s. Can't retry a never-tried test", testRun.Name)
+				continue
+			}
+
+			if r.shouldNotRetryTestRunLimit(testRun) {
+				logging.Debugf(ctx, "Not retrying %s. Hit the test retry limit.", testRun.Name)
+				continue
+			}
+			
+			if r.shouldNotRetryTaskSetLimit() {
+				logging.Debugf(ctx, "Not retrying %s. Hit the task set retry limit.", testRun.Name)
+				continue
+			}
+
 			logging.Debugf(ctx, "Retrying %s", testRun.Name)
 			if err := testRun.LaunchAttempt(ctx, client); err != nil {
 				return errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
 			}
 			r.retries++
-		} else {
-			logging.Debugf(ctx, "Not retrying %s", testRun.Name)
-		}
+		} 
 	}
 	return nil
 }
 
+func (r *TaskSet) shouldNotRetryAttemptedAtLeastOnce(tr *testRun) bool {
+	return !tr.AttemptedAtLeastOnce()
+}
+
+func (r *TaskSet) shouldNotRetryTaskSetLimit() bool {
+	return r.globalRetriesRemaining() <= 0
+}
+
+func (r *TaskSet) shouldNotRetryTestRunLimit(tr *testRun) bool {
+	return tr.AttemptsRemaining() <= 0
+}
+
 // shouldRetry computes if the given testRun should be retried.
 func (r *TaskSet) shouldRetry(tr *testRun) (bool, error) {
-	if !tr.AttemptedAtLeastOnce() {
-		return false, errors.Reason("should retry: can't retry a never-tried test").Err()
-	}
-	if r.globalRetriesRemaining() <= 0 || tr.AttemptsRemaining() <= 0 {
-		return false, nil
-	}
-
 	latestAttempt := tr.GetLatestAttempt()
 	switch verdict := latestAttempt.Verdict(); verdict {
 	case test_platform.TaskState_VERDICT_UNSPECIFIED:
@@ -133,6 +152,8 @@ func (r *TaskSet) shouldRetry(tr *testRun) (bool, error) {
 	case test_platform.TaskState_VERDICT_NO_VERDICT:
 		fallthrough
 	case test_platform.TaskState_VERDICT_PASSED:
+		return false, nil
+	case test_platform.TaskState_VERDICT_PASSED_ON_RETRY:
 		return false, nil
 	default:
 		return false, errors.Reason("should retry: unknown verdict %s", verdict.String()).Err()
