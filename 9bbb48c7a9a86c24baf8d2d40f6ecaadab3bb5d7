@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adc902ac_36f357f6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2019-10-09T22:59:29Z",
+      "side": 1,
+      "message": "these will be filed under Infra\u003eAudit, which means Source team triages them. Currently what we do is just file to bug as P0 to the TBRer. Is there a better team to handle these issues?  (Maybe worth improving the rules if this is the case)\n\nsee: https://osscs.corp.google.com/chromium/infra/infra/+/master:go/src/infra/appengine/cr-audit-commits/app/notification.go;l\u003d39",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 48
+      },
+      "revId": "9bbb48c7a9a86c24baf8d2d40f6ecaadab3bb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
