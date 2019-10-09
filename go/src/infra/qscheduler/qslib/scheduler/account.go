@@ -59,6 +59,8 @@ type AccountConfig struct {
 	// If DisableFreeTasks is true, then jobs for this account will not start
 	// running if they would be run at FreeBucket priority.
 	DisableFreeTasks bool
+	// Human readable description of account's intended purpose.
+	Description string
 }
 
 // BestPriorityFor determines the highest available priority for a quota
@@ -118,10 +120,15 @@ func NewAccountConfig(fanout int, chargeSeconds float32, chargeRate []float32, d
 
 // NewAccountConfigFromProto creates a new Config instance.
 func NewAccountConfigFromProto(c *protos.AccountConfig) *AccountConfig {
-	return NewAccountConfig(
+	ac := NewAccountConfig(
 		int(c.MaxFanout),
 		c.MaxChargeSeconds,
 		c.ChargeRate,
 		c.DisableFreeTasks,
 	)
+	if len(c.Description) > 0 {
+		ac.Description = c.Description
+	}
+
+	return ac
 }
