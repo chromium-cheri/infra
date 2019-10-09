@@ -52,6 +52,7 @@ func (c *Config) ToProto() *protos.SchedulerConfig {
 			DisableFreeTasks: ac.DisableFreeTasks,
 			MaxChargeSeconds: ac.MaxChargeSeconds,
 			MaxFanout:        ac.MaxFanout,
+			Description:      ac.Description,
 		}
 	}
 	return p
@@ -75,6 +76,9 @@ func NewConfigFromProto(p *protos.SchedulerConfig) *Config {
 	for aid, ac := range p.AccountConfigs {
 		c.AccountConfigs[AccountID(aid)] = NewAccountConfig(
 			int(ac.MaxFanout), ac.MaxChargeSeconds, ac.ChargeRate, ac.DisableFreeTasks)
+		if len(ac.Description) > 0 {
+			c.AccountConfigs[AccountID(aid)].Description = ac.Description
+		}
 	}
 	return c
 }
