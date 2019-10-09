@@ -574,6 +574,7 @@ def IngestFieldRefs(field_refs, config):
 
 def IngestIssueRefs(cnxn, issue_refs, services):
   """Look up issue IDs for the specified issues."""
+  logging.info(issue_refs)
   project_names = set(ref.project_name for ref in issue_refs)
   project_names_to_id = services.project.LookupProjectIDs(cnxn, project_names)
   project_local_id_pairs = []
@@ -592,6 +593,7 @@ def IngestIssueRefs(cnxn, issue_refs, services):
       raise exceptions.NoSuchProjectException()
   issue_ids, misses = services.issue.LookupIssueIDs(
       cnxn, project_local_id_pairs)
+
   if misses:
     raise exceptions.NoSuchIssueException()
   return issue_ids
