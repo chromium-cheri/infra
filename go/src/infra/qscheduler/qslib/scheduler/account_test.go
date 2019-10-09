@@ -83,3 +83,20 @@ func TestAccountAdvanceWithOverflow(t *testing.T) {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)
 	}
 }
+
+// TestAddAccountDescription ...
+func TestAccountAdvanceWithNoOverflow(t *testing.T) {
+	t.Parallel()
+	expect := "foo"
+
+	config := &AccountConfig{
+		ChargeRate:       Balance{1, 2, 3},
+		MaxChargeSeconds: 10,
+	}
+	AddAccountDescription(c, expect)
+	actual = config.AccountDescription
+
+	if diff := pretty.Compare(actual, expect); diff != "" {
+		t.Errorf("Unexpected diff (-got +want): %s", diff)
+	}
+}
