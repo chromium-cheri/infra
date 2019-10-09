@@ -124,6 +124,9 @@ func (s *QSchedulerAdminServerImpl) ModAccount(ctx context.Context, r *qschedule
 			copy(bal[:], r.ChargeRate)
 			accountConfig.ChargeRate = bal
 		}
+		if r.AccountDescription != nil && len(r.AccountDescription.Value) > 0 {
+			accountConfig.AccountDescription = r.AccountDescription.Value
+		}
 		if r.ResetBalance {
 			sp.Scheduler.ResetBalance(scheduler.AccountID(r.AccountId))
 		}
