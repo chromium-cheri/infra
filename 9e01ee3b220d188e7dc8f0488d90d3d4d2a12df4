@@ -22,6 +22,52 @@
       "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3acbaed7_905bf50c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-09T21:59:29Z",
+      "side": 1,
+      "message": "I don\u0027t think these cases require their own methods. I would rather keep them as if statements inside shouldRetry and add logging from inside shouldRetry.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4698f0af_434532e1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-09T21:59:29Z",
+      "side": 1,
+      "message": "The convention is to start error messages with a lowercase letter because outer methods may add further annotations before the error message.",
+      "range": {
+        "startLine": 159,
+        "startChar": 31,
+        "endLine": 159,
+        "endChar": 37
+      },
+      "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

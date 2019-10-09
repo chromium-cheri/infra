@@ -22,6 +22,30 @@
       "revId": "06bf3e6ba6a3fdcec2a8ee93c200ec20f3e04200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd237c67_1cbc1999",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-09T21:59:29Z",
+      "side": 0,
+      "message": "Our convention in this repo is that the error annotation reflects the method name that produced it, hence \"should retry\" rather than \"should not retry\".",
+      "parentUuid": "cc2d2c4d_dde57677",
+      "range": {
+        "startLine": 138,
+        "startChar": 31,
+        "endLine": 138,
+        "endChar": 43
+      },
+      "revId": "06bf3e6ba6a3fdcec2a8ee93c200ec20f3e04200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
