@@ -46,6 +46,30 @@
       "revId": "f967e9e139f096b3231a3706ff67133677bd9ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c6f679d_da6a9c4e",
+        "filename": "recipes/recipes/images_pins_roller.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-10-09T21:38:56Z",
+      "side": 1,
+      "message": "This code is about the same as build_limited/scripts/slave/recipe_modules/gce_provider/api.py. If we did want to share code we could come up with something robust for the git_cl module, like:\n\ncur_branch \u003d api.git(\u0027branch\u0027, \u0027--show-current\u0027)\ntry:\n  api.git(\u0027branch\u0027, \u0027-D\u0027, \u0027temp\u0027, ok_ret\u003d(0, 1))\n  api.git(\u0027checkout\u0027, \u0027-t\u0027, tracking_branch, \u0027-b\u0027, \u0027temp\u0027)\n  api.git(\u0027commit\u0027, \u0027-a\u0027, \u0027-m\u0027, desc)\n  api.git_cl.upload(...)\nfinally:\n  api.git(\u0027checkout\u0027, cur_branch)\n  api.git(\u0027branch\u0027, \u0027-D\u0027, \u0027temp\u0027, ok_ret\u003d(0, 1))",
+      "parentUuid": "c95344bf_d7610e1a",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "f967e9e139f096b3231a3706ff67133677bd9ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
