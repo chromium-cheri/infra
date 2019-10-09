@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "887961c8_ef7652ba",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-09T14:30:48Z",
+      "side": 1,
+      "message": "The flag and struct field name are too general. They document the type (pubsub topic) but not the intent. How about -progress-notification-topic or -bb-notification-topic or even -progress-notify TOPIC\n\n  fl.StringVar(has .... \"progress-notify\", \"\", \"Pubsub `topic` to be used for build progress notifications. See go/buildbucket-pubsub.\"\n\nThis will use the flag libraries metavar support: https://golang.org/pkg/flag/#PrintDefaults",
+      "range": {
+        "startLine": 62,
+        "startChar": 76,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "e487ad423968e81f9f17d354966ab519b69795f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f53b6a_0c2e7a6b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-09T14:30:48Z",
+      "side": 1,
+      "message": "This is shadowing createRunCommon.pubsubTopic",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "e487ad423968e81f9f17d354966ab519b69795f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c4871a_dcc4028b",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-09T14:30:48Z",
+      "side": 1,
+      "message": "buildbucket? I think we want to use the bb notification service, not swarming. (I don\u0027t know if they\u0027re the same, but we should avoid exposing swarming internals to users). This of course assumes that Alex\u0027s work to recipefy skylab tasks is done.",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "e487ad423968e81f9f17d354966ab519b69795f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
