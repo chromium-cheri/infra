@@ -44,6 +44,8 @@ type Args struct {
 	Timeout           time.Duration
 	Priority          int64
 	ParentTaskID      string
+	// This topic is used by Swarming to broadcast output notifications for a task
+	PubsubTopic string
 }
 
 // SwarmingNewTaskRequest returns the Swarming request to create the Skylab
@@ -64,6 +66,7 @@ func (a *Args) SwarmingNewTaskRequest() (*swarming.SwarmingRpcsNewTaskRequest, e
 		TaskSlices:   slices,
 		Priority:     a.Priority,
 		ParentTaskId: a.ParentTaskID,
+		PubsubTopic:  a.PubsubTopic,
 	}
 	return req, nil
 }

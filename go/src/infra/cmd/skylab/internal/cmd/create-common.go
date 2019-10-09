@@ -31,6 +31,7 @@ type createRunCommon struct {
 	keyvals         []string
 	qsAccount       string
 	buildBucket     bool
+	pubsubTopic     string
 }
 
 func (c *createRunCommon) Register(fl *flag.FlagSet) {
@@ -58,6 +59,7 @@ specified multiple times.`)
 	fl.StringVar(&c.qsAccount, "qs-account", "", "Quota Scheduler account to use for this task.  Optional.")
 	fl.Var(flagx.StringSlice(&c.tags), "tag", "Swarming tag for test; may be specified multiple times.")
 	fl.BoolVar(&c.buildBucket, "bb", true, "(Default: True) Use buildbucket recipe backend.")
+	fl.StringVar(&c.pubsubTopic, "pubsub-topic", "", "Pubsub topic on which to send completion notifications.")
 }
 
 func (c *createRunCommon) ValidateArgs(fl flag.FlagSet) error {
@@ -93,6 +95,7 @@ func (c *createRunCommon) RecipeArgs(tags []string) (recipe.Args, error) {
 		Timeout:                    time.Duration(c.timeoutMins) * time.Minute,
 		MaxRetries:                 c.maxRetries,
 		Keyvals:                    keyvalMap,
+		PubsubTopic:                c.pubsubTopic,
 		Priority:                   int64(c.priority),
 		Tags:                       tags,
 	}, nil

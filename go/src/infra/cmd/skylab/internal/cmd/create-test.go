@@ -57,6 +57,7 @@ type createTestRun struct {
 	client       bool
 	testArgs     string
 	parentTaskID string
+	pubsubTopic  string
 }
 
 // validateArgs ensures that the command line arguments are
@@ -169,6 +170,7 @@ func (c *createTestRun) innerRunSwarming(a subcommands.Application, args []strin
 		Timeout:                 time.Duration(c.timeoutMins) * time.Minute,
 		Priority:                int64(c.priority),
 		ParentTaskID:            c.parentTaskID,
+		PubsubTopic:             c.pubsubTopic,
 	}
 	req, err := ra.SwarmingNewTaskRequest()
 
