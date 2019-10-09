@@ -6,7 +6,11 @@ package cmd
 
 import (
 	"fmt"
+	"io/ioutil"
+	"os"
+	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
@@ -50,7 +54,7 @@ func (c *saveRun) Run(a subcommands.Application, args []string, env subcommands.
 
 	err := c.innerRun(a, args, env)
 	if err != nil {
-		fmt.Fprintf(a.GetErr(), err.Error())
+		fmt.Fprintln(a.GetErr(), err.Error())
 		return 1
 	}
 	return 0
@@ -87,6 +91,12 @@ func (c *saveRun) innerRun(a subcommands.Application, args []string, env subcomm
 	updateDutStateFromHostInfo(s, i)
 
 	writeDutState(request.Config.AutotestDir, request.DutId, s)
+
+	if request.GetSealResultsDir() {
+		if err := sealResultsDir(request.ResultsDir); err != nil {
+			return err
+		}
+	}
 
 	return nil
 }
@@ -178,5 +188,23 @@ func writeDutState(autotestDir string, dutID string, s *lab_platform.DutState) e
 		return errors.Annotate(err, "write DUT state").Err()
 	}
 
+	return nil
+}
+
+const gsOffloaderMarker = ".ready_for_offload"
+
+// sealResultsDir drops a special timestamp file in the results directory
+// notifying gs_offloader to offload the directory. The results directory
+// should not be touched once sealed. This should not be called on an
+// already sealed results directory.
+func sealResultsDir(dir string) error {
+	ts := []byte(fmt.Sprintf("%d", time.Now().Unix()))
+	tsFile := filepath.Join(dir, gsOffloaderMarker)
+	if _, err := os.Stat(tsFile); !os.IsNotExist(err) {
+		return fmt.Errorf("attempted to seal an already sealed results directory %s", dir)
+	}
+	if err := ioutil.WriteFile(tsFile, ts, 0666); err != nil {
+		return errors.Annotate(err, "seal results dir %s", dir).Err()
+	}
 	return nil
 }
