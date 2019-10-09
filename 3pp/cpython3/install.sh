@@ -205,6 +205,11 @@ cat "$SCRIPT_DIR/python_ssl_suffix.py3" >> $PREFIX/lib/python*/ssl.py
 
 # TODO: maybe strip python executable?
 
+# TODO(crbug.com/1011230):
+# Investigating the reason of `which pip_bootstrap.py` failure.
+echo $PATH
+ls /work/tools_prefix/bin
+
 $INTERP `which pip_bootstrap.py` "$PREFIX"
 
 PYTHON_MAJOR=$(cd $PREFIX/lib && echo python*)
