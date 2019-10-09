@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc2d2c4d_dde57677",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-09T21:33:49Z",
+      "side": 0,
+      "message": "Seems \"should not retry\" is better.",
+      "range": {
+        "startLine": 138,
+        "startChar": 31,
+        "endLine": 138,
+        "endChar": 43
+      },
+      "revId": "06bf3e6ba6a3fdcec2a8ee93c200ec20f3e04200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
