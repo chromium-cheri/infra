@@ -312,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "469b31ae_dacc36f1",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-09T07:09:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f37740c_ae028e37",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 35
+      },
+      "revId": "e9fbef9fdc4785c2320e5580cb0485644de8661b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f0578ff_d4ac8b7b",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 8
