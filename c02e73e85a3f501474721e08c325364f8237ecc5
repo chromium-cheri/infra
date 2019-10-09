@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e6f3ab74_71b3f31f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-09T22:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22de1251_441fe597",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e894a990_0e6b04d9",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 19
@@ -33,6 +51,24 @@
       "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc207fca_736c9ab2",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-09T22:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e894a990_0e6b04d9",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "79a9942a_bc64e970",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-09T22:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e219b9_48e56df0",
+      "range": {
+        "startLine": 257,
+        "startChar": 44,
+        "endLine": 257,
+        "endChar": 48
+      },
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19ed962d_02e433a7",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 19
@@ -73,6 +133,24 @@
       "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a018bc_ebdee586",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-09T22:53:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ed962d_02e433a7",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +182,24 @@
       "writtenOn": "2019-10-08T18:10:53Z",
       "side": 1,
       "message": "Same for all paths.",
+      "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b284a747_62a853ea",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-09T22:53:12Z",
+      "side": 1,
+      "message": "I think git_file_isolator will always pass in paths to Tricium that have forward slashes rather than backslashes. It doesn\u0027t seem this poses a problem to Windows, though.",
+      "parentUuid": "78a0faec_9077907c",
       "revId": "c02e73e85a3f501474721e08c325364f8237ecc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
