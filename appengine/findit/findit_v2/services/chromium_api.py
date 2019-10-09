@@ -105,8 +105,7 @@ class ChromiumProjectAPI(ProjectAPI):
         'gpu',
     ])
     build = buildbucket_client.GetV2Build(
-        analyzed_build_id,
-        fields=FieldMask(paths=['infra.swarming.taskDimensions']))
+        analyzed_build_id, fields=FieldMask(paths=['infra']))
     assert build, "Could not get analyzed build %d" % analyzed_build_id
     dimension_dicts = []
     for dimension_proto in build.infra.swarming.task_dimensions:
