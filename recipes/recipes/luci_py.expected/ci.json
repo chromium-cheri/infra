@@ -67,6 +67,25 @@
   },
   {
     "cmd": [],
+    "name": "swarming"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-vpython-spec",
+      "[START_DIR]/infra/luci/.vpython",
+      "-u",
+      "local_smoke_test.py",
+      "-v"
+    ],
+    "cwd": "[START_DIR]/infra/luci/appengine/swarming",
+    "name": "swarming.run smoke test",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
     "name": "swarming-ui"
   },
   {
