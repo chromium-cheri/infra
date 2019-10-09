@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee150dc_24dc4ba5",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-09T23:32:21Z",
+      "side": 1,
+      "message": "Sorry, I guess my previous comment was unclear. Let\u0027s update this comment to something more descriptive (or remove it altogether).",
+      "revId": "e551e89adb214853e8572f60b0fb2e7f662f180b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97109ba0_3b2928ee",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-09T23:32:21Z",
+      "side": 1,
+      "message": "This looks like a diff from an unrelated CL. Could you rebase this CL so that it only contains the relevant diffs?",
+      "revId": "e551e89adb214853e8572f60b0fb2e7f662f180b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
