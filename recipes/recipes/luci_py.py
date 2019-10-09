@@ -25,8 +25,18 @@ def RunSteps(api):
   api.bot_update.ensure_checkout()
   # TODO(tandrii): trigger tests without PRESUBMIT.py; https://crbug.com/917479
 
+  _step_run_swarming_tests(api)
+
   if api.platform.is_linux:
     _step_swarming_ui_tests(api)
+
+def _step_run_swarming_tests(api):
+  venv = api.context.cwd.join('.vpython')
+  with api.step.nest('swarming'):
+    cwd = api.path['checkout'].join('luci', 'appengine', 'swarming')
+    with api.context(cwd=cwd):
+      api.python(
+          'run smoke test', 'local_smoke_test.py', args=['-v'], venv=venv)
 
 
 def _step_swarming_ui_tests(api):
