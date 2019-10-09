@@ -18,7 +18,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -64,7 +63,13 @@ or a milestone in MXX format.`
 	removedHistogramError = `[ERROR]: Do not delete %s from histograms.xml. 
 Instead, mark unused histograms as obsolete and annotate them with the date or milestone in the <obsolete> tag entry:
 https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries`
-	addedNamespaceWarning = `[WARNING]: Are you sure you want to add the namespace %s to histograms.xml?`
+
+	// Update
+	addedNamespaceWarning    = `[WARNING]: Are you sure you want to add the namespace %s to histograms.xml?`
+	unitsMicrosecondsWarning = `[WARNING] Histograms with units="microseconds" should document 
+whether the metrics is reported for all users or only users with high-resolution clocks.
+Note that reports from clients with low-resolution clocks (i.e. on Windows, ref. 
+|TimeTicks::IsHighResolution()|) may cause the metric to have an abnormal distribution.`
 )
 
 var (
@@ -80,6 +85,8 @@ var (
 	// Match double-digit or spelled-out months
 	obsoleteMonthPattern     = regexp.MustCompile(`([^0-9](0[1-9]|10|11|12)[^0-9])|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec`)
 	obsoleteMilestonePattern = regexp.MustCompile(`M([0-9]{2,3})`)
+	// Match valid summaries for histograms with units=microseconds
+	microsecondsSummary = regexp.MustCompile(`all\suser|(high|low)(\s|-)resolution`)
 
 	// Now is an alias for time.Now, can be overwritten by tests
 	now              = time.Now
@@ -254,8 +261,12 @@ func analyzeFile(inputPath string, tempDir string, filesChanged *diffsPerFile) [
 	defer closeFileOrDie(oldFile)
 	_, removedHistograms, removedNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[inputPath], REMOVED)
 	// Identify any removed histograms
-	allComments = append(allComments, findRemovedHistograms(inputPath, addedHistograms, removedHistograms)...)
-	allComments = append(allComments, findAddedNamespaces(inputPath, addedNamespaces, removedNamespaces, namespaceLineNums)...)
+	if comments = findRemovedHistograms(inputPath, addedHistograms, removedHistograms); comments != nil {
+		allComments = append(allComments, comments...)
+	}
+	if comments = findAddedNamespaces(inputPath, addedNamespaces, removedNamespaces, namespaceLineNums); comments != nil {
+		allComments = append(allComments, comments...)
+	}
 	return allComments
 }
 
@@ -294,12 +305,14 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			if histogramChanged {
 				histogram := bytesToHistogram(currHistogram, metadata)
 				changedHistograms.Add(histogram.Name)
-				namespace := strings.SplitN(histogram.Name, ".", 2)[0]
+				namespace := strings.Split(histogram.Name, ".")[0]
 				changedNamespaces.Add(namespace)
 				namespaceLineNums[namespace] = metadata.HistogramLineNum
 				// Only check new (added) histograms are correct
 				if mode == ADDED {
-					comments = append(comments, checkHistogram(path, currHistogram, metadata)...)
+					if comment := checkHistogram(path, currHistogram, metadata); comment != nil {
+						comments = append(comments, comment...)
+					}
 				}
 			}
 			currHistogram = nil
@@ -325,6 +338,9 @@ func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*triciu
 		comments = append(comments, comment)
 	}
 	if comment := checkNonTeamOwner(path, histogram, metadata); comment != nil {
+		comments = append(comments, comment)
+	}
+	if comment := checkUnits(path, histogram, metadata); comment != nil {
 		comments = append(comments, comment)
 	}
 	if comment := checkObsolete(path, histogram, metadata); comment != nil {
@@ -369,6 +385,20 @@ func createOwnerComment(message string, path string, metadata *Metadata) *triciu
 		Path:      path,
 		StartLine: int32(metadata.OwnerLineNum),
 	}
+}
+
+func checkUnits(path string, histogram Histogram, metadata *Metadata) *tricium.Data_Comment {
+	if strings.Contains(histogram.Units, "microseconds") && !microsecondsSummary.MatchString(histogram.Summary) {
+		comment := &tricium.Data_Comment{
+			Category:  fmt.Sprintf("%s/%s", category, "Units"),
+			Message:   unitsMicrosecondsWarning,
+			Path:      path,
+			StartLine: int32(metadata.HistogramLineNum),
+		}
+		log.Printf("ADDING Comment for %s at line %d: %s", histogram.Name, comment.StartLine, "[ERROR]: Units Microseconds Bad Summary")
+		return comment
+	}
+	return nil
 }
 
 func checkObsolete(path string, histogram Histogram, metadata *Metadata) *tricium.Data_Comment {
@@ -497,9 +527,7 @@ func createExpiryComment(message string, path string, metadata *Metadata) *trici
 
 func findRemovedHistograms(path string, addedHistograms stringset.Set, removedHistograms stringset.Set) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
-	allRemovedHistograms := removedHistograms.Difference(addedHistograms).ToSlice()
-	sort.Strings(allRemovedHistograms)
-	for _, histogram := range allRemovedHistograms {
+	for _, histogram := range removedHistograms.Difference(addedHistograms).ToSlice() {
 		comment := &tricium.Data_Comment{
 			Category: fmt.Sprintf("%s/%s", category, "Removed"),
 			Message:  fmt.Sprintf(removedHistogramError, histogram),
@@ -513,9 +541,7 @@ func findRemovedHistograms(path string, addedHistograms stringset.Set, removedHi
 
 func findAddedNamespaces(path string, addedNamespaces stringset.Set, removedNamespaces stringset.Set, namespaceLineNums map[string]int) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
-	allAddedNamespaces := addedNamespaces.Difference(removedNamespaces).ToSlice()
-	sort.Strings(allAddedNamespaces)
-	for _, namespace := range allAddedNamespaces {
+	for _, namespace := range addedNamespaces.Difference(removedNamespaces).ToSlice() {
 		comment := &tricium.Data_Comment{
 			Category:  fmt.Sprintf("%s/%s", category, "Namespace"),
 			Message:   fmt.Sprintf(addedNamespaceWarning, namespace),
