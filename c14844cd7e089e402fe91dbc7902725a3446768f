@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6d12f78_f1638028",
+        "filename": "recipes/recipes/images_pins_roller.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-09T02:21:52Z",
+      "side": 1,
+      "message": "Emails of whom ...\n\nright?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "c14844cd7e089e402fe91dbc7902725a3446768f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c6c481_223958ba",
+        "filename": "recipes/recipes/images_pins_roller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-09T02:21:52Z",
+      "side": 1,
+      "message": "didn\u0027t know it works with --tbrs",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "c14844cd7e089e402fe91dbc7902725a3446768f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f65c4dd_05674ac0",
+        "filename": "recipes/recipes/images_pins_roller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-09T02:21:52Z",
+      "side": 1,
+      "message": "api.properties(\n  images_pins_roller_pb.Inputs(\n    repo_url\u003d...,\n    ...\n\n\nthis way it\u0027s properly type checked and will make easier to migrate off \u0027api.properties\u0027 in the future.",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "c14844cd7e089e402fe91dbc7902725a3446768f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae32808_955cb356",
+        "filename": "recipes/recipes/images_pins_roller.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-09T02:21:52Z",
+      "side": 1,
+      "message": "+api.post_process(DropExpectation)\n\nis the new shiny thing to use, since expectations here are pretty boring anyway.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 7
+      },
+      "revId": "c14844cd7e089e402fe91dbc7902725a3446768f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
