@@ -22,6 +22,30 @@
       "revId": "f967e9e139f096b3231a3706ff67133677bd9ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c95344bf_d7610e1a",
+        "filename": "recipes/recipes/images_pins_roller.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-10-09T18:25:38Z",
+      "side": 1,
+      "message": "GCE images live in different repo, so two rollers will never work in the same repo.\n\nThe only code that can be shared is preparing git CLs, which I think is not very effective to share.",
+      "parentUuid": "241b21d9_7c750dbb",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "f967e9e139f096b3231a3706ff67133677bd9ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
