@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5aca297c_1be98b13",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-09T23:06:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d55823b6_3a773c70",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3acbaed7_905bf50c",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
         "patchSetId": 10
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ba3be214_3c9b52f6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-09T23:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acbaed7_905bf50c",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4698f0af_434532e1",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
         "patchSetId": 10
@@ -92,6 +140,30 @@
       "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5902739_192aab0f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-09T23:06:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4698f0af_434532e1",
+      "range": {
+        "startLine": 159,
+        "startChar": 31,
+        "endLine": 159,
+        "endChar": 37
+      },
+      "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

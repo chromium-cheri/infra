@@ -46,6 +46,30 @@
       "revId": "06bf3e6ba6a3fdcec2a8ee93c200ec20f3e04200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "411700e7_ef9bda80",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-09T23:06:07Z",
+      "side": 0,
+      "message": "Got it. But I think this convention is quite confusing. Why not just copy the method name, say shouldRetry or should_try?",
+      "parentUuid": "dd237c67_1cbc1999",
+      "range": {
+        "startLine": 138,
+        "startChar": 31,
+        "endLine": 138,
+        "endChar": 43
+      },
+      "revId": "06bf3e6ba6a3fdcec2a8ee93c200ec20f3e04200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
