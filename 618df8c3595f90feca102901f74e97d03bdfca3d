@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5be9d75f_39fde7b7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-09T23:58:02Z",
+      "side": 1,
+      "message": "\"then when account is listed, it reflects the modifications.\"",
+      "revId": "618df8c3595f90feca102901f74e97d03bdfca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690d163f_615e6863",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-09T23:58:02Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem necessary to use this additional nested Convey block. Just add your assertion to the parent Convey block.",
+      "revId": "618df8c3595f90feca102901f74e97d03bdfca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
