@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d55823b6_3a773c70",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-09T22:04:26Z",
+      "side": 1,
+      "message": "I think it\u0027s good to stop the whole task set (the existing behavior) because otherwise we won\u0027t notice if there are attempts to retry never-tried tests due to a bug.",
+      "parentUuid": "ec6644b7_0ad5af50",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "9e01ee3b220d188e7dc8f0488d90d3d4d2a12df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3acbaed7_905bf50c",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
         "patchSetId": 10
