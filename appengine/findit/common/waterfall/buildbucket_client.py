@@ -289,6 +289,7 @@ def GetV2Build(build_id, fields=None):
     A buildbucket_proto.build_pb2.Build proto.
   """
   request = GetBuildRequest(id=int(build_id), fields=fields)
+  print request
   status_code, content, response_headers = FinditHttpClient().Post(
       _BUILDBUCKET_V2_GET_BUILD_ENDPOINT,
       request.SerializeToString(),

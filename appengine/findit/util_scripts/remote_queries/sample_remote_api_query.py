@@ -16,9 +16,8 @@ from local_libs import remote_api  # pylint: disable=W
 # Set up the Remote API to use services on the live App Engine.
 remote_api.EnableFinditRemoteApi()
 
-from model.wf_step import WfStep
+from findit_v2.services.chromium_api import ChromiumProjectAPI
 
-step = WfStep.Get('chromium.memory', 'Linux ASan Tests (sandboxed)', 11413,
-                  'browser_tests')
-with open('/tmp/step.log', 'w') as f:
-  f.write(step.log_data)
+api = ChromiumProjectAPI()
+print api.GetRerunDimensions('8900107401639570208')
+
