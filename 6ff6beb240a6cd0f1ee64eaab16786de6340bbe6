@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "103d9e53_8f4adf3f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-tko.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-09T14:13:36Z",
+      "side": 1,
+      "message": "This name is likely going to collide across the different subcommands defined in this package. Consider making it an uploadToTKORun method.",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 26
+      },
+      "revId": "6ff6beb240a6cd0f1ee64eaab16786de6340bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c75c09_3dfacc29",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-tko.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-09T14:13:36Z",
+      "side": 1,
+      "message": "Seriously??? atutil takes an int as an enum? Ugh :(\n\nPlease fix in a follow up CL.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "6ff6beb240a6cd0f1ee64eaab16786de6340bbe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
