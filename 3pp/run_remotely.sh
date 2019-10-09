@@ -65,7 +65,7 @@ for arg in "$@"; do
   if [[ $arg == platform* ]]; then
     case $arg in
       *linux*)
-        TARG_OS=Ubuntu-14.04
+        TARG_OS=Linux
         ;;
       *mac*)
         TARG_OS=Mac
@@ -92,7 +92,7 @@ done
 
 set -x
 # pick a super-vanilla builder
-led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
+led get-builder -canary 'luci.infra.try:Infra Presubmit' | \
   # Remove the first task slice; we don't want its named cache entry for the
   # builder, and swarming prevents us from triggering a task with two identical
   # task slices (which, if we remove the named cache, the two slices will be the
@@ -102,7 +102,7 @@ led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
   led edit -d builder= -d caches= -d os=$TARG_OS | \
   # Remove LUCI global properties
   led edit -p buildbucket= -p buildername= -p buildnumber= | \
-  # Remove 'infra-try-presubmit' properties
+  # Remove 'Infra Presubmit' properties
   led edit -p repo_name= -p runhooks | \
   # This is always experimental
   led edit -p '$recipe_engine/runtime={"is_luci": true, "is_experimental": true}' | \

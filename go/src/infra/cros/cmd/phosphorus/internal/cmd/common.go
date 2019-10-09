@@ -48,9 +48,9 @@ func readJSONPb(inFile string, payload proto.Message) error {
 	return nil
 }
 
-// getCommonMissingArgs returns the list of missing required config
+// validateRequestConfig returns the list of missing required config
 // arguments.
-func getCommonMissingArgs(c *phosphorus.Config) []string {
+func validateRequestConfig(c *phosphorus.Config) []string {
 	var missingArgs []string
 
 	if c.GetBot().GetAutotestDir() == "" {

@@ -10,7 +10,6 @@ import (
 	"google.golang.org/api/iterator"
 	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/monitoring/messages"
-	"net/url"
 	"sort"
 	"strings"
 	"time"
@@ -28,8 +27,6 @@ SELECT
   NumTests,
   BuildIdBegin,
   BuildIdEnd,
-  BuildNumberBegin,
-  BuildNumberEnd,
   CPRangeOutputBegin,
   CPRangeOutputEnd,
   CPRangeInputBegin,
@@ -85,22 +82,7 @@ LIMIT
 `
 
 const chromiumGPUFYIFailuresQuery = selectFromWhere + `
-	MasterName = "chromium.gpu.fyi"
-`
-const chromiumFailuresQuery = selectFromWhere +
-	`
-MasterName IN(
-	"chrome",
-	"chromium",
-	"chromium.chromiumos",
-	"chromium.gpu",
-	"chromium.linux",
-	"chromium.mac",
-	"chromium.memory",
-	"chromium.win"
-	)
-LIMIT
-	1000
+  MasterName = "chromium.gpu.fyi"
 `
 
 const crosFailuresQuery = selectFromWhere + `
@@ -141,8 +123,6 @@ type failureRow struct {
 	Project              string
 	BuildIDBegin         bigquery.NullInt64
 	BuildIDEnd           bigquery.NullInt64
-	BuildNumberBegin     bigquery.NullInt64
-	BuildNumberEnd       bigquery.NullInt64
 	CPRangeInputBegin    *GitCommit
 	CPRangeInputEnd      *GitCommit
 	CPRangeOutputBegin   *GitCommit
@@ -207,7 +187,7 @@ func (b *bqFailure) Title(bses []*messages.BuildStep) string {
 //   - Merge alerts for sets of multiple failing steps. Currently will return one alert
 //     for each failing step on a builder. If step_a and step_b are failing on the same
 //     builder or set of builders, they should be merged into a single alert.
-func GetBigQueryAlerts(ctx context.Context, tree string) ([]*messages.BuildFailure, error) {
+func GetBigQueryAlerts(ctx context.Context, tree string) ([]messages.BuildFailure, error) {
 	appID := info.AppID(ctx)
 	if appID == "None" {
 		appID = "sheriff-o-matic-staging"
@@ -221,9 +201,6 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]*messages.BuildFailu
 	switch tree {
 	case "android":
 		queryStr = fmt.Sprintf(androidFailuresQuery, appID, "chromium")
-		break
-	case "chromium":
-		queryStr = fmt.Sprintf(chromiumFailuresQuery, appID, "chromium")
 		break
 	case "chromium.gpu.fyi":
 		queryStr = fmt.Sprintf(chromiumGPUFYIFailuresQuery, appID, "chromium")
@@ -254,20 +231,9 @@ type nexter interface {
 	Next(interface{}) error
 }
 
-func generateBuilderURL(project string, bucket string, builderName string) string {
-	return fmt.Sprintf("https://ci.chromium.org/p/%s/builders/%s/%s", project, bucket, url.PathEscape(builderName))
-}
-
-func generateBuildURL(project string, bucket string, builderName string, buildID bigquery.NullInt64) string {
-	if buildID.Valid {
-		return fmt.Sprintf("%s/b%d", generateBuilderURL(project, bucket, builderName), buildID.Int64)
-	}
-	return "" // Go does not allow null value :(
-}
-
-func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure, error) {
-	alertedBuildersByStep := map[string][]*messages.AlertedBuilder{}
-	alertedBuildersByStepAndTests := map[string]map[int64][]*messages.AlertedBuilder{}
+func processBQResults(ctx context.Context, it nexter) ([]messages.BuildFailure, error) {
+	alertedBuildersByStep := map[string][]messages.AlertedBuilder{}
+	alertedBuildersByStepAndTests := map[string]map[int64][]messages.AlertedBuilder{}
 	testNamesTruncForFingerprint := map[int64]string{}
 
 	for {
@@ -307,28 +273,24 @@ func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure,
 				GitHash:  gitEnd.ID.StringVal,
 			}
 		}
-		ab := &messages.AlertedBuilder{
-			Project:                  r.Project,
-			Bucket:                   r.Bucket,
-			Name:                     r.Builder,
-			Master:                   r.MasterName.StringVal,
-			FirstFailure:             r.BuildIDBegin.Int64,
-			LatestFailure:            r.BuildIDEnd.Int64,
-			FirstFailureBuildNumber:  r.BuildNumberBegin.Int64,
-			LatestFailureBuildNumber: r.BuildNumberEnd.Int64,
-			URL:                      generateBuilderURL(r.Project, r.Bucket, r.Builder),
-			FirstFailureURL:          generateBuildURL(r.Project, r.Bucket, r.Builder, r.BuildIDBegin),
-			LatestFailureURL:         generateBuildURL(r.Project, r.Bucket, r.Builder, r.BuildIDEnd),
-			LatestPassingRev:         latestPassingRev,
-			FirstFailingRev:          firstFailingRev,
-			NumFailingTests:          r.NumTests.Int64,
+		ab := messages.AlertedBuilder{
+			Project:          r.Project,
+			Bucket:           r.Bucket,
+			Name:             r.Builder,
+			Master:           r.MasterName.StringVal,
+			FirstFailure:     r.BuildIDBegin.Int64,
+			LatestFailure:    r.BuildIDEnd.Int64,
+			URL:              fmt.Sprintf("https://ci.chromium.org/p/%s/builders/%s/%s", r.Project, r.Bucket, r.Builder),
+			LatestPassingRev: latestPassingRev,
+			FirstFailingRev:  firstFailingRev,
+			NumFailingTests:  r.NumTests.Int64,
 		}
 
 		forStep, ok := alertedBuildersByStep[r.StepName]
 		if !ok {
-			forStep = []*messages.AlertedBuilder{}
+			forStep = []messages.AlertedBuilder{}
 			alertedBuildersByStep[r.StepName] = forStep
-			alertedBuildersByStepAndTests[r.StepName] = map[int64][]*messages.AlertedBuilder{}
+			alertedBuildersByStepAndTests[r.StepName] = map[int64][]messages.AlertedBuilder{}
 		}
 		forStep = append(forStep, ab)
 		alertedBuildersByStep[r.StepName] = forStep
@@ -337,7 +299,7 @@ func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure,
 
 			forTest, ok := alertedBuildersByStepAndTests[r.StepName][r.TestNamesFingerprint.Int64]
 			if !ok {
-				forTest = []*messages.AlertedBuilder{}
+				forTest = []messages.AlertedBuilder{}
 				alertedBuildersByStepAndTests[r.StepName][r.TestNamesFingerprint.Int64] = forTest
 			}
 			forTest = append(forTest, ab)
@@ -345,7 +307,7 @@ func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure,
 		}
 	}
 
-	ret := []*messages.BuildFailure{}
+	ret := []messages.BuildFailure{}
 	for stepName, alertedBuilders := range alertedBuildersByStep {
 		alertedBuilders := alertedBuilders
 		// While we have the alertedBuilders for this alert, we should identify the
@@ -395,8 +357,7 @@ func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure,
 				for _, testName := range testNames {
 					reason.Tests = append(reason.Tests, step.TestWithResult{
 						TestName: testName,
-						// These are set later by the analyze.go handler, so it calls
-						// findit less frequently
+						// TODO: set these, as they are in test_step.go:
 						// IsFlaky
 						// SuspectedCLs
 						// Expectations
@@ -406,7 +367,7 @@ func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure,
 				for _, abForTest := range buildersForTest {
 					reason.NumFailingTests = abForTest.NumFailingTests
 				}
-				bf := &messages.BuildFailure{
+				bf := messages.BuildFailure{
 					StepAtFault: &messages.BuildStep{
 						Step: &messages.Step{
 							Name: stepName,
@@ -426,7 +387,7 @@ func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure,
 				kind:     "basic",
 				severity: messages.ReliableFailure,
 			}
-			bf := &messages.BuildFailure{
+			bf := messages.BuildFailure{
 				StepAtFault: &messages.BuildStep{
 					Step: &messages.Step{
 						Name: stepName,
@@ -446,21 +407,21 @@ func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure,
 	return ret, nil
 }
 
-func builderKey(b *messages.AlertedBuilder) string {
+func builderKey(b messages.AlertedBuilder) string {
 	return fmt.Sprintf("%s/%s/%s", b.Project, b.Bucket, b.Name)
 }
 
-func filterHierarchicalSteps(failures []*messages.BuildFailure) []*messages.BuildFailure {
-	ret := []*messages.BuildFailure{}
+func filterHierarchicalSteps(failures []messages.BuildFailure) []messages.BuildFailure {
+	ret := []messages.BuildFailure{}
 	// First group failures by builder.
-	failuresByBuilder := map[string][]*messages.BuildFailure{}
-	builders := map[string]*messages.AlertedBuilder{}
+	failuresByBuilder := map[string][]messages.BuildFailure{}
+	builders := map[string]messages.AlertedBuilder{}
 	for _, f := range failures {
 		for _, b := range f.Builders {
 			key := builderKey(b)
 			builders[key] = b
 			if _, ok := failuresByBuilder[key]; !ok {
-				failuresByBuilder[key] = []*messages.BuildFailure{}
+				failuresByBuilder[key] = []messages.BuildFailure{}
 			}
 			failuresByBuilder[key] = append(failuresByBuilder[key], f)
 		}
@@ -490,7 +451,7 @@ func filterHierarchicalSteps(failures []*messages.BuildFailure) []*messages.Buil
 	// Now filter out BuildFailures whose StepAtFault has been filtered out for
 	// that builder.
 	for _, failure := range failures {
-		filteredBuilders := []*messages.AlertedBuilder{}
+		filteredBuilders := []messages.AlertedBuilder{}
 		for _, b := range failure.Builders {
 			key := builderKey(b)
 			filtered := filteredFailuresByBuilder[key]
@@ -512,7 +473,7 @@ func filterHierarchicalSteps(failures []*messages.BuildFailure) []*messages.Buil
 // populated, though that may not translate well because multiple builders are
 // grouped by failing step and the same "step" may occur at different
 // indexes in different builders.
-type byStepName []*messages.BuildFailure
+type byStepName []messages.BuildFailure
 
 func (a byStepName) Len() int      { return len(a) }
 func (a byStepName) Swap(i, j int) { a[i], a[j] = a[j], a[i] }

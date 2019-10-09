@@ -18,7 +18,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -61,6 +60,10 @@ Please double-check that this milestone is correct, because the tool is currentl
 please document when the histogram was removed,
 either as a date including a 2-digit month and 4-digit year,
 or a milestone in MXX format.`
+	unitsMicrosecondsWarning = `[WARNING] Histograms with units="microseconds" should document 
+whether the metrics is reported for all users or only users with high-resolution clocks.
+Note that reports from clients with low-resolution clocks (i.e. on Windows, ref. 
+|TimeTicks::IsHighResolution()|) may cause the metric to have an abnormal distribution.`
 	removedHistogramError = `[ERROR]: Do not delete %s from histograms.xml. 
 Instead, mark unused histograms as obsolete and annotate them with the date or milestone in the <obsolete> tag entry:
 https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries`
@@ -80,6 +83,8 @@ var (
 	// Match double-digit or spelled-out months
 	obsoleteMonthPattern     = regexp.MustCompile(`([^0-9](0[1-9]|10|11|12)[^0-9])|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec`)
 	obsoleteMilestonePattern = regexp.MustCompile(`M([0-9]{2,3})`)
+	// Match valid summaries for histograms with units=microseconds
+	microsecondsSummary = regexp.MustCompile(`all\suser|(high|low)(\s|-)resolution`)
 
 	// Now is an alias for time.Now, can be overwritten by tests
 	now              = time.Now
@@ -147,25 +152,12 @@ func main() {
 
 	results := &tricium.Data_Results{}
 
-	// Only add .xml files to filePaths.
-	var filePaths []string
-	for _, file := range input.Files {
-		if !file.IsBinary && filepath.Ext(file.Path) == ".xml" {
-			filePaths = append(filePaths, filepath.Join(*inputDir, file.Path))
-		}
-	}
-
-	// Return early if no .xml files were modified.
-	if len(filePaths) == 0 {
-		return
-	}
-
 	filesChanged, err := getDiffsPerFile(filepath.Join(*inputDir, input.Patch))
 	if err != nil {
 		log.Fatalf("Failed to get diffs per file: %v", err)
 	}
 
-	// Set up the temporary directory where we'll put original files.
+	// Set up the temporary directory where we'll put original files
 	// The temporary directory should be cleaned up before exiting.
 	tempDir, err := ioutil.TempDir(*inputDir, "get-original-file")
 	if err != nil {
@@ -178,7 +170,15 @@ func main() {
 	}()
 	log.Printf("Created temporary directory %q.", tempDir)
 
-	// Original files will be put into tempDir.
+	// Only add .xml files to filePaths
+	var filePaths []string
+	for _, file := range input.Files {
+		if !file.IsBinary && filepath.Ext(file.Path) == ".xml" {
+			filePaths = append(filePaths, filepath.Join(*inputDir, file.Path))
+		}
+	}
+
+	// Original files will be put into tempDir
 	getOriginalFiles(filePaths, tempDir, filepath.Join(*inputDir, input.Patch))
 
 	for _, filePath := range filePaths {
@@ -193,7 +193,7 @@ func main() {
 	log.Printf("Wrote RESULTS data to path %q.", path)
 }
 
-// getDiffsPerFile gets the added and removed line numbers for a particular file.
+// Get the added and removed line numbers for a particular file
 func getDiffsPerFile(patchPath string) (*diffsPerFile, error) {
 	patch, err := ioutil.ReadFile(patchPath)
 	if err != nil {
@@ -224,44 +224,24 @@ func getDiffsPerFile(patchPath string) (*diffsPerFile, error) {
 	return diffInfo, nil
 }
 
-// getOriginalFiles gets files in parent commit, before the patch, and puts them in tempDir.
+// getOriginalFiles gets files in parent commit, before the patch, and puts them in tempDir
 func getOriginalFiles(filePaths []string, tempDir string, patchPath string) {
+	var cmds []*exec.Cmd
 	filesToCopy := append(filePaths, patchPath)
 	for _, filePath := range filesToCopy {
-		tempPath := filepath.Join(tempDir, filePath)
-		// Note: Must use filepath.Dir rather than path.Dir to be compatible with Windows.
-		if err := os.MkdirAll(filepath.Dir(tempPath), os.ModePerm); err != nil {
-			log.Fatalf("Failed to create dirs for file: %v", err)
+		fileDir, _ := filepath.Split(filePath)
+		cmds = append(cmds, exec.Command("mkdir", "-p", "--", fileDir))
+		cmds = append(cmds, exec.Command("cp", "../../"+filePath, fileDir))
+	}
+	cmds = append(cmds, exec.Command("patch", "-p1", "-R", "--input="+patchPath))
+	for _, c := range cmds {
+		var stderr bytes.Buffer
+		c.Dir = tempDir
+		c.Stderr = &stderr
+		log.Printf("Running cmd: %s", c.Args)
+		if err := c.Run(); err != nil {
+			log.Fatalf("Failed to run command %s\n%v\nStderr: %s", c.Args, err, stderr.String())
 		}
-		copyFile(filePath, tempPath)
-	}
-	// Only apply patch if patch is not empty.
-	fi, err := os.Stat(patchPath)
-	if err != nil {
-		log.Fatalf("Failed to get file info for patch %s: %v", patchPath, err)
-	}
-	if fi.Size() > 0 {
-		cmds := []*exec.Cmd{exec.Command("git", "init")}
-		cmds = append(cmds, exec.Command("git", "apply", "-p1", "--reverse", patchPath))
-		for _, c := range cmds {
-			var stderr bytes.Buffer
-			c.Dir = tempDir
-			c.Stderr = &stderr
-			log.Printf("Running cmd: %s", c.Args)
-			if err := c.Run(); err != nil {
-				log.Fatalf("Failed to run command %s\n%v\nStderr: %s", c.Args, err, stderr.String())
-			}
-		}
-	}
-}
-
-func copyFile(sourceFile string, destFile string) {
-	input, err := ioutil.ReadFile(sourceFile)
-	if err != nil {
-		log.Fatalf("Failed to read file %s while copying file %s to %s: %v", sourceFile, sourceFile, destFile, err)
-	}
-	if err = ioutil.WriteFile(destFile, input, 0644); err != nil {
-		log.Fatalf("Failed to write file %s while copying file %s to %s: %v", destFile, sourceFile, destFile, err)
 	}
 }
 
@@ -279,18 +259,22 @@ func analyzeFile(inputPath string, tempDir string, filesChanged *diffsPerFile) [
 	defer closeFileOrDie(oldFile)
 	_, removedHistograms, removedNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[inputPath], REMOVED)
 	// Identify any removed histograms
-	allComments = append(allComments, findRemovedHistograms(inputPath, addedHistograms, removedHistograms)...)
-	allComments = append(allComments, findAddedNamespaces(inputPath, addedNamespaces, removedNamespaces, namespaceLineNums)...)
+	if comments = findRemovedHistograms(inputPath, addedHistograms, removedHistograms); comments != nil {
+		allComments = append(allComments, comments...)
+	}
+	if comments = findAddedNamespaces(inputPath, addedNamespaces, removedNamespaces, namespaceLineNums); comments != nil {
+		allComments = append(allComments, comments...)
+	}
 	return allComments
 }
 
 func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int, mode changeMode) ([]*tricium.Data_Comment, stringset.Set, stringset.Set, map[string]int) {
 	var comments []*tricium.Data_Comment
-	// metadata is a struct that holds line numbers of different tags in histogram.
+	// Struct that holds line numbers of different tags in histogram
 	var metadata *Metadata
-	// currHistogram is a buffer that holds the current histogram.
+	// Buffer that holds current histogram
 	var currHistogram []byte
-	// histogramStart is the starting line number for the current histogram.
+	// Start line number for current histogram
 	var histogramStart int
 	// If any line in the histogram showed up as an added or removed line in the diff
 	var histogramChanged bool
@@ -306,11 +290,11 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 		}
 		line := strings.TrimSpace(scanner.Text())
 		if currHistogram != nil {
-			// Add line to currHistogram if currently between some histogram tags.
+			// Add line to currHistogram if currently between some histogram tags
 			currHistogram = append(currHistogram, scanner.Bytes()...)
 		}
 		if histogramStartPattern.MatchString(line) {
-			// Initialize currHistogram and metadata when a new histogram is encountered.
+			// Initialize currHistogram and metadata when a new histogram is encountered
 			histogramStart = lineNum
 			metadata = newMetadata(histogramStart)
 			currHistogram = scanner.Bytes()
@@ -319,12 +303,14 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			if histogramChanged {
 				histogram := bytesToHistogram(currHistogram, metadata)
 				changedHistograms.Add(histogram.Name)
-				namespace := strings.SplitN(histogram.Name, ".", 2)[0]
+				namespace := strings.Split(histogram.Name, ".")[0]
 				changedNamespaces.Add(namespace)
 				namespaceLineNums[namespace] = metadata.HistogramLineNum
 				// Only check new (added) histograms are correct
 				if mode == ADDED {
-					comments = append(comments, checkHistogram(path, currHistogram, metadata)...)
+					if comment := checkHistogram(path, currHistogram, metadata); comment != nil {
+						comments = append(comments, comment...)
+					}
 				}
 			}
 			currHistogram = nil
@@ -352,10 +338,15 @@ func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*triciu
 	if comment := checkNonTeamOwner(path, histogram, metadata); comment != nil {
 		comments = append(comments, comment)
 	}
+	if comment := checkUnits(path, histogram, metadata); comment != nil {
+		comments = append(comments, comment)
+	}
 	if comment := checkObsolete(path, histogram, metadata); comment != nil {
 		comments = append(comments, comment)
 	}
-	comments = append(comments, checkExpiry(path, histogram, metadata)...)
+	if expiryComments := checkExpiry(path, histogram, metadata); expiryComments != nil {
+		comments = append(comments, expiryComments...)
+	}
 	return comments
 }
 
@@ -394,6 +385,20 @@ func createOwnerComment(message string, path string, metadata *Metadata) *triciu
 	}
 }
 
+func checkUnits(path string, histogram Histogram, metadata *Metadata) *tricium.Data_Comment {
+	if strings.Contains(histogram.Units, "microseconds") && !microsecondsSummary.MatchString(histogram.Summary) {
+		comment := &tricium.Data_Comment{
+			Category:  fmt.Sprintf("%s/%s", category, "Units"),
+			Message:   unitsMicrosecondsWarning,
+			Path:      path,
+			StartLine: int32(metadata.HistogramLineNum),
+		}
+		log.Printf("ADDING Comment for %s at line %d: %s", histogram.Name, comment.StartLine, "[ERROR]: Units Microseconds Bad Summary")
+		return comment
+	}
+	return nil
+}
+
 func checkObsolete(path string, histogram Histogram, metadata *Metadata) *tricium.Data_Comment {
 	if histogram.Obsolete != "" &&
 		!obsoleteMilestonePattern.MatchString(histogram.Obsolete) &&
@@ -421,7 +426,7 @@ func checkExpiry(path string, histogram Histogram, metadata *Metadata) []*triciu
 	} else if expiry == "never" {
 		commentMessage = neverExpiryInfo
 		logMessage = "[INFO]: Never Expiry"
-		// Add second Tricium comment if an expiry of never has no comment.
+		// Add second Tricium comment if an expiry of never has no comment
 		if !metadata.HasNeverExpiryComment {
 			extraComment = createExpiryComment(neverExpiryError, path, metadata)
 			logMessage += " & [ERROR]: No Comment"
@@ -520,9 +525,7 @@ func createExpiryComment(message string, path string, metadata *Metadata) *trici
 
 func findRemovedHistograms(path string, addedHistograms stringset.Set, removedHistograms stringset.Set) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
-	allRemovedHistograms := removedHistograms.Difference(addedHistograms).ToSlice()
-	sort.Strings(allRemovedHistograms)
-	for _, histogram := range allRemovedHistograms {
+	for _, histogram := range removedHistograms.Difference(addedHistograms).ToSlice() {
 		comment := &tricium.Data_Comment{
 			Category: fmt.Sprintf("%s/%s", category, "Removed"),
 			Message:  fmt.Sprintf(removedHistogramError, histogram),
@@ -536,9 +539,7 @@ func findRemovedHistograms(path string, addedHistograms stringset.Set, removedHi
 
 func findAddedNamespaces(path string, addedNamespaces stringset.Set, removedNamespaces stringset.Set, namespaceLineNums map[string]int) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
-	allAddedNamespaces := addedNamespaces.Difference(removedNamespaces).ToSlice()
-	sort.Strings(allAddedNamespaces)
-	for _, namespace := range allAddedNamespaces {
+	for _, namespace := range addedNamespaces.Difference(removedNamespaces).ToSlice() {
 		comment := &tricium.Data_Comment{
 			Category:  fmt.Sprintf("%s/%s", category, "Namespace"),
 			Message:   fmt.Sprintf(addedNamespaceWarning, namespace),
@@ -565,7 +566,7 @@ func closeFileOrDie(f *os.File) {
 	}
 }
 
-// newMetadata is a constructor for creating a Metadata struct with defaultLineNum.
+// Constructor for creating a Metadata struct with defaultLineNum
 func newMetadata(defaultLineNum int) *Metadata {
 	return &Metadata{
 		HistogramLineNum: defaultLineNum,

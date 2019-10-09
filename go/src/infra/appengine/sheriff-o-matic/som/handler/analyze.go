@@ -1,10 +1,12 @@
 package handler
 
 import (
+	"crypto/sha1"
 	"fmt"
 	"net/http"
 	"net/url"
 	"sort"
+	"sync"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
@@ -12,13 +14,17 @@ import (
 	"google.golang.org/appengine"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
+	buildstep "infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/appengine/sheriff-o-matic/som/model/gen"
 	"infra/monitoring/messages"
 
+	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/info"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/server/router"
@@ -57,7 +63,7 @@ var errStatus = func(c context.Context, w http.ResponseWriter, status int, msg s
 	w.Write([]byte(msg))
 }
 
-type bySeverity []*messages.Alert
+type bySeverity []messages.Alert
 
 func (a bySeverity) Len() int      { return len(a) }
 func (a bySeverity) Swap(i, j int) { a[i], a[j] = a[j], a[i] }
@@ -119,9 +125,9 @@ func generateBigQueryAlerts(c context.Context, a *analyzer.Analyzer, tree string
 	}
 
 	// Filter out ignored builders/steps.
-	filteredBuilderAlerts := []*messages.BuildFailure{}
+	filteredBuilderAlerts := []messages.BuildFailure{}
 	for _, ba := range builderAlerts {
-		builders := []*messages.AlertedBuilder{}
+		builders := []messages.AlertedBuilder{}
 		for _, b := range ba.Builders {
 			masterURL, err := url.Parse(fmt.Sprintf("https://build.chromium.org/p/%s", b.Master))
 			if err != nil {
@@ -145,9 +151,9 @@ func generateBigQueryAlerts(c context.Context, a *analyzer.Analyzer, tree string
 		}
 	}
 	logging.Infof(c, "filtered alerts, before: %d after: %d", len(builderAlerts), len(filteredBuilderAlerts))
-	attachFindItResults(c, filteredBuilderAlerts, a.FindIt)
+	builderAlerts = attachFindItResults(c, filteredBuilderAlerts, a.FindIt)
 
-	alerts := []*messages.Alert{}
+	alerts := []messages.Alert{}
 	for _, ba := range builderAlerts {
 		title := fmt.Sprintf("Step %q failing on %d builder(s)", ba.StepAtFault.Step.Name, len(ba.Builders))
 		startTime := messages.TimeToEpochTime(time.Now())
@@ -161,7 +167,7 @@ func generateBigQueryAlerts(c context.Context, a *analyzer.Analyzer, tree string
 			}
 		}
 
-		alert := &messages.Alert{
+		alert := messages.Alert{
 			Key:       fmt.Sprintf("%s.%v", tree, ba.Reason.Signature()),
 			Title:     title,
 			Extension: ba,
@@ -183,7 +189,7 @@ func generateBigQueryAlerts(c context.Context, a *analyzer.Analyzer, tree string
 
 	alertsSummary := &messages.AlertsSummary{
 		Timestamp:         messages.TimeToEpochTime(time.Now()),
-		RevisionSummaries: map[string]*messages.RevisionSummary{},
+		RevisionSummaries: map[string]messages.RevisionSummary{},
 		Alerts:            alerts,
 	}
 
@@ -195,8 +201,8 @@ func generateBigQueryAlerts(c context.Context, a *analyzer.Analyzer, tree string
 	return alertsSummary, nil
 }
 
-func attachFindItResults(ctx context.Context, failures []*messages.BuildFailure, finditClient client.FindIt) {
-	for _, bf := range failures {
+func attachFindItResults(ctx context.Context, failures []messages.BuildFailure, finditClient client.FindIt) []messages.BuildFailure {
+	for i, bf := range failures {
 		stepName := bf.StepAtFault.Step.Name
 		for _, someBuilder := range bf.Builders {
 			results, err := finditClient.FinditBuildbucket(ctx, someBuilder.LatestFailure, []string{stepName})
@@ -215,7 +221,12 @@ func attachFindItResults(ctx context.Context, failures []*messages.BuildFailure,
 				bf.IsSupported = bf.IsSupported || result.IsSupported
 			}
 		}
+		// TODO(seanmccullough): Clean up the messages package structs so they all
+		// have pointer fields.
+		failures[i] = bf
 	}
+
+	return failures
 }
 
 func alertCategory(a *messages.Alert) string {
@@ -228,9 +239,190 @@ func alertCategory(a *messages.Alert) string {
 	return cat
 }
 
+func attachTestResults(c context.Context, alert *messages.Alert, trc client.TestResults) error {
+	bf, ok := alert.Extension.(messages.BuildFailure)
+	if !ok {
+		return fmt.Errorf("couldn't cast to a BuildFailure: %+v", bf)
+	}
+	step := bf.StepAtFault.Step.Name
+	tf, ok := bf.Reason.Raw.(*buildstep.TestFailure)
+	if !ok {
+		return fmt.Errorf("couldn't cast to a TestFailure: %+v", tf)
+	}
+
+	// TODO(seanmccullough) use all TestNames, not just the last one.
+	test := ""
+	for _, t := range tf.TestNames {
+		test = t
+	}
+
+	resultsByMaster := map[string]*messages.MasterResults{}
+	alertTestResults := messages.AlertTestResults{
+		TestName:      test,
+		MasterResults: []messages.MasterResults{},
+	}
+
+	for _, builder := range bf.Builders {
+		masterName := builder.Master
+		builderName := builder.Name
+		trh, err := trc.GetTestResultHistory(c, masterName, builderName, step)
+		if err != nil {
+			logging.WithError(err).Errorf(c, "couldn't get test results history for %q %q %q %q", test, masterName, builderName, step)
+			continue
+		}
+
+		// Go back one build before LatestPassing for extra history, try to get
+		// the last 10 builds if possible.
+		end := builder.LatestPassing - 1
+		if builder.LatestFailure > 11 && builder.LatestFailure-builder.LatestPassing < 10 {
+			end = builder.LatestFailure - 11
+		}
+
+		for _, test := range tf.TestNames {
+			tr, err := trh.ResultsForBuildRange(test, builder.LatestFailure, end)
+			if err != nil {
+				logging.Errorf(c, err.Error())
+				logging.WithError(err).Errorf(c, "couldn't get test results history for %q %q %q %q in build range [%d, %d]", test, masterName, builderName, step, builder.LatestPassing, builder.LatestFailure)
+				continue
+			}
+			if _, ok := resultsByMaster[masterName]; !ok {
+				resultsByMaster[masterName] = &messages.MasterResults{
+					MasterName:     masterName,
+					BuilderResults: []messages.BuilderResults{},
+				}
+			}
+			masterResults := resultsByMaster[masterName]
+			builderResults := messages.BuilderResults{
+				BuilderName: builderName,
+				Results:     []messages.Results{},
+			}
+
+			// Now attach to bf.Reason.Raw (which should be step.TestFailure,
+			// which has AlertTestResults []messages.AlertTestResults
+			for _, r := range tr {
+				builderResults.Results = append(builderResults.Results,
+					messages.Results{
+						BuildNumber: r.BuildNumber,
+						Revision:    r.ChromeRevision,
+						Actual:      r.Results,
+					})
+			}
+			masterResults.BuilderResults = append(masterResults.BuilderResults, builderResults)
+		}
+	}
+	for _, masterResult := range resultsByMaster {
+		alertTestResults.MasterResults = append(alertTestResults.MasterResults, *masterResult)
+	}
+	tf.AlertTestResults = append(tf.AlertTestResults, alertTestResults)
+	bf.Reason.Raw = tf
+
+	return nil
+}
+
 // groupCounts maps alert category to a map of group IDs to counts of alerts
 // in that category and group.
 type groupCounts map[string]map[string]int
+
+// mergeAlertsByReason merges alerts for step failures occurring across multiple builders into
+// one alert with multiple builders indicated.
+// FIXME: Move the regression range logic into package regrange
+// This logic is for buildbot alerts, not buildbucket alerts.
+func mergeAlertsByReason(ctx *router.Context, alerts []messages.Alert) (groupCounts, error) {
+	c, p := ctx.Context, ctx.Params
+
+	tree := p.ByName("tree")
+
+	byReason := map[string][]messages.Alert{}
+	for _, alert := range alerts {
+		bf, ok := alert.Extension.(messages.BuildFailure)
+		if !ok {
+			logging.Infof(c, "%s failed, but isn't a builder-failure: %s", alert.Key, alert.Type)
+			continue
+		}
+		r := bf.Reason
+		k := r.Kind() + "|" + r.Signature()
+		byReason[k] = append(byReason[k], alert)
+	}
+
+	sortedReasons := []string{}
+	for reason := range byReason {
+		sortedReasons = append(sortedReasons, reason)
+	}
+
+	sort.Strings(sortedReasons)
+
+	// Maps alert category to map of groupID to count of alerts in group.
+	groupIDs := groupCounts{}
+	var mux sync.Mutex
+
+	err := parallel.WorkPool(groupingPoolSize, func(workC chan<- func() error) {
+		for _, reason := range sortedReasons {
+			stepAlerts := byReason[reason]
+			if len(stepAlerts) == 1 {
+				continue
+			}
+
+			workC <- func() error {
+				sort.Sort(messages.Alerts(stepAlerts))
+				mergedBF := stepAlerts[0].Extension.(messages.BuildFailure)
+
+				stepsAtFault := make([]*messages.BuildStep, len(stepAlerts))
+				for i := range stepAlerts {
+					bf, ok := stepAlerts[i].Extension.(messages.BuildFailure)
+					if !ok {
+						return fmt.Errorf("alert extension %s was not a BuildFailure", stepAlerts[i].Extension)
+					}
+
+					stepsAtFault[i] = bf.StepAtFault
+				}
+
+				groupTitle := mergedBF.Reason.Title(stepsAtFault)
+				for _, alr := range stepAlerts {
+					ann := &model.Annotation{
+						Tree:      datastore.MakeKey(c, "Tree", tree),
+						KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte(alr.Key))),
+						Key:       alr.Key,
+					}
+					err := datastore.Get(c, ann)
+					if err != nil && err != datastore.ErrNoSuchEntity {
+						logging.Warningf(c, "got err while getting annotation from key %s: %s. Ignoring", alr.Key, err)
+					}
+
+					cat := alertCategory(&alr)
+
+					// Count ungrouped alerts as their own groups.
+					gID := groupTitle
+					if ann != nil {
+						gID = ann.GroupID
+					}
+
+					mux.Lock()
+					if _, ok := groupIDs[cat]; !ok {
+						groupIDs[cat] = map[string]int{}
+					}
+					groupIDs[cat][gID]++
+					mux.Unlock()
+
+					// If we didn't find an annotation, then the default group ID will be present.
+					// We only want the case where the user explicitly sets the group to something.
+					// Ungrouping an alert sets the group ID to "".
+					if err != datastore.ErrNoSuchEntity && ann.GroupID != groupTitle {
+						logging.Warningf(c, "Found groupID %s, wanted to set %s. Assuming user set group manually.", ann.GroupID, groupTitle)
+						continue
+					}
+
+					ann.GroupID = groupTitle
+					if err := datastore.Put(c, ann); err != nil {
+						return fmt.Errorf("got err while put: %s", err)
+					}
+				}
+				return nil
+			}
+		}
+	})
+
+	return groupIDs, err
+}
 
 func storeAlertsSummary(c context.Context, a *analyzer.Analyzer, tree string, alertsSummary *messages.AlertsSummary) error {
 	sort.Sort(messages.Alerts(alertsSummary.Alerts))
@@ -320,4 +512,12 @@ func alertEventType(t messages.AlertType) gen.SOMAlertsEvent_Alert_AlertType {
 		return val
 	}
 	panic("unknown alert type: " + string(t))
+}
+
+// isTestFaillure returns true/false based on whether the given Alert is for BuildFailure.
+func isTestFailure(alert messages.Alert) bool {
+	if bf, ok := alert.Extension.(messages.BuildFailure); ok && bf.Reason.Kind() == "test" {
+		return true
+	}
+	return false
 }

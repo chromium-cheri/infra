@@ -186,8 +186,7 @@ export class MrRelatedIssues extends connectStore(LitElement) {
         summary = '(not available)';
       }
       const row = {
-        // Disallow reranking FedRefs/DanglingIssueRelations.
-        draggable: !isClosed && !issue.extIdentifier,
+        draggable: !isClosed,
         cells: [
           {
             type: 'issue',

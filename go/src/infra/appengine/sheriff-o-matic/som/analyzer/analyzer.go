@@ -81,8 +81,9 @@ type Analyzer struct {
 	Now func() time.Time
 
 	// Mock these out in tests.
-	CrBug  client.CrBug
-	FindIt client.FindIt
+	CrBug       client.CrBug
+	FindIt      client.FindIt
+	TestResults client.TestResults
 }
 
 // New returns a new Analyzer. If client is nil, it assigns a default implementation.
@@ -105,8 +106,8 @@ func New(minBuilds, maxBuilds int) *Analyzer {
 }
 
 // GetRevisionSummaries returns a slice of RevisionSummaries for the list of hashes.
-func (a *Analyzer) GetRevisionSummaries(hashes []string) ([]*messages.RevisionSummary, error) {
-	ret := []*messages.RevisionSummary{}
+func (a *Analyzer) GetRevisionSummaries(hashes []string) ([]messages.RevisionSummary, error) {
+	ret := []messages.RevisionSummary{}
 	for _, h := range hashes {
 		a.rslck.Lock()
 		s, ok := a.revisionSummaries[h]
@@ -114,7 +115,7 @@ func (a *Analyzer) GetRevisionSummaries(hashes []string) ([]*messages.RevisionSu
 		if !ok {
 			continue
 		}
-		ret = append(ret, &s)
+		ret = append(ret, s)
 	}
 
 	return ret, nil

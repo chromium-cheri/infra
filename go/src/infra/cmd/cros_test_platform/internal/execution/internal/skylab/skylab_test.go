@@ -7,7 +7,6 @@ package skylab_test
 import (
 	"context"
 	"fmt"
-	"infra/cmd/cros_test_platform/internal/execution"
 	"regexp"
 	"strings"
 	"sync"
@@ -34,7 +33,6 @@ import (
 
 	"infra/cmd/cros_test_platform/internal/execution/internal/skylab"
 	"infra/cmd/cros_test_platform/internal/execution/isolate"
-	"infra/cmd/cros_test_platform/internal/execution/swarming"
 )
 
 // fakeSwarming implements skylab.Swarming
@@ -254,13 +252,12 @@ func TestLaunchForNonExistentBot(t *testing.T) {
 		}
 
 		Convey("when running a skylab execution", func() {
-			ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+			run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 			So(err, ShouldBeNil)
-			run := skylab.NewRunner(ts)
 			err = run.LaunchAndWait(ctx, swarming, gf)
 			So(err, ShouldBeNil)
 
-			resp := getSingleResponse(run, swarming)
+			resp := run.Response(swarming)
 			So(resp, ShouldNotBeNil)
 
 			Convey("then task result is complete with unspecified verdict.", func() {
@@ -294,14 +291,13 @@ func TestLaunchAndWaitTest(t *testing.T) {
 		invs = append(invs, clientTestInvocation("", ""), clientTestInvocation("", ""))
 
 		Convey("when running a skylab execution", func() {
-			ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+			run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 			So(err, ShouldBeNil)
-			run := skylab.NewRunner(ts)
 
 			err = run.LaunchAndWait(ctx, swarming, gf)
 			So(err, ShouldBeNil)
 
-			resp := getSingleResponse(run, swarming)
+			resp := run.Response(swarming)
 			So(resp, ShouldNotBeNil)
 
 			Convey("then results for all tests are reflected.", func() {
@@ -373,14 +369,13 @@ func TestTaskStates(t *testing.T) {
 				getter.SetAutotestResultGenerator(autotestResultAlwaysEmpty)
 				gf := fakeGetterFactory(getter)
 
-				ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+				run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 				So(err, ShouldBeNil)
-				run := skylab.NewRunner(ts)
 				err = run.LaunchAndWait(ctx, swarming, gf)
 				So(err, ShouldBeNil)
 
 				Convey("then the task state is correct.", func() {
-					resp := getSingleResponse(run, swarming)
+					resp := run.Response(swarming)
 					So(resp.TaskResults, ShouldHaveLength, 1)
 					So(resp.TaskResults[0].State, ShouldResemble, c.expectTaskState)
 				})
@@ -397,9 +392,8 @@ func TestServiceError(t *testing.T) {
 		gf := fakeGetterFactory(getter)
 
 		invs := []*steps.EnumerationResponse_AutotestInvocation{clientTestInvocation("", "")}
-		ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(ts)
 
 		Convey("when the swarming service immediately returns errors, that error is surfaced as a launch error.", func() {
 			swarming.setError(fmt.Errorf("foo error"))
@@ -429,14 +423,12 @@ func TestTaskURL(t *testing.T) {
 		gf := fakeGetterFactory(getter)
 
 		invs := []*steps.EnumerationResponse_AutotestInvocation{clientTestInvocation("", "")}
-		ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(ts)
-
 		err = run.LaunchAndWait(ctx, swarming, gf)
 		So(err, ShouldBeNil)
 
-		resp := getSingleResponse(run, swarming)
+		resp := run.Response(swarming)
 		So(resp.TaskResults, ShouldHaveLength, 1)
 		taskURL := resp.TaskResults[0].TaskUrl
 		So(taskURL, ShouldStartWith, swarming_service)
@@ -454,9 +446,8 @@ func TestIncompleteWait(t *testing.T) {
 		gf := fakeGetterFactory(getter)
 
 		invs := []*steps.EnumerationResponse_AutotestInvocation{clientTestInvocation("", "")}
-		ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(ts)
 
 		wg := sync.WaitGroup{}
 		wg.Add(1)
@@ -470,7 +461,7 @@ func TestIncompleteWait(t *testing.T) {
 
 		So(err.Error(), ShouldContainSubstring, context.Canceled.Error())
 
-		resp := getSingleResponse(run, swarming)
+		resp := run.Response(swarming)
 		So(resp, ShouldNotBeNil)
 		So(resp.TaskResults, ShouldHaveLength, 1)
 		So(resp.TaskResults[0].State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_RUNNING)
@@ -492,10 +483,8 @@ func TestRequestArguments(t *testing.T) {
 		inv.DisplayName = "given_name"
 		invs := []*steps.EnumerationResponse_AutotestInvocation{inv}
 
-		ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(ts)
-
 		err = run.LaunchAndWait(ctx, swarming, gf)
 		So(err, ShouldBeNil)
 
@@ -643,10 +632,8 @@ func TestInvocationKeyvals(t *testing.T) {
 		Convey("and a request without keyvals", func() {
 			p := basicParams()
 			p.Decorations = nil
-			ts, err := skylab.NewTaskSet(ctx, invs, p, basicConfig(), "foo-parent-task-id")
+			run, err := skylab.NewTaskSet(ctx, invs, p, basicConfig(), "foo-parent-task-id")
 			So(err, ShouldBeNil)
-			run := skylab.NewRunner(ts)
-
 			err = run.LaunchAndWait(ctx, swarming, gf)
 			So(err, ShouldBeNil)
 			Convey("created command includes invocation suite keyval", func() {
@@ -669,10 +656,8 @@ func TestInvocationKeyvals(t *testing.T) {
 					"suite": "someOtherSuite",
 				},
 			}
-			ts, err := skylab.NewTaskSet(ctx, invs, p, basicConfig(), "foo-parent-task-id")
+			run, err := skylab.NewTaskSet(ctx, invs, p, basicConfig(), "foo-parent-task-id")
 			So(err, ShouldBeNil)
-			run := skylab.NewRunner(ts)
-
 			err = run.LaunchAndWait(ctx, swarming, gf)
 			So(err, ShouldBeNil)
 			Convey("created command includes request suite keyval", func() {
@@ -886,13 +871,11 @@ func TestRetries(t *testing.T) {
 					inv.Test.AllowRetries = c.testAllowRetry
 					inv.Test.MaxRetries = c.testMaxRetry
 				}
-				ts, err := skylab.NewTaskSet(ctx, c.invocations, params, basicConfig(), "foo-parent-task-id")
+				run, err := skylab.NewTaskSet(ctx, c.invocations, params, basicConfig(), "foo-parent-task-id")
 				So(err, ShouldBeNil)
-				run := skylab.NewRunner(ts)
-
 				err = run.LaunchAndWait(ctx, swarming, gf)
 				So(err, ShouldBeNil)
-				resp := getSingleResponse(run, swarming)
+				response := run.Response(swarming)
 
 				Convey("each attempt request should have a unique logdog url in the.", func() {
 					s := map[string]bool{}
@@ -915,18 +898,18 @@ func TestRetries(t *testing.T) {
 				Convey("then the launched task count should be correct.", func() {
 					// Each test is tried at least once.
 					attemptCount := len(c.invocations) + c.expectedRetryCount
-					So(resp.TaskResults, ShouldHaveLength, attemptCount)
+					So(response.TaskResults, ShouldHaveLength, attemptCount)
 				})
 				Convey("then task (name, attempt) should be unique.", func() {
 					s := make(stringset.Set)
-					for _, res := range resp.TaskResults {
+					for _, res := range response.TaskResults {
 						s.Add(fmt.Sprintf("%s__%d", res.Name, res.Attempt))
 					}
-					So(s, ShouldHaveLength, len(resp.TaskResults))
+					So(s, ShouldHaveLength, len(response.TaskResults))
 				})
 
 				Convey("then the build verdict should be correct.", func() {
-					So(resp.State.Verdict, ShouldEqual, c.expectedSummaryVerdict)
+					So(response.State.Verdict, ShouldEqual, c.expectedSummaryVerdict)
 				})
 			})
 		}
@@ -958,10 +941,8 @@ func TestClientTestArg(t *testing.T) {
 
 		invs := []*steps.EnumerationResponse_AutotestInvocation{clientTestInvocation("name1", "")}
 
-		ts, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, basicParams(), basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(ts)
-
 		err = run.LaunchAndWait(ctx, swarming, fakeGetterFactory(newFakeGetter()))
 		So(err, ShouldBeNil)
 
@@ -987,10 +968,8 @@ func TestQuotaSchedulerAccount(t *testing.T) {
 			QuotaAccount: "foo-account",
 		}
 
-		ts, err := skylab.NewTaskSet(ctx, invs, params, basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, params, basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(ts)
-
 		err = run.LaunchAndWait(ctx, swarming, fakeGetterFactory(newFakeGetter()))
 		So(err, ShouldBeNil)
 
@@ -1019,10 +998,8 @@ func TestUnmanagedPool(t *testing.T) {
 			UnmanagedPool: "foo-pool",
 		}
 
-		ts, err := skylab.NewTaskSet(ctx, invs, params, basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, params, basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(ts)
-
 		err = run.LaunchAndWait(ctx, swarming, fakeGetterFactory(newFakeGetter()))
 		So(err, ShouldBeNil)
 
@@ -1059,9 +1036,8 @@ func TestResponseVerdict(t *testing.T) {
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
 
-		taskSets, err := skylab.NewTaskSet(ctx, invs, params, basicConfig(), "foo-parent-task-id")
+		run, err := skylab.NewTaskSet(ctx, invs, params, basicConfig(), "foo-parent-task-id")
 		So(err, ShouldBeNil)
-		run := skylab.NewRunner(taskSets)
 
 		// TODO(crbug.com/1001746, akeshet) Fix this test.
 		// This test is broken even after adding locks around testRun.attempts because it is possible that the
@@ -1080,7 +1056,7 @@ func TestResponseVerdict(t *testing.T) {
 				_ = run.LaunchAndWait(ctx, swarming, gf)
 			}()
 
-			resp := getSingleResponse(run, swarming)
+			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_RUNNING)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_UNSPECIFIED)
 		})
@@ -1089,7 +1065,7 @@ func TestResponseVerdict(t *testing.T) {
 			getter.SetAutotestResultGenerator(autotestResultAlwaysPass)
 
 			run.LaunchAndWait(ctx, swarming, gf)
-			resp := getSingleResponse(run, swarming)
+			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_PASSED)
 		})
@@ -1097,7 +1073,7 @@ func TestResponseVerdict(t *testing.T) {
 		Convey("when the test failed, response verdict is correct.", func() {
 			getter.SetAutotestResultGenerator(autotestResultAlwaysFail)
 			run.LaunchAndWait(ctx, swarming, gf)
-			resp := getSingleResponse(run, swarming)
+			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_FAILED)
 		})
@@ -1117,15 +1093,9 @@ func TestResponseVerdict(t *testing.T) {
 			wg.Wait()
 			So(err, ShouldNotBeNil)
 
-			resp := getSingleResponse(run, swarming)
+			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_ABORTED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_FAILED)
 		})
 	})
-}
-
-func getSingleResponse(r execution.Runner, client swarming.Client) *steps.ExecuteResponse {
-	resps := r.Responses(client)
-	So(resps, ShouldHaveLength, 1)
-	return resps[0]
 }

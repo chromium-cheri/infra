@@ -665,8 +665,7 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
 
   const refsToFetch = (issue.blockedOnIssueRefs || []).concat(
       issue.blockingIssueRefs || []);
-  // Add mergedinto ref, exclude FedRefs which are fetched separately.
-  if (issue.mergedIntoIssueRef && !issue.mergedIntoIssueRef.extIdentifier) {
+  if (issue.mergedIntoIssueRef) {
     refsToFetch.push(issue.mergedIntoIssueRef);
   }
 

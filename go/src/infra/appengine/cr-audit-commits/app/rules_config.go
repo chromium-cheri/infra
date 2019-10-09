@@ -96,7 +96,7 @@ var RuleMap = map[string]*RepoConfig{
 		MonorailProject: "chromium",
 		NotifierEmail:   "notifier@cr-audit-commits.appspotmail.com",
 		Rules: map[string]RuleSet{
-			"autoroll-rules-chromium": AutoRollRulesForFilesAndDirs(
+			"autoroll-rules-chromium": AutoRollRulesForFileList(
 				"chromium-autoroll@skia-public.iam.gserviceaccount.com",
 				[]string{
 					fileAFDO,
@@ -106,8 +106,7 @@ var RuleMap = map[string]*RepoConfig{
 					fileFreeTypeOptionH,
 					fileFuchsiaSDKLinux,
 					fileFuchsiaSDKMac,
-				}, []string{
-					dirCrosProfile,
+					fileOrderfile,
 				}),
 			"autoroll-rules-chromium-internal": AutoRollRulesDEPS("chromium-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com"),
 			"autoroll-rules-wpt":               AutoRollRulesLayoutTests("wpt-autoroller@chops-service-accounts.iam.gserviceaccount.com"),
@@ -156,10 +155,6 @@ var RuleMap = map[string]*RepoConfig{
 				},
 				notificationFunction: fileBugForTBRViolation,
 			},
-			"images-pins-roller": AutoRollRulesForFileList(
-				"images-pins-roller@chops-service-accounts.iam.gserviceaccount.com",
-				[]string{"build/images/pins.yaml"},
-			),
 		},
 	},
 	"chromium-infra-config": {

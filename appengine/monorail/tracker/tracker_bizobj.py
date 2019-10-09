@@ -230,16 +230,16 @@ def NonMaskedLabels(labels, field_names):
           if not LabelIsMaskedByField(lab, field_names)]
 
 
-def ExplicitAndDerivedNonMaskedLabels(labels, derived_labels, config):
+def ExplicitAndDerivedNonMaskedLabels(issue, config):
   """Return two lists of labels that are not masked by enum custom fields."""
   field_names = [fd.field_name.lower() for fd in config.field_defs
                  if fd.field_type is tracker_pb2.FieldTypes.ENUM_TYPE and
                  not fd.is_deleted]  # TODO(jrobbins): restricts
   labels = [
-      lab for lab in labels
+      lab for lab in issue.labels
       if not LabelIsMaskedByField(lab, field_names)]
   derived_labels = [
-    lab for lab in derived_labels
+    lab for lab in issue.derived_labels
     if not LabelIsMaskedByField(lab, field_names)]
   return labels, derived_labels
 
@@ -780,18 +780,6 @@ def UsersInvolvedInTemplate(template):
     [fv.user_id for fv in template.field_values if fv.user_id])
   if template.owner_id:
     result.add(template.owner_id)
-  for av in template.approval_values:
-    result.update(set(av.approver_ids))
-    if av.setter_id:
-      result.add(av.setter_id)
-  return result
-
-
-def UsersInvolvedInTemplates(templates):
-  """Return a set of all user IDs referenced in the given templates."""
-  result = set()
-  for template in templates:
-    result.update(UsersInvolvedInTemplate(template))
   return result
 
 

@@ -16,7 +16,7 @@ deps = {
 
   "infra/luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "bc192746221d96712e9a8656623da51b00cd481b",
+     "9735c0ede6c63532c869d8ecd4a2a81be469c8aa",
 
   # This unpinned dependency is present because it is used by the trybots for
   # the recipes-py repo; They check out infra with this at HEAD, and then apply
@@ -29,7 +29,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "c5343db6440c9300754d62a51720f3ed976b0125",
+     "ebd17d0e12e05d074c13afdccd9a88d76fa7ba75",
 
   "infra/go/src/go.chromium.org/gae":
      "{chromium_git}/infra/luci/gae@" +
@@ -37,7 +37,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
-     "a43fe7b8dc1cf3466e0e1da67ec767e542c67f33",
+     "7091d950c484823e25cc83ce01b5ad67d37ed188",
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
@@ -130,12 +130,12 @@ hooks = [
       "python", "-u", "./infra/bootstrap/install_cipd_packages.py", "-v",
     ],
   },
-  # This deletes Python and Go GAE SDKs which were used instead of gcloud SDK.
-  # TODO(vadimsh, crbug.com/835919): Remove this after Oct 10 2019.
+  # TODO(vadimsh): Remove once everything is switched to use gcloud.
+  # See crbug.com/835919.
   {
     "pattern": ".",
     "action": [
-      "python", "-u", "./infra/bootstrap/unget_appengine.py", "--dest=.",
+      "python", "-u", "./infra/bootstrap/get_appengine.py", "--dest=.",
     ],
   },
   {

@@ -1640,8 +1640,7 @@ class WorkEnv(object):
       raise permissions.PermissionException('Anon cannot link accounts')
     with self.mc.profiler.Phase('Validating proposed parent'):
       # We only offer self-serve account linking to matching usernames.
-      (p_username, p_domain,
-       _obs_username, _obs_email) = framework_views.ParseAndObscureAddress(
+      p_username, p_domain, _ = framework_views.ParseAndObscureAddress(
           parent_email)
       c_view = self.mc.auth.user_view
       if p_username != c_view.username:
@@ -1877,6 +1876,9 @@ class WorkEnv(object):
 
   ### Hotlist methods
 
+  # FUTURE: TransferHotlistOwnership(), checks permissions before calling
+  # self.services.features.TransferHotlistOwnership()
+
   def CreateHotlist(
       self, name, summary, description, editor_ids, issue_ids, is_private):
     """Create a hotlist.
@@ -1927,61 +1929,6 @@ class WorkEnv(object):
           self.mc.cnxn, hotlist_id, use_cache=use_cache)
     self._AssertUserCanViewHotlist(hotlist)
     return hotlist
-
-  def TransferHotlistOwnership(self, hotlist_id, new_owner_id, remain_editor,
-                               use_cache=True, commit=True):
-    """Transfer ownership of hotlist from current owner to new_owner.
-
-    Args:
-      hotlist_id: int hotlist_id of the hotlist we want to transfer
-      new_owner_id: user_id of the new owner
-      remain_editor: True if the old owner should remain on the hotlist as
-        editor.
-      use_cache: set to false when doing read-modify-write.
-      commit: True, if changes should be committed.
-
-    Raises:
-      NoSuchHotlistException: There is not hotlist with the given ID.
-      PermissionException: The logged-in user is not allowed to change ownership
-        of the hotlist.
-      InputException: The proposed new owner already owns a hotlist with the
-        same name.
-    """
-    hotlist = self.services.features.GetHotlist(
-        self.mc.cnxn, hotlist_id, use_cache=use_cache)
-    edit_permitted = permissions.CanAdministerHotlist(
-        self.mc.auth.effective_ids, self.mc.perms, hotlist)
-    if not edit_permitted:
-      raise permissions.PermissionException(
-          'User is not allowed to update hotlist members.')
-
-    if self.services.features.LookupHotlistIDs(
-        self.mc.cnxn, [hotlist.name], [new_owner_id]):
-      raise exceptions.InputException(
-          'Proposed new owner already owns a hotlist with this name.')
-
-    self.services.features.TransferHotlistOwnership(
-        self.mc.cnxn, hotlist, new_owner_id, remain_editor, commit=commit)
-
-  def DeltaUpdateHotlistRoles(
-      self, hotlist_id, new_owner_id=None, add_editor_ids=None,
-      add_follower_ids=None, remove_user_ids=None, use_cache=True,
-      commit=True):
-    """Update the members of a hotlist.
-
-    A user can only hold one role in a hotlist. If an existing hotlist
-    member is in any add_ list, they will be reassigned to the new role.
-    If a user appears in an add_ list and the remove_user_ids list,
-    the user will be added as a hotlist member.
-
-    Args:
-      hotlist_id: the id of the hotlist we want to update
-      new_owner_id: user_id of new owner for hotlist
-      add_editor_ids: list of editor_ids to add to hotlist editors
-      add_follower_ids: list of follower_ids to add to hotlistfollower
-      remove_user_ids: list of user_ids to remove from hotlist members
-    """
-    pass
 
   def ListHotlistsByUser(self, user_id):
     """Return the hotlists for the given user.
@@ -2263,6 +2210,26 @@ class WorkEnv(object):
 
   # FUTURE: UpdateHotlist()
   # FUTURE: DeleteHotlist()
+
+  def DismissCue(self, cue_id):
+    """Dismiss the given cue and don't show it again to the logged in user."""
+    if cue_id is None:
+      raise exceptions.InputException('No cue specified')
+
+    if not self.mc.auth.user_id:
+      raise exceptions.InputException('No current user specified')
+
+    if cue_id not in features_constants.KNOWN_CUES:
+      raise exceptions.InputException('%s is not a known cue ID.')
+
+    with self.mc.profiler.Phase('Handling user set cue request: %r' % cue_id):
+      new_dismissed_cues = self.mc.auth.user_pb.dismissed_cues
+      if cue_id in new_dismissed_cues:
+        return
+      new_dismissed_cues.append(cue_id)
+
+    self.UpdateUserSettings(
+        self.mc.auth.user_pb, dismissed_cues=new_dismissed_cues)
 
   def expungeUsersFromStars(self, user_ids):
     """Wipes any starred user or user's stars from all star services.

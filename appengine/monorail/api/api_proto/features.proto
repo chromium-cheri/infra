@@ -18,12 +18,12 @@ service Features {
   rpc GetHotlistStarCount (GetHotlistStarCountRequest) returns (GetHotlistStarCountResponse) {}
   rpc StarHotlist (StarHotlistRequest) returns (StarHotlistResponse) {}
   rpc ListHotlistIssues (ListHotlistIssuesRequest) returns (ListHotlistIssuesResponse) {}
+  rpc DismissCue (DismissCueRequest) returns (DismissCueResponse) {}
   rpc CreateHotlist (CreateHotlistRequest) returns (CreateHotlistResponse) {}
   rpc CheckHotlistName (CheckHotlistNameRequest) returns (CheckHotlistNameResponse) {}
   rpc RemoveIssuesFromHotlists (RemoveIssuesFromHotlistsRequest) returns (RemoveIssuesFromHotlistsResponse) {}
   rpc AddIssuesToHotlists (AddIssuesToHotlistsRequest) returns (AddIssuesToHotlistsResponse) {}
   rpc UpdateHotlistIssueNote (UpdateHotlistIssueNoteRequest) returns (UpdateHotlistIssueNoteResponse) {}
-  rpc UpdateHotlistRoles (UpdateHotlistRolesRequest) returns (UpdateHotlistRolesResponse) {}
   rpc PredictComponent (PredictComponentRequest) returns (PredictComponentResponse) {}
 }
 
@@ -112,6 +112,17 @@ message ListHotlistIssuesResponse {
 }
 
 
+// Next available tag: 3
+message DismissCueRequest {
+  string cue_id = 2;
+}
+
+
+// Next available tag: 1
+message DismissCueResponse {
+}
+
+
 // Next available tag: 7
 message CreateHotlistRequest {
   string name = 2;
@@ -175,18 +186,6 @@ message UpdateHotlistIssueNoteRequest {
 
 // Next available tag: 1
 message UpdateHotlistIssueNoteResponse {
-}
-
-
-// Next available tag: 3
-message UpdateHotlistRolesRequest {
-  HotlistRef hotlist_ref = 1;
-  HotlistPeopleDelta people_delta = 2;
-}
-
-
-// Next available tag: 1
-message UpdateHotlistRolesResponse {
 }
 
 

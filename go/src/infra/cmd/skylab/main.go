@@ -44,7 +44,6 @@ func getApplication() *cli.Application {
 			subcommands.Section("Inventory Operations"),
 			cmd.AddDut,
 			cmd.QuickAddDuts,
-			cmd.ValidateNewDutJSON,
 			cmd.AssignDuts,
 			cmd.RemoveDuts,
 			cmd.UpdateDut,

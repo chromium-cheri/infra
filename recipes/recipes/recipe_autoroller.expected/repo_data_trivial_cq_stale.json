@@ -227,8 +227,6 @@
   },
   {
     "cmd": [
-      "python",
-      "-u",
       "RECIPE_REPO[depot_tools]/git_cl.py",
       "status",
       "--issue",

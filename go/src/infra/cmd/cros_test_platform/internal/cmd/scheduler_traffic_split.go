@@ -9,10 +9,10 @@ import (
 	"fmt"
 	"strings"
 
+	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 
 	"infra/cmd/cros_test_platform/internal/site"
-	"infra/cmd/cros_test_platform/internal/trafficsplit"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
@@ -40,7 +41,6 @@ https://chromium.googlesource.com/chromiumos/infra/proto/+/master/src/test_platf
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.Flags.StringVar(&c.inputPath, "input_json", "", "Path that contains JSON encoded test_platform.steps.SchedulerTrafficSplitRequest")
 		c.Flags.StringVar(&c.outputPath, "output_json", "", "Path where JSON encoded test_platform.steps.SchedulerTrafficSplitResponse should be written.")
-		c.Flags.BoolVar(&c.multiRequest, "multi_request", true, "If true, handle multiple requests at once (transitional flag: crbug.com/1008135).")
 		return c
 	},
 }
@@ -49,9 +49,8 @@ type schedulerTrafficSplitRun struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
 
-	multiRequest bool
-	inputPath    string
-	outputPath   string
+	inputPath  string
+	outputPath string
 }
 
 func (c *schedulerTrafficSplitRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -66,43 +65,24 @@ func (c *schedulerTrafficSplitRun) innerRun(a subcommands.Application, args []st
 	if err := c.processCLIArgs(args); err != nil {
 		return err
 	}
+	var request steps.SchedulerTrafficSplitRequest
+	if err := readRequest(c.inputPath, &request); err != nil {
+		return err
+	}
+
 	ctx := cli.GetContext(a, c, env)
 	ctx = setupLogging(ctx)
 
-	requests, err := c.readRequests()
+	split, err := c.getTrafficSplitConfig(ctx, request.Config)
 	if err != nil {
 		return err
 	}
-	if len(requests) == 0 {
-		return errors.Reason("zero requests").Err()
-	}
-	if err := ensureIdenticalConfigs(requests); err != nil {
-		return err
-	}
-
-	split, err := c.getTrafficSplitConfig(ctx, requests[0].Config)
+	resp, err := determineTrafficSplit(&request, split)
 	if err != nil {
+		logPotentiallyRelevantRules(ctx, request.Request, split.Rules)
 		return err
 	}
-
-	resps := make([]*steps.SchedulerTrafficSplitResponse, len(requests))
-	merr := errors.NewMultiError()
-	for i, r := range requests {
-		if resp, err := trafficsplit.ApplyToRequest(r.Request, split); err == nil {
-			resps[i] = resp
-		} else {
-			logPotentiallyRelevantRules(ctx, r.Request, split.Rules)
-			merr = append(merr, err)
-		}
-	}
-	if merr.First() != nil {
-		return merr
-	}
-
-	if autotestResponseCount(resps) > 0 && len(resps) > 1 {
-		return errors.Reason("multiple requests with autotest backend: %s", resps).Err()
-	}
-	return c.writeResponses(resps)
+	return writeResponse(c.outputPath, resp, nil)
 }
 
 func (c *schedulerTrafficSplitRun) processCLIArgs(args []string) error {
@@ -116,73 +96,6 @@ func (c *schedulerTrafficSplitRun) processCLIArgs(args []string) error {
 		return errors.Reason("-output_json not specified").Err()
 	}
 	return nil
-}
-
-func (c *schedulerTrafficSplitRun) readRequests() ([]*steps.SchedulerTrafficSplitRequest, error) {
-	if c.multiRequest {
-		rs, err := c.readMultiRequest()
-		if err != nil {
-			return nil, err
-		}
-		return rs.Requests, nil
-	}
-	r, err := c.readSingleRequest()
-	if err != nil {
-		return nil, err
-	}
-	return []*steps.SchedulerTrafficSplitRequest{r}, nil
-}
-
-func (c *schedulerTrafficSplitRun) readMultiRequest() (*steps.SchedulerTrafficSplitRequests, error) {
-	var requests steps.SchedulerTrafficSplitRequests
-	if err := readRequest(c.inputPath, &requests); err != nil {
-		return nil, err
-	}
-	return &requests, nil
-}
-
-func (c *schedulerTrafficSplitRun) readSingleRequest() (*steps.SchedulerTrafficSplitRequest, error) {
-	var request steps.SchedulerTrafficSplitRequest
-	if err := readRequest(c.inputPath, &request); err != nil {
-		return nil, err
-	}
-	return &request, nil
-}
-
-func ensureIdenticalConfigs(rs []*steps.SchedulerTrafficSplitRequest) error {
-	if len(rs) == 0 {
-		return nil
-	}
-	c := rs[0].GetConfig()
-	for _, o := range rs[1:] {
-		if !proto.Equal(c, o.GetConfig()) {
-			return errors.Reason("mismatched configs: %s vs %s", c, o.GetConfig()).Err()
-		}
-	}
-	return nil
-}
-
-func autotestResponseCount(rs []*steps.SchedulerTrafficSplitResponse) int {
-	c := 0
-	for _, r := range rs {
-		if r.GetAutotestRequest() != nil {
-			c++
-		}
-	}
-	return c
-}
-
-func (c *schedulerTrafficSplitRun) writeResponses(resps []*steps.SchedulerTrafficSplitResponse) error {
-	if c.multiRequest {
-		return writeResponse(c.outputPath, &steps.SchedulerTrafficSplitResponses{
-			Responses: resps,
-		})
-	}
-
-	if len(resps) > 1 {
-		panic(fmt.Sprintf("multiple responses without -multi_request: %s", resps))
-	}
-	return writeResponse(c.outputPath, resps[0])
 }
 
 func (c *schedulerTrafficSplitRun) getTrafficSplitConfig(ctx context.Context, config *config.Config_SchedulerMigration) (*scheduler.TrafficSplit, error) {
@@ -223,30 +136,172 @@ func (c *schedulerTrafficSplitRun) downloadTrafficSplitConfig(ctx context.Contex
 	return res.Contents, nil
 }
 
-func logPotentiallyRelevantRules(ctx context.Context, request *test_platform.Request, rules []*scheduler.Rule) {
-	f := trafficsplit.NewRuleFilter(rules)
-	logger := logging.Get(ctx)
-	logger.Warningf("No matching rule found for %s. Printing partially matching rules...", request)
+func determineTrafficSplit(request *steps.SchedulerTrafficSplitRequest, trafficSplitConfig *scheduler.TrafficSplit) (*steps.SchedulerTrafficSplitResponse, error) {
+	if err := ensureSufficientForTrafficSplit(request.Request); err != nil {
+		return nil, errors.Annotate(err, "determine traffic split").Err()
+	}
 
-	m := request.GetParams().GetHardwareAttributes().GetModel()
-	if pr := f.ForModel(m); len(pr) > 0 {
+	rules := determineRelevantSuiteRules(request.Request, trafficSplitConfig.SuiteOverrides)
+	if len(rules) == 0 {
+		rules = determineRelevantRules(request.Request, trafficSplitConfig.Rules)
+	}
+
+	var rule *scheduler.Rule
+	switch {
+	case len(rules) == 0:
+		return nil, errors.Reason("no matching traffic split rule").Err()
+	case len(rules) == 1:
+		rule = rules[0]
+	default:
+		if err := ensureRulesAreCompatible(rules); err != nil {
+			return nil, errors.Annotate(err, "determine traffic split").Err()
+		}
+		rule = rules[0]
+	}
+	return applyTrafficSplitRule(request, rule)
+}
+
+func ensureSufficientForTrafficSplit(r *test_platform.Request) error {
+	if r.GetParams().GetScheduling().GetPool() == nil {
+		return errors.Reason("request contains no pool information").Err()
+	}
+	return nil
+}
+
+func ensureRulesAreCompatible(rules []*scheduler.Rule) error {
+	b := rules[0].GetBackend()
+	s := rules[0].GetRequestMod().GetScheduling()
+	for _, r := range rules[1:] {
+		if r.GetBackend() != b {
+			return errors.Reason("Rules %s and %s contain conflicting backends", rules[0], r).Err()
+		}
+		if schedulingNotEqual(s, r.GetRequestMod().GetScheduling()) {
+			return errors.Reason("Rules %s and %s contain conflicting request modifications", rules[0], r).Err()
+		}
+	}
+	return nil
+}
+
+func schedulingNotEqual(s1, s2 *test_platform.Request_Params_Scheduling) bool {
+	if s1.GetUnmanagedPool() != s2.GetUnmanagedPool() {
+		return true
+	}
+	if s1.GetManagedPool() != s2.GetManagedPool() {
+		return true
+	}
+	if s1.GetQuotaAccount() != s2.GetQuotaAccount() {
+		return true
+	}
+	return false
+}
+
+func applyTrafficSplitRule(request *steps.SchedulerTrafficSplitRequest, rule *scheduler.Rule) (*steps.SchedulerTrafficSplitResponse, error) {
+	newRequest := applyRequestModification(request.Request, rule.GetRequestMod())
+	switch rule.Backend {
+	case scheduler.Backend_BACKEND_AUTOTEST:
+		return &steps.SchedulerTrafficSplitResponse{
+			AutotestRequest: newRequest,
+		}, nil
+	case scheduler.Backend_BACKEND_SKYLAB:
+		return &steps.SchedulerTrafficSplitResponse{
+			SkylabRequest: newRequest,
+		}, nil
+	default:
+		return nil, errors.Reason("invalid backend %s in rule", rule.Backend.String()).Err()
+	}
+}
+
+func applyRequestModification(request *test_platform.Request, mod *scheduler.RequestMod) *test_platform.Request {
+	if mod == nil {
+		return request
+	}
+	var dst test_platform.Request
+	proto.Merge(&dst, request)
+	if dst.Params == nil {
+		dst.Params = &test_platform.Request_Params{}
+	}
+	proto.Merge(dst.Params.Scheduling, mod.Scheduling)
+	return &dst
+}
+
+func determineRelevantSuiteRules(request *test_platform.Request, suiteOverrides []*scheduler.SuiteOverride) []*scheduler.Rule {
+	suites := make(stringset.Set)
+	for _, s := range request.GetTestPlan().GetSuite() {
+		if s.GetName() != "" {
+			suites.Add(s.GetName())
+		}
+	}
+
+	rules := []*scheduler.Rule{}
+	for _, so := range suiteOverrides {
+		r := so.Rule
+		if suites.Has(so.GetSuite().GetName()) && isRuleRelevant(request, r) {
+			rules = append(rules, r)
+		}
+	}
+	return rules
+}
+
+func determineRelevantRules(request *test_platform.Request, rules []*scheduler.Rule) []*scheduler.Rule {
+	ret := []*scheduler.Rule{}
+	for _, r := range rules {
+		if isRuleRelevant(request, r) {
+			ret = append(ret, r)
+		}
+	}
+	return ret
+}
+
+func isRuleRelevant(request *test_platform.Request, rule *scheduler.Rule) bool {
+	if isNonEmptyAndDistinct(
+		request.GetParams().GetSoftwareAttributes().GetBuildTarget().GetName(),
+		rule.GetRequest().GetBuildTarget().GetName(),
+	) {
+		return false
+	}
+	if isNonEmptyAndDistinct(
+		request.GetParams().GetHardwareAttributes().GetModel(),
+		rule.GetRequest().GetModel(),
+	) {
+		return false
+	}
+	return isSchedulingRelevant(request.GetParams().GetScheduling(), rule.GetRequest().GetScheduling())
+}
+
+func isSchedulingRelevant(got, want *test_platform.Request_Params_Scheduling) bool {
+	if isNonEmptyAndDistinct(got.GetUnmanagedPool(), want.GetUnmanagedPool()) {
+		return false
+	}
+	if isNonEmptyAndDistinct(got.GetManagedPool().String(), want.GetManagedPool().String()) {
+		return false
+	}
+	if isNonEmptyAndDistinct(got.GetQuotaAccount(), want.GetQuotaAccount()) {
+		return false
+	}
+	return true
+}
+
+func isNonEmptyAndDistinct(got, want string) bool {
+	return got != "" && got != want
+}
+
+func logPotentiallyRelevantRules(ctx context.Context, request *test_platform.Request, rules []*scheduler.Rule) {
+	logger := logging.Get(ctx)
+	logger.Warningf("No matching rule found. Printing partially matching rules...")
+	if pr := determineRulesMatchingModel(request, rules); len(pr) > 0 {
 		logger.Infof("Following rules match requested model: %s", formatFirstFewRules(pr))
 	} else {
-		logger.Warningf("No rules matched requested model %s.", m)
+		logger.Warningf("No rules matched requested model %s.", request.GetParams().GetHardwareAttributes().GetModel())
 	}
-
-	b := request.GetParams().GetSoftwareAttributes().GetBuildTarget().GetName()
-	if pr := f.ForBuildTarget(b); len(pr) > 0 {
+	if pr := determineRulesMatchingBuildTarget(request, rules); len(pr) > 0 {
 		logger.Infof("Following rules match requested buildTarget: %s", formatFirstFewRules(pr))
 	} else {
-		logger.Warningf("No rules matched requested build target %s.", b)
+		logger.Warningf("No rules matched requested build target %s.", request.GetParams().GetSoftwareAttributes().GetBuildTarget().GetName())
 	}
-
-	s := request.GetParams().GetScheduling()
-	if pr := f.ForScheduling(s); len(pr) > 0 {
+	if pr := determineRulesMatchingScheduling(request, rules); len(pr) > 0 {
 		logger.Infof("Following rules match requested scheduling: %s", formatFirstFewRules(pr))
 	} else {
-		logger.Warningf("No rules matched requested scheduling %s.", s)
+		logger.Warningf("No rules matched requested scheduling %s.", request.GetParams().GetScheduling())
 	}
 }
 
@@ -257,4 +312,37 @@ func formatFirstFewRules(rules []*scheduler.Rule) string {
 		s = fmt.Sprintf("%s... [%d more]", s, len(s)-rulesToPrint)
 	}
 	return s
+}
+
+func determineRulesMatchingModel(request *test_platform.Request, rules []*scheduler.Rule) []*scheduler.Rule {
+	r := test_platform.Request{
+		Params: &test_platform.Request_Params{
+			HardwareAttributes: &test_platform.Request_Params_HardwareAttributes{
+				Model: request.GetParams().GetHardwareAttributes().GetModel(),
+			},
+		},
+	}
+	return determineRelevantRules(&r, rules)
+}
+
+func determineRulesMatchingBuildTarget(request *test_platform.Request, rules []*scheduler.Rule) []*scheduler.Rule {
+	r := test_platform.Request{
+		Params: &test_platform.Request_Params{
+			SoftwareAttributes: &test_platform.Request_Params_SoftwareAttributes{
+				BuildTarget: &chromiumos.BuildTarget{
+					Name: request.GetParams().GetSoftwareAttributes().GetBuildTarget().GetName(),
+				},
+			},
+		},
+	}
+	return determineRelevantRules(&r, rules)
+}
+
+func determineRulesMatchingScheduling(request *test_platform.Request, rules []*scheduler.Rule) []*scheduler.Rule {
+	r := test_platform.Request{
+		Params: &test_platform.Request_Params{
+			Scheduling: request.GetParams().GetScheduling(),
+		},
+	}
+	return determineRelevantRules(&r, rules)
 }

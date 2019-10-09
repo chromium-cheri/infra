@@ -156,11 +156,11 @@ func setServiceClients(ctx *router.Context, a *analyzer.Analyzer) {
 	// TODO: audit this code to make sure frontend module actually uses
 	// Analyzer and/or any of these clients besides milo and crbug.
 	if info.AppID(ctx.Context) == prodAppID {
-		findIt, crBug, _ := client.ProdClients(ctx.Context)
+		findIt, crBug, _, _ := client.ProdClients(ctx.Context)
 		a.CrBug = crBug
 		a.FindIt = findIt
 	} else {
-		findIt, crBug, _ := client.StagingClients(ctx.Context)
+		findIt, crBug, _, _ := client.StagingClients(ctx.Context)
 		a.CrBug = crBug
 		a.FindIt = findIt
 	}
@@ -231,20 +231,20 @@ func getUncachedBugsHandler(ctx *router.Context) {
 	bqh.GetUncachedBugsHandler(ctx)
 }
 
-func newAnnotationHandler(ctx *router.Context) *handler.AnnotationHandler {
-	bqh := newBugQueueHandler(ctx.Context)
+func newAnnotationHandler(c context.Context) *handler.AnnotationHandler {
+	bqh := newBugQueueHandler(c)
 	return &handler.AnnotationHandler{
 		Bqh: bqh,
 	}
 }
 
 func refreshAnnotationsHandler(ctx *router.Context) {
-	ah := newAnnotationHandler(ctx)
+	ah := newAnnotationHandler(ctx.Context)
 	ah.RefreshAnnotationsHandler(ctx)
 }
 
 func getAnnotationsHandler(ctx *router.Context) {
-	ah := newAnnotationHandler(ctx)
+	ah := newAnnotationHandler(ctx.Context)
 	activeKeys := map[string]interface{}{}
 	activeAlerts := handler.GetAlerts(ctx, true, false)
 	for _, alrt := range activeAlerts.Alerts {
@@ -254,7 +254,7 @@ func getAnnotationsHandler(ctx *router.Context) {
 }
 
 func postAnnotationsHandler(ctx *router.Context) {
-	ah := newAnnotationHandler(ctx)
+	ah := newAnnotationHandler(ctx.Context)
 	ah.PostAnnotationsHandler(ctx)
 }
 
@@ -272,7 +272,14 @@ func init() {
 	r.GET("/api/v1/alerts/:tree", protected, handler.GetAlertsHandler)
 	r.GET("/api/v1/unresolved/:tree", protected, handler.GetUnresolvedAlertsHandler)
 	r.GET("/api/v1/resolved/:tree", protected, handler.GetResolvedAlertsHandler)
+	r.GET("/api/v1/restarts/:tree", protected, handler.GetRestartingMastersHandler)
 	r.GET("/api/v1/xsrf_token", protected, getXSRFToken)
+
+	// Disallow cookies because this handler should not be accessible by regular
+	// users.
+	r.POST("/api/v1/alerts/:tree", base(false).Extend(requireGoogler), handler.PostAlertsHandler)
+	r.POST("/api/v1/alert/:tree/:key", base(false).Extend(requireGoogler), handler.PostAlertHandler)
+	r.POST("/api/v1/resolve/:tree", protected, handler.ResolveAlertHandler)
 
 	r.GET("/api/v1/annotations/:tree", protected, getAnnotationsHandler)
 	r.POST("/api/v1/annotations/:tree/:action", protected, postAnnotationsHandler)

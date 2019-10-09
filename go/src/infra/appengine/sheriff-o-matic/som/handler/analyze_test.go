@@ -1,13 +1,18 @@
 package handler
 
 import (
+	"crypto/sha1"
 	"fmt"
+	"net/http/httptest"
+	"sort"
 	"testing"
 	"time"
 
 	"golang.org/x/net/context"
 
 	"infra/appengine/sheriff-o-matic/som/analyzer"
+	"infra/appengine/sheriff-o-matic/som/analyzer/step"
+	"infra/appengine/sheriff-o-matic/som/client"
 	testhelper "infra/appengine/sheriff-o-matic/som/client/test"
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monitoring/messages"
@@ -19,6 +24,8 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/router"
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/logging/gologger"
@@ -177,7 +184,7 @@ func (mf *mockFindit) Findit(ctx context.Context, master *messages.MasterLocatio
 func TestAttachFinditResults(t *testing.T) {
 	Convey("smoke", t, func() {
 		c := gaetesting.TestingContext()
-		bf := []*messages.BuildFailure{
+		bf := []messages.BuildFailure{
 			{
 				StepAtFault: &messages.BuildStep{
 					Step: &messages.Step{
@@ -187,15 +194,14 @@ func TestAttachFinditResults(t *testing.T) {
 			},
 		}
 		fc := &mockFindit{}
-		attachFindItResults(c, bf, fc)
-		So(len(bf), ShouldEqual, 1)
+		res := attachFindItResults(c, bf, fc)
+		So(len(res), ShouldEqual, 1)
 	})
-
 	Convey("some results", t, func() {
 		c := newTestContext()
-		bf := []*messages.BuildFailure{
+		bf := []messages.BuildFailure{
 			{
-				Builders: []*messages.AlertedBuilder{
+				Builders: []messages.AlertedBuilder{
 					{
 						Name: "some builder",
 					},
@@ -210,9 +216,9 @@ func TestAttachFinditResults(t *testing.T) {
 		fc := &mockFindit{
 			res: []*messages.FinditResultV2{{
 				StepName: "some step",
-				Culprits: []*messages.Culprit{
+				Culprits: []messages.Culprit{
 					{
-						Commit: &messages.GitilesCommit{
+						Commit: messages.GitilesCommit{
 							Host:           "githost",
 							Project:        "proj",
 							ID:             "0xdeadbeef",
@@ -224,10 +230,10 @@ func TestAttachFinditResults(t *testing.T) {
 				IsSupported: true,
 			}},
 		}
-		attachFindItResults(c, bf, fc)
-		So(len(bf), ShouldEqual, 1)
-		So(len(bf[0].Culprits), ShouldEqual, 1)
-		So(bf[0].HasFindings, ShouldEqual, true)
+		res := attachFindItResults(c, bf, fc)
+		So(len(res), ShouldEqual, 1)
+		So(len(res[0].Culprits), ShouldEqual, 1)
+		So(res[0].HasFindings, ShouldEqual, true)
 	})
 }
 
@@ -240,10 +246,10 @@ func TestStoreAlertsSummary(t *testing.T) {
 		c = setUpGitiles(c)
 		a := analyzer.New(5, 100)
 		err := storeAlertsSummary(c, a, "some tree", &messages.AlertsSummary{
-			Alerts: []*messages.Alert{
+			Alerts: []messages.Alert{
 				{
 					Title: "foo",
-					Extension: &messages.BuildFailure{
+					Extension: messages.BuildFailure{
 						RegressionRanges: []*messages.RegressionRange{
 							{Repo: "some repo", URL: "about:blank", Positions: []string{}, Revisions: []string{}},
 						},
@@ -283,6 +289,135 @@ func (f *fakeReasonRaw) Severity() messages.Severity {
 	return messages.NewFailure
 }
 
+func TestMergeAlertsByReason(t *testing.T) {
+	Convey("test MergeAlertsByReason", t, func() {
+		c := newTestContext()
+		w := httptest.NewRecorder()
+
+		ctx := &router.Context{
+			Context: c,
+			Writer:  w,
+			Request: makeGetRequest(),
+			Params:  makeParams("tree", "unknown.tree"),
+		}
+
+		tests := []struct {
+			name    string
+			in      []messages.Alert
+			want    []model.Annotation
+			wantErr error
+		}{
+			{
+				name: "empty",
+				want: []model.Annotation{},
+			},
+			{
+				name: "no merges",
+				in: []messages.Alert{
+					{
+						Type: messages.AlertBuildFailure,
+						Extension: messages.BuildFailure{
+							Reason: &messages.Reason{
+								Raw: &fakeReasonRaw{
+									signature: "reason_a",
+								},
+							},
+						},
+						Key: "a",
+					},
+					{
+						Type: messages.AlertBuildFailure,
+						Extension: messages.BuildFailure{
+							Reason: &messages.Reason{
+								Raw: &fakeReasonRaw{
+									signature: "reason_b",
+								},
+							},
+						},
+						Key: "b",
+					},
+				},
+				want: []model.Annotation{},
+			},
+			{
+				name: "multiple builders fail on bad_test",
+				in: []messages.Alert{
+					{
+						Type: messages.AlertBuildFailure,
+						Extension: messages.BuildFailure{
+							Reason: &messages.Reason{
+								Raw: &fakeReasonRaw{
+									signature: "bad_test",
+								},
+							},
+						},
+						Key: "buildera.bad_test",
+					},
+					{
+						Type: messages.AlertBuildFailure,
+						Extension: messages.BuildFailure{
+							Reason: &messages.Reason{
+								Raw: &fakeReasonRaw{
+									signature: "bad_test",
+								},
+							},
+						},
+						Key: "builderb.bad_test",
+					},
+					{
+						Type: messages.AlertBuildFailure,
+						Extension: messages.BuildFailure{
+							Reason: &messages.Reason{
+								Raw: &fakeReasonRaw{
+									signature: "bad_test",
+								},
+							},
+						},
+						Key: "builderc.bad_test",
+					},
+				},
+				want: []model.Annotation{
+					{
+						Tree:      datastore.MakeKey(c, "Tree", "unknown.tree"),
+						KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte("buildera.bad_test"))),
+						Key:       "buildera.bad_test",
+						GroupID:   "fakeTitle",
+					},
+					{
+						Tree:      datastore.MakeKey(c, "Tree", "unknown.tree"),
+						KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte("builderb.bad_test"))),
+						Key:       "builderb.bad_test",
+						GroupID:   "fakeTitle",
+					},
+					{
+						Tree:      datastore.MakeKey(c, "Tree", "unknown.tree"),
+						KeyDigest: fmt.Sprintf("%x", sha1.Sum([]byte("builderc.bad_test"))),
+						Key:       "builderc.bad_test",
+						GroupID:   "fakeTitle",
+					},
+				},
+			},
+		}
+
+		for _, test := range tests {
+			test := test
+			Convey(test.name, func() {
+				groups, err := mergeAlertsByReason(ctx, test.in)
+				So(err, ShouldResemble, test.wantErr)
+				So(groups, ShouldNotBeNil)
+
+				allAnns := []model.Annotation{}
+				q := datastore.NewQuery("Annotation")
+				So(datastore.GetAll(c, q, &allAnns), ShouldBeNil)
+
+				sort.Sort(annList(allAnns))
+				sort.Sort(annList(test.want))
+				So(allAnns, ShouldResemble, test.want)
+			})
+		}
+	})
+}
+
 type annList []model.Annotation
 
 func (a annList) Len() int {
@@ -295,4 +430,118 @@ func (a annList) Less(i, j int) bool {
 
 func (a annList) Swap(i, j int) {
 	a[i], a[j] = a[j], a[i]
+}
+
+func TestAttachTestResults(t *testing.T) {
+	Convey("basic", t, func() {
+
+		c := newTestContext()
+		c = authtest.MockAuthConfig(c)
+		fakeTRServer := testhelper.NewFakeServer()
+		defer fakeTRServer.Server.Close()
+
+		testHistory := map[string]interface{}{
+			"test-builder": &client.BuilderTestHistory{
+				BuildNumbers:   []int64{10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0},
+				ChromeRevision: []string{"10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "0"},
+				Tests: map[string]*client.TestResultHistory{
+					"test 1": {
+						Results: [][]interface{}{
+							{float64(5), "B"},
+							{float64(5), "A"},
+						},
+					},
+				},
+				FailureMap: map[string]string{
+					"A": "PASS",
+					"B": "FAIL",
+				},
+			},
+		}
+		fakeTRServer.JSONResponse = testHistory
+
+		testResults := client.NewTestResults(fakeTRServer.Server.URL)
+		Convey("empty alert", func() {
+			alert := &messages.Alert{}
+			err := attachTestResults(c, alert, testResults)
+			So(err, ShouldNotBeNil)
+		})
+
+		Convey("with test failure", func() {
+			alert := &messages.Alert{
+				Extension: messages.BuildFailure{
+					Builders: []messages.AlertedBuilder{
+						{
+							Master:        "master",
+							Name:          "test-builder",
+							LatestFailure: 10,
+							FirstFailure:  8,
+							LatestPassing: 7,
+						},
+					},
+					StepAtFault: &messages.BuildStep{
+						Step: &messages.Step{
+							Name: "test step",
+						},
+					},
+					Reason: &messages.Reason{
+						Raw: &step.TestFailure{
+							TestNames: []string{"test 1"},
+							StepName:  "test step",
+						},
+					},
+				},
+			}
+			err := attachTestResults(c, alert, testResults)
+			So(err, ShouldBeNil)
+			alertTestResults := alert.Extension.(messages.BuildFailure).Reason.Raw.(*step.TestFailure).AlertTestResults
+			So(alertTestResults, ShouldNotBeEmpty)
+			So(alertTestResults, ShouldResemble, []messages.AlertTestResults{
+				{
+					TestName: "test 1",
+					MasterResults: []messages.MasterResults{
+						{
+							MasterName: "master",
+							BuilderResults: []messages.BuilderResults{
+								{
+									BuilderName: "test-builder",
+									Results: []messages.Results{
+										{
+											BuildNumber: 10,
+											Revision:    "10",
+											Actual:      []string{"FAIL"},
+										},
+
+										{
+											BuildNumber: 9,
+											Revision:    "9",
+											Actual:      []string{"FAIL"},
+										},
+
+										{
+											BuildNumber: 8,
+											Revision:    "8",
+											Actual:      []string{"FAIL"},
+										},
+
+										{
+											BuildNumber: 7,
+											Revision:    "7",
+											Actual:      []string{"FAIL"},
+										},
+
+										{
+											BuildNumber: 6,
+											Revision:    "6",
+											Actual:      []string{"FAIL"},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			})
+		})
+	})
 }

@@ -4,23 +4,17 @@
 
 import {assert} from 'chai';
 import sinon from 'sinon';
-import loadGapi, {fetchGapiEmail, getSigninInstance} from './gapi-loader.js';
+import loadGapi, {fetchGapiEmail} from './gapi-loader';
 
 describe('gapi-loader', () => {
-  let signinImpl;
   beforeEach(() => {
     window.CS_env = {gapi_client_id: 'rutabaga'};
-    signinImpl = {
-      init: sinon.stub(),
-      getUserProfileAsync: () => (
-        Promise.resolve({
-          getEmail: sinon.stub().returns('rutabaga@google.com'),
-        })
-      ),
-    };
-    // Preload signinImpl with a fake for testing.
-    getSigninInstance(signinImpl, true);
-    delete window.__gapiLoadPromise;
+    // Pre-load gapi with a fake signin object to prevent loading the
+    // real gapi.js.
+    loadGapi({
+      init: () => {},
+      getUserProfileAsync: () => Promise.resolve({}),
+    });
   });
 
   afterEach(() => {
@@ -38,36 +32,29 @@ describe('gapi-loader', () => {
       const callTwo = loadGapi();
 
       assert.strictEqual(callOne, callTwo);
-      assert.strictEqual(callOne, window.__gapiLoadPromise);
-      assert.strictEqual(callTwo, window.__gapiLoadPromise);
       assert.instanceOf(callOne, Promise);
-    });
-
-    it('calls init and returns the current email if any', async () => {
-      const response = await loadGapi();
-      sinon.assert.calledWith(signinImpl.init, window.CS_env.gapi_client_id,
-          ['client'], ['https://www.googleapis.com/auth/buganizer']);
-      assert.equal(response, 'rutabaga@google.com');
     });
   });
 
   describe('fetchGapiEmail()', () => {
     it('returns a profile for allowed domains', async () => {
-      getSigninInstance({
+      const gapiEmail = await fetchGapiEmail({
+        init: () => {},
         getUserProfileAsync: () => Promise.resolve({
-          getEmail: sinon.stub().returns('rutabaga@google.com'),
+          getEmail: () => 'rutabaga@google.com',
         }),
-      }, true);
-      assert.deepEqual(await fetchGapiEmail(), 'rutabaga@google.com');
+      });
+      assert.deepEqual(gapiEmail, 'rutabaga@google.com');
     });
 
     it('returns nothing for non-allowed domains', async () => {
-      getSigninInstance({
+      const gapiEmail = await fetchGapiEmail({
+        init: () => {},
         getUserProfileAsync: () => Promise.resolve({
-          getEmail: sinon.stub().returns('rutabaga@rutabaga.com'),
+          getEmail: () => 'rutabaga@rutabaga.com',
         }),
-      }, true);
-      assert.deepEqual(await fetchGapiEmail(), null);
+      });
+      assert.deepEqual(gapiEmail, null);
     });
   });
 });

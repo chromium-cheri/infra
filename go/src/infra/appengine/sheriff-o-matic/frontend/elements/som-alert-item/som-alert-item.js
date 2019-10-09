@@ -1,8 +1,8 @@
 'use strict';
 
 class SomAlertItem extends Polymer.mixinBehaviors(
-  [LinkifyBehavior, AlertTypeBehavior, TimeBehavior, BugManagerBehavior],
-  Polymer.Element) {
+    [LinkifyBehavior, AlertTypeBehavior, TimeBehavior],
+    Polymer.Element) {
 
   static get is() {
     return 'som-alert-item';
@@ -70,7 +70,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
       },
       _bugs: {
         type: Array,
-        computed: 'computeBugs(annotation)',
+        computed: '_computeBugs(annotation)',
       },
       _commentsClass: {
         type: String,
@@ -128,10 +128,19 @@ class SomAlertItem extends Polymer.mixinBehaviors(
   }
 
   _alertChecked(isChecked) {
-    this.dispatchEvent(new CustomEvent('checked', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('checked');
+  }
+
+  _computeBugs(annotation) {
+    // bugData is a map with the bug ids used as keys.
+    let bugs = annotation.bugs;
+    if (!bugs) return [];
+    return bugs.map((bug) => {
+      if (annotation.bugData && bug in annotation.bugData) {
+        return annotation.bugData[bug];
+      }
+      return {'id': bug};
+    });
   }
 
   _helpLinkForAlert(alert) {
@@ -148,10 +157,7 @@ class SomAlertItem extends Polymer.mixinBehaviors(
   }
 
   _comment(evt) {
-    this.dispatchEvent(new CustomEvent('comment', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('comment');
     evt.preventDefault();
   }
 
@@ -200,17 +206,11 @@ class SomAlertItem extends Polymer.mixinBehaviors(
   }
 
   _linkBug(evt) {
-    this.dispatchEvent(new CustomEvent('link-bug', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('link-bug');
   }
 
   _fileBug(evt) {
-    this.dispatchEvent(new CustomEvent('file-bug', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('file-bug');
   }
 
   _formatTimestamp(timestamp) {
@@ -227,56 +227,35 @@ class SomAlertItem extends Polymer.mixinBehaviors(
 
   _removeBug(evt) {
     let bug = evt.model.bug;
-    this.dispatchEvent(new CustomEvent('remove-bug', {
-      detail: {
-        bug: String(bug.id),
-        summary: bug.summary,
-        project: String(bug.projectId),
-        url: 'https://crbug.com/' + bug.projectId + '/' + bug.id,
-      },
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('remove-bug', {
+      bug: String(bug.id),
+      summary: bug.summary,
+      url: 'https://crbug.com/' + bug.id,
+    });
   }
 
   _snooze(evt) {
     if (this.annotation.snoozed) {
-      this.dispatchEvent(new CustomEvent('annotation-change', {
-        detail: {
-          type: 'remove',
-          change: { 'snoozeTime': true },
-        },
-        bubbles: true,
-        composed: true,
-      }));
+      this.fire('annotation-change', {
+        type: 'remove',
+        change: {'snoozeTime': true},
+      });
     } else {
-      this.dispatchEvent(new CustomEvent('snooze', {
-        bubbles: true,
-        composed: true,
-      }));
+      this.fire('snooze');
     }
     evt.preventDefault();
   }
 
   _ungroup(evt) {
-    this.dispatchEvent(new CustomEvent('ungroup', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('ungroup');
   }
 
   _resolve(evt) {
-    this.dispatchEvent(new CustomEvent('resolve', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('resolve');
   }
 
   _unresolve(evt) {
-    this.dispatchEvent(new CustomEvent('unresolve', {
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('unresolve');
   }
 
   _updateGroupName(evt) {
@@ -287,14 +266,10 @@ class SomAlertItem extends Polymer.mixinBehaviors(
 
     if (value == oldTitle) return;
 
-    this.dispatchEvent(new CustomEvent('annotation-change', {
-      detail: {
-        type: 'add',
-        change: { 'group_id': value },
-      },
-      bubbles: true,
-      composed: true,
-    }));
+    this.fire('annotation-change', {
+      type: 'add',
+      change: {'group_id': value},
+    });
   }
 
   _haveSubAlerts(alert) {

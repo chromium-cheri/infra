@@ -6,11 +6,14 @@ package skylab
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/swarming/proto/jsonrpc"
@@ -26,6 +29,10 @@ type TaskSet struct {
 	testRuns         []*testRun
 	globalMaxRetries int32
 	retries          int32
+	// complete indicates that the TaskSet ran to completion of all tasks.
+	complete bool
+	// running indicates that the TaskSet is still running.
+	running bool
 }
 
 // NewTaskSet creates a new TaskSet.
@@ -41,17 +48,8 @@ func NewTaskSet(ctx context.Context, tests []*steps.EnumerationResponse_Autotest
 	return &TaskSet{
 		testRuns:         testRuns,
 		globalMaxRetries: inferGlobalMaxRetries(params),
+		running:          true,
 	}, nil
-}
-
-// Completed returns true if all test runs in this task set have completed.
-func (r *TaskSet) Completed() bool {
-	for _, t := range r.testRuns {
-		if !t.Completed() {
-			return false
-		}
-	}
-	return true
 }
 
 func inferGlobalMaxRetries(params *test_platform.Request_Params) int32 {
@@ -61,8 +59,24 @@ func inferGlobalMaxRetries(params *test_platform.Request_Params) int32 {
 	return maxInt32IfZero(params.GetRetry().GetMax())
 }
 
-// LaunchTasks launches initial tasks for all the testRuns in this task set.
-func (r *TaskSet) LaunchTasks(ctx context.Context, client swarming.Client) error {
+// LaunchAndWait launches a skylab execution and waits for it to complete,
+// polling for new results periodically, and retrying tests that need retry,
+// based on retry policy.
+//
+// If the supplied context is cancelled prior to completion, or some other error
+// is encountered, this method returns whatever partial execution response
+// was visible to it prior to that error.
+func (r *TaskSet) LaunchAndWait(ctx context.Context, client swarming.Client, gf isolate.GetterFactory) error {
+	defer func() { r.running = false }()
+
+	if err := r.launchAll(ctx, client); err != nil {
+		return err
+	}
+
+	return r.wait(ctx, client, gf)
+}
+
+func (r *TaskSet) launchAll(ctx context.Context, client swarming.Client) error {
 	for _, testRun := range r.testRuns {
 		runnable, err := testRun.ValidateDependencies(ctx, client)
 		if err != nil {
@@ -79,9 +93,25 @@ func (r *TaskSet) LaunchTasks(ctx context.Context, client swarming.Client) error
 	return nil
 }
 
-// CheckTasksAndRetry checks the status of currently running tasks and retries
-// failed tasks when allowed.
-func (r *TaskSet) CheckTasksAndRetry(ctx context.Context, client swarming.Client, gf isolate.GetterFactory) error {
+func (r *TaskSet) wait(ctx context.Context, swarming swarming.Client, gf isolate.GetterFactory) error {
+	for {
+		complete, err := r.tick(ctx, swarming, gf)
+		if complete || err != nil {
+			r.complete = complete
+			return err
+		}
+
+		select {
+		case <-ctx.Done():
+			return errors.Annotate(ctx.Err(), "wait for tests").Err()
+		case <-clock.After(ctx, 15*time.Second):
+		}
+	}
+}
+
+func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.GetterFactory) (complete bool, err error) {
+	complete = true
+
 	for _, testRun := range r.testRuns {
 		if testRun.Completed() {
 			continue
@@ -89,10 +119,11 @@ func (r *TaskSet) CheckTasksAndRetry(ctx context.Context, client swarming.Client
 
 		latestAttempt := testRun.GetLatestAttempt()
 		if err := latestAttempt.FetchResults(ctx, client, gf); err != nil {
-			return errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
+			return false, errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
 		}
 
 		if !testRun.Completed() {
+			complete = false
 			continue
 		}
 
@@ -100,18 +131,58 @@ func (r *TaskSet) CheckTasksAndRetry(ctx context.Context, client swarming.Client
 
 		shouldRetry, err := r.shouldRetry(testRun)
 		if err != nil {
-			return errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
+			return false, errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
 		}
 		if shouldRetry {
+			complete = false
 			logging.Debugf(ctx, "Retrying %s", testRun.Name)
 			if err := testRun.LaunchAttempt(ctx, client); err != nil {
-				return errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
+				return false, errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
 			}
 			r.retries++
 		} else {
 			logging.Debugf(ctx, "Not retrying %s", testRun.Name)
 		}
 	}
+
+	return complete, nil
+}
+
+// fetchResults fetches the latest swarming and isolate state of the given attempt,
+// and updates the attempt accordingly.
+func (r *TaskSet) fetchResults(ctx context.Context, a *attempt, client swarming.Client, gf isolate.GetterFactory) error {
+	results, err := client.GetResults(ctx, []string{a.taskID})
+	if err != nil {
+		return errors.Annotate(err, "fetch results").Err()
+	}
+
+	result, err := unpackResult(results, a.taskID)
+	if err != nil {
+		return errors.Annotate(err, "fetch results").Err()
+	}
+
+	state, err := swarming.AsTaskState(result.State)
+	if err != nil {
+		return errors.Annotate(err, "fetch results").Err()
+	}
+	a.state = state
+
+	switch {
+	// Task ran to completion.
+	case swarming.CompletedTaskStates[state]:
+		r, err := getAutotestResult(ctx, result, gf)
+		if err != nil {
+			logging.Debugf(ctx, "failed to fetch autotest results for task %s due to error '%s', treating its results as incomplete (failure)", a.taskID, err.Error())
+			r = &skylab_test_runner.Result_Autotest{Incomplete: true}
+		}
+		a.autotestResult = r
+	// Task no longer running, but didn't run to completion.
+	case !swarming.UnfinishedTaskStates[state]:
+		a.autotestResult = &skylab_test_runner.Result_Autotest{Incomplete: true}
+	// Task is still running.
+	default:
+	}
+
 	return nil
 }
 
@@ -183,22 +254,24 @@ var taskStateToLifeCycle = map[jsonrpc.TaskState]test_platform.TaskState_LifeCyc
 	jsonrpc.TaskState_TIMED_OUT: test_platform.TaskState_LIFE_CYCLE_ABORTED,
 }
 
-func (r *TaskSet) response(urler swarming.URLer, running bool) *steps.ExecuteResponse {
+// Response constructs a response based on the current state of the
+// TaskSet.
+func (r *TaskSet) Response(urler swarming.URLer) *steps.ExecuteResponse {
 	resp := &steps.ExecuteResponse{
 		TaskResults: r.taskResults(urler),
 		State: &test_platform.TaskState{
 			Verdict:   r.verdict(),
-			LifeCycle: r.lifecycle(running),
+			LifeCycle: r.lifecycle(),
 		},
 	}
 	return resp
 }
 
-func (r *TaskSet) lifecycle(running bool) test_platform.TaskState_LifeCycle {
+func (r *TaskSet) lifecycle() test_platform.TaskState_LifeCycle {
 	switch {
-	case r.Completed():
+	case r.complete:
 		return test_platform.TaskState_LIFE_CYCLE_COMPLETED
-	case running:
+	case r.running:
 		return test_platform.TaskState_LIFE_CYCLE_RUNNING
 	default:
 		// TODO(akeshet): The task set is neither running nor complete, so it
@@ -210,7 +283,7 @@ func (r *TaskSet) lifecycle(running bool) test_platform.TaskState_LifeCycle {
 
 func (r *TaskSet) verdict() test_platform.TaskState_Verdict {
 	v := test_platform.TaskState_VERDICT_PASSED
-	if !r.Completed() {
+	if !r.complete {
 		v = test_platform.TaskState_VERDICT_UNSPECIFIED
 	}
 	for _, t := range r.testRuns {

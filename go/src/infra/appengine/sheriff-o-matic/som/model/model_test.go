@@ -49,7 +49,32 @@ func TestAnnotation(t *testing.T) {
 			So(datastore.Put(c, ann), ShouldBeNil)
 		})
 
-		Convey("with mocked checkAndGetBug", func() {
+		Convey("validBug", func() {
+			Convey("number", func() {
+				res, err := validBug("123123")
+				So(err, ShouldBeNil)
+				So(res, ShouldEqual, "123123")
+			})
+
+			Convey("bugs.chromium.org", func() {
+				_, err := validBug("bugs.chromium.org/aasasnans")
+				So(err, ShouldNotBeNil)
+			})
+
+			Convey("crbug.com", func() {
+				res, err := validBug("crbug.com/123123")
+				So(err, ShouldBeNil)
+				So(res, ShouldEqual, "123123")
+			})
+
+			Convey("invalid", func() {
+				_, err := validBug("lolwat")
+				So(err, ShouldNotBeNil)
+			})
+
+		})
+
+		Convey("with mocked ValidBug", func() {
 			Convey("add", func() {
 				Convey("time", func() {
 					changeS := `{"snoozeTime":123123}`
@@ -64,14 +89,14 @@ func TestAnnotation(t *testing.T) {
 				})
 
 				Convey("bugs", func() {
-					changeString := `{"bugs":[{"id": "123123", "projectId": "chromium"}]}`
+					changeString := `{"bugs":["123123"]}`
 					Convey("basic", func() {
 						needRefresh, err := ann.Add(c, strings.NewReader(changeString))
 
 						So(err, ShouldBeNil)
 						So(needRefresh, ShouldBeTrue)
 						So(ann.SnoozeTime, ShouldEqual, 0)
-						So(ann.Bugs, ShouldResemble, []MonorailBug{{BugID: "123123", ProjectID: "chromium"}})
+						So(ann.Bugs, ShouldResemble, []string{"123123"})
 						So(ann.ModificationTime, ShouldResemble, cl.Now())
 
 						Convey("duplicate bugs", func() {
@@ -81,7 +106,7 @@ func TestAnnotation(t *testing.T) {
 							So(needRefresh, ShouldBeFalse)
 
 							So(ann.SnoozeTime, ShouldEqual, 0)
-							So(ann.Bugs, ShouldResemble, []MonorailBug{{BugID: "123123", ProjectID: "chromium"}})
+							So(ann.Bugs, ShouldResemble, []string{"123123"})
 							So(ann.Comments, ShouldBeNil)
 							// We aren't changing the annotation, so the modification time shouldn't update.
 							So(ann.ModificationTime, ShouldResemble, cl.Now().Add(-time.Hour))
@@ -130,11 +155,10 @@ func TestAnnotation(t *testing.T) {
 
 			Convey("remove", func() {
 				t := cl.Now()
-				fakeComments := []Comment{{"hello", "", t}, {"world", "", t}, {"hehe", "", t}}
-				fakeBugs := []MonorailBug{{BugID: "123123", ProjectID: "chromium"}, {BugID: "bug2", ProjectID: "fuchsia"}}
+				comments := []Comment{{"hello", "", t}, {"world", "", t}, {"hehe", "", t}}
 				ann.SnoozeTime = 100
-				ann.Bugs = fakeBugs
-				ann.Comments = fakeComments
+				ann.Bugs = []string{"123123", "bug2"}
+				ann.Comments = comments
 
 				Convey("time", func() {
 					changeS := `{"snoozeTime":true}`
@@ -143,21 +167,21 @@ func TestAnnotation(t *testing.T) {
 					So(err, ShouldBeNil)
 					So(needRefresh, ShouldBeFalse)
 					So(ann.SnoozeTime, ShouldEqual, 0)
-					So(ann.Bugs, ShouldResemble, fakeBugs)
-					So(ann.Comments, ShouldResemble, fakeComments)
+					So(ann.Bugs, ShouldResemble, []string{"123123", "bug2"})
+					So(ann.Comments, ShouldResemble, comments)
 					So(ann.ModificationTime, ShouldResemble, cl.Now())
 				})
 
 				Convey("bugs", func() {
-					changeString := `{"bugs":[{"id": "123123", "projectId": "chromium"}]}`
+					changeString := `{"bugs":["123123"]}`
 					Convey("basic", func() {
 						needRefresh, err := ann.Remove(c, strings.NewReader(changeString))
 
 						So(err, ShouldBeNil)
 						So(needRefresh, ShouldBeFalse)
 						So(ann.SnoozeTime, ShouldEqual, 100)
-						So(ann.Comments, ShouldResemble, fakeComments)
-						So(ann.Bugs, ShouldResemble, []MonorailBug{{BugID: "bug2", ProjectID: "fuchsia"}})
+						So(ann.Comments, ShouldResemble, comments)
+						So(ann.Bugs, ShouldResemble, []string{"bug2"})
 						So(ann.ModificationTime, ShouldResemble, cl.Now())
 					})
 
@@ -167,8 +191,8 @@ func TestAnnotation(t *testing.T) {
 						So(err, ShouldNotBeNil)
 						So(needRefresh, ShouldBeFalse)
 						So(ann.SnoozeTime, ShouldEqual, 100)
-						So(ann.Bugs, ShouldResemble, fakeBugs)
-						So(ann.Comments, ShouldResemble, fakeComments)
+						So(ann.Bugs, ShouldResemble, []string{"123123", "bug2"})
+						So(ann.Comments, ShouldResemble, comments)
 						So(ann.ModificationTime, ShouldResemble, cl.Now().Add(-time.Hour))
 					})
 				})
@@ -181,7 +205,7 @@ func TestAnnotation(t *testing.T) {
 						So(err, ShouldBeNil)
 						So(needRefresh, ShouldBeFalse)
 						So(ann.SnoozeTime, ShouldEqual, 100)
-						So(ann.Bugs, ShouldResemble, fakeBugs)
+						So(ann.Bugs, ShouldResemble, []string{"123123", "bug2"})
 						So(ann.Comments, ShouldResemble, []Comment{{"hello", "", t}, {"hehe", "", t}})
 						So(ann.ModificationTime, ShouldResemble, cl.Now())
 					})
@@ -192,8 +216,8 @@ func TestAnnotation(t *testing.T) {
 						So(err, ShouldNotBeNil)
 						So(needRefresh, ShouldBeFalse)
 						So(ann.SnoozeTime, ShouldEqual, 100)
-						So(ann.Bugs, ShouldResemble, fakeBugs)
-						So(ann.Comments, ShouldResemble, fakeComments)
+						So(ann.Bugs, ShouldResemble, []string{"123123", "bug2"})
+						So(ann.Comments, ShouldResemble, comments)
 						So(ann.ModificationTime, ShouldResemble, cl.Now().Add(-time.Hour))
 					})
 
@@ -204,8 +228,8 @@ func TestAnnotation(t *testing.T) {
 						So(err, ShouldNotBeNil)
 						So(needRefresh, ShouldBeFalse)
 						So(ann.SnoozeTime, ShouldEqual, 100)
-						So(ann.Bugs, ShouldResemble, fakeBugs)
-						So(ann.Comments, ShouldResemble, fakeComments)
+						So(ann.Bugs, ShouldResemble, []string{"123123", "bug2"})
+						So(ann.Comments, ShouldResemble, comments)
 						So(ann.ModificationTime, ShouldResemble, cl.Now().Add(-time.Hour))
 					})
 				})

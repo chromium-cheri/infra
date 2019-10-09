@@ -143,13 +143,11 @@
 
     test('fires remove event when remove bug clicked', function(done) {
       element.annotation = {
-        bugs: [{ id: '1234', projectId: 'chromium' }],
-        bugData: []
+        bugs: ['foo/bar']
       };
 
       element.addEventListener('remove-bug', (evt) => {
-        assert.equal(evt.detail.bug, '1234');
-        assert.equal(evt.detail.project, 'chromium');
+        assert.equal(evt.detail.bug, 'foo/bar');
         done();
       });
 
@@ -165,14 +163,13 @@
 
     test('has a bug list when annotation has bugs', function(done) {
       element.annotation = {
-        bugs: [{ id: '1234', projectId: 'chromium' }],
-        bugData: []
+        bugs: ['foo/bar']
       };
 
       flush(function () {
         assert.lengthOf(element.$.bugsList.querySelectorAll(".bug"), 1);
-        assert.equal('Bug 1234', element.$.bugsList.querySelector("a").textContent);
-        assert.equal(element.$.bugsList.querySelector("a").href, 'https://crbug.com/chromium/1234');
+        assert.equal('Bug foo/bar', element.$.bugsList.querySelector("a").textContent);
+        assert.include(element.$.bugsList.querySelector("a").href, 'foo/bar');
         done();
       });
     });

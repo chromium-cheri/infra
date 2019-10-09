@@ -78,16 +78,13 @@ func (r *Runner) LaunchAndWait(ctx context.Context, client swarming.Client, _ is
 	return nil
 }
 
-// Responses constructs a response based on the current state of the
+// Response constructs a response based on the current state of the
 // Runner.
-//
-// autotest.Runner only supports running a single Request, hence the returned
-// slice always has length 1.
-func (r *Runner) Responses(swarming swarming.URLer) []*steps.ExecuteResponse {
+func (r *Runner) Response(swarming swarming.URLer) *steps.ExecuteResponse {
 	r.responseLock.RLock()
 	val := r.response
 	r.responseLock.RUnlock()
-	return []*steps.ExecuteResponse{val}
+	return val
 }
 
 func (r *Runner) setResponse(resp *steps.ExecuteResponse) {

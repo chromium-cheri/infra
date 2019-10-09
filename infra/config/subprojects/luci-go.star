@@ -88,7 +88,7 @@ try_builder(
     properties = {
         'mode': 'MODE_CL',
         'project': 'PROJECT_LUCI_GO',
-        'infra': 'try',
+        'infra': 'dev',
         'manifests': ['infra/build/images/deterministic/luci'],
     },
 )

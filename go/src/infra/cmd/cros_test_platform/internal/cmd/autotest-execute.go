@@ -15,7 +15,6 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/common/errors"
 )
 
 // AutotestExecute subcommand: Run a set of enumerated tests against autotest backend.
@@ -49,17 +48,10 @@ func (c *autotestExecuteRun) Run(a subcommands.Application, args []string, env s
 }
 
 func (c *autotestExecuteRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-	requests, err := c.readRequests()
+	request, err := c.readRequest(c.inputPath)
 	if err != nil {
 		return err
 	}
-	switch {
-	case len(requests) == 0:
-		return errors.Reason("zero requests").Err()
-	case len(requests) > 1:
-		return errors.Reason("multiple requests unsupported (got %d)", len(requests)).Err()
-	}
-	request := requests[0]
 
 	if err = c.validateRequest(request); err != nil {
 		return err
@@ -80,12 +72,13 @@ func (c *autotestExecuteRun) innerRun(a subcommands.Application, args []string, 
 		maxDuration = 12 * time.Hour
 	}
 
-	resps, err := c.handleRequest(ctx, maxDuration, runner, client, nil)
-	if err != nil && !containsSomeResponse(resps) {
+	response, err := c.handleRequest(ctx, maxDuration, runner, client, nil)
+	if err != nil && response == nil {
 		// Catastrophic error. There is no reasonable response to write.
 		return err
 	}
-	return c.writeResponseWithError(resps, err)
+
+	return writeResponse(c.outputPath, response, err)
 }
 
 func (c *autotestExecuteRun) validateRequest(request *steps.ExecuteRequest) error {

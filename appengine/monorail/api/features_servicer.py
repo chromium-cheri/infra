@@ -207,6 +207,17 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
     return result
 
   @monorail_servicer.PRPCMethod
+  def DismissCue(self, mc, request):
+    """Don't show the given cue to the logged in user anymore."""
+    cue_id = request.cue_id
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      we.DismissCue(cue_id)
+
+    result = features_pb2.DismissCueResponse()
+    return result
+
+  @monorail_servicer.PRPCMethod
   def CreateHotlist(self, mc, request):
     """Create a new hotlist."""
     editor_ids = converters.IngestUserRefs(
@@ -278,28 +289,6 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
 
     result = features_pb2.UpdateHotlistIssueNoteResponse()
     return result
-
-  @monorail_servicer.PRPCMethod
-  def UpdateHotlistRoles(self, mc, request):
-    """Update the hotlist people."""
-    hotlist_id = converters.IngestHotlistRef(
-        mc.cnxn, self.services.user, self.services.features,
-        request.hotlist_ref)
-    new_owner_id = converters.IngestUserRef(
-        mc.cnxn, request.people_delta.new_owner_ref, self.services.user)
-    add_editor_ids = converters.IngestUserRefs(
-        mc.cnxn, request.people_delta.add_editor_refs, self.services.user)
-    add_follower_ids = converters.IngestUserRefs(
-        mc.cnxn, request.people_delta.add_follower_refs, self.services.user)
-    remove_user_ids = converters.IngestUserRefs(
-        mc.cnxn, request.people_delta.remove_user_refs, self.services.user)
-
-    with work_env.WorkEnv(mc, self.services) as we:
-      we.DeltaUpdateHotlistRoles(
-          hotlist_id, new_owner_id, add_editor_ids, add_follower_ids,
-          remove_user_ids)
-
-    return features_pb2.UpdateHotlistRolesResponse()
 
   @monorail_servicer.PRPCMethod
   def PredictComponent(self, mc, request):

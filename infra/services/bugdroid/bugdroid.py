@@ -56,22 +56,16 @@ class BugdroidGitPollerHandler(poller_handlers.BasePollerHandler):
     if not branch or not issue:
       return
 
-    mstone = branch_utils.get_mstone(branch, False)
-
-    # Apply "merge-merged-{branch}" and "merge-merged-{milestone}" labels
-    merged_prefix = self.issues_labels.get('merge', 'merge-merged')
-    merged_labels = ['%s-%s' % (merged_prefix, branch)]
-    if mstone:
-      merged_labels.append('%s-%s' % (merged_prefix, mstone))
-    for label in merged_labels:
-      issue.add_label(label)
-      self.logger.debug('Adding %s', label)
+    label = '%s-%s' % (self.issues_labels.get('merge', 'merge-merged'), branch)
+    issue.add_label(label)
+    self.logger.debug('Adding %s', label)
 
     label = self.issues_labels.get('approved', 'merge-approved')
     if issue.has_label(label):
       issue.remove_label(label)
       self.logger.debug('Removing %s', label)
 
+    mstone = branch_utils.get_mstone(branch, False)
     if mstone:
       label = 'merge-approved-%s' % mstone
       if issue.has_label(label):
@@ -79,21 +73,19 @@ class BugdroidGitPollerHandler(poller_handlers.BasePollerHandler):
         self.logger.debug('Removing %s', label)
 
   def ProcessLogEntry(self, log_entry):
-    affected_issues = log_parser.get_issues(
+    project_bugs = log_parser.get_issues(
         log_entry, default_project=self.default_project)
     self.logger.info('Processing commit %s : bugs %s',
-                     log_entry.revision, str(affected_issues['bugs']))
-    if affected_issues['bugs']:
+                     log_entry.revision, str(project_bugs))
+    if project_bugs:
       comment = self._CreateMessage(log_entry)
       self.logger.debug(comment)
 
-      for project, bugs in affected_issues['bugs'].iteritems():
+      for project, bugs in project_bugs.iteritems():
         for bug in bugs:
           try:
             issue = self.monorail_client.get_issue(project, bug)
             issue.set_comment(comment[:24 * 1024])
-            if bug in affected_issues['fixed'].get(project, set()):
-              issue.mark_fixed()
             branch = scm_helper.GetBranch(log_entry)
             # Apply merge labels if this commit landed on a branch.
             if branch and not (log_entry.scm in ['git', 'gerrit'] and

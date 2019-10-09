@@ -614,7 +614,7 @@ class UserService(object):
       email_compact_subject=None, email_view_widget=None,
       notify_starred_ping=None, obscure_email=None, after_issue_update=None,
       is_site_admin=None, is_banned=None, banned_reason=None,
-      keep_people_perms_open=None, preview_on_hover=None,
+      dismissed_cues=None, keep_people_perms_open=None, preview_on_hover=None,
       vacation_message=None):
     # notifications
     if notify is not None:
@@ -633,6 +633,8 @@ class UserService(object):
       user.after_issue_update = user_pb2.IssueUpdateNav(after_issue_update)
     if preview_on_hover is not None:
       user.preview_on_hover = preview_on_hover
+    if dismissed_cues:  # Note, we never set it back to [].
+      user.dismissed_cues = dismissed_cues
     if keep_people_perms_open is not None:
       user.keep_people_perms_open = keep_people_perms_open
 
@@ -1765,6 +1767,56 @@ class IssueService(object):
       highest = max([0] + [issue.local_id for issue in issue_dict.values()])
       return highest
 
+  def ApplyIssueComment(
+      self, cnxn, services, reporter_id, project_id,
+      local_id, summary, status, owner_id, cc_ids, labels, field_values,
+      component_ids, blocked_on, blocking, dangling_blocked_on_refs,
+      dangling_blocking_refs, merged_into, index_now=False,
+      page_gen_ts=None, comment=None, inbound_message=None, attachments=None,
+      kept_attachments=None, is_description=False, timestamp=None):
+    """Feel free to implement a spec-compliant return value."""
+    issue = self.issues_by_project[project_id][local_id]
+    amendments = []
+
+    if summary and summary != issue.summary:
+      issue.summary = summary
+      amendments.append(tracker_bizobj.MakeSummaryAmendment(
+          summary, issue.summary))
+
+    if status and status != issue.status:
+      issue.status = status
+      amendments.append(tracker_bizobj.MakeStatusAmendment(
+          status, issue.status))
+
+    issue.owner_id = owner_id
+    issue.cc_ids = cc_ids
+    issue.labels = labels
+    issue.field_values = field_values
+    issue.component_ids = component_ids
+
+    issue.blocked_on_iids.extend(blocked_on)
+    next_rank = sys.maxint
+    if issue.blocked_on_ranks:
+      next_rank = issue.blocked_on_ranks[-1] - 1
+    issue.blocked_on_ranks.extend(
+        list(range(next_rank, next_rank - len(blocked_on), -1)))
+
+    issue.blocking_iids.extend(blocking)
+    issue.dangling_blocked_on_refs.extend(dangling_blocked_on_refs)
+    issue.dangling_blocking_refs.extend(dangling_blocking_refs)
+
+    if merged_into is not None:
+      issue.merged_into = merged_into
+
+    if amendments or (comment and comment.strip()) or attachments:
+      comment_pb = self.CreateIssueComment(
+          cnxn, issue, reporter_id, comment,
+          amendments=amendments, inbound_message=inbound_message)
+    else:
+      comment_pb = None
+
+    return amendments, comment_pb
+
   def _MakeIssueComment(
       self, project_id, user_id, content, inbound_message=None,
       amendments=None, attachments=None, kept_attachments=None, timestamp=None,
@@ -2145,8 +2197,9 @@ class FeaturesService(object):
     # filter rules, project_id => filterrule_pb
     self.test_rules = collections.defaultdict(list)
 
+
     # hotlists
-    self.test_hotlists = {}  # (hotlist_name, owner_id) => hotlist_pb
+    self.test_hotlists = {}  # hotlist_name => hotlist_pb
     self.hotlists_by_id = {}
     self.hotlists_id_by_user = {}  # user_id => [hotlist_id, hotlist_id, ...]
     self.hotlists_id_by_issue = {}  # issue_id => [hotlist_id, hotlist_id, ...]
@@ -2210,10 +2263,7 @@ class FeaturesService(object):
         except KeyError:
           self.hotlists_id_by_issue[issue_id] = [hotlist_pb.hotlist_id]
 
-    owner_id = None
-    if hotlist_pb.owner_ids:
-      owner_id = hotlist_pb.owner_ids[0]
-    self.test_hotlists[(name, owner_id)] = hotlist_pb
+    self.test_hotlists[name] = hotlist_pb
     self.hotlists_by_id[hotlist_pb.hotlist_id] = hotlist_pb
     return hotlist_pb
 
@@ -2244,10 +2294,10 @@ class FeaturesService(object):
     """Create and store a Hotlist with the given attributes."""
     if not framework_bizobj.IsValidHotlistName(hotlist_name):
       raise exceptions.InputException()
+    if hotlist_name in self.test_hotlists:
+      raise features_svc.HotlistAlreadyExists()
     if not owner_ids:  # Should never happen.
       raise features_svc.UnownedHotlistException()
-    if (hotlist_name, owner_ids[0]) in self.test_hotlists:
-      raise features_svc.HotlistAlreadyExists()
     hotlist_item_fields = [
         (issue_id, rank*100, owner_ids[0] or None, ts, '') for
         rank, issue_id in enumerate(issue_ids or [])]
@@ -2337,21 +2387,6 @@ class FeaturesService(object):
       if hotlist_item.issue_id in new_notes:
         hotlist_item.note = new_notes[hotlist_item.issue_id]
 
-  def TransferHotlistOwnership(
-      self, cnxn, hotlist, new_owner_id, remain_editor, commit=True):
-    """Transfers ownership of a hotlist to a new owner."""
-    new_editor_ids = hotlist.editor_ids
-    if remain_editor:
-      new_editor_ids.extend(hotlist.owner_ids)
-    if new_owner_id in new_editor_ids:
-      new_editor_ids.remove(new_owner_id)
-    new_follower_ids = hotlist.follower_ids
-    if new_owner_id in new_follower_ids:
-      new_follower_ids.remove(new_owner_id)
-    self.UpdateHotlistRoles(
-        cnxn, hotlist.hotlist_id, [new_owner_id], new_editor_ids,
-        new_follower_ids, commit=commit)
-
   def LookupUserHotlists(self, cnxn, user_ids):
     """Return dict of {user_id: [hotlist_id, hotlist_id...]}."""
     users_hotlists_dict = {
@@ -2371,14 +2406,14 @@ class FeaturesService(object):
   def LookupHotlistIDs(self, cnxn, hotlist_names, owner_ids):
     id_dict = {}
     for name in hotlist_names:
-      for owner_id in owner_ids:
-        hotlist = self.test_hotlists.get((name, owner_id))
-        if hotlist:
-          if not hotlist.owner_ids:  # Should never happen.
-            logging.warn('Unowned Hotlist: id:%r, name:%r',
-                         hotlist.hotlist_id, hotlist.name)
-            continue
-          id_dict[(name.lower(), owner_id)] = hotlist.hotlist_id
+      hotlist = self.test_hotlists.get(name)
+      if hotlist:
+        if not hotlist.owner_ids:  # Should never happen.
+          logging.warn('Unowned Hotlist: id:%r, name:%r',
+            hotlist.hotlist_id, hotlist.name)
+          continue
+        if hotlist.owner_ids[0] in owner_ids:
+          id_dict[(name.lower(), hotlist.owner_ids[0])] = hotlist.hotlist_id
     return id_dict
 
   def GetHotlists(self, cnxn, hotlist_ids, use_cache=True):
@@ -2447,7 +2482,7 @@ class FeaturesService(object):
   def DeleteHotlist(self, cnxn, hotlist_id, commit=True):
     hotlist = self.hotlists_by_id.pop(hotlist_id, None)
     if hotlist is not None:
-      self.test_hotlists.pop((hotlist.name, hotlist.owner_ids[0]), None)
+      self.test_hotlists.pop(hotlist.name, None)
       user_ids = hotlist.owner_ids+hotlist.editor_ids+hotlist.follower_ids
       for user_id in user_ids:
         try:

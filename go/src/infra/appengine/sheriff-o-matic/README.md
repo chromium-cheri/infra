@@ -2,10 +2,6 @@
 
 aka SoM
 
-**NOTE: All of the instructions below assume you are working in a single shell
-window. All shell commands should be run from the sheriff-o-matic directory
-(where this README lives).**
-
 ## Prerequisites
 
 You will need a chrome infra checkout as
@@ -35,36 +31,17 @@ eval `../../../../env.py`
 ```
 in that shell window.
 
-## Setting up credentials for local development and testing
-
-You will need access to either staging or prod
-sheriff-o-matic before you can do this, so contact cit-sheriffing@google.com
-to request access ("Please add me to the relevant AMI roles...") if you don't already have it.
-
-```
-# in case you already have this pointed at a jwt file downloaded from gcp console:
-unset GOOGLE_APPLICATION_CREDENTIALS
-
-# Use your user identity instead of a service account, will require web flow auth:
-gcloud auth application-default login
-```
-
-Note that some services (notably, Monorail) will not honor your credentials when
-authenticated this way. You'll see `401 Unauthorized` responses in the console logs.
-For these, you may need to get service account credentials.
-We no longer recommend developers download service account credentials to their machines
-because they are more sensitive (and GCP limits how many we can have out in the wild).
-
 ## Getting up and running locally
 
 After initial checkout, make sure you have all of the bower dependencies
 installed. Also run this whenever bower.json is updated:
 
 ```sh
-make build
+cd frontend
+make deps
 ```
 
-(Note that you should always be able to `rm -rf frontend/bower_components`
+(Note that you should always be able to `rm -rf fronted/bower_components`
 and re-run `bower install` at any time. Occasionally there are changes that,
 when applied over an existing `frontend/bower_components`, will b0rk your
 checkout.)
@@ -117,18 +94,9 @@ Note that you may need to authenticate for deployment as
 described below in order to have `make relnotes` work properly this way.
 
 Copy and paste the output into the top of `README.md` and make any manual edits
-if necessary.
-
-You can also use the optional flags `-since-date YYYY-MM-DD` or
+if necessary. You can also use the optional flags `-since-date YYYY-MM-DD` or
 `-since-hash=<git short hash>` if you need to manually specify the range
-of commits to include, using the command
-```
-go run ../../tools/relnotes/relnotes.go -since-hash <commit_hash> -app sheriff-o-matic -extra-paths .,../../monitoring/analyzer,../../monitoring/client,../../monitoring/messages
-```
-
-Tips: You can find the commit hash of a version by looking at the version name in appengine (Go to pantheon page for your app, and click at Versions section). For example, if your version name is 12345-20d8b52, then the commit hash is 20d8b52.
-
-Then:
+of commits to include. Then:
 
 - Send the RELNOTES.md update CL for review by OWNERS.
 - Land CL.
@@ -138,9 +106,8 @@ such a version will cause alerts to fire (plus, you shouldn't deploy uncommitted
 - Go to the Versions section of the
 [App Engine Console](https://appengine.google.com/) and update the default
 version of the app services. **Important**: *Rembember to update both the "default" and "analyzer"
-services* by clicking the "Migrate traffic" button. Having the default and analyzer services running different versions
+services*. Having the default and analyzer services running different versions
 may cause errors and/or monitoring alerts to fire.
-- Wait for a while, making sure that the graphs looks fine and there is no abnormality in https://viceroy.corp.google.com/chrome_infra/Appengine/sheriff_o_matic_prod?duration=1h
 - Send a PSA email to cit-sheriffing@ about the new release.
 
 ### Deploying to staging
@@ -150,9 +117,8 @@ sheriff-o-matic-staging. To deploy to staging:
 
 - run `make deploy_staging`
 - Optional: Go to the Versions section of the
-[App Engine Console](https://appengine.google.com/) and update both the default
-and backend versions of the app.
-- Check https://viceroy.corp.google.com/chrome_infra/Appengine/sheriff_o_matic_staging?duration=1h, make sure everything is ok
+[App Engine Console](https://appengine.google.com/) and update the default
+version of the app.
 
 ### Authenticating for deployment
 
@@ -188,6 +154,26 @@ wish to analyze. Note that the cron analyzers run on a different port than the
 UI (8081 vs 8080). This is because the cron tasks run in a separate GAE service
 (aka "module" in some docs). These requests may also take quite a while to
 complete, depending on the current state of your builders.
+
+## Setting up credentials for local development and testing
+
+You will need access to either staging or prod
+sheriff-o-matic before you can do this, so contact cit-sheriffing@google.com
+to request access ("Please add me to the relevant AMI roles...") if you don't already have it.
+
+```
+# in case you already have this pointed at a jwt file downloaded from gcp console:
+unset GOOGLE_APPLICATION_CREDENTIALS
+
+# Use your user identity instead of a service account, will require web flow auth:
+gcloud auth application-default login
+```
+
+Note that some services (notably, Monorail) will not honor your credentials when
+authenticated this way. You'll see `401 Unauthorized` responses in the console logs.
+For these, you may need to get service account credentials.
+We no longer recommend developers download service account credentials to their machines
+because they are more sensitive (and GCP limits how many we can have out in the wild).
 
 ## Contributors
 

@@ -11,7 +11,6 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
-	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/cros_test_platform/internal/execution/internal/autotest"
 	"infra/cmd/cros_test_platform/internal/execution/internal/skylab"
@@ -23,21 +22,13 @@ import (
 // runners.
 type Runner interface {
 	LaunchAndWait(context.Context, swarming.Client, isolate.GetterFactory) error
-	Responses(swarming.URLer) []*steps.ExecuteResponse
+	Response(swarming.URLer) *steps.ExecuteResponse
 }
 
 // NewSkylabRunner returns a Runner that will execute the given tests in
 // the skylab environment.
-func NewSkylabRunner(ctx context.Context, workerConfig *config.Config_SkylabWorker, parentTaskID string, requests []*steps.ExecuteRequest) (Runner, error) {
-	ts := make([]*skylab.TaskSet, len(requests))
-	for i, r := range requests {
-		var err error
-		ts[i], err = skylab.NewTaskSet(ctx, r.Enumeration.AutotestInvocations, r.RequestParams, workerConfig, parentTaskID)
-		if err != nil {
-			return nil, errors.Annotate(err, "new skylab runner").Err()
-		}
-	}
-	return skylab.NewRunner(ts...), nil
+func NewSkylabRunner(ctx context.Context, tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (Runner, error) {
+	return skylab.NewTaskSet(ctx, tests, params, workerConfig, parentTaskID)
 }
 
 // NewAutotestRunner returns a Runner that will execute the given tests in

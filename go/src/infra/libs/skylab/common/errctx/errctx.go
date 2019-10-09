@@ -57,16 +57,10 @@ func (c *cancelContext) Value(key interface{}) interface{} {
 }
 
 // cancel cancels the context with the given error.
-//
-// If no error is provided, context.Canceled is inferred.
 func (c *cancelContext) cancel(err error) {
 	c.cancelOnce.Do(func() {
 		c.errMutex.Lock()
-		if err == nil {
-			c.err = context.Canceled
-		} else {
-			c.err = err
-		}
+		c.err = err
 		close(c.done)
 		c.errMutex.Unlock()
 	})

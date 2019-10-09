@@ -411,6 +411,25 @@ describe('mr-issue-list', () => {
     sinon.assert.calledWith(element.removeColumn, 1);
   });
 
+  it('selections disabled when selectionEnabled is false', async () => {
+    element.selectionEnabled = false;
+    element.issues = [
+      {summary: 'test issue'},
+      {summary: 'I have a summary'},
+    ];
+
+    await element.updateComplete;
+
+    let checkboxes = element.shadowRoot.querySelectorAll('.issue-checkbox');
+    assert.equal(checkboxes.length, 0);
+
+    element.selectionEnabled = true;
+    await element.updateComplete;
+
+    checkboxes = element.shadowRoot.querySelectorAll('.issue-checkbox');
+    assert.equal(checkboxes.length, 2);
+  });
+
   it('starring disabled when starringEnabled is false', async () => {
     element.starringEnabled = false;
     element.issues = [
@@ -430,172 +449,106 @@ describe('mr-issue-list', () => {
     assert.equal(stars.length, 2);
   });
 
-  describe('issue selection', () => {
-    beforeEach(() => {
-      element.selectionEnabled = true;
-    });
+  it('selected issues render selected attribute', async () => {
+    element.selectionEnabled = true;
+    element.issues = [
+      {summary: 'issue 1', localId: 1, projectName: 'proj'},
+      {summary: 'another issue', localId: 2, projectName: 'proj'},
+      {summary: 'issue 2', localId: 3, projectName: 'proj'},
+    ];
+    element.columns = ['Summary'];
 
-    it('selections disabled when selectionEnabled is false', async () => {
-      element.selectionEnabled = false;
-      element.issues = [
-        {summary: 'test issue'},
-        {summary: 'I have a summary'},
-      ];
+    await element.updateComplete;
 
-      await element.updateComplete;
+    element._selectedIssues = new Set(['proj:1']);
 
-      let checkboxes = element.shadowRoot.querySelectorAll('.issue-checkbox');
-      assert.equal(checkboxes.length, 0);
+    await element.updateComplete;
 
-      element.selectionEnabled = true;
-      await element.updateComplete;
+    const issues = element.shadowRoot.querySelectorAll('tr[selected]');
 
-      checkboxes = element.shadowRoot.querySelectorAll('.issue-checkbox');
-      assert.equal(checkboxes.length, 2);
-    });
+    assert.equal(issues.length, 1);
+    assert.equal(issues[0].dataset.index, '0');
+    assert.include(issues[0].textContent, 'issue 1');
+  });
 
-    it('selected issues render selected attribute', async () => {
-      element.issues = [
-        {summary: 'issue 1', localId: 1, projectName: 'proj'},
-        {summary: 'another issue', localId: 2, projectName: 'proj'},
-        {summary: 'issue 2', localId: 3, projectName: 'proj'},
-      ];
-      element.columns = ['Summary'];
+  it('clicking select all selects all issues', async () => {
+    element.selectionEnabled = true;
+    element.issues = [
+      {summary: 'issue 1', localId: 1, projectName: 'proj'},
+      {summary: 'issue 2', localId: 2, projectName: 'proj'},
+    ];
 
-      await element.updateComplete;
+    await element.updateComplete;
 
-      element._selectedIssues = new Set(['proj:1']);
+    assert.deepEqual(element.selectedIssues, []);
 
-      await element.updateComplete;
+    const selectAll = element.shadowRoot.querySelector('.select-all');
+    selectAll.click();
 
-      const issues = element.shadowRoot.querySelectorAll('tr[selected]');
+    assert.deepEqual(element.selectedIssues, [
+      {summary: 'issue 1', localId: 1, projectName: 'proj'},
+      {summary: 'issue 2', localId: 2, projectName: 'proj'},
+    ]);
+  });
 
-      assert.equal(issues.length, 1);
-      assert.equal(issues[0].dataset.index, '0');
-      assert.include(issues[0].textContent, 'issue 1');
-    });
+  it('when checked select all deselects all issues', async () => {
+    element.selectionEnabled = true;
+    element.issues = [
+      {summary: 'issue 1', localId: 1, projectName: 'proj'},
+      {summary: 'issue 2', localId: 2, projectName: 'proj'},
+    ];
 
-    it('clicking select all selects all issues', async () => {
-      element.issues = [
-        {summary: 'issue 1', localId: 1, projectName: 'proj'},
-        {summary: 'issue 2', localId: 2, projectName: 'proj'},
-      ];
+    await element.updateComplete;
 
-      await element.updateComplete;
+    element._selectedIssues = new Set(['proj:1', 'proj:2']);
 
-      assert.deepEqual(element.selectedIssues, []);
+    await element.updateComplete;
 
-      const selectAll = element.shadowRoot.querySelector('.select-all');
-      selectAll.click();
+    assert.deepEqual(element.selectedIssues, [
+      {summary: 'issue 1', localId: 1, projectName: 'proj'},
+      {summary: 'issue 2', localId: 2, projectName: 'proj'},
+    ]);
 
-      assert.deepEqual(element.selectedIssues, [
-        {summary: 'issue 1', localId: 1, projectName: 'proj'},
-        {summary: 'issue 2', localId: 2, projectName: 'proj'},
-      ]);
-    });
+    const selectAll = element.shadowRoot.querySelector('.select-all');
+    selectAll.click();
 
-    it('when checked select all deselects all issues', async () => {
-      element.issues = [
-        {summary: 'issue 1', localId: 1, projectName: 'proj'},
-        {summary: 'issue 2', localId: 2, projectName: 'proj'},
-      ];
+    assert.deepEqual(element.selectedIssues, []);
+  });
 
-      await element.updateComplete;
+  it('selected issues added when issues checked', async () => {
+    element.selectionEnabled = true;
+    element.issues = [
+      {summary: 'issue 1', localId: 1, projectName: 'proj'},
+      {summary: 'another issue', localId: 2, projectName: 'proj'},
+      {summary: 'issue 2', localId: 3, projectName: 'proj'},
+    ];
 
-      element._selectedIssues = new Set(['proj:1', 'proj:2']);
+    await element.updateComplete;
 
-      await element.updateComplete;
+    assert.deepEqual(element.selectedIssues, []);
 
-      assert.deepEqual(element.selectedIssues, [
-        {summary: 'issue 1', localId: 1, projectName: 'proj'},
-        {summary: 'issue 2', localId: 2, projectName: 'proj'},
-      ]);
+    const checkboxes = element.shadowRoot.querySelectorAll('.issue-checkbox');
 
-      const selectAll = element.shadowRoot.querySelector('.select-all');
-      selectAll.click();
+    assert.equal(checkboxes.length, 3);
 
-      assert.deepEqual(element.selectedIssues, []);
-    });
+    checkboxes[2].checked = true;
+    checkboxes[2].dispatchEvent(new CustomEvent('change'));
 
-    it('selected issues added when issues checked', async () => {
-      element.issues = [
-        {summary: 'issue 1', localId: 1, projectName: 'proj'},
-        {summary: 'another issue', localId: 2, projectName: 'proj'},
-        {summary: 'issue 2', localId: 3, projectName: 'proj'},
-      ];
+    await element.updateComplete;
 
-      await element.updateComplete;
+    assert.deepEqual(element.selectedIssues, [
+      {summary: 'issue 2', localId: 3, projectName: 'proj'},
+    ]);
 
-      assert.deepEqual(element.selectedIssues, []);
+    checkboxes[0].checked = true;
+    checkboxes[0].dispatchEvent(new CustomEvent('change'));
 
-      const checkboxes = element.shadowRoot.querySelectorAll('.issue-checkbox');
+    await element.updateComplete;
 
-      assert.equal(checkboxes.length, 3);
-
-      checkboxes[2].dispatchEvent(new MouseEvent('click'));
-
-      await element.updateComplete;
-
-      assert.deepEqual(element.selectedIssues, [
-        {summary: 'issue 2', localId: 3, projectName: 'proj'},
-      ]);
-
-      checkboxes[0].dispatchEvent(new MouseEvent('click'));
-
-      await element.updateComplete;
-
-      assert.deepEqual(element.selectedIssues, [
-        {summary: 'issue 1', localId: 1, projectName: 'proj'},
-        {summary: 'issue 2', localId: 3, projectName: 'proj'},
-      ]);
-    });
-
-    it('shift+click selects issues in a range', async () => {
-      element.issues = [
-        {localId: 1, projectName: 'proj'},
-        {localId: 2, projectName: 'proj'},
-        {localId: 3, projectName: 'proj'},
-        {localId: 4, projectName: 'proj'},
-        {localId: 5, projectName: 'proj'},
-      ];
-
-      await element.updateComplete;
-
-      assert.deepEqual(element.selectedIssues, []);
-
-      const checkboxes = element.shadowRoot.querySelectorAll('.issue-checkbox');
-
-      // First click.
-      checkboxes[0].dispatchEvent(new MouseEvent('click'));
-
-      await element.updateComplete;
-
-      assert.deepEqual(element.selectedIssues, [
-        {localId: 1, projectName: 'proj'},
-      ]);
-
-      // Second click.
-      checkboxes[3].dispatchEvent(new MouseEvent('click', {shiftKey: true}));
-
-      await element.updateComplete;
-
-      assert.deepEqual(element.selectedIssues, [
-        {localId: 1, projectName: 'proj'},
-        {localId: 2, projectName: 'proj'},
-        {localId: 3, projectName: 'proj'},
-        {localId: 4, projectName: 'proj'},
-      ]);
-
-      // It's possible to chain Shift+Click operations.
-      checkboxes[2].dispatchEvent(new MouseEvent('click', {shiftKey: true}));
-
-      await element.updateComplete;
-
-      assert.deepEqual(element.selectedIssues, [
-        {localId: 1, projectName: 'proj'},
-        {localId: 2, projectName: 'proj'},
-      ]);
-    });
+    assert.deepEqual(element.selectedIssues, [
+      {summary: 'issue 1', localId: 1, projectName: 'proj'},
+      {summary: 'issue 2', localId: 3, projectName: 'proj'},
+    ]);
   });
 
   describe('hot keys', () => {

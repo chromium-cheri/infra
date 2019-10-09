@@ -1,5 +1,0 @@
-name: swarm_docker
-extends: ../base.yaml
-
-dockerfile: ../../../docker/swarm_docker/Dockerfile
-deterministic: false
