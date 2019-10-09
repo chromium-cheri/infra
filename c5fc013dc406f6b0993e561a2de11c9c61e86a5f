@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "abf31a88_9e406b83",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-09T14:50:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff5774bb_c732aff1",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7650d655_0fac9968",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
         "patchSetId": 2
@@ -295,6 +319,30 @@
       "side": 1,
       "message": "Do you have examples of how to do that? Currently ssw doesn\u0027t use logging.* at all.",
       "parentUuid": "7650d655_0fac9968",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "c5fc013dc406f6b0993e561a2de11c9c61e86a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bba14ff7_5a378ecb",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-09T14:50:44Z",
+      "side": 1,
+      "message": "Ack.\nThis is tied to the logdog object creation. We basically want to set things up such that we have a logging stream that always sends to the current step\u0027s logdog stream.",
+      "parentUuid": "bec67ab9_6f89bdb5",
       "range": {
         "startLine": 31,
         "startChar": 1,
