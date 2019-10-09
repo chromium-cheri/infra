@@ -46,6 +46,30 @@
       "revId": "130d07b76e4576ce300a4a4d4e6505b0b4b585ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23c8119_8867328b",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000119
+      },
+      "writtenOn": "2019-10-09T19:53:09Z",
+      "side": 1,
+      "message": "This comment incorrectly refers to \"Xcode build numbers\" when it should say \"license ids\".  These ids are of the form EAnnnn, for example EA1609 or EA1647.",
+      "parentUuid": "24cd7cc5_a92adebf",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "130d07b76e4576ce300a4a4d4e6505b0b4b585ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
