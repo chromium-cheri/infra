@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "768b1b2d_1cd3917d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-09T23:39:25Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s more readable with an explicit \"return out\" in which case the output value doesn\u0027t need to be named in the function signature.",
+      "range": {
+        "startLine": 710,
+        "startChar": 1,
+        "endLine": 710,
+        "endChar": 7
+      },
+      "revId": "818254408b20b2257bf87a6eb60fe865d04766da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7deb4a74_6b8a93d7",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-09T23:39:25Z",
+      "side": 1,
+      "message": "nit: use fallthrough here to stay consistent with the above code",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 19
+      },
+      "revId": "818254408b20b2257bf87a6eb60fe865d04766da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
