@@ -81,6 +81,46 @@
       "revId": "33e5300f530277324e7aec0bb6acc14037be1a08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ecbebb2_8a8527e0",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T23:54:24Z",
+      "side": 1,
+      "message": "frankly, I\u0027d prefer: category + \"/Units\"",
+      "range": {
+        "startLine": 393,
+        "startChar": 30,
+        "endLine": 393,
+        "endChar": 32
+      },
+      "revId": "33e5300f530277324e7aec0bb6acc14037be1a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003c2ab8_1a808370",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T23:54:24Z",
+      "side": 1,
+      "message": "The comment is unexpected IMHO. I see you used it above to separate sections of tests. Two options:\n\n- Keep an empty line before and after the comment so it doesn\u0027t look like it\u0027s related to the next immediate test.\n- Use a Convey(\"Unit tests\", func() {}) to group the tests, then it\u0027s clear from the formatting.",
+      "revId": "33e5300f530277324e7aec0bb6acc14037be1a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
