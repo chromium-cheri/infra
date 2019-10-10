@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44617b57_f08b8a42",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-10-10T01:56:08Z",
+      "side": 1,
+      "message": "You don\u0027t need this? I think bot_update includes this step.",
+      "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8aa924_30312d44",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-10-10T01:56:08Z",
+      "side": 1,
+      "message": "why do you need to change cwd?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
