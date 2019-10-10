@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a76db3dd_a30758f4",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-10-10T04:55:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a245a0f_166ea909",
+      "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db8aa924_30312d44",
         "filename": "recipes/recipes/luci_py.py",
         "patchSetId": 7
@@ -77,6 +95,53 @@
         "startChar": 0,
         "endLine": 41,
         "endChar": 30
+      },
+      "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca57a95_e668a38d",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-10-10T04:55:52Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "fe67c341_37269493",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "437d7075_c2b674ce",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-10-10T04:55:52Z",
+      "side": 1,
+      "message": "local smoke test?",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 25
       },
       "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
