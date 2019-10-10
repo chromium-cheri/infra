@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85fd51d0_d7c79fe0",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-10T23:47:39Z",
+      "side": 1,
+      "message": "You should use if len(c) !\u003d 0.  You can have empty slices that are not nil.  You should generally never be comparing slices to nil.",
+      "revId": "24e9bf44dc5e3189c9615afd2c621523bb4b7b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
