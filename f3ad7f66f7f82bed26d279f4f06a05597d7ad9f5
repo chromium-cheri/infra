@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b94c8ed_d745c62f",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-10T22:26:15Z",
+      "side": 1,
+      "message": "what do you mean by valid?\n\nrequest.target_ref cannot be None. If the RerankHotlistIssuesRequest() is not given a target_ref, by default target_ref will just be an empty IssueRef.\nAnd an empty IssueRef will cause IngestIssueRefs to raise an exception, which we want.",
+      "parentUuid": "751758e0_ae1f295e",
+      "range": {
+        "startLine": 273,
+        "startChar": 5,
+        "endLine": 273,
+        "endChar": 20
+      },
+      "revId": "f3ad7f66f7f82bed26d279f4f06a05597d7ad9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19c7a1e3_b98a167f",
         "filename": "appengine/monorail/api/test/features_servicer_test.py",
         "patchSetId": 5
@@ -40,6 +64,24 @@
       "revId": "f3ad7f66f7f82bed26d279f4f06a05597d7ad9f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67833f2a_b91695a8",
+        "filename": "appengine/monorail/api/test/features_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-10T22:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19c7a1e3_b98a167f",
+      "revId": "f3ad7f66f7f82bed26d279f4f06a05597d7ad9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -60,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "7e5c3282_ff2efcec",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 3848,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-10T22:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5453ad0_cfd867dd",
+      "revId": "f3ad7f66f7f82bed26d279f4f06a05597d7ad9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b04ad39d_d50a6827",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 5
@@ -74,6 +134,24 @@
       "revId": "f3ad7f66f7f82bed26d279f4f06a05597d7ad9f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156c5a25_0475891c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 2252,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-10T22:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04ad39d_d50a6827",
+      "revId": "f3ad7f66f7f82bed26d279f4f06a05597d7ad9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
