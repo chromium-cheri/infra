@@ -30,6 +30,10 @@ const (
 var (
 	bugQueueLength = metric.NewInt("bug_queue_length", "Number of bugs in queue.",
 		nil, field.String("label"))
+	bugQueueLabelToProjectID = map[string]string{
+		"sheriff-fuchsia":  "fuchsia",
+		"sheriff-chromium": "chromium",
+	}
 )
 
 // BugQueueHandler handles bug queue-related requests.
@@ -41,7 +45,6 @@ type BugQueueHandler struct {
 func (bqh *BugQueueHandler) getBugsFromMonorail(c context.Context, q string, projectID string,
 	can monorail.IssuesListRequest_CannedQuery) (*monorail.IssuesListResponse, error) {
 
-	// TODO(yuanzhi): find a way to map projectId for bugqueue.
 	if projectID == "" {
 		projectID = "chromium"
 	}
@@ -92,7 +95,7 @@ func (bqh *BugQueueHandler) GetBugQueueHandler(ctx *router.Context) {
 
 	if err == memcache.ErrCacheMiss {
 		logging.Debugf(c, "No bug queue data for %s in memcache, refreshing...", label)
-		item, err = bqh.refreshBugQueue(c, label)
+		item, err = bqh.refreshBugQueue(c, label, bqh.mapLabelToProjectID(label))
 	}
 
 	if err != nil {
@@ -117,7 +120,7 @@ func (bqh *BugQueueHandler) GetUncachedBugsHandler(ctx *router.Context) {
 	q := fmt.Sprintf("label:%[1]s -has:owner OR label:%[1]s owner:%s OR owner:%s label:%[1]s",
 		label, user.Email(), email)
 
-	bugs, err := bqh.getBugsFromMonorail(c, q, "" /* projectId*/, monorail.IssuesListRequest_OPEN)
+	bugs, err := bqh.getBugsFromMonorail(c, q, bqh.mapLabelToProjectID(label), monorail.IssuesListRequest_OPEN)
 	if err != nil && bugs != nil {
 		bugQueueLength.Set(c, int64(bugs.TotalResults), label)
 	}
@@ -133,10 +136,10 @@ func (bqh *BugQueueHandler) GetUncachedBugsHandler(ctx *router.Context) {
 }
 
 // Makes a request to Monorail for bugs in a label and caches the results.
-func (bqh *BugQueueHandler) refreshBugQueue(c context.Context, label string) (memcache.Item, error) {
+func (bqh *BugQueueHandler) refreshBugQueue(c context.Context, label string, projectID string) (memcache.Item, error) {
 	q := fmt.Sprintf("label=%s", label)
+	res, err := bqh.getBugsFromMonorail(c, q, projectID, monorail.IssuesListRequest_OPEN)
 
-	res, err := bqh.getBugsFromMonorail(c, q, "" /* projectId*/, monorail.IssuesListRequest_OPEN)
 	if err != nil {
 		return nil, err
 	}
@@ -159,7 +162,7 @@ func (bqh *BugQueueHandler) refreshBugQueue(c context.Context, label string) (me
 func (bqh *BugQueueHandler) RefreshBugQueueHandler(ctx *router.Context) {
 	c, w, p := ctx.Context, ctx.Writer, ctx.Params
 	label := p.ByName("label")
-	item, err := bqh.refreshBugQueue(c, label)
+	item, err := bqh.refreshBugQueue(c, label, bqh.mapLabelToProjectID(label))
 
 	if err != nil {
 		errStatus(c, w, http.StatusInternalServerError, err.Error())
@@ -168,4 +171,11 @@ func (bqh *BugQueueHandler) RefreshBugQueueHandler(ctx *router.Context) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.Write(item.Value())
+}
+
+func (bqh *BugQueueHandler) mapLabelToProjectID(label string) string {
+	if val, ok := bugQueueLabelToProjectID[strings.ToLower(label)]; ok {
+		return val
+	}
+	return "chromium"
 }
