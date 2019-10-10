@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "459a1508_e8532a0b",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "I think we don\u0027t need one in the current design. We only create the action once it\u0027s taken. And actions are final.",
+      "parentUuid": "ff565cab_9e399bf4",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "024801f0_50ee9137",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "f774e4d7_469f25f5",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3bc535_3fd3c1ae",
+      "range": {
+        "startLine": 14,
+        "startChar": 55,
+        "endLine": 14,
+        "endChar": 69
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bedc955_766af40b",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -80,6 +122,24 @@
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a20f9ec_f24715fb",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bedc955_766af40b",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -178,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "fe8d89d6_c95f33f5",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "I believe the GerritChange model would be overkill, as a gerrit change is identified by a host (can be trivially derived from the gitiles host), project (same as gitiles project) and change number. I think Nodir\u0027s proposal of saving the change number is more practical.",
+      "parentUuid": "f5f79bb6_05ee4d5b",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5519ed94_6cb84b99",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -249,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "03448c57_5e97b714",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04429120_c10fc322",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77071208_3689c2f0",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -269,6 +371,30 @@
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a989ea36_4ff1428a",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77071208_3689c2f0",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -295,6 +421,30 @@
     },
     {
       "key": {
+        "uuid": "068a371f_75cb85d8",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8936e3d1_94cdd5df",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc8aefd2_0a6c5e8e",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -309,6 +459,24 @@
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58b12d8b_1c66183e",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "This is intended to check that we haven\u0027t exceeded the allowed number of reverts created and reverts committed.",
+      "parentUuid": "cc8aefd2_0a6c5e8e",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -332,6 +500,30 @@
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "219d5921_b3a324d2",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T17:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8133aa7f_c8512e3b",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
