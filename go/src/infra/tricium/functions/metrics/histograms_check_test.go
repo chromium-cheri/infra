@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"errors"
 	"fmt"
 	"io/ioutil"
@@ -39,7 +40,9 @@ func analyzeTestFile(t *testing.T, name string, patch string, tempDir string, si
 		filesChanged.addedLines[filePath] = makeRange(1, 100)
 		filesChanged.removedLines[filePath] = makeRange(1, 100)
 	}
-	return analyzeFile(filePath, tempDir, filesChanged, singleEnums)
+	f := openFileOrDie(filePath)
+	defer closeFileOrDie(f)
+	return analyzeFile(bufio.NewScanner(f), filePath, tempDir, filesChanged, singleEnums)
 }
 
 // Mock function to get milestone date from server
