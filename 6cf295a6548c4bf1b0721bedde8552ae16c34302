@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe20dd83_f42ad3fc",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-10T00:54:19Z",
+      "side": 1,
+      "message": "Let\u0027s extend this with something like:\n\n\"For most new histograms, it\u0027s appropriate to re-use one of the existing top-level histogram namespaces. For histogram names, the namespace is defined as everything preceding the first dot \u0027.\u0027 in the name.\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 101
+      },
+      "revId": "6cf295a6548c4bf1b0721bedde8552ae16c34302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f816706_910c16e0",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-10T00:54:19Z",
+      "side": 1,
+      "message": "I don\u0027t think this is quite the right check. Suppose that I were to add a metric named \"Autofill.New\" to the existing histograms.xml file, which already contains lots of \"Autofill\" metrics. I think this implementation would currently output a warning, whereas we only want to output a warning if the namespace didn\u0027t previously exist in the file.\n\n(Also, if that\u0027s accurate, let\u0027s add a test case to verify this behavior, in addition to fixing.)",
+      "revId": "6cf295a6548c4bf1b0721bedde8552ae16c34302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
