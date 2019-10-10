@@ -1,0 +1,14 @@
+<histogram-configuration>
+    <histograms>
+        <histogram name="Accessibility.CrosAutoclick.TrayMenu.ChangeAction"
+            enum="AutoclickActionType" expires_after="2020-03-30">
+            <owner>katie@chromium.org</owner>
+            <owner>dtseng@chromium.org</owner>
+            <owner>dmazzoni@chromium.org</owner>
+            <summary>
+                Recorded when a user has picked a new autoclick action type from the bubble
+                menu.
+            </summary>
+        </histogram>
+    </histograms>
+</histogram-configuration>
