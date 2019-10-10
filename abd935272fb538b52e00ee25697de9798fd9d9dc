@@ -146,6 +146,30 @@
       "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "554ef40f_c9dd8bd1",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2019-10-10T05:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437d7075_c2b674ce",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "abd935272fb538b52e00ee25697de9798fd9d9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
