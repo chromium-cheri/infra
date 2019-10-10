@@ -89,7 +89,7 @@ func TestBugQueue(t *testing.T) {
 					return &http.Client{}, nil
 				}
 
-				_, err := bqh.refreshBugQueue(c, "label")
+				_, err := bqh.refreshBugQueue(c, "sheriff-chromium", "chromium")
 				So(err, ShouldBeNil)
 				getOAuthClient = oldOAClient
 			})

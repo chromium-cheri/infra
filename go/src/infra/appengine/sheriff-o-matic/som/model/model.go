@@ -32,9 +32,6 @@ const (
 	bqTableID   = "annotations"
 )
 
-// Currently we only accept linking bugs for chromium and fuchisa.
-var validProjects = [2]string{"chromium", "fuchsia"}
-
 // Tree is a tree which sheriff-o-matic receives and groups alerts for.
 type Tree struct {
 	Name           string   `gae:"$id" json:"name"`
