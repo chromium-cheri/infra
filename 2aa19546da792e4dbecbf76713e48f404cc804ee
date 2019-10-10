@@ -387,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "f81da7c0_835b6a95",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T18:05:07Z",
+      "side": 1,
+      "message": "The plan is to use this property to determine how many actions of a given type have been performed in the given window.\n\nThe design does not currently involve updating the AutoAction entity, meaning we only create the entity when we have taken the action, and no further actions will be taken for that culprit.\n\nIf/when we allow taking further actions, we\u0027ll either allow for id\u0027s other than DEFAULT_ID, or we\u0027ll add a new modified_timestamp, but for the current design we won\u0027t include either option.",
+      "parentUuid": "9ab3384b_854bff6c",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77071208_3689c2f0",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
