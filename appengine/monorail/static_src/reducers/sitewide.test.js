@@ -8,6 +8,7 @@ import {assert} from 'chai';
 import {store, stateUpdated} from 'reducers/base.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import * as sitewide from './sitewide.js';
+import {SITEWIDE_DEFAULT_COLUMNS} from 'shared/issue-fields.js';
 
 let prpcCall;
 
@@ -17,6 +18,111 @@ describe('sitewide selectors', () => {
     assert.deepEqual(sitewide.queryParams({sitewide: {}}), {});
     assert.deepEqual(sitewide.queryParams({sitewide: {queryParams:
       {q: 'owner:me'}}}), {q: 'owner:me'});
+  });
+
+  it('pageTitle', () => {
+    assert.equal(sitewide.pageTitle({}), 'Monorail');
+    assert.equal(sitewide.pageTitle({sitewide: {}}), 'Monorail');
+
+    assert.equal(sitewide.pageTitle(
+        {sitewide: {pageTitle: 'Issue Detail'}}), 'Issue Detail - Monorail');
+
+    assert.equal(sitewide.pageTitle({
+      sitewide: {pageTitle: 'Page'},
+      project: {
+        config: {projectName: 'chromium'},
+        presentationConfig: {projectSummary: 'Open source browser'},
+      },
+    }), 'Page - chromium - Open source browser - Monorail');
+  });
+
+  it('currentColumns', () => {
+    assert.deepEqual(sitewide.currentColumns({}), SITEWIDE_DEFAULT_COLUMNS);
+    assert.deepEqual(sitewide.currentColumns({project: {}}),
+        SITEWIDE_DEFAULT_COLUMNS);
+    assert.deepEqual(sitewide.currentColumns({project: {
+      presentationConfig: {},
+    }}), SITEWIDE_DEFAULT_COLUMNS);
+    assert.deepEqual(sitewide.currentColumns({project: {
+      presentationConfig: {defaultColSpec: 'ID+Summary+AllLabels'},
+    }}), ['ID', 'Summary', 'AllLabels']);
+
+    // Params override default.
+    assert.deepEqual(sitewide.currentColumns({
+      project: {
+        presentationConfig: {defaultColSpec: 'ID+Summary+AllLabels'},
+      },
+      sitewide: {
+        queryParams: {colspec: 'ID+Summary+ColumnName+Priority'},
+      },
+    }), ['ID', 'Summary', 'ColumnName', 'Priority']);
+  });
+
+  it('currentCan', () => {
+    // Uses default when no params.
+    assert.deepEqual(sitewide.currentCan({}), '2');
+
+    // Params override default.
+    assert.deepEqual(sitewide.currentCan({
+      sitewide: {
+        queryParams: {can: '3'},
+      },
+    }), '3');
+
+    // Undefined does not override default query.
+    assert.deepEqual(sitewide.currentCan({
+      sitewide: {
+        queryParams: {can: undefined},
+      },
+    }), '2');
+  });
+
+  it('currentQuery', () => {
+    assert.deepEqual(sitewide.currentQuery({}), '');
+    assert.deepEqual(sitewide.currentQuery({project: {}}), '');
+
+    // Uses default when no params.
+    assert.deepEqual(sitewide.currentQuery({project: {
+      presentationConfig: {
+        defaultQuery: 'owner:me',
+      },
+    }}), 'owner:me');
+
+    // Params override default.
+    assert.deepEqual(sitewide.currentQuery({
+      project: {
+        presentationConfig: {
+          defaultQuery: 'owner:me',
+        },
+      },
+      sitewide: {
+        queryParams: {q: 'component:Infra'},
+      },
+    }), 'component:Infra');
+
+    // Empty string overrides default search.
+    assert.deepEqual(sitewide.currentQuery({
+      project: {
+        presentationConfig: {
+          defaultQuery: 'owner:me',
+        },
+      },
+      sitewide: {
+        queryParams: {q: ''},
+      },
+    }), '');
+
+    // Undefined does not override default search.
+    assert.deepEqual(sitewide.currentQuery({
+      project: {
+        presentationConfig: {
+          defaultQuery: 'owner:me',
+        },
+      },
+      sitewide: {
+        queryParams: {q: undefined},
+      },
+    }), 'owner:me');
   });
 });
 
