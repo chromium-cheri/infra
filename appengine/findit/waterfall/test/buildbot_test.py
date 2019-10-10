@@ -2,11 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import base64
 from datetime import datetime
-import json
 import mock
-import unittest
 
 from buildbucket_proto import common_pb2
 from buildbucket_proto.build_pb2 import Build
@@ -14,14 +11,15 @@ from buildbucket_proto.build_pb2 import BuilderID
 from buildbucket_proto.rpc_pb2 import SearchBuildsResponse
 from buildbucket_proto.step_pb2 import Step
 
-from common import rpc_util
 from common.waterfall import buildbucket_client
 from libs.http.retry_http_client import RetryHttpClient
+from model.wf_build import WfBuild
 from services import git
 from waterfall import buildbot
+from waterfall.test import wf_testcase
 
 
-class BuildBotTest(unittest.TestCase):
+class BuildBotTest(wf_testcase.WaterfallTestCase):
 
   def setUp(self):
     super(BuildBotTest, self).setUp()
@@ -331,3 +329,28 @@ class BuildBotTest(unittest.TestCase):
     self.assertEqual(
         ('chromium', 'try'),
         buildbot.GetLuciProjectAndBucketForMaster('tryserver.chromium/linux'))
+
+  def testCreateBuildbucketUrlFromWfBuild(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 101
+
+    b = WfBuild.Create(master_name, builder_name, build_number)
+    b.build_id = '800000000001'
+    b.put()
+    self.assertEqual(
+        'https://ci.chromium.org/b/800000000001',
+        buildbot.CreateBuildbucketUrl(master_name, builder_name, build_number))
+
+  @mock.patch.object(buildbucket_client, 'GetV2BuildByBuilderAndBuildNumber')
+  def testCreateBuildbucketUrl(self, mock_get_build):
+    build_id = 800000000001
+    mock_build = Build(id=build_id)
+    mock_get_build.return_value = mock_build
+
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 101
+    self.assertEqual(
+        'https://ci.chromium.org/b/800000000001',
+        buildbot.CreateBuildbucketUrl(master_name, builder_name, build_number))
