@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aefb41b1_7123fb4f",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:17:45Z",
+      "side": 1,
+      "message": "Can you explain why these files are generated?",
+      "revId": "d6034c6d9ffb97944ebaf7fdb656c918825dd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3e9620e_c6171e5e",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:17:45Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d6034c6d9ffb97944ebaf7fdb656c918825dd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac872b2_612f967f",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:17:45Z",
+      "side": 1,
+      "message": "Same comment about not needed to export the struct itself, just the member to enable serialization.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "d6034c6d9ffb97944ebaf7fdb656c918825dd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d41d24_e3c20c84",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:17:45Z",
+      "side": 1,
+      "message": "Include copyright header",
+      "revId": "d6034c6d9ffb97944ebaf7fdb656c918825dd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f45362_7ebdb5cc",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:17:45Z",
+      "side": 1,
+      "message": "two :)",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "d6034c6d9ffb97944ebaf7fdb656c918825dd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc14d455_308ed9a6",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:17:45Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d6034c6d9ffb97944ebaf7fdb656c918825dd991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
