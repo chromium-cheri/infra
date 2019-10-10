@@ -130,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "f5f79bb6_05ee4d5b",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-10T16:25:47Z",
+      "side": 1,
+      "message": "I would suggest to create a GerritChange model.",
+      "parentUuid": "d2410f0b_4a776550",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5519ed94_6cb84b99",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -159,6 +183,24 @@
       "side": 1,
       "message": "the intention here is not unclear. I *guess* it is the time of entity creation. If so, please rename to create_timestamp. Then it would answer Chan\u0027s question",
       "parentUuid": "5519ed94_6cb84b99",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49156269_8cc7a724",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-10T16:25:47Z",
+      "side": 1,
+      "message": "Since the intention is to use one AutoAction entity to track the end action on the culprit, I would expect this timestamp to be updated when the revert is committed. Otherwise we\u0027ll need multiple timestamps for each possible action.",
+      "parentUuid": "04429120_c10fc322",
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
