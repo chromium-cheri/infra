@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cae681b8_3e1093af",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-10T03:27:05Z",
+      "side": 1,
+      "message": "I don\u0027t think this comment adds anything; I\u0027d just remove it.",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 76
+      },
+      "revId": "d3334dc907a0281ee10db539594f9d62866a02ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
