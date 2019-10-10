@@ -70,6 +70,30 @@
       "revId": "9bbb48c7a9a86c24baf8d2d40f6ecaadab3bb5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad60ac2e_cbac97fc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-10T17:47:00Z",
+      "side": 1,
+      "message": "It does, but as I said in an email to you, it\u0027s Pri3, unless you can do that in like 10 minutes.",
+      "parentUuid": "9d6ef0c1_fd8aae49",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 48
+      },
+      "revId": "9bbb48c7a9a86c24baf8d2d40f6ecaadab3bb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
