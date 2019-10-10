@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39844507_35dab948",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17c3d406_43a131c4",
+      "range": {
+        "startLine": 4,
+        "startChar": 25,
+        "endLine": 4,
+        "endChar": 29
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd505fa1_5f898aef",
         "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a1608c_67d0d948",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd505fa1_5f898aef",
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "87cba3fd_f4a1c211",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2286961_b7740ee7",
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1770a5d_3a6b2b47",
         "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d26807_0c2ed442",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1770a5d_3a6b2b47",
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "a5f2c67c_30c6073f",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0eb0c35_f87b5811",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "200d9fc6_2fe3f80f",
         "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
         "patchSetId": 1
@@ -119,6 +221,30 @@
       "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0464759d_f05a4fa5",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200d9fc6_2fe3f80f",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "726a8a5b_1c56e20e",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "Yes, I considered that as well. I wanted to leave as much of the logic in opening/closing the file in metrics_analyzer.go, which is why I chose to go with a TeeReader. But happy to do either.",
+      "parentUuid": "29a5adbb_e21ff663",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 87
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e79e65b0_dc67b2e5",
         "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
         "patchSetId": 1
@@ -156,6 +306,30 @@
       "writtenOn": "2019-10-10T01:26:49Z",
       "side": 1,
       "message": "nit: Am I understanding correctly that this is being passed by copy? If so, it\u0027s probably more efficient to pass a pointer.",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 51
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "862084f7_7c63e9c8",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-10T18:00:41Z",
+      "side": 1,
+      "message": "AllConfigs is a map, and I think maps are reference types in Go. As a result, maps are usually passed by value rather than by reference, since they are references already: https://stackoverflow.com/questions/40680981/are-maps-passed-by-value-or-by-reference-in-go",
+      "parentUuid": "e79e65b0_dc67b2e5",
       "range": {
         "startLine": 61,
         "startChar": 44,
