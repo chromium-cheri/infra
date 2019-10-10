@@ -10,15 +10,17 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/data/stringset"
 
 	tricium "infra/tricium/api/v1"
 )
 
 const (
 	emptyPatch = "empty_diff.patch"
+	enumPath   = "test/src/enums/enums.xml"
 )
 
-func analyzeTestFile(t *testing.T, name string, patch string, tempDir string) []*tricium.Data_Comment {
+func analyzeTestFile(t *testing.T, name string, patch string, tempDir string, singleEnums stringset.Set) []*tricium.Data_Comment {
 	// Mock current time for testing
 	filePath := "test/src/" + name
 	patchPath := "test/" + patch
@@ -36,7 +38,7 @@ func analyzeTestFile(t *testing.T, name string, patch string, tempDir string) []
 		filesChanged.addedLines[filePath] = makeRange(1, 100)
 		filesChanged.removedLines[filePath] = makeRange(1, 100)
 	}
-	return analyzeFile(filePath, tempDir, filesChanged)
+	return analyzeFile(filePath, tempDir, filesChanged, singleEnums)
 }
 
 // Mock function to get milestone date from server
@@ -73,17 +75,46 @@ func TestHistogramsCheck(t *testing.T) {
 			log.Fatalf("Failed to clean up temporary directory %q: %v", tempDir, err)
 		}
 	}()
+	singleEnums := getSingleElementEnums(enumPath)
+
+	// ENUM tests
+	Convey("Analyze XML file with no errors: single element enum with baseline", t, func() {
+		results := analyzeTestFile(t, "enums/enum_tests/single_element_baseline.xml", emptyPatch, tempDir, singleEnums)
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			defaultExpiryInfo("test/src/enums/enum_tests/single_element_baseline.xml"),
+		})
+	})
+
+	Convey("Analyze XML file with no errors: multi element enum no baseline", t, func() {
+		results := analyzeTestFile(t, "enums/enum_tests/multi_element_no_baseline.xml", emptyPatch, tempDir, singleEnums)
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			defaultExpiryInfo("test/src/enums/enum_tests/multi_element_no_baseline.xml"),
+		})
+	})
+
+	Convey("Analyze XML file with error: single element enum with no baseline", t, func() {
+		results := analyzeTestFile(t, "enums/enum_tests/single_element_no_baseline.xml", emptyPatch, tempDir, singleEnums)
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			defaultExpiryInfo("test/src/enums/enum_tests/single_element_no_baseline.xml"),
+			{
+				Category:  fmt.Sprintf("%s/%s", category, "Enums"),
+				Message:   singleElementEnumWarning,
+				StartLine: 3,
+				Path:      "test/src/enums/enum_tests/single_element_no_baseline.xml",
+			},
+		})
+	})
 
 	// EXPIRY tests
 	Convey("Analyze XML file with no errors: good expiry date", t, func() {
-		results := analyzeTestFile(t, "expiry/good_date.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/good_date.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfo("test/src/expiry/good_date.xml"),
 		})
 	})
 
 	Convey("Analyze XML file with no expiry", t, func() {
-		results := analyzeTestFile(t, "expiry/no_expiry.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/no_expiry.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -95,7 +126,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with expiry of never", t, func() {
-		results := analyzeTestFile(t, "expiry/never_expiry_with_comment.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/never_expiry_with_comment.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -107,7 +138,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with expiry of never and no comment", t, func() {
-		results := analyzeTestFile(t, "expiry/never_expiry_no_comment.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/never_expiry_no_comment.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -125,7 +156,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with expiry in over one year", t, func() {
-		results := analyzeTestFile(t, "expiry/over_year_expiry.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/over_year_expiry.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -137,7 +168,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with expiry in past", t, func() {
-		results := analyzeTestFile(t, "expiry/past_expiry.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/past_expiry.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -149,7 +180,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with badly formatted expiry", t, func() {
-		results := analyzeTestFile(t, "expiry/unformatted_expiry.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/unformatted_expiry.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -162,7 +193,7 @@ func TestHistogramsCheck(t *testing.T) {
 
 	// EXPIRY MILESTONE tests
 	Convey("Analyze XML file with no errors: good milestone expiry", t, func() {
-		results := analyzeTestFile(t, "expiry/milestone/good_milestone.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/milestone/good_milestone.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -174,7 +205,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Simulate failure in fetching milestone data from server", t, func() {
-		results := analyzeTestFile(t, "expiry/milestone/milestone_fetch_failed.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/milestone/milestone_fetch_failed.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -186,7 +217,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with expiry in over one year: milestone", t, func() {
-		results := analyzeTestFile(t, "expiry/milestone/over_year_milestone.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/milestone/over_year_milestone.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -198,7 +229,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with expiry in over one year: 3-number milestone", t, func() {
-		results := analyzeTestFile(t, "expiry/milestone/over_year_milestone_3.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/milestone/over_year_milestone_3.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -210,7 +241,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with expiry in past: milestone", t, func() {
-		results := analyzeTestFile(t, "expiry/milestone/past_milestone.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/milestone/past_milestone.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -222,7 +253,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with badly formatted expiry: similar to milestone", t, func() {
-		results := analyzeTestFile(t, "expiry/milestone/unformatted_milestone.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "expiry/milestone/unformatted_milestone.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -237,7 +268,7 @@ func TestHistogramsCheck(t *testing.T) {
 	Convey("Analyze XML file with no obsolete message and no errors", t, func() {
 		currPath := "obsolete/good_obsolete_date.xml"
 		fullPath := "test/src/" + currPath
-		results := analyzeTestFile(t, currPath, emptyPatch, tempDir)
+		results := analyzeTestFile(t, currPath, emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfoLine(fullPath, 3),
 			defaultExpiryInfoLine(fullPath, 13),
@@ -249,7 +280,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with no errors and good obsolete milestone", t, func() {
-		results := analyzeTestFile(t, "obsolete/good_obsolete_milestone.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "obsolete/good_obsolete_milestone.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
@@ -261,7 +292,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with no date in obsolete message", t, func() {
-		results := analyzeTestFile(t, "obsolete/obsolete_no_date.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "obsolete/obsolete_no_date.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Obsolete"),
@@ -276,7 +307,7 @@ func TestHistogramsCheck(t *testing.T) {
 	Convey("Analyze XML file with badly formatted date in obsolete message", t, func() {
 		currPath := "obsolete/obsolete_unformatted_date.xml"
 		fullPath := "test/src/" + currPath
-		results := analyzeTestFile(t, currPath, emptyPatch, tempDir)
+		results := analyzeTestFile(t, currPath, emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			makeObsoleteDateError(fullPath, 4),
 			defaultExpiryInfoLine(fullPath, 3),
@@ -293,14 +324,14 @@ func TestHistogramsCheck(t *testing.T) {
 
 	// OWNER tests
 	Convey("Analyze XML file with no errors: both owners individuals", t, func() {
-		results := analyzeTestFile(t, "owners/good_individuals.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "owners/good_individuals.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfo("test/src/owners/good_individuals.xml"),
 		})
 	})
 
 	Convey("Analyze XML file with error: only one owner", t, func() {
-		results := analyzeTestFile(t, "owners/one_owner.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "owners/one_owner.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Owners"),
@@ -313,7 +344,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with error: no owners", t, func() {
-		results := analyzeTestFile(t, "owners/no_owners.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "owners/no_owners.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Owners"),
@@ -326,7 +357,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with error: first owner is team", t, func() {
-		results := analyzeTestFile(t, "owners/first_team_owner.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "owners/first_team_owner.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Owners"),
@@ -339,7 +370,7 @@ func TestHistogramsCheck(t *testing.T) {
 	})
 
 	Convey("Analyze XML file with multiple owner errors", t, func() {
-		results := analyzeTestFile(t, "owners/first_team_one_owner.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "owners/first_team_one_owner.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Owners"),
@@ -359,28 +390,28 @@ func TestHistogramsCheck(t *testing.T) {
 
 	// UNITS tests
 	Convey("Analyze XML file no errors, units of microseconds, all users", t, func() {
-		results := analyzeTestFile(t, "units/microseconds_all_users.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "units/microseconds_all_users.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfo("test/src/units/microseconds_all_users.xml"),
 		})
 	})
 
 	Convey("Analyze XML file no errors, units of microseconds, high-resolution", t, func() {
-		results := analyzeTestFile(t, "units/microseconds_high_res.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "units/microseconds_high_res.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfo("test/src/units/microseconds_high_res.xml"),
 		})
 	})
 
 	Convey("Analyze XML file no errors, units of microseconds, low-resolution", t, func() {
-		results := analyzeTestFile(t, "units/microseconds_low_res.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "units/microseconds_low_res.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfo("test/src/units/microseconds_low_res.xml"),
 		})
 	})
 
 	Convey("Analyze XML file with error: units of microseconds, bad summary", t, func() {
-		results := analyzeTestFile(t, "units/microseconds_bad_summary.xml", emptyPatch, tempDir)
+		results := analyzeTestFile(t, "units/microseconds_bad_summary.xml", emptyPatch, tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  fmt.Sprintf("%s/%s", category, "Units"),
@@ -394,7 +425,7 @@ func TestHistogramsCheck(t *testing.T) {
 
 	// REMOVED HISTOGRAM tests
 	Convey("Analyze XML file with error: histogram deleted", t, func() {
-		results := analyzeTestFile(t, "rm/remove_histogram.xml", "tricium_generated_diff.patch", tempDir)
+		results := analyzeTestFile(t, "rm/remove_histogram.xml", "tricium_generated_diff.patch", tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category: fmt.Sprintf("%s/%s", category, "Removed"),
@@ -406,7 +437,7 @@ func TestHistogramsCheck(t *testing.T) {
 
 	// ADDED NAMESPACE tests
 	Convey("Analyze XML file with warning: added namespace", t, func() {
-		results := analyzeTestFile(t, "namespace/add_namespace.xml", "tricium_namespace_diff.patch", tempDir)
+		results := analyzeTestFile(t, "namespace/add_namespace.xml", "tricium_namespace_diff.patch", tempDir, singleEnums)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			defaultExpiryInfoLine("test/src/namespace/add_namespace.xml", 8),
 			{
