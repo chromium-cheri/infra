@@ -67,6 +67,10 @@ class SomBugQueue extends Polymer.Element {
         type: Object,
         value: null,
       },
+      _bugProjectId: {
+        type: String,
+        computed: '_computerProjectIdFromTree(treeDisplayName)',
+      }
     };
   }
 
@@ -114,7 +118,10 @@ class SomBugQueue extends Polymer.Element {
 
   _computeBugs(bugQueueJson, uncachedBugsJson) {
     let hasBugJson = bugQueueJson && bugQueueJson.items;
+    console.debug(hasBugJson);
+
     let hasUncachedJson = uncachedBugsJson && uncachedBugsJson.items;
+    console.debug(hasUncachedJson);
     if (!hasBugJson && !hasUncachedJson) {
       return [];
     } else if (!hasUncachedJson) {
@@ -185,6 +192,7 @@ class SomBugQueue extends Polymer.Element {
   }
 
   _haveNoBugs(bugs) {
+    console.debug(bugs);
     return !bugs || bugs.length == 0;
   }
 
@@ -258,12 +266,21 @@ class SomBugQueue extends Polymer.Element {
     }
   }
 
+  _computerProjectIdFromTree(treeName) {
+    switch (treeName.toLowerCase()) {
+      case "fuchsia":
+        return "fuchsia";
+      default:
+        return "chromium";
+    }
+  }
+
   ////////////////////// Collapsing the section ///////////////////////////
 
   _computeToggleSectionIcon(opened) {
     return opened ? 'unfold-less' : 'unfold-more';
   }
-
+  
   _toggleSection() {
     this._opened = !this._opened;
   }

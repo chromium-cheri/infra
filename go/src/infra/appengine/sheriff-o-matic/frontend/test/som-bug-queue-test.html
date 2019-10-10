@@ -35,6 +35,13 @@
       assert.equal(false,
           element._haveNoBugs([{id:1, status: 'foo'}]));
     });
+    
+    test('tree name', function () {
+      element.treeDisplayName = 'Fuchsia';
+      element.bugQueueLabel = 'sheriff-fuchsia';
+      assert.equal(element.$.main.querySelectorAll("a")[1].href, 
+      'https://bugs.chromium.org/p/fuchsia/issues/entry?status=Available&labels=sheriff-fuchsia');
+    });
 
     test('renders empty', function(done) {
       assert.equal(true, element.$.main.hidden);
