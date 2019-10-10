@@ -405,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "d2270dfe_20922bf5",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T18:07:06Z",
+      "side": 1,
+      "message": "for that purpose, i think this should remain creation time. We can add revert time when we have a use case",
+      "parentUuid": "f81da7c0_835b6a95",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77071208_3689c2f0",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
