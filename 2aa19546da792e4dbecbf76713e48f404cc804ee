@@ -42,6 +42,47 @@
     },
     {
       "key": {
+        "uuid": "fb3bc535_3fd3c1ae",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T09:18:18Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "024801f0_50ee9137",
+      "range": {
+        "startLine": 14,
+        "startChar": 55,
+        "endLine": 14,
+        "endChar": 69
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bedc955_766af40b",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T09:18:18Z",
+      "side": 1,
+      "message": "for all properties below, if we don\u0027t intend to search by them (besides composite index), let\u0027s mark them as indexed\u003dFalse",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8e4a9e3_c67c5bc8",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -53,6 +94,30 @@
       "writtenOn": "2019-10-10T05:43:38Z",
       "side": 1,
       "message": "Add comment to make it clear that this is the url to the revert?",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2410f0b_4a776550",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T09:18:18Z",
+      "side": 1,
+      "message": "i don\u0027t think we should store URLs as in our schema. In general URLs are not meant to be parsed. Do we have the change number? If so, can we store that and generate URL only when needed?",
+      "parentUuid": "e8e4a9e3_c67c5bc8",
       "range": {
         "startLine": 29,
         "startChar": 2,
@@ -82,6 +147,70 @@
     },
     {
       "key": {
+        "uuid": "04429120_c10fc322",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T09:18:18Z",
+      "side": 1,
+      "message": "the intention here is not unclear. I *guess* it is the time of entity creation. If so, please rename to create_timestamp. Then it would answer Chan\u0027s question",
+      "parentUuid": "5519ed94_6cb84b99",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77071208_3689c2f0",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T09:18:18Z",
+      "side": 1,
+      "message": "ndb.Key(cls, cls.DEFAULT_ID, parent\u003dculprit.key)\n\notherwise deconstructing parent key and then ndb.Key() constructs it again",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 45
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8936e3d1_94cdd5df",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T09:18:18Z",
+      "side": 1,
+      "message": "this code is copy-pasted. can we extract L34 to a reusable func?\nthen I don\u0027t think we need GetActionForCulprit because it is trivial to write CulpritAction.KeyFor(culprit).get()",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 66
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc8aefd2_0a6c5e8e",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -93,6 +222,29 @@
       "writtenOn": "2019-10-10T05:43:38Z",
       "side": 1,
       "message": "I feel this is to collect metrics? Where does Findit need this method?",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8133aa7f_c8512e3b",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T09:18:18Z",
+      "side": 1,
+      "message": "i believe \"window\" is a more standard name for this",
+      "range": {
+        "startLine": 50,
+        "startChar": 29,
+        "endLine": 50,
+        "endChar": 39
+      },
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
