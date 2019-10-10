@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "591a4821_39f30eea",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-10T23:26:35Z",
+      "side": 0,
+      "message": "FYI I needed to move these functions to sitewide.js to prevent a circular dependency. \n\nThis change made me realized that there\u0027s probably a general principle here where we want to keep reducer slices (ducks?) like project.js, issue.js, etc mainly focused on data that comes directly from the API and derived versions of that data, and other ducks like sitewide.js and ui.js can handle processing that data against user input or local user state like URL query params. \n\nIf we do that I think we should be able to avoid most circular dependencies. But there still might be cases when eg. project.js and issue.js might have computed data that are based on each other. If that becomes a problem maybe we can establish a more strict order data should flow in across reducers or come up with additional files to handle that sort of derived data. We\u0027ll see!",
+      "revId": "f9547c6b63ed97db1d229582d31ea374171b6b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

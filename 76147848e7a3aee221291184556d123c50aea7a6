@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc6f575_40ff6fb6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-10T23:26:35Z",
+      "side": 1,
+      "message": "FYI this refactoring is here because I ran into an issue with the loading element in the tests, and it was a bit difficult to trace because the old template code was hard to read.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 3
+      },
+      "revId": "76147848e7a3aee221291184556d123c50aea7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
