@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "70ccca19_4ea50b88",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T17:26:28Z",
+      "side": 1,
+      "message": "i thought number is enough is because the CL is bound to be on the same host and project as the original CL, but I don\u0027t mind GerritChange either",
+      "parentUuid": "f5f79bb6_05ee4d5b",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5519ed94_6cb84b99",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -201,6 +225,24 @@
       "side": 1,
       "message": "Since the intention is to use one AutoAction entity to track the end action on the culprit, I would expect this timestamp to be updated when the revert is committed. Otherwise we\u0027ll need multiple timestamps for each possible action.",
       "parentUuid": "04429120_c10fc322",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c8592e_4eaf718b",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T17:26:28Z",
+      "side": 1,
+      "message": "i think the answers to these questions depend on the use cases. How do we plan to use this property?",
+      "parentUuid": "49156269_8cc7a724",
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
