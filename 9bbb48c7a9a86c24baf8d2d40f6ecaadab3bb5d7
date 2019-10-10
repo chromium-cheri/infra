@@ -22,6 +22,30 @@
       "revId": "9bbb48c7a9a86c24baf8d2d40f6ecaadab3bb5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55aa0ca9_23cbf47f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-10T08:58:49Z",
+      "side": 1,
+      "message": "I\u0027m also currently auto-cc-ed on these reports. The number of **TBR** violations that get reported is ~1 / week.\nI can and so far was handling such load myself, though typically CL authors acted on the bug themselves.",
+      "parentUuid": "adc902ac_36f357f6",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 48
+      },
+      "revId": "9bbb48c7a9a86c24baf8d2d40f6ecaadab3bb5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
