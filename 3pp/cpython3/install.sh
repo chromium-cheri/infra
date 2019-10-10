@@ -137,11 +137,14 @@ export LDLAST
 #
 # We're going to use our bootstrap python interpreter to generate our static
 # module list.
-./configure --prefix "$PREFIX" --host="$CROSS_TRIPLE" \
+if ! ./configure --prefix "$PREFIX" --host="$CROSS_TRIPLE" \
   --disable-shared --without-system-ffi --enable-ipv6 \
   --enable-py-version-override="$PY_VERSION" \
   --with-openssl="$DEPS_PREFIX" --with-libs="-lrt -pthread" \
-  $EXTRA_CONFIGURE_ARGS
+  $EXTRA_CONFIGURE_ARGS ; then
+    cat configure.log
+    exit 1
+fi
 
 export LDFLAGS=
 export CPPFLAGS=
