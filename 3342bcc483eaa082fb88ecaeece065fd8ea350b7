@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ae42a96_c83ff3c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-10T00:10:56Z",
+      "side": 1,
+      "message": "multiple",
+      "revId": "3342bcc483eaa082fb88ecaeece065fd8ea350b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04098e7b_99fc2fcb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-10T00:10:56Z",
+      "side": 1,
+      "message": "Why did you drop the `i, r` ? It reads clearer to me. (or even better if r -\u003e req)",
+      "revId": "3342bcc483eaa082fb88ecaeece065fd8ea350b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
