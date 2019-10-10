@@ -552,6 +552,24 @@
     },
     {
       "key": {
+        "uuid": "9a9487e6_9e916a18",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-10T18:59:35Z",
+      "side": 1,
+      "message": "I assume the threshold would be project level?",
+      "parentUuid": "58b12d8b_1c66183e",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8133aa7f_c8512e3b",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
