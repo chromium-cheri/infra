@@ -423,6 +423,24 @@
     },
     {
       "key": {
+        "uuid": "97aa436d_2b26bd93",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T19:27:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2270dfe_20922bf5",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77071208_3689c2f0",
         "filename": "appengine/findit/findit_v2/model/culprit_action.py",
         "patchSetId": 1
@@ -564,6 +582,24 @@
       "side": 1,
       "message": "I assume the threshold would be project level?",
       "parentUuid": "58b12d8b_1c66183e",
+      "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e774c80_d81da39a",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T19:27:54Z",
+      "side": 1,
+      "message": "I thought so, and I was about to add the project field to this entity, but then I thought: The purpose of these limits is to protect against Findit\u0027s misbehavior, right? If so, misbehavior due to a bug may be global and not necessarily project-specific. What do you think about making these limits global?",
+      "parentUuid": "9a9487e6_9e916a18",
       "revId": "2aa19546da792e4dbecbf76713e48f404cc804ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

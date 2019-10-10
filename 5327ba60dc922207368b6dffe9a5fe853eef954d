@@ -22,6 +22,30 @@
       "revId": "5327ba60dc922207368b6dffe9a5fe853eef954d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958baf0b_3f8084b1",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-10T19:27:54Z",
+      "side": 1,
+      "message": "Sounds good. I think CreateKey will be more consistent with existing models. Done.",
+      "parentUuid": "a09d2ea4_105ec990",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "5327ba60dc922207368b6dffe9a5fe853eef954d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
