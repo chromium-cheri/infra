@@ -1,4 +1,13 @@
 /metrics_analyzer
 /out
 test/src/histograms.xml
+<<<<<<< HEAD
+<<<<<<< HEAD
 test/src/enums/enums_all.xml
+=======
+test/src/enums/enums_all.exml
+>>>>>>> Update Tricium analyzer for metrics to analyze fieldtrial_testing_config.json and warn if a config has more than 1 experiment
+=======
+test/src/enums/enums_all.xml
+test/src/configs/fieldtrial_testing_config.json
+>>>>>>> Fix based on comments

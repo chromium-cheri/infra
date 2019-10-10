@@ -99,7 +99,9 @@ func main() {
 		f := openFileOrDie(filePath)
 		defer closeFileOrDie(f)
 		if filepath.Ext(filePath) == ".xml" {
-			results.Comments = append(results.Comments, analyzeFile(bufio.NewScanner(f), filePath, tempDir, filesChanged, singleEnums)...)
+			results.Comments = append(results.Comments, analyzeXMLFile(bufio.NewScanner(f), filePath, tempDir, filesChanged, singleEnums)...)
+		} else if filepath.Ext(filePath) == ".json" {
+			results.Comments = append(results.Comments, analyzeConfigFile(f, filePath)...)
 		}
 	}
 

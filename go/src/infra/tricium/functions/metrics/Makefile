@@ -11,7 +11,7 @@ test: metrics-analyzer
 	./metrics_analyzer -input=test -output=out
 
 unit-test:
-	go test histograms_check_test.go metrics_analyzer.go histograms_check.go
+	go test histograms_check_test.go field_trial_check_test.go metrics_analyzer.go histograms_check.go field_trial_check.go
 
 clean:
 	rm -rf out metrics_analyzer
