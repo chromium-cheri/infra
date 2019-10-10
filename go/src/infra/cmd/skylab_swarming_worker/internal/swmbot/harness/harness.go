@@ -52,6 +52,10 @@ type Info struct {
 func (i *Info) Close() error {
 	var errs []error
 	for n := len(i.closers) - 1; n >= 0; n-- {
+		if i.closers[n] == nil {
+			log.Infof(fmt.Sprintf("unexpected nil closer at position %d in %v", n, i))
+			continue
+		}
 		if err := i.closers[n].Close(); err != nil {
 			errs = append(errs, err)
 		}
