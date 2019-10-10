@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9c3267c_907afdd6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:12:42Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be exported, same for above and below.\n\nThe members can be exported (so it can be serialized) without the struct itself being exported.",
+      "revId": "1ab6831b1d3823176329961545ffa64f4ed933c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8969fe31_e5051344",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:12:42Z",
+      "side": 1,
+      "message": "Did you intent to keep this?",
+      "revId": "1ab6831b1d3823176329961545ffa64f4ed933c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6e7fb3_310d9549",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-10T21:12:42Z",
+      "side": 1,
+      "message": "Same",
+      "revId": "1ab6831b1d3823176329961545ffa64f4ed933c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
