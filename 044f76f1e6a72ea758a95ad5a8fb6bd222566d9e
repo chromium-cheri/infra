@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04af5f6b_a4e8ffab",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-10T18:51:59Z",
+      "side": 1,
+      "message": "Nit: Was this space intentional?",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 5
+      },
+      "revId": "044f76f1e6a72ea758a95ad5a8fb6bd222566d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb533237_8974ca63",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/som-bug-queue-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-10T18:51:59Z",
+      "side": 1,
+      "message": "Nit: trailing whitespace",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "044f76f1e6a72ea758a95ad5a8fb6bd222566d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0612b6_4b78eb1e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/bugqueue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-10T18:51:59Z",
+      "side": 1,
+      "message": "Not high priority for sure but perhaps we could add a TODO somewhere or file an issue to allow defining this mapping in the main Sheriff-o-Matic tree config.",
+      "revId": "044f76f1e6a72ea758a95ad5a8fb6bd222566d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
