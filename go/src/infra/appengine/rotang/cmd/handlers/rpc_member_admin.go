@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/golang/protobuf/ptypes"
+	"go.chromium.org/luci/server/auth"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -11,6 +12,51 @@ import (
 
 	apb "infra/appengine/rotang/proto/rotangapi"
 )
+
+// AllMemberOwners sets all rotation members as owners.
+func (h *State) AllMemberOwners(ctx context.Context, req *apb.AllMemberOwnersRequest) (*apb.AllMemberOwnersResponse, error) {
+	if req.GetName() == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "rotation name is required")
+	}
+
+	cfg, err := h.configStore(ctx).RotaConfig(ctx, req.GetName())
+	if err != nil {
+		return nil, err
+	}
+
+	if len(cfg) != 1 {
+		return nil, status.Errorf(codes.Internal, "RotaConfig did not return 1 configuration, got: %d", len(cfg))
+	}
+
+	if !isOwner(ctx, cfg[0]) {
+		return nil, status.Errorf(codes.PermissionDenied, "not an owner of rotation: %q", req.GetName())
+	}
+
+	if len(cfg[0].Members) < 1 {
+		return nil, status.Errorf(codes.InvalidArgument, "rota: %q has no members", req.GetName())
+	}
+
+	usr := auth.CurrentUser(ctx)
+	if usr == nil || usr.Email == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "current user not set")
+	}
+
+	// Make sure the current owner is still in the list.
+	syncedOwners := []string{usr.Email}
+	for _, shiftMember := range cfg[0].Members {
+		if shiftMember.Email == usr.Email {
+			continue
+		}
+		syncedOwners = append(syncedOwners, shiftMember.Email)
+	}
+	cfg[0].Config.Owners = syncedOwners
+
+	if err := h.configStore(ctx).UpdateRotaConfig(ctx, cfg[0]); err != nil {
+		return nil, err
+	}
+
+	return &apb.AllMemberOwnersResponse{}, nil
+}
 
 // RotationMembers return information for all members of a rotation.
 func (h *State) RotationMembers(ctx context.Context, req *apb.RotationMembersRequest) (*apb.RotationMembersResponse, error) {
