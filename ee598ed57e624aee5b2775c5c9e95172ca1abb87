@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd8e69e0_e987f34b",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T17:35:50Z",
+      "side": 1,
+      "message": "\u003e Unused Culprit imported from findit_v2.model.gitiles_commit.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "fe5a80fc_08d83591",
+      "revId": "ee598ed57e624aee5b2775c5c9e95172ca1abb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d3824f_aa694a2b",
+        "filename": "appengine/findit/findit_v2/model/culprit_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-10T17:35:50Z",
+      "side": 1,
+      "message": "assert culprit",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "ee598ed57e624aee5b2775c5c9e95172ca1abb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
