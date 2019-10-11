@@ -61,6 +61,7 @@ CIPD_EMAIL=$(sed 's/@/_at_/' <<<"$LOGIN_EMAIL")
 
 # scan for platforms
 TARG_OS=Windows
+BASE_BUILDER='luci.infra-internal.try:infra-internal-presubmit'
 for arg in "$@"; do
   if [[ $arg == platform* ]]; then
     case $arg in
@@ -69,6 +70,7 @@ for arg in "$@"; do
         ;;
       *mac*)
         TARG_OS=Mac
+        BASE_BUILDER='luci.infra.try:infra-try-mac'
         ;;
       *windows*)
         TARG_OS=Windows
@@ -92,7 +94,7 @@ done
 
 set -x
 # pick a super-vanilla builder
-led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
+led get-builder -canary $BASE_BUILDER | \
   # Remove the first task slice; we don't want its named cache entry for the
   # builder, and swarming prevents us from triggering a task with two identical
   # task slices (which, if we remove the named cache, the two slices will be the

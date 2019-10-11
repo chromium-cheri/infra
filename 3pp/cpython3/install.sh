@@ -63,7 +63,7 @@ if [[ $_3PP_PLATFORM == mac* ]]; then
   SETUP_LOCAL_SKIP+=(_tkinter)
 
   # getaddrinfo cannot be used, xcode is not property setup?
-  EXTRA_CONFIGURE_ARGS="--disable-ipv6"
+  # EXTRA_CONFIGURE_ARGS="--disable-ipv6"
 else
   PYTHONEXE=python
 
@@ -137,11 +137,15 @@ export LDLAST
 #
 # We're going to use our bootstrap python interpreter to generate our static
 # module list.
-./configure --prefix "$PREFIX" --host="$CROSS_TRIPLE" \
+if ! ./configure --prefix "$PREFIX" --host="$CROSS_TRIPLE" \
   --disable-shared --without-system-ffi --enable-ipv6 \
   --enable-py-version-override="$PY_VERSION" \
   --with-openssl="$DEPS_PREFIX" --with-libs="-lrt -pthread" \
-  $EXTRA_CONFIGURE_ARGS
+  $EXTRA_CONFIGURE_ARGS; then
+    cat configure.log
+    exit 1
+fi
+
 
 export LDFLAGS=
 export CPPFLAGS=
