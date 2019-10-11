@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07d5faea_dd744a89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "nit:\n\n\"qscheduler: allow mod-account to modify account description\"\n\nhttps://chris.beams.io/posts/git-commit/",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88aecbc4_5f204965",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "remove extra space",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58df8de0_aa534146",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "I suggest dropping this struct; I don\u0027t think we need it yet, and the confusion below about string representation of unset-string makes me nerbvous. Just use a regular string flag, and only pass it to the RPC if if it non-empty. That\u0027s good enough. It won\u0027t allow you to null out an already set description on an account, but I don\u0027t think that\u0027s important enough to justify the extra complexity.",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b7d9a09_2932ce9c",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "remove extra space after \"flags.\"",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4a4c3e_9ef31f95",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "This is a bit weird; we\u0027re returning a valid string value to represent unset-ness.",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e3621d_96f0b199",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "save this for a followup CL, it\u0027s unrelated to modifying an account description.",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5714e459_ff1db46e",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "save for followup CL.",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba2ca0f_8a468f24",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "use regular string flag.\n\nSpelling error s/descrpiton/description",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3b11af_f1fd6b83",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-11T16:22:54Z",
+      "side": 1,
+      "message": "Why is this changing? I think the prior check is correct. This is the count of the number of non-flag args (ie leftover args). There are only two: pool and account name.",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
