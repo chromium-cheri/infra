@@ -168,7 +168,7 @@ describe('autolink', () => {
   describe('regular tracker component functions', () => {
     const {extractRefs, refRegs, replacer} =
       components.get('04-tracker-regular');
-    const str = 'bugs=123, monorail:234 or #345 and PROJ:#456';
+    const str = 'bugs=123, monorail:234 or #345 and PROJ:#456, Fixed: 78';
     const match = refRegs[0].exec(str);
     refRegs[0].lastIndex = 0;
 
@@ -179,7 +179,8 @@ describe('autolink', () => {
           [{projectName: 'foo-project', localId: '123'},
             {projectName: 'monorail', localId: '234'},
             {projectName: 'monorail', localId: '345'},
-            {projectName: 'PROJ', localId: '456'}]);
+            {projectName: 'PROJ', localId: '456'},
+            {projectName: 'foo-project', localId: '78'}]);
     });
 
     it('Replace tracker refs.', () => {
@@ -190,6 +191,7 @@ describe('autolink', () => {
         ],
         closedRefs: [
           {summary: 'ry', projectName: 'proj', localId: 456},
+          {summary: 'fixed it', projectName: 'chromium', localId: 78},
         ],
       };
       const actualTextRuns = replacer(match, components, 'chromium');
@@ -216,6 +218,13 @@ describe('autolink', () => {
               title: 'ry',
               content: 'PROJ:#456',
             },
+            {
+              tag: 'a',
+              href: '/p/chromium/issues/detail?id=78',
+              css: 'strike-through',
+              title: 'fixed it',
+              content: 'Fixed: 78',
+            },
           ]
       );
     });
@@ -227,6 +236,7 @@ describe('autolink', () => {
         ],
         closedRefs: [
           {projectName: 'LeMuR', localId: 123},
+          {projectName: 'LEmur', localId: 78},
         ],
       };
       const actualTextRuns = replacer(match, components, 'lEmUr');
@@ -253,6 +263,13 @@ describe('autolink', () => {
             {content: '#345'},
             {content: ' and '},
             {content: 'PROJ:#456'},
+            {
+              tag: 'a',
+              href: '/p/lEmUr/issues/detail?id=78',
+              css: 'strike-through',
+              title: '',
+              content: 'Fixed: 78',
+            },
           ],
       );
     });
