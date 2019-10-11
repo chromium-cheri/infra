@@ -104,6 +104,30 @@ func TestMain(t *testing.T) {
 				})
 			})
 
+			// Convey("GetMonorailProjectNameFromLabel label match", func() {
+			// 	tree := &model.Tree{
+			// 		Name:                       "oak",
+			// 		DisplayName:                "Oak",
+			// 		BugQueueLabel:              "sheriff-oak",
+			// 		DefaultMonorailProjectName: "oak-project",
+			// 	}
+			// 	So(datastore.Put(c, tree), ShouldBeNil)
+			// 	datastore.GetTestable(c).CatchupIndexes()
+			// 	So(GetMonorailProjectNameFromLabel(c, "sheriff-oak"), ShouldEqual, "oak-project")
+			// })
+
+			// Convey("GetMonorailProjectNameFromLabel label not match", func() {
+			// 	tree := &model.Tree{
+			// 		Name:                       "oak",
+			// 		DisplayName:                "Oak",
+			// 		BugQueueLabel:              "sheriff-oak-foo",
+			// 		DefaultMonorailProjectName: "oak-project",
+			// 	}
+			// 	So(datastore.Put(c, tree), ShouldBeNil)
+			// 	datastore.GetTestable(c).CatchupIndexes()
+			// 	So(GetMonorailProjectNameFromLabel(c, "sheriff-oak"), ShouldEqual, "chromium")
+			// })
+
 			Convey("/alerts", func() {
 				contents, _ := json.Marshal(&messages.Alert{
 					Key: "test",
