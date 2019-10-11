@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "22d0ae17_a05385c2",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-11T23:49:23Z",
+      "side": 1,
+      "message": "Yes, that format is supported.\n\nThe links used in https://ci.chromium.org/p/chromium/builders are actually in that format.",
+      "parentUuid": "c517d12e_31054602",
+      "revId": "a4c584114dc31ea6fd739fd5a4e4ff3c127e66c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9da1dbbd_1f96d0a9",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "060e6adb_9843ca2a",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-11T23:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da1dbbd_1f96d0a9",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 56
+      },
+      "revId": "a4c584114dc31ea6fd739fd5a4e4ff3c127e66c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32d64357_97995331",
         "filename": "appengine/findit/waterfall/buildbot.py",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "a4c584114dc31ea6fd739fd5a4e4ff3c127e66c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3f95d5_9ddd878e",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-11T23:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32d64357_97995331",
+      "revId": "a4c584114dc31ea6fd739fd5a4e4ff3c127e66c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
