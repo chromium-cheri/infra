@@ -410,6 +410,30 @@
       "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d8533c_deb4ff6a",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-11T17:53:10Z",
+      "side": 1,
+      "message": "I changed the directory name to testdata in an earlier diff. The order of my pipelined diffs are 1. diff to use diffs -\u003e 2. namespaces -\u003e 3. units\u003d\"microseconds\" -\u003e 4. single-element enums -\u003e 5. configs (this diff). I plan on landing them in order, and once the previous diff (enums) is landed, I\u0027ll rebase this diff with master. So eventually the test/ directory rename to testdata/ will be reflected here.",
+      "parentUuid": "38e6b248_2f72fe46",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
