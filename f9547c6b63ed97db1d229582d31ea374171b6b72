@@ -16,6 +16,29 @@
       "revId": "f9547c6b63ed97db1d229582d31ea374171b6b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caa1ce81_5f458feb",
+        "filename": "appengine/monorail/templates/tracker/web-components-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-11T00:38:05Z",
+      "side": 0,
+      "message": "I didn\u0027t catch why this needs to be removed initially?",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f9547c6b63ed97db1d229582d31ea374171b6b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
