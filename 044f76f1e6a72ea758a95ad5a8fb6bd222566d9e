@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58d09db8_c929a38d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-bug-queue/som-bug-queue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-11T22:41:59Z",
+      "side": 1,
+      "message": "yeah, this one was added by the linter when I ran eslint --fix, I think there was a rule about requiring a space after a comment \"//\" string.",
+      "parentUuid": "04af5f6b_a4e8ffab",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 5
+      },
+      "revId": "044f76f1e6a72ea758a95ad5a8fb6bd222566d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb533237_8974ca63",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/som-bug-queue-test.html",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a7a281ad_16fedcbc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/som-bug-queue-test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-11T22:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb533237_8974ca63",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "044f76f1e6a72ea758a95ad5a8fb6bd222566d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a0612b6_4b78eb1e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/bugqueue.go",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "044f76f1e6a72ea758a95ad5a8fb6bd222566d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152e11c5_15ced601",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/bugqueue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-11T22:41:59Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I took up your advice and made the changes in this cl :)",
+      "parentUuid": "2a0612b6_4b78eb1e",
+      "revId": "044f76f1e6a72ea758a95ad5a8fb6bd222566d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
