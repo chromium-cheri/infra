@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8a549c5d_4c8173ef",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T21:24:17Z",
+      "side": 1,
+      "message": "#203, we abandon it if it\u0027s not submitted successfully.",
+      "parentUuid": "249b020a_25c8e784",
+      "revId": "091205c0dc432b9f04d387e2b327652777429394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9478633e_416e88e8",
         "filename": "go/src/infra/cmd/skylab/internal/inventory/inventory.go",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "42ca7849_0fe51778",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T21:24:17Z",
+      "side": 1,
+      "message": "kk, as it\u0027s verified working in crosskylabadmin already, let\u0027s keep it.",
+      "parentUuid": "9478633e_416e88e8",
+      "revId": "091205c0dc432b9f04d387e2b327652777429394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8baec56f_e62179ce",
         "filename": "go/src/infra/cmd/skylab/internal/inventory/inventory.go",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2019-10-11T18:33:00Z",
       "side": 1,
       "message": "how are we marking the error as transient here?",
+      "revId": "091205c0dc432b9f04d387e2b327652777429394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd5e6a2_8731e0ad",
+        "filename": "go/src/infra/cmd/skylab/internal/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T21:24:17Z",
+      "side": 1,
+      "message": "huh, I misses the transient tag.",
+      "parentUuid": "8baec56f_e62179ce",
       "revId": "091205c0dc432b9f04d387e2b327652777429394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
