@@ -16,6 +16,24 @@
       "revId": "b635c709ac8d0f09c75306303a1a834f7b5f528c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "188af7e7_70726338",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T05:42:00Z",
+      "side": 1,
+      "message": "Yes, I agree. In general I think it\u0027s better to just include data like this in long-form in tests. That way it\u0027s obvious what the expected output actually is. Also, when you include non-trivial logic in your tests you can risk getting too clever and having bugs in them.",
+      "parentUuid": "b02df345_38038cba",
+      "revId": "b635c709ac8d0f09c75306303a1a834f7b5f528c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
