@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b730caec_81153056",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T04:31:58Z",
+      "side": 1,
+      "message": "I see. I guess it\u0027s probably a bad experience if an owner can accidentally remove themself as an owner by calling this method and then not be able to re-add themself as they\u0027re no longer an owner.\n\nCan you add a brief comment explaining why we want to keep the caller in but clear all other existing owners? Doesn\u0027t need to be too in-depth.",
+      "parentUuid": "0679222a_9ba457c8",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "305625a0_6178126f",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
         "patchSetId": 1
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Added another owner to the success test , is that what you\u0027re after?",
       "parentUuid": "305625a0_6178126f",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cfe0ea68_aa3010f4",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T04:31:58Z",
+      "side": 1,
+      "message": "Yep, that\u0027s what I was thinking of. Just so we have a test where an existing owner gets removed by this method.",
+      "parentUuid": "1d3f95db_d04a43ba",
       "range": {
         "startLine": 22,
         "startChar": 1,
