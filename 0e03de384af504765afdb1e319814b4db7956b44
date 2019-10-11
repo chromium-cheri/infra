@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "85b7293d_c7216208",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-11T05:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b730caec_81153056",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "305625a0_6178126f",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
         "patchSetId": 1
