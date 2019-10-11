@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6095699f_03706a74",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T00:07:22Z",
+      "side": 1,
+      "message": "Nit: You use \"cfg[0]\" a bunch of times below, probably worth pulling out into a variable just after checking the length.",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af98b40b_790f5d8a",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T00:07:22Z",
+      "side": 1,
+      "message": "Does this need to be an error condition? If I say \"make all the members owners\" and there are no members then the command should just be a trivial no-op, right?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ced2f57_84c42c6f",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T00:07:22Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t quite get why we do this. The two behaviours I\u0027d expect regarding existing owners would be either:\n\n* Keep all existing owners, in addition to the new owners from the member list.\n* Clear all existing owners, and make the members and owners lists identical.\n\nBut this is instead doing:\n\n* Clear all existing owners, except for the user that initiated the RPC.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305625a0_6178126f",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T00:07:22Z",
+      "side": 1,
+      "message": "Maybe add another test where there\u0027s an owner that isn\u0027t the user making the request.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d840ebd5_bc4596b4",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-10-11T00:07:22Z",
+      "side": 1,
+      "message": "I\u0027d suggest naming this \"MakeAllMembersOwners\" instead. I think for mutating RPCs it\u0027s generally clearer if there\u0027s an obvious verb indicating what it\u0027s changing.",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 20
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
