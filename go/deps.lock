@@ -442,7 +442,7 @@ imports:
   subpackages:
   - errgroup
 - name: golang.org/x/sys
-  version: b397fe3ad8ed895c98fa54584f61835a88e65ff5
+  version: b09406accb4736d857a32bf9444cd7edae2ffa79
   repo: https://go.googlesource.com/sys.git
   subpackages:
   - unix
