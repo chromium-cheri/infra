@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c517d12e_31054602",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-11T22:19:50Z",
+      "side": 1,
+      "message": "There\u0027s also the https://ci.chromium.org/p/\u003cproject\u003e/builders/\u003cbucket\u003e/\u003cbuilder\u003e/\u003cbuild number\u003e format, is that allowed anywhere?",
+      "revId": "a4c584114dc31ea6fd739fd5a4e4ff3c127e66c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da1dbbd_1f96d0a9",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-11T22:19:50Z",
+      "side": 1,
+      "message": "This will break if the mastername property is missing, right? Is that acceptable?",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 56
+      },
+      "revId": "a4c584114dc31ea6fd739fd5a4e4ff3c127e66c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d64357_97995331",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-11T22:19:50Z",
+      "side": 1,
+      "message": "GetBuildId may return None, the formatting operation below does not handle it.",
+      "revId": "a4c584114dc31ea6fd739fd5a4e4ff3c127e66c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
