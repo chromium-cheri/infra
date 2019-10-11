@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a18093f4_eb73c70e",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Do you think we should have some escape string, say \"-\" for removing the description field?",
+      "range": {
+        "startLine": 38,
+        "startChar": 56,
+        "endLine": 38,
+        "endChar": 92
+      },
+      "revId": "5ddb583b29327ab3b511fc6727f2f322a36d465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

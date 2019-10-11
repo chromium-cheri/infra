@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ac06f887_224f6327",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Many thanks for the link. I saved it in my bookmark bar.",
+      "parentUuid": "07d5faea_dd744a89",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88aecbc4_5f204965",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
         "patchSetId": 11
@@ -33,6 +51,24 @@
       "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c992c32_11a4d8ac",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88aecbc4_5f204965",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e2b95155_9d19698f",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Ack. Just use a string, but from cmd line, we could not remove the description field once attached. \nRestored this file.",
+      "parentUuid": "58df8de0_aa534146",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b7d9a09_2932ce9c",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da4b9c1_46476ae2",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b7d9a09_2932ce9c",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "080e2cb0_86bbb71e",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4a4c3e_9ef31f95",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58e3621d_96f0b199",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
         "patchSetId": 11
@@ -101,6 +191,24 @@
       "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d92057_14fe4cf6",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Move this to next CL.",
+      "parentUuid": "58e3621d_96f0b199",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "385c4ff0_ce5b805f",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5714e459_ff1db46e",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba2ca0f_8a468f24",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 11
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "e0b31456_72bf83e1",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba2ca0f_8a468f24",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a3b11af_f1fd6b83",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 11
@@ -152,6 +296,24 @@
       "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d0b92b_70f5718b",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-10-11T19:19:46Z",
+      "side": 1,
+      "message": "My bad. I was thinking it is the number of flags.",
+      "parentUuid": "5a3b11af_f1fd6b83",
+      "revId": "efc1a39039d54194a84cdd7ec76d9fae8ef83afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
