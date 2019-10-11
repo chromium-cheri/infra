@@ -81,6 +81,30 @@
       "revId": "6e722e8a98666f5918ce62978da560b1eddd90a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f2a9f53_a2610ac6",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-11T21:42:01Z",
+      "side": 1,
+      "message": "Did you forget to upload?",
+      "parentUuid": "6e86490c_96d56de5",
+      "range": {
+        "startLine": 3,
+        "startChar": 59,
+        "endLine": 3,
+        "endChar": 60
+      },
+      "revId": "6e722e8a98666f5918ce62978da560b1eddd90a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
