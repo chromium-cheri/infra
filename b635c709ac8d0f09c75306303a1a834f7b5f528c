@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b02df345_38038cba",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-11T05:22:21Z",
+      "side": 1,
+      "message": "I can extract the selection out, but I feel it is more readable to leave the whole query here. And we can just copy the whole query to BQ to run if we want",
+      "revId": "b635c709ac8d0f09c75306303a1a834f7b5f528c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
