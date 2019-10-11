@@ -335,6 +335,10 @@
 
     test('click file bugs with defaults', (done) => {
       flush(() => {
+        element.tree = {
+          name: 'Foo',
+          default_monorail_project_name: 'foo'
+        };
         element._fileBugModel = [{ title: 'bug summary' }];
         element._fileBugCallBack = null;
         element._fileBugClicked();
