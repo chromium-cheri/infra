@@ -295,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "34cd7043_5941c526",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-11T01:09:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "726a8a5b_1c56e20e",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 87
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e79e65b0_dc67b2e5",
         "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
         "patchSetId": 1
@@ -339,6 +363,30 @@
       "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "680e094b_86dc4e50",
+        "filename": "go/src/infra/tricium/functions/metrics/config_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-11T01:09:10Z",
+      "side": 1,
+      "message": "That makes sense – thanks for explaining that! :)",
+      "parentUuid": "862084f7_7c63e9c8",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 51
+      },
+      "revId": "004add20e9c3f1537741d1126f2e66d20c0e75ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

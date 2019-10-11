@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d349ef3b_3fbdf506",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-11T01:09:10Z",
+      "side": 1,
+      "message": "Please update/resolve these conflicts",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "37b6dbfe916a1ec0b2318c2d82f4e8ca9dc22267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f642e0dd_ca6c19c5",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-11T01:09:10Z",
+      "side": 1,
+      "message": "nit: For consistency with the type name, let\u0027s write \"field trial configs\" here (ditto on the line below)",
+      "range": {
+        "startLine": 42,
+        "startChar": 46,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "37b6dbfe916a1ec0b2318c2d82f4e8ca9dc22267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1301e7d_3553a024",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-11T01:09:10Z",
+      "side": 1,
+      "message": "nit: Rather than configurations, let\u0027s describe this as \"experiments\"",
+      "range": {
+        "startLine": 43,
+        "startChar": 50,
+        "endLine": 43,
+        "endChar": 64
+      },
+      "revId": "37b6dbfe916a1ec0b2318c2d82f4e8ca9dc22267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b7f4d1_e25b47b0",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-11T01:09:10Z",
+      "side": 1,
+      "message": "nit: Let\u0027s name this something more like `analyzeFieldTrialTestingConfig`",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "37b6dbfe916a1ec0b2318c2d82f4e8ca9dc22267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736015cb_538e1412",
+        "filename": "go/src/infra/tricium/functions/metrics/test/tricium/data/files.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-11T01:09:10Z",
+      "side": 1,
+      "message": "nit: I think all of the test files are meant to be moved into the testdata/ directory, right?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 48
+      },
+      "revId": "37b6dbfe916a1ec0b2318c2d82f4e8ca9dc22267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
