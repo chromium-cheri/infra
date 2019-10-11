@@ -399,7 +399,7 @@ func checkNonTeamOwner(path string, histogram Histogram, metadata *Metadata) *tr
 
 func createOwnerComment(message string, path string, metadata *Metadata) *tricium.Data_Comment {
 	return &tricium.Data_Comment{
-		Category:  fmt.Sprintf("%s/%s", category, "Owners"),
+		Category:  category + "/Owners",
 		Message:   message,
 		Path:      path,
 		StartLine: int32(metadata.OwnerLineNum),
