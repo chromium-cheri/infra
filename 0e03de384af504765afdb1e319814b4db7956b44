@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c164d580_62f88fb3",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-11T04:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6095699f_03706a74",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af98b40b_790f5d8a",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e5835036_7dff587f",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-11T04:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af98b40b_790f5d8a",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ced2f57_84c42c6f",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-10-11T00:07:22Z",
       "side": 1,
       "message": "Hmm, I don\u0027t quite get why we do this. The two behaviours I\u0027d expect regarding existing owners would be either:\n\n* Keep all existing owners, in addition to the new owners from the member list.\n* Clear all existing owners, and make the members and owners lists identical.\n\nBut this is instead doing:\n\n* Clear all existing owners, except for the user that initiated the RPC.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0679222a_9ba457c8",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-11T04:16:24Z",
+      "side": 1,
+      "message": "Yep it\u0027a a bit awkward. \n\nIt\u0027s fairly common for the owner of a rotation to not be a member of the rotation.\nJust adding the members to the owners would not be great when users are removed. \nReasoning here was the non member owner would probably be the one calling this pRPC endpoint so might make sense keeping the caller in the list.",
+      "parentUuid": "7ced2f57_84c42c6f",
       "range": {
         "startLine": 44,
         "startChar": 1,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1d3f95db_d04a43ba",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-11T04:16:24Z",
+      "side": 1,
+      "message": "Added another owner to the success test , is that what you\u0027re after?",
+      "parentUuid": "305625a0_6178126f",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 6
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d840ebd5_bc4596b4",
         "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "0e03de384af504765afdb1e319814b4db7956b44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9073175a_ece8d319",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-11T04:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d840ebd5_bc4596b4",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 20
+      },
+      "revId": "0e03de384af504765afdb1e319814b4db7956b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
