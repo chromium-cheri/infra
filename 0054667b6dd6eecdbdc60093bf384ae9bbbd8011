@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a87d329_1c65ad99",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T03:33:33Z",
+      "side": 1,
+      "message": "stable_version.go?",
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa73327_b8ba2f10",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T03:33:33Z",
+      "side": 1,
+      "message": "I think the thing here is too detailed. I hardly imagine someone will individually pass in a negative \"branchbuild\" instead of a full string. A full string can be checked by regular expression.\n\ne.g. for Cros image, usually a version\u0027s format is like: %(board)s-%(build_type)s/R%(milestone)s-%(manifest)s\n\nThese check can be replaced by a regular expression check of R[0.9]*-[0-9]*\\.[0-9]*\\.[0-9]*. No need to check each subcomponent.\n\nIf in any case (I haven\u0027t found any) you want it to be stored in detail, define it in proto and save it there.",
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9beffbcf_d7e8dcd2",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T03:33:33Z",
+      "side": 1,
+      "message": "where does RWFimware name come from? is it faft?",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291ffac7_62e9454a",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T03:33:33Z",
+      "side": 1,
+      "message": "Could you list an example of valid cros version here? same for firmwareversion and faft version.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e45d9755_a648c6ef",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T03:33:33Z",
+      "side": 1,
+      "message": "replace it with a regexp check.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc254494_1cf2a0fc",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T03:33:33Z",
+      "side": 1,
+      "message": "replace with a regexp check.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974738d1_aca8274f",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-11T03:33:33Z",
+      "side": 1,
+      "message": "replace with a regexp check.",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 11
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
