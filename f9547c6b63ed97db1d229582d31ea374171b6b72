@@ -39,6 +39,30 @@
       "revId": "f9547c6b63ed97db1d229582d31ea374171b6b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fb2fe1_42527220",
+        "filename": "appengine/monorail/templates/tracker/web-components-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-11T23:40:45Z",
+      "side": 0,
+      "message": "This is for consistency with the title that SPA generates - they didn\u0027t match before which meant that in some cases the \"Issue\" word would appear to briefly flash in then out.",
+      "parentUuid": "caa1ce81_5f458feb",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f9547c6b63ed97db1d229582d31ea374171b6b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
