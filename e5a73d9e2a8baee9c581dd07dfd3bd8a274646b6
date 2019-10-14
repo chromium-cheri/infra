@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ae790d2_56b76cd7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-14T21:41:10Z",
+      "side": 1,
+      "message": "(similarly, I don\u0027t think this code has landed yet?)",
+      "revId": "e5a73d9e2a8baee9c581dd07dfd3bd8a274646b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0962b3bf_e0289273",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-14T21:41:10Z",
+      "side": 1,
+      "message": "nit: Let\u0027s move this variable definition just above line 96, where it\u0027s first used.",
+      "revId": "e5a73d9e2a8baee9c581dd07dfd3bd8a274646b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71342955_45b9854c",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-14T21:41:10Z",
+      "side": 1,
+      "message": "Hang on, I\u0027m confused – I think this code hasn\u0027t landed yet, and is still being reviewed in https://chromium-review.googlesource.com/c/infra/infra/+/1844349, right? Let\u0027s make sure that this CL is in fact branched from master.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "e5a73d9e2a8baee9c581dd07dfd3bd8a274646b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
