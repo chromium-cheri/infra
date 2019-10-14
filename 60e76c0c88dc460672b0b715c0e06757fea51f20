@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dda0b14_6cbede98",
+        "filename": "go/src/infra/tricium/functions/metrics/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-14T23:13:43Z",
+      "side": 1,
+      "message": "nit: Looks like a spurious diff, let\u0027s revert this blank line",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "60e76c0c88dc460672b0b715c0e06757fea51f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
