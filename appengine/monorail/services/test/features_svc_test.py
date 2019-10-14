@@ -952,6 +952,10 @@ Delete.assert_called_once_with(
     self.features_service.hotlist2user_tbl.Delete = mock.Mock()
     self.features_service.hotlist2issue_tbl.Delete = mock.Mock()
     self.features_service.hotlist_tbl.Delete = mock.Mock()
+    def getHotlistsEffect(_cnxn, _hotlist_ids):
+      return {678: features_pb2.Hotlist(), 679: features_pb2.Hotlist()}
+    self.features_service.GetHoltists = mock.Mock(side_effect=getHotlistsEffect)
+
 
     hotlist_ids = [678, 679]
     self.features_service.ExpungeHotlists(
@@ -1019,9 +1023,15 @@ Delete.assert_called_once_with(
     user_service.hotlistvisithistory_tbl.Delete = mock.Mock()
 
     # Called to expunge hotlists
+    self.features_service.GetHotlists = mock.Mock(
+        return_value=hotlists_by_id)
     self.features_service.hotlist2issue_tbl.Delete = mock.Mock()
     self.features_service.hotlist_tbl.Delete = mock.Mock()
     hotliststar_tbl.Delete = mock.Mock()
+    project_id_rows = [(789,), (788,)]
+    self.features_service.GetProjectIDsFromHotlist = mock.Mock(
+        return_value=project_id_rows)
+    self.config_service.InvalidateMemcacheForEntireProject = mock.Mock()
 
     self.features_service.ExpungeUsersInHotlists(
         self.cnxn, user_ids, star_service, user_service, chart_service)
@@ -1045,6 +1055,9 @@ Delete.assert_called_once_with(
         self.cnxn, commit=False, limit=None, hotlist_id=delete_hotlists[0])
     self.features_service.hotlist_tbl.Delete.assert_called_once_with(
         self.cnxn, id=delete_hotlists, commit=False)
+    self.config_service.InvalidateMemcacheForEntireProject.assert_has_calls(
+        [mock.call(project_id_rows[0][0]),
+         mock.call(project_id_rows[1][0])])
 
 
   def testGetProjectIDsFromHotlist(self):
