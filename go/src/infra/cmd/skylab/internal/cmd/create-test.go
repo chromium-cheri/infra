@@ -169,6 +169,7 @@ func (c *createTestRun) innerRunSwarming(a subcommands.Application, args []strin
 		Timeout:                 time.Duration(c.timeoutMins) * time.Minute,
 		Priority:                int64(c.priority),
 		ParentTaskID:            c.parentTaskID,
+		PubsubTopic:             c.statusTopic,
 	}
 	req, err := ra.SwarmingNewTaskRequest()
 

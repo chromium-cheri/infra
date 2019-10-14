@@ -167,7 +167,7 @@ func (c *createSuiteRun) innerRunSwarming(ctx context.Context, a subcommands.App
 		taskName = c.image + "-" + suiteName
 	}
 	tags := append(c.buildTags(suiteName), "luci_project:"+e.LUCIProject)
-	taskID, err := createSuiteTask(ctx, client, taskName, c.priority, slices, tags)
+	taskID, err := createSuiteTask(ctx, client, taskName, c.priority, c.statusTopic, slices, tags)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -238,12 +238,13 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 	return cmd
 }
 
-func createSuiteTask(ctx context.Context, t *swarming.Client, taskName string, priority int, slices []*swarming_api.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
+func createSuiteTask(ctx context.Context, t *swarming.Client, taskName string, priority int, pubsubTopic string, slices []*swarming_api.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
 	req := &swarming_api.SwarmingRpcsNewTaskRequest{
-		Name:       taskName,
-		Tags:       tags,
-		TaskSlices: slices,
-		Priority:   int64(priority),
+		Name:        taskName,
+		Tags:        tags,
+		TaskSlices:  slices,
+		Priority:    int64(priority),
+		PubsubTopic: pubsubTopic,
 	}
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
