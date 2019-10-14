@@ -69,6 +69,8 @@ top-level histogram namespaces. For histogram names, the namespace
 is defined as everything preceding the first dot '.' in the name.`
 	singleElementEnumWarning = `[WARNING]: Single-element histograms, on their own, should mention a 
 comparison point histogram in their summary.`
+	changeMilestoneExpiry = ` For expiry dates this far into the future, it is recommended that you use a date
+rather than a milestone, as the date will be easier to reason about.`
 )
 
 var (
@@ -130,6 +132,15 @@ const (
 	ADDED changeMode = iota
 	// REMOVED means a line was removed from a file
 	REMOVED
+)
+
+type expiryDateType int
+
+const (
+	// REGULAR means the expiry date is formatted as YYYY-MM-DD
+	REGULAR expiryDateType = iota
+	// MILESTONE means the expiry date is in milestone format (M*)
+	MILESTONE
 )
 
 func analyzeXMLFile(scanner *bufio.Scanner, inputPath string, tempDir string, filesChanged *diffsPerFile, singleEnums stringset.Set) []*tricium.Data_Comment {
@@ -319,7 +330,7 @@ func checkExpiry(path string, hist histogram, meta *metadata) []*tricium.Data_Co
 			if err != nil {
 				log.Fatalf("Failed to parse expiry date: %v", err)
 			}
-			processExpiryDateDiff(inputDate, &commentMessage, &logMessage)
+			processExpiryDateDiff(inputDate, REGULAR, &commentMessage, &logMessage)
 		} else if milestoneMatch {
 			milestone, err := strconv.Atoi(expiry[1:])
 			if err != nil {
@@ -330,7 +341,7 @@ func checkExpiry(path string, hist histogram, meta *metadata) []*tricium.Data_Co
 				commentMessage = milestoneFailure
 				logMessage = fmt.Sprintf("[WARNING] Milestone Fetch Failure: %v", err)
 			} else {
-				processExpiryDateDiff(milestoneDate, &commentMessage, &logMessage)
+				processExpiryDateDiff(milestoneDate, MILESTONE, &commentMessage, &logMessage)
 			}
 		} else {
 			commentMessage = badExpiryError
@@ -348,7 +359,7 @@ func checkExpiry(path string, hist histogram, meta *metadata) []*tricium.Data_Co
 	return expiryComments
 }
 
-func processExpiryDateDiff(inputDate time.Time, commentMessage *string, logMessage *string) {
+func processExpiryDateDiff(inputDate time.Time, dateType expiryDateType, commentMessage *string, logMessage *string) {
 	dateDiff := int(inputDate.Sub(now()).Hours()/24) + 1
 	if dateDiff <= 0 {
 		*commentMessage = pastExpiryWarning
@@ -357,8 +368,11 @@ func processExpiryDateDiff(inputDate time.Time, commentMessage *string, logMessa
 		*commentMessage = farExpiryWarning
 		*logMessage = "[WARNING]: Expiry past one year"
 	} else {
-		*commentMessage = fmt.Sprintf("[INFO]: Expiry date is in %d days", dateDiff)
+		*commentMessage = fmt.Sprintf("[INFO]: Expiry date is in %d days.", dateDiff)
 		*logMessage = *commentMessage
+	}
+	if dateDiff > 180 && dateType == MILESTONE {
+		*commentMessage += changeMilestoneExpiry
 	}
 }
 
