@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7f78769_5ba4b111",
+        "filename": "go/src/infra/appengine/cros-inventory/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-14T23:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6006c917_446cdfad",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "1581e867fe155f29cd5cf210892b9390b8d9f2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87076536_ab57f8bc",
         "filename": "go/src/infra/appengine/cros-inventory/api/service.proto",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-22T21:37:50Z",
       "side": 1,
       "message": "why is this plural when it takes a scalar",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "1581e867fe155f29cd5cf210892b9390b8d9f2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0729680d_79f77b25",
+        "filename": "go/src/infra/appengine/cros-inventory/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-14T23:36:06Z",
+      "side": 1,
+      "message": "should be plural, changes the input.",
+      "parentUuid": "87076536_ab57f8bc",
       "range": {
         "startLine": 48,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a688384a_8cbd427e",
+        "filename": "go/src/infra/appengine/cros-inventory/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-14T23:36:06Z",
+      "side": 1,
+      "message": "Ack. Done",
+      "parentUuid": "dfed2c2b_979513ca",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "1581e867fe155f29cd5cf210892b9390b8d9f2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae9adbc_51061bd9",
         "filename": "go/src/infra/appengine/cros-inventory/api/service.proto",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "47084f6c_d6477286",
+        "filename": "go/src/infra/appengine/cros-inventory/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-14T23:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae9adbc_51061bd9",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "1581e867fe155f29cd5cf210892b9390b8d9f2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81fae721_2e6d89fc",
         "filename": "go/src/infra/appengine/cros-inventory/app/appengine/devcfg/services/dev/config-template.cfg",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2019-08-22T21:37:50Z",
       "side": 1,
       "message": "is this correct?",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "1581e867fe155f29cd5cf210892b9390b8d9f2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b92b564_4d54797c",
+        "filename": "go/src/infra/appengine/cros-inventory/app/appengine/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-14T23:36:06Z",
+      "side": 1,
+      "message": "thought to read staging instance for testing in dev. But as staging instance doesn\u0027t contain enough DUTs, it may be hard to test. Change it to prod instance.",
+      "parentUuid": "81fae721_2e6d89fc",
       "range": {
         "startLine": 11,
         "startChar": 16,
