@@ -72,6 +72,8 @@ https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/R
 For most new histograms, it's appropriate to re-use one of the existing 
 top-level histogram namespaces. For histogram names, the namespace 
 is defined as everything preceding the first dot '.' in the name.`
+	singleElementEnumWarning = `[WARNING]: Single-element histograms, on their own, should mention a 
+comparison point histogram in their summary.`
 )
 
 var (
@@ -115,6 +117,22 @@ type Metadata struct {
 	HistogramBytes        []byte
 }
 
+// Enum contains all the data about a particular enum
+type Enum struct {
+	Name     string `xml:"name,attr"`
+	Elements []struct {
+		Value string `xml:"value,attr"`
+		Label string `xml:"label,attr"`
+	} `xml:"int"`
+}
+
+// EnumFile contains all the data in an enums file
+type EnumFile struct {
+	Enums struct {
+		EnumList []Enum `xml:"enum"`
+	} `xml:"enums"`
+}
+
 // Milestone contains the date of a particular milestone
 type Milestone struct {
 	Milestone int    `json:"mstone"`
@@ -156,11 +174,17 @@ func main() {
 
 	results := &tricium.Data_Results{}
 
-	// Only add .xml files to filePaths.
+	// Only add .xml files to filePaths
 	var filePaths []string
+	var singleEnums stringset.Set
 	for _, file := range input.Files {
-		if !file.IsBinary && filepath.Ext(file.Path) == ".xml" {
-			filePaths = append(filePaths, filepath.Join(*inputDir, file.Path))
+		if !file.IsBinary {
+			fullPath := filepath.Join(*inputDir, file.Path)
+			if filepath.Base(file.Path) == "enums.xml" {
+				singleEnums = getSingleElementEnums(fullPath)
+			} else if filepath.Ext(file.Path) == ".xml" {
+				filePaths = append(filePaths, fullPath)
+			}
 		}
 	}
 
@@ -187,11 +211,11 @@ func main() {
 	}()
 	log.Printf("Created temporary directory %q.", tempDir)
 
-	// Original files will be put into tempDir.
+	// Original files will be put into tempDir
 	getOriginalFiles(filePaths, tempDir, filepath.Join(*inputDir, input.Patch))
 
 	for _, filePath := range filePaths {
-		results.Comments = append(results.Comments, analyzeFile(filePath, tempDir, filesChanged)...)
+		results.Comments = append(results.Comments, analyzeFile(filePath, tempDir, filesChanged, singleEnums)...)
 	}
 
 	// Write Tricium RESULTS data.
@@ -274,26 +298,46 @@ func copyFile(sourceFile string, destFile string) {
 	}
 }
 
-func analyzeFile(inputPath string, tempDir string, filesChanged *diffsPerFile) []*tricium.Data_Comment {
+func getSingleElementEnums(inputPath string) stringset.Set {
+	singleEnums := make(stringset.Set)
+	f := openFileOrDie(inputPath)
+	defer closeFileOrDie(f)
+	enumBytes, err := ioutil.ReadAll(f)
+	if err != nil {
+		log.Fatalf("Failed to read enums into buffer")
+	}
+	var enumFile EnumFile
+	if err := xml.Unmarshal(enumBytes, &enumFile); err != nil {
+		log.Fatalf("Failed to unmarshal enums")
+	}
+	for _, enum := range enumFile.Enums.EnumList {
+		if len(enum.Elements) == 1 {
+			singleEnums.Add(enum.Name)
+		}
+	}
+	return singleEnums
+}
+
+func analyzeFile(inputPath string, tempDir string, filesChanged *diffsPerFile, singleEnums stringset.Set) []*tricium.Data_Comment {
 	log.Printf("ANALYZING File: %s", inputPath)
 	var allComments []*tricium.Data_Comment
 	f := openFileOrDie(inputPath)
 	defer closeFileOrDie(f)
 	// Analyze added lines in file (if any)
-	comments, addedHistograms, newNamespaces, namespaceLineNums := analyzeChangedLines(bufio.NewScanner(f), inputPath, filesChanged.addedLines[inputPath], ADDED)
+	comments, addedHistograms, newNamespaces, namespaceLineNums := analyzeChangedLines(bufio.NewScanner(f), inputPath, filesChanged.addedLines[inputPath], singleEnums, ADDED)
 	allComments = append(allComments, comments...)
 	// Analyze removed lines in file (if any)
 	tempPath := filepath.Join(tempDir, inputPath)
 	oldFile := openFileOrDie(tempPath)
 	defer closeFileOrDie(oldFile)
-	_, removedHistograms, oldNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[inputPath], REMOVED)
+	_, removedHistograms, oldNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[inputPath], singleEnums, REMOVED)
 	// Identify any removed histograms
 	allComments = append(allComments, findRemovedHistograms(inputPath, addedHistograms, removedHistograms)...)
 	allComments = append(allComments, findAddedNamespaces(inputPath, newNamespaces, oldNamespaces, namespaceLineNums)...)
 	return allComments
 }
 
-func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int, mode changeMode) ([]*tricium.Data_Comment, stringset.Set, stringset.Set, map[string]int) {
+func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int, singleEnums stringset.Set, mode changeMode) ([]*tricium.Data_Comment, stringset.Set, stringset.Set, map[string]int) {
 	var comments []*tricium.Data_Comment
 	// metadata is a struct that holds line numbers of different tags in histogram.
 	var metadata *Metadata
@@ -333,7 +377,7 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 				changedHistograms.Add(histogram.Name)
 				// Only check new (added) histograms are correct
 				if mode == ADDED {
-					comments = append(comments, checkHistogram(path, currHistogram, metadata)...)
+					comments = append(comments, checkHistogram(path, currHistogram, metadata, singleEnums)...)
 				}
 			}
 			currHistogram = nil
@@ -352,7 +396,7 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 	return comments, changedHistograms, namespaces, namespaceLineNums
 }
 
-func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*tricium.Data_Comment {
+func checkHistogram(path string, histBytes []byte, metadata *Metadata, singleEnums stringset.Set) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
 	histogram := bytesToHistogram(histBytes, metadata)
 	if comment := checkNumOwners(path, histogram, metadata); comment != nil {
@@ -365,6 +409,9 @@ func checkHistogram(path string, histBytes []byte, metadata *Metadata) []*triciu
 		comments = append(comments, comment)
 	}
 	if comment := checkObsolete(path, histogram, metadata); comment != nil {
+		comments = append(comments, comment)
+	}
+	if comment := checkEnums(path, histogram, metadata, singleEnums); comment != nil {
 		comments = append(comments, comment)
 	}
 	comments = append(comments, checkExpiry(path, histogram, metadata)...)
@@ -542,6 +589,19 @@ func createExpiryComment(message string, path string, metadata *Metadata) *trici
 		Path:      path,
 		StartLine: int32(metadata.HistogramLineNum),
 	}
+}
+
+func checkEnums(path string, histogram Histogram, metadata *Metadata, singleEnums stringset.Set) *tricium.Data_Comment {
+	if singleEnums.Has(histogram.Enum) && !strings.Contains(histogram.Summary, "baseline") {
+		log.Printf("ADDING Comment for %s at line %d: %s", histogram.Name, metadata.HistogramLineNum, "Single Element Enum No Baselin")
+		return &tricium.Data_Comment{
+			Category:  fmt.Sprintf("%s/%s", category, "Enums"),
+			Message:   singleElementEnumWarning,
+			Path:      path,
+			StartLine: int32(metadata.HistogramLineNum),
+		}
+	}
+	return nil
 }
 
 func findRemovedHistograms(path string, addedHistograms stringset.Set, removedHistograms stringset.Set) []*tricium.Data_Comment {
