@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "82b110db_648bdf62",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-14T23:09:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0962b3bf_e0289273",
+      "revId": "e5a73d9e2a8baee9c581dd07dfd3bd8a274646b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71342955_45b9854c",
         "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
         "patchSetId": 3
