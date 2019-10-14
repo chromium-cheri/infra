@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3ac5df8_39aef99d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-10-14T21:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "887961c8_ef7652ba",
+      "range": {
+        "startLine": 62,
+        "startChar": 76,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "e487ad423968e81f9f17d354966ab519b69795f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63f53b6a_0c2e7a6b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8c409bf9_51eaeccf",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-10-14T21:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63f53b6a_0c2e7a6b",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "e487ad423968e81f9f17d354966ab519b69795f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18c4871a_dcc4028b",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "e487ad423968e81f9f17d354966ab519b69795f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad669320_33ac0f69",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-10-14T21:26:27Z",
+      "side": 1,
+      "message": "I was unaware Buildbucket has any Pubsub integration. Looking now, its docs are uninformative and contradictory. (go/buildbucket-pubsub says that it notifies for all state transitions, ddoc says it only notifies on completion). \nIt\u0027s definitely a Swarming primitive which is doing the underlying work, even if there is ultimately indirection through Buildbucket. I\u0027m leaving this as-is.",
+      "parentUuid": "18c4871a_dcc4028b",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "e487ad423968e81f9f17d354966ab519b69795f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
