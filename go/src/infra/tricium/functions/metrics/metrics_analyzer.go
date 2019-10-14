@@ -97,7 +97,11 @@ func main() {
 		log.Printf("ANALYZING File: %s", filePath)
 		f := openFileOrDie(filePath)
 		defer closeFileOrDie(f)
-		results.Comments = append(results.Comments, analyzeFile(bufio.NewScanner(f), filePath, tempDir, filesChanged, singleEnums)...)
+		if filepath.Ext(filePath) == ".xml" {
+			results.Comments = append(results.Comments, analyzeXMLFile(bufio.NewScanner(f), filePath, tempDir, filesChanged, singleEnums)...)
+		} else if filepath.Ext(filePath) == ".json" {
+			results.Comments = append(results.Comments, analyzeFieldTrialTestingConfig(f, filePath)...)
+		}
 	}
 
 	// Write Tricium RESULTS data.
