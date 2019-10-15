@@ -16,6 +16,24 @@
       "revId": "6b5fae2a28085c63b78458cb71fdbcd824065795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adcd59ad_d3dda670",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-15T17:21:04Z",
+      "side": 1,
+      "message": "I think this is the correct path...if I add a / in front, then the files are not ignored. \n\nThey are not generated files -- they are the large files that my analyzer will be running on in production. I just keep them in the directory so I can try my analyzer out on them locally when I make a change.",
+      "parentUuid": "55b787f9_3085bd9e",
+      "revId": "6b5fae2a28085c63b78458cb71fdbcd824065795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
