@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86d61352_f1e1e3f0",
+        "filename": "go/src/infra/appengine/cros-inventory/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T03:58:04Z",
+      "side": 1,
+      "message": "Should c be a *context.Context?",
+      "revId": "11d109edb73fdb7a2e1183889ec593fce77f894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8851ad43_6ee20da5",
+        "filename": "go/src/infra/appengine/cros-inventory/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T03:58:04Z",
+      "side": 1,
+      "message": "should we take a *context.Context?",
+      "revId": "11d109edb73fdb7a2e1183889ec593fce77f894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8ef0b5_f99f1f6b",
+        "filename": "go/src/infra/appengine/cros-inventory/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T03:58:04Z",
+      "side": 1,
+      "message": "Why does this function return an error type instead of nothing?",
+      "revId": "11d109edb73fdb7a2e1183889ec593fce77f894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
