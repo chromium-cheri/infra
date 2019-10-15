@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2b9bcece_fc217f42",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-15T21:56:05Z",
+      "side": 1,
+      "message": "Yes, sorry, both having the \"/\" prefix and leaving it out works.",
+      "parentUuid": "8016986d_9af1a26a",
+      "revId": "3b5d1d2889864ca77adefe81afb570a29b6a4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c70ba7f_7f3c9375",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
@@ -51,6 +69,24 @@
       "revId": "3b5d1d2889864ca77adefe81afb570a29b6a4746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f5a18eb_65d3e6a4",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-15T21:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c70ba7f_7f3c9375",
+      "revId": "3b5d1d2889864ca77adefe81afb570a29b6a4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
