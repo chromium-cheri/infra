@@ -28,19 +28,64 @@ def RunSteps(api):
 
   luci_dir = api.path['checkout'].join('luci')
   with api.context(cwd=luci_dir):
-    venv = luci_dir.join('.vpython')
-
-    _step_run_swarming_tests(api, venv)
+    _step_run_swarming_tests(api)
 
     if api.platform.is_linux:
       _step_swarming_ui_tests(api)
 
-def _step_run_swarming_tests(api, venv):
+def _step_run_swarming_tests(api):
+  luci_dir = api.context.cwd
+
   with api.step.nest('swarming'):
     cwd = api.context.cwd.join('appengine', 'swarming')
     with api.context(cwd=cwd):
-      api.python(
-          'run local smoke test', 'local_smoke_test.py', args=['-v'], venv=venv)
+      with api.step.nest('python2'):
+        venv = luci_dir.join('.vpython')
+        api.python('run unittests 1',
+                   'test.py',
+                   args=['-v', '-A', '!run_later,!no_run'],
+                   venv=venv)
+        api.python('run unittests 2',
+                   'test.py',
+                   args=['-v', '-A', 'run_later,!no_run'],
+                   venv=venv)
+
+        with api.context(cwd=cwd.join('swarming_bot')):
+          api.python('run unittests 1',
+                     'test.py',
+                     args=['-v', '-A', '!run_later,!no_run'],
+                     venv=venv)
+          api.python('run unittests 2',
+                     'test.py',
+                     args=['-v', '-A', 'run_later,!no_run'],
+                     venv=venv)
+
+        api.python('run local smoke test',
+                    'local_smoke_test.py', args=['-v'], venv=venv)
+
+      with api.step.nest('python3'):
+        venv3 = luci_dir.join('.vpython3')
+        api.python('run unittests 1',
+                   'test.py',
+                   args=['-v', '-A', '!run_later,!no_run', '--python3'],
+                   venv=venv3)
+        api.python('run unittests 2',
+                   'test.py',
+                   args=['-v', '-A', 'run_later,!no_run', '--python3'],
+                   venv=venv3)
+
+        with api.context(cwd=cwd.join('swarming_bot')):
+          api.python('run unittests 1',
+                     'test.py',
+                     args=['-v', '-A', '!run_later,!no_run', '--python3'],
+                     venv=venv3)
+          api.python('run unittests 2',
+                     'test.py',
+                     args=['-v', '-A', 'run_later,!no_run', '--python3'],
+                     venv=venv3)
+
+        api.python('run local smoke test',
+                   'local_smoke_test.py', args=['-v'], venv=venv3)
 
 
 def _step_swarming_ui_tests(api):
