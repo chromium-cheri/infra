@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86d4a25c_d37d47f7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:17:16Z",
+      "side": 1,
+      "message": "nit: Looks like this line was added by accident?",
+      "revId": "5954a26c2215ccdf37b1e91747b7490b2f33fb5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
