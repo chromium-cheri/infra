@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53173b61_3d04ea8f",
+        "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T19:57:17Z",
+      "side": 1,
+      "message": ". \"github.com/smartystreets/goconvey/convey\n\nthen use So directly without convey.So",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 43
+      },
+      "revId": "2bd92f4ba27051e8c1007d593cd8ba559691cae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

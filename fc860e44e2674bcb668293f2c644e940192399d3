@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f476421e_5172705b",
+        "filename": "go/src/infra/libs/cros/stableversion/crosversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T19:57:17Z",
+      "side": 1,
+      "message": "Ack. package name should be the same as path name?",
+      "parentUuid": "f56363b4_cbf19114",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5110078_76817061",
         "filename": "go/src/infra/libs/cros/stableversion/firmwareversion.go",
         "patchSetId": 5
@@ -283,6 +301,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "cc24a521_18275259",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 192
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704e0550_9d8cd430",
+        "filename": "go/src/infra/libs/cros/stableversion/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T19:57:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d67952de_59d77993",
       "range": {
         "startLine": 13,
         "startChar": 0,
