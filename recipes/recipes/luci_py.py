@@ -39,8 +39,45 @@ def _step_run_swarming_tests(api, venv):
   with api.step.nest('swarming'):
     cwd = api.context.cwd.join('appengine', 'swarming')
     with api.context(cwd=cwd):
-      api.python(
-          'run local smoke test', 'local_smoke_test.py', args=['-v'], venv=venv)
+      api.python('run unittests 1',
+                 'test.py', args=['-v', '-A', '!run_later,!no_run'], venv=venv)
+      api.python('run local smoke test',
+                 'local_smoke_test.py', args=['-v'], venv=venv)
+
+      # with api.step.nest('python2'):
+      #   api.python('run unittests 1',
+      #              'test.py', '-v', '-A', '!run_later,!no_run')
+      #   api.python('run unittests 2',
+      #              'test.py', '-v', '-A', 'run_later,!no_run', venv=venv)
+      #  with api.context(cwd=cwd.join('swarming_bot')):
+      #    api.python('run unittests 1',
+      #               'test.py', '-v', '-A', '!run_later,!no_run', venv=venv)
+      #    api.python('run unittests 2',
+      #               'test.py', '-v', '-A', 'run_later,!no_run', venv=venv)
+      #  api.python('run local smoke test',
+      #             'local_smoke_test.py', args=['-v'], venv=venv)
+
+      #with api.step.nest('python2'):
+      #  venv3 = venv + '3'
+      #  api.python('run unittests 1',
+      #             'test.py',
+      #             '-v', '-A', '!run_later,!no_run', '--python3',
+      #             venv=venv3)
+      #  api.python('run unittests 2',
+      #             'test.py',
+      #             '-v', '-A', 'run_later,!no_run', '--python3',
+      #             venv=venv3)
+      #  with api.context(cwd=cwd.join('swarming_bot')):
+      #    api.python('run unittests 1',
+      #               'test.py',
+      #               '-v', '-A', '!run_later,!no_run', '--python3',
+      #               venv=venv3)
+      #    api.python('run unittests 2',
+      #               'test.py',
+      #               '-v', '-A', 'run_later,!no_run', '--python3',
+      #               venv=venv3)
+      #  api.python('run local smoke test',
+      #             'local_smoke_test.py', args=['-v'], venv=venv3)
 
 
 def _step_swarming_ui_tests(api):
