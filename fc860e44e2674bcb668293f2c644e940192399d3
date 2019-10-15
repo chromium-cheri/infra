@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f56363b4_cbf19114",
+        "filename": "go/src/infra/libs/cros/stableversion/crosversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "I can rename the file, but `golint` does not like underscore in package names.\n\nhttps://paste.googleplex.com/6736992660357120\n\npartially resolved, marking as resolved.",
+      "parentUuid": "c998712d_a3f1691a",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5110078_76817061",
         "filename": "go/src/infra/libs/cros/stableversion/firmwareversion.go",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "884b3126_c4741e49",
+        "filename": "go/src/infra/libs/cros/stableversion/firmwareversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "I can rename the file, but `golint` does not like underscore in package names.\n\nhttps://paste.googleplex.com/6736992660357120\n\npartially resolved, marking as resolved.",
+      "parentUuid": "b5110078_76817061",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41572381_3665d039",
         "filename": "go/src/infra/libs/cros/stableversion/rwfirmwareversion.go",
         "patchSetId": 5
@@ -50,6 +86,24 @@
       "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19bfd77c_d31db67d",
+        "filename": "go/src/infra/libs/cros/stableversion/rwfirmwareversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41572381_3665d039",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "8872109e_5cc45779",
+        "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b72a10a2_74a587e9",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1091f52_739bde40",
         "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
         "patchSetId": 5
@@ -96,6 +174,30 @@
       "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46dcd9f_4f63e6e3",
+        "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1091f52_739bde40",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 3
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "3e9d82f1_01febf6e",
+        "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7783e15d_ed164a4d",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc24a521_18275259",
         "filename": "go/src/infra/libs/cros/stableversion/utils.go",
         "patchSetId": 5
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "d67952de_59d77993",
+        "filename": "go/src/infra/libs/cros/stableversion/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc24a521_18275259",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 192
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73893e50_d54246ae",
         "filename": "go/src/infra/libs/cros/stableversion/utils.go",
         "patchSetId": 5
@@ -165,6 +315,30 @@
       "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cc2fc3_b7b81e0e",
+        "filename": "go/src/infra/libs/cros/stableversion/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T18:37:47Z",
+      "side": 1,
+      "message": "FindAllStringSubmatch does not appear to have the right API.\n\nI want to produce a map associating named capture groups to what they captured. https://golang.org/src/regexp/example_test.go\n\nFindAllSubstringMatch appears to associate to numbered capture groups a sequence of strings that match.\n\nI\u0027m adding a comment to this function explaining what it does.\n\nTentatively/Speculatively marking as resolved.",
+      "parentUuid": "73893e50_d54246ae",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
