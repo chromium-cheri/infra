@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c998712d_a3f1691a",
+        "filename": "go/src/infra/libs/cros/stableversion/crosversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "stable_version/cros_version.go?",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5110078_76817061",
+        "filename": "go/src/infra/libs/cros/stableversion/firmwareversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "stable_version/firmware_version.go",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41572381_3665d039",
+        "filename": "go/src/infra/libs/cros/stableversion/rwfirmwareversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "stable_version/faft_version.go (I assume this is faft? to be consistent with the stable_version_type)",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b72a10a2_74a587e9",
+        "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "Use So(***, ShouldBeEqual, ***)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1091f52_739bde40",
+        "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "Use So(***, ShouldBeEqual, ***)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 3
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7783e15d_ed164a4d",
+        "filename": "go/src/infra/libs/cros/stableversion/stableversion_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "Use So(***, ShouldBeEqual, ***)",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc24a521_18275259",
+        "filename": "go/src/infra/libs/cros/stableversion/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "move to corresponding files.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 192
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73893e50_d54246ae",
+        "filename": "go/src/infra/libs/cros/stableversion/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-15T17:04:43Z",
+      "side": 1,
+      "message": "use FindAllStringSubmatch?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
