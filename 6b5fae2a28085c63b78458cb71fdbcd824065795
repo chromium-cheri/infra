@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55b787f9_3085bd9e",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T14:04:44Z",
+      "side": 1,
+      "message": "They should be based with / to note that it\u0027s a relative path, not a pattern.\n\nAre you sure you didn\u0027t make a typo?\n\nBut better would be to have these be created in a temporary directory.",
+      "revId": "6b5fae2a28085c63b78458cb71fdbcd824065795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
