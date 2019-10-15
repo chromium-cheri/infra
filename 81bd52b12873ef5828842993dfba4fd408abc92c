@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "4c355df3_e9dae6a7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T23:01:36Z",
+      "side": 1,
+      "message": "Got it. Would be nice to add a comment documenting this, as I found it non-obvious.",
+      "parentUuid": "f33753f5_4042a16e",
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d6a572d_13546879",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 5
