@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025aea24_4bf50ae9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:33:17Z",
+      "side": 1,
+      "message": "nit: Let\u0027s split this into a title line and an additional description, e.g. something like\n\nUpdate Tricium metrics analyzer to cover fieldtrial_testing_config.json\n\nThis analyzer will warn if a study lists more than 1 experiment.",
+      "revId": "5609aedfb1031f92adcb60811afe809ea3cd4dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78bcbe92_99daa665",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:33:17Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t make sense in a commit message; let\u0027s remove it from here",
+      "revId": "5609aedfb1031f92adcb60811afe809ea3cd4dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d65754_f79f5901",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:33:17Z",
+      "side": 1,
+      "message": "nit: Let\u0027s alphabetize",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 51
+      },
+      "revId": "5609aedfb1031f92adcb60811afe809ea3cd4dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56cc7767_61a9ad22",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:33:17Z",
+      "side": 1,
+      "message": "nit: I think this should have a slash in front of it?",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "5609aedfb1031f92adcb60811afe809ea3cd4dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
