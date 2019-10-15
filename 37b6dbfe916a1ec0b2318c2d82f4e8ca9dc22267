@@ -210,6 +210,30 @@
       "revId": "37b6dbfe916a1ec0b2318c2d82f4e8ca9dc22267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf714264_1a5e425a",
+        "filename": "go/src/infra/tricium/functions/metrics/test/tricium/data/files.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-15T16:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736015cb_538e1412",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 48
+      },
+      "revId": "37b6dbfe916a1ec0b2318c2d82f4e8ca9dc22267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
