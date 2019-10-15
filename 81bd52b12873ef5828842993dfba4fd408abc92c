@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "022317a9_ec7bcdf6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "Let\u0027s rephrase to something like\n\n\"It looks like this is an enumerated histogram that contains only a single bucket. UMA metrics are difficult to interpret in isolation; so please either add one or more additional buckets that can serve as a baseline for comparison, or document what other metric should be used as a baseline during analysis. https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#enum-histograms\"",
+      "range": {
+        "startLine": 75,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 44
+      },
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2487ab6_c9b7c4f3",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "nit: Perhaps let\u0027s name this `singletonEnums`?",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7816db8_d2c58ad6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "Any reason not to check specifically for the filename \"histograms.xml\" here?",
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6a572d_13546879",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "nit: Is the diff on this line intentional?",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e20cbc_daf1d4d6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "It probably doesn\u0027t make sense to pass this here, as that data doesn\u0027t necessarily match the old file\u0027s contents. We could either pass an empty string set, or compute the set of singleton enums in the old file. It\u0027s probably simpler to just pass an empty set, since the set is never used for the REMOVED mode.",
+      "range": {
+        "startLine": 333,
+        "startChar": 138,
+        "endLine": 333,
+        "endChar": 149
+      },
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d5ad26_c5a2818d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "nit: s/baselin/baseline",
+      "range": {
+        "startLine": 596,
+        "startChar": 120,
+        "endLine": 596,
+        "endChar": 127
+      },
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14930505_608d87c3",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "nit: `category + \"/Enums\"`",
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef296c5_845fa9f1",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-15T00:49:52Z",
+      "side": 1,
+      "message": "nit: I think Marc-Antoine prefers this to be written without Sprintf?",
+      "revId": "81bd52b12873ef5828842993dfba4fd408abc92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
