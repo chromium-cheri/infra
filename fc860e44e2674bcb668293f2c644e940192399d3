@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f3f53f12_1a151b39",
+        "filename": "go/src/infra/libs/cros/stableversion/crosversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T20:50:46Z",
+      "side": 1,
+      "message": "Yes. I think that deviating from that pattern is not worth it in this case.",
+      "parentUuid": "f476421e_5172705b",
+      "revId": "fc860e44e2674bcb668293f2c644e940192399d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5110078_76817061",
         "filename": "go/src/infra/libs/cros/stableversion/firmwareversion.go",
         "patchSetId": 5
