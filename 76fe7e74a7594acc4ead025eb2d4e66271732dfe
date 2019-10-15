@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dca9515_0e654f32",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-10-15T16:18:30Z",
+      "side": 1,
+      "message": "I would think you\u0027d also want to filter on project too. ie \"chromium\" and \"chrome\".\n\nThere are other projects with the same bucket name, eg: luci.v8.ci, luci.webrtc.ci, etc etc",
+      "revId": "76fe7e74a7594acc4ead025eb2d4e66271732dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
