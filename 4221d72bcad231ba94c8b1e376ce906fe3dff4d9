@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "edc83cca_ebc9ac45",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-15T22:05:56Z",
+      "side": 1,
+      "message": "I lower-cased the comments to make it clear they refer to the structs, which are now lower-cased. Happy to change this if necessary.",
+      "parentUuid": "bc7c38eb_651b0d6a",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "4221d72bcad231ba94c8b1e376ce906fe3dff4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3576b7c_313ac9fc",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-15T19:12:51Z",
       "side": 1,
       "message": "This file is lost in the latest patch. Does this intended?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "4221d72bcad231ba94c8b1e376ce906fe3dff4d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5bda6f9_39ba9c3d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-15T22:05:56Z",
+      "side": 1,
+      "message": "Yes, I did not change this file at all in this patch. The changes you see here are actually from a previous patch on single-element enums.",
+      "parentUuid": "b3576b7c_313ac9fc",
       "range": {
         "startLine": 1,
         "startChar": 0,
