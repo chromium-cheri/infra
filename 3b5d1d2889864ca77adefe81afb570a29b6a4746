@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8016986d_9af1a26a",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T17:29:05Z",
+      "side": 1,
+      "message": "Taking comments from https://chromium-review.googlesource.com/c/infra/infra/+/1856698\" \n\n\u003e I think this is the correct path...if I add a / in front, then the files are not ignored. \n\nThat\u0027s unexpected? Also in the other CL the path is different.\n\n\u003e They are not generated files -- they are the large files that my analyzer will be running on in production. I just keep them in the directory so I can try my analyzer out on them locally when I make a change.\n\nAh, that\u0027s interesting. The comment implied so but I failed to grasp, sorry about that.",
+      "parentUuid": "3cff5eef_fefd9665",
+      "revId": "3b5d1d2889864ca77adefe81afb570a29b6a4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c70ba7f_7f3c9375",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
