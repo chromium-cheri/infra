@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cff5eef_fefd9665",
+        "filename": "go/src/infra/tricium/functions/metrics/.gitignore",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T17:26:51Z",
+      "side": 1,
+      "message": "I\u0027ve reread https://git-scm.com/docs/gitignore#_pattern_format and I was wrong.\n\n\u003e If there is a separator at the beginning or middle (or both) of the pattern, then the pattern is relative to the directory level of the particular .gitignore file itself. Otherwise the pattern may also match at any level below the .gitignore level.\n\nStill, I prefer a \"/\" prefix so it\u0027s clearer.",
+      "revId": "3b5d1d2889864ca77adefe81afb570a29b6a4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c70ba7f_7f3c9375",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T17:26:51Z",
+      "side": 1,
+      "message": "Please add it lower case (unexported).\nFinish the sentence with a period.\nSame for enumFile below.\nThe rest can be updated in the follow ups.",
+      "revId": "3b5d1d2889864ca77adefe81afb570a29b6a4746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
