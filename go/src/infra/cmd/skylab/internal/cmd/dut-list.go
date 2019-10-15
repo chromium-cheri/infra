@@ -15,8 +15,9 @@ import (
 
 	"infra/cmd/skylab/internal/site"
 
-	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"infra/libs/skylab/swarming"
+
+	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
 )
 
 // DutList subcommand: Get DUT information
