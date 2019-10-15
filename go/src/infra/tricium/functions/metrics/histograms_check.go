@@ -1,4 +1,4 @@
-// Copyright 2018 The Chromium Authors. All rights reserved.
+// Copyright 2019 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -132,8 +132,7 @@ const (
 	REMOVED
 )
 
-func analyzeFile(scanner *bufio.Scanner, inputPath string, tempDir string, filesChanged *diffsPerFile, singleEnums stringset.Set) []*tricium.Data_Comment {
-	log.Printf("ANALYZING File: %s", inputPath)
+func analyzeXMLFile(scanner *bufio.Scanner, inputPath string, tempDir string, filesChanged *diffsPerFile, singleEnums stringset.Set) []*tricium.Data_Comment {
 	var allComments []*tricium.Data_Comment
 	// Analyze added lines in file (if any)
 	comments, addedHistograms, newNamespaces, namespaceLineNums := analyzeChangedLines(scanner, inputPath, filesChanged.addedLines[inputPath], singleEnums, ADDED)

@@ -51,6 +51,8 @@ func main() {
 	}
 	log.Printf("Read FILES data.")
 
+	results := &tricium.Data_Results{}
+
 	// Only add .xml files to filePaths
 	var filePaths []string
 	var singleEnums stringset.Set
@@ -91,12 +93,15 @@ func main() {
 	// Original files will be put into tempDir
 	getOriginalFiles(filePaths, tempDir, filepath.Join(*inputDir, input.Patch))
 
-	results := &tricium.Data_Results{}
 	for _, filePath := range filePaths {
 		log.Printf("ANALYZING File: %s", filePath)
 		f := openFileOrDie(filePath)
 		defer closeFileOrDie(f)
-		results.Comments = append(results.Comments, analyzeFile(bufio.NewScanner(f), filePath, tempDir, filesChanged, singleEnums)...)
+		if filepath.Ext(filePath) == ".xml" {
+			results.Comments = append(results.Comments, analyzeXMLFile(bufio.NewScanner(f), filePath, tempDir, filesChanged, singleEnums)...)
+		} else if filepath.Ext(filePath) == ".json" {
+			results.Comments = append(results.Comments, analyzeFieldTrialTestingConfig(f, filePath)...)
+		}
 	}
 
 	// Write Tricium RESULTS data.
