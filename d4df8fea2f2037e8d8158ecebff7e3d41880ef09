@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0367f90b_8d08e65e",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-15T15:16:29Z",
+      "side": 1,
+      "message": "nit: # Populate ...\n\n(or format your code with $ git cl format --python appengine/cr-buildbucket)",
+      "range": {
+        "startLine": 580,
+        "startChar": 2,
+        "endLine": 580,
+        "endChar": 5
+      },
+      "revId": "d4df8fea2f2037e8d8158ecebff7e3d41880ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0beb8b3a_1cc08926",
+        "filename": "appengine/cr-buildbucket/test/creation_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-15T15:16:29Z",
+      "side": 1,
+      "message": "nit: del 1 extra empty line\n(or autoformat code)",
+      "revId": "d4df8fea2f2037e8d8158ecebff7e3d41880ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
