@@ -22,6 +22,80 @@
       "revId": "60e76c0c88dc460672b0b715c0e06757fea51f20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8dfc115_b697f964",
+        "filename": "go/src/infra/tricium/functions/metrics/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T14:03:04Z",
+      "side": 1,
+      "message": "Normally, go binaries have the exact name of the directory they are in. So in this case if you want the executable to be named as such, rename the directory.",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "60e76c0c88dc460672b0b715c0e06757fea51f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b1635e_1dfd609f",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T14:03:04Z",
+      "side": 1,
+      "message": "Please add copyright header.",
+      "revId": "60e76c0c88dc460672b0b715c0e06757fea51f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2245483_4f070923",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T14:03:04Z",
+      "side": 1,
+      "message": "Please use goimports. I recommend embedding it to run automatically on save so all imports are managed automatically. How to do it depends on your editor, for vim I personally use vim-go.",
+      "revId": "60e76c0c88dc460672b0b715c0e06757fea51f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1719913e_ca743893",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-15T14:03:04Z",
+      "side": 1,
+      "message": "Style nit: Normally sentences in comments end with a period.",
+      "revId": "60e76c0c88dc460672b0b715c0e06757fea51f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
