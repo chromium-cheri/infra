@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b7b0408c_09b24732",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T01:09:28Z",
+      "side": 1,
+      "message": "our presubmit hook does not like `_` in filenames and doesn\u0027t like camelCase either.",
+      "parentUuid": "7a87d329_1c65ad99",
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efa73327_b8ba2f10",
         "filename": "go/src/infra/libs/cros/stableversion.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1c85c6ca_a4eafba5",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T01:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efa73327_b8ba2f10",
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9beffbcf_d7e8dcd2",
         "filename": "go/src/infra/libs/cros/stableversion.go",
         "patchSetId": 4
@@ -47,6 +83,30 @@
       "writtenOn": "2019-10-11T03:33:33Z",
       "side": 1,
       "message": "where does RWFimware name come from? is it faft?",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88b29fd9_13f65a51",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T01:09:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure. It does have rw in the name though.",
+      "parentUuid": "9beffbcf_d7e8dcd2",
       "range": {
         "startLine": 30,
         "startChar": 3,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "86e63dd2_2ca7ab8e",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T01:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291ffac7_62e9454a",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e45d9755_a648c6ef",
         "filename": "go/src/infra/libs/cros/stableversion.go",
         "patchSetId": 4
@@ -102,6 +186,30 @@
       "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ddef24_78abf970",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T01:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e45d9755_a648c6ef",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "91926223_7cf7b0b4",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T01:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc254494_1cf2a0fc",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "974738d1_aca8274f",
         "filename": "go/src/infra/libs/cros/stableversion.go",
         "patchSetId": 4
@@ -148,6 +280,30 @@
       "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92bea826_f972c1a2",
+        "filename": "go/src/infra/libs/cros/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-15T01:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "974738d1_aca8274f",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 11
+      },
+      "revId": "0054667b6dd6eecdbdc60093bf384ae9bbbd8011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
