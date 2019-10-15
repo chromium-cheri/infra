@@ -86,12 +86,16 @@ class HandlersTest(test_case.TestCase):
     self.assertEqual(1, new.task_num)
 
   def test_unauthorized(self):
+    app = webapp2.WSGIApplication([])
+    config.initialize(app)
     request = webapp2.Request.blank('/internal/cron/ts_mon/send')
-    response = request.get_response(handlers.app)
+    response = request.get_response(app)
 
     self.assertEqual(response.status_int, 403)
 
   def test_initialized(self):
+    app = webapp2.WSGIApplication([])
+    config.initialize(app)
     def callback(): # pragma: no cover
       pass
     callback_mock = mock.Mock(callback, set_auto=True)
@@ -100,7 +104,7 @@ class HandlersTest(test_case.TestCase):
     request = webapp2.Request.blank('/internal/cron/ts_mon/send')
     request.headers['X-Appengine-Cron'] = 'true'
     self.mock_state.global_monitor = mock.Mock()
-    response = request.get_response(handlers.app)
+    response = request.get_response(app)
 
     self.assertEqual(response.status_int, 200)
     callback_mock.assert_called_once_with()

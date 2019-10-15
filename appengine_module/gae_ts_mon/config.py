@@ -157,11 +157,7 @@ def initialize(app=None, is_enabled_fn=None, cron_module='default',
 
   if app is not None:
     instrument_wsgi_application(app)
-    if is_local_unittest or modules.get_current_module_name() == cron_module:
-      instrument_wsgi_application(handlers.app)
 
-  # Use the application ID as the service name and the module name as the job
-  # name.
   if is_local_unittest:  # pragma: no cover
     service_name = 'unittest'
     job_name = 'unittest'
@@ -178,8 +174,7 @@ def initialize(app=None, is_enabled_fn=None, cron_module='default',
   interface.state.last_flushed = datetime.datetime.utcnow()
 
   # Don't send metrics when running on the dev appserver.
-  if (is_local_unittest or
-      os.environ.get('SERVER_SOFTWARE', '').startswith('Development')):
+  if (os.environ.get('SERVER_SOFTWARE', '').startswith('Development')):
     logging.info('Using debug monitor')
     interface.state.global_monitor = monitors.DebugMonitor()
   else:
@@ -255,8 +250,10 @@ def instrument_wsgi_application(app, time_fn=time.time):
     return _instrumented_dispatcher(old_dispatcher, request, response,
                                     time_fn=time_fn)
 
+  app.router.add((r'/internal/cron/ts_mon/send', handlers.SendHandler),)
   app.router.set_dispatcher(dispatch)
   app.router.__instrumented_by_ts_mon = True
+  handlers.report_memory(app)
 
 
 def instrument_endpoint(time_fn=time.time):
