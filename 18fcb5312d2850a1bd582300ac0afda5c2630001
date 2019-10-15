@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ed80817_691d52bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-15T18:28:19Z",
+      "side": 1,
+      "message": "\"Add plumbing to cros_test_platform for pubsub notifications\"\n\nor simlar. In particular, use the imperative mood. See https://chris.beams.io/posts/git-commit/ for rationale",
+      "revId": "18fcb5312d2850a1bd582300ac0afda5c2630001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d5c61de_ece685cd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-15T18:28:19Z",
+      "side": 1,
+      "message": "why are these these changing?",
+      "revId": "18fcb5312d2850a1bd582300ac0afda5c2630001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5b806a_5c98b44e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-15T18:28:19Z",
+      "side": 1,
+      "message": "suggest splitting this CL so that changes to the skylab command are in their own followup CL. Rationale: it\u0027s a risky practice simultaneously (in single CL) implement an API and start using it from clients. Until the latest cros_test_platform binary is in production, this client can\u0027t make use of those API features.\n\nSplitting would also make review easier, and we can discuss argument naming separately. -status-topic comes of as strange and non self explanatory to me, and is also inconsistent with the field name being used within the ctp API and recipe.",
+      "revId": "18fcb5312d2850a1bd582300ac0afda5c2630001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d1b5294_7c63e9c8",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-15T18:28:19Z",
+      "side": 1,
+      "message": "Is this being set by any callers? I don\u0027t think it is, it\u0027s just been added here and doesn\u0027t seem to be referenced. I would expect to see modifications to the cros_test_platform binary, specifically the skylab-execute subcommand (along with modifications to its unit tests, that verify that a supplied pubsub topic in the request is translated into a pubsub topic on the created swarming tasks)",
+      "revId": "18fcb5312d2850a1bd582300ac0afda5c2630001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
