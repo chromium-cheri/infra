@@ -51,6 +51,17 @@ hwid_sku: "eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"
 brand: "HOMH"
 ec_type: 1
 cr50_phase: 0
+cr50_ro_keyid: "a"
+cr50_ro_version_major: 11
+cr50_ro_version_minor: 12
+cr50_ro_version_rev: 13
+cr50_rw_keyid: "b"
+cr50_rw_version_major: 21
+cr50_rw_version_minor: 22
+cr50_rw_version_rev: 23
+cr50_version_major: 31
+cr50_version_minor: 32
+cr50_version_rev: 33
 cts_cpu: 1
 cts_cpu: 2
 cts_abi: 1
@@ -136,8 +147,19 @@ var fullDimensions = Dimensions{
 		"VIDEO_ACCELERATION_ENC_VP9",
 		"VIDEO_ACCELERATION_ENC_VP9_2",
 	},
-	"label-webcam":   {"True"},
-	"label-wificell": {"True"},
+	"label-webcam":                {"True"},
+	"label-wificell":              {"True"},
+	"label-cr50_ro_keyid":         {"a"},
+	"label-cr50_ro_version_major": {"11"},
+	"label-cr50_ro_version_minor": {"12"},
+	"label-cr50_ro_version_rev":   {"13"},
+	"label-cr50_rw_keyid":         {"b"},
+	"label-cr50_rw_version_major": {"21"},
+	"label-cr50_rw_version_minor": {"22"},
+	"label-cr50_rw_version_rev":   {"23"},
+	"label-cr50_version_major":    {"31"},
+	"label-cr50_version_minor":    {"32"},
+	"label-cr50_version_rev":      {"33"},
 }
 
 func TestConvertEmpty(t *testing.T) {
