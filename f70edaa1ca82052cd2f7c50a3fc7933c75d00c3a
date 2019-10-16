@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d65287a8_aeca368b",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-16T04:47:51Z",
+      "side": 1,
+      "message": "nit: period in the end",
+      "range": {
+        "startLine": 580,
+        "startChar": 23,
+        "endLine": 580,
+        "endChar": 24
+      },
+      "revId": "f70edaa1ca82052cd2f7c50a3fc7933c75d00c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
