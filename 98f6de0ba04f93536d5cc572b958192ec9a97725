@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8f5b478b_33f27015",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/cr50.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-16T00:18:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa4d156d_5660c6c4",
+      "revId": "98f6de0ba04f93536d5cc572b958192ec9a97725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99c0ec6d_ee03147e",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/cr50.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "98f6de0ba04f93536d5cc572b958192ec9a97725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f96bd07_18855197",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/cr50.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-16T00:18:26Z",
+      "side": 1,
+      "message": "Ack. will patch.",
+      "parentUuid": "99c0ec6d_ee03147e",
+      "revId": "98f6de0ba04f93536d5cc572b958192ec9a97725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
