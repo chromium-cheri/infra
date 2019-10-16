@@ -22,6 +22,30 @@
       "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "071227a4_ace5a82a",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-16T22:11:29Z",
+      "side": 1,
+      "message": "I attempted to identify all of the labels that could possibly be used, not all of the ones that are currently being used.",
+      "parentUuid": "fa2d8787_1e846090",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
