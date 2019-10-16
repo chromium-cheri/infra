@@ -78,6 +78,7 @@ def cnxn_ctor(instance, database):
   try:
     if settings.local_mode:
       start_time = time.time()
+      # Add keyname argument password if your local database's root user has one
       cnxn = MySQLdb.connect(
         host='127.0.0.1', port=3306, db=database, user='root', charset='utf8')
     else:
