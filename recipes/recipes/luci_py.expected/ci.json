@@ -90,11 +90,25 @@
       "-vpython-spec",
       "[START_DIR]/infra/luci/.vpython",
       "-u",
-      "local_smoke_test.py",
+      "test_seq.py",
       "-v"
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming",
-    "name": "swarming.run local smoke test",
+    "name": "swarming.run tests sequentially",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-vpython-spec",
+      "[START_DIR]/infra/luci/.vpython",
+      "-u",
+      "test_all.py"
+    ],
+    "cwd": "[START_DIR]/infra/luci/appengine/swarming",
+    "name": "swarming.run all tests",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
