@@ -160,6 +160,7 @@ if exit_code:
     print '\nFor detailed coverage report and per-line branch coverage,'
     print 'rerun with --html-report <dir>'
 else:
+  raise St
   print 'All tests passed.'
 
 sys.exit(exit_code)
