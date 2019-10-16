@@ -47,6 +47,7 @@ This command does not wait for the build to start running.`,
 		c.envFlags.Register(&c.Flags)
 		c.Flags.Int64Var(&c.buildID, "id", -1, "Search for original build with this ID. Mutually exclusive with -tag.")
 		c.Flags.Var(flag.StringSlice(&c.buildTags), "tag", "Search for original build matching given tag. May be used multiple times to provide more tags to match. Mutually exclusive with -id")
+		c.Flags.BoolVar(&c.highPriority, "highest-priority", false, "Create backfill tasks at highest priority. This will displace legitimate prod tasks. Use with care.")
 		return c
 	},
 }
@@ -56,8 +57,9 @@ type backfillRequestRun struct {
 	authFlags authcli.Flags
 	envFlags  envFlags
 
-	buildID   int64
-	buildTags []string
+	buildID      int64
+	buildTags    []string
+	highPriority bool
 
 	bbClient *bb.Client
 }
@@ -233,6 +235,8 @@ func (c *backfillRequestRun) confirmMultileBuildsOK(a subcommands.Application, b
 	return prompt(fmt.Sprintf("Found %d builds to backfill. Create requests for them all [y/N]? ", len(builds)))
 }
 
+const highestTestTaskPriority = 50
+
 func (c *backfillRequestRun) scheduleBackfillBuild(ctx context.Context, original *bb.Build) (int64, error) {
 	var req *test_platform.Request
 	switch {
@@ -243,6 +247,11 @@ func (c *backfillRequestRun) scheduleBackfillBuild(ctx context.Context, original
 		req = original.Request
 	default:
 		return -1, errors.Reason("schedule backfill: build %d has no request to clone", original.ID).Err()
+	}
+
+	if c.highPriority {
+		sc := req.GetParams().GetScheduling()
+		sc.Priority = highestTestTaskPriority
 	}
 
 	ID, err := c.bbClient.ScheduleBuild(ctx, req, backfillTags(original.Tags, original.ID))
