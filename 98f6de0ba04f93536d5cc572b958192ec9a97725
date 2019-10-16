@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa4d156d_5660c6c4",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/cr50.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-16T00:12:42Z",
+      "side": 1,
+      "message": "nit: you can OR them together and do a single comparison",
+      "revId": "98f6de0ba04f93536d5cc572b958192ec9a97725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c0ec6d_ee03147e",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/cr50.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-16T00:12:42Z",
+      "side": 1,
+      "message": "nit: I think this always returns an error if n !\u003d len(args)\n\nhttps://golang.org/src/fmt/scan.go#L1172\n\nThis is an easy bug and patch to contribute to Go, to clarify the documentation.\n\nhttps://godoc.org/fmt#Sscanf\n\nIf you don\u0027t feel like doing it, tell me so I can do it.",
+      "revId": "98f6de0ba04f93536d5cc572b958192ec9a97725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
