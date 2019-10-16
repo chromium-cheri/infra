@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "584a8410_168fba96",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-16T01:09:31Z",
+      "side": 1,
+      "message": "It is confusing that a dict will contain \u0027a pair\u0027 of id\u0027s without specifying the key names.",
+      "range": {
+        "startLine": 353,
+        "startChar": 24,
+        "endLine": 353,
+        "endChar": 36
+      },
+      "revId": "b494c4f790743488fdb728e3e2b7566cd786e00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb4099c3_6c00a3d2",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-16T01:09:31Z",
+      "side": 1,
+      "message": "This comment is helpful, but I\u0027d rather have it as part of the docstring where I commented above.",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 78
+      },
+      "revId": "b494c4f790743488fdb728e3e2b7566cd786e00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
