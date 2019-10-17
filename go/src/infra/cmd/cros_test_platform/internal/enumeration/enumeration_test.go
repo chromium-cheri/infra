@@ -111,6 +111,38 @@ func extractTestNames(ts []*steps.EnumerationResponse_AutotestInvocation) string
 	return stringset.NewFromSlice(ns...)
 }
 
+func TestGetForSuitesWithSuiteDependency(t *testing.T) {
+	wantDep := "suitedep"
+	m := &api.AutotestTestMetadata{
+		Tests: []*api.AutotestTest{
+			{Name: "mytest"},
+		},
+		Suites: []*api.AutotestSuite{
+			{
+				Name: "mysuite",
+				ChildDependencies: []*api.AutotestTaskDependency{
+					{Label: "suitedep"},
+				},
+				Tests: []*api.AutotestSuite_TestReference{
+					{Name: "mytest"},
+				},
+			},
+		},
+	}
+
+	tests := enumeration.GetForSuites(m, suiteRequest("mysuite"))
+	if diff := pretty.Compare(stringset.NewFromSlice("mytest"), extractTestNames(tests)); diff != "" {
+		t.Errorf("enumerated tests differ, -want +got: %s", diff)
+	}
+	deps := tests[0].GetTest().GetDependencies()
+	if len(deps) != 1 {
+		t.Fatalf("enumerated test had %d dependencies, want 1", len(deps))
+	}
+	if deps[0].Label != wantDep {
+		t.Errorf("enumerated test had incorrecet dependency, want %s got %s", wantDep, deps[0].Label)
+	}
+}
+
 func TestGetForSuites(t *testing.T) {
 	var cases = []struct {
 		tag      string
