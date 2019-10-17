@@ -212,6 +212,30 @@
       "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98bf0e3f_5571cf31",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-17T16:56:30Z",
+      "side": 1,
+      "message": "Please remove all redundant labels and only keep:\n\ncr50:phase\ncr50-ro-version:string\ncr50-ro-keyid:string\ncr50-rw-version:string\ncr50-rw-keyid:string",
+      "parentUuid": "3fe4af3a_7dc6c1fc",
+      "range": {
+        "startLine": 191,
+        "startChar": 30,
+        "endLine": 191,
+        "endChar": 33
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
