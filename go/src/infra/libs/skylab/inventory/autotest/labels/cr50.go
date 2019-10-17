@@ -7,6 +7,7 @@ package labels
 import (
 	"strings"
 
+	"fmt"
 	"infra/libs/skylab/inventory"
 )
 
@@ -22,6 +23,32 @@ func cr50Converter(ls *inventory.SchedulableLabels) []string {
 		lv := "cr50:" + strings.ToLower(v.String()[plen:])
 		labels = append(labels, lv)
 	}
+	if v := ls.GetCr50RoKeyid(); v != "" {
+		lv := fmt.Sprintf("cr50-ro-keyid:%s", v)
+		labels = append(labels, lv)
+	}
+	{
+		epoch := ls.GetCr50RoVersionEpoch()
+		major := ls.GetCr50RoVersionMajor()
+		minor := ls.GetCr50RoVersionMinor()
+		if epoch != 0 || major != 0 || minor != 0 {
+			lv := fmt.Sprintf("cr50-ro-version:%d.%d.%d", epoch, major, minor)
+			labels = append(labels, lv)
+		}
+	}
+	if v := ls.GetCr50RwKeyid(); v != "" {
+		lv := fmt.Sprintf("cr50-rw-keyid:%s", v)
+		labels = append(labels, lv)
+	}
+	{
+		epoch := ls.GetCr50RwVersionEpoch()
+		major := ls.GetCr50RwVersionMajor()
+		minor := ls.GetCr50RwVersionMinor()
+		if epoch != 0 || major != 0 || minor != 0 {
+			lv := fmt.Sprintf("cr50-rw-version:%d.%d.%d", epoch, major, minor)
+			labels = append(labels, lv)
+		}
+	}
 	return labels
 }
 
@@ -34,6 +61,26 @@ func cr50Reverter(ls *inventory.SchedulableLabels, labels []string) []string {
 			type t = inventory.SchedulableLabels_CR50_Phase
 			vals := inventory.SchedulableLabels_CR50_Phase_value
 			*ls.Cr50Phase = t(vals[vn])
+		case "cr50-ro-keyid":
+			ls.Cr50RoKeyid = &v
+		case "cr50-ro-version":
+			var epoch, major, minor int32
+			if n, err := fmt.Sscanf(v, "%d.%d.%d", &epoch, &major, &minor); n != 3 || err != nil {
+				continue
+			}
+			ls.Cr50RoVersionEpoch = &epoch
+			ls.Cr50RoVersionMajor = &major
+			ls.Cr50RoVersionMinor = &minor
+		case "cr50-rw-keyid":
+			ls.Cr50RwKeyid = &v
+		case "cr50-rw-version":
+			var epoch, major, minor int32
+			if n, err := fmt.Sscanf(v, "%d.%d.%d", &epoch, &major, &minor); n != 3 || err != nil {
+				continue
+			}
+			ls.Cr50RwVersionEpoch = &epoch
+			ls.Cr50RwVersionMajor = &major
+			ls.Cr50RwVersionMinor = &minor
 		default:
 			continue
 		}
