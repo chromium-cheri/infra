@@ -46,6 +46,30 @@
       "revId": "affdf5e84a8e28f0dff2e704db750952d2b2af65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0c30a2_d3d9de9d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T20:11:29Z",
+      "side": 1,
+      "message": "FYI, I\u0027m probably going to start working on the suggestions in this comment (tracked in https://crbug.com/monorail/5953) next week, so it\u0027s probably okay to skip this for now, so we don\u0027t do duplicate work. (unless you\u0027ve already started)",
+      "parentUuid": "22da76ad_49683242",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 584,
+        "endChar": 7
+      },
+      "revId": "affdf5e84a8e28f0dff2e704db750952d2b2af65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
