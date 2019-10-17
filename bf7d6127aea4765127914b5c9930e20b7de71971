@@ -46,6 +46,99 @@
       "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2a04fb_42d9d463",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-17T20:15:11Z",
+      "side": 1,
+      "message": "i think this line says that the default value is empty list, i.e. nothing is allowed",
+      "parentUuid": "6607e5d4_426a1c2b",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ce8657_6bf6c2d2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-17T20:15:11Z",
+      "side": 1,
+      "message": "on which host? what if you want to allow project P on host H1, but host H2?",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "541a9baf_543ddc8f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-17T20:15:11Z",
+      "side": 1,
+      "message": "why we wouldn\u0027t know the project?",
+      "range": {
+        "startLine": 1043,
+        "startChar": 6,
+        "endLine": 1043,
+        "endChar": 18
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8c1ce5_9fc384a3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-17T20:15:11Z",
+      "side": 1,
+      "message": "why not just\n\n  is_project_supported\u003dFalse\n\n?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 10,
+        "endLine": 1049,
+        "endChar": 18
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
