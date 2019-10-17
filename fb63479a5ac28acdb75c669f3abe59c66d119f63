@@ -22,6 +22,30 @@
       "revId": "fb63479a5ac28acdb75c669f3abe59c66d119f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d5fc17_7f381913",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-17T17:42:45Z",
+      "side": 0,
+      "message": "It is no longer referenced anywhere with the given code deletions. However, agreed it is useful and should be used by other callers. Restored.",
+      "parentUuid": "9647768e_1334e0b8",
+      "range": {
+        "startLine": 151,
+        "startChar": 21,
+        "endLine": 151,
+        "endChar": 36
+      },
+      "revId": "fb63479a5ac28acdb75c669f3abe59c66d119f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
