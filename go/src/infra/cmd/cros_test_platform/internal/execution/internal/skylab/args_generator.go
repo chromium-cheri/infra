@@ -12,6 +12,7 @@ import (
 	"infra/libs/skylab/inventory/autotest/labels"
 	"infra/libs/skylab/request"
 	"infra/libs/skylab/worker"
+	"strings"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
@@ -46,6 +47,12 @@ func (a *argsGenerator) CheckConsistency() error {
 	if nonEmptyAndDifferent(rm, em) {
 		return errors.Reason("incompatible model dependency: request (%s) vs. enumeration (%s)", rm, em).Err()
 	}
+
+	ud := a.getUnsupportedDependencies()
+	if len(ud) > 0 {
+		return errors.Reason("unsupported request dependencies: %s", strings.Join(ud, ", ")).Err()
+	}
+
 	return nil
 }
 
@@ -60,6 +67,22 @@ func (a *argsGenerator) enumerationInventoryLabels() *inventory.SchedulableLabel
 		flatDims[i] = dep.Label
 	}
 	return labels.Revert(flatDims)
+}
+
+func (a *argsGenerator) getUnsupportedDependencies() []string {
+	el := a.enumerationInventoryLabels()
+	d := labels.Convert(el)
+	finalDeps := make(map[string]bool)
+	for _, l := range d {
+		finalDeps[l] = true
+	}
+	var result []string
+	for _, dep := range a.invocation.Test.Dependencies {
+		if !finalDeps[dep.Label] {
+			result = append(result, dep.Label)
+		}
+	}
+	return result
 }
 
 // GenerateArgs generates request.Args, combining all the inputs to
