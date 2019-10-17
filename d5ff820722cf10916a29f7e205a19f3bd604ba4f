@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40c67513_165cd9d0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T17:33:38Z",
+      "side": 1,
+      "message": "nit: \"modify\" sounds weird. Flags are \"used\" or \"set\", mot \"modified\"",
+      "range": {
+        "startLine": 60,
+        "startChar": 57,
+        "endLine": 60,
+        "endChar": 83
+      },
+      "revId": "d5ff820722cf10916a29f7e205a19f3bd604ba4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f8477d_d30abedf",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T17:33:38Z",
+      "side": 1,
+      "message": "Er... you already deprecated this flag?\n\nAlso, update the flag usage description since this is now deprecated.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 72
+      },
+      "revId": "d5ff820722cf10916a29f7e205a19f3bd604ba4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f489526_8706c5e1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T17:33:38Z",
+      "side": 1,
+      "message": "nit: s/not supported/is deprecated/\n\n\"not supported\" sounds like it will be in the future.",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "d5ff820722cf10916a29f7e205a19f3bd604ba4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "973a97e1_d972d902",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T17:33:38Z",
+      "side": 1,
+      "message": "I think it\u0027s confusing to specify default for a deprecated flag.\nConsider: \"Deprecated, unused\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 47,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "d5ff820722cf10916a29f7e205a19f3bd604ba4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3910b76d_25727f4a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T17:33:38Z",
+      "side": 1,
+      "message": "nit: \"is no longer supported\" / \"is deprecated\"",
+      "range": {
+        "startLine": 61,
+        "startChar": 31,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "d5ff820722cf10916a29f7e205a19f3bd604ba4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "774d471f_6b109a0a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T17:33:38Z",
+      "side": 1,
+      "message": "nit: \"is no longer supported\" / \"is deprecated\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 31,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "d5ff820722cf10916a29f7e205a19f3bd604ba4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
