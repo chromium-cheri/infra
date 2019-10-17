@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "06d228c6_048029d3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T22:38:56Z",
+      "side": 1,
+      "message": "That\u0027s a good point! Fixed it by associating each project with host.",
+      "parentUuid": "a0ce8657_6bf6c2d2",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "541a9baf_543ddc8f",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f71f9cca_03aea197",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T22:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541a9baf_543ddc8f",
+      "range": {
+        "startLine": 1043,
+        "startChar": 6,
+        "endLine": 1043,
+        "endChar": 18
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb8c1ce5_9fc384a3",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -130,6 +178,30 @@
       "writtenOn": "2019-10-17T20:15:11Z",
       "side": 1,
       "message": "why not just\n\n  is_project_supported\u003dFalse\n\n?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 10,
+        "endLine": 1049,
+        "endChar": 18
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b5cd01_10085c98",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T22:38:56Z",
+      "side": 1,
+      "message": "I\u0027ve been preferring passing an explicit dictionary because I think otherwise, it may cause confusion on what exactly is the signature of the function, wdyt? Does style guide say anything about this? I couldn\u0027t find any.",
+      "parentUuid": "fb8c1ce5_9fc384a3",
       "range": {
         "startLine": 1049,
         "startChar": 10,
