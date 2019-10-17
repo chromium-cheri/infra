@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e344219d_f15a0afd",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T20:14:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "578c1d38_436f2c7f",
+      "range": {
+        "startLine": 140,
+        "startChar": 36,
+        "endLine": 140,
+        "endChar": 42
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d51570e6_976475f2",
         "filename": "appengine/monorail/doc/userguide/quick-start.md",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "98d9f443_20e49720",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T20:14:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34df787b_519c9387",
+      "range": {
+        "startLine": 160,
+        "startChar": 60,
+        "endLine": 160,
+        "endChar": 66
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f362e70_60946a7a",
         "filename": "appengine/monorail/doc/userguide/quick-start.md",
         "patchSetId": 1
@@ -140,6 +188,30 @@
       "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e55d5db_d32893b2",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T20:14:11Z",
+      "side": 1,
+      "message": "Great point. I like the idea of noting those sort of changes from issues rather than docs.",
+      "parentUuid": "03cf3dd8_f491989f",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 44
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
