@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "896ed772_6958e289",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-17T21:40:58Z",
+      "side": 1,
+      "message": "Documenting objects for each request feels a bit verbose, will this be maintainable?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "c0ea6e2d39d4ddedd46a29ff946d1a8cd2a19f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
