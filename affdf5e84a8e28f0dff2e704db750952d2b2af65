@@ -70,6 +70,30 @@
       "revId": "affdf5e84a8e28f0dff2e704db750952d2b2af65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d10191d_72291e85",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1336558
+      },
+      "writtenOn": "2019-10-17T20:29:05Z",
+      "side": 1,
+      "message": "No problem, I didn\u0027t start on this.  It would take me a while to dig into redux and I didn\u0027t really have time.  You can use this CL as a proof of concept!  :-)",
+      "parentUuid": "3f0c30a2_d3d9de9d",
+      "range": {
+        "startLine": 572,
+        "startChar": 6,
+        "endLine": 584,
+        "endChar": 7
+      },
+      "revId": "affdf5e84a8e28f0dff2e704db750952d2b2af65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
