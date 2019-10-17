@@ -211,6 +211,30 @@
       "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a2bbbce_bd41bbfe",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-17T22:42:45Z",
+      "side": 1,
+      "message": "it just looks weird. kwargs is pretty much constant, so why is_project_supported is special?\n\nno strong opinion",
+      "parentUuid": "28b5cd01_10085c98",
+      "range": {
+        "startLine": 1049,
+        "startChar": 10,
+        "endLine": 1049,
+        "endChar": 18
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
