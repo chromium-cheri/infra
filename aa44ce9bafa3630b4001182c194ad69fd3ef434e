@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff9d6287_b3298d6f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/args_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T22:43:35Z",
+      "side": 1,
+      "message": "nit: don\u0027t use l as variable name. (confusing in different type fonts)",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 9
+      },
+      "revId": "aa44ce9bafa3630b4001182c194ad69fd3ef434e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb34bb7c_eb959869",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/args_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T22:43:35Z",
+      "side": 1,
+      "message": "This took me a while to understand.\n\nConsider using stringset to make it a little more obvious:\n\n  unsupported :\u003d stringset.New(len(a.Invocation.Test.Dependencies))\n  for _, dep :\u003d range labels.Convert(el) {\n    unsupported.Add(dep)\n  }\n  for _, dep :\u003d range a.Invocation.Test.Dependencies {\n    unsupported.Del(dep)\n  }\n  return unsupported.ToSlice()",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 2
+      },
+      "revId": "aa44ce9bafa3630b4001182c194ad69fd3ef434e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
