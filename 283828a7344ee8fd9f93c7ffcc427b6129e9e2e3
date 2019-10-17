@@ -46,6 +46,76 @@
       "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6091d1a2_c0017b45",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2019-10-17T00:33:44Z",
+      "side": 1,
+      "message": "we need the version and keyid labels.",
+      "parentUuid": "071227a4_ace5a82a",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8510f811_3569c25b",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2019-10-17T00:33:44Z",
+      "side": 1,
+      "message": "the cr50: label will only be pvt or prepvt.",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7f916b_73e0df40",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1136059
+      },
+      "writtenOn": "2019-10-17T00:33:44Z",
+      "side": 1,
+      "message": "we call it epoch.major.minor\n\nDo we need the individual fields or can we just use a string?",
+      "range": {
+        "startLine": 191,
+        "startChar": 30,
+        "endLine": 191,
+        "endChar": 33
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
