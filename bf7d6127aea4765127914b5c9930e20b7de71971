@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6c2cf72c_4406b27a",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T23:04:20Z",
+      "side": 1,
+      "message": "Sure, we can add one given that you have project-specific configs to set, but specifically in this CL, allowed_gitiles_host is not specific to any project.\n\nI\u0027ll address what you mentioned in a separate CL, does that make sense?",
+      "parentUuid": "92d88afa_f3c41980",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0ce8657_6bf6c2d2",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
