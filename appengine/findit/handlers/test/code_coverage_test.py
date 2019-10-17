@@ -477,7 +477,15 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
     self.UpdateUnitTestConfigSettings(
         'code_coverage_settings', {
             'serve_presubmit_coverage_data': True,
-            'allowed_gitiles_host': ['chromium.googlesource.com']
+            'allowed_gitiles_host': ['chromium.googlesource.com'],
+            'postsubmit_platform_info_map': {
+                'linux': {
+                    'bucket': 'coverage',
+                    'builder': 'linux-code-coverage',
+                    'coverage_tool': 'clang',
+                    'ui_name': 'Linux (C/C++)',
+                },
+            },
         })
 
   def tearDown(self):
