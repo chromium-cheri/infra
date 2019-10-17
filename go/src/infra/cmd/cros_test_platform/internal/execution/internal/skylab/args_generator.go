@@ -98,6 +98,13 @@ func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) 
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
 	}
 
+	// Get pubsub topic for status updates if present
+	if note = a.params.GetNotification(); note != nil {
+		topic = note.GetPubsubTopic()
+	} else {
+		topic = ""
+	}
+
 	return request.Args{
 		Cmd:                     *cmd,
 		SchedulableLabels:       *labels,
@@ -105,6 +112,7 @@ func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) 
 		ParentTaskID:            a.parentTaskID,
 		Priority:                a.params.GetScheduling().GetPriority(),
 		ProvisionableDimensions: provisionableDimensions,
+		StatusTopic:             topic,
 		SwarmingTags:            a.swarmingTags(cmd),
 		Timeout:                 timeout,
 	}, nil
