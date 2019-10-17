@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "578c1d38_436f2c7f",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-17T19:12:24Z",
+      "side": 1,
+      "message": "Already fixed in a later patchset.",
+      "parentUuid": "8328ad9b_8f9056aa",
+      "range": {
+        "startLine": 140,
+        "startChar": 36,
+        "endLine": 140,
+        "endChar": 42
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d51570e6_976475f2",
         "filename": "appengine/monorail/doc/userguide/quick-start.md",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-17T17:04:25Z",
       "side": 1,
       "message": "I haven\u0027t used this feature yet, so I\u0027m not super familiar, but did we end up going with \"Fixed\" or \"Fixes\"? I remember there was a discussion on which one to use, and I thought we picked \"Fixed\" for consistency with Google3, but I\u0027m not sure.",
+      "range": {
+        "startLine": 160,
+        "startChar": 60,
+        "endLine": 160,
+        "endChar": 66
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34df787b_519c9387",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-17T19:12:24Z",
+      "side": 1,
+      "message": "I had it wrong.  Fixed.",
+      "parentUuid": "d51570e6_976475f2",
       "range": {
         "startLine": 160,
         "startChar": 60,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "03cf3dd8_f491989f",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-17T19:12:24Z",
+      "side": 1,
+      "message": "I added a comment on the issue to update the docs.   I don\u0027t think that having TODOs in the docs will scale very well, it seems better to come at it from the other direction.",
+      "parentUuid": "5f362e70_60946a7a",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 44
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c5e0a6f_e3383556",
         "filename": "appengine/monorail/doc/userguide/quick-start.md",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f79f45_73b08675",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-17T19:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c5e0a6f_e3383556",
+      "range": {
+        "startLine": 164,
+        "startChar": 33,
+        "endLine": 164,
+        "endChar": 41
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
