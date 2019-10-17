@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ade07ead_eea5a7ac",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-17T20:51:55Z",
+      "side": 1,
+      "message": "this may not work for all repos, but a good thing to have. I suspect CrOS and Fuchsia don\u0027t have this label, so the upload will hard-fail.\n\nSo, either convince those 2 to add such label to their repo OR change add retry w/o this flag if \"git cl upload\" fails.",
+      "revId": "08142f81ca1191058a32fff6f06a54d42a770d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
