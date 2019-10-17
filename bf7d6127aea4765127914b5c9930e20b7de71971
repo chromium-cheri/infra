@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "92d88afa_f3c41980",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-10-17T22:46:37Z",
+      "side": 1,
+      "message": "Will we have a preset config file for each project? something like:\n{\n  app-id:\"xxxx\",\n  project_name:\"xxx\"\n  gerrit_host: \"xxx\"\n  git_host: \"xxx\"\n  full_coverage_builders: \"xxx\"\n  incremental_coverage_builders: \"xxx\"\n  ...\n  other project specific settings\n}\nThen we could deploy appengine with config in terms of app-id",
+      "parentUuid": "fe2a04fb_42d9d463",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0ce8657_6bf6c2d2",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
