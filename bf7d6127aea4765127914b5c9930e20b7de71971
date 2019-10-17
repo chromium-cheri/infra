@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73b7ae9b_51dee320",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-10-17T19:58:43Z",
+      "side": 1,
+      "message": "what is the default value in the config? Do we need different default value for different project?",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
