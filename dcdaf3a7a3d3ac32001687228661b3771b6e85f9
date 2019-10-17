@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8328ad9b_8f9056aa",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T17:04:25Z",
+      "side": 1,
+      "message": "Nit: word -\u003e the word",
+      "range": {
+        "startLine": 140,
+        "startChar": 36,
+        "endLine": 140,
+        "endChar": 42
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d51570e6_976475f2",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T17:04:25Z",
+      "side": 1,
+      "message": "I haven\u0027t used this feature yet, so I\u0027m not super familiar, but did we end up going with \"Fixed\" or \"Fixes\"? I remember there was a discussion on which one to use, and I thought we picked \"Fixed\" for consistency with Google3, but I\u0027m not sure.",
+      "range": {
+        "startLine": 160,
+        "startChar": 60,
+        "endLine": 160,
+        "endChar": 66
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f362e70_60946a7a",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T17:04:25Z",
+      "side": 1,
+      "message": "Random thought: It\u0027d be great to eventually have Bugdroid/our eventual replacement for Bugdroid do this by default. I think crbug.com/monorail/1411 already tracks that though.\n\nDoes it make sense to add a doc TODO to change this text if/when crbug.com/monorail/1411 is resolved?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 44
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5e0a6f_e3383556",
+        "filename": "appengine/monorail/doc/userguide/quick-start.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T17:04:25Z",
+      "side": 1,
+      "message": "Nit: Bugdroid?",
+      "range": {
+        "startLine": 164,
+        "startChar": 33,
+        "endLine": 164,
+        "endChar": 41
+      },
+      "revId": "dcdaf3a7a3d3ac32001687228661b3771b6e85f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
