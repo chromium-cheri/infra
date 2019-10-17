@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cdf994ab_5b8694e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T23:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d22ba863_3a758f1a",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "dc06fe220d7597bd0ab0219c87947e4ba8db135b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "279330bd_d2f911e3",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-10-17T21:19:42Z",
       "side": 1,
       "message": "not that in all callsites, getting the map was fast (access to memory), but now each _GetPostsubmitPlatformInfoMap() call is an RPC into datastore, which is probably \u003e10x slower.\n\nthis applies to all functions that return pieces of config.\n\nthis is a general problem I\u0027ve observed in FindIt codebase: functions make expensive RPCs implicitly, and it is very easy to end up with hundreds in hidden RPC in an otherwise reasonable top-level handler. Ideally we all RPCs are obvious, e.g. we get config ONCE in the beginning. BTW, this also means that, in a given request handling, different parts of the code may see different, incompatible versions of the config, if it was modified at the same time.\n\nanyway, if it is hard to fix, I wouldn\u0027t bother, since I hope we will deprecated this code soon",
+      "revId": "dc06fe220d7597bd0ab0219c87947e4ba8db135b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bece309_fc65f514",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T23:13:31Z",
+      "side": 1,
+      "message": "But my understanding is that ndb automatically caches the results: https://cloud.google.com/appengine/docs/standard/python/ndb/cache#incontext, so only the first request is expensive, and all later ones are cached.",
+      "parentUuid": "279330bd_d2f911e3",
       "revId": "dc06fe220d7597bd0ab0219c87947e4ba8db135b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -62,6 +104,30 @@
       "revId": "dc06fe220d7597bd0ab0219c87947e4ba8db135b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca506b61_bccaa2a7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T23:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff20d8c2_298ee094",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 35
+      },
+      "revId": "dc06fe220d7597bd0ab0219c87947e4ba8db135b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
