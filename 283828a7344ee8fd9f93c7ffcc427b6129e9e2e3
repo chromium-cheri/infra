@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "87940002_81fa41ab",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-17T04:00:21Z",
+      "side": 1,
+      "message": "Partially Done. I removed the extraneous cr50-version labels.\n\nThe control file will see `cr50-ro-version` labels in the epoch.major.minor format, although they are surfaced in swarming as a collection of integers.",
+      "parentUuid": "a709579b_79baf6a0",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8510f811_3569c25b",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
         "patchSetId": 2
@@ -120,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "f673a41d_252bcf2e",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-17T04:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8510f811_3569c25b",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f7f916b_73e0df40",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 2
@@ -131,6 +179,30 @@
       "writtenOn": "2019-10-17T00:33:44Z",
       "side": 1,
       "message": "we call it epoch.major.minor\n\nDo we need the individual fields or can we just use a string?",
+      "range": {
+        "startLine": 191,
+        "startChar": 30,
+        "endLine": 191,
+        "endChar": 33
+      },
+      "revId": "283828a7344ee8fd9f93c7ffcc427b6129e9e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fe4af3a_7dc6c1fc",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-17T04:00:21Z",
+      "side": 1,
+      "message": "partially done. I renamed the fields.\n\nMy first choice would be to keep the version number components separate on the swarming side since it\u0027s slightly more robust and makes it easier to do things like schedule on the epoch + major version. That might be flexibility you don\u0027t actually need. I don\u0027t know.\n\nWe can use just a version string though.",
+      "parentUuid": "8f7f916b_73e0df40",
       "range": {
         "startLine": 191,
         "startChar": 30,
