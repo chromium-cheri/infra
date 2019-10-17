@@ -22,6 +22,30 @@
       "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6607e5d4_426a1c2b",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-10-17T20:10:24Z",
+      "side": 1,
+      "message": "There is no default value, you just need to add your host to this list.",
+      "parentUuid": "73b7ae9b_51dee320",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "bf7d6127aea4765127914b5c9930e20b7de71971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
