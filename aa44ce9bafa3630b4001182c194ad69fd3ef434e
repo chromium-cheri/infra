@@ -45,6 +45,30 @@
       "revId": "aa44ce9bafa3630b4001182c194ad69fd3ef434e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0092f3e3_dd7fdfd5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/args_generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-17T22:44:19Z",
+      "side": 1,
+      "message": "Err... the other way around: Add() a.Invocation.Test.Dependencies then Del() labels.Convert(el)",
+      "parentUuid": "eb34bb7c_eb959869",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 2
+      },
+      "revId": "aa44ce9bafa3630b4001182c194ad69fd3ef434e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
