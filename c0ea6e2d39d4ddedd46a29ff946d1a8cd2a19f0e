@@ -22,6 +22,30 @@
       "revId": "c0ea6e2d39d4ddedd46a29ff946d1a8cd2a19f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542f6d48_00d44b68",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-17T21:46:47Z",
+      "side": 1,
+      "message": "Great question. It was definitely pretty grungy to add all these manually, but I think the core API objects currently change infrequently enough that it won\u0027t be a super big deal in the long-run. Let\u0027s try it for now and see if we like it. \n\nThat said, I\u0027d love to look to see if we could find a way to generate these docs automatically based on *.proto files or similar. (There\u0027s a TODO for that earlier in this file)",
+      "parentUuid": "896ed772_6958e289",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "c0ea6e2d39d4ddedd46a29ff946d1a8cd2a19f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
