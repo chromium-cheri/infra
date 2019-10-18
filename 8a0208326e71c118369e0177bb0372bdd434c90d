@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52f6c196_4ab85f0d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/args_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-10-18T18:03:45Z",
+      "side": 1,
+      "message": "Can we add a TODO to deprecate this? This is (yet another) uncontrolled side-channel API for affecting gs_offloader behavior. Once we move to s_t_r recipe this should be a structured argument, with the recipe dropping appropriate info to e.g. side-effects description proto.",
+      "revId": "8a0208326e71c118369e0177bb0372bdd434c90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
