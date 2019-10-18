@@ -16,6 +16,47 @@
       "revId": "817c8577dd42b42e27914421e9a443e801a3242f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3519756b_341c2d15",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-18T17:53:30Z",
+      "side": 1,
+      "message": "if tags is empty, it will return https://chromeos-swarming.appspot.com/tasklist, which aligns to the spirit of empty tags. (no filtering of task list)",
+      "parentUuid": "b1c7ac4f_da5e8f8d",
+      "revId": "817c8577dd42b42e27914421e9a443e801a3242f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380adcc2_ca4975c2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-18T17:53:30Z",
+      "side": 1,
+      "message": "modified this to tasklist",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "817c8577dd42b42e27914421e9a443e801a3242f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
