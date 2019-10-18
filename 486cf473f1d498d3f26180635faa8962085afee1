@@ -45,6 +45,54 @@
       "revId": "486cf473f1d498d3f26180635faa8962085afee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8f5c863_d1a994c0",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-10-18T21:57:22Z",
+      "side": 1,
+      "message": "Done\n\nGreat point on naming.",
+      "parentUuid": "7559e5b8_d7238783",
+      "range": {
+        "startLine": 221,
+        "startChar": 36,
+        "endLine": 221,
+        "endChar": 50
+      },
+      "revId": "486cf473f1d498d3f26180635faa8962085afee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a93f2f24_9f49a76a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-10-18T21:57:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34da917d_1f2639c7",
+      "range": {
+        "startLine": 221,
+        "startChar": 25,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "486cf473f1d498d3f26180635faa8962085afee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
