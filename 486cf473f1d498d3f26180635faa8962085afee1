@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7559e5b8_d7238783",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-18T20:49:54Z",
+      "side": 1,
+      "message": "Optional naming nit: saveSuccessful -\u003e saveSuccess?\n\nI\u0027m not sure of specific style rules to cite here, but I think success feels a bit more similar to common JavaScript event naming style. ie: dragEnter, dragStart, volumeChange",
+      "range": {
+        "startLine": 221,
+        "startChar": 36,
+        "endLine": 221,
+        "endChar": 50
+      },
+      "revId": "486cf473f1d498d3f26180635faa8962085afee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34da917d_1f2639c7",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-18T20:49:54Z",
+      "side": 1,
+      "message": "Not necessary for this CL, but if we wanted to display the names of the hotlists that were saved, we could use the CustomEvent constructor instead of Event and add a customEventInit Object with a structure that\u0027s something like: \n\n{\n  detail: {\n    updatedHotlists: [\u0027hotlist-name1\u0027, \u0027hotlist2\u0027],\n  },\n}",
+      "range": {
+        "startLine": 221,
+        "startChar": 25,
+        "endLine": 221,
+        "endChar": 52
+      },
+      "revId": "486cf473f1d498d3f26180635faa8962085afee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
