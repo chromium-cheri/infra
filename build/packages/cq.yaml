@@ -1,0 +1,51 @@
+package: infra/cq/${platform}
+description: Virtual environment + CQ python code with dependencies.
+platforms:
+  - linux-amd64
+
+uses_python_env: true
+go_packages:
+  - infra/tools/cloudtail/cmd/cloudtail
+
+# Default is "symlink", which is usually highly confusing. "copy" mode implies
+# longer period of inconsistency when unpacking a new version on top of previous
+# one. Presumably gclient-based deployment solution suffered the same issue and
+# it wasn't a problem.
+install_mode: copy
+
+# This is actually gclient solution root, since infra/ENV has symlinks
+# into infra/.
+root: ../../../
+
+data:
+  # Virtual environment with infra deps. Also has symlink to infra/*
+  # code hidden inside.
+  - dir: infra/ENV
+    exclude:
+      # Exclude unneeded and unrelocatable files.
+      - .*\.pyc
+      - .*/pip-.*-build/.*
+      - bin/activate
+      - bin/activate\.csh
+      - bin/activate\.fish
+      - lib/.*/site-packages/.*\.dist-info/RECORD
+      - pip-selfcheck\.json
+
+  # The CQ itself.
+  - dir: infra/infra/services/cq
+    exclude:
+      - .*\.pyc
+      # From .gitignore.
+      - workdir/.*\.json
+
+  - file: infra/infra/__init__.py
+  - file: infra/infra/services/__init__.py
+
+  # Launcher with dependencies, knows how to boot venv.
+  - file: infra/bootstrap/remove_orphaned_pycs.py
+  - file: infra/bootstrap/run_helper.py
+  - file: infra/run.py
+  - file: infra/test.py
+
+  # Where to put info about installed package version.
+  - version_file: CIPD_VERSION.json
