@@ -1,0 +1,26 @@
+[
+  {
+    "fields": {
+      "action": "cq_start",
+      "config_revision": "deadbeef",
+      "project": "chromium",
+      "timestamp": 1545609600.0
+    },
+    "tags": [
+      "action=cq_start",
+      "project=chromium"
+    ]
+  },
+  {
+    "fields": {
+      "action": "cq_stop",
+      "config_revision": "deadbeef",
+      "project": "chromium",
+      "timestamp": 1545609600.0
+    },
+    "tags": [
+      "action=cq_stop",
+      "project=chromium"
+    ]
+  }
+]

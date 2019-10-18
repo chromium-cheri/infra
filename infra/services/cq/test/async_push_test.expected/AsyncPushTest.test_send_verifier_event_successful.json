@@ -1,0 +1,30 @@
+{
+  "bigquery": [
+    {
+      "action": "VERIFIER_CUSTOM_TRYBOTS",
+      "attempt_key": "d1211e53af0c45578ddbda5b695e077cdc2f31bcb251e2c1f0d19ba0",
+      "attempt_start_usec": 1417392000000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "42",
+      "patchset": "4",
+      "timestamp_millis": 1498260228000
+    },
+    {
+      "action": "VERIFIER_NOTRY",
+      "attempt_key": "d1211e53af0c45578ddbda5b695e077cdc2f31bcb251e2c1f0d19ba0",
+      "attempt_start_usec": 1417392000000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "42",
+      "patchset": "4",
+      "timestamp_millis": 1498260228000
+    }
+  ]
+}

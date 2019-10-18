@@ -1,0 +1,129 @@
+{
+  "bigquery": [
+    {
+      "action": "PATCH_START",
+      "attempt_key": "ddea31b0a0ed1f96b82437f1cf9df3331114cbd97c43fb2fdd13fc43",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "11",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_START",
+      "attempt_key": "479b192eae0da235204e5a272b89cdf22c097bc87e1d3d24aedfca83",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "12",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_START",
+      "attempt_key": "4e70d923dc76d2ed7ae9f4f67fe5006f264d29399c3bdfc6f9c06acc",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "13",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_FAILED",
+      "attempt_key": "479b192eae0da235204e5a272b89cdf22c097bc87e1d3d24aedfca83",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": {
+        "fail_type": "MANUAL_CANCEL",
+        "failed_try_jobs": [],
+        "verifier": "UNKNOWN_VERIFIER"
+      },
+      "issue": "12",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_STOP",
+      "attempt_key": "479b192eae0da235204e5a272b89cdf22c097bc87e1d3d24aedfca83",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "12",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_FAILED",
+      "attempt_key": "4e70d923dc76d2ed7ae9f4f67fe5006f264d29399c3bdfc6f9c06acc",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": {
+        "fail_type": "MANUAL_CANCEL",
+        "failed_try_jobs": [],
+        "verifier": "UNKNOWN_VERIFIER"
+      },
+      "issue": "13",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_STOP",
+      "attempt_key": "4e70d923dc76d2ed7ae9f4f67fe5006f264d29399c3bdfc6f9c06acc",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "13",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_START",
+      "attempt_key": "9f89930857f6581e7dba4cc91d60d13c7245a33ddbdbd85ccf1e3182",
+      "attempt_start_usec": 1514073605000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "12",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_START",
+      "attempt_key": "537c583b18e1f5291e1ecc7a1399ffa30c9689d870aadd69c1043f7b",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "14",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    }
+  ]
+}

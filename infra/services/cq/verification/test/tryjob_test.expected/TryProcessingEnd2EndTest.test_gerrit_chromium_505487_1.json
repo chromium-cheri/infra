@@ -1,0 +1,402 @@
+{
+  "bigquery": [
+    {
+      "action": "VERIFIER_CUSTOM_TRYBOTS",
+      "attempt_key": "022d41eed7ad0624bcf777fc00796d91b864ff3ecd5906f6c4cf8afb",
+      "attempt_start_usec": 1494622394000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "chromium/chromium/src",
+      "dry_run": true,
+      "earliest_equivalent_patchset": 1,
+      "failure_reason": null,
+      "issue": "505487",
+      "patchset": "1",
+      "timestamp_millis": 1494585811000
+    },
+    {
+      "action": "VERIFIER_TRIGGER",
+      "attempt_key": "022d41eed7ad0624bcf777fc00796d91b864ff3ecd5906f6c4cf8afb",
+      "attempt_start_usec": 1494622394000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "chromium/chromium/src",
+      "dry_run": true,
+      "earliest_equivalent_patchset": 1,
+      "failure_reason": null,
+      "issue": "505487",
+      "patchset": "1",
+      "timestamp_millis": 1494585811000
+    },
+    {
+      "action": "VERIFIER_JOBS_UPDATE",
+      "attempt_key": "022d41eed7ad0624bcf777fc00796d91b864ff3ecd5906f6c4cf8afb",
+      "attempt_start_usec": 1494622394000000,
+      "contributing_buildbucket_ids": [
+        8979768526404272704,
+        8979770565966776768,
+        8979770565968957728,
+        8979770565971793360
+      ],
+      "cq_name": "chromium/chromium/src",
+      "dry_run": true,
+      "earliest_equivalent_patchset": 1,
+      "failure_reason": null,
+      "issue": "505487",
+      "patchset": "1",
+      "timestamp_millis": 1494585811000
+    },
+    {
+      "action": "VERIFIER_TRIGGER",
+      "attempt_key": "022d41eed7ad0624bcf777fc00796d91b864ff3ecd5906f6c4cf8afb",
+      "attempt_start_usec": 1494622394000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "chromium/chromium/src",
+      "dry_run": true,
+      "earliest_equivalent_patchset": 1,
+      "failure_reason": null,
+      "issue": "505487",
+      "patchset": "1",
+      "timestamp_millis": 1494585811000
+    }
+  ],
+  "status_app": [
+    {
+      "fields": {
+        "action": "verifier_custom_trybots",
+        "attempt_start_ts": 1494622394000000,
+        "codereview_hostname": "chromium-review.googlesource.com",
+        "dry_run": true,
+        "issue": 505487,
+        "owner": "tandrii@chromium.org",
+        "patchset": 1,
+        "project": "chromium/chromium/src",
+        "timestamp": 1494585811,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_custom_trybots",
+        "codereview_hostname=chromium-review.googlesource.com",
+        "issue=505487",
+        "owner=tandrii@chromium.org",
+        "patchset=1",
+        "project=chromium/chromium/src",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_start",
+        "attempt_start_ts": 1494622394000000,
+        "codereview_hostname": "chromium-review.googlesource.com",
+        "dry_run": true,
+        "issue": 505487,
+        "owner": "tandrii@chromium.org",
+        "patchset": 1,
+        "project": "chromium/chromium/src",
+        "timestamp": 1494585811,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_start",
+        "codereview_hostname=chromium-review.googlesource.com",
+        "issue=505487",
+        "owner=tandrii@chromium.org",
+        "patchset=1",
+        "project=chromium/chromium/src",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_trigger",
+        "attempt_start_ts": 1494622394000000,
+        "codereview_hostname": "chromium-review.googlesource.com",
+        "dry_run": true,
+        "issue": 505487,
+        "owner": "tandrii@chromium.org",
+        "patchset": 1,
+        "project": "chromium/chromium/src",
+        "timestamp": 1494585811,
+        "trybots": {
+          "luci.chromium.try": {
+            "cast_shell_android": [
+              "defaulttests"
+            ],
+            "chromium_presubmit": [
+              "defaulttests"
+            ],
+            "ios-device": [
+              "defaulttests"
+            ],
+            "linux_chromium_chromeos_ozone_rel_ng": [
+              "defaulttests"
+            ],
+            "parent_to_be_triggered": [
+              "defaulttests"
+            ]
+          },
+          "master.tryserver.blink": {
+            "linux_trusty_blink_rel": [
+              "defaulttests"
+            ]
+          },
+          "master.tryserver.chromium.mac": {
+            "mac_optional_gpu_tests_rel": [
+              "defaulttests"
+            ]
+          }
+        },
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_trigger",
+        "codereview_hostname=chromium-review.googlesource.com",
+        "issue=505487",
+        "owner=tandrii@chromium.org",
+        "patchset=1",
+        "project=chromium/chromium/src",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_jobs_update",
+        "attempt_start_ts": 1494622394000000,
+        "codereview_hostname": "chromium-review.googlesource.com",
+        "dry_run": true,
+        "issue": 505487,
+        "jobs": {
+          "JOB_RUNNING": [
+            {
+              "build_properties": {},
+              "builder": "chromium_presubmit",
+              "category": "",
+              "created_ts": "2017-05-12 20:53:31.302800+00:00",
+              "do_not_retry": false,
+              "job_state": "JOB_RUNNING",
+              "master": "luci.chromium.try",
+              "result": -1,
+              "status_changed_ts": "2017-05-12 20:53:56.507210+00:00",
+              "url": "http://build.chromium.org/p/tryserver.chromium.linux/builders/chromium_presubmit/builds/435861"
+            }
+          ],
+          "JOB_SUCCEEDED": [
+            {
+              "build_properties": {
+                "attempt_start_ts": 1494620446000000,
+                "blamelist": [
+                  "tandrii@chromium.org"
+                ],
+                "branch": null,
+                "buildbotURL": "http://build.chromium.org/p/tryserver.blink/",
+                "buildername": "linux_trusty_blink_rel",
+                "buildnumber": 9414,
+                "category": "cq",
+                "got_angle_revision": "82830edeacade1dd52ba8bc2338ecb195641c5e3",
+                "got_buildtools_revision": null,
+                "got_nacl_revision": "aac1de245362df94cb40042e5fbc9059b0d0874b",
+                "got_revision": "22f197b4c0399140f9cf118136a8c96b8ad8af9a",
+                "got_revision_cp": "refs/heads/master@{#471428}",
+                "got_swarming_client_revision": null,
+                "got_v8_revision": "071b1f432154ea6cd332d918fe514d55deb55194",
+                "got_v8_revision_cp": "refs/heads/6.0.200@{#1}",
+                "got_webrtc_revision": "b2a88552d51ffeb5f3159f65fafa12cab912c4de",
+                "got_webrtc_revision_cp": "refs/heads/master@{#18079}",
+                "log_location": "logdog://luci-logdog.appspot.com/chromium/bb/tryserver.blink/linux_trusty_blink_rel/9414/+/recipes/annotations",
+                "logdog_prefix": "bb/tryserver.blink/linux_trusty_blink_rel/9414",
+                "logdog_project": "chromium",
+                "master": "master.tryserver.blink",
+                "mastername": "tryserver.blink",
+                "patch_gerrit_url": "https://chromium-review.googlesource.com",
+                "patch_issue": 505487,
+                "patch_project": "chromium/src",
+                "patch_ref": "refs/changes/87/505487/1",
+                "patch_repository_url": "https://chromium.googlesource.com/chromium/src",
+                "patch_set": 1,
+                "patch_storage": "gerrit",
+                "project": "",
+                "reason": "CQ",
+                "repository": "https://chromium.googlesource.com/chromium/src",
+                "requestedAt": 1494620475,
+                "requester": "commit-bot@chromium.org",
+                "revision": "",
+                "slavename": "slave503-c4",
+                "subproject_tag": "chromium",
+                "workdir": "/b/build/slave/linux_trusty_layout"
+              },
+              "builder": "linux_trusty_blink_rel",
+              "buildnumber": 9414,
+              "category": "",
+              "created_ts": "2017-05-12 20:21:06.223660+00:00",
+              "do_not_retry": false,
+              "job_state": "JOB_SUCCEEDED",
+              "master": "master.tryserver.blink",
+              "result": 0,
+              "status_changed_ts": "2017-05-12 20:25:32.724000+00:00",
+              "url": "http://build.chromium.org/p/tryserver.blink/builders/linux_trusty_blink_rel/builds/9414"
+            },
+            {
+              "build_properties": {
+                "attempt_start_ts": 1494620446000000,
+                "blamelist": [
+                  "tandrii@chromium.org"
+                ],
+                "branch": null,
+                "buildbotURL": "http://build.chromium.org/p/tryserver.chromium.mac/",
+                "buildername": "mac_optional_gpu_tests_rel",
+                "buildnumber": 10103,
+                "category": "cq",
+                "got_angle_revision": "2b324d50bb978516bca302d8520ae7e7bd3b56c2",
+                "got_buildtools_revision": null,
+                "got_nacl_revision": "aac1de245362df94cb40042e5fbc9059b0d0874b",
+                "got_revision": "22f197b4c0399140f9cf118136a8c96b8ad8af9a",
+                "got_revision_cp": "refs/heads/master@{#471428}",
+                "got_swarming_client_revision": null,
+                "got_v8_revision": "071b1f432154ea6cd332d918fe514d55deb55194",
+                "got_v8_revision_cp": "refs/heads/6.0.200@{#1}",
+                "got_webrtc_revision": "b2a88552d51ffeb5f3159f65fafa12cab912c4de",
+                "got_webrtc_revision_cp": "refs/heads/master@{#18079}",
+                "log_location": "logdog://luci-logdog.appspot.com/chromium/bb/tryserver.chromium.mac/mac_optional_gpu_tests_rel/10103/+/recipes/annotations",
+                "logdog_prefix": "bb/tryserver.chromium.mac/mac_optional_gpu_tests_rel/10103",
+                "logdog_project": "chromium",
+                "master": "master.tryserver.chromium.mac",
+                "mastername": "tryserver.chromium.mac",
+                "patch_gerrit_url": "https://chromium-review.googlesource.com",
+                "patch_issue": 505487,
+                "patch_project": "chromium/src",
+                "patch_ref": "refs/changes/87/505487/1",
+                "patch_repository_url": "https://chromium.googlesource.com/chromium/src",
+                "patch_set": 1,
+                "patch_storage": "gerrit",
+                "project": "",
+                "reason": "CQ",
+                "repository": "https://chromium.googlesource.com/chromium/src",
+                "requestedAt": 1494620474,
+                "requester": "commit-bot@chromium.org",
+                "revision": "",
+                "slavename": "vm645-m4",
+                "subproject_tag": "chromium",
+                "workdir": "/b/build/slave/mac"
+              },
+              "builder": "mac_optional_gpu_tests_rel",
+              "buildnumber": 10103,
+              "category": "",
+              "created_ts": "2017-05-12 20:21:06.221910+00:00",
+              "do_not_retry": false,
+              "job_state": "JOB_SUCCEEDED",
+              "master": "master.tryserver.chromium.mac",
+              "result": 0,
+              "status_changed_ts": "2017-05-12 20:24:12.123910+00:00",
+              "url": "http://build.chromium.org/p/tryserver.chromium.mac/builders/mac_optional_gpu_tests_rel/builds/10103"
+            },
+            {
+              "build_properties": {
+                "attempt_start_ts": 1494620446000000,
+                "blamelist": [
+                  "tandrii@chromium.org"
+                ],
+                "branch": null,
+                "buildbotURL": "http://build.chromium.org/p/tryserver.chromium.linux/",
+                "buildername": "linux_chromium_chromeos_ozone_rel_ng",
+                "buildnumber": 383556,
+                "category": "cq",
+                "got_angle_revision": "82830edeacade1dd52ba8bc2338ecb195641c5e3",
+                "got_buildtools_revision": null,
+                "got_nacl_revision": "aac1de245362df94cb40042e5fbc9059b0d0874b",
+                "got_revision": "fedd10504893bddc12db34e26e8749f8a87a3ec0",
+                "got_revision_cp": "refs/heads/master@{#471429}",
+                "got_swarming_client_revision": null,
+                "got_v8_revision": "071b1f432154ea6cd332d918fe514d55deb55194",
+                "got_v8_revision_cp": "refs/heads/6.0.200@{#1}",
+                "got_webrtc_revision": "b2a88552d51ffeb5f3159f65fafa12cab912c4de",
+                "got_webrtc_revision_cp": "refs/heads/master@{#18079}",
+                "log_location": "logdog://luci-logdog.appspot.com/chromium/bb/tryserver.chromium.linux/linux_chromium_chromeos_ozone_rel_ng/383556/+/recipes/annotations",
+                "logdog_prefix": "bb/tryserver.chromium.linux/linux_chromium_chromeos_ozone_rel_ng/383556",
+                "logdog_project": "chromium",
+                "master": "master.tryserver.chromium.linux",
+                "mastername": "tryserver.chromium.linux",
+                "patch_gerrit_url": "https://chromium-review.googlesource.com",
+                "patch_issue": 505487,
+                "patch_project": "chromium/src",
+                "patch_ref": "refs/changes/87/505487/1",
+                "patch_repository_url": "https://chromium.googlesource.com/chromium/src",
+                "patch_set": 1,
+                "patch_storage": "gerrit",
+                "preferred_builder": "linux_chromium_chromeos_ozone_rel_ng",
+                "project": "",
+                "reason": "CQ",
+                "repository": "https://chromium.googlesource.com/chromium/src",
+                "requestedAt": 1494620554,
+                "requester": "commit-bot@chromium.org",
+                "revision": "",
+                "slavename": "slave388-c4",
+                "subproject_tag": "chromium",
+                "workdir": "/b/build/slave/remote_run"
+              },
+              "builder": "linux_chromium_chromeos_ozone_rel_ng",
+              "buildnumber": 383556,
+              "category": "",
+              "created_ts": "2017-05-12 20:21:06.218670+00:00",
+              "do_not_retry": false,
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.chromium.try",
+              "result": 0,
+              "status_changed_ts": "2017-05-12 20:32:53.055990+00:00",
+              "url": "http://build.chromium.org/p/tryserver.chromium.linux/builders/linux_chromium_chromeos_ozone_rel_ng/builds/383556"
+            }
+          ]
+        },
+        "owner": "tandrii@chromium.org",
+        "patchset": 1,
+        "project": "chromium/chromium/src",
+        "timestamp": 1494585811,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_jobs_update",
+        "codereview_hostname=chromium-review.googlesource.com",
+        "issue=505487",
+        "owner=tandrii@chromium.org",
+        "patchset=1",
+        "project=chromium/chromium/src",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_trigger",
+        "attempt_start_ts": 1494622394000000,
+        "codereview_hostname": "chromium-review.googlesource.com",
+        "dry_run": true,
+        "issue": 505487,
+        "owner": "tandrii@chromium.org",
+        "patchset": 1,
+        "project": "chromium/chromium/src",
+        "timestamp": 1494585811,
+        "trybots": {
+          "luci.chromium.try": {
+            "cast_shell_android": [
+              "defaulttests"
+            ],
+            "ios-device": [
+              "defaulttests"
+            ],
+            "parent_to_be_triggered": [
+              "defaulttests"
+            ]
+          }
+        },
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_trigger",
+        "codereview_hostname=chromium-review.googlesource.com",
+        "issue=505487",
+        "owner=tandrii@chromium.org",
+        "patchset=1",
+        "project=chromium/chromium/src",
+        "verifier=try job"
+      ]
+    }
+  ],
+  "verifier_status_state": "PRIVILEGED_PROCESSING"
+}

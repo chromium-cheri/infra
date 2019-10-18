@@ -1,0 +1,112 @@
+{
+  "bigquery": [
+    {
+      "action": "VERIFIER_JOBS_UPDATE",
+      "attempt_key": "7af3027a774d489ae50a3914c1ec9bb8f6affa9800da00e0d2583897",
+      "attempt_start_usec": 1417406400000000,
+      "contributing_buildbucket_ids": [
+        8981779097466040751,
+        8981779097466040752
+      ],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "11",
+      "patchset": "4",
+      "timestamp_millis": 1498260228000
+    },
+    {
+      "action": "VERIFIER_JOBS_UPDATE",
+      "attempt_key": "7af3027a774d489ae50a3914c1ec9bb8f6affa9800da00e0d2583897",
+      "attempt_start_usec": 1417406400000000,
+      "contributing_buildbucket_ids": [
+        8981779097466040751,
+        8981779097466040752
+      ],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "12",
+      "patchset": "4",
+      "timestamp_millis": 1498260228000
+    }
+  ],
+  "legacy": [
+    {
+      "fields": {
+        "action": "verifier_jobs_update",
+        "attempt_start_ts": 1417406400000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 11,
+        "jobs": {
+          "JOB_RUNNING": [
+            {
+              "build_properties": {},
+              "builder": "bot1",
+              "category": "",
+              "created_ts": "2015-11-29 10:55:30.501000+00:00",
+              "master": "luci.p.try",
+              "result": -1,
+              "status_changed_ts": "2015-11-29 10:59:00.123456+00:00",
+              "url": "http://ci.chromium.org/b/123"
+            }
+          ]
+        },
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1498260228,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_jobs_update",
+        "codereview_hostname=x-review.example.com",
+        "issue=11",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_jobs_update",
+        "attempt_start_ts": 1417406400000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 12,
+        "jobs": {
+          "JOB_RUNNING": [
+            {
+              "build_properties": {},
+              "builder": "bot1",
+              "category": "",
+              "created_ts": "2015-11-29 10:55:30.501000+00:00",
+              "master": "luci.p.try",
+              "result": -1,
+              "status_changed_ts": "2015-11-29 10:59:00.123456+00:00",
+              "url": "http://ci.chromium.org/b/123"
+            }
+          ]
+        },
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1498260228,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_jobs_update",
+        "codereview_hostname=x-review.example.com",
+        "issue=12",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    }
+  ]
+}

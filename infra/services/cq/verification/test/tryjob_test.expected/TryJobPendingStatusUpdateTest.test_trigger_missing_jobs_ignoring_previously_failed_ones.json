@@ -1,0 +1,101 @@
+{
+  "status_app": [
+    {
+      "fields": {
+        "action": "verifier_start",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_start",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_jobs_update",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "jobs": {
+          "JOB_NOT_TRIGGERED": [],
+          "JOB_PENDING": [
+            {
+              "build_properties": {
+                "buildername": "bot11"
+              },
+              "builder": "bot11",
+              "created_ts": "2014-12-01 00:00:05+00:00",
+              "job_state": "JOB_PENDING",
+              "master": "luci.p.try",
+              "result": 6,
+              "status_changed_ts": "2014-12-01 00:00:05+00:00"
+            }
+          ]
+        },
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_jobs_update",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_trigger",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "trybots": {
+          "luci.p.try": {
+            "bot12": [
+              "defaulttests"
+            ]
+          },
+          "luci.p2.b2": {
+            "bot21": [
+              "defaulttests"
+            ]
+          }
+        },
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_trigger",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    }
+  ]
+}
