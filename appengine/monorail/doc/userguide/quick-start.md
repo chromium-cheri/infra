@@ -1,6 +1,6 @@
 # Monorail Quick Start
 
-## Mission: track issues to help improve software products.
+## Mission: Track issues to help improve software products
 
 Monorail’s mission is to track issues to help improve software
 products.  Every piece of information stored in Monorail’s database is
