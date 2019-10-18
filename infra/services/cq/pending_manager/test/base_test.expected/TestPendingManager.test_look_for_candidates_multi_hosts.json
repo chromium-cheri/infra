@@ -1,0 +1,43 @@
+{
+  "bigquery": [
+    {
+      "action": "PATCH_START",
+      "attempt_key": "aa4c2be6dcf3bcb8ab3f3ed7172b93f03c71a499002c1375903a2bcf",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "1",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_START",
+      "attempt_key": "efac3f71d8e23a26e9c9941e08bbe6cccbc746b212e6d54fecbb1739",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "2",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_START",
+      "attempt_key": "e3639a3400ecd63942f0600eef18180fe0a114b1cee3e70dab004df2",
+      "attempt_start_usec": 1514073600000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "y/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "1",
+      "patchset": "4",
+      "timestamp_millis": 1545609600000
+    }
+  ]
+}

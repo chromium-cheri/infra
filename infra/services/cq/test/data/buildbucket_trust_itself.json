@@ -1,0 +1,38 @@
+{
+ "builds": [
+	{
+		"status": "COMPLETED",
+		"created_ts": "1559979166292923",
+		"canary_preference": "PROD",
+		"tags": [
+		 "builder:luci-go-try-trusty-64",
+		 "buildset:patch/gerrit/chromium-review.googlesource.com/1650292/8",
+		 "cq_experimental:false",
+		 "swarming_hostname:chromium-swarm.appspot.com",
+		 "swarming_tag:log_location:logdog://logs.chromium.org/infra/buildbucket/cr-buildbucket.appspot.com/8911237001684484608/+/annotations",
+		 "swarming_tag:luci_project:infra",
+		 "swarming_tag:os:Linux",
+		 "swarming_tag:recipe_name:luci_go",
+		 "swarming_tag:recipe_package:infra/recipe_bundles/chromium.googlesource.com/infra/infra",
+		 "swarming_task_id:454ed2a1c82eee10",
+		 "user_agent:cq"
+		],
+		"url": "https://ci.chromium.org/b/8911237001684484608",
+		"bucket": "luci.infra.try",
+		"result_details_json": "{\"properties\": {\"$recipe_engine/cq\": {\"active\": true, \"cls\": [{\"gerrit\": {\"change\": \"1650292\", \"host\": \"chromium-review.googlesource.com\", \"patchset\": \"8\", \"project\": \"infra/luci/luci-go\"}}], \"dry_run\": true, \"top_level\": true}, \"$recipe_engine/path\": {\"cache_dir\": \"/b/s/w/ir/cache\", \"temp_dir\": \"/b/s/w/ir/tmp/rt\"}, \"$recipe_engine/runtime\": {\"is_experimental\": false, \"is_luci\": true}, \"blamelist\": [\"vadimsh@chromium.org\"], \"bot_id\": \"luci-flex-try-trusty-15-bo0x\", \"buildername\": \"luci-go-try-trusty-64\", \"category\": \"cq\", \"got_revision\": \"63788bccc4fc7579910c40bff668a9225fa63597\", \"patch_gerrit_url\": \"https://chromium-review.googlesource.com\", \"patch_issue\": 1650292, \"patch_project\": \"infra/luci/luci-go\", \"patch_ref\": \"refs/changes/92/1650292/8\", \"patch_repository_url\": \"https://chromium.googlesource.com/infra/luci/luci-go\", \"patch_set\": 8, \"patch_storage\": \"gerrit\", \"path_config\": \"generic\", \"reason\": \"CQ\", \"recipe\": \"luci_go\", \"repository\": \"https://chromium.googlesource.com/infra/luci/luci-go\", \"revision\": \"HEAD\"}, \"swarming\": {\"bot_dimensions\": {\"caches\": [\"builder_1d4300334f5110686ec99436015398827a9b2e7bbca416c205286f584b61264a_v2\", \"builder_676e679274beeb4550f3ab837a03c5f2cdabaa5f9532441ad95b2a8ab7b46115_v2\", \"builder_70ac20689e2e1062441bd302de93867f688639eff781e2d26be06c3e9035b823_v2\", \"builder_8b51eee8887e922a23769f4b8a49839e380668035a7295e1ab59afd4cf3a922e_v2\", \"git\", \"goma_v2\", \"infra_gclient_with_go\", \"vpython\"], \"cores\": [\"8\"], \"cpu\": [\"x86\", \"x86-64\", \"x86-64-Broadwell_GCE\", \"x86-64-avx2\"], \"gce\": [\"1\"], \"gpu\": [\"none\"], \"id\": [\"luci-flex-try-trusty-15-bo0x\"], \"image\": [\"chrome-trusty-19041600-95c8804d634\"], \"inside_docker\": [\"0\"], \"kvm\": [\"1\"], \"machine_type\": [\"n1-standard-8\"], \"os\": [\"Linux\", \"Ubuntu\", \"Ubuntu-14.04\"], \"pool\": [\"luci.flex.try\"], \"python\": [\"2.7.6\"], \"server_version\": [\"4332-2f8e532\"], \"ssd\": [\"0\"], \"zone\": [\"us\", \"us-west\", \"us-west1\", \"us-west1-a\"]}}}",
+		"created_by": "user:test-fake-account@commit-queue-dev.iam.gserviceaccount.com",
+		"status_changed_ts": "1559979383588646",
+		"canary": false,
+		"id": "8911237001684484608",
+		"project": "infra",
+		"updated_ts": "1559979383602979",
+		"result": "SUCCESS",
+		"service_account": "infra-try-builder@chops-service-accounts.iam.gserviceaccount.com",
+		"utcnow_ts": "1560271716088268",
+		"parameters_json": "{\"builder_name\": \"luci-go-try-trusty-64\", \"changes\": [{\"author\": {\"email\": \"vadimsh@chromium.org\"}, \"repo_url\": \"https://chromium.googlesource.com/infra/luci/luci-go\"}], \"properties\": {\"$recipe_engine/cq\": {\"active\": true, \"cls\": [{\"gerrit\": {\"change\": \"1650292\", \"host\": \"chromium-review.googlesource.com\", \"patchset\": \"8\", \"project\": \"infra/luci/luci-go\"}}], \"dry_run\": true, \"top_level\": true}, \"category\": \"cq\", \"patch_gerrit_url\": \"https://chromium-review.googlesource.com\", \"patch_issue\": 1650292, \"patch_project\": \"infra/luci/luci-go\", \"patch_ref\": \"refs/changes/92/1650292/8\", \"patch_repository_url\": \"https://chromium.googlesource.com/infra/luci/luci-go\", \"patch_set\": 8, \"patch_storage\": \"gerrit\", \"reason\": \"CQ\", \"revision\": \"HEAD\", \"NOTE_THIS_EXTRA_PROPERTY\": \"CQ WONT EXAMINE IT\"}}",
+		"completed_ts": "1559979382984459",
+		"experimental": false,
+		"started_ts": "1559979173851397"
+	 }
+ ]
+}

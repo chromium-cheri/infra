@@ -1,0 +1,17 @@
+{
+  "bigquery": [
+    {
+      "action": "VERIFIER_PASS",
+      "attempt_key": "5ef4911342549086cd62d536b869de25380fa5741a2d8df5262db2b6",
+      "attempt_start_usec": 1417392000000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": null,
+      "issue": "123",
+      "patchset": "4",
+      "timestamp_millis": 1498260228000
+    }
+  ]
+}

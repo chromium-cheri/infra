@@ -1,0 +1,32 @@
+{
+ "builds": [
+   {
+    "status": "COMPLETED",
+    "created_ts": "1559763859366077",
+    "canary_preference": "PROD",
+    "tags": [
+     "builder:Housekeeper-OnDemand-Presubmit",
+     "buildset:patch/gerrit/skia-review.googlesource.com/218656/1",
+     "cq_experimental:false",
+     "user_agent:cq"
+    ],
+    "url": "https://task-scheduler.skia.org/job/zBAg8UDv8Hup7NUSSRL1",
+    "bucket": "skia.primary",
+    "result_details_json": "{\"job\": {\"buildbucketBuildId\": 8911462767359171824, \"buildbucketLeaseKey\": 884392623, \"created\": \"2019-06-05T19:44:22.955483Z\", \"dbModified\": \"2019-06-05T19:45:16.002778Z\", \"dependencies\": {\"Housekeeper-OnDemand-Presubmit\": []}, \"finished\": \"2019-06-05T19:45:16.002777Z\", \"id\": \"zBAg8UDv8Hup7NUSSRL1\", \"isForce\": true, \"issue\": \"218656\", \"name\": \"Housekeeper-OnDemand-Presubmit\", \"patch_repo\": \"https://skia.googlesource.com/buildbot.git\", \"patchset\": \"1\", \"priority\": 1, \"repo\": \"https://skia.googlesource.com/buildbot.git\", \"revision\": \"326c4dc30d5cb08b5b0596796ad06c0d65a998d9\", \"server\": \"https://skia-review.googlesource.com\", \"status\": \"CANCELED\", \"tasks\": {\"Housekeeper-OnDemand-Presubmit\": [{\"attempt\": 0, \"id\": \"e6Ld02irqoEqDysW6OmN\", \"max_attempts\": 2, \"status\": \"\", \"swarmingTaskId\": \"4541fdbdb50c0c10\"}]}}, \"properties\": {}}",
+    "created_by": "user:5071639625-1lppvbtck1morgivc6sq4dul7klu27sd@developer.gserviceaccount.com",
+    "status_changed_ts": "1559763965815289",
+    "canary": false,
+    "id": "8911462767359171824",
+    "project": "skia",
+    "updated_ts": "1559763965821842",
+    "result": "FAILURE",
+    "service_account": "",
+    "utcnow_ts": "1559765514983372",
+    "parameters_json": "{\"builder_name\": \"Housekeeper-OnDemand-Presubmit\", \"changes\": [{\"author\": {\"email\": \"borenet@google.com\"}, \"repo_url\": \"https://skia.googlesource.com/buildbot\"}], \"properties\": {\"$recipe_engine/cq\": {\"active\": true, \"cls\": [{\"gerrit\": {\"change\": \"218656\", \"host\": \"skia-review.googlesource.com\", \"patchset\": \"1\", \"project\": \"buildbot\"}}], \"dry_run\": true, \"top_level\": true}, \"category\": \"cq\", \"patch_gerrit_url\": \"https://skia-review.googlesource.com\", \"patch_issue\": 218656, \"patch_project\": \"buildbot\", \"patch_ref\": \"refs/changes/56/218656/1\", \"patch_repository_url\": \"https://skia.googlesource.com/buildbot\", \"patch_set\": 1, \"patch_storage\": \"gerrit\", \"reason\": \"CQ\", \"revision\": \"HEAD\"}}",
+    "failure_reason": "BUILD_FAILURE",
+    "completed_ts": "1559763965815289",
+    "experimental": false,
+    "started_ts": "1559763868087533"
+   }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+  "status_app": [
+    {
+      "fields": {
+        "action": "verifier_start",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_start",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_jobs_update",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "jobs": {
+          "JOB_SUCCEEDED": [
+            {
+              "build_properties": {
+                "buildername": "bot11"
+              },
+              "builder": "bot11",
+              "created_ts": "2014-12-01 00:00:05+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p.try",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:05+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "bot12"
+              },
+              "builder": "bot12",
+              "created_ts": "2014-12-01 00:00:05+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p.try",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:05+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "bot21",
+                "triggered_build_ids": [
+                  211,
+                  212
+                ]
+              },
+              "builder": "bot21",
+              "created_ts": "2014-12-01 00:00:05+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:05+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "child1",
+                "parent_buildername": "bot21"
+              },
+              "builder": "child1",
+              "created_ts": "2014-12-01 00:00:10+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:10+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "child1",
+                "parent_buildername": "bot21"
+              },
+              "builder": "child1",
+              "created_ts": "2014-12-01 00:00:10+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:10+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "child2",
+                "parent_buildername": "bot21",
+                "triggered_build_ids": [
+                  2121
+                ]
+              },
+              "builder": "child2",
+              "created_ts": "2014-12-01 00:00:13+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:13+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "child2",
+                "parent_buildername": "bot21",
+                "triggered_build_ids": [
+                  2121
+                ]
+              },
+              "builder": "child2",
+              "created_ts": "2014-12-01 00:00:13+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:13+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "grandchild1",
+                "parent_buildername": "child2"
+              },
+              "builder": "grandchild1",
+              "created_ts": "2014-12-01 00:00:20+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:20+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "grandchild1",
+                "parent_buildername": "child2"
+              },
+              "builder": "grandchild1",
+              "created_ts": "2014-12-01 00:00:20+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:20+00:00"
+            },
+            {
+              "build_properties": {
+                "buildername": "grandchild1",
+                "parent_buildername": "child2"
+              },
+              "builder": "grandchild1",
+              "created_ts": "2014-12-01 00:00:20+00:00",
+              "job_state": "JOB_SUCCEEDED",
+              "master": "luci.p2.b2",
+              "result": 0,
+              "status_changed_ts": "2014-12-01 00:00:20+00:00"
+            }
+          ]
+        },
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_jobs_update",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_pass",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "global_retry_quota": 0,
+        "issue": 123,
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_pass",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    }
+  ]
+}
