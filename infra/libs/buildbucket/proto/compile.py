@@ -47,6 +47,8 @@ def modify_proto(src, dest):
       r'import "\1";',
       contents,
   )
+  import pprint
+  pprint.pprint([l for l in contents.splitlines() if l.startswith('import')])
 
   with open(dest, 'w') as f:
     f.write(contents)

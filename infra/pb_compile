@@ -1,0 +1,122 @@
+#!/usr/bin/env python
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+"""Compiles .proto files from luci-go repo."""
+
+README_MD = '''
+# Compiled Protobuf files for Python.
+
+This directory contains generated `_pb2.py` files, currently from luci-go repo.
+
+*DO NOT EDIT. CHANGES WILL BE OVERWRITTEN.*
+
+
+## Regenerate
+
+Run `./pb_compile` from a parent directory.
+
+
+## Use
+
+```python
+from infra.pb.go.chromium.org.luci.buildbucket.proto import project_config_pb2
+```
+'''
+
+import contextlib
+import itertools
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+
+
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+PB_DIR = os.path.join(THIS_DIR, 'pb')
+INFRA_ROOT = os.path.normpath(os.path.join(THIS_DIR, '..'))
+LUCI_GO_DIR = os.path.join(INFRA_ROOT, 'go', 'src', 'go.chromium.org', 'luci')
+COMPONENTS_TOOLS_DIR = os.path.join(
+    INFRA_ROOT, 'luci', 'appengine', 'components', 'tools'
+)
+
+RPC_PROTO_DIR = os.path.join(LUCI_GO_DIR, 'grpc', 'proto')
+COMMON_PROTO_DIR = os.path.join(LUCI_GO_DIR, 'common', 'proto')
+BUILDBUCKET_PROTO_DIR = os.path.join(LUCI_GO_DIR, 'buildbucket', 'proto')
+CQ_PROTO_DIRS = [
+    os.path.join(LUCI_GO_DIR, 'cq', 'api', 'config', 'v2'),
+    os.path.join(LUCI_GO_DIR, 'cq', 'api', 'recipe', 'v1'),
+]
+SWARMING_PROTO_DIR = os.path.join(LUCI_GO_DIR, 'swarming', 'proto', 'api')
+
+
+def find_protos(path):
+  return [os.path.join(path, f)
+          for f in os.listdir(path)
+          if f.endswith('.proto')]
+
+
+# We find all import lines which aren't importing from the special
+# `google.protobuf` namespace, and rewrite them.
+REWRITE_IMPORT_RE = re.compile(
+    r'^from (?!google\.)(\S*) import (\S*) as (.*)$')
+
+
+def rewrite_imports(pb2_filename):
+  with open(pb2_filename, 'rU') as f:
+    lines = list(f)
+  with open(pb2_filename, 'wb') as f:
+    for l in lines:
+      f.write(REWRITE_IMPORT_RE.sub(r'from infra.pb.\1 import \2 as \3\n', l))
+
+
+@contextlib.contextmanager
+def tmp_pb_dir():
+  tmpd = tempfile.mkdtemp(prefix='.pb-gen', dir=THIS_DIR)
+  try:
+    yield tmpd
+  finally:
+    try:
+      shutil.rmtree(tmpd)
+    except (OSError, IOError):
+      pass
+
+
+def main():
+  PROTO_DIRS = [
+    BUILDBUCKET_PROTO_DIR,
+    SWARMING_PROTO_DIR,
+    COMMON_PROTO_DIR,
+  ] + CQ_PROTO_DIRS
+
+  # Include protoc-gen-prpc-python in $PATH.
+  env = os.environ.copy()
+  env['PATH'] = '%s%s%s' % (COMPONENTS_TOOLS_DIR, os.path.pathsep, env['PATH'])
+  with tmp_pb_dir() as tmp:
+    args = [
+        'protoc',
+        '-I', os.path.join(INFRA_ROOT, 'go', 'src'),
+        '-I', RPC_PROTO_DIR,
+        '-I', BUILDBUCKET_PROTO_DIR,
+        '-I', SWARMING_PROTO_DIR,
+        '-I', COMMON_PROTO_DIR,
+        '--python_out', tmp,
+        '--prpc-python_out', tmp,
+    ]
+    args.extend(itertools.chain.from_iterable(map(find_protos, PROTO_DIRS)))
+    subprocess.check_call(args, cwd=tmp, env=env)
+    for root, _, pb_files in os.walk(tmp):
+      with open(os.path.join(root, '__init__.py'), 'w') as f:
+        pass
+      for pb_file in pb_files:
+        rewrite_imports(os.path.join(root, pb_file))
+    shutil.rmtree(PB_DIR)
+    shutil.move(tmp, PB_DIR)
+    with open(os.path.join(PB_DIR, 'README.md'), 'wb') as f:
+      f.write(README_MD)
+
+
+if __name__ == '__main__':
+  main()
