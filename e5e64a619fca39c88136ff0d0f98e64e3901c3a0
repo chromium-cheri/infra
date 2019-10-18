@@ -22,6 +22,29 @@
       "revId": "e5e64a619fca39c88136ff0d0f98e64e3901c3a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a18fcd_625484db",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-18T16:37:35Z",
+      "side": 1,
+      "message": "Better to detect it in deploy script and raise clear failures instead of comments here as people may not pay attention to it. ok for now.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "e5e64a619fca39c88136ff0d0f98e64e3901c3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
