@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da5db547_9768a8d7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-18T17:04:46Z",
+      "side": 1,
+      "message": "optional:\n\na builder id has a canonical string representation: \"{project}/{bucket}/{builder}\". Would it be simpler to make a list/set of builder id strings?\n\n  \"chromium/try/linux-rel\"\n  \"chromium/try/linux-chromeos-rel\"",
+      "revId": "467a514d73e278eb961401312e0a19e9fb28cf8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
