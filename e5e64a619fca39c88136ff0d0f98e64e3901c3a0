@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dca58dfc_96a2efa4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2019-10-18T20:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d453f6_e6823943",
+      "range": {
+        "startLine": 56,
+        "startChar": 107,
+        "endLine": 56,
+        "endChar": 108
+      },
+      "revId": "e5e64a619fca39c88136ff0d0f98e64e3901c3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4a18fcd_625484db",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-18T16:37:35Z",
       "side": 1,
       "message": "Better to detect it in deploy script and raise clear failures instead of comments here as people may not pay attention to it. ok for now.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "e5e64a619fca39c88136ff0d0f98e64e3901c3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e633fe65_5c7e61e5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2019-10-18T20:30:50Z",
+      "side": 1,
+      "message": "It is hard for us to detect anything from DUT at this point as we haven\u0027t gain ssh to DUT at this point.",
+      "parentUuid": "b4a18fcd_625484db",
       "range": {
         "startLine": 57,
         "startChar": 0,
