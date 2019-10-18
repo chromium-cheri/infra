@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84eb7399_a53dff8c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-18T20:51:52Z",
+      "side": 1,
+      "message": "Could we use window.fetch() instead of XMLHttpRequest()? It\u0027s a bit more modern and usually has a simpler API.",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "ffaa4476efc2d128f7fc4171065f3a99f6d65126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b8e699_f51efce0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-18T20:51:52Z",
+      "side": 1,
+      "message": "Nit: rm?",
+      "revId": "ffaa4476efc2d128f7fc4171065f3a99f6d65126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
