@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1c7ac4f_da5e8f8d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-18T17:33:38Z",
+      "side": 1,
+      "message": "can we check if tags is empty and return an error if it is?",
+      "revId": "817c8577dd42b42e27914421e9a443e801a3242f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
