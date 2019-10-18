@@ -1,0 +1,48 @@
+{
+ "builds": [
+  {
+   "status": "COMPLETED",
+   "created_ts": "1453334277413480",
+   "tags": [
+    "builder:gerrit-test-cq-normal",
+    "buildset:patch/gerrit/chromium-review.googlesource.com/321946/1",
+    "master:tryserver.infra",
+    "user_agent:cq"
+   ],
+   "url": "https://build.chromium.org/p/tryserver.infra/builders/gerrit-test-cq-normal/builds/17",
+   "bucket": "master.tryserver.infra",
+   "result_details_json": "{\"properties\": {\"got_revision\": \"cc29da7550858b1dfe1b1de9e6ba3c33a1674c19\", \"recipe\": \"infra/gerrit_cq_test\", \"build_revision\": \"a964527642c5c8a9de39e073239b9bca91068459\", \"project\": \"\", \"slavename\": \"slave872-c4\", \"blamelist\": [\"tandrii@chromium.org\"], \"branch\": null, \"master\": \"tryserver.infra\", \"revision\": \"\", \"workdir\": \"/b/build/slave/gerrit-test-cq-normal\", \"repository\": \"\", \"buildername\": \"gerrit-test-cq-normal\", \"mastername\": \"tryserver.infra\", \"requester\": \"cq-gerrit-test@commit-queue.iam.gserviceaccount.com\", \"buildbotURL\": \"https://build.chromium.org/p/tryserver.infra/\", \"build_scm\": \"git\", \"buildnumber\": 17, \"requestedAt\": 1453334286, \"attempt_start_ts\": 1453334149281000, \"category\": \"cq\", \"patch_issue\": 321946, \"patch_set\": 1, \"patch_ref\": \"refs/changes/46/321946/1\", \"patch_gerrit_url\": \"https://chromium-review.googlesource.com\", \"patch_repository_url\": \"https://chromium.googlesource.com/cq_test\", \"patch_project\": \"cq_test\", \"patch_storage\": \"gerrit\"}}",
+   "status_changed_ts": "1453334298240550",
+   "created_by": "user:cq-gerrit-test@commit-queue.iam.gserviceaccount.com",
+   "id": "9023062272806828640",
+   "result": "SUCCESS",
+   "utcnow_ts": "1453475897532200",
+   "parameters_json": "{\"builder_name\": \"gerrit-test-cq-normal\", \"changes\": [{\"author\": {\"email\": \"tandrii@chromium.org\"}}], \"properties\": {\"attempt_start_ts\": 1453334149281000, \"category\": \"cq\", \"patch_issue\": 321946, \"patch_set\": 1, \"patch_ref\": \"refs/changes/46/321946/1\", \"patch_gerrit_url\": \"https://chromium-review.googlesource.com\", \"patch_repository_url\": \"https://chromium.googlesource.com/cq_test\", \"patch_project\": \"cq_test\", \"patch_storage\": \"gerrit\", \"revision\": \"HEAD\", \"master\": \"tryserver.infra\"}}",
+   "completed_ts": "1453334298240570",
+   "updated_ts": "1453334298240710"
+  },
+  {
+   "status": "COMPLETED",
+   "created_ts": "2453334277413480",
+   "tags": [
+    "builder:gerrit-test-cq-normal",
+    "buildset:patch/gerrit/chromium-review.googlesource.com/321946/1",
+    "master:tryserver.infra",
+    "user_agent:cq"
+   ],
+   "url": "https://build.chromium.org/p/tryserver.infra/builders/gerrit-test-cq-normal/builds/17",
+   "bucket": "master.tryserver.infra",
+   "result_details_json": "{\"properties\": {\"got_revision\": \"cc29da7550858b1dfe1b1de9e6ba3c33a1674c19\", \"recipe\": \"infra/gerrit_cq_test\", \"build_revision\": \"a964527642c5c8a9de39e073239b9bca91068459\", \"project\": \"\", \"slavename\": \"slave872-c4\", \"blamelist\": [\"tandrii@chromium.org\"], \"branch\": null, \"master\": \"tryserver.infra\", \"revision\": \"\", \"workdir\": \"/b/build/slave/gerrit-test-cq-normal\", \"repository\": \"\", \"buildername\": \"gerrit-test-cq-normal\", \"mastername\": \"tryserver.infra\", \"requester\": \"cq-gerrit-test@commit-queue.iam.gserviceaccount.com\", \"buildbotURL\": \"https://build.chromium.org/p/tryserver.infra/\", \"build_scm\": \"git\", \"buildnumber\": 17, \"requestedAt\": 1453334286, \"attempt_start_ts\": 2453334149281000, \"category\": \"cq\", \"patch_issue\": 321946, \"patch_set\": 1, \"patch_ref\": \"refs/changes/46/321946/1\", \"patch_gerrit_url\": \"https://chromium-review.googlesource.com\", \"patch_repository_url\": \"https://chromium.googlesource.com/cq_test\", \"patch_project\": \"cq_test\", \"patch_storage\": \"gerrit\"}}",
+   "status_changed_ts": "2453334298240550",
+   "created_by": "user:cq-gerrit-test@commit-queue.iam.gserviceaccount.com",
+   "id": "8023062272806828640",
+   "result": "SUCCESS",
+   "utcnow_ts": "2453475897532200",
+   "parameters_json": "{\"builder_name\": \"gerrit-test-cq-normal\", \"changes\": [{\"author\": {\"email\": \"tandrii@chromium.org\"}}], \"properties\": {\"attempt_start_ts\": 2453334149281000, \"category\": \"cq\", \"patch_issue\": 321946, \"patch_set\": 1, \"patch_ref\": \"refs/changes/46/321946/1\", \"patch_gerrit_url\": \"https://chromium-review.googlesource.com\", \"patch_repository_url\": \"https://chromium.googlesource.com/cq_test\", \"patch_project\": \"cq_test\", \"patch_storage\": \"gerrit\", \"revision\": \"HEAD\", \"master\": \"tryserver.infra\"}}",
+   "completed_ts": "2453334298240570",
+   "updated_ts": "2453334298240710"
+  }
+ ],
+ "kind": "buildbucket#resourcesItem",
+ "etag": "\"y9Y2S-QpQ5Bk5hNWKuKpr_0Vmd4/zrPiShHBdW9nuXifwFxqN5slt-w\""
+}

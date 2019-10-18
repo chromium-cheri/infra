@@ -1,0 +1,44 @@
+{
+  "bigquery": [
+    {
+      "action": "PATCH_START",
+      "attempt_start_usec": 1417392000000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "chromium/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 23,
+      "failure_reason": null,
+      "issue": "11",
+      "patchset": "23",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_FAILED",
+      "attempt_start_usec": 1417392000000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "chromium/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 23,
+      "failure_reason": {
+        "fail_type": "COMMIT_FALSE",
+        "failed_try_jobs": [],
+        "verifier": "UNKNOWN_VERIFIER"
+      },
+      "issue": "11",
+      "patchset": "23",
+      "timestamp_millis": 1545609600000
+    },
+    {
+      "action": "PATCH_STOP",
+      "attempt_start_usec": 1417392000000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "chromium/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 23,
+      "failure_reason": null,
+      "issue": "11",
+      "patchset": "23",
+      "timestamp_millis": 1545609600000
+    }
+  ]
+}

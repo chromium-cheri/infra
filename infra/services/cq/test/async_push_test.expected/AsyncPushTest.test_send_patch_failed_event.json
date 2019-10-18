@@ -1,0 +1,28 @@
+{
+  "bigquery": [
+    {
+      "action": "PATCH_FAILED",
+      "attempt_key": "d1211e53af0c45578ddbda5b695e077cdc2f31bcb251e2c1f0d19ba0",
+      "attempt_start_usec": 1417392000000000,
+      "contributing_buildbucket_ids": [],
+      "cq_name": "x/cq_test",
+      "dry_run": false,
+      "earliest_equivalent_patchset": 4,
+      "failure_reason": {
+        "fail_type": "FAILED_JOBS",
+        "failed_try_jobs": [
+          {
+            "build_id": 123,
+            "builder": "builder",
+            "fail_type": "FAIL_TYPE_INFRA",
+            "master": "luci.p.try"
+          }
+        ],
+        "verifier": "TRY_JOB"
+      },
+      "issue": "42",
+      "patchset": "4",
+      "timestamp_millis": 1498260228000
+    }
+  ]
+}

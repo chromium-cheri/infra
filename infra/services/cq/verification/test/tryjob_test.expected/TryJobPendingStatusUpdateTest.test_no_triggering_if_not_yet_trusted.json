@@ -1,0 +1,27 @@
+{
+  "status_app": [
+    {
+      "fields": {
+        "action": "verifier_start",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_start",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+ "builds": [
+  {
+	 "status": "COMPLETED",
+	 "created_ts": "1559916828217852",
+	 "canary_preference": "PROD",
+	 "tags": [
+		"builder:Housekeeper-PerCommit-InfraTests",
+		"buildset:patch/gerrit/skia-review.googlesource.com/219538/1",
+		"cq_experimental:false",
+		"user_agent:cq"
+	 ],
+	 "url": "https://skia-task-scheduler.corp.goog/job/nSrUFKwvEFx72LVtWVyd",
+	 "bucket": "skia.internal",
+	 "result_details_json": "{\"job\": {\"buildbucketBuildId\": 8911302367893874848, \"buildbucketLeaseKey\": 613281526, \"created\": \"2019-06-07T14:13:55.159243Z\", \"dbModified\": \"2019-06-07T14:22:54.000625Z\", \"dependencies\": {\"Housekeeper-PerCommit-BundleRecipes\": [], \"Housekeeper-PerCommit-InfraTests\": [\"Housekeeper-PerCommit-BundleRecipes\"]}, \"finished\": \"2019-06-07T14:22:53.996468Z\", \"id\": \"nSrUFKwvEFx72LVtWVyd\", \"isForce\": true, \"issue\": \"219538\", \"name\": \"Housekeeper-PerCommit-InfraTests\", \"patch_repo\": \"https://skia.googlesource.com/internal_test.git\", \"patchset\": \"1\", \"priority\": 0, \"repo\": \"https://skia.googlesource.com/internal_test.git\", \"revision\": \"0eac3c81217bef8dabd18267d053e0ecfb17d5b5\", \"server\": \"https://skia-review.googlesource.com\", \"status\": \"SUCCESS\", \"tasks\": {\"Housekeeper-PerCommit-BundleRecipes\": [{\"attempt\": 0, \"id\": \"oAJWjgpJLkmA5jihqLXH\", \"max_attempts\": 2, \"status\": \"SUCCESS\", \"swarmingTaskId\": \"454b229ade220d10\"}], \"Housekeeper-PerCommit-InfraTests\": [{\"attempt\": 0, \"id\": \"ECRMpYcWhT6Q6hfPWFKO\", \"max_attempts\": 2, \"status\": \"SUCCESS\", \"swarmingTaskId\": \"454b23378c422b10\"}]}}, \"properties\": {}}",
+	 "created_by": "user:5071639625-1lppvbtck1morgivc6sq4dul7klu27sd@developer.gserviceaccount.com",
+	 "status_changed_ts": "1559917384201197",
+	 "canary": false,
+	 "id": "8911302367893874848",
+	 "project": "skia-internal",
+	 "updated_ts": "1559917384201568",
+	 "result": "SUCCESS",
+	 "service_account": "",
+	 "utcnow_ts": "1559929298478064",
+	 "parameters_json": "{\"builder_name\": \"Housekeeper-PerCommit-InfraTests\", \"changes\": [{\"author\": {\"email\": \"skia-internal-autoroll@skia-corp.google.com.iam.gserviceaccount.com\"}, \"repo_url\": \"https://skia.googlesource.com/internal_test\"}], \"properties\": {\"$recipe_engine/cq\": {\"active\": true, \"cls\": [{\"gerrit\": {\"change\": \"219538\", \"host\": \"skia-review.googlesource.com\", \"patchset\": \"1\", \"project\": \"internal_test\"}}], \"top_level\": true}, \"category\": \"cq\", \"patch_gerrit_url\": \"https://skia-review.googlesource.com\", \"patch_issue\": 219538, \"patch_project\": \"internal_test\", \"patch_ref\": \"refs/changes/38/219538/1\", \"patch_repository_url\": \"https://skia.googlesource.com/internal_test\", \"patch_set\": 1, \"patch_storage\": \"gerrit\", \"reason\": \"CQ\", \"revision\": \"HEAD\"}}",
+	 "completed_ts": "1559917384201197",
+	 "experimental": false,
+	 "started_ts": "1559916835420049"
+  }
+ ]
+}

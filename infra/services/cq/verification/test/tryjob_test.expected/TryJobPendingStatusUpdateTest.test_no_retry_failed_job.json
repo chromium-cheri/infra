@@ -1,0 +1,90 @@
+{
+  "status_app": [
+    {
+      "fields": {
+        "action": "verifier_start",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_start",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_jobs_update",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "issue": 123,
+        "jobs": {
+          "JOB_FAILED": [
+            {
+              "build_properties": {
+                "buildername": "bot11"
+              },
+              "builder": "bot11",
+              "created_ts": "2014-12-01 00:00:05+00:00",
+              "do_not_retry": true,
+              "job_state": "JOB_FAILED",
+              "master": "luci.p.try",
+              "result": 2,
+              "status_changed_ts": "2014-12-01 00:00:05+00:00"
+            }
+          ]
+        },
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_jobs_update",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    },
+    {
+      "fields": {
+        "action": "verifier_fail",
+        "attempt_start_ts": 1417392004000000,
+        "codereview_hostname": "x-review.example.com",
+        "dry_run": false,
+        "global_retry_quota": 1,
+        "issue": 123,
+        "owner": "owner@example.com",
+        "patchset": 4,
+        "project": "x/cq_test",
+        "timestamp": 1234567890.123456,
+        "verifier": "try job"
+      },
+      "tags": [
+        "action=verifier_fail",
+        "codereview_hostname=x-review.example.com",
+        "issue=123",
+        "owner=owner@example.com",
+        "patchset=4",
+        "project=x/cq_test",
+        "verifier=try job"
+      ]
+    }
+  ]
+}
