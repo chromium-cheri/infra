@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fce173a_4982e69e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-18T19:40:56Z",
+      "side": 1,
+      "message": "Does anything bad happen if the same dependency is repeated multiple times? I foresee some dependencies specified by both tests and suites.",
+      "range": {
+        "startLine": 92,
+        "startChar": 56,
+        "endLine": 92,
+        "endChar": 83
+      },
+      "revId": "e232e14a9d8f64c7622d0345844e7e523ee32871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a53daf_554e8a2c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-10-18T19:40:56Z",
+      "side": 1,
+      "message": "Also add test-level dependencies to test that the get concatenated with and not overridden by the suite-level ones.",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 217,
+        "endChar": 28
+      },
+      "revId": "e232e14a9d8f64c7622d0345844e7e523ee32871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
