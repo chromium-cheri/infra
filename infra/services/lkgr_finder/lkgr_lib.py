@@ -29,8 +29,8 @@ import google.protobuf.message
 import infra_libs
 from infra_libs import luci_auth
 from infra.libs import git
-from infra.libs.buildbucket.proto import common_pb2
-from infra.libs.buildbucket.proto import rpc_pb2
+from infra.pb.go.chromium.org.luci.buildbucket.proto import common_pb2
+from infra.pb.go.chromium.org.luci.buildbucket.proto import rpc_pb2
 
 
 class RunLogger(logging.Filter):

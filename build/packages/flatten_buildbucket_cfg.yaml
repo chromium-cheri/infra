@@ -18,6 +18,11 @@ data:
       - .*\.pyc
       - \.git/.*
 
+  - dir: infra/libs/protos
+    exclude:
+      - .*\.pyc
+      - \.git/.*
+
   - dir: infra/libs/protoutil
     exclude:
       - .*\.pyc
