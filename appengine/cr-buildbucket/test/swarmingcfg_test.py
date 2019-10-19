@@ -13,8 +13,8 @@ from parameterized import parameterized
 from components import config as config_component
 from testing_utils import testing
 
-from proto import project_config_pb2
-from proto import service_config_pb2
+from infra.pb.go.chromium.org.luci.buildbucket.proto import project_config_pb2
+from infra.pb.go.chromium.org.luci.buildbucket.proto import service_config_pb2
 from test import config_test
 import errors
 import swarmingcfg
