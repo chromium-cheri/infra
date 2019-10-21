@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc050e01_54946b5e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-21T17:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84eb7399_a53dff8c",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "ffaa4476efc2d128f7fc4171065f3a99f6d65126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60b8e699_f51efce0",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "ffaa4476efc2d128f7fc4171065f3a99f6d65126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cbdbfe0_e81ca198",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-21T17:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b8e699_f51efce0",
+      "revId": "ffaa4476efc2d128f7fc4171065f3a99f6d65126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
