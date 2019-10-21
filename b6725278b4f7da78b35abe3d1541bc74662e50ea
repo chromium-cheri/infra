@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fa5bb8a_9d396a72",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-21T20:16:09Z",
+      "side": 1,
+      "message": "Is there history/context on why this is \"IssueSnapshot\" rather than \"IssueSnapshotCount\" or \"GetIssueSnapshotCount\"?",
+      "range": {
+        "startLine": 528,
+        "startChar": 6,
+        "endLine": 528,
+        "endChar": 19
+      },
+      "revId": "b6725278b4f7da78b35abe3d1541bc74662e50ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
