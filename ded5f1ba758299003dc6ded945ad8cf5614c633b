@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8c1a4574_335d0fa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-10-21T16:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e040e201_0c0f906d",
+      "revId": "ded5f1ba758299003dc6ded945ad8cf5614c633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c2dd8e4_2f1a366b",
         "filename": "go/deps.lock",
         "patchSetId": 6
@@ -51,6 +69,24 @@
       "revId": "ded5f1ba758299003dc6ded945ad8cf5614c633b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf8e4e4_13c3390c",
+        "filename": "go/deps.lock",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-10-21T16:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c2dd8e4_2f1a366b",
+      "revId": "ded5f1ba758299003dc6ded945ad8cf5614c633b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
