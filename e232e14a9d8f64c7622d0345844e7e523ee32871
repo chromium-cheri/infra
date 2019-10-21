@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "852984af_ef5232b1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-21T15:59:38Z",
+      "side": 1,
+      "message": "Changed this to dedup in this case because that behaviour seems more obvious to me.",
+      "parentUuid": "1fce173a_4982e69e",
+      "range": {
+        "startLine": 92,
+        "startChar": 56,
+        "endLine": 92,
+        "endChar": 83
+      },
+      "revId": "e232e14a9d8f64c7622d0345844e7e523ee32871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35a53daf_554e8a2c",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration_test.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e232e14a9d8f64c7622d0345844e7e523ee32871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fc306b_9493c16f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-21T15:59:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a53daf_554e8a2c",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 217,
+        "endChar": 28
+      },
+      "revId": "e232e14a9d8f64c7622d0345844e7e523ee32871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
