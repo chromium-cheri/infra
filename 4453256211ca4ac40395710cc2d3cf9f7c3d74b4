@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d8f58edd_3795fec0",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-21T19:20:53Z",
+      "side": 1,
+      "message": "I don\u0027t want to touch this Pipeline right now, including the name. Will ask SREs what their plans are for this pipeline.",
+      "parentUuid": "a0e5c58e_b298cb8d",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "4453256211ca4ac40395710cc2d3cf9f7c3d74b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9439c308_91d80995",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d0ddc8b7_cfc33f95",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-21T19:20:53Z",
+      "side": 1,
+      "message": "Yes, this sentence was misleading. Changed.",
+      "parentUuid": "9439c308_91d80995",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 34
+      },
+      "revId": "4453256211ca4ac40395710cc2d3cf9f7c3d74b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cd13eaf_2416c7f6",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 9
@@ -62,6 +110,24 @@
       "revId": "4453256211ca4ac40395710cc2d3cf9f7c3d74b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a618ba1_c4d908a0",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-21T19:20:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd13eaf_2416c7f6",
+      "revId": "4453256211ca4ac40395710cc2d3cf9f7c3d74b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
