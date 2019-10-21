@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aab52372_5969fcef",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-21T19:20:24Z",
+      "side": 1,
+      "message": "Maybe worth clarifying - would this be in the source code where the test is written? \n\nMight be obvious, but possibly worth also adding a note to make sure not to commit these code changes if so.",
+      "range": {
+        "startLine": 91,
+        "startChar": 70,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "2583e8b82e9042c03b57b415765ce4dd58a448f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
