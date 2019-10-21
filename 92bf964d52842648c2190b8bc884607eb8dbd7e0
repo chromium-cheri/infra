@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45ba8371_f844412d",
+        "filename": "build/packages/stable_version2.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-21T18:32:34Z",
+      "side": 1,
+      "message": "I think you need an OWNER from chrome-infra to approve.",
+      "revId": "92bf964d52842648c2190b8bc884607eb8dbd7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "038a466b_82f1fdee",
+        "filename": "go/src/infra/cmd/stable_version2/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-21T18:32:34Z",
+      "side": 1,
+      "message": "remove test platform guys \u0026 add lab platform members.",
+      "revId": "92bf964d52842648c2190b8bc884607eb8dbd7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
