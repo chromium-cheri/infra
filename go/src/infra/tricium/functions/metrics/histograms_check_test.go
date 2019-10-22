@@ -465,8 +465,8 @@ func TestHistogramsCheck(t *testing.T) {
 		results := analyzeTestFile(t, "rm/remove_histogram.xml", "tricium_generated_diff.patch", tempDir)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
-				Category: fmt.Sprintf("%s/%s", category, "Removed"),
-				Message:  fmt.Sprintf(removedHistogramError, "Test.Histogram2"),
+				Category: category + "/Removed",
+				Message:  removedHistogramError,
 				Path:     "testdata/src/rm/remove_histogram.xml",
 			},
 		})
