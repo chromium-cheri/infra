@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdf9be58_1eeaa54a",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-22T22:32:01Z",
+      "side": 0,
+      "message": "should this have \u0027*\u0027: \u0027bugs-dev.chromium.org\u0027?",
+      "revId": "395ad40db6808169fb3912f9b17847eedbd669fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
