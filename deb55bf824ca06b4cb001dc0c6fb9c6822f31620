@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69645d67_f6e15dbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "initially (doesn\u0027t really matter since it\u0027s in the description but ¯\\_(ツ)_/¯)",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225951da_e9b1bc97",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "Is there a name to call this file that\u0027s more general? Or can the overview describe the purpose of the file and add that terminology as a footnote?",
+      "range": {
+        "startLine": 6,
+        "startChar": 26,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e39c9b_bd1ea8e6",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "It might be worth also having a TODO here as well explaining that this is the new way we\u0027re trying to store and reference refs and to eventually migrate everything over to this? (IIUC)",
+      "range": {
+        "startLine": 159,
+        "startChar": 13,
+        "endLine": 159,
+        "endChar": 31
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd8c59e_7748ed5d",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "Do we have a style standard for `\u003d` vs ` \u003d ` for default args?",
+      "range": {
+        "startLine": 831,
+        "startChar": 34,
+        "endLine": 831,
+        "endChar": 37
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "530255c0_4153447f",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "Tiny, tiniest possible nit: to be extra specific could this be issuesByRefString? Since a ref and a ref string are different types AFAIU.",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 17
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8cf7cf7_8da91921",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "Momma had a chicken\nMomma had a cow\nDad was proud, he didn\u0027t care how",
+      "range": {
+        "startLine": 262,
+        "startChar": 10,
+        "endLine": 263,
+        "endChar": 45
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd9f23f0_b6d981f0",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "Random question: would we eventually be able to integrate these types into the code? I.e. can eslint check the validity of these types? Or could they become useful in a hypothetical TypeScript world?",
+      "range": {
+        "startLine": 392,
+        "startChar": 18,
+        "endLine": 392,
+        "endChar": 32
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c849cc7_51541b03",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "Can FedRefs be valid IssueRefStrings? If so you could add b/123456 as an example here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b97f2406_880807ce",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "metadata",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07dc7dfb_8fad4fbc",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-22T18:00:39Z",
+      "side": 1,
+      "message": "Tiny wording nit: I feel like this could be shortened to \n\n    A Hotlist Object returned by the pRPC API.\n\n(since it\u0027s clear from just that that it\u0027s a JS Object)",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
