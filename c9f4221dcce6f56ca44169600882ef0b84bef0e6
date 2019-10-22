@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1cb94c97_62c5bbd1",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-22T22:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc4365f0_92cb4303",
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca3b8f16_3df623fd",
         "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
         "patchSetId": 2
@@ -59,6 +77,48 @@
     },
     {
       "key": {
+        "uuid": "43460bd5_bfec4d99",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-22T22:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3b8f16_3df623fd",
+      "range": {
+        "startLine": 272,
+        "startChar": 38,
+        "endLine": 272,
+        "endChar": 40
+      },
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eb2b2be_af8d873c",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-22T22:28:44Z",
+      "side": 1,
+      "message": "My intention is to make this method the complete description of the business logic for auto actions. I think that if we hide any decisions in separate methods it will be harder to maintain. At least that\u0027s what I found in our previous implementation.\n\nI will land as-is, as this request is optional and non-functional and I\u0027ll leave it up to Owen to break this up if he considers this necessary.",
+      "parentUuid": "044d407b_d2f017fd",
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82d510dd_cb97fb4e",
         "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
         "patchSetId": 2
@@ -73,6 +133,24 @@
       "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16fab968_70408cb2",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-22T22:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d510dd_cb97fb4e",
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -96,6 +174,30 @@
       "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "637ffbe4_bb5adf72",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/test/compile_analysis_api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-10-22T22:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40786743_c3d2e56c",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 6
+      },
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
