@@ -11,6 +11,36 @@
 // API object from .proto files.
 
 /**
+ * A String containing the data necessary to identify an IssueRef.
+ *
+ * Examples of valid IssueRefStrings:
+ * - monorail:1234
+ * - chromium:1
+ * - 1234
+ *
+ * @typedef {String} IssueRefString
+ */
+
+/**
+ * An Object containing the metadaa associated with tracking async requests
+ * through Redux.
+ *
+ * @typedef {Object} ReduxRequestState
+ * @property {Boolean} [requesting] Whether a request is in flight.
+ * @property {Error} [error] An Error Object returned by the request.
+ */
+
+/**
+ * A JS Object in the format of a Hotlist Object returned by the pRPC API.
+ *
+ * @typedef {Object} Hotlist
+ * @property {UserRef} [ownerRef]
+ * @property {String} [name]
+ * @property {String} [summary]
+ * @property {String} [description]
+ */
+
+/**
  * A JS Object in the format of a User Object returned by the pRPC API.
  *
  * @typedef {Object} User
