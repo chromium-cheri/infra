@@ -698,7 +698,6 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
     issueRefs: refsToFetch,
   };
   try {
-
     // Fire off call to fetch FedRefs. Since it might take longer it is
     // handled by a separate reducer.
     dispatch(fetchFederatedReferences(issue));
