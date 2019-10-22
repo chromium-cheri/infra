@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f84cad47_1adee310",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T01:35:50Z",
+      "side": 1,
+      "message": "Can we use the values in config?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "fc42f609081cb8468becdb6e3574f3a1dc706fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89915d14_77f9fdf6",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T01:35:50Z",
+      "side": 1,
+      "message": "Optional: Could you move this method to the beginning of the class to be with other methods that need to be implemented by subclasses?",
+      "range": {
+        "startLine": 1522,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 15
+      },
+      "revId": "fc42f609081cb8468becdb6e3574f3a1dc706fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2070b568_2bf254c4",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T01:35:50Z",
+      "side": 1,
+      "message": "It seems that there\u0027s no special logic for compile failures? Can we move it to analysis_api?\n\nSame for other methods.",
+      "revId": "fc42f609081cb8468becdb6e3574f3a1dc706fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d68fe8_cbb193b4",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T01:35:50Z",
+      "side": 1,
+      "message": "Probably info is good enough?",
+      "range": {
+        "startLine": 385,
+        "startChar": 12,
+        "endLine": 385,
+        "endChar": 19
+      },
+      "revId": "fc42f609081cb8468becdb6e3574f3a1dc706fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55cfd6e_68285c8b",
+        "filename": "appengine/findit/findit_v2/services/build_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T01:35:50Z",
+      "side": 1,
+      "message": "not completed?",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "fc42f609081cb8468becdb6e3574f3a1dc706fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
