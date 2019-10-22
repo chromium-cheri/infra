@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d16a985f_8ee2008a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-22T21:14:45Z",
+      "side": 1,
+      "message": "Please add a brief bulleted list below this to describe the specific changes.",
+      "revId": "6c3ac9f19cfd36865ce35da9f8c109537018a384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78fab4b_3ae6503f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-22T21:14:45Z",
+      "side": 1,
+      "message": "Optional: It might be simpler to structure this code to return either a 0- or a 1-element array, and then not need an if-stmt for deciding whether or not to append the results",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 1
+      },
+      "revId": "6c3ac9f19cfd36865ce35da9f8c109537018a384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
