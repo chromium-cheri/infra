@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab741a5d_6ffb26e2",
+        "filename": "appengine/monorail/queue.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-22T22:46:59Z",
+      "side": 1,
+      "message": "(Spinnaker can\u0027t update cron/queue.yaml files yet. This should be called out to the deploy engineer who\u0027s deploying this change)",
+      "revId": "6b33ca39c65e7c70cf97dc08b7c2ea0a290674b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
