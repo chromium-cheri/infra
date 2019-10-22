@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7919376_73668788",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-10-22T22:53:05Z",
+      "side": 1,
+      "message": "As before:\n (1) no need for EOL space\n (2) if you do `` strings with tabs, the tabs will be included, which may not be what you want.",
+      "revId": "b43b84fbd4ea01d0be66f1aab3d750c0a8eb7326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "548d8bc1_99be8842",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-10-22T22:53:05Z",
+      "side": 1,
+      "message": "Optional nit, I still personally prefer periods after comments that are sentences; although of course, consistency comes first, so if you change this you should change other places as well.",
+      "revId": "b43b84fbd4ea01d0be66f1aab3d750c0a8eb7326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26262f69_c7fbc1ab",
+        "filename": "go/src/infra/tricium/functions/metrics/field_trial_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-10-22T22:53:05Z",
+      "side": 1,
+      "message": "Nit: function comments in Go usually start with the function name, e.g.\n\n    getExpLineNums returns line numbers for each experiment.\n\nAlthough I\u0027d argue that in this case the function name should tell you that so the comment is redundant, and the function name could potentially be getExperimentLineNums.",
+      "revId": "b43b84fbd4ea01d0be66f1aab3d750c0a8eb7326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac3cbee4_4eea3b2b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-10-22T22:53:05Z",
+      "side": 1,
+      "message": "If this is specific to histograms.xml, it could also be analyzeHistogramsFile",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 19
+      },
+      "revId": "b43b84fbd4ea01d0be66f1aab3d750c0a8eb7326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
