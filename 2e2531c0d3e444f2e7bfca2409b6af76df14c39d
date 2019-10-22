@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e54fe50_b5b88320",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-22T22:17:22Z",
+      "side": 1,
+      "message": "Question mostly to understand: Was there a reason we preferred \"Updating...\" over \"Updating issues...\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f78d8f_9dcb6cc2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-22T22:17:22Z",
+      "side": 1,
+      "message": "Just to provide some more context on an earlier question of hidden vs. conditional rendering:\n\nPerformance differences are generally splitting hairs, but to explain the differences: \n\n- hidden leaves extra DOM nodes around when they\u0027re not used, which can increase memory usage if there\u0027s a lot of unused hidden elements. \n- I believe conditional rendering always causes a reflow when rendering changes because it adds/removes DOM nodes. By comparison, since the hidden attribute hides an element based on CSS, whether there\u0027s a reflow depends on which CSS attributes are changed. ie: https://csstriggers.com/ is a site someone made of CSS properties that cause reflows. \n\nBut I\u0027ve not noticed this to make a noticeable difference in most cases. Usually I just pick based on what feels more natural in the code. \n\nThe one case where we did encounter a bit of this in the past was in rendering comments. Since a page can have many hundreds of comment nodes (including conditionally toggled ones), we ended up using lit-html\u0027s cache() directive to improve conditional rendering performance: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment-list.js?l\u003d123",
+      "range": {
+        "startLine": 131,
+        "startChar": 22,
+        "endLine": 131,
+        "endChar": 51
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e215044_e1c18a17",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-22T22:17:22Z",
+      "side": 1,
+      "message": "Should this code be deleted?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a202dd1_f7de12ac",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-22T22:17:22Z",
+      "side": 1,
+      "message": "Were you able to try either of the workarounds I suggested in http://crbug.com/monorail/6560#c2?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
