@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "707cac41_dd11826d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-22T15:20:15Z",
+      "side": 1,
+      "message": "Nit: monorail:6548 (Gerrit doesn\u0027t parse these correctly if there\u0027s a space).",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "4264517830218e952d35b9e747af293c0557d2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0524b04b_2347d998",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 1
