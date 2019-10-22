@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc4365f0_92cb4303",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T22:00:20Z",
+      "side": 1,
+      "message": "Name nit: rename this to _ComposeRevertDescription?",
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca3b8f16_3df623fd",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T22:00:20Z",
+      "side": 1,
+      "message": "nit: too",
+      "range": {
+        "startLine": 272,
+        "startChar": 38,
+        "endLine": 272,
+        "endChar": 40
+      },
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044d407b_d2f017fd",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T22:00:20Z",
+      "side": 1,
+      "message": "Optional: Maybe move all the checks on if the culprit is revertable to a separate function to make this method shorter?",
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82d510dd_cb97fb4e",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T22:00:20Z",
+      "side": 1,
+      "message": "Mention the culprit\u0027s info?",
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40786743_c3d2e56c",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/test/compile_analysis_api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-22T22:00:20Z",
+      "side": 1,
+      "message": "nit: trailing spaces",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 6
+      },
+      "revId": "c9f4221dcce6f56ca44169600882ef0b84bef0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
