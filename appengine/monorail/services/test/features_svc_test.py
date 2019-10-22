@@ -949,6 +949,7 @@ Delete.assert_called_once_with(
     chart_service = chart_svc.ChartService(self.config_service)
     self.cnxn.Execute = mock.Mock()
 
+    self.features_service.GetHotlists = mock.Mock()
     self.features_service.hotlist2user_tbl.Delete = mock.Mock()
     self.features_service.hotlist2issue_tbl.Delete = mock.Mock()
     self.features_service.hotlist_tbl.Delete = mock.Mock()
@@ -1019,6 +1020,9 @@ Delete.assert_called_once_with(
     user_service.hotlistvisithistory_tbl.Delete = mock.Mock()
 
     # Called to expunge hotlists
+    self.features_service.GetHotlists = mock.Mock(
+        return_value={hotlist1.hotlist_id: hotlist1,
+                      hotlist2.hotlist_id: hotlist2})
     self.features_service.hotlist2issue_tbl.Delete = mock.Mock()
     self.features_service.hotlist_tbl.Delete = mock.Mock()
     hotliststar_tbl.Delete = mock.Mock()
