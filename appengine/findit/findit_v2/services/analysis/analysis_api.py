@@ -27,6 +27,12 @@ from services import git
 # Max number a rerun build on one commit can be tried.
 _MAX_RERUN_BUILDS_TRIES = 3
 
+# Max number of automated reverts to create in any 24 hour period.
+AUTO_REVERT_CREATE_QUOTA = 10
+
+# Max number of automated reverts to commit in any 24 hour period.
+AUTO_REVERT_COMMIT_QUOTA = 10
+
 # Build statuses that indicate a build is usable since it's
 # 1. just created,
 # 2. still running,
@@ -1308,6 +1314,7 @@ class AnalysisAPI(object):
     for failure in failure_entities:
       failure.culprit_commit_key = culprit_entity.key
     ndb.put_multi(failure_entities)
+    return culprit_entity
 
   def _GetSuspectToRerun(self, context, failures, last_passed_commit,
                          first_failed_commit, commit_position_to_git_hash_map):
@@ -1430,7 +1437,8 @@ class AnalysisAPI(object):
                                               first_failed_commit)
       if culprit_commit:
         # Analysis for these failures has run to the end.
-        self._SaveCulpritInFailures(failures, culprit_commit)
+        culprit_entity = self._SaveCulpritInFailures(failures, culprit_commit)
+        self.OnCulpritFound(context, analyzed_build_id, culprit_entity)
         analysis_errors.append(None)
         continue
 
@@ -1510,3 +1518,9 @@ class AnalysisAPI(object):
         [f.key for f in failures_to_analyze])
     analysis.Save()
     self.RerunBasedAnalysis(context, build.id)
+
+  def OnCulpritFound(self, context, analyzed_build_id, culprit_commit):
+    """Subclasses may override this to take action when a culprit is identified.
+    """
+    # pylint:disable=unused-argument
+    return None
