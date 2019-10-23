@@ -118,6 +118,24 @@
       "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c598143f_49c0527e",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T17:14:18Z",
+      "side": 1,
+      "message": "Correcting myself: latency-insensitive needs templates to generate outbound emails.",
+      "parentUuid": "e56bed19_8422fa1d",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
