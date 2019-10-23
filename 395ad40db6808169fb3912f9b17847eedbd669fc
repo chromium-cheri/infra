@@ -16,6 +16,24 @@
       "revId": "395ad40db6808169fb3912f9b17847eedbd669fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94a3b216_f13a9904",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T00:23:52Z",
+      "side": 0,
+      "message": "It could, but it works without it because there is a default of \u0027chromium.org\u0027 in FormatFromAddr().  \n\nI think that code needs to have some kind of default case to handle the situation in which branded_domains is not correctly specified, unless we want to throw an exception for it at load time or first use, but people might not test that when deploying.  Maybe the bigger picture issue is that there is no settings_test.py, so code that depends on settings.py needs to be robust, and maybe instead there should be a settings_test.py.",
+      "parentUuid": "fdf9be58_1eeaa54a",
+      "revId": "395ad40db6808169fb3912f9b17847eedbd669fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
