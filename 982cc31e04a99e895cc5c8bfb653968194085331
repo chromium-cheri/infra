@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5dea30a5_f7f15b0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-23T03:18:06Z",
+      "side": 1,
+      "message": "The screenshots show the infra errors showing up in SOM staging after I ran update_views scripts:\n\nMore screenshots to explain: https://screenshot.googleplex.com/oBTz55ddO2v, https://screenshot.googleplex.com/zGE9Zz851kN (",
+      "parentUuid": "d4b1ab80_2df8ebad",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 111
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aff7f812_5e2cc8ad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-23T01:07:23Z",
       "side": 1,
       "message": "We already do show purple failures, e.g. here: https://sheriff-o-matic.appspot.com/chromium.sandbox\n\nHow does that work?",
+      "range": {
+        "startLine": 17,
+        "startChar": 89,
+        "endLine": 17,
+        "endChar": 126
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80cb4d68_9277675e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-23T03:18:06Z",
+      "side": 1,
+      "message": "I have no idea what that purple is. I just meant that we may want to show infra failures differently from normal failures",
+      "parentUuid": "aff7f812_5e2cc8ad",
       "range": {
         "startLine": 17,
         "startChar": 89,
@@ -82,6 +130,54 @@
       "writtenOn": "2019-10-23T01:07:23Z",
       "side": 1,
       "message": "Can the step status be INFRA_FAILURE?",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d8dca3_a44ff77a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-23T03:18:06Z",
+      "side": 1,
+      "message": "Discussed offline. CANCELED may mean that someone canceled it or an infra failure that can cause a step to be cancelled.",
+      "parentUuid": "c61a57e3_39eec767",
+      "range": {
+        "startLine": 86,
+        "startChar": 41,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd3a30f8_7b1dbe3c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-23T03:18:06Z",
+      "side": 1,
+      "message": "Yes, I made a mistake here. it should be \n\"s.status \u003d \u0027INFRA_FAILURE\u0027 OR s.status \u003d \u0027CANCELED\u0027\"",
+      "parentUuid": "d8cc01ff_e2833c23",
       "range": {
         "startLine": 86,
         "startChar": 7,
