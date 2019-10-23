@@ -951,20 +951,6 @@ wheel: <
 
 * *universal*
 
-## **expect_tests**
-
-### 0.3.27
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/expect_tests-py2"
-  version: "version:0.3.27"
->
-```
-
-
-* *universal*
-
 ## **fabric**
 
 ### 1.14.0
@@ -2828,20 +2814,6 @@ wheel: <
 
 * *universal*
 * custom patches: disable-log-spam
-
-## **pylint-quotes**
-
-### 0.1.8
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/pylint-quotes-py2_py3"
-  version: "version:0.1.8"
->
-```
-
-
-* *universal*
 
 ## **pynacl**
 

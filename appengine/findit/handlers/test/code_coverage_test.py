@@ -198,9 +198,9 @@ class FetchSourceFileTest(WaterfallTestCase):
 
   def setUp(self):
     super(FetchSourceFileTest, self).setUp()
-    self.UpdateUnitTestConfigSettings('code_coverage_settings', {
-        'allowed_gitiles_hosts': ['chromium.googlesource.com'],
-    })
+    self.UpdateUnitTestConfigSettings(
+        'code_coverage_settings',
+        {'allowed_gitiles_host': ['chromium.googlesource.com']})
 
   def tearDown(self):
     self.UpdateUnitTestConfigSettings('code_coverage_settings', {})
@@ -255,20 +255,6 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
       ('/coverage/task/process-data/.*', code_coverage.ProcessCodeCoverageData),
   ],
                                        debug=True)
-
-  def setUp(self):
-    super(ProcessCodeCoverageDataTest, self).setUp()
-    self.UpdateUnitTestConfigSettings(
-        'code_coverage_settings', {
-            'whitelisted_builders': [
-                'chromium/try/linux-rel',
-                'chrome/coverage/linux-code-coverage',
-            ],
-        })
-
-  def tearDown(self):
-    self.UpdateUnitTestConfigSettings('code_coverage_settings', {})
-    super(ProcessCodeCoverageDataTest, self).tearDown()
 
   @mock.patch.object(code_coverage_util, 'CalculateIncrementalPercentages')
   @mock.patch.object(code_coverage_util, 'CalculateAbsolutePercentages')
@@ -491,28 +477,7 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
     self.UpdateUnitTestConfigSettings(
         'code_coverage_settings', {
             'serve_presubmit_coverage_data': True,
-            'allowed_gitiles_hosts': ['chromium.googlesource.com'],
-            'allowed_projects_for_per_cl': {
-                'chromium.googlesource.com': ['chromium/src'],
-            },
-            'postsubmit_platform_info_map': {
-                'chromium': {
-                    'linux': {
-                        'bucket': 'coverage',
-                        'builder': 'linux-code-coverage',
-                        'coverage_tool': 'clang',
-                        'ui_name': 'Linux (C/C++)',
-                    },
-                },
-            },
-            'default_postsubmit_report_config': {
-                'chromium': {
-                    'host': 'chromium.googlesource.com',
-                    'project': 'chromium/src',
-                    'ref': 'refs/heads/master',
-                    'platform': 'linux',
-                },
-            },
+            'allowed_gitiles_host': ['chromium.googlesource.com']
         })
 
   def tearDown(self):
@@ -762,23 +727,15 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
 
     host = 'chromium.googlesource.com'
     project = 'chromium/src'
-    ref = 'refs/heads/master'
     platform = 'linux'
 
     report = _CreateSamplePostsubmitReport()
     report.put()
 
-    request_url = ('/p/chromium/coverage?host=%s&project=%s&ref=%s&platform=%s'
-                   '&list_reports=true') % (host, project, ref, platform)
+    request_url = (
+        '/p/chromium/coverage?host=%s&project=%s&platform=%s&list_reports=true'
+    ) % (host, project, platform)
     response = self.test_app.get(request_url)
-    self.assertEqual(200, response.status_int)
-
-  def testServeFullRepoProjectViewDefaultReportConfig(self):
-    self.mock_current_user(user_email='test@google.com', is_admin=False)
-    report = _CreateSamplePostsubmitReport()
-    report.put()
-
-    response = self.test_app.get('/p/chromium/coverage?&list_reports=true')
     self.assertEqual(200, response.status_int)
 
   def testServeFullRepoDirectoryView(self):
