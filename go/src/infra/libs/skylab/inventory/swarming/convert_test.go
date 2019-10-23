@@ -39,7 +39,6 @@ peripherals: {
   huddly: true
   conductive: true
   chameleon_type: 3
-  chameleon_type: 5
   chameleon: true
   audio_loopback_dongle: true
   audio_box: true
@@ -51,11 +50,7 @@ sku: "skuval"
 hwid_sku: "eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"
 brand: "HOMH"
 ec_type: 1
-cr50_ro_keyid: "a"
-cr50_ro_version: "11.12.13"
-cr50_rw_keyid: "b"
-cr50_rw_version: "21.22.23"
-cr50_phase: 2
+cr50_phase: 0
 cts_cpu: 1
 cts_cpu: 2
 cts_abi: 1
@@ -67,7 +62,6 @@ capabilities {
   video_acceleration: 6
   video_acceleration: 8
   touchpad: true
-  touchscreen: true
   telephony: "telephonyval"
   storage: "storageval"
   power: "powerval"
@@ -97,62 +91,53 @@ var fullDimensions = Dimensions{
 	"label-board":                 {"boardval"},
 	"label-carrier":               {"CARRIER_TMOBILE"},
 	"label-chameleon":             {"True"},
-	"label-chameleon_type": {
-		"CHAMELEON_TYPE_DP_HDMI",
-		"CHAMELEON_TYPE_HDMI",
-	},
-	"label-chaos_dut":        {"True"},
-	"label-chromesign":       {"True"},
-	"label-conductive":       {"True"},
-	"label-cts_abi":          {"CTS_ABI_ARM", "CTS_ABI_X86"},
-	"label-cts_cpu":          {"CTS_CPU_ARM", "CTS_CPU_X86"},
-	"label-detachablebase":   {"True"},
-	"label-ec_type":          {"EC_TYPE_CHROME_OS"},
-	"label-flashrom":         {"True"},
-	"label-gpu_family":       {"gpufamilyval"},
-	"label-graphics":         {"graphicsval"},
-	"label-hangout_app":      {"True"},
-	"label-hwid_sku":         {"eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"},
-	"label-hotwording":       {"True"},
-	"label-huddly":           {"True"},
-	"label-internal_display": {"True"},
-	"label-meet_app":         {"True"},
-	"label-mimo":             {"True"},
-	"label-model":            {"modelval"},
-	"label-modem":            {"modemval"},
-	"label-lucidsleep":       {"True"},
-	"label-os_type":          {"OS_TYPE_CROS"},
-	"label-phase":            {"PHASE_MP"},
-	"label-platform":         {"platformval"},
-	"label-pool":             {"DUT_POOL_CQ", "DUT_POOL_BVT", "poolval"},
-	"label-power":            {"powerval"},
-	"label-recovery_test":    {"True"},
-	"label-reference_design": {"reef"},
-	"label-touchpad":         {"True"},
-	"label-touchscreen":      {"True"},
-	"label-servo":            {"True"},
-	"label-sku":              {"skuval"},
-	"label-brand":            {"HOMH"},
-	"label-storage":          {"storageval"},
-	"label-stylus":           {"True"},
-	"label-telephony":        {"telephonyval"},
-	"label-test_audiojack":   {"True"},
-	"label-test_hdmiaudio":   {"True"},
-	"label-test_usbaudio":    {"True"},
-	"label-test_usbprinting": {"True"},
-	"label-usb_detect":       {"True"},
-	"label-variant":          {"somevariant"},
+	"label-chameleon_type":        {"CHAMELEON_TYPE_DP_HDMI"},
+	"label-chaos_dut":             {"True"},
+	"label-chromesign":            {"True"},
+	"label-conductive":            {"True"},
+	"label-cts_abi":               {"CTS_ABI_ARM", "CTS_ABI_X86"},
+	"label-cts_cpu":               {"CTS_CPU_ARM", "CTS_CPU_X86"},
+	"label-detachablebase":        {"True"},
+	"label-ec_type":               {"EC_TYPE_CHROME_OS"},
+	"label-flashrom":              {"True"},
+	"label-gpu_family":            {"gpufamilyval"},
+	"label-graphics":              {"graphicsval"},
+	"label-hangout_app":           {"True"},
+	"label-hwid_sku":              {"eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"},
+	"label-hotwording":            {"True"},
+	"label-huddly":                {"True"},
+	"label-internal_display":      {"True"},
+	"label-meet_app":              {"True"},
+	"label-mimo":                  {"True"},
+	"label-model":                 {"modelval"},
+	"label-modem":                 {"modemval"},
+	"label-lucidsleep":            {"True"},
+	"label-os_type":               {"OS_TYPE_CROS"},
+	"label-phase":                 {"PHASE_MP"},
+	"label-platform":              {"platformval"},
+	"label-pool":                  {"DUT_POOL_CQ", "DUT_POOL_BVT", "poolval"},
+	"label-power":                 {"powerval"},
+	"label-recovery_test":         {"True"},
+	"label-reference_design":      {"reef"},
+	"label-touchpad":              {"True"},
+	"label-servo":                 {"True"},
+	"label-sku":                   {"skuval"},
+	"label-brand":                 {"HOMH"},
+	"label-storage":               {"storageval"},
+	"label-stylus":                {"True"},
+	"label-telephony":             {"telephonyval"},
+	"label-test_audiojack":        {"True"},
+	"label-test_hdmiaudio":        {"True"},
+	"label-test_usbaudio":         {"True"},
+	"label-test_usbprinting":      {"True"},
+	"label-usb_detect":            {"True"},
+	"label-variant":               {"somevariant"},
 	"label-video_acceleration": {
 		"VIDEO_ACCELERATION_ENC_VP9",
 		"VIDEO_ACCELERATION_ENC_VP9_2",
 	},
-	"label-webcam":          {"True"},
-	"label-wificell":        {"True"},
-	"label-cr50_phase":      {"CR50_PHASE_PVT"},
-	"label-cr50_ro_keyid":   {"a"},
-	"label-cr50_ro_version": {"11.12.13"},
-	"label-cr50_rw_keyid":   {"b"},
-	"label-cr50_rw_version": {"21.22.23"},
+	"label-webcam":   {"True"},
+	"label-wificell": {"True"},
 }
 
 func TestConvertEmpty(t *testing.T) {

@@ -11,8 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
-
+	structpb "github.com/golang/protobuf/ptypes/struct"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -234,18 +233,18 @@ func (c *backfillRequestRun) confirmMultileBuildsOK(a subcommands.Application, b
 }
 
 func (c *backfillRequestRun) scheduleBackfillBuild(ctx context.Context, original *bb.Build) (int64, error) {
-	var req *test_platform.Request
+	var req *structpb.Struct
 	switch {
-	case original.BackfillRequest != nil:
-		req = original.BackfillRequest
-	case original.Request != nil:
+	case original.RawBackfillRequest != nil:
+		req = original.RawBackfillRequest
+	case original.RawRequest != nil:
 		logging.Infof(ctx, "Original build %d has no backfill_request. Using original request instead.", original.ID)
-		req = original.Request
+		req = original.RawRequest
 	default:
 		return -1, errors.Reason("schedule backfill: build %d has no request to clone", original.ID).Err()
 	}
 
-	ID, err := c.bbClient.ScheduleBuild(ctx, req, backfillTags(original.Tags, original.ID))
+	ID, err := c.bbClient.ScheduleBuildRaw(ctx, req, backfillTags(original.Tags, original.ID))
 	if err != nil {
 		return -1, errors.Annotate(err, "schedule backfill").Err()
 	}
