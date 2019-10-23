@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c00bf38_1e702e29",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Is this a specific style recommendation from somewhere? \n\nIMO there doesn\u0027t really need to be a distinction since I tend to see class names as something tied to the element, not how CSS or JS uses it. A lot of times class names will be useful for both.",
+      "parentUuid": "433e2a13_b0f8691a",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbf7dd7f_5b6f4233",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-23T22:14:52Z",
       "side": 1,
       "message": "consider having a frontend version of:\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/features/features_constants.py;l\u003d24?q\u003davailability_msgs\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nand use constants instead of \u0027availability_msgs\u0027",
+      "range": {
+        "startLine": 83,
+        "startChar": 35,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad991fc_2061fa98",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Agreed - I\u0027d like to make this change in a followup CL though - I tried changing cues to use constants, and it ended up affecting a lot of unrelated code that uses \u003cmr-cue\u003e, so I think it makes sense as a separate change.",
+      "parentUuid": "fbf7dd7f_5b6f4233",
       "range": {
         "startLine": 83,
         "startChar": 35,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "47cb6e72_8ec54e16",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057ad88d_2b9c9baa",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaaaa7ad_397baa83",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c2c416c4_f930925c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaaaa7ad_397baa83",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd408712_946fa944",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-10-23T22:14:52Z",
       "side": 1,
       "message": "see comment below about using constants if possible.",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 26
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9332fcb3_bf9a794c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Responded below.",
+      "parentUuid": "fd408712_946fa944",
       "range": {
         "startLine": 121,
         "startChar": 12,
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "5dc19d1c_c157c580",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Thanks for The intention here is for Setter to be empty, not \u0027----\u0027 when its unset. This behavior is tested in the tests and mentioned in the return for the JSDoc comment. \n\nie: \"@return {Object|undefined} lit-html template for displaying the value of the built in field. If undefined, the rendering code assumes that the field should be hidden if empty.\"\n\nI added comments as well to make it less confusing. \n\nFor the deleted user thing, I checked and the API seems to return a_deleted_user for that particular approval. I created a new one, and the Setter fields are empty: https://26686-fd1c378-tainted-zhangtiff-issue-detail-dot-monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d908942 \n\nSo I think that\u0027s not a regression but rather a data oddity in dev?",
+      "parentUuid": "0e16f79f_9614ff5a",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b67c5e4_f9934cdd",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -187,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "82f53e30_08289c5e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "(Responded above)",
+      "parentUuid": "7b67c5e4_f9934cdd",
+      "range": {
+        "startLine": 170,
+        "startChar": 13,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7057e3c_9e093ea6",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -198,6 +366,24 @@
       "writtenOn": "2019-10-23T22:14:52Z",
       "side": 1,
       "message": "Consider making each of these and each of the APPROVAL_METADATA_FIELDS constants?\ne.g. OWNER_SPEC or OWNER_FIELD \u003d \u0027Owner\u0027\n\nand above, do\nif (fieldKey \u003d\u003d\u003d USER_AVAILABILITY_CUE_SPEC.toLowerCase())\nsame for \u0027mergedinto\u0027\nand \u0027approvalstatus\u0027 for APPROVAL_METADATA_FIELDS\n\nI think this would help highlight what fieldName is and how it relates to buildInFieldSpec.\ne.g. At first glance someone might not know what \u0027useravailabilitycue\u0027 is and they wouldn\u0027t see \u0027UserAvailabilityCue\u0027 in builtInFieldSpec until later and they still wouldn\u0027t really be sure how \u0027useravailabilitycue\u0027 relates to \u0027UserAvailabilityCue\u0027 until much later when they\u0027ve understood everything that\u0027s going on.\n\nI can see how it may be seem like overkill but I also believe making use of constants would help establish an understanding faster and it\u0027d be good for other normal reasons like it makes things easier to change and hard to mess up.",
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6921f3f8_18e37cb1",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "I changed \u0027UserAvailabilityCue\u0027 to \u0027cue.availability_msgs\u0027 to make the separation between fields and cues more explicit. I\u0027d like to change this into a constant as well, but in a later CL (see above comment about cue constants)\n\nFor built in fields like Owner, I thought about this a bit when I first made issue-fields.js ( https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/shared/issue-fields.js?l\u003d162 ). \n\nI\u0027d definitely like to use constants for these, but I feel like needing to be able to compare fields with different cases ends up making using constants awkward in many cases. \n\nI think what I\u0027d like to do for that might be something like: \n\n- Force built in fields like \"Owner\" to always be displayed with a consistent case. That consistent case will be the \"fieldName\" property defined for each built in field in issue-fields.js ( https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/shared/issue-fields.js?l\u003d162 )\n- Make hardcoded internal instances of field names always use constants with lower case values set. ie: \u0027owner\u0027\n- Do this consistently across the list and issue detail pages. \n\nI\u0027d like to do that in a followup CL that merges this change with issue-fields.js to reduce the amount of hardcoded-ness we need.",
+      "parentUuid": "d7057e3c_9e093ea6",
       "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -251,6 +437,30 @@
     },
     {
       "key": {
+        "uuid": "5795797c_231a6ea5",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Awesome, thanks for the feedback.",
+      "parentUuid": "87ae4088_a6e43964",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 39
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "174c04de_a8b70125",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
         "patchSetId": 2
@@ -265,6 +475,24 @@
       "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d49eeb_80eb0a9e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T23:32:23Z",
+      "side": 1,
+      "message": "Responded elsewhere.",
+      "parentUuid": "174c04de_a8b70125",
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
