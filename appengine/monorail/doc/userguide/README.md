@@ -17,19 +17,15 @@ tracking tools and selected Monorail because of several key features:
   and for process details to be gracefully phased in and phased out
   over time.  For example, labels and custom fields are treated very
   much like built-in fields.
-
 * Monorail is inclusive in that it allows average users to view details
   of how a project's development process is configured so that contributors
   can understand how their contributions fit in.  And, Monorail's UI
   emphasizes usability and accessibility.
-
 * Monorail has a long track record of hosting a mix of public-facing and
   private issues.  This has required per-issue access controls and user
   privacy features.
-
 * Monorail helps users focus on individual issues and also work with sets
   of issues through powerful issue list, grid, and graph views.
-
 * Monorail is built and maintained by the Chrome team, allowing for
   customization to our processes.  For example, Feature Launch Tracking.
 
@@ -53,16 +49,9 @@ This user guide is organized into the following chapters:
 
 ## How to ask for help and report problems with Monorail itself
 
-<!-- This is purposely written in a couple different places to make it
-     easier for users to find. -->
-
 If you wish to file a bug against Monorail itself, please do so in our
 [self-hosting tracker](https://bugs.chromium.org/p/monorail/issues/entry).
 We also discuss development of Monorail at `infra-dev@chromium.org`.
-
-You can report spam issues via the "..." menu near the issue summary.
-You can report spam comments via the "..." menu on that comment.  Any
-project owner can ban a spammer from the site.
 
 
 ## Brief note on Monorail history

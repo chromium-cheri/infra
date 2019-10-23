@@ -1,7 +1,4 @@
-<mr-chart
-  projectName="[projectname]"
-  hotlistId="[if-any hotlist_id][hotlist_id][end]"
-></mr-chart>
+<mr-chart projectName="[projectname]"></mr-chart>
 
 <div>
   <div class="help" style="padding: 1em;">

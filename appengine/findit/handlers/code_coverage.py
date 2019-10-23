@@ -44,118 +44,74 @@ from model.code_coverage import SummaryCoverageData
 from services.code_coverage import code_coverage_util
 from waterfall import waterfall_config
 
+# List of Gerrit projects that the Code Coverage service supports.
+_PROJECTS_WHITELIST = ('chromium/src', 'libassistant/internal')
+
 # The regex to extract the build id from the url path.
 _BUILD_ID_REGEX = re.compile(r'.*/build/(\d+)$')
 
 # Cloud storage bucket used to store the source files fetched from gitile.
 _SOURCE_FILE_GS_BUCKET = 'source-files-for-coverage'
 
+# Dependencies to skip adding to manifest. Maps root repo url to list of
+# dependency paths (relative to the root of the checkout).
+_BLACKLISTED_DEPS = {
+    'https://chromium.googlesource.com/chromium/src.git': [
+        'src/ios/third_party/webkit/src'
+    ],
+}
+
 # The regex to extract the luci project name from the url path.
 _LUCI_PROJECT_REGEX = re.compile(r'^/p/(.+)/coverage.*')
 
-
-def _GetAllowedGitilesHosts():
-  """Returns a set of gitiles hosts that the service supports.
-
-  Example config:
-  {
-    'allowed_gitiles_hosts': ['chromium.googlesource.com'],
-  }
-  """
-  return set(waterfall_config.GetCodeCoverageSettings().get(
-      'allowed_gitiles_hosts', []))
-
-
-def _GetAllowedProjectsForPerCL(host):
-  """Returns a set of Gerrit projects that the service supports.
-
-  The main use case is to filter out per-cl coverage data requests whose
-  projects are not supported yet to avoid wasting time and resource quering the
-  datastore.
-
-  Please note that the hosts in the config are gitiles hosts instead of gerrit
-  hosts, such as: 'chromium.googlesource.com'.
-
-  Example config:
-  {
-    'allowed_projects_for_per_cl': {
-        'chromium.googlesource.com': ['chromium/src'],
+# A mapping from platform to related info such as builder name and ui name.
+_POSTSUBMIT_PLATFORM_INFO_MAP = {
+    'linux': {
+        'bucket': 'coverage',
+        'builder': 'linux-code-coverage',
+        'coverage_tool': 'clang',
+        'ui_name': 'Linux (C/C++)',
     },
-  }
-  """
+    'chromeos-vm': {
+        'bucket': 'ci',
+        'builder': 'chromeos-vm-code-coverage',
+        'coverage_tool': 'clang',
+        'ui_name': 'ChromeOS VM (C/C++)',
+    },
+    'linux-chromeos': {
+        'bucket': 'ci',
+        'builder': 'linux-chromeos-code-coverage',
+        'coverage_tool': 'clang',
+        'ui_name': 'ChromeOS on Linux (C/C++)',
+    },
+    'android-java': {
+        'bucket': 'ci',
+        'builder': 'android-code-coverage',
+        'coverage_tool': 'jacoco',
+        'ui_name': 'Android (Java)'
+    },
+    'libassistant': {
+        'bucket': 'master.tryserver.cast-chromecast-internal.gce',
+        'builder': 'libassistant-absolute_coverage',
+        'coverage_tool': 'clang',
+        'ui_name': 'libassistant code coverage',
+    },
+    'win': {
+        'bucket': 'ci',
+        'builder': 'win10-code-coverage',
+        'coverage_tool': 'clang',
+        'ui_name': '(EXPERIMENTAL) Windows (C/C++)',
+    },
+}
+
+
+def _GetAllowedGitilesHost():
+  """Returns a set of allowed gitiles hosts."""
   return set(waterfall_config.GetCodeCoverageSettings().get(
-      'allowed_projects_for_per_cl', {}).get(host, []))
+      'allowed_gitiles_host', []))
 
 
-def _GetBlacklistedDeps():
-  """Returns a map of blacklisted dependencies to skip adding to manifest.
-
-  Main use case is to skip dependency repos that have malformed structures, and
-  the mapping is from root repo url to list of dependency paths (relative to
-  the root of the checkout).
-  """
-  return waterfall_config.GetCodeCoverageSettings().get('blacklisted_deps', {})
-
-
-def _GetPostsubmitPlatformInfoMap(luci_project):
-  """Returns a map of postsubmit platform information.
-
-  The map contains per-luci_project platform information, and following is
-  an example config:
-  {
-    'postsubmit_platform_info_map': {
-      'chromium': {
-        'linux': {
-          'bucket': 'ci',
-          'buider': 'linux-code-coverage',
-          'coverage_tool': 'clang',
-          'ui_name': 'Linux (C/C++)',
-        }
-      }
-    }
-  }
-  """
-  return waterfall_config.GetCodeCoverageSettings().get(
-      'postsubmit_platform_info_map', {}).get(luci_project, {})
-
-
-def _GetPostsubmitDefaultReportConfig(luci_project):
-  """Returns a tuple of (host, project, ref, platform) to serve default report.
-
-  Following is an example config:
-  {
-    'default_postsubmit_report_config': {
-      'chromium': {
-        'host': 'chromium.googlesource.com',
-        'project': 'chromium/src',
-        'ref': 'refs/heads/master',
-        'platform': 'linux',
-      }
-    }
-  }
-  """
-  return waterfall_config.GetCodeCoverageSettings().get(
-      'default_postsubmit_report_config', {}).get(luci_project, None)
-
-
-def _GetWhitelistedBuilders():
-  """Returns a set of whitelisted builders that the service should process.
-
-  builders are specified in canonical string representations, and following is
-  an example config:
-  {
-    'whitelisted_builders': [
-      'chromium/try/linux-rel',
-      'chromium/try/linux-chromeos-rel',
-    ],
-  }
-  """
-  return set(waterfall_config.GetCodeCoverageSettings().get(
-      'whitelisted_builders', []))
-
-
-def _GetSameOrMostRecentReportForEachPlatform(luci_project, host, project, ref,
-                                              revision):
+def _GetSameOrMostRecentReportForEachPlatform(host, project, ref, revision):
   """Find the matching report on other platforms, or the most recent.
 
   The intent of this function is to help the UI list the platforms that are
@@ -164,15 +120,17 @@ def _GetSameOrMostRecentReportForEachPlatform(luci_project, host, project, ref,
   most recent visible one.
   """
   result = {}
-  for platform, info in _GetPostsubmitPlatformInfoMap(luci_project).iteritems():
+  platforms = _POSTSUBMIT_PLATFORM_INFO_MAP.keys()
+  for platform in platforms:
     # Some 'platforms' are hidden from the selection to avoid confusion, as they
     # may be custom reports that do not make sense outside a certain team.
     # They should still be reachable via a url.
-    if (info.get('hidden') and not users.is_current_user_admin()):
+    if (_POSTSUBMIT_PLATFORM_INFO_MAP[platform].get('hidden') and
+        not users.is_current_user_admin()):
       continue
 
-    bucket = info['bucket']
-    builder = info['builder']
+    bucket = _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['bucket']
+    builder = _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['builder']
     same_report = PostsubmitReport.Get(
         server_host=host,
         project=project,
@@ -197,8 +155,7 @@ def _GetSameOrMostRecentReportForEachPlatform(luci_project, host, project, ref,
   return result
 
 
-def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
-                        current_platform):
+def _MakePlatformSelect(host, project, ref, revision, path, current_platform):
   """Populate values needed to render a form to let the user switch platforms.
 
   This will produce parameters needed for the form to post to the same page so
@@ -216,7 +173,7 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
   if path:
     result['params']['path'] = path
   for platform, report in _GetSameOrMostRecentReportForEachPlatform(
-      luci_project, host, project, ref, revision).iteritems():
+      host, project, ref, revision).iteritems():
     value = platform
     if report.gitiles_commit.revision == revision:
       # If the same revision is available in the target platform, append it to
@@ -224,12 +181,9 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
       # submission.
       value = '%s#%s' % (platform, revision)
     result['options'].append({
-        'value':
-            value,
-        'ui_name':
-            _GetPostsubmitPlatformInfoMap(luci_project)[platform]['ui_name'],
-        'selected':
-            platform == current_platform,
+        'value': value,
+        'ui_name': _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['ui_name'],
+        'selected': platform == current_platform,
     })
   return result
 
@@ -317,7 +271,7 @@ def _RetrieveManifest(repo_url, revision, os_platform):  # pragma: no cover.
   deps = dep_fetcher.GetDependency(revision, os_platform)
   for path, dep in deps.iteritems():
     # Remove clause when crbug.com/929315 gets fixed.
-    if path in _GetBlacklistedDeps().get(repo_url, []):
+    if path in _BLACKLISTED_DEPS.get(repo_url, []):
       continue
     AddDependencyToManifest(path, dep.repo_url, dep.revision)
 
@@ -344,7 +298,7 @@ def _GetMatchedDependencyRepository(report, file_path):  # pragma: no cover.
       dependency = dep
       break
 
-  if not dependency or dependency.server_host not in _GetAllowedGitilesHosts():
+  if not dependency or dependency.server_host not in _GetAllowedGitilesHost():
     return None
 
   return dependency
@@ -762,10 +716,8 @@ class ProcessCodeCoverageData(BaseHandler):
           'Could not retrieve build #%d from buildbucket, retry' % build_id,
           404)
 
-    builder_id = '%s/%s/%s' % (build.builder.project, build.builder.bucket,
-                               build.builder.builder)
-    if builder_id not in _GetWhitelistedBuilders():
-      logging.info('%s is not whitelisted', builder_id)
+    if not self._IsCoverageBuild(build.builder.project, build.builder.bucket,
+                                 build.builder.builder):
       return
 
     # Convert the Struct to standard dict, to use .get, .iteritems etc.
@@ -821,6 +773,34 @@ class ProcessCodeCoverageData(BaseHandler):
         'gitiles_commit_project')
     build.input.gitiles_commit.ref = output_properties.get('gitiles_commit_ref')
     build.input.gitiles_commit.id = output_properties.get('gitiles_commit_id')
+
+  # TODO(crbug.com/982811): Move this to a config, which can be easily changed
+  # without commit/deployment cycles.
+  def _IsCoverageBuild(self, project, bucket, builder):
+    """Returns True if the given build is related to code coverage.
+
+    Args:
+      project (str): buildbucket project name.
+      bucket (str): buildbucket bucket name.
+      builder (str): buildbucket builder name.
+
+    Returns:
+      True if the given build is related to code coverage, otherwise False.
+    """
+    # The internal instance of the coverage service is deployed and used ONLY by
+    # the cast and libassistant team.
+    if IsInternalInstance():
+      return (project in ('cast-chromecast-internal',) and
+              bucket in ('master.tryserver.cast-chromecast-internal.gce',) and
+              builder in ('libassistant-absolute_coverage',
+                          'libassistant-incremental_coverage'))
+
+    return (project in ('chromium', 'chrome') and
+            bucket in ('coverage', 'ci', 'try') and
+            builder in ('linux-rel', 'chromeos-vm-code-coverage',
+                        'linux-chromeos-code-coverage', 'linux-code-coverage',
+                        'android-code-coverage',
+                        'android-marshmallow-arm64-coverage-rel'))
 
   def HandlePost(self):
     """Loads the data from GS bucket, and dumps them into ndb."""
@@ -1046,19 +1026,11 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('patchset=%d', patchset)
     logging.info('type=%s', data_type)
 
-    if host.replace('-review', '') not in _GetAllowedGitilesHosts():
+    if host and host.replace('-review', '') not in _GetAllowedGitilesHost():
       return BaseHandler.CreateError(
           error_message='Host "%s" is not whitelisted.' % host,
           return_code=400,
           allowed_origin='*')
-
-    if project not in _GetAllowedProjectsForPerCL(host.replace('-review', '')):
-      kwargs = {'is_project_supported': False}
-      return BaseHandler.CreateError(
-          error_message='Project "%s" is not supported.' % project,
-          return_code=400,
-          allowed_origin='*',
-          **kwargs)
 
     if data_type not in ('lines', 'percentages'):
       return BaseHandler.CreateError(
@@ -1067,6 +1039,14 @@ class ServeCodeCoverageData(BaseHandler):
               data_type),
           return_code=400,
           allowed_origin='*')
+
+    if project and project not in _PROJECTS_WHITELIST:
+      kwargs = {'is_project_supported': False}
+      return BaseHandler.CreateError(
+          error_message='Project "%s" is not supported.' % project,
+          return_code=400,
+          allowed_origin='*',
+          **kwargs)
 
     if not _IsServePresubmitCoverageDataEnabled():
       # TODO(crbug.com/908609): Switch to 'is_service_enabled'.
@@ -1171,19 +1151,17 @@ class ServeCodeCoverageData(BaseHandler):
             'platform':
                 platform,
             'platform_ui_name':
-                _GetPostsubmitPlatformInfoMap(luci_project)[platform]
-                ['ui_name'],
+                _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['ui_name'],
             'metrics':
                 code_coverage_util.GetMetricsBasedOnCoverageTool(
-                    _GetPostsubmitPlatformInfoMap(luci_project)[platform]
-                    ['coverage_tool']),
+                    _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['coverage_tool']),
             'data':
                 data,
             'data_type':
                 'project',
             'platform_select':
-                _MakePlatformSelect(luci_project, host, project, ref, revision,
-                                    None, platform),
+                _MakePlatformSelect(host, project, ref, revision, None,
+                                    platform),
             'banner':
                 _GetBanner(project),
             'next_cursor':
@@ -1204,21 +1182,14 @@ class ServeCodeCoverageData(BaseHandler):
                                      400)
     luci_project = match.group(1)
 
-    default_config = _GetPostsubmitDefaultReportConfig(luci_project)
-    if not default_config:
-      return BaseHandler.CreateError(
-          'Default report config is missing for project: "%s", please file a '
-          'bug with component: Infra>Test>CodeCoverage for fixing it' %
-          luci_project, 400)
-
-    host = self.request.get('host', default_config['host'])
-    project = self.request.get('project', default_config['project'])
-    ref = self.request.get('ref', default_config['ref'])
+    host = self.request.get('host', 'chromium.googlesource.com')
+    project = self.request.get('project', 'chromium/src')
+    ref = self.request.get('ref', 'refs/heads/master')
 
     revision = self.request.get('revision')
     path = self.request.get('path')
     data_type = self.request.get('data_type')
-    platform = self.request.get('platform', default_config['platform'])
+    platform = self.request.get('platform', 'linux')
     list_reports = self.request.get('list_reports', False)
     if isinstance(list_reports, str):
       list_reports = (list_reports.lower() == 'true')
@@ -1243,12 +1214,11 @@ class ServeCodeCoverageData(BaseHandler):
       return BaseHandler.CreateError('Invalid request', 400)
 
     logging.info('Servicing coverage data for postsubmit')
-    platform_info_map = _GetPostsubmitPlatformInfoMap(luci_project)
-    if platform not in platform_info_map:
+    if platform not in _POSTSUBMIT_PLATFORM_INFO_MAP:
       return BaseHandler.CreateError('Platform: %s is not supported' % platform,
                                      404)
-    bucket = platform_info_map[platform]['bucket']
-    builder = platform_info_map[platform]['builder']
+    bucket = _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['bucket']
+    builder = _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['builder']
 
     if list_reports:
       return self._ServeProjectViewCoverageData(
@@ -1407,14 +1377,12 @@ class ServeCodeCoverageData(BaseHandler):
             'platform':
                 platform,
             'platform_ui_name':
-                _GetPostsubmitPlatformInfoMap(luci_project)[platform]
-                ['ui_name'],
+                _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['ui_name'],
             'path_root':
                 path_root,
             'metrics':
                 code_coverage_util.GetMetricsBasedOnCoverageTool(
-                    _GetPostsubmitPlatformInfoMap(luci_project)[platform]
-                    ['coverage_tool']),
+                    _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['coverage_tool']),
             'data':
                 data,
             'data_type':
@@ -1422,8 +1390,8 @@ class ServeCodeCoverageData(BaseHandler):
             'path_parts':
                 path_parts,
             'platform_select':
-                _MakePlatformSelect(luci_project, host, project, ref, revision,
-                                    path, platform),
+                _MakePlatformSelect(host, project, ref, revision, path,
+                                    platform),
             'banner':
                 _GetBanner(project),
             'warning':

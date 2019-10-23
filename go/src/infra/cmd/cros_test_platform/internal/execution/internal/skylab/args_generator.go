@@ -105,7 +105,6 @@ func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) 
 		ParentTaskID:            a.parentTaskID,
 		Priority:                a.params.GetScheduling().GetPriority(),
 		ProvisionableDimensions: provisionableDimensions,
-		StatusTopic:             a.params.GetNotification().GetPubsubTopic(),
 		SwarmingTags:            a.swarmingTags(cmd),
 		Timeout:                 timeout,
 	}, nil
@@ -252,19 +251,6 @@ func (a *argsGenerator) baseKeyvals() map[string]string {
 		// TODO(akeshet): Consider whether parameter-specified parent_job_id
 		// should be respected if it was specified.
 		keyvals["parent_job_id"] = a.parentTaskID
-	}
-	// These build related keyvals are used by gs_offlaoder's CTS results
-	// offload hook.
-	for _, sd := range a.params.GetSoftwareDependencies() {
-		if b := sd.GetChromeosBuild(); b != "" {
-			keyvals["build"] = b
-		}
-		if b := sd.GetRwFirmwareBuild(); b != "" {
-			keyvals["fwrw_build"] = b
-		}
-		if b := sd.GetRoFirmwareBuild(); b != "" {
-			keyvals["fwro_build"] = b
-		}
 	}
 	return keyvals
 }
