@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ee01c1b_be28034d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-23T02:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16a985f_8ee2008a",
+      "revId": "6c3ac9f19cfd36865ce35da9f8c109537018a384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c78fab4b_3ae6503f",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "6c3ac9f19cfd36865ce35da9f8c109537018a384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e55282_047e43cc",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-23T02:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78fab4b_3ae6503f",
+      "range": {
+        "startLine": 593,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 1
+      },
+      "revId": "6c3ac9f19cfd36865ce35da9f8c109537018a384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
