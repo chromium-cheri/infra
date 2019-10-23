@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "00dc6fe3_94b9862c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-23T23:37:25Z",
+      "side": 1,
+      "message": "Actually, maybe remove these internal links from the CL description so they don\u0027t go into the git repo permanently.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 111
+      },
+      "revId": "ef5cf25172e872fec849eaeec02edc94ca168095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "011f9b85_940e4f1a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
         "patchSetId": 4
