@@ -22,6 +22,30 @@
       "revId": "10e1d79ac9ced2b819221e06535f457093b2a14c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab5a46b_37bb7b14",
+        "filename": "go/src/infra/tricium/functions/metrics/testdata/tricium/data/files.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-10-23T22:56:31Z",
+      "side": 0,
+      "message": "In the original design, the analyzer depends on the \"FILES\" data (files.json), but the recipe-based analyzer will not be given FILES data as input like this, and instead the recipe will get the patch and changed files and pass them in as arguments.",
+      "parentUuid": "31e35ffc_5e600701",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "10e1d79ac9ced2b819221e06535f457093b2a14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
