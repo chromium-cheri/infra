@@ -23,6 +23,7 @@ import '../mr-mode-selector/mr-mode-selector.js';
 export const DEFAULT_ISSUES_PER_PAGE = 100;
 const PARAMS_THAT_TRIGGER_REFRESH = ['sort', 'groupby', 'num',
   'start'];
+const SNACKBAR_UPDATING = 'Updating issues...';
 
 export class MrListPage extends connectStore(LitElement) {
   /** @override */
@@ -136,6 +137,7 @@ export class MrListPage extends connectStore(LitElement) {
       ${this._renderListBody()}
       <mr-update-issue-hotlists
         .issueRefs=${selectedRefs}
+        @saveSuccess=${this.onHotlistSaveSuccess}
       ></mr-update-issue-hotlists>
       <mr-change-columns
         .columns=${this.columns}
@@ -145,9 +147,11 @@ export class MrListPage extends connectStore(LitElement) {
   }
 
   _renderSnackbar() {
-    if (this.fetchingIssueList && this.totalIssues) {
+    if (this.snackbarText) {
       return html`
-        <chops-snackbar>Updating issues...</chops-snackbar>
+        <chops-snackbar>
+           ${this.snackbarText}
+        </chops-snackbar>
       `;
     }
     return '';
@@ -286,6 +290,7 @@ export class MrListPage extends connectStore(LitElement) {
       selectedIssues: {type: Array},
       columns: {type: Array},
       userDisplayName: {type: String},
+      snackbarText: {type: String},
       /**
        * The current search string the user is querying for.
        */
@@ -385,6 +390,13 @@ export class MrListPage extends connectStore(LitElement) {
     this.issues = (issue.issueList(state) || []);
     this.totalIssues = (issue.totalIssues(state) || 0);
     this.fetchingIssueList = issue.requests(state).fetchIssueList.requesting;
+    // Show an 'Updating...' message if we're loading new issues.
+    if (this.fetchingIssueList && this.totalIssues > 0) {
+      this.snackbarText = SNACKBAR_UPDATING;
+    }
+    if (!this.fetchingIssueList && this.snackbarText == SNACKBAR_UPDATING) {
+      this.snackbarText = undefined;
+    }
 
     this.currentQuery = sitewide.currentQuery(state);
     this.currentCan = sitewide.currentCan(state);
@@ -451,6 +463,10 @@ export class MrListPage extends connectStore(LitElement) {
       q: this.queryParams && this.queryParams.q,
     };
     this.page(`/p/${this.projectName}/issues/bulkedit?${qs.stringify(params)}`);
+  }
+
+  onHotlistSaveSuccess() {
+    this.snackbarText = 'Hotlists updated';
   }
 
   async _flagIssues(flagAsSpam = true) {
