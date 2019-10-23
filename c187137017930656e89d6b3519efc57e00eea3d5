@@ -140,6 +140,30 @@
     },
     {
       "key": {
+        "uuid": "0e16f79f_9614ff5a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:35:01Z",
+      "side": 1,
+      "message": "Also\nI just noticed that when there is no setter, in the demo UI we see \"a_deleted_user\"\nhttps://26686-fd1c378-tainted-zhangtiff-issue-detail-dot-monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d899999\u0026q\u003dType%3DFLT-Launch\u0026colspec\u003dID%20Pri%20M%20Stars%20ReleaseBlock%20Component%20Status%20Owner%20Summary%20OS%20Modified\n\nVS the current deployed UI where it\u0027s not shown at all\n\nhttps://bugs-staging.chromium.org/p/chromium/issues/detail?id\u003d899999\u0026q\u003dType%3DFLT-Launch\u0026colspec\u003dID%20Pri%20M%20Stars%20ReleaseBlock%20Component%20Status%20Owner%20Summary%20OS%20Modified\n\nBut if I understand, we want \u0027Setter\u0027 to show and the value to be \"---\"?",
+      "parentUuid": "9f5557e4_6bc8e4e2",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b67c5e4_f9934cdd",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
