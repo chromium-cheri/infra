@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11cee544_ae32d224",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:38:40Z",
+      "side": 1,
+      "message": "FYI this is because JS Doc type IntelliSense (at least in VS Code) doesn\u0027t like when you reference Object properties that haven\u0027t been explicitly set. \n\nI want to roll with it since we\u0027ve been kind of inconsistent about whether we should always have default values for properties set but open to feedback.",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 39
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
