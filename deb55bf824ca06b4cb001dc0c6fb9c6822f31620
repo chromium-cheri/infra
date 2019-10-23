@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb494310_02c79064",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "Done. I appreciate the copyediting! :)",
+      "parentUuid": "69645d67_f6e15dbb",
+      "range": {
+        "startLine": 18,
+        "startChar": 16,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "225951da_e9b1bc97",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd14b5c_fef5b2f5",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "I sadly don\u0027t know of a better name for this. A \"Duck\" is a combination of reducers and actions organized together, named \"Ducks\" for the \"dux\" part of Redux. It\u0027s cutesy and peculiar, but I think it\u0027s a name someone made up because they needed a word for the same concept haha.\n\nBut to try to make this a bit more self-explanatory, I reword this to: \n\n/**\n * @fileoverview Issue actions, selectors, and reducers organized into\n * a single Redux \"Duck\" that manages updating and retrieving issue state\n * on the frontend.\n *\n * Reference: https://github.com/erikras/ducks-modular-redux\n */",
+      "parentUuid": "225951da_e9b1bc97",
+      "range": {
+        "startLine": 6,
+        "startChar": 26,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e95e8f24_9f249ab2",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e39c9b_bd1ea8e6",
+      "range": {
+        "startLine": 159,
+        "startChar": 13,
+        "endLine": 159,
+        "endChar": 31
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bd8c59e_7748ed5d",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4d71f90c_dabb2f5d",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "ES Lint seems to not care, but I noticed examples in the Google style guide add spaces. ie: https://google.github.io/styleguide/jsguide.html#features-functions-parameter-return-types \n\nSo I\u0027ve been going with that.",
+      "parentUuid": "6bd8c59e_7748ed5d",
+      "range": {
+        "startLine": 831,
+        "startChar": 34,
+        "endLine": 831,
+        "endChar": 37
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "530255c0_4153447f",
         "filename": "appengine/monorail/static_src/reducers/issue.test.js",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0c54e4_47553053",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "530255c0_4153447f",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 17
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "64f6d77e_c758128a",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "I\u0027ve been able to use VS Code\u0027s JavaScript Intellisense to do automatic type checking, and it can catch quite a lot of stuff. :) It\u0027s not a perfect solution since it doesn\u0027t work for everyone, but maybe it means one day we could add linter or presubmit checks for it. \n\nI think type annotations would also help if we move to TypeScript.",
+      "parentUuid": "fd9f23f0_b6d981f0",
+      "range": {
+        "startLine": 392,
+        "startChar": 18,
+        "endLine": 392,
+        "endChar": 32
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c849cc7_51541b03",
         "filename": "appengine/monorail/static_src/shared/typedef.js",
         "patchSetId": 2
@@ -183,6 +327,30 @@
       "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4696260_cc7a589f",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "Done, great catch. :)",
+      "parentUuid": "3c849cc7_51541b03",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "76677cc0_26322994",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b97f2406_880807ce",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07dc7dfb_8fad4fbc",
         "filename": "appengine/monorail/static_src/shared/typedef.js",
         "patchSetId": 2
@@ -229,6 +421,30 @@
       "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7283ac2b_8eb1ff84",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-23T00:23:11Z",
+      "side": 1,
+      "message": "Good edit. :D This comment was also copied and pasted a bunch of other places, so I regexed them all away.",
+      "parentUuid": "07dc7dfb_8fad4fbc",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "deb55bf824ca06b4cb001dc0c6fb9c6822f31620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
