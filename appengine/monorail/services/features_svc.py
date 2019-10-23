@@ -1039,19 +1039,42 @@ class FeaturesService(object):
     for project_id in project_ids:
       self.config_service.InvalidateMemcacheForEntireProject(project_id)
 
-  def ExpungeHotlists(self, cnxn, hotlist_ids, star_svc, user_svc, chart_svc):
+  def ExpungeHotlists(
+      self, cnxn, hotlist_ids, star_svc, user_svc, chart_svc, commit=True):
     """Wipes the given hotlists from the DB tables.
 
     This method will not commit the operation. This method will not make
     changes to in-memory data.
     """
+
+    hotlists_by_id = self.GetHotlists(cnxn, hotlist_ids)
+
     for hotlist_id in hotlist_ids:
-      star_svc.ExpungeStars(cnxn, hotlist_id, commit=False)
-    chart_svc.ExpungeHotlistsFromIssueSnapshots(cnxn, hotlist_ids)
-    user_svc.ExpungeHotlistsFromHistory(cnxn, hotlist_ids, commit=False)
-    self.hotlist2user_tbl.Delete(cnxn, hotlist_id=hotlist_ids, commit=False)
-    self.hotlist2issue_tbl.Delete(cnxn, hotlist_id=hotlist_ids, commit=False)
-    self.hotlist_tbl.Delete(cnxn, id=hotlist_ids, commit=False)
+      star_svc.ExpungeStars(cnxn, hotlist_id, commit=commit)
+    chart_svc.ExpungeHotlistsFromIssueSnapshots(
+        cnxn, hotlist_ids, commit=commit)
+    user_svc.ExpungeHotlistsFromHistory(cnxn, hotlist_ids, commit=commit)
+    self.hotlist2user_tbl.Delete(cnxn, hotlist_id=hotlist_ids, commit=commit)
+    self.hotlist2issue_tbl.Delete(cnxn, hotlist_id=hotlist_ids, commit=commit)
+    self.hotlist_tbl.Delete(cnxn, id=hotlist_ids, commit=commit)
+
+    # cache invalidation
+    if commit:
+      self.hotlist_2lc.InvalidateKeys(cnxn, hotlist_ids)
+      users_to_invalidate = set()
+      for hotlist in hotlists_by_id.values():
+        users_to_invalidate.update(
+            set(hotlist.owner_ids + hotlist.editor_ids + hotlist.follower_ids))
+        for owner_id in hotlist.owner_ids:
+          self.hotlist_names_owner_to_ids.InvalidateKeys(
+              cnxn, (hotlist.name, owner_id))
+      self.hotlist_user_to_ids.InvalidateKeys(cnxn, list(users_to_invalidate))
+      hotlist_project_ids = set()
+      for hotlist_id in hotlist_ids:
+        hotlist_project_ids.update(self.GetProjectIDsFromHotlist(
+            cnxn, hotlist_id))
+      for project_id in hotlist_project_ids:
+        self.config_service.InvalidateMemcacheForEntireProject(project_id)
 
   def ExpungeUsersInHotlists(
       self, cnxn, user_ids, star_svc, user_svc, chart_svc):
@@ -1093,7 +1116,7 @@ class FeaturesService(object):
     # Delete hotlists
     if hotlists_to_delete:
       self.ExpungeHotlists(
-          cnxn, hotlists_to_delete, star_svc, user_svc, chart_svc)
+          cnxn, hotlists_to_delete, star_svc, user_svc, chart_svc, commit=False)
 
 
 class HotlistAlreadyExists(Exception):
