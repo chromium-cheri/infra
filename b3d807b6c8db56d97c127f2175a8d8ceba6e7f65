@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b22b136_a6c39a49",
+        "filename": "appengine/monorail/module-api-cloud.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T16:58:17Z",
+      "side": 1,
+      "message": "I think you could delete the two mail lines.",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8582fa_e9330018",
+        "filename": "appengine/monorail/module-api-cloud.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T16:58:17Z",
+      "side": 1,
+      "message": "If we list the warmup service, then we need to have the warmup handlers listed in the handlers: section.  I think it requires all three /_ah/warmup, /_ah/start, and /_ah/stop, but check the GAE docs on that, it might be just /_ah/warmup.",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5381f328_4fe74037",
+        "filename": "appengine/monorail/module-api-cloud.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T16:58:17Z",
+      "side": 1,
+      "message": "I don\u0027t know if we need GAE\u0027s library for endpoints any more, because we have our own webapp2_endpoints library in our app.  You could test without it to see if that works.",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e957cb1_4d4d143d",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T16:58:17Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55615317_2bebbdd5",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T16:58:17Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ff2b82_8be72344",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T16:58:17Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e56bed19_8422fa1d",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-23T16:58:17Z",
+      "side": 1,
+      "message": "Optional: The non-default modules including this one could probably skip all the directories for frontend stuff, like static/ and templates/.   And, all modules could skip schema/, doc/, and tools/.",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
