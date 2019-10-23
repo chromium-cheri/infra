@@ -1261,16 +1261,6 @@ class WorkEnv(object):
 
     with self.mc.profiler.Phase('Following up after issue update'):
       if delta.merged_into:
-        new_starrers = tracker_helpers.GetNewIssueStarrers(
-            self.mc.cnxn, self.services, issue.issue_id,
-            delta.merged_into)
-        merged_into_project = self.GetProject(merged_into_issue.project_id)
-        tracker_helpers.AddIssueStarrers(
-            self.mc.cnxn, self.services, self.mc,
-            delta.merged_into, merged_into_project, new_starrers)
-        # Load target issue again to get the updated star count.
-        merged_into_issue = self.GetIssue(
-            merged_into_issue.issue_id, use_cache=False)
         tracker_helpers.MergeCCsAndAddComment(
             self.services, self.mc, issue, merged_into_issue)
       self.services.project.UpdateRecentActivity(
@@ -1489,7 +1479,7 @@ class WorkEnv(object):
           self.mc.cnxn, self.mc.auth.user_id)
 
   def SnapshotCountsQuery(self, project, timestamp, group_by, label_prefix=None,
-                          query=None, canned_query=None, hotlist=None):
+                          query=None, canned_query=None):
     """Query IssueSnapshots for daily counts.
 
     See chart_svc.QueryIssueSnapshots for more detail on arguments.
@@ -1502,7 +1492,6 @@ class WorkEnv(object):
         with the supplied prefix.
       query (str, optional): If supplied, will parse & apply query conditions.
       canned_query (str, optional): Parsed canned query.
-      hotlist (Hotlist, optional): Hotlist to search under (in lieu of project).
 
     Returns:
       1. A dict of {name: count} for each item in group_by.
@@ -1512,8 +1501,9 @@ class WorkEnv(object):
     with self.mc.profiler.Phase('querying snapshot counts'):
       return self.services.chart.QueryIssueSnapshots(
         self.mc.cnxn, self.services, timestamp, self.mc.auth.effective_ids,
-        project, self.mc.perms, group_by=group_by, label_prefix=label_prefix,
-        query=query, canned_query=canned_query, hotlist=hotlist)
+        project, self.mc.perms, group_by=group_by,
+        label_prefix=label_prefix,
+        query=query, canned_query=canned_query)
 
   ### User methods
 

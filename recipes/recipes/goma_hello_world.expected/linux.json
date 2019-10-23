@@ -303,13 +303,15 @@
       "[TMP_BASE]/goma_counterz",
       "--goma-crash-report-id-file",
       "[TMP_BASE]/crash_report_id",
-      "--build-id",
-      "8945511751514863184",
       "--builder-id-json",
-      "{\"bucket\": \"cron\", \"builder\": \"test_builder\", \"project\": \"project\"}",
+      "{\"bucket\": \"master.test_master\", \"builder\": \"test_builder\", \"project\": \"\"}",
       "--is-luci",
       "--buildbot-buildername",
-      "test_builder"
+      "test_builder",
+      "--buildbot-mastername",
+      "test_master",
+      "--buildbot-slavename",
+      "test_bot"
     ],
     "name": "postprocess_for_goma.upload_log",
     "~followup_annotations": [
