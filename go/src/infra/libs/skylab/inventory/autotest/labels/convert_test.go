@@ -40,7 +40,6 @@ peripherals: {
   huddly: true
   conductive: true
   chameleon_type: 3
-  chameleon_type: 5
   chameleon: true
   audio_loopback_dongle: true
   audio_box: true
@@ -59,16 +58,11 @@ cts_abi: 2
 critical_pools: 2
 critical_pools: 1
 cr50_phase: 2
-cr50_ro_keyid: "prod"
-cr50_ro_version: "1.2.3"
-cr50_rw_keyid: "0xde88588d"
-cr50_rw_version: "9.8.7"
 capabilities {
   webcam: true
   video_acceleration: 6
   video_acceleration: 8
   touchpad: true
-  touchscreen: true
   telephony: "telephonyval"
   storage: "storageval"
   power: "powerval"
@@ -100,14 +94,9 @@ var fullLabels = []string{
 	"carrier:tmobile",
 	"chameleon",
 	"chameleon:dp_hdmi",
-	"chameleon:hdmi",
 	"chaos_dut",
 	"chromesign",
 	"conductive:True",
-	"cr50-ro-keyid:prod",
-	"cr50-ro-version:1.2.3",
-	"cr50-rw-keyid:0xde88588d",
-	"cr50-rw-version:9.8.7",
 	"cr50:pvt",
 	"cts_abi_arm",
 	"cts_abi_x86",
@@ -149,7 +138,6 @@ var fullLabels = []string{
 	"test_usbaudio",
 	"test_usbprinting",
 	"touchpad",
-	"touchscreen",
 	"usb_detect",
 	"variant:somevariant",
 	"webcam",

@@ -37,52 +37,26 @@ const (
 	obsoleteStartTag    = "<obsolete"
 	ownerStartTag       = "<owner"
 
-	oneOwnerError = `[WARNING] It's a best practice to list multiple owners,
-so that there's no single point of failure for communication:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
-	firstOwnerTeamError = `[WARNING] Please list an individual as the primary owner for this metric:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
-	noExpiryError = `[ERROR] Please specify an expiry condition for this histogram:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	badExpiryError = `[ERROR] Could not parse histogram expiry. Please format as YYYY-MM-DD or MXX:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	pastExpiryWarning = `[WARNING] This expiry date is in the past. Did you mean to set an expiry date in the future?`
-	farExpiryWarning  = `[WARNING] It's a best practice to choose an expiry that is at most one year out:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	neverExpiryInfo = `[INFO] The expiry should only be set to \"never\" in rare cases.
-Please double-check that this use of \"never\" is appropriate:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	neverExpiryError = `[ERROR] Histograms that never expire must have an XML comment describing why,
-such as <!-- expires-never: \"heartbeat\" metric (internal: go/uma-heartbeats) -->:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	milestoneFailure = `[WARNING] Tricium failed to fetch milestone branch date.
-Please double-check that this milestone is correct, because the tool is currently not able to check for you.`
-	obsoleteDateError = `[WARNING] When marking a histogram as <obsolete>,
-please document when the histogram was removed,
-either as a date including a 2-digit month and 4-digit year,
-or a milestone in MXX format.`
-	unitsMicrosecondsWarning = `[WARNING] Histograms with units="microseconds" should document 
-whether the metrics is reported for all users or only users with high-resolution clocks.
-Note that reports from clients with low-resolution clocks (i.e. on Windows, ref. 
-|TimeTicks::IsHighResolution()|) may cause the metric to have an abnormal distribution.`
-	removedHistogramError = `[ERROR]: Do not delete %s from histograms.xml. 
-Instead, mark unused histograms as obsolete and annotate them with the date or milestone in the <obsolete> tag entry:
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries`
-	addedNamespaceWarning = `[WARNING]: Are you sure you want to add the namespace %s to histograms.xml?
-For most new histograms, it's appropriate to re-use one of the existing 
-top-level histogram namespaces. For histogram names, the namespace 
-is defined as everything preceding the first dot '.' in the name.`
-	singleElementEnumWarning = `[WARNING]: It looks like this is an enumerated histogram that contains only a single bucket. 
-UMA metrics are difficult to interpret in isolation, so please either 
-add one or more additional buckets that can serve as a baseline for comparison, 
-or document what other metric should be used as a baseline during analysis. 
-https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#enum-histograms.`
+	oneOwnerError            = `[WARNING] It's a best practice to list multiple owners, so that there's no single point of failure for communication: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
+	firstOwnerTeamError      = `[WARNING] Please list an individual as the primary owner for this metric: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
+	noExpiryError            = `[ERROR] Please specify an expiry condition for this histogram: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	badExpiryError           = `[ERROR] Could not parse histogram expiry. Please format as YYYY-MM-DD or MXX: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	pastExpiryWarning        = `[WARNING] This expiry date is in the past. Did you mean to set an expiry date in the future?`
+	farExpiryWarning         = `[WARNING] It's a best practice to choose an expiry that is at most one year out: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	neverExpiryInfo          = `[INFO] The expiry should only be set to "never" in rare cases. Please double-check that this use of "never" is appropriate: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	neverExpiryError         = `[ERROR] The expiry should only be set to "never" in rare cases. If you believe this use of "never" is appropriate, you must include an XML comment describing why, such as <!-- expires-never: "heartbeat" metric (internal: go/uma-heartbeats) -->: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	milestoneFailure         = `[WARNING] Tricium failed to fetch milestone branch date. Please double-check that this milestone is correct, because the tool is currently not able to check for you.`
+	obsoleteDateError        = `[WARNING] When marking a histogram as <obsolete>, please document when the histogram was removed, either as a date including a 2-digit month and 4-digit year, or a milestone in MXX format.`
+	unitsMicrosecondsWarning = `[WARNING] Histograms with units="microseconds" should document whether the metrics is reported for all users or only users with high-resolution clocks. Note that reports from clients with low-resolution clocks (i.e. on Windows, ref. TimeTicks::IsHighResolution()) may cause the metric to have an abnormal distribution.`
+	removedHistogramError    = `[ERROR] Do not delete histograms from histograms.xml. Instead, mark unused histograms as obsolete and annotate them with the date or milestone in the <obsolete> tag entry: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries.`
+	addedNamespaceWarning    = `[WARNING] Are you sure you want to add the namespace %s to histograms.xml? For most new histograms, it's appropriate to re-use one of the existing top-level histogram namespaces. For histogram names, the namespace is defined as everything preceding the first dot '.' in the name.`
+	singleElementEnumWarning = `[WARNING] It looks like this is an enumerated histogram that contains only a single bucket. UMA metrics are difficult to interpret in isolation, so please either add one or more additional buckets that can serve as a baseline for comparison, or document what other metric should be used as a baseline during analysis. https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#enum-histograms.`
 )
 
 var (
 	// We need a pattern for matching the histogram start tag because
 	// there are other tags that share the "histogram" prefix like "histogram-suffixes"
-	histogramStartPattern     = regexp.MustCompile(`^<histogram($|\s|>)`)
+	histogramStartPattern     = regexp.MustCompile(`^<histogram(\s|>)?`)
 	neverExpiryCommentPattern = regexp.MustCompile(`^<!--\s?expires-never`)
 	// Match date patterns of format YYYY-MM-DD
 	expiryDatePattern      = regexp.MustCompile(`^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$`)
@@ -170,19 +144,13 @@ func main() {
 	flag.Parse()
 	// This is a temporary way for us to get recipes to work without breaking the current analyzer.
 	var filePaths []string
-	var filesChanged *diffsPerFile
-	var err error
 	if *prevDir != "" {
 		filePaths = flag.Args()
-		filesChanged, err = getDiffsPerFile(filePaths, *patchPath)
-		if err != nil {
-			log.Panicf("Failed to get diffs per file: %v", err)
-		}
 	} else {
 		// Read Tricium input FILES data.
 		input := &tricium.Data_Files{}
 		if err := tricium.ReadDataType(*inputDir, input); err != nil {
-			log.Panicf("Failed to read FILES data: %v. Did you specify a Tricium-compatible input directory with -input?", err)
+			log.Fatalf("Failed to read FILES data: %v. Did you specify a Tricium-compatible input directory with -input?", err)
 		}
 		log.Printf("Read FILES data.")
 		// Only add histogram.xml to filePaths.
@@ -193,30 +161,31 @@ func main() {
 		}
 		// We need this outside the if statement since it will be used in getDiffsPerFile later.
 		*patchPath = input.Patch
-		// Only get previous files if .xml files were modified.
+		// Only get original files if .xml files were modified.
 		if len(filePaths) != 0 {
-			// Set up the temporary directory where we'll put previous files and apply the patch on them.
+			// Set up the temporary directory where we'll put original files and apply the patch on them.
 			// The temporary directory should be cleaned up before exiting.
-			tempDir, err := ioutil.TempDir(*inputDir, "get-previous-file")
+			tempDir, err := ioutil.TempDir(*inputDir, "get-original-file")
 			if err != nil {
-				log.Panicf("Failed to setup temporary directory: %v", err)
+				log.Fatalf("Failed to setup temporary directory: %v", err)
 			}
 			defer func() {
 				if err = os.RemoveAll(tempDir); err != nil {
-					log.Panicf("Failed to clean up temporary directory %q: %v", tempDir, err)
+					log.Fatalf("Failed to clean up temporary directory %q: %v", tempDir, err)
 				}
 			}()
 			log.Printf("Created temporary directory %q.", tempDir)
 			*prevDir = filepath.Join(tempDir, *inputDir)
-			// Previous files will be put into prevDir.
-			getPreviousFiles(filePaths, *inputDir, *prevDir, *patchPath)
-		}
-		filesChanged, err = getDiffsPerFile(filePaths, filepath.Join(*inputDir, *patchPath))
-		if err != nil {
-			log.Panicf("Failed to get diffs per file: %v", err)
+			// Original files will be put into prevDir.
+			getOriginalFiles(filePaths, *inputDir, *prevDir, *patchPath)
 		}
 	}
 	singletonEnums := getSingleElementEnums(filepath.Join(*inputDir, *enumsPath))
+
+	filesChanged, err := getDiffsPerFile(filePaths, filepath.Join(*inputDir, *patchPath))
+	if err != nil {
+		log.Fatalf("Failed to get diffs per file: %v", err)
+	}
 
 	results := &tricium.Data_Results{}
 	for _, filePath := range filePaths {
@@ -226,7 +195,7 @@ func main() {
 	// Write Tricium RESULTS data.
 	path, err := tricium.WriteDataType(*outputDir, results)
 	if err != nil {
-		log.Panicf("Failed to write RESULTS data: %v. Did you specify an output directory with -output?", err)
+		log.Fatalf("Failed to write RESULTS data: %v. Did you specify an output directory with -output?", err)
 	}
 	log.Printf("Wrote RESULTS data to path %q.", path)
 }
@@ -263,24 +232,23 @@ func getDiffsPerFile(filePaths []string, patchPath string) (*diffsPerFile, error
 	return diffInfo, nil
 }
 
-// getPreviousFiles unapplies a patch in copied files.
-// It copies filePaths files from inputDir into prevDir,
-// then applies the patch file at patchPath reversed on the copied files.
+// getOriginalFiles unapplies a patch in copied files.
+// It copies filePaths files from inputDir into prevDir, then applies the patch file at patchPath reversed on the copied files.
 // patchPath must be relative to inputDir.
-func getPreviousFiles(filePaths []string, inputDir, prevDir, patchPath string) {
+func getOriginalFiles(filePaths []string, inputDir, prevDir, patchPath string) {
 	filesToCopy := append(filePaths, patchPath)
 	for _, filePath := range filesToCopy {
 		tempPath := filepath.Join(prevDir, filePath)
 		// Note: Must use filepath.Dir rather than path.Dir to be compatible with Windows.
 		if err := os.MkdirAll(filepath.Dir(tempPath), os.ModePerm); err != nil {
-			log.Panicf("Failed to create dirs for file: %v", err)
+			log.Fatalf("Failed to create dirs for file: %v", err)
 		}
 		copyFile(filepath.Join(inputDir, filePath), tempPath)
 	}
 	// Only apply patch if patch is not empty.
 	fi, err := os.Stat(filepath.Join(inputDir, patchPath))
 	if err != nil {
-		log.Panicf("Failed to get file info for patch %s: %v", patchPath, err)
+		log.Fatalf("Failed to get file info for patch %s: %v", patchPath, err)
 	}
 	if fi.Size() > 0 {
 		cmds := []*exec.Cmd{exec.Command("git", "init")}
@@ -293,7 +261,7 @@ func getPreviousFiles(filePaths []string, inputDir, prevDir, patchPath string) {
 			c.Stderr = &stderr
 			log.Printf("Running cmd: %s", c.Args)
 			if err := c.Run(); err != nil {
-				log.Panicf("Failed to run command %s\n%v\nStderr: %s", c.Args, err, stderr.String())
+				log.Fatalf("Failed to run command %s\n%v\nStderr: %s", c.Args, err, stderr.String())
 			}
 		}
 	}
@@ -302,10 +270,10 @@ func getPreviousFiles(filePaths []string, inputDir, prevDir, patchPath string) {
 func copyFile(sourceFile, destFile string) {
 	input, err := ioutil.ReadFile(sourceFile)
 	if err != nil {
-		log.Panicf("Failed to read file %s while copying file %s to %s: %v", sourceFile, sourceFile, destFile, err)
+		log.Fatalf("Failed to read file %s while copying file %s to %s: %v", sourceFile, sourceFile, destFile, err)
 	}
 	if err = ioutil.WriteFile(destFile, input, 0644); err != nil {
-		log.Panicf("Failed to write file %s while copying file %s to %s: %v", destFile, sourceFile, destFile, err)
+		log.Fatalf("Failed to write file %s while copying file %s to %s: %v", destFile, sourceFile, destFile, err)
 	}
 }
 
@@ -315,11 +283,11 @@ func getSingleElementEnums(inputPath string) stringset.Set {
 	defer closeFileOrDie(f)
 	enumBytes, err := ioutil.ReadAll(f)
 	if err != nil {
-		log.Panicf("Failed to read enums into buffer: %v. Did you specify the enums file correctly with -enums?", err)
+		log.Fatalf("Failed to read enums into buffer: %v. Did you specify the enums file correctly with -enums?", err)
 	}
 	var enumFile enumFile
 	if err := xml.Unmarshal(enumBytes, &enumFile); err != nil {
-		log.Panicf("Failed to unmarshal enums: %v", err)
+		log.Fatalf("Failed to unmarshal enums: %v", err)
 	}
 	for _, enum := range enumFile.Enums.EnumList {
 		if len(enum.Elements) == 1 {
@@ -344,8 +312,8 @@ func analyzeFile(filePath, inputDir, prevDir string, filesChanged *diffsPerFile,
 	defer closeFileOrDie(oldFile)
 	var emptySet stringset.Set
 	_, removedHistograms, oldNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[filePath], emptySet, REMOVED)
-	// Identify any removed histograms
-	allComments = append(allComments, findRemovedHistograms(inputPath, addedHistograms, removedHistograms)...)
+	// Identify if any histograms were removed
+	allComments = append(comments, findRemovedHistograms(inputPath, addedHistograms, removedHistograms)...)
 	allComments = append(allComments, findAddedNamespaces(inputPath, newNamespaces, oldNamespaces, namespaceLineNums)...)
 	return allComments
 }
@@ -366,8 +334,6 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 	lineNum := 1
 	changedIndex := 0
 	for scanner.Scan() {
-		// Copying scanner.Scan() is necesssary to ensure the scanner does not
-		// overwrite the memory that stores currHistogram.
 		newBytes := make([]byte, len(scanner.Bytes()))
 		copy(newBytes, scanner.Bytes())
 		if currHistogram != nil {
@@ -386,7 +352,9 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			histogram := bytesToHistogram(currHistogram, metadata)
 			namespace := strings.SplitN(histogram.Name, ".", 2)[0]
 			namespaces.Add(namespace)
-			namespaceLineNums[namespace] = metadata.HistogramLineNum
+			if namespaceLineNums[namespace] == 0 {
+				namespaceLineNums[namespace] = metadata.HistogramLineNum
+			}
 			if histogramChanged {
 				changedHistograms.Add(histogram.Name)
 				// Only check new (added) histograms are correct
@@ -438,7 +406,7 @@ func checkHistogram(path string, histBytes []byte, metadata *Metadata, singleton
 func bytesToHistogram(histBytes []byte, metadata *Metadata) Histogram {
 	var histogram Histogram
 	if err := xml.Unmarshal(histBytes, &histogram); err != nil {
-		log.Panicf("WARNING: Failed to unmarshal histogram at line %d", metadata.HistogramLineNum)
+		log.Fatalf("WARNING: Failed to unmarshal histogram at line %d", metadata.HistogramLineNum)
 	}
 	return histogram
 }
@@ -463,7 +431,7 @@ func checkNonTeamOwner(path string, histogram Histogram, metadata *Metadata) *tr
 
 func createOwnerComment(message, path string, metadata *Metadata) *tricium.Data_Comment {
 	return &tricium.Data_Comment{
-		Category:  category + "/Owners",
+		Category:  fmt.Sprintf("%s/%s", category, "Owners"),
 		Message:   message,
 		Path:      path,
 		StartLine: int32(metadata.OwnerLineNum),
@@ -473,7 +441,7 @@ func createOwnerComment(message, path string, metadata *Metadata) *tricium.Data_
 func checkUnits(path string, histogram Histogram, metadata *Metadata) *tricium.Data_Comment {
 	if strings.Contains(histogram.Units, "microseconds") && !microsecondsSummary.MatchString(histogram.Summary) {
 		comment := &tricium.Data_Comment{
-			Category:  category + "/Units",
+			Category:  fmt.Sprintf("%s/%s", category, "Units"),
 			Message:   unitsMicrosecondsWarning,
 			Path:      path,
 			StartLine: int32(metadata.HistogramLineNum),
@@ -490,7 +458,7 @@ func checkObsolete(path string, histogram Histogram, metadata *Metadata) *triciu
 		!(obsoleteYearPattern.MatchString(histogram.Obsolete) &&
 			obsoleteMonthPattern.MatchString(histogram.Obsolete)) {
 		comment := &tricium.Data_Comment{
-			Category:  category + "/Obsolete",
+			Category:  fmt.Sprintf("%s/%s", category, "Obsolete"),
 			Message:   obsoleteDateError,
 			Path:      path,
 			StartLine: int32(metadata.ObsoleteLineNum),
@@ -504,17 +472,16 @@ func checkObsolete(path string, histogram Histogram, metadata *Metadata) *triciu
 func checkExpiry(path string, histogram Histogram, metadata *Metadata) []*tricium.Data_Comment {
 	var commentMessage string
 	var logMessage string
-	var extraComment *tricium.Data_Comment
 	if expiry := histogram.Expiry; expiry == "" {
 		commentMessage = noExpiryError
 		logMessage = "[ERROR]: No Expiry"
 	} else if expiry == "never" {
-		commentMessage = neverExpiryInfo
-		logMessage = "[INFO]: Never Expiry"
-		// Add second Tricium comment if an expiry of never has no comment.
 		if !metadata.HasNeverExpiryComment {
-			extraComment = createExpiryComment(neverExpiryError, path, metadata)
-			logMessage += " & [ERROR]: No Comment"
+			commentMessage = neverExpiryError
+			logMessage = "[ERROR]: Never Expiry, No Comment"
+		} else {
+			commentMessage = neverExpiryInfo
+			logMessage = "[INFO]: Never Expiry"
 		}
 	} else {
 		dateMatch := expiryDatePattern.MatchString(expiry)
@@ -522,13 +489,13 @@ func checkExpiry(path string, histogram Histogram, metadata *Metadata) []*triciu
 		if dateMatch {
 			inputDate, err := time.Parse(dateFormat, expiry)
 			if err != nil {
-				log.Panicf("Failed to parse expiry date: %v", err)
+				log.Fatalf("Failed to parse expiry date: %v", err)
 			}
 			processExpiryDateDiff(inputDate, &commentMessage, &logMessage)
 		} else if milestoneMatch {
 			milestone, err := strconv.Atoi(expiry[1:])
 			if err != nil {
-				log.Panicf("Failed to convert input milestone to integer: %v", err)
+				log.Fatalf("Failed to convert input milestone to integer: %v", err)
 			}
 			milestoneDate, err := getMilestoneDate(milestone)
 			if err != nil {
@@ -543,12 +510,9 @@ func checkExpiry(path string, histogram Histogram, metadata *Metadata) []*triciu
 		}
 	}
 	if commentMessage == "" {
-		log.Panicf("Primary expiry comment should not be empty")
+		log.Fatalf("Primary expiry comment should not be empty")
 	}
 	expiryComments := []*tricium.Data_Comment{createExpiryComment(commentMessage, path, metadata)}
-	if extraComment != nil {
-		expiryComments = append(expiryComments, extraComment)
-	}
 	log.Printf("ADDING Comment for %s at line %d: %s", histogram.Name, metadata.HistogramLineNum, logMessage)
 	return expiryComments
 }
@@ -594,14 +558,14 @@ func getMilestoneDateImpl(milestone int) (time.Time, error) {
 	log.Printf("Fetched branch date %s for milestone %d", dateString, milestone)
 	milestoneDate, err = time.Parse(dateMilestoneFormat, dateString)
 	if err != nil {
-		log.Panicf("Failed to parse milestone date: %v", err)
+		log.Fatalf("Failed to parse milestone date: %v", err)
 	}
 	return milestoneDate, nil
 }
 
 func createExpiryComment(message, path string, metadata *Metadata) *tricium.Data_Comment {
 	return &tricium.Data_Comment{
-		Category:  category + "/Expiry",
+		Category:  fmt.Sprintf("%s/%s", category, "Expiry"),
 		Message:   message,
 		Path:      path,
 		StartLine: int32(metadata.HistogramLineNum),
@@ -624,15 +588,14 @@ func checkEnums(path string, histogram Histogram, metadata *Metadata, singletonE
 func findRemovedHistograms(path string, addedHistograms stringset.Set, removedHistograms stringset.Set) []*tricium.Data_Comment {
 	var comments []*tricium.Data_Comment
 	allRemovedHistograms := removedHistograms.Difference(addedHistograms).ToSlice()
-	sort.Strings(allRemovedHistograms)
-	for _, histogram := range allRemovedHistograms {
+	if len(allRemovedHistograms) > 0 {
 		comment := &tricium.Data_Comment{
 			Category: category + "/Removed",
-			Message:  fmt.Sprintf(removedHistogramError, histogram),
+			Message:  removedHistogramError,
 			Path:     path,
 		}
-		log.Printf("ADDING Comment for %s: %s", histogram, "[ERROR]: Removed Histogram")
 		comments = append(comments, comment)
+		log.Printf("ADDING Comment: [ERROR]: Removed Histogram")
 	}
 	return comments
 }
@@ -643,7 +606,7 @@ func findAddedNamespaces(path string, addedNamespaces stringset.Set, removedName
 	sort.Strings(allAddedNamespaces)
 	for _, namespace := range allAddedNamespaces {
 		comment := &tricium.Data_Comment{
-			Category:  category + "/Namespace",
+			Category:  fmt.Sprintf("%s/%s", category, "Namespace"),
 			Message:   fmt.Sprintf(addedNamespaceWarning, namespace),
 			Path:      path,
 			StartLine: int32(namespaceLineNums[namespace]),
@@ -657,14 +620,14 @@ func findAddedNamespaces(path string, addedNamespaces stringset.Set, removedName
 func openFileOrDie(path string) *os.File {
 	f, err := os.Open(path)
 	if err != nil {
-		log.Panicf("Failed to open file: %v, path: %s", err, path)
+		log.Fatalf("Failed to open file: %v, path: %s", err, path)
 	}
 	return f
 }
 
 func closeFileOrDie(f *os.File) {
 	if err := f.Close(); err != nil {
-		log.Panicf("Failed to close file: %v", err)
+		log.Fatalf("Failed to close file: %v", err)
 	}
 }
 

@@ -216,6 +216,7 @@ func newSchedulableLabels(board, model, variant string) *inventory.SchedulableLa
 			AudioBox:            new(bool),
 			AudioLoopbackDongle: new(bool),
 			Chameleon:           new(bool),
+			ChameleonType:       new(inventory.Peripherals_ChameleonType),
 			Conductive:          new(bool),
 			Huddly:              new(bool),
 			Mimo:                new(bool),

@@ -16,7 +16,7 @@ deps = {
 
   "infra/luci":
      "{chromium_git}/infra/luci/luci-py@" +
-     "6b6dad7aef994b96d3bb5b6f13fae8168938560f",
+     "78ce3aa55a2e5f77dc05517ef3ec377b3f36dc6e",
 
   # This unpinned dependency is present because it is used by the trybots for
   # the recipes-py repo; They check out infra with this at HEAD, and then apply
@@ -29,7 +29,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "87e21e04da5a65d2df2ab25bf2af749ed70c5070",
+     "dd758e073bf547c33cc14d391bc7f89638a3a9e0",
 
   "infra/go/src/go.chromium.org/gae":
      "{chromium_git}/infra/luci/gae@" +
@@ -37,7 +37,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/chromiumos/infra/proto":
      "{chromium_git}/chromiumos/infra/proto@" +
-     "b05e8ca6fb96870c1c3888b4c36805f029fd9b21",
+     "eea0f7f561483fea5b794918dba529207ad52977",
 
   # Appengine third_party DEPS
   "infra/appengine/third_party/bootstrap":
@@ -89,9 +89,8 @@ deps = {
      "8c6026ba09716a4e164f5420120bfe2ebb2d9d82",
 
   ## For ease of development. These are pulled in as wheels for run.py/test.py
-  "infra/packages/expect_tests":
-     "{chromium_git}/infra/testing/expect_tests.git@" +
-     "eae70af12019781088e586ded8891055471233c7",
+  "expect_tests":
+     "{chromium_git}/infra/testing/expect_tests.git",
   "testing_support":
      "{chromium_git}/infra/testing/testing_support.git",
 

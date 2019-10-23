@@ -532,9 +532,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     if not request.timestamp:
       raise exceptions.InputException('Param `timestamp` required.')
 
-    if not request.project_name and not request.hotlist_id:
-      raise exceptions.InputException('Params `project_name` or `hotlist_id` '
-          'required.')
+    if not request.project_name:
+      raise exceptions.InputException('Param `project_name` required.')
 
     if request.group_by == 'label' and not request.label_prefix:
       raise exceptions.InputException('Param `label_prefix` required.')
@@ -555,20 +554,11 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       query = None
 
     with work_env.WorkEnv(mc, self.services) as we:
-      try:
-        project = we.GetProjectByName(request.project_name)
-      except exceptions.NoSuchProjectException:
-        project = None
-
-      if request.hotlist_id:
-        hotlist = we.GetHotlist(request.hotlist_id)
-      else:
-        hotlist = None
-
+      project = we.GetProjectByName(request.project_name)
       results, unsupported_fields, limit_reached = we.SnapshotCountsQuery(
           project, request.timestamp, request.group_by,
-          label_prefix=request.label_prefix, query=query,
-          canned_query=canned_query, hotlist=hotlist)
+          label_prefix=request.label_prefix,
+          query=query, canned_query=canned_query)
     if request.group_by == 'owner':
       # Map user ids to emails.
       snapshot_counts = [
