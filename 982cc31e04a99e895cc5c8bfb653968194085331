@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b1ab80_2df8ebad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-23T01:07:23Z",
+      "side": 1,
+      "message": "Can you explain what these screenshots are showing?",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 111
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff7f812_5e2cc8ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-23T01:07:23Z",
+      "side": 1,
+      "message": "We already do show purple failures, e.g. here: https://sheriff-o-matic.appspot.com/chromium.sandbox\n\nHow does that work?",
+      "range": {
+        "startLine": 17,
+        "startChar": 89,
+        "endLine": 17,
+        "endChar": 126
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61a57e3_39eec767",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-23T01:07:23Z",
+      "side": 1,
+      "message": "Why do we want to show alerts for steps that were CANCELED? This implies a human canceled the build, so there should be nothing for sheriffs to do, right?",
+      "range": {
+        "startLine": 86,
+        "startChar": 41,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8cc01ff_e2833c23",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-23T01:07:23Z",
+      "side": 1,
+      "message": "Can the step status be INFRA_FAILURE?",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "982cc31e04a99e895cc5c8bfb653968194085331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
