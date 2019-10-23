@@ -2,6 +2,184 @@
   "comments": [
     {
       "key": {
+        "uuid": "433e2a13_b0f8691a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "What\u0027s our stance on using \u0027js-\u0027 prefixes to decouple classNames used by CSS and classNames used by js?",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbf7dd7f_5b6f4233",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "consider having a frontend version of:\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/features/features_constants.py;l\u003d24?q\u003davailability_msgs\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nand use constants instead of \u0027availability_msgs\u0027",
+      "range": {
+        "startLine": 83,
+        "startChar": 35,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "057ad88d_2b9c9baa",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "Can this be moved down a few lines? \nas close as possible to the actual \u0027allow-overflow\u0027 code",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaaaa7ad_397baa83",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "nit: -\u003e _renderBuildInFieldValue since this returns purely the value, not even the field value name.",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd408712_946fa944",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "see comment below about using constants if possible.",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 26
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f5557e4_6bc8e4e2",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "Can EMPTY_FIELD_VALUE also be used here? or include a comment on why it\u0027s \u0027undefined\u0027 for this case.",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b67c5e4_f9934cdd",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "see above comment",
+      "range": {
+        "startLine": 170,
+        "startChar": 13,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7057e3c_9e093ea6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "Consider making each of these and each of the APPROVAL_METADATA_FIELDS constants?\ne.g. OWNER_SPEC or OWNER_FIELD \u003d \u0027Owner\u0027\n\nand above, do\nif (fieldKey \u003d\u003d\u003d USER_AVAILABILITY_CUE_SPEC.toLowerCase())\nsame for \u0027mergedinto\u0027\nand \u0027approvalstatus\u0027 for APPROVAL_METADATA_FIELDS\n\nI think this would help highlight what fieldName is and how it relates to buildInFieldSpec.\ne.g. At first glance someone might not know what \u0027useravailabilitycue\u0027 is and they wouldn\u0027t see \u0027UserAvailabilityCue\u0027 in builtInFieldSpec until later and they still wouldn\u0027t really be sure how \u0027useravailabilitycue\u0027 relates to \u0027UserAvailabilityCue\u0027 until much later when they\u0027ve understood everything that\u0027s going on.\n\nI can see how it may be seem like overkill but I also believe making use of constants would help establish an understanding faster and it\u0027d be good for other normal reasons like it makes things easier to change and hard to mess up.",
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11cee544_ae32d224",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -19,6 +197,47 @@
         "endLine": 287,
         "endChar": 39
       },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ae4088_a6e43964",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "Agree. I also think elements can be hard to follow sometimes, and having this list the summarize everything I can expect to see and everything that this element deals with is helpful.",
+      "parentUuid": "11cee544_ae32d224",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 39
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174c04de_a8b70125",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T22:14:52Z",
+      "side": 1,
+      "message": "See above comment about constants.",
       "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
