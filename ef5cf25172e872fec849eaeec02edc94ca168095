@@ -70,6 +70,30 @@
       "revId": "ef5cf25172e872fec849eaeec02edc94ca168095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620bc637_31e7f326",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-23T23:36:39Z",
+      "side": 1,
+      "message": "Thanks, I learned something new :)",
+      "parentUuid": "7f396661_81f4c321",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "ef5cf25172e872fec849eaeec02edc94ca168095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
