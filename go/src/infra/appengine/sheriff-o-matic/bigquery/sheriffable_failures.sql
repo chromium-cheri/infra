@@ -90,8 +90,12 @@ WITH
   FROM
     `APP_ID.PROJECT_NAME.step_status_transitions` s
   WHERE
-    s.step_status = 'FAILURE'
-    AND s.previous_status = 'SUCCESS'
+    (
+      s.step_status = 'FAILURE'
+      OR s.step_status = 'CANCELED' AND s.status = 'INFRA_FAILURE'
+      OR s.step_status = 'INFRA_FAILURE'
+    )
+    AND s.previous_step_status = 'SUCCESS'
   GROUP BY
     project,
     bucket,
