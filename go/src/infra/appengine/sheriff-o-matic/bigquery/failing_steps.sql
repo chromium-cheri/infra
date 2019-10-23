@@ -79,8 +79,12 @@ ON
   SAFE_CAST(tr.build_id AS int64) = b.latest.id
   AND tr.step_name = s.name
 WHERE
-  b.latest.status = 'FAILURE'
-  AND s.status = 'FAILURE'
+  (b.latest.status = 'FAILURE' AND s.status = 'FAILURE')
+  OR
+  ( b.latest.status = 'INFRA_FAILURE'
+    AND
+    (s.status = 'INFRA_FAILURE' OR s.status = 'CANCELED')
+  )
 GROUP BY
   1,
   2,
