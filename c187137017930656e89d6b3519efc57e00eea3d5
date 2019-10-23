@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ddfe4569_e897af47",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T23:45:06Z",
+      "side": 1,
+      "message": "Can a TODO and/or bug be added?",
+      "parentUuid": "3ad991fc_2061fa98",
+      "range": {
+        "startLine": 83,
+        "startChar": 35,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "057ad88d_2b9c9baa",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -308,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "2d26788f_bc95450e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T23:45:06Z",
+      "side": 1,
+      "message": "sorry I missed the jsdoc!",
+      "parentUuid": "5dc19d1c_c157c580",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b67c5e4_f9934cdd",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -384,6 +432,24 @@
       "side": 1,
       "message": "I changed \u0027UserAvailabilityCue\u0027 to \u0027cue.availability_msgs\u0027 to make the separation between fields and cues more explicit. I\u0027d like to change this into a constant as well, but in a later CL (see above comment about cue constants)\n\nFor built in fields like Owner, I thought about this a bit when I first made issue-fields.js ( https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/shared/issue-fields.js?l\u003d162 ). \n\nI\u0027d definitely like to use constants for these, but I feel like needing to be able to compare fields with different cases ends up making using constants awkward in many cases. \n\nI think what I\u0027d like to do for that might be something like: \n\n- Force built in fields like \"Owner\" to always be displayed with a consistent case. That consistent case will be the \"fieldName\" property defined for each built in field in issue-fields.js ( https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/shared/issue-fields.js?l\u003d162 )\n- Make hardcoded internal instances of field names always use constants with lower case values set. ie: \u0027owner\u0027\n- Do this consistently across the list and issue detail pages. \n\nI\u0027d like to do that in a followup CL that merges this change with issue-fields.js to reduce the amount of hardcoded-ness we need.",
       "parentUuid": "d7057e3c_9e093ea6",
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a974fa50_8e1aa587",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-23T23:45:06Z",
+      "side": 1,
+      "message": "Can a TODO or bug be added? You are probably really busy this week and I don\u0027t want this work to get lost and float away :)",
+      "parentUuid": "6921f3f8_18e37cb1",
       "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
