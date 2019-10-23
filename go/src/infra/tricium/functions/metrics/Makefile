@@ -8,9 +8,6 @@ histograms-check:
 	go build -o histograms_check
 
 test: histograms-check
-	./histograms_check -input=testdata -output=out -enums=src/enums/enums.xml
-
-test-arg: histograms-check
 	./histograms_check -input=testdata -output=out -previous=prevdata -patch=prevdata/tricium_generated_diff.patch -enums=src/enums/enums.xml -- src/rm/remove_histogram.xml
 
 unit-test:
