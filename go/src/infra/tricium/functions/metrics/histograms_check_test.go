@@ -181,12 +181,6 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:  category + "/Expiry",
-				Message:   neverExpiryInfo,
-				StartLine: 3,
-				Path:      "testdata/src/expiry/never_expiry_no_comment.xml",
-			},
-			{
-				Category:  category + "/Expiry",
 				Message:   neverExpiryError,
 				StartLine: 3,
 				Path:      "testdata/src/expiry/never_expiry_no_comment.xml",
@@ -473,7 +467,7 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category: category + "/Removed",
-				Message:  fmt.Sprintf(removedHistogramError, "Test.Histogram2"),
+				Message:  removedHistogramError,
 				Path:     "testdata/src/rm/remove_histogram.xml",
 			},
 		})
