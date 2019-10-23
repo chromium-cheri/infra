@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b2bfc0c_aeb4216d",
+        "filename": "appengine/findit/handlers/test/config_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-10-23T20:03:28Z",
+      "side": 1,
+      "message": "How about \u0027v2_actions\u0027 and make it default to False?",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "f0baee587e152f67de72d74b5a55fcbc4bdbfc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
