@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31e35ffc_5e600701",
+        "filename": "go/src/infra/tricium/functions/metrics/testdata/tricium/data/files.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-10-23T22:42:56Z",
+      "side": 0,
+      "message": "Hmm, is this file no longer needed? I\u0027m admittedly not exactly sure where it was used before, but I\u0027m surprised that it\u0027s related to the recipes design vs. git-isolator.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "10e1d79ac9ced2b819221e06535f457093b2a14c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
