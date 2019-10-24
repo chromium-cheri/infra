@@ -68,6 +68,54 @@
       "revId": "201935e65314321153df953d39efaaa8c1b54441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "060792c6_df179931",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-24T04:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca115903_f9bfd78e",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "201935e65314321153df953d39efaaa8c1b54441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82fcbe9c_68f7d952",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-24T04:11:27Z",
+      "side": 1,
+      "message": "Yes, let\u0027s discuss it offline",
+      "parentUuid": "831989ca_3b5568c9",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "201935e65314321153df953d39efaaa8c1b54441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
