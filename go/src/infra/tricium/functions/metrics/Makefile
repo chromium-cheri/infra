@@ -8,9 +8,6 @@ metrics-analyzer:
 	go build -o metrics_analyzer
 
 test: metrics-analyzer
-	./metrics_analyzer -input=testdata -output=out -enums=src/enums/enums.xml
-
-test-arg: metrics-analyzer
 	./metrics_analyzer -input=testdata -output=out -previous=prevdata -patch=prevdata/tricium_generated_diff.patch -enums=src/enums/enums.xml -- src/rm/remove_histogram.xml
 
 unit-test:

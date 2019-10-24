@@ -117,13 +117,13 @@ func analyzeFile(filePath, inputDir, prevDir string, filesChanged *diffsPerFile,
 	// Analyze added lines in file (if any).
 	comments, addedHistograms, newNamespaces, namespaceLineNums := analyzeChangedLines(bufio.NewScanner(f), inputPath, filesChanged.addedLines[filePath], singletonEnums, ADDED)
 	allComments = append(allComments, comments...)
-	// Analyze removed lines in file (if any).
-	tempPath := filepath.Join(prevDir, filePath)
-	oldFile := openFileOrDie(tempPath)
+	// Analyze removed lines in file (if any)
+	oldPath := filepath.Join(prevDir, filePath)
+	oldFile := openFileOrDie(oldPath)
 	defer closeFileOrDie(oldFile)
 	var emptySet stringset.Set
-	_, removedHistograms, oldNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), tempPath, filesChanged.removedLines[filePath], emptySet, REMOVED)
-	// Identify if any histograms were removed
+	_, removedHistograms, oldNamespaces, _ := analyzeChangedLines(bufio.NewScanner(oldFile), oldPath, filesChanged.removedLines[filePath], emptySet, REMOVED)
+	// Identify any removed histograms
 	allComments = append(allComments, findRemovedHistograms(inputPath, addedHistograms, removedHistograms)...)
 	allComments = append(allComments, findAddedNamespaces(inputPath, newNamespaces, oldNamespaces, namespaceLineNums)...)
 	return allComments
