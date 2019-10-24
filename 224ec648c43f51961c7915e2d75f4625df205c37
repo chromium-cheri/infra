@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86996d0f_20472cc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "Please follow the format to clearly state your test for this change:\n\nBUG\u003dchromium:XXX\nTEST\u003d***",
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4a6e84_c3a0fb5b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cipd/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "why we need cipd for login/logout?",
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd8654d_7b91a8f6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cdae367_d93ec4ef",
+        "filename": "go/src/infra/cmd/stable_version2/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "what\u0027s this",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609b6a36_8e845fe6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "I know it\u0027s copied from skylab. But they are clientID \u0026 ClientSecret of which project? i.e. where do they come from",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1b01c6_41a2d2c7",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "where\u0027s the License of this file?",
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626a4866_8847d6fc",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "remove non-used codes.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b24b59_dd018b23",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "R",
+      "range": {
+        "startLine": 18,
+        "startChar": 10,
+        "endLine": 18,
+        "endChar": 11
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8099ef1a_a4fa0ae8",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "remove non-used codes.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50657798_ecb2b6b9",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T20:11:20Z",
+      "side": 1,
+      "message": "remove non-used codes",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
