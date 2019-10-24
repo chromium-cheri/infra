@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f883cf7d_ed8f4ae8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/dutpool/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-24T17:18:04Z",
+      "side": 1,
+      "message": "NIT: the name \"mergePools\" suggests that we\u0027re modifying the inventory.SchedulableLabels struct, \"mergedPools\" might be a better name?",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "940eee76_c25ade10",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-24T17:18:04Z",
+      "side": 1,
+      "message": "can we rename ok1 and ok2 to `hasNewPool` and `hasOldPool`",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abae99b2_cd7161b1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-24T17:18:04Z",
+      "side": 1,
+      "message": "can we add a comment that this function and `removeOld` below invalidates its first parameter?",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
