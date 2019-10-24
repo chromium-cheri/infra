@@ -90,8 +90,11 @@ WITH
   FROM
     `APP_ID.PROJECT_NAME.step_status_transitions` s
   WHERE
-    s.step_status = 'FAILURE'
-    AND s.previous_status = 'SUCCESS'
+      # step_status_transitions only contains steps whose step_status is different from the step_status in previous build
+      # We want to find the latest failure or infra failure from those steps
+      s.step_status = 'FAILURE'
+      OR (s.step_status = 'CANCELED' AND s.status = 'INFRA_FAILURE')
+      OR s.step_status = 'INFRA_FAILURE'
   GROUP BY
     project,
     bucket,
@@ -119,7 +122,8 @@ SELECT
   t.latest.input_commit AS CPRangeInputEnd,
   t.latest.previous_id as CulpritIdRangeBegin,
   t.latest.id as CulpritIdRangeEnd,
-  t.latest.end_time AS StartTime
+  t.latest.end_time AS StartTime,
+  s.status AS BuildStatus
 FROM
   `APP_ID.PROJECT_NAME.failing_steps` s
   # Deal with steps who have *never* been green by using a left outer join.
