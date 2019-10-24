@@ -70,6 +70,30 @@
       "revId": "6a70105d7145f8b912bb5d6a89112e7701b57b39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60057183_5f260d19",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-24T17:47:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33df96e1_11f77f76",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 9
+      },
+      "revId": "6a70105d7145f8b912bb5d6a89112e7701b57b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
