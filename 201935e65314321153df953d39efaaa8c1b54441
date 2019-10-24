@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b17da62_6ede034d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-24T03:35:24Z",
+      "side": 1,
+      "message": "nit: remove space",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 4
+      },
+      "revId": "201935e65314321153df953d39efaaa8c1b54441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca115903_f9bfd78e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-24T03:35:24Z",
+      "side": 1,
+      "message": "Nit: -2 indentation",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "201935e65314321153df953d39efaaa8c1b54441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831989ca_3b5568c9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-24T03:35:24Z",
+      "side": 1,
+      "message": "Hmm... This change seems risky to me, since it changes the semantics of this query (e.g. the big comment at the start talks about identifying the latest passing build, which this no longer does). It also seems like it should be separable into its own CL.\n\nCan you make it so that this CL just adds support for infra failures, and then we can discuss on a new CL whether it makes sense to also make this change?\n\nCome talk to me in person about it if you want. I think I\u0027m a little confused.",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "201935e65314321153df953d39efaaa8c1b54441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
