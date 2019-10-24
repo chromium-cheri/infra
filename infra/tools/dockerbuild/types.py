@@ -54,8 +54,8 @@ class Wheel(_Wheel):
       pyv = self.spec.universal.pyversions
       if pyv is None:
         return 'py2.py3'
-      assert 'py2' in pyv
-      return 'py2'
+      assert all(v in ['py2', 'py3'] for v in pyv)
+      return pyv[0]
 
     # We only generate wheels for "cpython" at the moment.
     return 'cp%s' % (self.pyversion,)
