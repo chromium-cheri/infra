@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed4c0774_5801ed97",
+        "filename": "appengine/monorail/module-api-cloud.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-24T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b22b136_a6c39a49",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab8582fa_e9330018",
         "filename": "appengine/monorail/module-api-cloud.yaml.m4",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e98ef37_4db50c85",
+        "filename": "appengine/monorail/module-api-cloud.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-24T00:17:54Z",
+      "side": 1,
+      "message": "Looks like we just need /_ah/warmup\nhttps://cloud.google.com/appengine/docs/standard/python/configuring-warmup-requests#registering_your_handler",
+      "parentUuid": "ab8582fa_e9330018",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "69f2e6a9_207bc874",
+        "filename": "appengine/monorail/module-api-cloud.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-24T00:17:54Z",
+      "side": 1,
+      "message": "I tried it. Turns out we need endpoints because \nmonorailapp.py uses \u0027endpoints_webapp2\u0027 which uses \u0027endpoints\u0027.",
+      "parentUuid": "5381f328_4fe74037",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e957cb1_4d4d143d",
         "filename": "appengine/monorail/module-api.yaml.m4",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a941988_27adb32a",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-24T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e957cb1_4d4d143d",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "748fd716_cb4c6cb1",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-24T00:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55615317_2bebbdd5",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86ff2b82_8be72344",
         "filename": "appengine/monorail/module-api.yaml.m4",
         "patchSetId": 5
@@ -101,6 +191,24 @@
       "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa19275_69fef813",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-24T00:17:54Z",
+      "side": 1,
+      "message": "as per comment in other file, kept this",
+      "parentUuid": "86ff2b82_8be72344",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +244,24 @@
       "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b26c70d_738e2387",
+        "filename": "appengine/monorail/module-api.yaml.m4",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-24T00:17:54Z",
+      "side": 1,
+      "message": "added static/ schema/ doc/ and tools/",
+      "parentUuid": "c598143f_49c0527e",
+      "revId": "b3d807b6c8db56d97c127f2175a8d8ceba6e7f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
