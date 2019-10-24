@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "c136fc05_f6c9ffaf",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-24T00:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddfe4569_e897af47",
+      "range": {
+        "startLine": 83,
+        "startChar": 35,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "057ad88d_2b9c9baa",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -356,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "f46a6dc9_4dcaa04f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-24T00:04:38Z",
+      "side": 1,
+      "message": "No worries! It\u0027s a bit far away from where the undefined return happens, so I think extra comments are a good idea.",
+      "parentUuid": "2d26788f_bc95450e",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b67c5e4_f9934cdd",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 2
@@ -453,6 +501,24 @@
       "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3902a47_405e62f4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-24T00:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a974fa50_8e1aa587",
+      "revId": "c187137017930656e89d6b3519efc57e00eea3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
