@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f63ff6_5b106f2a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/site/site.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T22:48:09Z",
+      "side": 1,
+      "message": "empty line.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "f49d766636b5b1efa0fbd5045641df15611b7240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1e94bc_4d55ab6b",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T22:48:09Z",
+      "side": 1,
+      "message": "? This should in another CL?",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 55
+      },
+      "revId": "f49d766636b5b1efa0fbd5045641df15611b7240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
