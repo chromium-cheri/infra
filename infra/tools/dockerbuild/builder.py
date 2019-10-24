@@ -89,7 +89,7 @@ class Builder(object):
         spec=self._spec._replace(version=self.version_fn(system)),
         plat=plat,
         # Only support Python 2.7 for now, can augment later.
-        pyversion='27',
+        pyversion='38',
         filename=None,
         md_lines=self.md_data_fn())
 
