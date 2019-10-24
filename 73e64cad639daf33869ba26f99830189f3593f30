@@ -22,6 +22,30 @@
       "revId": "73e64cad639daf33869ba26f99830189f3593f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c32a663_c422c15e",
+        "filename": "go/src/infra/tools/vpython/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-10-24T01:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288dfbf5_cc5aa9ec",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "73e64cad639daf33869ba26f99830189f3593f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
