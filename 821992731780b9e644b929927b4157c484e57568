@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b41bd1a_5647883e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T22:50:57Z",
+      "side": 1,
+      "message": "subcommand update should be in update.go\n\nsubcommand version should be in version.go",
+      "revId": "821992731780b9e644b929927b4157c484e57568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f02dde_597f907a",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T22:50:57Z",
+      "side": 1,
+      "message": "useless code",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "821992731780b9e644b929927b4157c484e57568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
