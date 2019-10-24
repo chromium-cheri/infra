@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fcf424c_e98031d7",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/read_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T23:08:52Z",
+      "side": 1,
+      "message": "rename to batch-read.go or bulk-read.go if the command is stable_version2 bulk-read as stable_version is already stated in the parent root path \u0026 the tool name.",
+      "revId": "5633961c8f4d4007d0fb8d7d53bf3e2b791061d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad2a69e_f953a144",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/read_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T23:08:52Z",
+      "side": 1,
+      "message": "Put Command at first at this file. Then public function Run, private innerRun, then other private functions like this. It\u0027s better for reader to know what\u0027s the focus of this file.",
+      "revId": "5633961c8f4d4007d0fb8d7d53bf3e2b791061d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada8a672_b41cf9fa",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/read_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T23:08:52Z",
+      "side": 1,
+      "message": "merge your upstreamclient.NewUpstreamClient code to this CL since the caller is here. Better for understanding the code.",
+      "range": {
+        "startLine": 22,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "5633961c8f4d4007d0fb8d7d53bf3e2b791061d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2753fd7c_d60d4beb",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/read_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T23:08:52Z",
+      "side": 1,
+      "message": "which args need to validated?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "5633961c8f4d4007d0fb8d7d53bf3e2b791061d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9c8ac3_673ddd49",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/read_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T23:08:52Z",
+      "side": 1,
+      "message": "read all stable versions",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "5633961c8f4d4007d0fb8d7d53bf3e2b791061d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935233be_81c6ee6d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/read_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-24T23:08:52Z",
+      "side": 1,
+      "message": "Read all stable versions from *** (file path probably). This is used by ****. \n\nPlease describe LongDesc in detail.",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "5633961c8f4d4007d0fb8d7d53bf3e2b791061d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
