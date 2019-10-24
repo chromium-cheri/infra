@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "935e81d6_22ac74a7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-24T16:48:57Z",
+      "side": 1,
+      "message": "I like the idea of writing \"Loading issues...\" instead! You\u0027re right that updating makes it sound like the issues are being changed.\n\nLoading feels just a bit more user friendly to me since I think \"Fetch\" is more of a programming term for XHR requests, and if we can.",
+      "parentUuid": "c489aa30_a38cf70e",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99f78d8f_9dcb6cc2",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Thank you for the background!\n\nI tried rewriting this using conditional rendering -- see the updated patches here. However, now the snackbar seems to no longer disappear after the timeout.\n\nAny ideas? If not, I\u0027ll go back to using hidden",
       "parentUuid": "99f78d8f_9dcb6cc2",
+      "range": {
+        "startLine": 131,
+        "startChar": 22,
+        "endLine": 131,
+        "endChar": 51
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bca28eb_8d87297f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-24T16:48:57Z",
+      "side": 1,
+      "message": "SGTM. As mentioned above with just one element there definitely isn\u0027t a big difference between these two ways of toggling visibility, so using what makes the code simpler SGTM.",
+      "parentUuid": "085d09ba_6c6a943a",
       "range": {
         "startLine": 131,
         "startChar": 22,
@@ -143,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "ff7357e8_2f71fe2f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-24T16:48:57Z",
+      "side": 1,
+      "message": "No worries!",
+      "parentUuid": "a065e571_cde636c1",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a202dd1_f7de12ac",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.test.js",
         "patchSetId": 1
@@ -187,6 +259,30 @@
       "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9033975c_61627d23",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-10-24T16:48:57Z",
+      "side": 1,
+      "message": "SGTM, I\u0027d definitely like to have more concrete practices on how to handle this sort of thing too!",
+      "parentUuid": "85ea864f_91f0243e",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
