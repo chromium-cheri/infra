@@ -46,6 +46,30 @@
       "revId": "6a70105d7145f8b912bb5d6a89112e7701b57b39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33df96e1_11f77f76",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-10-24T16:56:11Z",
+      "side": 1,
+      "message": "Ah, I see. There is a slight potential for confusion here, since elsewhere in .../tricium/functions/, inputDir is the input data dir including the JSON file (which will not be applicable any more). To clarify, I would suggest:\n\n - Change the description of the flag to \"Path to directory with current versions of changed files\"\n - Optionally also consider changing the flag to \"-current\" and variable to \"currDir\"",
+      "parentUuid": "acab31df_af3ab5ca",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 9
+      },
+      "revId": "6a70105d7145f8b912bb5d6a89112e7701b57b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
