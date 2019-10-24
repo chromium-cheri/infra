@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "288dfbf5_cc5aa9ec",
+        "filename": "go/src/infra/tools/vpython/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-24T01:32:40Z",
+      "side": 1,
+      "message": "nit: seems not to\n(at least i\u0027m not confident that this is really true)",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "73e64cad639daf33869ba26f99830189f3593f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
