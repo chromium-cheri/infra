@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6be98b2_e538cf3d",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-25T21:13:10Z",
+      "side": 1,
+      "message": "So I think this is actually slightly wrong. The behavior of the autoroller is that it always takes the LARGEST trivial roll, followed by the SMALLEST nontrivial roll.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 79
+      },
+      "revId": "5580d3c898445c7f6037eb96f676bb99742a8489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db6c72bf_bd02390b",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-25T21:13:10Z",
+      "side": 1,
+      "message": "so, I think, if this is False (i.e., the diff is empty), then we should immediately stop with \u0027expected_footer \u003d None\u0027\n\nThe code after this is in the \"maybe non-trivial\" state; Doing the second train may absolve this from non-trivial -\u003e trivial.",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 14
+      },
+      "revId": "5580d3c898445c7f6037eb96f676bb99742a8489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "560873ab_5554a6ea",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-25T21:13:10Z",
+      "side": 1,
+      "message": "should this be patch\u003dFalse?",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 18
+      },
+      "revId": "5580d3c898445c7f6037eb96f676bb99742a8489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
