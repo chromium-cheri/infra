@@ -663,17 +663,21 @@ Delete.assert_called_once_with(
   def SetUpLookupHotlistIDs(self):
     self.features_service.hotlist_tbl.Select(
       self.cnxn, cols=['id', 'name'], is_deleted=False,
-          name=['hot1']).AndReturn([(123, 'hot1')])
+          where=[
+              ('LOWER(name) IN (%s,%s)', ['q3-todo', 'q4-todo'])]).AndReturn(
+                  [(123, 'q3-TODO'), (125, 'q4-TODO')])
     self.features_service.hotlist2user_tbl.Select(
-        self.cnxn, cols=['hotlist_id', 'user_id'], hotlist_id=[123],
-        user_id=[567], role_name='owner').AndReturn([(123, 567)])
+        self.cnxn, cols=['hotlist_id', 'user_id'], hotlist_id=[123, 125],
+        user_id=[444, 333, 222], role_name='owner').AndReturn([(123, 222)])
 
   def testLookupHotlistIDs(self):
+    self.features_service.hotlist_id_2lc.CacheItem(
+        ('q4-todo', 333), 124)
     self.SetUpLookupHotlistIDs()
     self.mox.ReplayAll()
     ret = self.features_service.LookupHotlistIDs(
-        self.cnxn, ['hot1'], [567])
-    self.assertEqual(ret, {('hot1', 567) : 123})
+        self.cnxn, ['q3-todo', 'Q4-TODO'], [222, 333, 444])
+    self.assertEqual(ret, {('q3-todo', 222) : 123, ('q4-todo', 333): 124})
     self.mox.VerifyAll()
 
   def SetUpLookupUserHotlists(self):
