@@ -49,6 +49,7 @@ def RunSteps(api):
       _step_run_tests(api, 'isolate',
                       luci_dir.join('appengine', 'isolate'))
 
+    # TODO(crbug.com/1017545): enable python3 on windows and mac
     # client
     _step_run_tests(api, 'client',
                     luci_dir.join('client'),
@@ -61,6 +62,7 @@ def RunSteps(api):
                     run_test_seq=True,
                     run_python3=api.platform.is_linux)
 
+    # TODO(crbug.com/1017545): enable python3 on windows and mac
     # swarming server
     if api.platform.is_linux:
       _step_run_tests(api, 'swarming',
