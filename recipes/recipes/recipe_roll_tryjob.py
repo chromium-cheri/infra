@@ -162,13 +162,15 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
   if bypass:
     return
 
-  # If not, we run a 'train' on the downstream repo, using the upstream
-  # checkout.
+  # If not, we run a 'train' on the downstream repo, first using the upstream
+  # repo at the CL revision and then at HEAD. We compare these two runs to
+  # avoid taking unrolled CLs into account in the resulting diff.
   #
-  # If the train fails, we require a Manual-Change footer
-  # If the train creates a diff, we require a Nontrivial-Roll footer
-  # If the train is clean, we require no footers
-  upstream_checkout = _checkout_project(
+  # If the CL train fails, we require a Manual-Change footer
+  # If there's a diff between the two trains, we require a Nontrivial-Roll
+  # footer
+  # If there's no diff between the two trains, we require no footers
+  upstream_cl_checkout = _checkout_project(
       api, workdir_base.join(upstream_id), upstream_id, upstream_url,
       patch=True, name="upstream")
   downstream_checkout = _checkout_project(
@@ -177,22 +179,64 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
 
   expected_footer = None
   recipes_relpath = _find_recipes_py(api, downstream_checkout)
-  try:
-    api.python('train recipes',
-        downstream_checkout.join(recipes_relpath),
-        ['-O', '%s=%s' % (upstream_id, upstream_checkout), 'test', 'train',
-         '--no-docs'])
 
+  class RecipeTrainingFailure(api.step.StepFailure):
+    pass
+
+  def _train(name, upstream_checkout):
+    try:
+      return api.python(
+          name, downstream_checkout.join(recipes_relpath),
+          ['-O', '%s=%s' % (upstream_id, upstream_checkout), 'test', 'train',
+            '--no-docs'])
+    except api.step.StepFailure:
+      raise RecipeTrainingFailure('failed to train recipes')
+
+  def _check_diff(name):
     with api.context(cwd=downstream_checkout):
       # This has the benefit of showing the expectation diff to the user.
-      dirty_check = api.git(
-          'diff', '--exit-code', name='post-train diff', ok_ret='any')
+      diff_step = api.git(
+          'diff', '--exit-code', name=name, ok_ret='any')
+      dirty = diff_step.retcode != 0
+      if dirty:
+        diff_step.presentation.status = 'FAILURE'
+      return dirty
 
-    if dirty_check.retcode != 0:
-      dirty_check.presentation.status = 'FAILURE'
-      expected_footer = NONTRIVIAL_ROLL_FOOTER
-  except api.step.StepFailure:
+  try:
+    _train('train recipes at upstream CL', upstream_cl_checkout)
+  except RecipeTrainingFailure:
     expected_footer = MANUAL_CHANGE_FOOTER
+  else:
+    # Until we know that training the downstream repo against the upstream repo
+    # at HEAD doesn't fail (i.e. manual change required to roll the upstream
+    # HEAD into the downstream repo) our best guess as to this CL's triviality
+    # is whether there's a diff (possibly including diffs caused by older
+    # unrolled changes) when training the downstream repo at the upstream CL.
+    nontrivial = _check_diff('post-train diff at upstream CL')
+    with api.context(cwd=downstream_checkout):
+      api.git('add', '--all', name='save post-train diff')
+
+    # Checkout upstream at HEAD, without the change patched in.
+    upstream_head_checkout = _checkout_project(
+        api, workdir_base.join(upstream_id), upstream_id, upstream_url,
+        patch=True, name="upstream_head")
+
+    try:
+      _train('train recipes at upstream HEAD', upstream_head_checkout)
+    except RecipeTrainingFailure:
+      # If this CL fixes an older unrolled CL that requires a manual change
+      # downstream for it to be rolled, then we can let this CL in without
+      # requiring a manual change footer.
+      pass
+    else:
+      # If the training passes when run against upstream at HEAD, we can use
+      # the diff between training against upstream HEAD and training against
+      # the upstream CL to more accurately determine if this CL introduces
+      # diffs, while disregarding diffs introduced by older unrolled changes.
+      nontrivial = _check_diff('post-train diff at upstream HEAD')
+
+    if nontrivial:
+      expected_footer = NONTRIVIAL_ROLL_FOOTER
 
   # Either expected_footer and actual_footer are both None or both matching
   # footers.
@@ -292,7 +336,7 @@ def GenTests(api):
 
   yield (
     test('find_manual_roll_missing')
-    + api.step_data('train recipes', retcode=1)
+    + api.step_data('train recipes at upstream CL', retcode=1)
     + api.post_check(lambda check, steps: check(
         MANUAL_CHANGE_FOOTER in steps['MISSING FOOTER IN CL MESSAGE'].step_text
     ))
@@ -300,7 +344,7 @@ def GenTests(api):
 
   yield (
     test('find_manual_roll_wrong', NONTRIVIAL_ROLL_FOOTER)
-    + api.step_data('train recipes', retcode=1)
+    + api.step_data('train recipes at upstream CL', retcode=1)
     + api.post_check(lambda check, steps: check(
         MANUAL_CHANGE_FOOTER in steps['WRONG FOOTER IN CL MESSAGE'].step_text
     ))
@@ -308,13 +352,41 @@ def GenTests(api):
 
   yield (
     test('find_non_trivial_roll')
-    + api.step_data('post-train diff', retcode=1)
+    + api.step_data('post-train diff at upstream CL', retcode=1)
+    + api.step_data('post-train diff at upstream HEAD', retcode=1)
     + api.post_check(lambda check, steps: check(
       NONTRIVIAL_ROLL_FOOTER in steps['MISSING FOOTER IN CL MESSAGE'].step_text
     ))
   )
 
   yield (
-    test('non_trivial_roll_match', NONTRIVIAL_ROLL_FOOTER)
-    + api.step_data('post-train diff', retcode=1)
+    test('trivial_roll_unrolled_changes')
+    + api.step_data('post-train diff at upstream CL', retcode=1)
+  )
+
+  yield (
+    test('nontrivial_roll_unrolled_changes')
+    + api.step_data('post-train diff at upstream CL', retcode=1)
+    + api.step_data('post-train diff at upstream HEAD', retcode=1)
+    + api.post_check(lambda check, steps: check(
+      NONTRIVIAL_ROLL_FOOTER in steps['MISSING FOOTER IN CL MESSAGE'].step_text
+    ))
+  )
+
+  yield (
+    test('nontrivial_roll_match', NONTRIVIAL_ROLL_FOOTER)
+    + api.step_data('post-train diff at upstream CL', retcode=1)
+    + api.step_data('post-train diff at upstream HEAD', retcode=1)
+  )
+
+  # The upstream HEAD commit cannot be rolled downstream without a manual
+  # change, but this CL fixes that.
+  yield (
+    test('trivial_fix_for_broken_head')
+    + api.step_data('train recipes at upstream HEAD', retcode=1)
+  )
+  yield (
+    test('nontrivial_fix_for_broken_head', NONTRIVIAL_ROLL_FOOTER)
+    + api.step_data('post-train diff at upstream CL', retcode=1)
+    + api.step_data('train recipes at upstream HEAD', retcode=1)
   )
