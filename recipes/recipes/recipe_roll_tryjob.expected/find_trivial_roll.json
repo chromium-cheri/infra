@@ -303,7 +303,7 @@
       "train",
       "--no-docs"
     ],
-    "name": "train recipes"
+    "name": "train recipes at upstream CL"
   },
   {
     "cmd": [
@@ -313,7 +313,7 @@
     ],
     "cwd": "[CACHE]/builder/depot_tools/depot_tools",
     "infra_step": true,
-    "name": "post-train diff"
+    "name": "post-train diff at upstream CL"
   },
   {
     "cmd": [
