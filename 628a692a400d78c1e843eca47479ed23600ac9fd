@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b1479a1e_57d1ad2c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/dutpool/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-25T18:00:21Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t fully get your point. What does mergedPools want to mean instead of mergePools? Sounds like same to me as the struct of SchedulableLabels is pre-defined and we cannot modify it anyway.",
+      "parentUuid": "f883cf7d_ed8f4ae8",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "940eee76_c25ade10",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-10-24T17:18:04Z",
       "side": 1,
       "message": "can we rename ok1 and ok2 to `hasNewPool` and `hasOldPool`",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35d1fb7_86b2a678",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-25T18:00:21Z",
+      "side": 1,
+      "message": "rename to hasNewCPool \u0026 hasNewSSPool",
+      "parentUuid": "940eee76_c25ade10",
       "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52e40f5e_194849f4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-25T18:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abae99b2_cd7161b1",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
