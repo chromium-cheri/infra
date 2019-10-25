@@ -577,9 +577,16 @@ Delete.assert_called_once_with(
 
   def SetUpCreateHotlist(self):
     # Check for the existing hotlist: there should be none.
+    # Two hotlists named 'hot1' exist but neither are owned by the user.
     self.features_service.hotlist_tbl.Select(
-        self.cnxn, cols=['id', 'name'], is_deleted=False,
-        name=['hot1']).AndReturn([])
+      self.cnxn, cols=['id', 'name'], is_deleted=False,
+          where=[
+              ('LOWER(name) IN (%s)', ['hot1'])]).AndReturn(
+                  [(123, 'hot1'), (125, 'hot1')])
+
+    self.features_service.hotlist2user_tbl.Select(
+        self.cnxn, cols=['hotlist_id', 'user_id'], hotlist_id=[123, 125],
+        user_id=[567], role_name='owner').AndReturn(None)
 
     # Inserting the hotlist returns the id.
     self.features_service.hotlist_tbl.InsertRow(
@@ -617,13 +624,7 @@ Delete.assert_called_once_with(
           'A Hotlist that is not owned', [], [])
 
   def testCreateHotlist_HotlistAlreadyExists(self):
-    self.features_service.hotlist_tbl.Select(
-        self.cnxn, cols=['id', 'name'], is_deleted=False,
-        name=['fake-hotlist']).AndReturn([(123, 'Fake-Hotlist')])
-    self.features_service.hotlist2user_tbl.Select(
-        self.cnxn, cols=['hotlist_id', 'user_id'], hotlist_id=[123],
-        user_id=[567], role_name='owner').AndReturn([(123, 567)])
-    self.mox.ReplayAll()
+    self.features_service.hotlist_id_2lc.CacheItem(('fake-hotlist', 567), 123)
     with self.assertRaises(features_svc.HotlistAlreadyExists):
       self.features_service.CreateHotlist(
           self.cnxn, 'Fake-Hotlist', 'Misnamed Hotlist',
@@ -663,17 +664,21 @@ Delete.assert_called_once_with(
   def SetUpLookupHotlistIDs(self):
     self.features_service.hotlist_tbl.Select(
       self.cnxn, cols=['id', 'name'], is_deleted=False,
-          name=['hot1']).AndReturn([(123, 'hot1')])
+          where=[
+              ('LOWER(name) IN (%s,%s)', ['q3-todo', 'q4-todo'])]).AndReturn(
+                  [(123, 'q3-TODO'), (125, 'q4-TODO')])
     self.features_service.hotlist2user_tbl.Select(
-        self.cnxn, cols=['hotlist_id', 'user_id'], hotlist_id=[123],
-        user_id=[567], role_name='owner').AndReturn([(123, 567)])
+        self.cnxn, cols=['hotlist_id', 'user_id'], hotlist_id=[123, 125],
+        user_id=[444, 333, 222], role_name='owner').AndReturn([(123, 222)])
 
   def testLookupHotlistIDs(self):
+    self.features_service.hotlist_id_2lc.CacheItem(
+        ('q4-todo', 333), 124)
     self.SetUpLookupHotlistIDs()
     self.mox.ReplayAll()
     ret = self.features_service.LookupHotlistIDs(
-        self.cnxn, ['hot1'], [567])
-    self.assertEqual(ret, {('hot1', 567) : 123})
+        self.cnxn, ['q3-todo', 'Q4-TODO'], [222, 333, 444])
+    self.assertEqual(ret, {('q3-todo', 222) : 123, ('q4-todo', 333): 124})
     self.mox.VerifyAll()
 
   def SetUpLookupUserHotlists(self):
