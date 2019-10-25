@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c7b8828_2dd62f61",
+        "filename": "appengine/monorail/tools/ml/requirements.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-25T20:29:02Z",
+      "side": 1,
+      "message": "Previously we didn\u0027t specify in the docs what version of TF you need... this should help (and it\u0027s mentioned in the README now).",
+      "revId": "f715876b215edeecf29f14a138eb04b756f8a563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb4bdcf4_81db6255",
+        "filename": "appengine/monorail/tools/ml/sample_spam_training_data.csv",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-25T20:29:02Z",
+      "side": 1,
+      "message": "I added this so you don\u0027t have to download anything to validate the trainer works.",
+      "revId": "f715876b215edeecf29f14a138eb04b756f8a563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

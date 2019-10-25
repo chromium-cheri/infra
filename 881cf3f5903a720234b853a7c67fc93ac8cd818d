@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "642edd89_4d959454",
+        "filename": "appengine/monorail/tools/ml/trainer/task.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-10-25T20:29:02Z",
+      "side": 0,
+      "message": "This was the cause of crbug.com/monorail/6029",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 45
+      },
+      "revId": "881cf3f5903a720234b853a7c67fc93ac8cd818d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
