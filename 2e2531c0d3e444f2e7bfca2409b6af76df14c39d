@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "770d4df7_a24a7db6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-10-25T16:59:20Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "935e81d6_22ac74a7",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99f78d8f_9dcb6cc2",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "SGTM. As mentioned above with just one element there definitely isn\u0027t a big difference between these two ways of toggling visibility, so using what makes the code simpler SGTM.",
       "parentUuid": "085d09ba_6c6a943a",
+      "range": {
+        "startLine": 131,
+        "startChar": 22,
+        "endLine": 131,
+        "endChar": 51
+      },
+      "revId": "2e2531c0d3e444f2e7bfca2409b6af76df14c39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3133978b_1bed0354",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-10-25T16:59:20Z",
+      "side": 1,
+      "message": "Reverted to using hidden.",
+      "parentUuid": "6bca28eb_8d87297f",
       "range": {
         "startLine": 131,
         "startChar": 22,
