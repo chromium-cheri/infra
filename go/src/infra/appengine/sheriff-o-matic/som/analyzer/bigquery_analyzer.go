@@ -1,19 +1,22 @@
 package analyzer
 
 import (
-	"cloud.google.com/go/bigquery"
 	"fmt"
-	"go.chromium.org/gae/service/info"
-	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/logging"
-	"golang.org/x/net/context"
-	"google.golang.org/api/iterator"
 	"infra/appengine/sheriff-o-matic/som/analyzer/step"
+	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monitoring/messages"
 	"net/url"
 	"sort"
 	"strings"
 	"time"
+
+	"cloud.google.com/go/bigquery"
+	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/gae/service/info"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
+	"golang.org/x/net/context"
+	"google.golang.org/api/iterator"
 )
 
 const selectFromWhere = `
@@ -107,15 +110,15 @@ LIMIT
 // TODO (nqmtuan): Filter the critical for other projects
 // But firstly make sure it is working with chrome os first
 const crosFailuresQuery = selectFromWhere + `
-	project = "chromeos"
+	project = %q
 	AND bucket IN ("postsubmit", "annealing")
 	AND (critical != "NO" OR critical is NULL)
 `
 
 const fuchsiaFailuresQuery = selectFromWhere + `
-	(Project = %q OR MasterName = %q)
-	AND Bucket NOT IN ("try", "cq", "staging", "general")
-	AND Builder NOT LIKE "%%bisect%%"
+	Project = %q
+	AND MasterName = "global_try"
+	AND bucket = "global.try"
 LIMIT
 	1000
 `
@@ -203,7 +206,7 @@ func (b *bqFailure) Title(bses []*messages.BuildStep) string {
 	return fmt.Sprintf("%s on multiple builders", prefix)
 }
 
-func generateSQLQuery(tree string, appID string) string {
+func generateSQLQuery(tree string, appID string, bbProjectFilter string) string {
 	switch tree {
 	case "android":
 		return fmt.Sprintf(androidFailuresQuery, appID, "chrome")
@@ -212,15 +215,15 @@ func generateSQLQuery(tree string, appID string) string {
 	case "chromium.gpu.fyi":
 		return fmt.Sprintf(chromiumGPUFYIFailuresQuery, appID, "chromium")
 	case "chromeos":
-		return fmt.Sprintf(crosFailuresQuery, appID, "chromeos")
+		return fmt.Sprintf(crosFailuresQuery, appID, "chromeos", bbProjectFilter)
 	case "ios":
 		return fmt.Sprintf(iosFailuresQuery, appID, "chromium")
 	case "fuchsia":
-		return fmt.Sprintf(fuchsiaFailuresQuery, appID, "fuchsia", tree, tree)
+		return fmt.Sprintf(fuchsiaFailuresQuery, appID /* project */, "fuchsia" /* dataset */, bbProjectFilter)
 	case "chromium.perf":
-		return fmt.Sprintf(failuresQuery, appID, "chrome", tree, tree)
+		return fmt.Sprintf(failuresQuery, appID, "chrome", bbProjectFilter, tree)
 	default:
-		return fmt.Sprintf(failuresQuery, appID, "chromium", tree, tree)
+		return fmt.Sprintf(failuresQuery, appID, "chromium", bbProjectFilter, tree)
 	}
 }
 
@@ -242,7 +245,9 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]*messages.BuildFailu
 	if err != nil {
 		return nil, err
 	}
-	queryStr := generateSQLQuery(tree, appID)
+
+	project := getBuildBucketProjectFilterFromTree(ctx, tree)
+	queryStr := generateSQLQuery(tree, appID, project)
 
 	logging.Infof(ctx, "query: %s", queryStr)
 	q := client.Query(queryStr)
@@ -251,6 +256,21 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]*messages.BuildFailu
 		return nil, err
 	}
 	return processBQResults(ctx, it)
+}
+
+// Queries BuildBucketProjectFilter from datastore on specified tree.
+// Return the treeName if BuildBucketProjectFilter is not set.
+func getBuildBucketProjectFilterFromTree(c context.Context, treeName string) string {
+	q := datastore.NewQuery("Tree")
+	trees := []*model.Tree{}
+	if err := datastore.GetAll(c, q, &trees); err == nil {
+		for _, tree := range trees {
+			if tree.Name == treeName && tree.BuildBucketProjectFilter != "" {
+				return strings.TrimSpace(tree.BuildBucketProjectFilter)
+			}
+		}
+	}
+	return treeName
 }
 
 type nexter interface {
