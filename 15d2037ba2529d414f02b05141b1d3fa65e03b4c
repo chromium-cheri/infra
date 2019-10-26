@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ab7218b_af7d48d6",
+        "filename": "appengine/monorail/services/cachemanager_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "It would be helpful to future developers if we add a comment here explaining the difference between _id and non-_id invalidation.  Specifically, that the _id records only need invalidation when an object changes one values that we use to look up its internal ID number.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1e2b84_d27f961c",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "Nit: So -\u003e so.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a656f6_a3d24969",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "Pairs of (str, int).",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff2739f2_a4f4754d",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "This Note would change if you change the query as suggested below.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f435d7_3ce0af75",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "Why do you need these two as sets rather than lists?",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105cde90_55c141a9",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "There\u0027s no index on name in the Hotlist table right now.   A better strategy might be to get the role_rows first because that does have the needed indexes.  Then, for this step, you could have a condition id\u003dhotlist_ids, which would be using the primary key for the Hotlist table.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ecc6644_e449a2a4",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "Is the if-statement needed to guard against hotlist_rows being None?  I don\u0027t think that it can be None.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16670e8_ad5efef0",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:44:13Z",
+      "side": 1,
+      "message": "I think this is only needed if name is not None.  I guess it doesn\u0027t matter much because there are not going to be a huge number of hotlist description edits either, but it helps clarify the meaning of the ID cache.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
