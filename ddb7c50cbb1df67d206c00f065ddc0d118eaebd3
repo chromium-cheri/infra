@@ -16,6 +16,24 @@
       "revId": "ddb7c50cbb1df67d206c00f065ddc0d118eaebd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a4d9f2f_24373a2a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/environment/environment.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-26T22:10:04Z",
+      "side": 1,
+      "message": "Done.\n\nThis CL is now abandoned.",
+      "parentUuid": "e107bd36_b5b40eca",
+      "revId": "ddb7c50cbb1df67d206c00f065ddc0d118eaebd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
