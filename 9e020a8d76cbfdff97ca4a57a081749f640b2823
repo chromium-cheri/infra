@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb1ad03_316fcbe8",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-26T00:07:11Z",
+      "side": 1,
+      "message": "You could loop over the dict values.",
+      "revId": "9e020a8d76cbfdff97ca4a57a081749f640b2823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
