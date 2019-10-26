@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44c1ae5d_630cdaf2",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-26T00:32:02Z",
+      "side": 1,
+      "message": "Ah, good point. I\u0027ll update this comment to reflect the autoroller\u0027s behavior.",
+      "parentUuid": "f6be98b2_e538cf3d",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 79
+      },
+      "revId": "5580d3c898445c7f6037eb96f676bb99742a8489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db6c72bf_bd02390b",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bce48e0f_9c463f18",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-26T00:32:02Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "db6c72bf_bd02390b",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 14
+      },
+      "revId": "5580d3c898445c7f6037eb96f676bb99742a8489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "560873ab_5554a6ea",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "5580d3c898445c7f6037eb96f676bb99742a8489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433664fd_06f0130f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-26T00:32:02Z",
+      "side": 1,
+      "message": "Yep, I definitely had it that way originally but I must\u0027ve messed it up with some copy-pasting",
+      "parentUuid": "560873ab_5554a6ea",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 18
+      },
+      "revId": "5580d3c898445c7f6037eb96f676bb99742a8489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
