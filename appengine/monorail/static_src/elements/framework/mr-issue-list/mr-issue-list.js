@@ -17,7 +17,7 @@ import {issueRefToUrl, issueToIssueRef, issueStringToRef,
 import {isTextInput} from 'shared/dom-helpers.js';
 import {urlWithNewParams, pluralize, setHasAny,
   objectValuesForKeys} from 'shared/helpers.js';
-import {stringValuesForIssueField, parseColSpec,
+import {stringValuesForIssueField, parseColSpec, getAsyncThingForField,
   EMPTY_FIELD_VALUE} from 'shared/issue-fields.js';
 import './mr-show-columns-dropdown.js';
 
@@ -31,6 +31,12 @@ const COLUMN_DISPLAY_NAMES = {
  */
 const UNGROUPABLE_COLUMNS = new Set(['id', 'summary']);
 
+
+/**
+ * `<mr-issue-list>`
+ *
+ * A shared component for a list of issues.
+ */
 export class MrIssueList extends connectStore(LitElement) {
   /** @override */
   static get styles() {
@@ -588,6 +594,7 @@ export class MrIssueList extends connectStore(LitElement) {
     super.update(changedProperties);
   }
 
+  /** @override */
   updated(changedProperties) {
     if (changedProperties.has('initialCursor')) {
       const ref = issueStringToRef(this.projectName, this.initialCursor);
@@ -595,6 +602,15 @@ export class MrIssueList extends connectStore(LitElement) {
       if (row) {
         row.focus();
       }
+    }
+
+    if (changedProperties.has('columns')) {
+      this.columns.forEach((columnName) => {
+        const func = getAsyncThingForField(columnName);
+        if (func) {
+          func(this.issues);
+        }
+      });
     }
   }
 

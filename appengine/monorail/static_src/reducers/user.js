@@ -31,6 +31,10 @@ export const SET_PREFS_START = 'user/SET_PREFS_START';
 export const SET_PREFS_SUCCESS = 'user/SET_PREFS_SUCCESS';
 export const SET_PREFS_FAILURE = 'user/SET_PREFS_FAILURE';
 
+const FETCH_REFERENCED_USERS_START = 'user/FETCH_REFERENCED_USERS_START';
+const FETCH_REFERENCED_USERS_SUCCESS = 'user/FETCH_REFERENCED_USERS_SUCCESS';
+const FETCH_REFERENCED_USERS_FAILURE = 'user/FETCH_REFERENCED_USERS_FAILURE';
+
 const GAPI_LOGIN_START = 'GAPI_LOGIN_START';
 export const GAPI_LOGIN_SUCCESS = 'GAPI_LOGIN_SUCCESS';
 const GAPI_LOGIN_FAILURE = 'GAPI_LOGIN_FAILURE';
@@ -48,6 +52,7 @@ const GAPI_LOGOUT_FAILURE = 'GAPI_LOGOUT_FAILURE';
     prefs: Object,
     gapiEmail: String,
   },
+  usersById: Object.<Number, User>,
   requests: {
     fetch: Object,
     fetchHotlists: Object,
@@ -106,6 +111,19 @@ export const currentUserReducer = createReducer(USER_DEFAULT, {
 });
 
 export const usersByIdReducer = createReducer({}, {
+  [FETCH_REFERENCED_USERS_SUCCESS]: (state, action) => {
+    const newState = {...state};
+
+    action.users.forEach((user) => {
+      const userId = userRefToId(user);
+
+      newState[userId] = {
+        user,
+      };
+    });
+
+    return newState;
+  },
   [FETCH_PROJECTS_SUCCESS]: (state, action) => {
     const newState = {...state};
 
@@ -257,6 +275,17 @@ export const fetchPrefs = () => async (dispatch) => {
   } catch (error) {
     dispatch({type: FETCH_PREFS_FAILURE, error});
   };
+};
+
+export const fetchReferencedUsers = (userRefs) => async (dispatch) => {
+  dispatch({type: FETCH_REFERENCED_USERS_START});
+  try {
+    const resp = await prpcClient.call('monorail.Users',
+        'ListReferencedUsers', {userRefs});
+    dispatch({type: FETCH_REFERENCED_USERS_SUCCESS, users: resp.users});
+  } catch (error) {
+    dispatch({type: FETCH_REFERENCED_USERS_FAILURE, error});
+  }
 };
 
 /**
