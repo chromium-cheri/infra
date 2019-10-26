@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "3df2b24a_acf19072",
+        "filename": "go/src/infra/cmd/stable_version2/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-26T21:30:21Z",
+      "side": 1,
+      "message": "I asked ayatane where he got the skylab CLI credential and he copied it from another tool.\n\nI think it\u0027s fine to just use this one.\n\nWe can update skylab CLI and stable_version2\u0027s credentials later.",
+      "parentUuid": "5abe219e_762ce52b",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1b01c6_41a2d2c7",
         "filename": "go/src/infra/cmd/stable_version2/main.go",
         "patchSetId": 5

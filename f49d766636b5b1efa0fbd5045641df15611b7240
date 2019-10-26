@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "112f397b_7a7f749c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/site/site.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-26T21:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f63ff6_5b106f2a",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "f49d766636b5b1efa0fbd5045641df15611b7240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f1e94bc_4d55ab6b",
         "filename": "go/src/infra/cmd/stable_version2/main.go",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "f49d766636b5b1efa0fbd5045641df15611b7240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b3b1e09_37044789",
+        "filename": "go/src/infra/cmd/stable_version2/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-26T21:30:21Z",
+      "side": 1,
+      "message": "Done.\n\nThis was intentional.\n\nThe functionality implemented the bulk reads and writes are in the same stack, but this change does not need to go in this specific CL.",
+      "parentUuid": "1f1e94bc_4d55ab6b",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 55
+      },
+      "revId": "f49d766636b5b1efa0fbd5045641df15611b7240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
