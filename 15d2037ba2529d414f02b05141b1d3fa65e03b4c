@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7d6f7bb3_6cf439a9",
+        "filename": "appengine/monorail/services/cachemanager_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab7218b_af7d48d6",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e1e2b84_d27f961c",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "999ee5e6_f72809bf",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e1e2b84_d27f961c",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e343c66f_b1b3d8e3",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a656f6_a3d24969",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff2739f2_a4f4754d",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f68ba2b0_bb296116",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2739f2_a4f4754d",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c92abd9e_6e3ec123",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "keys \u003d [(\u0027name1\u0027, user1), (\u0027name1\u0027, user2), (\u0027name3\u0027, user2)]\nwould have resulted in [name1, name1, name3] etc\n\nbut, I removed this altogether and added \"wanted_names_for_owner\" to address bug described in comment below.",
+      "parentUuid": "37f435d7_3ce0af75",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "105cde90_55c141a9",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2019-10-26T00:44:13Z",
       "side": 1,
       "message": "There\u0027s no index on name in the Hotlist table right now.   A better strategy might be to get the role_rows first because that does have the needed indexes.  Then, for this step, you could have a condition id\u003dhotlist_ids, which would be using the primary key for the Hotlist table.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f73b98_8829a99e",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "I also realized I had a bug.\n\nif keys \u003d [(name1, owner1), (name2, owner2)]\n\nFetchItems would return [(name1, owner1), (name1, owner2), (name2, owner2), (name2, owner1)]\n\nThis bug was also present in the old code of LookupHotlistIDs, but it was hard to discover because the cache was only ever used to \n\n\"return hotlist_id for all hotlists with one of the given names and any of the given owners\".\n\n\nBut if we ever added a method where we wanted (name1, owner1) and (name2, owner2), this would not have worked.\n\n\nUpdated code to address your comments and address the bug.",
+      "parentUuid": "105cde90_55c141a9",
       "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "df9d3c35_5e18c8f5",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "Yes. Removed.",
+      "parentUuid": "0ecc6644_e449a2a4",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f16670e8_ad5efef0",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 6
@@ -132,6 +258,24 @@
       "writtenOn": "2019-10-26T00:44:13Z",
       "side": 1,
       "message": "I think this is only needed if name is not None.  I guess it doesn\u0027t matter much because there are not going to be a huge number of hotlist description edits either, but it helps clarify the meaning of the ID cache.",
+      "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16dc6dfa_cb7d80c6",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-26T18:43:01Z",
+      "side": 1,
+      "message": "I wasn\u0027t thinking about the name being None. I was thinking, why call InvalidateKeys if the keys to invalidate will be [].\n\nI\u0027ve added an \u0027elif\u0027",
+      "parentUuid": "f16670e8_ad5efef0",
       "revId": "15d2037ba2529d414f02b05141b1d3fa65e03b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
