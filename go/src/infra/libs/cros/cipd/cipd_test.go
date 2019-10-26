@@ -5,9 +5,8 @@
 package cipd
 
 import (
-	"testing"
-
 	"github.com/kylelemons/godebug/pretty"
+	"testing"
 )
 
 func TestUnmarshalPackages(t *testing.T) {
@@ -16,9 +15,9 @@ func TestUnmarshalPackages(t *testing.T) {
   "result": {
     "": [
       {
-        "package": "chromiumos/infra/skylab/linux-amd64",
+        "package": "chromiumos/infra/stable_version2/linux-amd64",
         "pin": {
-          "package": "chromiumos/infra/skylab/linux-amd64",
+          "package": "chromiumos/infra/stable_version2/linux-amd64",
           "instance_id": "Z5AzvrgQMH45eCuQymTro7yVwwJOny0Tf5vFRks4A-4C"
         },
         "tracking": "latest"
@@ -32,9 +31,9 @@ func TestUnmarshalPackages(t *testing.T) {
 	}
 	want := []Package{
 		{
-			Package: "chromiumos/infra/skylab/linux-amd64",
+			Package: "chromiumos/infra/stable_version2/linux-amd64",
 			Pin: Pin{
-				Package:    "chromiumos/infra/skylab/linux-amd64",
+				Package:    "chromiumos/infra/stable_version2/linux-amd64",
 				InstanceID: "Z5AzvrgQMH45eCuQymTro7yVwwJOny0Tf5vFRks4A-4C",
 			},
 			Tracking: "latest",

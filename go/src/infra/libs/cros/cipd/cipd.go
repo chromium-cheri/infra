@@ -7,11 +7,10 @@ package cipd
 
 import (
 	"encoding/json"
+	"go.chromium.org/luci/common/errors"
 	"io/ioutil"
 	"os"
 	"os/exec"
-
-	"go.chromium.org/luci/common/errors"
 )
 
 // Package contains information about an installed package.
@@ -65,7 +64,7 @@ func unmarshalPackages(jsonData []byte) ([]Package, error) {
 
 // Run a cipd command that supports -json-output and return the raw JSON.
 func jsonCmdOutput(cmd *exec.Cmd) ([]byte, error) {
-	f, err := ioutil.TempFile("", "skylab-cipd-output")
+	f, err := ioutil.TempFile("", "stable_version2-cipd-output")
 	if err != nil {
 		return nil, errors.Annotate(err, "JSON command output").Err()
 	}

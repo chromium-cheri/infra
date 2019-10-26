@@ -13,8 +13,8 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cmd/skylab/internal/cipd"
 	"infra/cmd/skylab/internal/site"
+	"infra/libs/cros/cipd"
 )
 
 // Version subcommand: Version skylab tool.
