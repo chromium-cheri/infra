@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "fef7dc29_0803b0d0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-27T23:22:45Z",
+      "side": 1,
+      "message": "Please add a comment explaining the goal of this for loop or make a separate function that returns oldPool, oldSelfServePool, newPool, newSelfServePool. either is fine.",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "940eee76_c25ade10",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
         "patchSetId": 1
@@ -69,6 +86,24 @@
       "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b825071b_547219b1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-27T23:22:45Z",
+      "side": 1,
+      "message": "Right. hasNewPool and hasOldPool would have been completely wrong.",
+      "parentUuid": "e35d1fb7_86b2a678",
+      "revId": "628a692a400d78c1e843eca47479ed23600ac9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
