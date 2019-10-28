@@ -1,0 +1,468 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb3eda9b_5632afba",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "Put Command at first at this file. Then public function Run, private innerRun, then other private functions like this. It\u0027s better for reader to know what\u0027s the focus of this file.\n\nSame for bulk_write.go",
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d56f24_cbc0ec74",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "rename to bulk_read.go\n\nstable_version is already in full path.",
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f769c00f_e6a3e681",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "bulkReadRun",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cede188f_386d589c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "bulkRead",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17837ea_72b0f9a6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "BulkReadCommand",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600c0812_cf0911cb",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "put a link instead, e.g. https://chrome-internal.googlesource.com/chromeos/infra/config/+/refs/heads/master/lab_platform/stable_version_data/stable_versions.json\n\nit\u0027s not clear where does this path come from.",
+      "range": {
+        "startLine": 40,
+        "startChar": 43,
+        "endLine": 40,
+        "endChar": 96
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4a2deb2_c46c66f3",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "don\u0027t pass environment deep into code. Pass gerritHost \u0026 gitilesHost directly.",
+      "range": {
+        "startLine": 49,
+        "startChar": 57,
+        "endLine": 49,
+        "endChar": 58
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7655c3a1_90a07997",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read_stable_version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "do you want to include more upstream client? if it\u0027s only about gerrit \u0026 gitiles, rename it to git/git.go \u0026 git.Client.",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcdb70a4_8e5e282a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "regroup imports",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cdbb993_bf087176",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/environment/environment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "when is it called?",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97758cb6_c87fcdab",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "move update.go, version.go and its related cipd changes to another CL.",
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "540095be_5eb4531d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "first public function, then private.",
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d7c6ef_f7812416",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "regroup the import list.\n\n\"fmt\"\n...\n\n\"go.chromium.org/luci/common/errors\"\n...\n\n\"infra/cmd/stable_version2/internal/cmd/...\"",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe1cc754_8f6c161a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "latestSHA1 could be one of the attributes, e.g.\n\ntype C struct {\n    gerritC  gerrit.GerritClient\n    gitilesC gitiles.GitilesClient\n    gi       gerritInfo\n}\n\ntype gerritInfo struct {\n    project   string\n    branch    string\n    latestSHA1 string\n}\n\nlatestSHA1 is set in a C.Init()",
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0dd2fa5_c111a588",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "func (c *C) Init(ctx, hc, gerritHost, gitilesHost)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee208133_ccd0df7c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "func (c *C) Download/Extract/Get/Fetch(ctx, path)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992a3408_816d64b8",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "func (c *C) Commit(ctx, path, contents, subject) ...",
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d88b1b9_f9106bbf",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "move it to common.go as it can only be used for other clients, not limited to git client.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "912450c2_bee71b4e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "httpClient doesn\u0027t belong to git Client as it can be reused.\n\nRemove this function, move \"httpClient, err :\u003d newHTTPClient(ctx, f)\" to bulk-read.go.\n\nThen call the below in bulk-read.go.\nvar c git.C\nc.Init()",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604c7eea_fafece2f",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "func (c *C) submitChange(...)",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 83
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6500607c_db0f8ee7",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/upstreamclient/upstreamclient.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "for command tool, write it to io.Writer. e.g. return url to bulk-write.go, then print it there: fmt.Fprintf(a.GetOut()...)",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09eea081_f6de1bb7",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:57:00Z",
+      "side": 1,
+      "message": "please separate stable_version2 version to a different CL.\n\nAlso add version in main.go.",
+      "revId": "5daa0d35194ca1e04c05c28073392239f20fa2a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
