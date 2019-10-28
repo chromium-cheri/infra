@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d48a3ca6_c1eb7c78",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-28T22:44:32Z",
+      "side": 1,
+      "message": "This does not actually belong to this CL, doesn\u0027t it? How about we move it to another CL so we can roll back if things go wrong?",
+      "revId": "72749ab00754ddad256fc5b63a3f0a2856a15c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16241110_fec4eb00",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-28T22:44:32Z",
+      "side": 1,
+      "message": "I think appID here refers to \"sheriff-o-matic\" or \"sheriff-o-matic-staging\", so it\u0027s not the \"project\".\n\nAlso, I think the /* dataset */ comment is applicable for all trees, so if you want you can put it before the switch.",
+      "revId": "72749ab00754ddad256fc5b63a3f0a2856a15c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db71321_719881f2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-28T22:44:32Z",
+      "side": 1,
+      "message": "Does this really try to put to the DB?\n\nI think in unit test we should avoid DB access in general. Not only it will increase the running time of the test, it also add a layer of dependency.",
+      "revId": "72749ab00754ddad256fc5b63a3f0a2856a15c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
