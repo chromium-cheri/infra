@@ -16,6 +16,24 @@
       "revId": "08142f81ca1191058a32fff6f06a54d42a770d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93bbc9b7_58387cb0",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-28T21:52:27Z",
+      "side": 1,
+      "message": "or add this as an autoroller option in recipes.cfg... ideally `git cl` would have a way to not hard-fail if this is provided but not supported by the repo :/",
+      "parentUuid": "ade07ead_eea5a7ac",
+      "revId": "08142f81ca1191058a32fff6f06a54d42a770d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
