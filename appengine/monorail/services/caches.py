@@ -103,6 +103,9 @@ class RamCache(object):
 
   def InvalidateKeys(self, cnxn, keys):
     """Drop keys locally, and append them to the Invalidate DB table."""
+    logging.info('LOOOOOOOOOOOOOOOOOOOOOGS')
+    logging.info(self.kind)
+    logging.info(keys)
     for key in keys:
       self.LocalInvalidate(key)
     if self.cache_manager:
