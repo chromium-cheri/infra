@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b320aee6_8ffc0335",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-28T16:43:39Z",
+      "side": 1,
+      "message": "Nit: a -\u003e A.",
+      "revId": "cf817d82a3ecf3888e8b169559017b4d0476d742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e69323_a8f77627",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-28T16:43:39Z",
+      "side": 1,
+      "message": "I don\u0027t think that it would require a table scan of the whole table so long as the id\u003dhotlist_ids condition is there.  You could double check that by doing a SQL EXPLAIN statement.  So, you could have a condition on name\u003d here.  Just don\u0027t take off the id\u003d condition.  And, you still need all the same logic in _DeserializeHotlistIDs(), hotlist_rows would just be a shorter list.",
+      "revId": "cf817d82a3ecf3888e8b169559017b4d0476d742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
