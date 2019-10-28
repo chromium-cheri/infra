@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4858aa3c_35a8fd2d",
+        "filename": "go/src/infra/libs/cros/cipd/cipd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-28T18:04:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4181092_1597018b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "4fcd95da08881082c7e8a24c038eaff06a4092ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "896c3258_1eb9139b",
         "filename": "go/src/infra/libs/cros/cipd/cipd_test.go",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "4fcd95da08881082c7e8a24c038eaff06a4092ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b46c18_93ede366",
+        "filename": "go/src/infra/libs/cros/cipd/cipd_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-28T18:04:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "896c3258_1eb9139b",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "4fcd95da08881082c7e8a24c038eaff06a4092ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
