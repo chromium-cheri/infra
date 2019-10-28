@@ -2,9 +2,11 @@ package calendar
 
 import (
 	"bytes"
+	"fmt"
 	"html/template"
 	"infra/appengine/rotang"
 	"net/http"
+	"regexp"
 	"strings"
 	"time"
 
@@ -231,15 +233,28 @@ func findTrooperEvent(es *gcal.Events, match string, t time.Time) ([]string, err
 }
 
 func oncallerFromSummary(in, match string) ([]string, error) {
-	if !strings.HasPrefix(in, match) {
+	var ocs []string
+	pregex := regexp.MustCompile(`^([.[:alnum:]-_]+) is primary for Rotation`)
+	sregex := regexp.MustCompile(`secondary: ([.[:alnum:]-_]+)$`)
+
+	if pri := pregex.FindStringSubmatch(in); pri != nil {
+		if i := strings.LastIndex(in, fmt.Sprintf("is primary for Rotation %s", match)); i == -1 {
+			return nil, status.Errorf(codes.InvalidArgument, "unmatched rotatation: %q", in)
+		}
+		ocs = append(ocs, pri[1])
+		if sec := sregex.FindStringSubmatch(in); sec != nil {
+			ocs = append(ocs, sec[1])
+		}
+	} else if strings.HasPrefix(in, match) {
+		tokens := strings.Split(strings.TrimPrefix(in, match), ",")
+		for _, t := range tokens {
+			ocs = append(ocs, strings.Join(strings.Fields(t), ""))
+		}
+	} else {
 		return nil, status.Errorf(codes.InvalidArgument, "event has invalid format")
 	}
 
-	oc := strings.Split(strings.TrimPrefix(in, match), ",")
-	for i := range oc {
-		oc[i] = strings.Join(strings.Fields(oc[i]), "")
-	}
-	return oc, nil
+	return ocs, nil
 }
 
 // nameShiftSeparator is used to separate the ShiftName from the rota name in Calendar Events.
