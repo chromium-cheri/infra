@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e484884_84094d43",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-28T19:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b320aee6_8ffc0335",
+      "revId": "cf817d82a3ecf3888e8b169559017b4d0476d742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86e69323_a8f77627",
         "filename": "appengine/monorail/services/features_svc.py",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "cf817d82a3ecf3888e8b169559017b4d0476d742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2ce7e6_a60c0b85",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-28T19:49:29Z",
+      "side": 1,
+      "message": "Done, added LOWER(name) back",
+      "parentUuid": "86e69323_a8f77627",
+      "revId": "cf817d82a3ecf3888e8b169559017b4d0476d742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
