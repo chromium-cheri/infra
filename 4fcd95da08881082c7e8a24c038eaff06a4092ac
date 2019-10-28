@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4181092_1597018b",
+        "filename": "go/src/infra/libs/cros/cipd/cipd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:21:42Z",
+      "side": 1,
+      "message": "The order should be:\n\n\"encoding/json\"\n\"fmt\"\n...\n\n\"go.chromium.org/luci/common/errors\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "4fcd95da08881082c7e8a24c038eaff06a4092ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "896c3258_1eb9139b",
+        "filename": "go/src/infra/libs/cros/cipd/cipd_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:21:42Z",
+      "side": 1,
+      "message": "By default, we import native golang package first, then third-party package, then our own lib package.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "4fcd95da08881082c7e8a24c038eaff06a4092ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
