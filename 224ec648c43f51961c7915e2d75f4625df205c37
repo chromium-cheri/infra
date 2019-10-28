@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "3b31ab4b_323015f1",
+        "filename": "go/src/infra/cmd/stable_version2/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-28T17:10:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3df2b24a_acf19072",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "224ec648c43f51961c7915e2d75f4625df205c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1b01c6_41a2d2c7",
         "filename": "go/src/infra/cmd/stable_version2/main.go",
         "patchSetId": 5
