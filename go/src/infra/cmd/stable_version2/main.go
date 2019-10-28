@@ -12,6 +12,7 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/logging/gologger"
 	"infra/cmd/stable_version2/internal/site"
+	"infra/cmd/stable_version2/internal/cmd"
 	"os"
 )
 
@@ -28,6 +29,9 @@ func getApplication() *cli.Application {
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
 			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
 			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
+			subcommands.Section("Bulk Read and Write (not for direct human use)"),
+			cmd.BulkReadStableVersionCommand,
+			cmd.BulkWriteStableVersionCommand,
 		},
 	}
 }
