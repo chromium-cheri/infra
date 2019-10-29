@@ -22,6 +22,30 @@
       "revId": "bc78faba4865c25bd4bc0679763ea76c1c35462b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed6fc4b_6ef25ddb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-10-29T16:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10783845_420f50e8",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 1
+      },
+      "revId": "bc78faba4865c25bd4bc0679763ea76c1c35462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
