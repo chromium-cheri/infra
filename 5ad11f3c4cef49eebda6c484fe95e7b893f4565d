@@ -16,6 +16,24 @@
       "revId": "5ad11f3c4cef49eebda6c484fe95e7b893f4565d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b11b52bd_cfff3f02",
+        "filename": "go/src/infra/libs/cros/stableversion/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-29T21:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3152f8a6_1a5c20c6",
+      "revId": "5ad11f3c4cef49eebda6c484fe95e7b893f4565d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
