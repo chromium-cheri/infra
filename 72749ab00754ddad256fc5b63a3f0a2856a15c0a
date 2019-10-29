@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0fbde496_f3a73064",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-29T16:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48a3ca6_c1eb7c78",
+      "revId": "72749ab00754ddad256fc5b63a3f0a2856a15c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16241110_fec4eb00",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c866c7fc_0065b6bb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-29T16:56:57Z",
+      "side": 1,
+      "message": "Good point, I\u0027ve changed the comment to \"app name\" and some golang doc.",
+      "parentUuid": "16241110_fec4eb00",
+      "revId": "72749ab00754ddad256fc5b63a3f0a2856a15c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5db71321_719881f2",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "72749ab00754ddad256fc5b63a3f0a2856a15c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023a4f87_ac18baf3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-29T16:56:57Z",
+      "side": 1,
+      "message": "Correct, this will add data to the TestingContext() created, however, test data should be limited to unit test environment. \n\nThe reason I added the tree structure to all test cases is that I noticed these tests are checking the exact sql query used for every tree, which is very important to enforce. The alternative is to have a simple unit test for getBuildBucketProjectFilterFromTree(), but I feel that would still leave some test coverage gap when we accidentally change the logic in getBuildBucketProjectFilterFromTree and forgetting to update the SQL string format.",
+      "parentUuid": "5db71321_719881f2",
+      "revId": "72749ab00754ddad256fc5b63a3f0a2856a15c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
