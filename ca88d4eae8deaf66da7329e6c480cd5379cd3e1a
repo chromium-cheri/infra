@@ -93,6 +93,30 @@
       "revId": "ca88d4eae8deaf66da7329e6c480cd5379cd3e1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5ddba9_be86653b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-29T05:47:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b202957b_c51b23e4",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "ca88d4eae8deaf66da7329e6c480cd5379cd3e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
