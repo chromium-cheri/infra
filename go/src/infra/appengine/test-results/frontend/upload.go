@@ -48,11 +48,6 @@ func requestOK(ctx *router.Context) bool {
 		http.Error(w, "IP is not whitelisted", http.StatusUnauthorized)
 		return false
 	}
-	if r.TLS == nil {
-		logging.Errorf(c, "uploadHandler: only allow HTTPS")
-		http.Error(w, "Only HTTPS requests are allowed", http.StatusUnauthorized)
-		return false
-	}
 	return true
 }
 
