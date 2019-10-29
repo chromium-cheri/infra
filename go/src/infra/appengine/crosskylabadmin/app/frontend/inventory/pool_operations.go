@@ -162,6 +162,7 @@ func (is *ServerImpl) resizePoolNoRetry(ctx context.Context, req *fleet.ResizePo
 
 	duts := selectDutsFromInventory(store.Lab, req.DutSelector, inventoryConfig.Environment)
 	changes, err := dutpool.Resize(duts, req.TargetPool, int(req.TargetPoolSize), req.SparePool)
+	logging.Debugf(ctx, "changes: %+v", changes)
 	if err != nil {
 		return nil, err
 	}
