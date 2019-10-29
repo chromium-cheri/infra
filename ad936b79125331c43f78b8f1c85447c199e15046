@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c0bcbdb_c74b8425",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-29T20:34:34Z",
+      "side": 1,
+      "message": "it would be nice to do both \u0027initialize\u0027 steps explicitly and right next to each other so the job UI looks like:\n\n    initialize checkouts\n       initialize recipe_engine\n         ...\n       initialize infra\n         ...\n    sync recipe_engine to master\n    sync infra to CL\n    ...\n    sync infra to master\n    ...",
+      "range": {
+        "startLine": 160,
+        "startChar": 13,
+        "endLine": 160,
+        "endChar": 27
+      },
+      "revId": "ad936b79125331c43f78b8f1c85447c199e15046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c965ee_d1b01a0d",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-10-29T20:34:34Z",
+      "side": 1,
+      "message": "let\u0027s add a name to this like `sync $name to CL` or `sync $name to master` (led task has `git checkout`, `git checkout (2)` and `git checkout (3)`, which aren\u0027t particularly helpful)",
+      "range": {
+        "startLine": 169,
+        "startChar": 16,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "ad936b79125331c43f78b8f1c85447c199e15046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
