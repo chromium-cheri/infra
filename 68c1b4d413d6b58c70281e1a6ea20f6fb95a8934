@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2fd5b50d_ea103813",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-29T00:27:58Z",
+      "side": 1,
+      "message": "IDK. I thought a build dependency on bash wasn\u0027t cool.",
+      "parentUuid": "7e032be2_804092b6",
+      "revId": "68c1b4d413d6b58c70281e1a6ea20f6fb95a8934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9df12e00_a798e31b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/swarming.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "68c1b4d413d6b58c70281e1a6ea20f6fb95a8934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adf1f9de_12776681",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-29T00:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df12e00_a798e31b",
+      "revId": "68c1b4d413d6b58c70281e1a6ea20f6fb95a8934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
