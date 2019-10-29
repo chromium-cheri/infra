@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "324830f5_299a9b28",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-29T19:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f75d7c1_6b4b2f11",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "583f5b3f_1465d414",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55f93847_66f514b6",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-29T19:58:05Z",
+      "side": 1,
+      "message": "Nope, I\u0027ll get rid of it.",
+      "parentUuid": "583f5b3f_1465d414",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6d6f2a21_b5935ddf",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-29T19:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1623786f_e25866bc",
+      "range": {
+        "startLine": 219,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 12
+      },
+      "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edfa8eb3_eb1a8ed0",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a68be1d_b80e9375",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-29T19:58:05Z",
+      "side": 1,
+      "message": "Ah I hadn\u0027t considered that. I addressed it in the new patchset by doing a `git checkout refs/heads/master` rather than re-fetching the repo.",
+      "parentUuid": "edfa8eb3_eb1a8ed0",
+      "range": {
+        "startLine": 227,
+        "startChar": 44,
+        "endLine": 227,
+        "endChar": 57
+      },
+      "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3ec8ae95_0415af03",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-29T19:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0198ec_9a3cb4c2",
+      "range": {
+        "startLine": 230,
+        "startChar": 64,
+        "endLine": 230,
+        "endChar": 78
+      },
+      "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d033070e_28c789f9",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e42a9e_73adaf52",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-10-29T19:58:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d033070e_28c789f9",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 12
+      },
+      "revId": "2eb6d0744c9ae565b4b6f40d62f3917d7a837daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
