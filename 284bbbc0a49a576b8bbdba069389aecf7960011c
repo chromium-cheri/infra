@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e645949f_bfc5c837",
+        "filename": "appengine/monorail/api/api_proto/features.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2019-10-29T15:19:10Z",
+      "side": 1,
+      "message": "Nit: other Response messages types seem to use the same base name as the corresponding RPC and Request. Might be better to use \"DeleteHotlistResponse\" here.",
+      "revId": "284bbbc0a49a576b8bbdba069389aecf7960011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2c3ce65_4c4e71fb",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2019-10-29T15:19:10Z",
+      "side": 1,
+      "message": "Noobie question: do we have any tooling in the Chromium repo to enable Python type annotations?",
+      "revId": "284bbbc0a49a576b8bbdba069389aecf7960011c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
