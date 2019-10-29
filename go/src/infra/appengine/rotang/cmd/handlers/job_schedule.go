@@ -73,6 +73,8 @@ func (h *State) scheduleShifts(ctx *router.Context, cfg *rotang.Configuration, t
 	if err != nil {
 		return err
 	}
+	// crbub/1016937
+	h.logNoSheriff(ctx.Context, ss, cfg, t, allShifts, ms, cfg.Config.ShiftsToSchedule)
 
 	// TODO(olakar): Remove this when rotation TZ is implemented.
 	cfg.Config.Shifts.TZ = *mtvTime

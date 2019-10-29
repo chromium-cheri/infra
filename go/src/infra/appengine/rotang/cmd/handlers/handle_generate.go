@@ -80,6 +80,8 @@ func (h *State) HandleGenerate(ctx *router.Context) {
 		http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
 		return
 	}
+	// crbub/1016937
+	h.logNoSheriff(ctx.Context, ss, rota, start, shifts, members, nrSched)
 
 	// TODO(olakar): Remove this when rotation TZ is implemented.
 	rota.Config.Shifts.TZ = *mtvTime

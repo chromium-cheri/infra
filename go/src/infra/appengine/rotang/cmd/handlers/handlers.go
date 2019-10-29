@@ -14,6 +14,7 @@ import (
 
 	"context"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
@@ -337,4 +338,13 @@ func (h *State) IsStaging() bool {
 // IsLocal is true if the service is running in the local dev environment.
 func (h *State) IsLocal() bool {
 	return h.prodENV == "local"
+}
+
+// logNoSheriff
+func (h *State) logNoSheriff(ctx context.Context, shifts []rotang.ShiftEntry, cfg *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) {
+	for _, shift := range shifts {
+		if len(shift.OnCall) < 1 {
+			logging.Warningf(ctx, "No sheriff scheduled for shift: %v; Generate call:  Generate(%q, %v, %v, %v, %d)", shift, cfg.Config.Name, start, previous, members, shiftsToSchedule)
+		}
+	}
 }
