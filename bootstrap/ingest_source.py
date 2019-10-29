@@ -5,6 +5,7 @@
 
 # See README.md, there is a section about this file.
 
+from __future__ import print_function
 import argparse
 import hashlib
 import os
@@ -42,9 +43,9 @@ def main():
     if proc.returncode != 0:
       raise subprocess.CalledProcessError(proc.returncode, cmd, out)
 
-    print
+    print()
 
-    print new_fname
+    print(new_fname)
 
 
 if __name__ == '__main__':
