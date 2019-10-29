@@ -1,13 +1,16 @@
+#!/usr/bin/env python
 # Copyright 2014 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from __future__ import print_function
 import ast
 import contextlib
 import hashlib
 import os
 import platform
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -36,16 +39,26 @@ class DepsConflictException(Exception):
 
 def platform_tag():
   if sys.platform.startswith('linux'):
-    return '_{0}_{1}'.format(*platform.linux_distribution())
+    if sys.version_info == 2:
+      dist_info = platform.linux_distribution()
+    else:
+      dist_info = ['', '']
+      # if the command was not found, let the exception raise.
+      stdout = subprocess.check_output(('lsb_release', '-is'))
+      dist_info[0] = stdout.decode(sys.getfilesystemencoding())
+      stdout = subprocess.check_output(('lsb_release', '-rs'))
+      dist_info[1] = stdout.decode(sys.getfilesystemencoding())
+    return '_{0}_{1}'.format(*dist_info)
+
   return ''
 
 
 def print_deps(deps, indent=1, with_implicit=True):
-  for dep, entry in deps.iteritems():
+  for dep, entry in deps.items():
     if not with_implicit and entry.get('implicit'):
       continue
-    print '  ' * indent + '%s: %r' % (dep, entry)
-  print
+    print('  ' * indent + '%s: %r' % (dep, entry))
+  print()
 
 
 @contextlib.contextmanager
@@ -94,7 +107,7 @@ def build_manifest(deps):
 
 def read_python_literal(path):
   if os.path.exists(path):
-    with open(path, 'rb') as f:
+    with open(path, 'r') as f:
       return ast.literal_eval(f.read())
 
 
@@ -112,7 +125,7 @@ def merge_deps(paths):
 def filter_deps(deps, tag_to_check):
   out = {}
   kicked = {}
-  for pkg, dep in deps.iteritems():
+  for pkg, dep in deps.items():
     p = dep.get('only_on', None)
     if not p or tag_to_check in p:
       out[pkg] = dep

@@ -3,7 +3,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from __future__ import print_function
+from __future__ import absolute_import
 import argparse
+import base64
+import binascii
 import contextlib
 import glob
 import logging
@@ -19,12 +23,14 @@ from util import STORAGE_URL, OBJECT_URL, LOCAL_STORAGE_PATH, LOCAL_OBJECT_URL
 from util import build_manifest, filter_deps, read_python_literal, \
                  merge_deps, print_deps, platform_tag
 
+
 LOGGER = logging.getLogger(__name__)
 
 # /path/to/infra
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PYTHON_BAT_WIN = '@%~dp0\\..\\Scripts\\python.exe %*'
+PYTHON3_BAT_WIN = '@%~dp0\\..\\Scripts\\python3.exe %*'
 
 
 class NoWheelException(Exception):
@@ -36,7 +42,7 @@ class NoWheelException(Exception):
 
 def check_pydistutils():
   if os.path.exists(os.path.expanduser('~/.pydistutils.cfg')):
-    print >> sys.stderr, '\n'.join([
+    print('\n'.join([
       '',
       '',
       '=========== ERROR ===========',
@@ -46,7 +52,7 @@ def check_pydistutils():
       '',
       'Upstream bug: https://github.com/pypa/virtualenv/issues/88/',
       ''
-    ])
+    ]), file=sys.stderr)
     sys.exit(1)
 
 
@@ -63,17 +69,17 @@ def ls(prefix):
       break
     except (requests.exceptions.SSLError, requests.exceptions.HTTPError) as ex:
       delay = 4 ** (retry-1)
-      print >> sys.stderr, (
-        "caught an error: %s: retrying in %f sec" % (ex, delay))
+      print("caught an error: %s: retrying in %f sec" % (ex, delay),
+            file=sys.stderr)
       time.sleep(delay)
       continue
   else:
     raise Exception("exceeded allowed retries!")
   entries = data.get('items', [])
   for entry in entries:
-    entry['md5Hash'] = entry['md5Hash'].decode('base64').encode('hex')
+    entry['md5Hash'] = binascii.b2a_hex(base64.b64decode(entry['md5Hash']))
     entry['local'] = False
-    entry['link'] = OBJECT_URL.format(entry['name'], entry['md5Hash'])
+    entry['link'] = OBJECT_URL.format(entry['name'], entry['md5Hash'].decode())
   # Also look in the local cache
   entries.extend([
     {
@@ -100,7 +106,7 @@ def get_links(deps):
 
   links = []
 
-  for name, dep in deps.iteritems():
+  for name, dep in deps.items():
     version, source_sha = dep['version'] , sha_for(dep)
     prefix = '{}-{}-{}_{}'.format(name, version, dep['build'], source_sha)
 
@@ -151,10 +157,10 @@ def html_index(links):
   tf = tempfile.mktemp('.html')
   try:
     with open(tf, 'w') as f:
-      print >> f, '<html><body>'
+      print('<html><body>', file=f)
       for link in links:
-        print >> f, '<a href="%s">wat</a>' % link
-      print >> f, '</body></html>'
+        print('<a href="%s">wat</a>' % link, file=f)
+      print('</body></html>', file=f)
     yield tf
   finally:
     os.unlink(tf)
@@ -177,7 +183,7 @@ def install(deps):
   with html_index(links) as ipath:
     requirements = []
     # TODO(iannucci): Do this as a requirements.txt
-    for name, deps_entry in deps.iteritems():
+    for name, deps_entry in deps.items():
       if not deps_entry.get('implicit'):
         requirements.append('%s==%s' % (name, deps_entry['version']))
     subprocess.check_call(
@@ -186,14 +192,14 @@ def install(deps):
 
 def activate_env(env, manifest, quiet=False):
   if not quiet:
-    print 'Activating environment: %r' % env
+    print('Activating environment: %r' % env)
   assert isinstance(manifest, dict)
 
   manifest_path = os.path.join(env, 'manifest.pyl')
   cur_manifest = read_python_literal(manifest_path)
   if cur_manifest != manifest:
     if not quiet:
-      print '  Removing old environment: %r' % cur_manifest
+      print('  Removing old environment: %r' % cur_manifest)
     shutil.rmtree(env, ignore_errors=True)
     cur_manifest = None
 
@@ -201,7 +207,7 @@ def activate_env(env, manifest, quiet=False):
     check_pydistutils()
 
     if not quiet:
-      print '  Building new environment'
+      print('  Building new environment')
     # Add in bundled virtualenv lib
     sys.path.insert(0,
         os.path.join(os.path.dirname(__file__), 'virtualenv-ext'))
@@ -210,23 +216,23 @@ def activate_env(env, manifest, quiet=False):
         env, search_dirs=virtualenv.file_search_dirs())
 
   if not quiet:
-    print '  Activating environment'
+    print('  Activating environment')
   # Ensure hermeticity during activation.
   os.environ.pop('PYTHONPATH', None)
   bin_dir = 'Scripts' if sys.platform.startswith('win') else 'bin'
   activate_this = os.path.join(env, bin_dir, 'activate_this.py')
-  execfile(activate_this, dict(__file__=activate_this))
+  exec(open(activate_this).read(), dict(__file__=activate_this))
 
   if cur_manifest is None:
     deps = manifest.get('deps', {})
     if not quiet:
-      print '  Installing deps'
+      print('  Installing deps')
       print_deps(deps, indent=2, with_implicit=False)
     install(deps)
     virtualenv.make_environment_relocatable(env)
 
     # Write the original deps (including metadata) as manifest.
-    with open(manifest_path, 'wb') as f:
+    with open(manifest_path, 'w') as f:
       f.write(repr(manifest) + '\n')
 
   # Create bin\python.bat on Windows to unify path where Python is found.
@@ -238,9 +244,13 @@ def activate_env(env, manifest, quiet=False):
     if not os.path.isfile(python_bat_path):
       with open(python_bat_path, 'w') as python_bat_file:
         python_bat_file.write(PYTHON_BAT_WIN)
+    python_bat_path = os.path.join(bin_path, 'python3.bat')
+    if not os.path.isfile(python_bat_path):
+      with open(python_bat_path, 'w') as python_bat_file:
+        python_bat_file.write(PYTHON3_BAT_WIN)
 
   if not quiet:
-    print 'Done creating environment'
+    print('Done creating environment')
 
 
 def main(args):
@@ -283,12 +293,13 @@ def main(args):
   activate_env(opts.env_path, manifest, opts.quiet)
 
   if not opts.quiet and kicked:
-    print '---------------------------'
-    print 'WARNING! WARNING! WARNING! '
-    print '---------------------------'
-    print 'The following deps were skipped, they are not available on %s' % plat
-    for pkg, dep in sorted(kicked.iteritems()):
-      print '  * %s (%s)' % (pkg, dep['version'])
+    print('---------------------------')
+    print('WARNING! WARNING! WARNING! ')
+    print('---------------------------')
+    print('The following deps were skipped, '
+          'they are not available on %s' % plat)
+    for pkg, dep in sorted(kicked.items()):
+      print('  * %s (%s)' % (pkg, dep['version']))
 
 
 if __name__ == '__main__':
