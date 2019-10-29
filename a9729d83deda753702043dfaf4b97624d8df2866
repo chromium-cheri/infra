@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "2b9c142a_3bd440e1",
+        "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-29T02:50:18Z",
+      "side": 1,
+      "message": "Yeah , just want a comment in here explaining the format and where they come from. \n\nSo format bla is used by rotations.googleplex.com while format B is used for G3 oncall imorted shifts.",
+      "parentUuid": "49cd9a05_ab195ea7",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 54
+      },
+      "revId": "a9729d83deda753702043dfaf4b97624d8df2866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e952ac54_bb0d8c91",
         "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.go",
         "patchSetId": 1
