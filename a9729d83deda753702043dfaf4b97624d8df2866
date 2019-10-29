@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64cbdfb6_c2935163",
+        "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-29T00:01:42Z",
+      "side": 1,
+      "message": "We should not have MustCompile statements inside of methods/functions , this b/c they panic on fail.  Either do a standard regexp compile and handle the errors or make them global variables.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 62
+      },
+      "revId": "a9729d83deda753702043dfaf4b97624d8df2866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4dc0c7_ebdf2cf4",
+        "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-29T00:01:42Z",
+      "side": 1,
+      "message": "could you add some comments to the two different formats, what they look like and where they\u0027re used.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 54
+      },
+      "revId": "a9729d83deda753702043dfaf4b97624d8df2866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e952ac54_bb0d8c91",
+        "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-29T00:01:42Z",
+      "side": 1,
+      "message": "rotation",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 83
+      },
+      "revId": "a9729d83deda753702043dfaf4b97624d8df2866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd769346_81c80919",
+        "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-29T00:01:42Z",
+      "side": 1,
+      "message": "prefer early returns to else if.",
+      "revId": "a9729d83deda753702043dfaf4b97624d8df2866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3341a18a_d9b480b2",
+        "filename": "go/src/infra/appengine/rotang/pkg/calendar/calendar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-10-29T00:01:42Z",
+      "side": 1,
+      "message": "Presuming valid format to be the common case. \n\nif !string.HasPrefix(in, match) {\n   return nil, status.Errorf(...)\n}\n\ntokens :\u003d ...",
+      "revId": "a9729d83deda753702043dfaf4b97624d8df2866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
