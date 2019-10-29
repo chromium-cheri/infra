@@ -22,6 +22,30 @@
       "revId": "ca88d4eae8deaf66da7329e6c480cd5379cd3e1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d85b33_64550c93",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-29T05:18:41Z",
+      "side": 1,
+      "message": "The change in this line is to make it consistent with what is currently in the database https://screenshot.googleplex.com/bHNnOVtqtkd\n\nWhat actually matter is we will store bug data in bug_list instead of bugs",
+      "parentUuid": "b8fa5bc1_46fd2d22",
+      "range": {
+        "startLine": 134,
+        "startChar": 11,
+        "endLine": 134,
+        "endChar": 17
+      },
+      "revId": "ca88d4eae8deaf66da7329e6c480cd5379cd3e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
