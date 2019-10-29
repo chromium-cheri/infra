@@ -82,22 +82,29 @@ def _step_run_tests(
       cfg = api.context.cwd.join('unittest.cfg')
       testpy_args = ['-v', '--conf', cfg, '-A', '!no_run']
 
+      # TODO(crbug.com/1019105): remove this timeout.
+      timeout = 10*60
+
       if run_python3:
         # python3
         venv3 = luci_dir.join('.vpython3')
         api.python('run tests python3',
-                   'test.py', args=testpy_args, venv=venv3)
+                   'test.py', args=testpy_args, venv=venv3,
+                   timeout=timeout)
         if run_test_seq:
           api.python('run tests seq python3',
-                     'test_seq.py', args=['-v'], venv=venv3)
+                     'test_seq.py', args=['-v'], venv=venv3,
+                     timeout=timeout)
 
       # python2
       venv = luci_dir.join('.vpython')
       api.python('run tests python2',
-                 'test.py', args=testpy_args, venv=venv)
+                 'test.py', args=testpy_args, venv=venv,
+                 timeout=timeout)
       if run_test_seq:
         api.python('run tests seq python2',
-                   'test_seq.py', args=['-v'], venv=venv)
+                   'test_seq.py', args=['-v'], venv=venv,
+                   timeout=timeout)
 
 
 def _step_swarming_ui_tests(api):
