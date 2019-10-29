@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5fdc043_9c32f03d",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-29T20:06:22Z",
+      "side": 1,
+      "message": "Eventually remove this and move all code into ExpungeHotlists.",
+      "range": {
+        "startLine": 2471,
+        "startChar": 2,
+        "endLine": 2471,
+        "endChar": 19
+      },
+      "revId": "bea8a20ddf463e31702100593a0341ca983392c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
