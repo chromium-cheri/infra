@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e11f413f_ff7144fd",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-29T17:45:42Z",
+      "side": 1,
+      "message": "Weird that the tool doesn\u0027t sort these.",
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d7fc05_e0ec7c9b",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-29T17:45:42Z",
+      "side": 1,
+      "message": "what does this call do?",
+      "range": {
+        "startLine": 82,
+        "startChar": 69,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4310502e_a0ae726d",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-29T17:45:42Z",
+      "side": 1,
+      "message": "That\u0027s python3 only.",
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd3ddff6_886b9d16",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-29T17:45:42Z",
+      "side": 1,
+      "message": "Please use the new pylint names.",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fdfe374_1b05dc56",
+        "filename": "bootstrap/util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-29T17:45:42Z",
+      "side": 1,
+      "message": "This file is not executable.",
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8671e386_7773f28b",
+        "filename": "bootstrap/util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-29T17:45:42Z",
+      "side": 1,
+      "message": "Did you forget .major?",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
