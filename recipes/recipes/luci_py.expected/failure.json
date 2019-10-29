@@ -143,6 +143,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/auth_service",
     "name": "auth_service.run tests python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -166,6 +167,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/config_service",
     "name": "config_service.run tests python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -189,6 +191,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/components",
     "name": "components.run tests python3",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -223,6 +226,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/components",
     "name": "components.run tests python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -238,6 +242,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/components",
     "name": "components.run tests seq python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -261,6 +266,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/isolate",
     "name": "isolate.run tests python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -284,6 +290,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/client",
     "name": "client.run tests python3",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -318,6 +325,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/client",
     "name": "client.run tests python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -333,6 +341,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/client",
     "name": "client.run tests seq python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -356,6 +365,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming/swarming_bot",
     "name": "swarming bot.run tests python3",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -390,6 +400,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming/swarming_bot",
     "name": "swarming bot.run tests python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -405,6 +416,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming/swarming_bot",
     "name": "swarming bot.run tests seq python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -428,6 +440,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming",
     "name": "swarming.run tests python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
@@ -443,6 +456,7 @@
     ],
     "cwd": "[START_DIR]/infra/luci/appengine/swarming",
     "name": "swarming.run tests seq python2",
+    "timeout": 600,
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
     ]
