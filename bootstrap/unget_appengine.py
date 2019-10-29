@@ -5,6 +5,7 @@
 
 # TODO(vadimsh, crbug.com/835919): Remove this after Oct 10 2019.
 
+from __future__ import absolute_import
 import argparse
 import logging
 import os
