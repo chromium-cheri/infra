@@ -70,6 +70,29 @@
       "revId": "ca88d4eae8deaf66da7329e6c480cd5379cd3e1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b202957b_c51b23e4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/gen/events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-29T05:35:13Z",
+      "side": 1,
+      "message": "To indicate deprecated in a proto message field, you can do the following:\n\nrepeated string bugs \u003d 8 [deprecated\u003dtrue];",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "ca88d4eae8deaf66da7329e6c480cd5379cd3e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
