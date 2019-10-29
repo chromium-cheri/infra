@@ -149,6 +149,11 @@ The pipelines currently do not update cron jobs or task queues. See
 
 ## Deploying a new version to an existing instance using Spinnaker
 
+Manual testing steps are added during Workflow's weekly meetings. Confirm that any
+changes that may have been merged between the meeting and deployment have been added to
+the meeting notes with testing steps. If there are missing changes, ping the CL owner
+to add testing instructions.
+
 ### Deployment steps
 
 If any step below fails. Stop the deploy and ping
@@ -225,6 +230,9 @@ If any step below fails. Stop the deploy and ping
     1.  Include the version numbers of the new staging and prod deployments.
         (They may be different).
     1.  Copy changes since last deploy: `git log --oneline .`
+    1.  If there were schema changes, copy and paste the commands at the bottom of the email
+    1.  Use the subject line "Deployed Monorail to staging and prod with build id: <build id>"
+    1.  Send the email to "monorail-eng@google.com" and "chrome-infra+monorail@google.com"
 1.  Add a new row to the
     [Monorail Deployment Stats](http://go/monorail-deployment-stats) spreadsheet
     to help track deploys/followups/rollbacks. It is important to do this even
