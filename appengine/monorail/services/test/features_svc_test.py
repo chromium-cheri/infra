@@ -1149,7 +1149,6 @@ assert_called_once_with(hotlists_project_id)
     self.features_service.hotlist_tbl.Delete.assert_called_once_with(
         self.cnxn, id=delete_hotlists, commit=False)
 
-
   def testGetProjectIDsFromHotlist(self):
     self.features_service.hotlist2issue_tbl.Select(self.cnxn,
         cols=['Issue.project_id'], hotlist_id=678, distinct=True,

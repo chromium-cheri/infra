@@ -3539,6 +3539,18 @@ class WorkEnvTest(unittest.TestCase):
       self.assertEqual(updated_hotlist.editor_ids, [])
       self.assertEqual(updated_hotlist.follower_ids, [])
 
+  def testDeleteHotlist(self):
+    pass
+
+  def testDeleteHotlist_NoPerms(self):
+    hotlist = self.work_env.services.features.CreateHotlist(
+        self.cnxn, 'hotlistName', 'summary', 'desc', [444], [])
+
+    self.SignIn(user_id=333)
+    with self.assertRaises(permissions.PermissionException):
+      with self.work_env as we:
+        we.DeleteHotlist(hotlist.hotlist_id)
+
   def testListHotlistsByUser_Normal(self):
     self.work_env.services.features.CreateHotlist(
         self.cnxn, 'Fake-Hotlist', 'Summary', 'Description',
