@@ -66,6 +66,13 @@ class CompletedBuildPubsubIngestor(BaseHandler):
       return
 
     if status == 'COMPLETED':
+      # Checks if the build is accessable.
+      build = GetV2Build(build_id)
+      if not build:
+        logging.error('Failed to download build for %s/%r.', builder_name,
+                      build_id)
+        return
+
       _HandlePossibleCodeCoverageBuild(int(build_id))
       if project in _FINDIT_V2_INTERCEPT_PROJECTS:
         _HandlePossibleFailuresInBuild(project, bucket, builder_name,
@@ -221,7 +228,7 @@ def _IngestProto(build_id):
 def _TriggerV1AnalysisForChromiumBuildIfNeeded(bucket, builder_name, build_id,
                                                build_result):
   """Temporary solution of triggering v1 analysis until v2 is ready."""
-  if 'ci' not in bucket:
+  if not bucket.endswith('ci'):
     return
 
   if build_result != 'FAILURE':
@@ -233,11 +240,18 @@ def _TriggerV1AnalysisForChromiumBuildIfNeeded(bucket, builder_name, build_id,
       build_id, fields=FieldMask(paths=['id', 'number', 'output.properties']))
 
   # Sanity check.
-  assert build, 'Failed to download build for {}.'.format(build_id)
-  assert build_id == build.id, (
-      'Build id {} is different from the requested id {}.'.format(
-          build.id, build_id))
-  assert build.number, 'No build_number for chromium build {}'.format(build_id)
+  if not build:
+    logging.error('Failed to download build for %r.', build_id)
+    return
+
+  if build_id != build.id:
+    logging.error('Build id %d is different from the requested id %r.',
+                  build.id, build_id)
+    return
+
+  if build.number is None:
+    logging.error('No build_number for chromium build %r.', build_id)
+    return
 
   # Converts the Struct to standard dict, to use .get, .iteritems etc.
   properties = json_format.MessageToDict(build.output.properties)
