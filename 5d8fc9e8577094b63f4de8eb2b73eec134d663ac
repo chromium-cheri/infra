@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80bbc5ef_5d2dad15",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/gen.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-29T23:47:58Z",
+      "side": 1,
+      "message": "Needs a better name.",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59dea474_b4d68083",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-29T23:47:58Z",
+      "side": 1,
+      "message": "Put redirects at end.\n\n2\u003e\u00261 instead\n\nwhich isn\u0027t portable https://stackoverflow.com/a/677212\n\nUse an if statement",
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b173ff71_31f2a777",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-29T23:47:58Z",
+      "side": 1,
+      "message": "You can output to stdout and pipe to sed rather than make a tempfile",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 52
+      },
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "896bce1f_f9ca9cf5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-29T23:47:58Z",
+      "side": 1,
+      "message": "Do you need the pwd?",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394f2ffd_b49afdef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-10-29T23:47:58Z",
+      "side": 1,
+      "message": "awk is overkill for this, just use sed?",
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
