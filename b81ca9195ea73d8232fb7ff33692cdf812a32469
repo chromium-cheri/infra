@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c302a0ed_ac56534a",
+        "filename": "go/src/infra/tricium/functions/metrics/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-30T23:25:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5a5dee_84d55687",
+      "revId": "b81ca9195ea73d8232fb7ff33692cdf812a32469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02f9aa3b_f53b7ba7",
         "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2019-10-30T23:18:40Z",
       "side": 1,
       "message": "Quick question, are we assuming that any of these are relative paths? What happens if they\u0027re absolute paths?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 72
+      },
+      "revId": "b81ca9195ea73d8232fb7ff33692cdf812a32469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8412de01_bad36643",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-10-30T23:25:19Z",
+      "side": 1,
+      "message": "The patchPath is an absolute path while the enumsPath is a relative path (I need to fix the default value.) I think the inputDir, outputDir, and prevDir should all be absolute paths. Assuming that the analyzer will only be run by the recipe, I think it should be fine(?) to assume that the recipe will provide correct inputs.",
+      "parentUuid": "02f9aa3b_f53b7ba7",
       "range": {
         "startLine": 42,
         "startChar": 0,
