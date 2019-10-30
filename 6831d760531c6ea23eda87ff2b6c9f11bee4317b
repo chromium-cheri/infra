@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "867534a4_b230651d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/download.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T19:23:28Z",
+      "side": 1,
+      "message": "I think in that case it makes sense to make these attributes represented by off \u0026 chunk_size as the off is changing and the chunk_size is customized.",
+      "parentUuid": "81602b79_a5f49598",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85cb77a3_bab8157a",
         "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
         "patchSetId": 5
