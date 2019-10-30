@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ff4a3989_445b9eeb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/mockgen-wrapper",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T03:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4019ea_bec94393",
+      "revId": "37dffd9b8c4af0afd82dc7228b2de376b14de417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80e36e82_ae97f7bc",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/mockgen-wrapper",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "37dffd9b8c4af0afd82dc7228b2de376b14de417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88767a1d_52ec0a89",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/mockgen-wrapper",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T03:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e36e82_ae97f7bc",
+      "revId": "37dffd9b8c4af0afd82dc7228b2de376b14de417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
