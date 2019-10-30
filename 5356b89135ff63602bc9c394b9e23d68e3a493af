@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b80a7e64_2b8312d5",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-30T01:43:30Z",
+      "side": 1,
+      "message": "Ah, I found that my changes were mixed with 2to3-2.7 and python-modernize.\nI compared bootstrap/*.py with a clean copy of modernized-bootstrap and then updated this CL.\n\nPlease take a look again.",
+      "parentUuid": "e11f413f_ff7144fd",
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3d7fc05_e0ec7c9b",
         "filename": "bootstrap/bootstrap.py",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a2e2e50b_3a520912",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-30T01:43:30Z",
+      "side": 1,
+      "message": "It depends on the python version.\nIt\u0027s mainly because binascii.b2a_hex() returns str() in python-2, whereas it returns byte().\nWithout decode(), OBJECT_URL.format() results in the URL string generated with b\u00271234\u0027 hash.\n\nI hope the below snippet explains the differences clearly.\n---------------------------------------------------------\n# In python-2.7\n\u003e\u003e\u003e import binascii, base64\n\u003e\u003e\u003e h \u003d binascii.b2a_hex(base64.b64decode(\"1231\"))\n\u003e\u003e\u003e \n\u003e\u003e\u003e h\n\u0027d76df5\u0027\n\u003e\u003e\u003e type(h)\n\u003ctype \u0027str\u0027\u003e\n\u003e\u003e\u003e h.decode()\nu\u0027d76df5\u0027\n\u003e\u003e\u003e type(h.decode())\n\u003ctype \u0027unicode\u0027\u003e\n\u003e\u003e\u003e \n\u003e\u003e\u003e \"http://url?hash\u003d%s\" % h\n\u0027http://url?hash\u003dd76df5\u0027\n\u003e\u003e\u003e \"http://url?hash\u003d%s\" % h.decode()\nu\u0027http://url?hash\u003dd76df5\u0027\n\u003e\u003e\u003e \n\n---------------------------------------------------------\n# In python-3.7\n\u003e\u003e import binascii, base64\n\u003e\u003e h \u003d binascii.b2a_hex(base64.b64decode(\"1231\"))\n\u003e\u003e\n\u003e\u003e h\nb\u0027d76df5\u0027\n\u003e\u003e type(h)\n\u003cclass \u0027bytes\u0027\u003e\n\u003e\u003e\n\u003e\u003e h.decode()\n\u0027d76df5\u0027\n\u003e\u003e type(h.decode())\n\u003cclass \u0027str\u0027\u003e\n\u003e\u003e \n\u003e\u003e\n\u003e\u003e \"http://url?hash\u003d%s\" % h\n\"http://url?hash\u003db\u0027d76df5\u0027\"\n\u003e\u003e \"http://url?hash\u003d%s\" % h.decode()\n\u0027http://url?hash\u003dd76df5\u0027",
+      "parentUuid": "f3d7fc05_e0ec7c9b",
+      "range": {
+        "startLine": 82,
+        "startChar": 69,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4310502e_a0ae726d",
         "filename": "bootstrap/ingest_pypi_wheels.py",
         "patchSetId": 6
@@ -56,6 +98,24 @@
       "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04bab217_a6ae754e",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-30T01:43:30Z",
+      "side": 1,
+      "message": "Fixed by re-syncing with a clean copy of modernized-bootstrap",
+      "parentUuid": "4310502e_a0ae726d",
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3d88451b_587ee97e",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-30T01:43:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd3ddff6_886b9d16",
+      "range": {
+        "startLine": 16,
+        "startChar": 46,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fdfe374_1b05dc56",
         "filename": "bootstrap/util.py",
         "patchSetId": 6
@@ -96,6 +180,24 @@
       "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06c95614_39d8873c",
+        "filename": "bootstrap/util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-30T01:43:30Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "0fdfe374_1b05dc56",
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +221,30 @@
       "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e58842ce_ede56ff9",
+        "filename": "bootstrap/util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-30T01:43:30Z",
+      "side": 1,
+      "message": "Oops.. :D",
+      "parentUuid": "8671e386_7773f28b",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "5356b89135ff63602bc9c394b9e23d68e3a493af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
