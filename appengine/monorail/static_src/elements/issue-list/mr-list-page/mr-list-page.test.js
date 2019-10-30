@@ -13,6 +13,7 @@ describe('mr-list-page', () => {
     element = document.createElement('mr-list-page');
     document.body.appendChild(element);
     sinon.stub(prpcClient, 'call');
+    sinon.stub(element, '_skipToOnlyIssue');
   });
 
   afterEach(() => {
@@ -75,6 +76,16 @@ describe('mr-list-page', () => {
     assert.isNull(noIssues);
     assert.isNotNull(issueList);
     assert.isTrue(snackbar.hidden);
+  });
+
+  it('skips forward to details if only one result', async () => {
+    sinon.stub(element, 'refresh');
+    element.fetchingIssueList = false;
+    element.totalIssues = 1;
+
+    await element.updateComplete;
+
+    sinon.assert.called(element._skipToOnlyIssue);
   });
 
   it('shows no issues when no search results', async () => {

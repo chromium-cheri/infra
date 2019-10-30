@@ -10,6 +10,7 @@ import * as issue from 'reducers/issue.js';
 import * as user from 'reducers/user.js';
 import * as sitewide from 'reducers/sitewide.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import {issueRefToUrl} from 'shared/converters.js';
 import {parseColSpec} from 'shared/issue-fields.js';
 import {urlWithNewParams, userIsMember} from 'shared/helpers.js';
 import 'elements/chops/chops-snackbar/chops-snackbar.js';
@@ -367,6 +368,11 @@ export class MrListPage extends connectStore(LitElement) {
     if (changedProperties.has('userDisplayName')) {
       store.dispatch(issue.fetchStarredIssues());
     }
+
+    // Forward to only details page if list of one
+    if (!this.fetchingIssueList && this.totalIssues === 1) {
+      this._skipToOnlyIssue(this.issues[0]);
+    }
   }
 
   refresh() {
@@ -396,6 +402,15 @@ export class MrListPage extends connectStore(LitElement) {
     this.currentQuery = sitewide.currentQuery(state);
     this.currentCan = sitewide.currentCan(state);
     this.columns = sitewide.currentColumns(state);
+  }
+
+  /**
+   * Navigates to the detail page for a given issue
+   * @param  {Issue} issue
+   */
+  _skipToOnlyIssue(issue) {
+    const link = issueRefToUrl(issue, this.queryParams);
+    this.page(link);
   }
 
   get starringEnabled() {
