@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98a61bef_c02a8c78",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T19:01:46Z",
+      "side": 1,
+      "message": "abstraction here is for uniform setting of logging for all sub-commands.",
+      "parentUuid": "23f9df7c_4b643372",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05523ebe_7e23eb8a",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf17bc7_bdf20d4f",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T19:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05523ebe_7e23eb8a",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "73375c7e_5784197c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T19:01:46Z",
+      "side": 1,
+      "message": "replace it with \"omahaBytes\", although I don\u0027t feel it\u0027s more meaningful...",
+      "parentUuid": "0c4fe49f_c2a4e458",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "234865fc_d9c5827d",
         "filename": "go/src/infra/cmd/stable_version2/internal/gs/download.go",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2019-10-30T17:54:28Z",
       "side": 1,
       "message": "Please define `offset` and `chunk_size` constants at the top of this file and use those instead.",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2d65ad6_6d1b23ea",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/download.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T19:01:46Z",
+      "side": 1,
+      "message": "I think \"offset \u003d 0\u0027, and especially \"chunk_size\u003d-1\" is not that meaningful for reading? user can check NewReader() to see clearly what does it mean.",
+      "parentUuid": "234865fc_d9c5827d",
       "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f753b133_4b0de8a5",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T19:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85cb77a3_bab8157a",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48ff8412_73b0d825",
         "filename": "go/src/infra/cmd/stable_version2/internal/utils/utils.go",
         "patchSetId": 5
@@ -101,6 +191,24 @@
       "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "510ee452_86ed0535",
+        "filename": "go/src/infra/cmd/stable_version2/internal/utils/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T19:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ff8412_73b0d825",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
