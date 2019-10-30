@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23f9df7c_4b643372",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:54:28Z",
+      "side": 1,
+      "message": "I think we should use `ctx \u003d logging.SetLevel(ctx, logging.Debug)` at the call site instead.",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05523ebe_7e23eb8a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:54:28Z",
+      "side": 1,
+      "message": "can we log an error if `os.RemoveAll` fails for some reason.",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c4fe49f_c2a4e458",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:54:28Z",
+      "side": 1,
+      "message": "please use a more informative name than bt",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "234865fc_d9c5827d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/download.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:54:28Z",
+      "side": 1,
+      "message": "Please define `offset` and `chunk_size` constants at the top of this file and use those instead.",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85cb77a3_bab8157a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:54:28Z",
+      "side": 1,
+      "message": "this for loop body is too complicated. please extract it into a function.",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ff8412_73b0d825",
+        "filename": "go/src/infra/cmd/stable_version2/internal/utils/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:54:28Z",
+      "side": 1,
+      "message": "lowercase",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
