@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ceeb1e0_1c29dd3b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "one ID is mapping to 3 stable versions is not actually working.\n\nIn stable version config file:\n\nbuildtarget \u003d\u003e cros\nbuildtarget+model \u003d\u003e firmware\nbuildtarget+model \u003d\u003e faft\n\nas you don\u0027t have buildtarget to model mapping, you cannot convert all configs in stable version config file to one Entity.\n\nMake it to crosStableVersionsEntity, firmwareStableVersionsEntity, faftStableVersionsEntity is better.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08bad307_fd49da61",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "model is empty for cros stable version.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53298308_9bead0e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "what\u0027s this for? I don\u0027t see any caller for it.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08035721_48322a01",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "why we need to check the existence of the entity?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80fa3a5_99b4e039",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "put buildtarget before.",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efc8db1_a4a97505",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "I don;\u0027t get why we need to check and distinguish the error before saving sth.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 1
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684a8cde_5f98676d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "move private function behind.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ca1afc_a7ae02db",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-30T18:26:21Z",
+      "side": 1,
+      "message": "separate testing of update \u0026 get. \n\nUse convey to organize the tests\n\nGet:\n  get existing key\n  get non-existing key\n\nPut:\n  put an empty object\n  put a new object\n  put a existing object",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
