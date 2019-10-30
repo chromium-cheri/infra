@@ -493,6 +493,45 @@ class ScheduleBuildTests(BaseTestCase):
         creation.BuildRequest(schedule_build_request=req)
     )
 
+  @mock.patch('creation.add_async', autospec=True)
+  @mock.patch('service.get_async', autospec=True)
+  def test_schedule_with_template_build_id(self, get_async, add_async):
+    get_async.return_value = future(
+        test_util.build(
+            id=44,
+            builder=dict(project='chromium', bucket='try', builder='linux'),
+        ),
+    )
+    add_async.return_value = future(
+        test_util.build(
+            id=54,
+            builder=dict(project='chromium', bucket='try', builder='linux'),
+        ),
+    )
+    req = rpc_pb2.ScheduleBuildRequest(template_build_id=44,)
+    res = self.call(self.api.ScheduleBuild, req)
+    self.assertEqual(res.id, 54)
+
+    class RequestComparisionWrapper:
+
+      def __init__(self, req):
+        self.req = req
+
+      def __eq__(self, other):
+        return self.req.builder.project == other.builder.project and\
+          self.req.builder.bucket == other.builder.bucket and\
+          self.req.builder.builder == other.builder.builder
+
+    expected_build_req = RequestComparisionWrapper(
+        rpc_pb2.ScheduleBuildRequest(
+            builder=dict(project='chromium', bucket='try', builder='linux')
+        )
+    )
+
+    add_async.assert_called_once_with(
+        creation.BuildRequest(schedule_build_request=expected_build_req)
+    )
+
   def test_forbidden(self):
     user.can_async.return_value = future(False)
     req = rpc_pb2.ScheduleBuildRequest(
@@ -594,10 +633,19 @@ class BatchTests(BaseTestCase):
     )
 
   @mock.patch('creation.add_many_async', autospec=True)
-  def test_schedule_build_requests(self, add_many_async):
+  @mock.patch('service.get_async', autospec=True)
+  def test_schedule_build_requests(self, get_async, add_many_async):
+    linux_builder = dict(project='chromium', bucket='try', builder='linux')
+    win_builder = dict(project='chromium', bucket='try', builder='windows')
+
+    get_async.return_value = future(
+        test_util.build(id=23, builder=linux_builder),
+    )
+
     add_many_async.return_value = future([
         (test_util.build(id=42), None),
         (test_util.build(id=43), None),
+        (test_util.build(id=44), None),
         (None, errors.InvalidInputError('bad')),
         (None, Exception('unexpected')),
         (None, auth.AuthorizationError('bad')),
@@ -607,8 +655,6 @@ class BatchTests(BaseTestCase):
         lambda bucket_id, _: future('forbidden' not in bucket_id)
     )
 
-    linux_builder = dict(project='chromium', bucket='try', builder='linux')
-    win_builder = dict(project='chromium', bucket='try', builder='windows')
     req = rpc_pb2.BatchRequest(
         requests=[
             dict(schedule_build=dict(builder=linux_builder)),
@@ -617,6 +663,7 @@ class BatchTests(BaseTestCase):
                     builder=linux_builder, fields=dict(paths=['tags'])
                 )
             ),
+            dict(schedule_build=dict(template_build_id=23),),
             dict(
                 schedule_build=dict(
                     builder=linux_builder, fields=dict(paths=['wrong-field'])
@@ -645,6 +692,7 @@ class BatchTests(BaseTestCase):
         codes, [
             prpc.StatusCode.OK.value,
             prpc.StatusCode.OK.value,
+            prpc.StatusCode.OK.value,
             prpc.StatusCode.INVALID_ARGUMENT.value,
             prpc.StatusCode.INVALID_ARGUMENT.value,
             prpc.StatusCode.INTERNAL.value,
@@ -656,6 +704,7 @@ class BatchTests(BaseTestCase):
     self.assertEqual(res.responses[0].schedule_build.id, 42)
     self.assertFalse(len(res.responses[0].schedule_build.tags))
     self.assertTrue(len(res.responses[1].schedule_build.tags))
+    self.assertEqual(res.responses[2].schedule_build.id, 44)
 
 
 class BuildPredicateToSearchQueryTests(BaseTestCase):
