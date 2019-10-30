@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58529295_f71c7f9c",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-10-30T06:22:48Z",
+      "side": 1,
+      "message": "Currently, some properties are copied from the build, some are copied from the request (not stored in the original build afaik), the others are ignored (got unicode encoding error when trying to copy some properties over).\nAnyway, it\u0027s pretty arbitrary.\nPlease let me know what\u0027s the desired behavior and I\u0027ll update accordingly.",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
