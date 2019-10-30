@@ -10,10 +10,9 @@ import (
 	"fmt"
 	"strings"
 
-	"go.chromium.org/chromiumos/infra/proto/go/chromiumos"
-	"go.chromium.org/chromiumos/infra/proto/go/device"
 	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/luci/common/logging"
+	"infra/cmd/stable_version2/internal/utils"
 	svlib "infra/libs/cros/stableversion"
 	svdata "infra/libs/cros/stableversion/proto"
 )
@@ -45,7 +44,7 @@ func (gsc *Client) ParseOmahaStatus(ctx context.Context, data []byte) ([]*sv.Sta
 		}
 	}
 	for k, v := range m {
-		res = append(res, makeCrOSSV(k, v))
+		res = append(res, utils.MakeCrOSSV(k, v))
 	}
 	return res, nil
 }
@@ -60,24 +59,6 @@ func parseEntry(od *svdata.OmahaData) (string, string) {
 	return b, v
 }
 
-func makeCrOSSV(b, v string) *sv.StableCrosVersion {
-	return &sv.StableCrosVersion{
-		Key:     makeStableVersionKey(b, ""),
-		Version: v,
-	}
-}
-
 func correctBuildTarget(b string) string {
 	return strings.Replace(b, "-", "_", -1)
-}
-
-func makeStableVersionKey(buildTarget, model string) *sv.StableVersionKey {
-	return &sv.StableVersionKey{
-		ModelId: &device.ModelId{
-			Value: model,
-		},
-		BuildTarget: &chromiumos.BuildTarget{
-			Name: buildTarget,
-		},
-	}
 }
