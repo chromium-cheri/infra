@@ -177,7 +177,7 @@ class GitApi(util.ModuleShim):
 
     tag = self.m.properties.get('git_release_tag')
     if not tag:
-      tag = self.get_latest_release_tag(REPO_URL, 'v')
+      tag = self.m.git('describe', 'origin/master').stdout
     version = tag.lstrip('v') + PACKAGE_VERSION_SUFFIX
     self.ensure_package(
         workdir,
