@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "731bbdd3_3fa1ecc0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T00:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59dea474_b4d68083",
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b173ff71_31f2a777",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
         "patchSetId": 5
@@ -88,6 +106,54 @@
     },
     {
       "key": {
+        "uuid": "4fe45ec6_38e19998",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T00:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b173ff71_31f2a777",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 52
+      },
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7329d5e7_a2bb1a4f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T00:24:36Z",
+      "side": 1,
+      "message": "yes. That\u0027s the bug I\u0027m working around.\n\n~/ws/chrome_infra/infra/go/src/infra/appengine/crosskylabadmin/app/clients/mock                                                                        \n$ mockgen -source /../swarming.go\n2019/10/29 17:06:14 Loading input failed: loading package failed\n1",
+      "parentUuid": "896bce1f_f9ca9cf5",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "394f2ffd_b49afdef",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
         "patchSetId": 5
@@ -102,6 +168,24 @@
       "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b157d3_0d416f03",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/mock/runner",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T00:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "394f2ffd_b49afdef",
+      "revId": "5d8fc9e8577094b63f4de8eb2b73eec134d663ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
