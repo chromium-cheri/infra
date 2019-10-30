@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "463a5c86_e2ebcbaf",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:18:14Z",
+      "side": 1,
+      "message": "please check if `csv` is nil and log that specifically. I don\u0027t think we should panic inside a logging function.",
+      "revId": "a0ab29746daed0f89250111cec151a28b2408dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdbc633_dc2a06ef",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:18:14Z",
+      "side": 1,
+      "message": "since we\u0027re appending, we can just declare the updated variable rather than creating it with an explicit capacity.",
+      "revId": "a0ab29746daed0f89250111cec151a28b2408dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ab83912_62b7493f",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:18:14Z",
+      "side": 1,
+      "message": "please invert `ok` and switch order of `if` and `else` branch.",
+      "revId": "a0ab29746daed0f89250111cec151a28b2408dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a57880_880df2dc",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T17:18:14Z",
+      "side": 1,
+      "message": "should we log if the new version is older than the current version?",
+      "revId": "a0ab29746daed0f89250111cec151a28b2408dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
