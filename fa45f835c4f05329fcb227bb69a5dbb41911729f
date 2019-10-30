@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c605c74_bbb72c0b",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-10-30T19:01:45Z",
+      "side": 1,
+      "message": "inline all this\n\nand add a test",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 50
+      },
+      "revId": "fa45f835c4f05329fcb227bb69a5dbb41911729f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
