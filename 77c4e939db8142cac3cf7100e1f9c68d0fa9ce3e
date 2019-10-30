@@ -16,6 +16,24 @@
       "revId": "77c4e939db8142cac3cf7100e1f9c68d0fa9ce3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62e2a9f_2ff6ec52",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-30T22:49:10Z",
+      "side": 1,
+      "message": "Thanks, agree this would be cleaner. I moved the call to getBuildBucketProjectFilterFromTree to inside generateSQLQuery.",
+      "parentUuid": "a9dbb640_e1583c85",
+      "revId": "77c4e939db8142cac3cf7100e1f9c68d0fa9ce3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
