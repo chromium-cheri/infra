@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65908afe_5626fc0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-30T16:38:46Z",
+      "side": 1,
+      "message": "Nit:\n\"trim ...\" -\u003e \"[Monorail]Trim ...\"\n\nSee https://chromium.googlesource.com/infra/infra/+log\n\nAll project-specific changes generally have \"[Project]...\"\nso people can easily identify which changes belong to which project.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "e253e4a2a3c2f6d625a2646e84c0fddf77cbd9c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
