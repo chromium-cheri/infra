@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9454cf51_5c7974a3",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-30T19:10:00Z",
+      "side": 1,
+      "message": "Ack. I don\u0027t 100% follow the argument, but that makes sense I guess.",
+      "parentUuid": "98a61bef_c02a8c78",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05523ebe_7e23eb8a",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 5
@@ -139,6 +157,24 @@
       "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81602b79_a5f49598",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/download.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-10-30T19:10:00Z",
+      "side": 1,
+      "message": "Here\u0027s precedent for doing this. I think it reads well.\n\nhttps://cs.corp.google.com/chromium_infra/go/src/infra/appengine/test-results/frontend/zip.go?q\u003dsrc/infra/appengine/test-results/frontend/zip.go\u0026g\u003d0\u0026l\u003d336",
+      "parentUuid": "d2d65ad6_6d1b23ea",
+      "revId": "6831d760531c6ea23eda87ff2b6c9f11bee4317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
