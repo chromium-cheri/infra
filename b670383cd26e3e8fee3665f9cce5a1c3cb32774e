@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bba290a6_edf99d58",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T22:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ceeb1e0_1c29dd3b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08bad307_fd49da61",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "126d9c9c_5bb1c745",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T22:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08bad307_fd49da61",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ee591eec_28111d72",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T22:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53298308_9bead0e2",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08035721_48322a01",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "090ff187_a17d98bf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T22:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08035721_48322a01",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2490f4aa_143f7edf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T22:33:52Z",
+      "side": 1,
+      "message": "done. I did this everywhere.",
+      "parentUuid": "e80fa3a5_99b4e039",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6efc8db1_a4a97505",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb8d911_d9cb9ec0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-10-30T22:33:52Z",
+      "side": 1,
+      "message": "Removed the relevant functionality.\n\nI originally wanted to distinguish these cases in order to enable me to partially update a stableversion record.",
+      "parentUuid": "6efc8db1_a4a97505",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 1
+      },
+      "revId": "b670383cd26e3e8fee3665f9cce5a1c3cb32774e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
