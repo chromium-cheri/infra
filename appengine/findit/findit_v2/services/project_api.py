@@ -257,6 +257,17 @@ class ProjectAPI(object):  # pragma: no cover.
     # pylint: disable=unused-argument
     raise NotImplementedError
 
+  def GetTestDeflakeBuildInputProperties(self, tests, analyzed_build_id):
+    """Gets input properties of a deflake build for test failures.
+
+    Args:
+      tests (dict): Tests FindIt wants to rerun, same format as the input to
+                     GetTestRerunBuildInputProperties
+      analyzed_build_id (int): BuildBucket ID of the analyzed build.
+    """
+    # pylint: disable=unused-argument
+    raise NotImplementedError
+
   def GetFailureKeysToAnalyzeTestFailures(self, failure_entities):
     """Gets failures that'll actually be analyzed in the analysis."""
     return [f.key for f in failure_entities]
