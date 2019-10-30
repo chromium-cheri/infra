@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bdcca4f_91119ab6",
+        "filename": "bootstrap/build_deps.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-30T14:24:54Z",
+      "side": 1,
+      "message": "optional nit: Personally I don\u0027t see the benefit of using this, I just do deps.items() and same for line 197. Then you don\u0027t import six at all, which means less cleanup once we removed python2 support.",
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81c5d103_f1647e28",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-30T14:24:54Z",
+      "side": 1,
+      "message": "The style is to keep one per line.\nI\u0027d prefer for you to use the form of line 18 and group here.\nI don\u0027t see error and parse being used.",
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a5eaf5_657f821e",
+        "filename": "bootstrap/util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-30T14:24:54Z",
+      "side": 1,
+      "message": "Same",
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
