@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19e6cb0_184a706b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/admin.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-10-31T06:20:49Z",
+      "side": 1,
+      "message": "Nit: filter, not filters. I think we only support 1 project filter",
+      "revId": "381530414839e7b3ffa3613c354e55b6624bcb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
