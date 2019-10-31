@@ -3,15 +3,18 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from __future__ import absolute_import
+from __future__ import print_function
 import argparse
 import hashlib
 import json
 import os
 import subprocess
 import sys
-import urllib2
+import six.moves.urllib.request
 
 import util
+from six.moves import input # pylint: disable=redefined-builtin
 
 
 SOURCE_BUCKET = 'gs://chrome-python-wheelhouse/sources'
@@ -31,7 +34,7 @@ PLATFORMS = {
 
 
 def query_pypi(package, version):
-  response = urllib2.urlopen(
+  response = six.moves.urllib.request.urlopen(
       'https://pypi.python.org/pypi/%s/%s/json' % (package, version))
   return json.loads(response.read())
 
@@ -39,8 +42,8 @@ def query_pypi(package, version):
 def download_release(release, dest_dir):
   assert os.sep not in release['filename']
   dest = os.path.join(dest_dir, release['filename'])
-  print 'Downloading %s...' % release['url']
-  blob = urllib2.urlopen(release['url']).read()
+  print('Downloading %s...' % release['url'])
+  blob = six.moves.urllib.request.urlopen(release['url']).read()
   if hashlib.md5(blob).hexdigest() != release['md5_digest']:
     raise ValueError('MD5 digest mismatch')
   with open(dest,'wb') as output:
@@ -49,9 +52,9 @@ def download_release(release, dest_dir):
 
 
 def upload_to_gs(local_path, gs_path):
-  print 'Uploading %s...' % gs_path
+  print('Uploading %s...' % gs_path)
   subprocess.check_call(['gsutil', 'cp', local_path, gs_path])
-  print
+  print()
 
 
 def get_file_sha1(path):
@@ -87,17 +90,17 @@ def main():
   ]
   sources = zips or tars
   if not sources:
-    print 'Could not find a source distribution (*.zip or *.tar.gz)'
+    print('Could not find a source distribution (*.zip or *.tar.gz)')
     return 1
   if len(sources) != 1:
-    print 'More than 1 source distribution, don\'t know what to pick:'
-    print '  \n'.join(sources)
+    print('More than 1 source distribution, don\'t know what to pick:')
+    print('  \n'.join(sources))
     return 1
   source = sources[0]
 
-  print 'Referring to the following source release:'
-  print json.dumps(source, sort_keys=True, indent=2)
-  print
+  print('Referring to the following source release:')
+  print(json.dumps(source, sort_keys=True, indent=2))
+  print()
 
   # Now find wheels for all platforms we care about.
   wheels = []
@@ -107,16 +110,16 @@ def main():
       continue
     fn = r['filename']
     if not fn.endswith('.whl'):
-      print 'Not a wheel: %s' % fn
+      print('Not a wheel: %s' % fn)
       continue
     # See https://www.python.org/dev/peps/pep-0491/#file-name-convention
     chunks = fn[:-len('.whl')].split('-')
     if chunks[0] != pkg or chunks[1] != version:
-      print 'Unexpected filename: %s' % fn
+      print('Unexpected filename: %s' % fn)
       continue
     # See also https://www.python.org/dev/peps/pep-0425/
     py_tag, abi_tag, platform_tag = chunks[-3:]
-    for (known_py, known_abi, known_plat), deps_tag in PLATFORMS.iteritems():
+    for (known_py, known_abi, known_plat), deps_tag in PLATFORMS.items():
       if (py_tag == known_py and
           abi_tag == known_abi and
           known_plat in platform_tag):
@@ -126,27 +129,27 @@ def main():
       continue
     wheels.append(r)
 
-  print 'Going to ingest the following source distribution:'
-  print '  * %s (%d downloads)' % (source['filename'], source['downloads'])
-  print
+  print('Going to ingest the following source distribution:')
+  print('  * %s (%d downloads)' % (source['filename'], source['downloads']))
+  print()
 
   if wheels:
-    print 'Going to ingest the following wheels:'
+    print('Going to ingest the following wheels:')
     for r in wheels:
-      print '  * %s (%d downloads)' % (r['filename'], r['downloads'])
-    print
+      print('  * %s (%d downloads)' % (r['filename'], r['downloads']))
+    print()
 
     if 'any' in only_on:
       only_on = []
-      print 'This will make the package available on all platforms.'
+      print('This will make the package available on all platforms.')
     else:
       only_on = sorted(only_on)
-      print 'This will make the package available on:'
+      print('This will make the package available on:')
       for p in only_on:
-        print '  * %s' % p
-    print
+        print('  * %s' % p)
+    print()
 
-  if raw_input('Continue? [Y] ') not in ('', 'y', 'Y'):
+  if input('Continue? [Y] ') not in ('', 'y', 'Y'):
     return 2
 
   with util.tempdir() as tmp:
@@ -167,8 +170,8 @@ def main():
       wheel = download_release(release, tmp)
       upload_to_gs(wheel, '%s/%s' % (WHEELS_BUCKET, new_name))
 
-  print 'Done!'
-  print
+  print('Done!')
+  print()
 
   entry = {
     'version': version,
@@ -178,16 +181,16 @@ def main():
   if only_on:
     entry['only_on'] = only_on
 
-  print 'deps.pyl entry:'
-  print json.dumps({pkg: entry}, sort_keys=True, indent=2)
+  print('deps.pyl entry:')
+  print(json.dumps({pkg: entry}, sort_keys=True, indent=2))
 
   if not wheels:
-    print
-    print 'This is a source-only release. Once you update deps.pyl you\'ll need'
-    print 'to run the following command to build and upload the cross-platform'
-    print 'wheel made of the source code:'
-    print
-    print './build_deps.py --upload %s' % pkg
+    print()
+    print('This is a source-only release. Once you update deps.pyl ')
+    print('you\'ll need' 'to run the following command to build and upload ')
+    print('the cross-platform wheel made of the source code:')
+    print()
+    print('./build_deps.py --upload %s' % pkg)
 
 
 if __name__ == '__main__':
