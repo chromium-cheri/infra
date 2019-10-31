@@ -163,3 +163,65 @@ func TestParseFaftVersion(t *testing.T) {
 		}
 	})
 }
+
+func TestValidateSVStruct(t *testing.T) {
+	Convey("Testing SVStruct", t, func() {
+		Convey("Good SVStruct should validate", func() {
+			s := &SVStruct{
+				CrOS:     "R1-2.3.4",
+				Faft:     "Google_Rammus.11275.41.0",
+				Firmware: "a-firmware/R1-2.3.4",
+			}
+			So(s.Validate(), ShouldBeNil)
+		})
+		Convey("Bad CrOS Field", func() {
+			s := &SVStruct{
+				CrOS:     "aaaaaaaaaaaaaaa",
+				Faft:     "Google_Rammus.11275.41.0",
+				Firmware: "a-firmware/R1-2.3.4",
+			}
+			So(s.Validate(), ShouldNotBeNil)
+		})
+		Convey("Bad Faft Field", func() {
+			s := &SVStruct{
+				CrOS:     "R1-2.3.4",
+				Faft:     "aaaaaaaaaaaaaa",
+				Firmware: "a-firmware/R1-2.3.4",
+			}
+			So(s.Validate(), ShouldNotBeNil)
+		})
+		Convey("Bad Firmware Field", func() {
+			s := &SVStruct{
+				CrOS:     "R1-2.3.4",
+				Faft:     "Google_Rammus.11275.41.0",
+				Firmware: "aaaaaaaaaaaaaa",
+			}
+			So(s.Validate(), ShouldNotBeNil)
+		})
+		Convey("Every field is bad", func() {
+			s := &SVStruct{
+				CrOS:     "aaaaaaaaaaa",
+				Faft:     "aaaaaaaaaa",
+				Firmware: "aaaaaaaaaaa",
+			}
+			So(s.Validate(), ShouldNotBeNil)
+		})
+	})
+}
+
+func TestMapConversionsSVStruct(t *testing.T) {
+	Convey("Testing Map Conversions", t, func() {
+		s := &SVStruct{
+			CrOS:     "R1-2.3.4",
+			Faft:     "Google_Rammus.11275.41.0",
+			Firmware: "aaaaaaaaaaaaaa",
+		}
+		m := map[string]string{
+			"cros":     "R1-2.3.4",
+			"faft":     "Google_Rammus.11275.41.0",
+			"firmware": "aaaaaaaaaaaaaa",
+		}
+		So(s.ToMap(), ShouldEqual, m)
+		So(SVStructFromMap(m), ShouldEqual, s)
+	})
+}

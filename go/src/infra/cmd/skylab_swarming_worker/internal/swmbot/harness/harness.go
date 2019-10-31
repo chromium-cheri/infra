@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/libs/cros/stableversion"
 	"infra/libs/skylab/inventory"
 
 	"infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo"
@@ -84,7 +85,13 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 	i.BotInfo = i.loadBotInfo(b)
 	d := i.loadDUTInfo(ctx, b)
 	i.DUTName = d.GetCommon().GetHostname()
-	hi := i.makeHostInfo(d)
+	buildTarget := d.GetCommon().GetLabels().GetBoard()
+	model := d.GetCommon().GetLabels().GetModel()
+	s, getStableVersionErr := getStableVersion(ctx, b, buildTarget, model)
+	if getStableVersionErr != nil {
+		return nil, errors.Annotate(getStableVersionErr, "Open").Err()
+	}
+	hi := i.makeHostInfo(d, s)
 	i.addBotInfoToHostInfo(hi, i.BotInfo)
 	i.ResultsDir = i.makeResultsDir(b)
 	i.exposeHostInfo(hi, i.ResultsDir, i.DUTName)
@@ -133,11 +140,11 @@ func (i *Info) loadDUTInfo(ctx context.Context, b *swmbot.Info) *inventory.Devic
 	return s.DUT
 }
 
-func (i *Info) makeHostInfo(d *inventory.DeviceUnderTest) *hostinfo.HostInfo {
+func (i *Info) makeHostInfo(d *inventory.DeviceUnderTest, s *stableversion.SVStruct) *hostinfo.HostInfo {
 	if i.err != nil {
 		return nil
 	}
-	hip := h_hostinfo.FromDUT(d)
+	hip := h_hostinfo.FromDUT(d, s)
 	i.closers = append(i.closers, hip)
 	return hip.HostInfo
 }
@@ -231,4 +238,38 @@ func (u labelUpdater) makeRequest(dutID string, old *inventory.SchedulableLabels
 		OldLabels: ol,
 	}
 	return &req, nil
+}
+
+func getStableVersion(ctx context.Context, botInfo *swmbot.Info, buildTarget string, model string) (*stableversion.SVStruct, error) {
+	if botInfo == nil {
+		return nil, fmt.Errorf("getStableVersion: swmbot cannot be nil")
+	}
+	if buildTarget == "" {
+		return nil, fmt.Errorf("getStableVersion: buildTarget cannot be \"\"")
+	}
+	if model == "" {
+		return nil, fmt.Errorf("getStableVersion: model cannot be \"\"")
+	}
+	ctx, err := swmbot.WithTaskAccount(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "getStableVersion").Err()
+	}
+	client, err := swmbot.InventoryClient(ctx, botInfo)
+	if err != nil {
+		return nil, errors.Annotate(err, "getStableVersion").Err()
+	}
+	req := &fleet.GetStableVersionRequest{
+		BuildTarget: buildTarget,
+		Model:       model,
+	}
+	res, err := client.GetStableVersion(ctx, req)
+	if err != nil {
+		return nil, errors.Annotate(err, "GetStableVersion RPC").Err()
+	}
+	out := &stableversion.SVStruct{
+		CrOS:     res.GetCrosVersion(),
+		Faft:     res.GetFaftVersion(),
+		Firmware: res.GetFirmwareVersion(),
+	}
+	return out, nil
 }

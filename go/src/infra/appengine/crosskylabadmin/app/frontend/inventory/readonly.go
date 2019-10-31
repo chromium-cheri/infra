@@ -280,9 +280,9 @@ func freeDUTInfo(d *inventory.DeviceUnderTest) freeduts.DUT {
 	}
 }
 
-// getStableVersionStruct contains cros, firmware, and faft versions
+// getSVStruct contains cros, firmware, and faft versions
 // it exploits the fact that the empty string "" is not a valid version string
-type getStableVersionStruct struct {
+type getSVStruct struct {
 	cros     string
 	faft     string
 	firmware string
@@ -291,11 +291,11 @@ type getStableVersionStruct struct {
 // getStableVersionImpl returns all the stable versions associated with a given buildTarget and model
 // in the event that any of the underlying API calls fails, getStableVersionImpl returns a multierror
 // and none of the partial result.
-// if getStableVersionStructs is non-nil, then it is correct at some instant in time (up to transactionality concerns)
-func getStableVersionImpl(ctx context.Context, buildTarget string, model string) (*getStableVersionStruct, error) {
+// if getSVStructs is non-nil, then it is correct at some instant in time (up to transactionality concerns)
+func getStableVersionImpl(ctx context.Context, buildTarget string, model string) (*getSVStruct, error) {
 	var err error
 	merr := errors.NewMultiError()
-	out := &getStableVersionStruct{}
+	out := &getSVStruct{}
 	out.cros, err = dssv.GetCrosStableVersion(ctx, buildTarget)
 	if err != nil {
 		if datastore.IsErrNoSuchEntity(err) {

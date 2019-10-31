@@ -21,6 +21,11 @@ func TestMarshalRoundTrip(t *testing.T) {
 			Attributes: map[string]string{
 				"job_repo_url": "http://127.0.0.1",
 			},
+			StableVersions: map[string]string{
+				"cros":     "xxx-cros",
+				"faft":     "xxx-faft",
+				"firmware": "xxx-firmware",
+			},
 		},
 	}
 	for _, hi := range his {
@@ -50,6 +55,11 @@ func TestWriteFormat(t *testing.T) {
 		Attributes: map[string]string{
 			"job_repo_url": "http://127.0.0.1",
 		},
+		StableVersions: map[string]string{
+			"cros":     "xxx-cros",
+			"faft":     "xxx-faft",
+			"firmware": "xxx-firmware",
+		},
 	}
 	got, err := Marshal(&hi)
 	if err != nil {
@@ -64,7 +74,12 @@ func TestWriteFormat(t *testing.T) {
 		"attributes": {
 			"job_repo_url": "http://127.0.0.1"
 		},
-		"serializer_version": 1
+        "stable_versions": {
+            "cros": "xxx-cros",
+            "faft": "xxx-faft",
+            "firmware": "xxx-firmware"
+        },
+		"serializer_version": 2
 	}`
 	gotNoSpace := strings.Join(strings.Fields(string(got)), "")
 	blobNoSpace := strings.Join(strings.Fields(blob), "")
