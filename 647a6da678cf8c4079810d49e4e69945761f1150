@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "814dba09_db7e782f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-31T02:00:24Z",
+      "side": 1,
+      "message": "Yes, this cl will allow us to define the BB project in the admin page instead of hardcoding it in the SoM code base. So if we want to monitor a different project we don\u0027t have to check in a new cl.",
+      "parentUuid": "70ee8d5e_080d6d14",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "647a6da678cf8c4079810d49e4e69945761f1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bd4b627_c5cdfe45",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "388a4d75_163e1c5c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-31T02:00:24Z",
+      "side": 1,
+      "message": "Good point, I changed this back to \"chromeos\".",
+      "parentUuid": "2bd4b627_c5cdfe45",
+      "range": {
+        "startLine": 113,
+        "startChar": 11,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "647a6da678cf8c4079810d49e4e69945761f1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff327ee9_85c77c98",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/admin.go",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "647a6da678cf8c4079810d49e4e69945761f1150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81176ba1_de03cfac",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/admin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-31T02:00:24Z",
+      "side": 1,
+      "message": "Yes, I want this to support comma delimited inputs to filter multiple projects. However, that would require us to change the sql query a bit more.\n1. SQL needs to change from \"Project \u003d %q\" to \"Project IN (%q)\".\n2. We have to change the string formatter from %q to %s, since we need to convert\ninput: \"a, b, c\"\noutput: \"a\", \"b\", \"c\" (using %q will add a double quote like: \"\"a\", \"b\", \"c\"\").\n\nI think this will be a more disruptive change in addition to introducing this new field, and currently no tree filters on multiple projects. I can do it in separate cl.",
+      "parentUuid": "ff327ee9_85c77c98",
+      "range": {
+        "startLine": 86,
+        "startChar": 52,
+        "endLine": 86,
+        "endChar": 102
+      },
+      "revId": "647a6da678cf8c4079810d49e4e69945761f1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
