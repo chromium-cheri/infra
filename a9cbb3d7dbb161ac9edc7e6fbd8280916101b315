@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e02556f_dcd0524f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-31T02:06:29Z",
+      "side": 1,
+      "message": "Nit: Buildbucket is one word",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 38
+      },
+      "revId": "a9cbb3d7dbb161ac9edc7e6fbd8280916101b315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4701889b_a2b91966",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-31T02:06:29Z",
+      "side": 1,
+      "message": "Nit: Suggested help rewording:\n\n\"Buildbucket project name to use for this tree. If blank, the name of the tree will be used.\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 50
+      },
+      "revId": "a9cbb3d7dbb161ac9edc7e6fbd8280916101b315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
