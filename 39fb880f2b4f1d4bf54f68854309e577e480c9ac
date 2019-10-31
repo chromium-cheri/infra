@@ -231,6 +231,29 @@
     },
     {
       "key": {
+        "uuid": "460f1bb3_32c68448",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-31T05:38:53Z",
+      "side": 1,
+      "message": "nit: RequestComparisonWrapper",
+      "range": {
+        "startLine": 515,
+        "startChar": 10,
+        "endLine": 515,
+        "endChar": 35
+      },
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a89aeb0_07b116fc",
         "filename": "appengine/cr-buildbucket/test/api_test.py",
         "patchSetId": 1
