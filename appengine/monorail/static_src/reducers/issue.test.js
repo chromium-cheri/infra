@@ -744,6 +744,25 @@ describe('issue', () => {
       sinon.assert.calledWith(dispatch, {type: 'FETCH_ISSUE_LIST_SUCCESS'});
     });
 
+    it.only('has sane default for empty response', async () => {
+      // Server should not be responding with an empty object, but we don't
+      // know how to make it return the correct default as specified by
+      // https://developers.google.com/protocol-buffers/docs/proto3#default
+      prpcCall.onFirstCall().returns({});
+
+      const dispatch = sinon.stub();
+      const action = issue.fetchIssueList({}, 'chromium', {maxItems: 1}, 1);
+      await action(dispatch);
+
+      sinon.assert.calledWith(dispatch, {
+        type: 'FETCH_ISSUE_LIST_UPDATE',
+        issues: [],
+        progress: 1,
+        totalResults: 0,
+      });
+      sinon.assert.calledWith(dispatch, {type: 'FETCH_ISSUE_LIST_SUCCESS'});
+    });
+
     describe('federated references', () => {
       beforeEach(() => {
         // Preload signinImpl with a fake for testing.

@@ -863,7 +863,14 @@ export const fetchIssueList =
             sortSpec: params.sort,
           });
 
-      updateData = (resp || {});
+      // ListIssuesResponse *should* but is not returning the default values
+      // https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/api/api_proto/issues.proto;l=81
+      // https://developers.google.com/protocol-buffers/docs/proto3#default
+      // "For numeric types, the default value is zero."
+      // "The default value for repeated fields is empty"
+      // So instead, we have to explicitly define it.
+      const DEFAULT_RESPONSE = {totalResults: 0, issues: []};
+      updateData = Object.entries(resp).length === 0 ? DEFAULT_RESPONSE : resp;
       issuesByRequest[0] = updateData.issues;
       issueLimit = updateData.totalResults;
 
