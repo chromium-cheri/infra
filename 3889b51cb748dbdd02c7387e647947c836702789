@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e467880b_a3d966c3",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-31T20:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64411d5e_cc606cdf",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5909db1f_3bbe557d",
         "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "3889b51cb748dbdd02c7387e647947c836702789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f742b751_ca6f8aad",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-31T20:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5909db1f_3bbe557d",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f2ea1358_b33c5f64",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-31T20:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92314ee0_2b3426ca",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd1c36f3_1f981d75",
         "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-10-31T17:38:39Z",
       "side": 1,
       "message": "I noticed this has not existed in the details page for awhile.\nSorry, I thought this was known by Tiffany and you.\nI think it disappeared around the time some element were being re-written\nand it was never re-implemented.\n\nI reopened https://bugs.chromium.org/p/monorail/issues/detail?id\u003d5163\n\nLMK if I\u0027m missing anything.",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 9
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28717a27_e1d2c620",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-31T20:46:31Z",
+      "side": 1,
+      "message": "It is there.  Maybe the icon doesn\u0027t look enough like a link.  I added a more precise location.",
+      "parentUuid": "dd1c36f3_1f981d75",
       "range": {
         "startLine": 165,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3ecbbb95_480239bb",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-31T20:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e77a0bc_0537a0fb",
+      "range": {
+        "startLine": 280,
+        "startChar": 43,
+        "endLine": 280,
+        "endChar": 45
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee37eb2f_6494b967",
         "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2019-10-31T17:38:39Z",
       "side": 1,
       "message": "Shouldn\u0027t this section be followed immediately by the last section \"When the CL passes\"?\nOr they should be the same section \n\nand the middle \"After you upload\" section should be presented as an alternative for people who don\u0027t have bugdroid set up?",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 13
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1be2a31_188eab14",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-10-31T20:46:31Z",
+      "side": 1,
+      "message": "I was thinking of the \"paste the URL\" paragraph as a middle step to produce comments like the ones where I set status to Started and write \"CL sent\" with the link.  E.g.,\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d4992#c2",
+      "parentUuid": "ee37eb2f_6494b967",
       "range": {
         "startLine": 304,
         "startChar": 0,
