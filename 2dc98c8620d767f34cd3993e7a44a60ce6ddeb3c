@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6816444b_b62f4e07",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-31T19:49:51Z",
+      "side": 1,
+      "message": "We should be getting node and npm with \u0027gclient runhooks\u0027\n\nso everyone is using the same version.\n\nDid this not work for people?",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "2dc98c8620d767f34cd3993e7a44a60ce6ddeb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
