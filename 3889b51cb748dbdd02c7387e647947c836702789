@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "5dd8d071_5324442f",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-31T20:51:08Z",
+      "side": 1,
+      "message": "oh whoops, it switched places. Sorry",
+      "parentUuid": "28717a27_e1d2c620",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 9
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e77a0bc_0537a0fb",
         "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
         "patchSetId": 3
@@ -281,6 +305,30 @@
       "revId": "3889b51cb748dbdd02c7387e647947c836702789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e73c5868_f3ad5050",
+        "filename": "appengine/monorail/doc/userguide/working-with-issues.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-10-31T20:51:08Z",
+      "side": 1,
+      "message": "Ohh got it.",
+      "parentUuid": "e1be2a31_188eab14",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 13
+      },
+      "revId": "3889b51cb748dbdd02c7387e647947c836702789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
