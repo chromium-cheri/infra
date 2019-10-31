@@ -16,6 +16,24 @@
       "revId": "381530414839e7b3ffa3613c354e55b6624bcb73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463ce763_dbef72be",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/admin.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-10-31T17:08:33Z",
+      "side": 1,
+      "message": "Yeah, we only support one filter. Thanks for catching this.",
+      "parentUuid": "c19e6cb0_184a706b",
+      "revId": "381530414839e7b3ffa3613c354e55b6624bcb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
