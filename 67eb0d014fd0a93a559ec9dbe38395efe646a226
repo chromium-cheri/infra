@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b44fdc1_a1184137",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "move this later than BulkReadCommand",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d7722dd_d6b595cc",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "let\u0027s make this align to every other subcommand, move all logics to innerRun and capture error correspondingly.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 93
+      },
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b43ea4a_22b8d169",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "use the common logging ctx?\n\nThen for following fmt.Printf, use logging.Debugf instead.",
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4578144e_2cd0f7ad",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "it\u0027s better to pass in a httpClient instead of flags. See CL:1889469.",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4721fb00_4d759a69",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_read.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "I think a little bit of this prod thing. My personal preference is it\u0027s better to just put the constants in common.go for two reasons:\n\n1. no dev actually, which makes prod meaningless.\n\n2. the whole point for Prod is to save some constants which has no relationship with prod/dev.",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f75b352_25e05234",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_write.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "move it behind BulkWriteCommand",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e47e492_bd23771b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/bulk_write.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "similar comments as bulkRead.",
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482e3c8d_004ebe6f",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cmd.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "this piece of code is not for bulk-read or bulk-write. Move it to whatever CL that should include it.",
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d2d990_e568238f",
+        "filename": "go/src/infra/libs/cros/stableversion/environment/environment.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "move constants to common.go, remove other codes as no caller for it.",
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fbf3a65_d32b3b17",
+        "filename": "go/src/infra/libs/cros/stableversion/fakes/fakes.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-10-31T04:16:04Z",
+      "side": 1,
+      "message": "import order.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "67eb0d014fd0a93a559ec9dbe38395efe646a226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
