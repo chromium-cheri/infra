@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3a67609_ee976900",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-31T04:18:50Z",
+      "side": 1,
+      "message": "I won\u0027t block this CL, but I\u0027m not sure I like this approach overall of unit testing these private functions. We\u0027re coupling the test too closely to the implementation IMO.\n\nI think instead we should be verifying the actual queries that we send to Monorail.",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "44a132e0047efe72e4aa840a55b0aed1f52bbdc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
