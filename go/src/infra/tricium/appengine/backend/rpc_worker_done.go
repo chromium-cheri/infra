@@ -6,7 +6,6 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"strconv"
 
 	"github.com/golang/protobuf/jsonpb"
@@ -489,11 +488,11 @@ func collectComments(c context.Context, isolator common.IsolateAPI, isolateServe
 			return comments, errors.Annotate(err, "failed to fetch isolated worker result").Err()
 		}
 		logging.Infof(c, "Fetched isolated result (%q, %q): %q", isolatedNamespace, isolatedOutputHash, resultsStr)
-		if err := jsonpb.UnmarshalString(resultsStr, &results); err != nil {
+		if err := jsonpb.UnmarshalString(iresultsStr, &results); err != nil {
 			return comments, errors.Annotate(err, "failed to unmarshal results data").Err()
 		}
 	} else {
-		if err := json.Unmarshal([]byte(buildbucketOutput), &results); err != nil {
+		if err := jsonpb.UnmarshalString(buildbucketOutput, &results); err != nil {
 			return comments, errors.Annotate(err, "failed to unmarshal results data").Err()
 		}
 	}
