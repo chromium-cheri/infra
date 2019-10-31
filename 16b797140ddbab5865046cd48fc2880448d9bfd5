@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "44809c34_def21ca6",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-10-31T12:42:44Z",
+      "side": 1,
+      "message": "I\u0027d prefer to move most of pylint style check to be done on the server; the ones we enforce in a recipe, the ones optional in tricium. That\u0027s work though.",
+      "parentUuid": "f197a913_ad57a5ea",
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7a5eaf5_657f821e",
         "filename": "bootstrap/util.py",
         "patchSetId": 7
