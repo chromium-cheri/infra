@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "435d8c41_abb88d9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "nit: just 1 empty line after title.",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b33064e0_1dbac9ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "nit: customary to wrap by 72 chars (dunno where that number is from, something with early Git I guess)",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d871fbc6_bfa9e6c4",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "nit: style around this file inlines + starts from capital letter.",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 4
+      },
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad5cfb14_c353a464",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "Prefer fewer indents. Here, flip condition:\n\nif not ...:\n  raise ndb.Return(req)\nbuild \u003d yield ...\n...",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58529295_f71c7f9c",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 1
@@ -13,6 +87,190 @@
       "writtenOn": "2019-10-30T06:22:48Z",
       "side": 1,
       "message": "Currently, some properties are copied from the build, some are copied from the request (not stored in the original build afaik), the others are ignored (got unicode encoding error when trying to copy some properties over).\nAnyway, it\u0027s pretty arbitrary.\nPlease let me know what\u0027s the desired behavior and I\u0027ll update accordingly.",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e259d460_b22a9e50",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "according to doc here\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/buildbucket/proto/rpc.proto?type\u003dcs\u0026q\u003dbuildbucket+scheduleBuildRequest\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d210\n\nbuild.* should merely provide defaults. \nSo, this code must update `req` with fields from `build` w/o overwriting.\nSo, no need to return anything from this laptop.\n\nthe list of fields you are reading from build currently is ok % request_id.\n\nCan you elaborate on \n\u003e the others are ignored (got unicode encoding error when trying to copy some properties over).\n?",
+      "parentUuid": "58529295_f71c7f9c",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c65ec4_e4704bee",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 229,
+        "startChar": 7,
+        "endLine": 229,
+        "endChar": 34
+      },
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d4b380_1ee7298e",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "Good question. I am not very familiar with ndb myself.\n\nNodir, do you have time to advise?",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1aee618_3496e7c8",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "minor: can also be just [...]",
+      "range": {
+        "startLine": 516,
+        "startChar": 16,
+        "endLine": 516,
+        "endChar": 21
+      },
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d685e639_23895416",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "please add 1 more test where ScheduleBuildRequest has (request_id, template_build_id, and a few other values) specified \u003d\u003e verify these values aren\u0027t overwritten from existing build",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563f48a8_e79997d8",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 511,
+        "startChar": 59,
+        "endLine": 511,
+        "endChar": 60
+      },
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7456b856_5ac65ab3",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "smart :)",
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a89aeb0_07b116fc",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "nit: our style is to use () instead of \\. It also works better with auto-formatter.\n\n(very\nlong\nline)\n\ninstead of \n\nvery\\\nlong\\\nline",
+      "range": {
+        "startLine": 521,
+        "startChar": 68,
+        "endLine": 521,
+        "endChar": 69
+      },
+      "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2228570e_19dc68d3",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-10-31T05:35:09Z",
+      "side": 1,
+      "message": "you can also do this instead (not tested, but I think it should work)\n\n  add_sync.assert_called_once_with(mock.ANY)\n  actual \u003d add_sync.mock_calls[0].args[0]\n  self.assertEqual(actual.builder, Builder(project\u003d..., ...))",
+      "range": {
+        "startLine": 532,
+        "startChar": 7,
+        "endLine": 532,
+        "endChar": 72
+      },
       "revId": "39fb880f2b4f1d4bf54f68854309e577e480c9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
