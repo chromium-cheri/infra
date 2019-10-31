@@ -21,6 +21,12 @@ const programName = "stable_version2"
 const omahaStatusFile = "omaha_status.json"
 const omahaGsPath = "gs://chromeos-build-release-console/omaha_status.json"
 
+const gerritHost = "chrome-internal-review.googlesource.com"
+const gitilesHost = "chrome-internal.googlesource.com"
+const project = "chromeos/infra/config"
+const branch = "master"
+const filePath = "lab_platform/stable_version_data/stable_versions.cfg"
+
 var (
 	unmarshaller = jsonpb.Unmarshaler{AllowUnknownFields: true}
 	marshaller   = jsonpb.Marshaler{}
