@@ -275,9 +275,6 @@ func freeDUTInfo(d *inventory.DeviceUnderTest) freeduts.DUT {
 }
 
 // getStableVersionImpl returns all the stable versions associated with a given buildTarget and model
-// in the event that any of the underlying API calls fails, getStableVersionImpl returns a multierror
-// and none of the partial result.
-// if getStableVersionStructs is non-nil, then it is correct at some instant in time (up to transactionality concerns)
 func getStableVersionImpl(ctx context.Context, buildTarget string, model string) (*fleet.GetStableVersionResponse, error) {
 	var err error
 	merr := errors.NewMultiError()

@@ -6,6 +6,7 @@ package hostinfo
 
 import (
 	"infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo"
+	"infra/libs/cros/stableversion"
 	"infra/libs/skylab/inventory"
 )
 
@@ -34,9 +35,11 @@ func (p *Proxy) Close() error {
 // FromDUT returns a DUT's hostinfo derived from its inventory info.
 // The Close method must be called to update the inventory info with
 // any changes.
-func FromDUT(d *inventory.DeviceUnderTest) *Proxy {
+func FromDUT(d *inventory.DeviceUnderTest, s *stableversion.SVStruct) *Proxy {
+	hi := hostinfo.ConvertDut(d)
+	hi.StableVersions = s.ToMap()
 	return &Proxy{
-		HostInfo: hostinfo.ConvertDut(d),
+		HostInfo: hi,
 		dut:      d,
 	}
 }
