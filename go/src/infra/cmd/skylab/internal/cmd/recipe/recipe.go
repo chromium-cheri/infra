@@ -18,6 +18,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
+const pubsubStatusTopic = "projects/chromeos-swarming/topics/task-status-updates"
+
 // NewTestPlanForSuites returns a test plan consisting of the given named suites.
 func NewTestPlanForSuites(suiteNames ...string) *test_platform.Request_TestPlan {
 	p := test_platform.Request_TestPlan{}
@@ -68,7 +70,7 @@ type Args struct {
 	Tags                       []string
 	ProvisionLabels            []string
 	LegacySuite                string
-	PubsubTopic                string
+	PubsubIdentifier           string
 }
 
 // TestPlatformRequest constructs a cros_test_platform.Request from Args.
@@ -139,9 +141,10 @@ func (a *Args) TestPlatformRequest() (*test_platform.Request, error) {
 		}
 	}
 
-	if a.PubsubTopic != "" {
+	if a.PubsubIdentifier != "" {
 		params.Notification = &test_platform.Request_Params_Notification{
-			PubsubTopic: a.PubsubTopic,
+			PubsubTopic:      pubsubStatusTopic,
+			PubsubIdentifier: a.PubsubIdentifier,
 		}
 	}
 
