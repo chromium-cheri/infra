@@ -63,11 +63,11 @@ func (c *versionRun) innerRun(a subcommands.Application, args []string, env subc
 func findSkylabPackage() (*cipd.Package, error) {
 	d, err := executableDir()
 	if err != nil {
-		return nil, errors.Annotate(err, "find skylab package").Err()
+		return nil, errors.Annotate(err, "find skylab package (executable dir)").Err()
 	}
 	root, err := findCIPDRootDir(d)
 	if err != nil {
-		return nil, errors.Annotate(err, "find skylab package").Err()
+		return nil, errors.Annotate(err, "find skylab package (cipd root dir)").Err()
 	}
 	pkgs, err := cipd.InstalledPackages("skylab")(root)
 	if err != nil {
