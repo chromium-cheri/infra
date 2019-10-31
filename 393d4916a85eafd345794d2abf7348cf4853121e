@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3db3828_59212aac",
+        "filename": "go/src/infra/tricium/appengine/common/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-10-31T22:01:38Z",
+      "side": 1,
+      "message": "Seems like an accidentally duplicated sentence fragment?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "393d4916a85eafd345794d2abf7348cf4853121e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
