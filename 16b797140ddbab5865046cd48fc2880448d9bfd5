@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1700cb96_5bbf01fd",
+        "filename": "bootstrap/build_deps.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-31T04:54:41Z",
+      "side": 1,
+      "message": "Good point. This script isn\u0027t such a micro-level performance sensitive script, invoking deps.items() shouldn\u0027t cause any meaningful difference in py2.\n\nRemoved all the unnecessary six replacements.",
+      "parentUuid": "2bdcca4f_91119ab6",
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81c5d103_f1647e28",
         "filename": "bootstrap/ingest_pypi_wheels.py",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f197a913_ad57a5ea",
+        "filename": "bootstrap/ingest_pypi_wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-31T04:54:41Z",
+      "side": 1,
+      "message": "Removed the unused packages.\n\nI wonder if we should tune the pylintrc. I found that the pylint, bundled in depot_tools, disables many warnings, such as unused-import and wrong indentations. Then, theses unused imports would have been caught in presubmit.",
+      "parentUuid": "81c5d103_f1647e28",
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7a5eaf5_657f821e",
         "filename": "bootstrap/util.py",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f54cc37_e270382a",
+        "filename": "bootstrap/util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-10-31T04:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a5eaf5_657f821e",
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
