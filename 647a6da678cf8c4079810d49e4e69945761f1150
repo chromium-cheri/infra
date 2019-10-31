@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70ee8d5e_080d6d14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-31T00:44:58Z",
+      "side": 1,
+      "message": "Would you be able to update this CL description to be more descriptive?\n\nIn particular, I\u0027m not sure what your goal is with this CL. You mentioned in the comment that you want to include BB projects other than Fuchsia in SoM, but this CL only lets you change the BB project. It sounds from your comment that you actually want to support multiple BB projects for the Fuchsia tree? Is that right?",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "647a6da678cf8c4079810d49e4e69945761f1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd4b627_c5cdfe45",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-31T00:44:58Z",
+      "side": 1,
+      "message": "Out of curiosity, why change this for chromeos? Since this is a little risky, can we leave this until we\u0027ve verified that things work correctly with fuchsia?",
+      "range": {
+        "startLine": 113,
+        "startChar": 11,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "647a6da678cf8c4079810d49e4e69945761f1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff327ee9_85c77c98",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/admin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-10-31T00:44:58Z",
+      "side": 1,
+      "message": "Are you anticipating this to be multiple project names in future? If so, why not just implement that now, to avoid multiple migrations?",
+      "range": {
+        "startLine": 86,
+        "startChar": 52,
+        "endLine": 86,
+        "endChar": 102
+      },
+      "revId": "647a6da678cf8c4079810d49e4e69945761f1150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
