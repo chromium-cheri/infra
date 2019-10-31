@@ -33,6 +33,7 @@ import (
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/freeduts"
 	dsinventory "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory"
+	dssv "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 	"infra/libs/skylab/inventory"
 )
@@ -121,6 +122,21 @@ func (is *ServerImpl) ListRemovedDuts(ctx context.Context, req *fleet.ListRemove
 		})
 	}
 	return resp, nil
+}
+
+// GetStableVersion implements the method from fleet.InventoryServer interface
+// Note: GetStableVersion is successful if no information about the given DUTs exists
+// GetStableVersion is unsuccessful if there was an error retrieving the data from datastore
+func (is *ServerImpl) GetStableVersion(ctx context.Context, req *fleet.GetStableVersionRequest) (resp *fleet.GetStableVersionResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	data, err := getStableVersionImpl(ctx, req.BuildTarget, req.Model)
+	if err != nil {
+		return nil, err
+	}
+	return &fleet.GetStableVersionResponse{CrosVersion: data.cros, FirmwareVersion: data.firmware, FaftVersion: data.faft}, nil
 }
 
 // UpdateCachedInventory implements the method from fleet.InventoryServer interface.
@@ -262,4 +278,50 @@ func freeDUTInfo(d *inventory.DeviceUnderTest) freeduts.DUT {
 		ExpireTime: t,
 		Model:      c.GetLabels().GetModel(),
 	}
+}
+
+// getStableVersionStruct contains cros, firmware, and faft versions
+// it exploits the fact that the empty string "" is not a valid version string
+type getStableVersionStruct struct {
+	cros     string
+	faft     string
+	firmware string
+}
+
+// getStableVersionImpl returns all the stable versions associated with a given buildTarget and model
+// in the event that any of the underlying API calls fails, getStableVersionImpl returns a multierror
+// and none of the partial result.
+// if getStableVersionStructs is non-nil, then it is correct at some instant in time (up to transactionality concerns)
+func getStableVersionImpl(ctx context.Context, buildTarget string, model string) (*getStableVersionStruct, error) {
+	var err error
+	merr := errors.NewMultiError()
+	out := &getStableVersionStruct{}
+	out.cros, err = dssv.GetCrosStableVersion(ctx, buildTarget)
+	if err != nil {
+		if datastore.IsErrNoSuchEntity(err) {
+			out.cros = ""
+		} else {
+			merr = append(merr, err)
+		}
+	}
+	out.faft, err = dssv.GetFaftStableVersion(ctx, buildTarget, model)
+	if err != nil {
+		if datastore.IsErrNoSuchEntity(err) {
+			out.faft = ""
+		} else {
+			merr = append(merr, err)
+		}
+	}
+	out.firmware, err = dssv.GetFirmwareStableVersion(ctx, buildTarget, model)
+	if err != nil {
+		if datastore.IsErrNoSuchEntity(err) {
+			out.firmware = ""
+		} else {
+			merr = append(merr, err)
+		}
+	}
+	if len(merr) != 0 {
+		return nil, merr
+	}
+	return out, nil
 }
