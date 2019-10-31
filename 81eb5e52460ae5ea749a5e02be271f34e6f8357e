@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff601889_4f3ffcde",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-31T23:22:53Z",
+      "side": 1,
+      "message": "nit: this is inconsistent with the rest of the codebase. Most of this code follows http://google.github.io/styleguide/pyguide.html\nin this particular case:\n\n\u003e A docstring should be organized as a summary line (one physical line) terminated by a period, question mark, or exclamation point, followed by a blank line, followed by the rest of the docstring starting at the same cursor position as the first quote of the first line. There are more formatting guidelines for docstrings below.",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa5e23f_630af7ee",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-31T23:22:53Z",
+      "side": 1,
+      "message": "it must check whether the requester has access to this build",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16675af_ebf0e676",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-31T23:22:53Z",
+      "side": 1,
+      "message": "ret \u003d rpc_pb2.ScheduleBuildRequest(\n   # fields from the build and not req\n)\nret.Merge(req)\nreturn ret",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67651dcc_1d9ec119",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-31T23:22:53Z",
+      "side": 1,
+      "message": "no. ndb.get_multi actually send a bunch of separate requests.\n\nif you have a question to the reviewer, it is better to form it as a CL comment, not code",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d91fcdc_ab82eaa0",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-31T23:22:53Z",
+      "side": 1,
+      "message": "not sure why do we need this loop again. we already have the L482 loop. why not\n\n  valid_entries.append((\n    prepare_schedule_build_request_async(rr.request),\n    rr.response,\n    mask\n  ))\n\nthere, and then\n\nvalid_items \u003d [\n  _ScheduleItem(req_fut.get_result(), res, fut)\n  req_fut, res, mask in valid_entries\n]\n\nhere",
+      "range": {
+        "startLine": 510,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 3
+      },
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ede30fff_959353f8",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-10-31T23:22:53Z",
+      "side": 1,
+      "message": "please use list-comprehension",
+      "range": {
+        "startLine": 516,
+        "startChar": 16,
+        "endLine": 516,
+        "endChar": 20
+      },
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
