@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "332f4f41_3d604a69",
+        "filename": "appengine/monorail/static_src/test/setup.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-01T22:53:02Z",
+      "side": 1,
+      "message": "I\u0027ve verified that this does not run before each test, but I can\u0027t figure out why not. Reviewer, please verify, and optionally figure out why not.\n\nResetting store should happen before every test; very surprising that more tests were not breaking.",
+      "revId": "90eae3e5eb558cc57dfab753c59354b83ec7e268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
