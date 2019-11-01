@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "6c013587_51b75ba4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-01T00:25:58Z",
+      "side": 1,
+      "message": "I\u0027m not a liar, I just removed it in the wrong commit.\n\nProof:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1892425/4/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+      "parentUuid": "2f3f3e1f_c0875a07",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 101
+      },
+      "revId": "29470361eaa9790e9b1125e4b4f86c08a284acb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79baa974_1a835740",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
         "patchSetId": 2
