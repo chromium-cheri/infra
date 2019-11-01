@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "900b26c5_e95650bd",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "nit: Populates",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29dfaea0_d52e1c42",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "nit: this should be a complete sentence",
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a1b88f_c728bb83",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "sorry, i just noticed that you cal service.get_async, not direct datastore call.\nservice.get_async already does ACL check",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 0
+      },
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5d54c58_59e8058e",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "req.HasField(\u0027builder\u0027) should be used instead, but I still think MergeFrom can be used",
+      "range": {
+        "startLine": 238,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 40
+      },
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e7689dc_cef6233a",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "req.canary cannot be None because it is an enum",
+      "range": {
+        "startLine": 239,
+        "startChar": 27,
+        "endLine": 239,
+        "endChar": 49
+      },
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a586def9_d8d304ff",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 241,
+        "startChar": 9,
+        "endLine": 241,
+        "endChar": 37
+      },
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f603508b_f8233e20",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "req.gitiles_commit is never None. HasField should be used instead.\n\nthis and above comments indicate that these codepaths are not covered by tests",
+      "range": {
+        "startLine": 243,
+        "startChar": 21,
+        "endLine": 243,
+        "endChar": 40
+      },
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558629b2_0ac07271",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 251,
+        "startChar": 29,
+        "endLine": 251,
+        "endChar": 33
+      },
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be863cda_4c6613c2",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "unintentional? we generally don\u0027t keep commented out code in version control",
+      "revId": "28185a2aefc0e9a1fe69961318365f35bf39f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

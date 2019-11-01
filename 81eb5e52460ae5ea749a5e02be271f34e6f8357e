@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "026c9abd_20e0eb77",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "a req with an empty Builder field is in valid request and should be rejected. req.Builder should be either unset (HasField returns False) or be complete",
+      "parentUuid": "1c2f3d77_5418ea12",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67651dcc_1d9ec119",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 3
@@ -177,6 +195,30 @@
       "side": 1,
       "message": "Unless I miss something, doesn\u0027t get_result() blocks the code? utils.async_apply have the ability to drive multiple futures concurrently.",
       "parentUuid": "4d91fcdc_ab82eaa0",
+      "range": {
+        "startLine": 510,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 3
+      },
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4839d0b_19f265e7",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-01T05:46:32Z",
+      "side": 1,
+      "message": "futures start the moment *_async() is called, which is in the loop above, so by the time the first loop is over, all futures already run concurrently. in the list-comprehension with start collecting them",
+      "parentUuid": "29712188_edf360d7",
       "range": {
         "startLine": 510,
         "startChar": 2,
