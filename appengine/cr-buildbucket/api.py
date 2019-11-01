@@ -217,6 +217,43 @@ def build_predicate_to_search_query(predicate):
   return q
 
 
+@ndb.tasklet
+def prepare_schedule_build_request_async(req):
+  """Populate empty fields in the req with properties from the template build
+
+  When req has template_build_id property
+  """
+  if not req.template_build_id:
+    raise ndb.Return(req)
+
+  build = yield service.get_async(req.template_build_id)
+  empty_builder_id = build_pb2.BuilderID()
+  req = rpc_pb2.ScheduleBuildRequest(
+      request_id=req.request_id,
+      builder=req.builder
+      if req.builder != empty_builder_id else build.proto.builder,
+      canary=req.canary if req.canary is not None else build.canary,
+      experimental=req.experimental
+      if req.experimental is not None else build.experimental,
+      properties=req.properties or build.proto.input.properties,
+      gitiles_commit=req.gitiles_commit or build.proto.input.gitiles_commit,
+      gerrit_changes=req.gerrit_changes or build.proto.input.gerrit_changes,
+      # tags=req.tags or build.tags,
+      dimensions=req.dimensions,
+      priority=req.priority,
+      notify=req.notify,
+      fields=req.fields,
+      critical=req.critical
+      if req.critical is not None else build.proto.critical,
+      exe=build.proto.exe,
+      # swarming=req.swarming if req.swarming.parent_run_id
+      #   else rpc_pb2.ScheduleBuildRequest.Swarming(
+      #     parent_run_id=build.proto.infra.swarming
+      #   ),
+  )
+  raise ndb.Return(req)
+
+
 @rpc_impl_async('GetBuild')
 @ndb.tasklet
 def get_build_async(req, res, _ctx, mask):
@@ -421,6 +458,7 @@ def update_build_async(req, _res, ctx, _mask):
 def schedule_build_async(req, res, _ctx, mask):
   """Schedules one build."""
   validation.validate_schedule_build_request(req)
+  req = yield prepare_schedule_build_request_async(req)
 
   bucket_id = config.format_bucket_id(req.builder.project, req.builder.bucket)
   if not (yield user.can_add_build_async(bucket_id)):
@@ -448,7 +486,7 @@ def schedule_build_multi(batch):
       Response objects will be mutated.
   """
   # Validate requests.
-  valid_items = []
+  valid_entries = []
   for rr in batch:
     try:
       validation.validate_schedule_build_request(rr.request)
@@ -470,11 +508,22 @@ def schedule_build_multi(batch):
         rr.response.error.message = 'invalid fields: %s' % ex.message
         continue
 
-    valid_items.append(_ScheduleItem(rr.request, rr.response, mask))
+    valid_entries.append((rr.request, rr.response, mask))
 
   # Check permissions.
   def get_bucket_id(req):
     return config.format_bucket_id(req.builder.project, req.builder.bucket)
+
+  # TODO(weiweilin): there might be a way to batch fetch all builds?
+  prepared_valid_reqs = list(
+      utils.async_apply(
+          valid_entries,
+          lambda x: prepare_schedule_build_request_async(x[0]),
+      )
+  )
+  valid_items = list(
+      _ScheduleItem(req, item[1], item[2]) for item, req in prepared_valid_reqs
+  )
 
   bucket_ids = {get_bucket_id(x.request) for x in valid_items}
   can_add = dict(utils.async_apply(bucket_ids, user.can_add_build_async))
