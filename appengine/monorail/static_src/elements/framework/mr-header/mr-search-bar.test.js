@@ -155,33 +155,6 @@ describe('mr-search-bar', () => {
           '/p/chromium/issues/list?q=abc&can=1');
     });
 
-    // it('_submitSearch calls _continue', async () => {
-    //   sinon.stub(element, '_continue');
-    //   await element.updateComplete;
-
-    //   const form = element.shadowRoot.querySelector('form');
-
-    //   form.q.value = '  abc  ';
-    //   form.can.value = '1';
-
-    //   form.dispatchEvent(new Event('submit'));
-    //   sinon.assert.calledOnce(element._continue);
-    //   element._continue.restore();
-    // });
-
-    // it('jumps to issue', async () => {
-    //   prpcClientStub.returns(Promise.resolve({issue:'hello world'}));
-
-    //   const params = {q: '123', can: '1'};
-
-    //   await element.updateComplete;
-
-    //   await element._continue(params);
-
-    //   const expected = issueRefToUrl('hello world', params);
-    //   sinon.assert.calledWith(element._page, expected);
-    // });
-
     it('jumps to issue for digit-only query', async () => {
       prpcClientStub.returns(Promise.resolve({issue: 'hello world'}));
 
