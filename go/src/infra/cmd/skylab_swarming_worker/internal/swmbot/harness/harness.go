@@ -82,9 +82,12 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 		o(i)
 	}
 	i.BotInfo = i.loadBotInfo(b)
-	d := i.loadDUTInfo(ctx, b)
+	d, sv := i.loadDUTInfo(ctx, b)
 	i.DUTName = d.GetCommon().GetHostname()
-	hi := i.makeHostInfo(d)
+	// buildTarget := d.GetCommon().GetLabels().GetBoard()
+	// model := d.GetCommon().GetLabels().GetModel()
+
+	hi := i.makeHostInfo(d, sv)
 	i.addBotInfoToHostInfo(hi, i.BotInfo)
 	i.ResultsDir = i.makeResultsDir(b)
 	i.exposeHostInfo(hi, i.ResultsDir, i.DUTName)
@@ -116,28 +119,29 @@ func (i *Info) loadBotInfo(b *swmbot.Info) *swmbot.LocalState {
 	return &bi.LocalState
 }
 
-func (i *Info) loadDUTInfo(ctx context.Context, b *swmbot.Info) *inventory.DeviceUnderTest {
+func (i *Info) loadDUTInfo(ctx context.Context, b *swmbot.Info) (*inventory.DeviceUnderTest, map[string]string) {
 	if i.err != nil {
-		return nil
+		return nil, nil
 	}
 	var s *dutinfo.Store
+	var sv map[string]string
 	if i.fetchFreshDUTInfo {
-		s, i.err = dutinfo.LoadFresh(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update)
+		s, sv, i.err = dutinfo.LoadFresh(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update, GetStableVersion)
 	} else {
-		s, i.err = dutinfo.LoadCached(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update)
+		s, sv, i.err = dutinfo.LoadCached(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update, GetStableVersion)
 	}
 	if i.err != nil {
-		return nil
+		return nil, nil
 	}
 	i.closers = append(i.closers, s)
-	return s.DUT
+	return s.DUT, sv
 }
 
-func (i *Info) makeHostInfo(d *inventory.DeviceUnderTest) *hostinfo.HostInfo {
+func (i *Info) makeHostInfo(d *inventory.DeviceUnderTest, s map[string]string) *hostinfo.HostInfo {
 	if i.err != nil {
 		return nil
 	}
-	hip := h_hostinfo.FromDUT(d)
+	hip := h_hostinfo.FromDUT(d, s)
 	i.closers = append(i.closers, hip)
 	return hip.HostInfo
 }
@@ -231,4 +235,28 @@ func (u labelUpdater) makeRequest(dutID string, old *inventory.SchedulableLabels
 		OldLabels: ol,
 	}
 	return &req, nil
+}
+
+// GetStableVersion fetches the current stable version from an inventory client
+func GetStableVersion(ctx context.Context, client fleet.InventoryClient, buildTarget string, model string) (map[string]string, error) {
+	if buildTarget == "" {
+		return nil, fmt.Errorf("GetStableVersion: buildTarget cannot be \"\"")
+	}
+	if model == "" {
+		return nil, fmt.Errorf("GetStableVersion: model cannot be \"\"")
+	}
+	req := &fleet.GetStableVersionRequest{
+		BuildTarget: buildTarget,
+		Model:       model,
+	}
+	res, err := client.GetStableVersion(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	s := map[string]string{
+		"cros":     res.GetCrosVersion(),
+		"faft":     res.GetFaftVersion(),
+		"firmware": res.GetFirmwareVersion(),
+	}
+	return s, nil
 }

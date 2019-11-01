@@ -15,8 +15,9 @@ import (
 // pass host information to Autotest and receive host information
 // changes from Autotest.
 type HostInfo struct {
-	Labels     []string          `json:"labels"`
-	Attributes map[string]string `json:"attributes"`
+	Labels         []string          `json:"labels"`
+	Attributes     map[string]string `json:"attributes"`
+	StableVersions map[string]string `json:"stable_versions"`
 }
 
 type versionedHostInfo struct {
@@ -24,7 +25,9 @@ type versionedHostInfo struct {
 	SerializerVersion int `json:"serializer_version"`
 }
 
-const supportedSerializerVersion = 1
+// TODO(gregorynisbet): the 1 -> 2 change is backwards compatible.
+// should the serializer version be 1 or 2 ?
+const supportedSerializerVersion = 2
 
 // Unmarshal deserializes a HostInfo struct from a slice of bytes.
 func Unmarshal(blob []byte) (*HostInfo, error) {
