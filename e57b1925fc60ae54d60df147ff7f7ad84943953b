@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "567962c5_56cbc167",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T16:33:22Z",
+      "side": 1,
+      "message": "bad indent",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 10
+      },
+      "revId": "e57b1925fc60ae54d60df147ff7f7ad84943953b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc367a12_8a19d4e2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T16:33:22Z",
+      "side": 1,
+      "message": "will this raise error and break test? we don\u0027t want stable_version failure to break any test. logging is better.",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "e57b1925fc60ae54d60df147ff7f7ad84943953b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c275ffe_c567a9d7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T16:33:22Z",
+      "side": 1,
+      "message": "the whole part of code can be a wrapper called in load(), as it\u0027s 1) duplicating the inventoryclient related code and 2) use the task account instead of bot account.",
+      "revId": "e57b1925fc60ae54d60df147ff7f7ad84943953b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59045d4d_8e183fad",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T16:33:22Z",
+      "side": 1,
+      "message": "my understanding is you just want a map[string]string, instead of a struct. as long as there\u0027s no error, we know for sure that GetStableVersionResponse is valid, so just convert it to the map of strings instead of first making it a struct.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 2
+      },
+      "revId": "e57b1925fc60ae54d60df147ff7f7ad84943953b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f658a8b_4933b40d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T16:33:22Z",
+      "side": 1,
+      "message": "just pass in map[string]string.",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "e57b1925fc60ae54d60df147ff7f7ad84943953b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c81bdad_e36229a8",
+        "filename": "go/src/infra/libs/cros/stableversion/stable_version_struct.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T16:33:22Z",
+      "side": 1,
+      "message": "no need to have this file.\n\neach validation can happen in server side. return err if any of ValidateCrOSVersion/... fails.",
+      "revId": "e57b1925fc60ae54d60df147ff7f7ad84943953b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
