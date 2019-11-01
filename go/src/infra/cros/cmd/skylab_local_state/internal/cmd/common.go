@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
-const currentSerializerVersion = 1
+const currentSerializerVersion = 2
 
 // readJSONPb reads a JSON string from inFile and unpacks it as a proto.
 // Unexpected fields are ignored.
