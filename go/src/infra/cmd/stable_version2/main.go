@@ -33,6 +33,8 @@ func getApplication() *cli.Application {
 			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
 			subcommands.Section("Internal use (not for direct human use)"),
 			cmd.UpdateWithOmaha,
+			cmd.BulkReadCommand,
+			cmd.BulkWriteCommand,
 		},
 	}
 }
