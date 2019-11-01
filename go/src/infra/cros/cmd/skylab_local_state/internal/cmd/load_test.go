@@ -53,7 +53,7 @@ func TestDutInfoToHostInfoConversion(t *testing.T) {
 				"os:cros",
 				"platform:dummy_board",
 			},
-			SerializerVersion: 1,
+			SerializerVersion: 2,
 		}
 
 		So(want, ShouldResemble, got)
@@ -69,7 +69,7 @@ func TestAddBotStateToHostInfo(t *testing.T) {
 			Labels: []string{
 				"label2:value2",
 			},
-			SerializerVersion: 1,
+			SerializerVersion: 2,
 		}
 
 		s := &lab_platform.DutState{
@@ -96,7 +96,7 @@ func TestAddBotStateToHostInfo(t *testing.T) {
 				"label2:value2",
 				"label4:value4",
 			},
-			SerializerVersion: 1,
+			SerializerVersion: 2,
 		}
 
 		So(want, ShouldResemble, hostInfo)
