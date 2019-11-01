@@ -347,21 +347,24 @@ export class MrListPage extends connectStore(LitElement) {
 
   /** @override */
   updated(changedProperties) {
-    if (changedProperties.has('projectName') ||
-        changedProperties.has('currentQuery') ||
-        changedProperties.has('currentCan')) {
-      this.refresh();
-    } else if (changedProperties.has('queryParams')) {
-      const oldParams = changedProperties.get('queryParams') || {};
-
-      const shouldRefresh = PARAMS_THAT_TRIGGER_REFRESH.some((param) => {
-        const oldValue = oldParams[param];
-        const newValue = this.queryParams[param];
-        return oldValue !== newValue;
-      });
-
-      if (shouldRefresh) {
+    // Do not refresh if attempting to jump-to-issue
+    if (!this.jumpingToIssue) {
+      if (changedProperties.has('projectName') ||
+          changedProperties.has('currentQuery') ||
+          changedProperties.has('currentCan')) {
         this.refresh();
+      } else if (changedProperties.has('queryParams')) {
+        const oldParams = changedProperties.get('queryParams') || {};
+
+        const shouldRefresh = PARAMS_THAT_TRIGGER_REFRESH.some((param) => {
+          const oldValue = oldParams[param];
+          const newValue = this.queryParams[param];
+          return oldValue !== newValue;
+        });
+
+        if (shouldRefresh) {
+          this.refresh();
+        }
       }
     }
     if (changedProperties.has('userDisplayName')) {
@@ -396,6 +399,7 @@ export class MrListPage extends connectStore(LitElement) {
     this.currentQuery = sitewide.currentQuery(state);
     this.currentCan = sitewide.currentCan(state);
     this.columns = sitewide.currentColumns(state);
+    this.jumpingToIssue = sitewide.jumpingToIssue(state);
   }
 
   get starringEnabled() {

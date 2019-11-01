@@ -9,6 +9,9 @@ import qs from 'qs';
 import '../mr-dropdown/mr-dropdown.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import ClientLogger from 'monitoring/client-logger';
+import {connectStore, store} from 'reducers/base.js';
+import * as sitewide from 'reducers/sitewide.js';
+import {issueRefToUrl} from 'shared/converters.js';
 
 
 /**
@@ -17,7 +20,7 @@ import ClientLogger from 'monitoring/client-logger';
  * The searchbar for Monorail.
  *
  */
-export class MrSearchBar extends LitElement {
+export class MrSearchBar extends connectStore(LitElement) {
   /** @override */
   static get styles() {
     return css`
@@ -343,6 +346,37 @@ export class MrSearchBar extends LitElement {
     params.q = form.q.value.trim();
     params.can = form.can.value;
 
+    this._navigate(params, newTab);
+  }
+
+  /**
+   * @param  {Object}
+   * @param  {Boolean}
+   * Attempt to jump-to-issue, otherwise continue to list view
+   */
+  async _navigate(params, newTab = false) {
+    const JUMP_RE = /^\d+$/;
+    if (JUMP_RE.test(params.q)) {
+      const message = {
+        issueRef: {
+          projectName: this.projectName,
+          localId: params.q,
+        },
+      };
+
+      try {
+        const resp = await prpcClient.call(
+            'monorail.Issues', 'GetIssue', message
+        );
+
+        const link = issueRefToUrl(resp.issue, params);
+        store.dispatch(sitewide.setJumpingToIssue(true));
+        return this._page(link);
+      } catch (error) {
+        // Do something here 
+        console.log('oh no!');
+      }
+    }
     this._navigateToList(params, newTab);
   }
 
