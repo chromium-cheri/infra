@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eda7e0be_ab5095de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T00:02:45Z",
+      "side": 1,
+      "message": "same as the last test. explicitly state what exceptions you\u0027re testing.",
+      "range": {
+        "startLine": 280,
+        "startChar": 9,
+        "endLine": 280,
+        "endChar": 34
+      },
+      "revId": "472ede1ed8ad2252bc271dbf4704846a673f1f19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
