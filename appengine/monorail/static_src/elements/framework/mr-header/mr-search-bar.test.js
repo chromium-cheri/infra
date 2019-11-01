@@ -183,7 +183,7 @@ describe('mr-search-bar', () => {
     // });
 
     it('jumps to issue for digit-only query', async () => {
-      prpcClientStub.returns(Promise.resolve({issue:'hello world'}));
+      prpcClientStub.returns(Promise.resolve({issue: 'hello world'}));
 
       await element.updateComplete;
 
@@ -196,7 +196,7 @@ describe('mr-search-bar', () => {
 
       await element._continue;
 
-      const expected = issueRefToUrl('hello world', {q:'123', can:'1'});
+      const expected = issueRefToUrl('hello world', {q: '123', can: '1'});
       sinon.assert.calledWith(element._page, expected);
     });
 

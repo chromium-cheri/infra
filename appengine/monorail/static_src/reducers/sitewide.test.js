@@ -153,7 +153,7 @@ describe('sitewide selectors', () => {
 
     it('selects using \'jumpingToIssue\'', () => {
       assert.deepEqual(sitewide.jumpingToIssue({
-        sitewide: {'jumpingToIssue': true}
+        sitewide: {'jumpingToIssue': true},
       }), true);
     });
   });
