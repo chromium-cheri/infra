@@ -5,7 +5,8 @@
 import {assert} from 'chai';
 import sinon from 'sinon';
 import {MrApp} from './mr-app.js';
-
+import {store} from 'reducers/base.js';
+import {setJumpingToIssue} from 'reducers/sitewide.js';
 
 let element;
 
@@ -69,6 +70,18 @@ describe('mr-app', () => {
     assert.isDefined(issuePage, 'issue page is defined');
     assert.equal(issuePage.issueRef.projectName, 'chromium');
     assert.equal(issuePage.issueRef.localId, 234);
+  });
+
+  it('_loadIssuePage dispatches setJumpingToIssue to false', async () => {
+    sinon.stub(store, 'dispatch');
+    await element._loadIssuePage({
+      query: {id: '234'},
+      params: {project: 'chromium'},
+    });
+    await element.updateComplete;
+
+    sinon.assert.calledWith(store.dispatch, setJumpingToIssue(false));
+    store.dispatch.restore();
   });
 
   it('_loadListPage loads list page', async () => {
