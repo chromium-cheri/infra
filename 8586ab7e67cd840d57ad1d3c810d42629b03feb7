@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b88aaf_14cc8188",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-01T00:33:51Z",
+      "side": 1,
+      "message": "I did a BQ query for fuchsia table.\n\nThis will basically hide *all* the current alerts in the fushsia tree. I am under the impression that we want to use a new tree to test this.\n\nAnd after the deployment, until you configure the projectFilter in admin page, nothing will be shown. Just double check if you are certain that this is the right thing to do?",
+      "revId": "8586ab7e67cd840d57ad1d3c810d42629b03feb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
