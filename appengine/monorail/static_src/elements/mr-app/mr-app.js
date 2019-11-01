@@ -280,6 +280,7 @@ export class MrApp extends connectStore(LitElement) {
 
     await import(/* webpackChunkName: "mr-issue-page" */ '../issue-detail/mr-issue-page/mr-issue-page.js');
     this.page = 'detail';
+    store.dispatch(sitewide.setJumpingToIssue(false));
   }
 
   async _loadListPage(ctx, next) {

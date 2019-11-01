@@ -2,29 +2,31 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {combineReducers} from 'redux';
-import {createSelector} from 'reselect';
-import {createReducer, createRequestReducer} from './redux-helpers.js';
 import * as project from 'reducers/project.js';
-import {SITEWIDE_DEFAULT_CAN, parseColSpec} from 'shared/issue-fields.js';
+import {combineReducers} from 'redux';
+import {createReducer, createRequestReducer} from './redux-helpers.js';
+import {createSelector} from 'reselect';
 import {prpcClient} from 'prpc-client-instance.js';
+import {SITEWIDE_DEFAULT_CAN, parseColSpec} from 'shared/issue-fields.js';
 
 // Actions
-const SET_QUERY_PARAMS = 'SET_QUERY_PARAMS';
+const SET_JUMPING_TO_ISSUE = 'SET_JUMPING_TO_ISSUE';
 const SET_PAGE_TITLE = 'SET_PAGE_TITLE';
+const SET_QUERY_PARAMS = 'SET_QUERY_PARAMS';
 
 // Async actions
+const GET_SERVER_STATUS_FAILURE = 'GET_SERVER_STATUS_FAILURE';
 const GET_SERVER_STATUS_START = 'GET_SERVER_STATUS_START';
 const GET_SERVER_STATUS_SUCCESS = 'GET_SERVER_STATUS_SUCCESS';
-const GET_SERVER_STATUS_FAILURE = 'GET_SERVER_STATUS_FAILURE';
 
 /* State Shape
 {
   bannerMessage: String,
   bannerTime: Number,
-  readOnly: Boolean,
-  queryParams: Object,
+  jumpingToIssue: Boolean,
   pageTitle: String,
+  queryParams: Object,
+  readOnly: Boolean,
   requests: {
     serverStatus: Object,
   },
@@ -42,13 +44,11 @@ const bannerTimeReducer = createReducer(0, {
     (_state, action) => action.serverStatus.bannerTime || 0,
 });
 
-const readOnlyReducer = createReducer(false, {
-  [GET_SERVER_STATUS_SUCCESS]:
-    (_state, action) => action.serverStatus.readOnly || false,
-});
-
-const queryParamsReducer = createReducer({}, {
-  [SET_QUERY_PARAMS]: (_state, action) => action.queryParams || {},
+/**
+ * Sets jumpingToIssue. Used to not reload issuesList page
+ */
+const jumpingToIssueReducer = createReducer(false, {
+  [SET_JUMPING_TO_ISSUE]: (_state, action) => action.jumpingToIssue || false,
 });
 
 /**
@@ -56,6 +56,15 @@ const queryParamsReducer = createReducer({}, {
  */
 const pageTitleReducer = createReducer('', {
   [SET_PAGE_TITLE]: (_state, action) => action.title || '',
+});
+
+const queryParamsReducer = createReducer({}, {
+  [SET_QUERY_PARAMS]: (_state, action) => action.queryParams || {},
+});
+
+const readOnlyReducer = createReducer(false, {
+  [GET_SERVER_STATUS_SUCCESS]:
+    (_state, action) => action.serverStatus.readOnly || false,
 });
 
 const requestsReducer = combineReducers({
@@ -71,6 +80,7 @@ export const reducer = combineReducers({
   readOnly: readOnlyReducer,
   queryParams: queryParamsReducer,
   pageTitle: pageTitleReducer,
+  jumpingToIssue: jumpingToIssueReducer,
 
   requests: requestsReducer,
 });
@@ -81,8 +91,8 @@ export const bannerMessage = createSelector(sitewide,
     (sitewide) => sitewide.bannerMessage);
 export const bannerTime = createSelector(sitewide,
     (sitewide) => sitewide.bannerTime);
-export const readOnly = createSelector(sitewide,
-    (sitewide) => sitewide.readOnly);
+export const jumpingToIssue = createSelector(sitewide,
+    (sitewide) => sitewide.jumpingToIssue || false);
 export const queryParams = createSelector(sitewide,
     (sitewide) => sitewide.queryParams || {});
 export const pageTitle = createSelector(sitewide,
@@ -111,6 +121,8 @@ export const pageTitle = createSelector(sitewide,
       titlePieces.push('Monorail');
       return titlePieces.join(' - ');
     });
+export const readOnly = createSelector(sitewide,
+    (sitewide) => sitewide.readOnly);
 
 /**
  * Compute the current columns that the user is viewing in the list
@@ -177,4 +189,11 @@ export const getServerStatus = () => async (dispatch) => {
   } catch (error) {
     dispatch({type: GET_SERVER_STATUS_FAILURE, error});
   }
+};
+
+export const setJumpingToIssue = (jumpingToIssue) => {
+  return {
+    type: SET_JUMPING_TO_ISSUE,
+    jumpingToIssue,
+  };
 };
