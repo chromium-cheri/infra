@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d78d56_28397230",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-01T05:08:48Z",
+      "side": 1,
+      "message": "This test will be less readable and more brittle once we start returning nil result for empty test plans. The precondition will have to be crafted such that *some* result is returned, but that\u0027s testing more than one thing in one test.\n\nPerhaps we should simply merge this check with the test below?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "afc5232379e2ee0095abe7298d2ce1789a63552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa4f8de_6fcf3b36",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-01T05:08:48Z",
+      "side": 1,
+      "message": "Too verbose. The function names don\u0027t actually create semantic gap.\n\nMost cases have one enumeration with one attempt \u003d\u003e create executeResponseWithSingleAttempt(lifecycle, verdict)\n\nSimilarly create for the remaining cases:\nexecuteResponseWithMultipleAttempts(results ...*TaskResult)\nexecuteResponseWithMultipleEnumerations(results ...*TaskResult)",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "afc5232379e2ee0095abe7298d2ce1789a63552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
