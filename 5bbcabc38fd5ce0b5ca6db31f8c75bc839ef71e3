@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb4ee227_b02d86fa",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T21:45:17Z",
+      "side": 1,
+      "message": "add this to Store, e.g.\n\nStore {\n    DUT: ***\n    oldLabel: ***\n    updateFunc: ***\n    stableVersion: ***\n}",
+      "range": {
+        "startLine": 92,
+        "startChar": 115,
+        "endLine": 92,
+        "endChar": 132
+      },
+      "revId": "5bbcabc38fd5ce0b5ca6db31f8c75bc839ef71e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935cbbbf_f682a01a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T21:45:17Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "5bbcabc38fd5ce0b5ca6db31f8c75bc839ef71e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27df08f2_0292d339",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T21:45:17Z",
+      "side": 1,
+      "message": "stableVersion, or add comment to explain what\u0027s s.",
+      "range": {
+        "startLine": 140,
+        "startChar": 58,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "5bbcabc38fd5ce0b5ca6db31f8c75bc839ef71e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19682332_3d60a5f6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/dutinfo.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-01T21:45:17Z",
+      "side": 1,
+      "message": "stableVersion, or comment what\u0027s s",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "5bbcabc38fd5ce0b5ca6db31f8c75bc839ef71e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
