@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e84030ea_e0c84f49",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-01T16:59:51Z",
+      "side": 1,
+      "message": "Nit: Although I like the clarification that this is in some ways a \"constant,\" I believe this violates the style guide.\n\n- it\u0027s local http://go/js-style#naming-local-variable-names\n- it\u0027s not immutable http://go/js-style#naming-definition-of-constant",
+      "range": {
+        "startLine": 869,
+        "startChar": 12,
+        "endLine": 869,
+        "endChar": 28
+      },
+      "revId": "bd8123504298a1ea28343d24fb31ea595d5184e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69aa0fc3_464c65eb",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-01T16:59:51Z",
+      "side": 1,
+      "message": "are you saying remove the following line, or remove this test case overall?",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 66
+      },
+      "revId": "bd8123504298a1ea28343d24fb31ea595d5184e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
