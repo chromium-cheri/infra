@@ -12,6 +12,7 @@ import {prpcClient} from 'prpc-client-instance.js';
 // Actions
 const SET_QUERY_PARAMS = 'SET_QUERY_PARAMS';
 const SET_PAGE_TITLE = 'SET_PAGE_TITLE';
+const SET_JUMPING_TO_ISSUE = 'SET_JUMPING_TO_ISSUE';
 
 // Async actions
 const GET_SERVER_STATUS_START = 'GET_SERVER_STATUS_START';
@@ -28,6 +29,7 @@ const GET_SERVER_STATUS_FAILURE = 'GET_SERVER_STATUS_FAILURE';
   requests: {
     serverStatus: Object,
   },
+  jumpingToIssue: Boolean,
 }
 */
 
@@ -58,6 +60,13 @@ const pageTitleReducer = createReducer('', {
   [SET_PAGE_TITLE]: (_state, action) => action.title || '',
 });
 
+/**
+ * Sets jumpingToIssue. Used to not reload issuesList page
+ */
+const jumpingToIssueReducer = createReducer(false, {
+  [SET_JUMPING_TO_ISSUE]: (_state, action) => action.jumpingToIssue || false,
+});
+
 const requestsReducer = combineReducers({
   serverStatus: createRequestReducer(
       GET_SERVER_STATUS_START,
@@ -71,6 +80,7 @@ export const reducer = combineReducers({
   readOnly: readOnlyReducer,
   queryParams: queryParamsReducer,
   pageTitle: pageTitleReducer,
+  jumpingToIssue: jumpingToIssueReducer,
 
   requests: requestsReducer,
 });
@@ -111,6 +121,8 @@ export const pageTitle = createSelector(sitewide,
       titlePieces.push('Monorail');
       return titlePieces.join(' - ');
     });
+export const jumpingToIssue = createSelector(sitewide,
+    (sitewide) => sitewide.jumpingToIssue);
 
 /**
  * Compute the current columns that the user is viewing in the list
@@ -177,4 +189,11 @@ export const getServerStatus = () => async (dispatch) => {
   } catch (error) {
     dispatch({type: GET_SERVER_STATUS_FAILURE, error});
   }
+};
+
+export const setJumpingToIssue = (jumpingToIssue) => {
+  return {
+    type: SET_JUMPING_TO_ISSUE,
+    jumpingToIssue,
+  };
 };
