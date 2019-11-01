@@ -5,11 +5,13 @@ import sinon from 'sinon';
 import {assert} from 'chai';
 import {prpcClient} from 'prpc-client-instance.js';
 import {MrListPage, DEFAULT_ISSUES_PER_PAGE} from './mr-list-page.js';
+import {store, resetState} from 'reducers/base.js';
 
 let element;
 
 describe('mr-list-page', () => {
   beforeEach(() => {
+    store.dispatch(resetState());
     element = document.createElement('mr-list-page');
     document.body.appendChild(element);
     sinon.stub(prpcClient, 'call');

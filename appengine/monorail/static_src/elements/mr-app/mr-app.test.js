@@ -5,7 +5,7 @@
 import {assert} from 'chai';
 import sinon from 'sinon';
 import {MrApp} from './mr-app.js';
-import {store} from 'reducers/base.js';
+import {store, resetState} from 'reducers/base.js';
 import {setJumpingToIssue} from 'reducers/sitewide.js';
 
 let element;
@@ -16,6 +16,7 @@ window.CS_env = {
 
 describe('mr-app', () => {
   beforeEach(() => {
+    store.dispatch(resetState());
     element = document.createElement('mr-app');
     document.body.appendChild(element);
     element.formsToCheck = [];
