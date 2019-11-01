@@ -84,7 +84,40 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 	i.BotInfo = i.loadBotInfo(b)
 	d := i.loadDUTInfo(ctx, b)
 	i.DUTName = d.GetCommon().GetHostname()
-	hi := i.makeHostInfo(d)
+	buildTarget := d.GetCommon().GetLabels().GetBoard()
+	if buildTarget == "" {
+		log.Println("getStableVersion: buildTarget cannot be \"\"")
+	}
+	model := d.GetCommon().GetLabels().GetModel()
+	if model == "" {
+		log.Println("getStableVersion: model cannot be \"\"")
+	}
+
+	var s map[string]string
+	{
+		ctx, err := swmbot.WithSystemAccount(ctx)
+		if err != nil {
+			return nil, errors.Annotate(err, "getStableVersion").Err()
+		}
+		client, err := swmbot.InventoryClient(ctx, b)
+		if err != nil {
+			return nil, errors.Annotate(err, "getStableVersion").Err()
+		}
+		req := &fleet.GetStableVersionRequest{
+			BuildTarget: buildTarget,
+			Model:       model,
+		}
+		res, err := client.GetStableVersion(ctx, req)
+		if err != nil {
+			log.Printf("%s\n", errors.Annotate(err, "GetStableVersion RPC").Err())
+		}
+		s = map[string]string{
+			"cros":     res.GetCrosVersion(),
+			"faft":     res.GetFaftVersion(),
+			"firmware": res.GetFirmwareVersion(),
+		}
+	}
+	hi := i.makeHostInfo(d, s)
 	i.addBotInfoToHostInfo(hi, i.BotInfo)
 	i.ResultsDir = i.makeResultsDir(b)
 	i.exposeHostInfo(hi, i.ResultsDir, i.DUTName)
@@ -133,11 +166,11 @@ func (i *Info) loadDUTInfo(ctx context.Context, b *swmbot.Info) *inventory.Devic
 	return s.DUT
 }
 
-func (i *Info) makeHostInfo(d *inventory.DeviceUnderTest) *hostinfo.HostInfo {
+func (i *Info) makeHostInfo(d *inventory.DeviceUnderTest, s map[string]string) *hostinfo.HostInfo {
 	if i.err != nil {
 		return nil
 	}
-	hip := h_hostinfo.FromDUT(d)
+	hip := h_hostinfo.FromDUT(d, s)
 	i.closers = append(i.closers, hip)
 	return hip.HostInfo
 }
