@@ -23,9 +23,10 @@ import (
 
 // Store holds a DUT's inventory info and adds a Close method.
 type Store struct {
-	DUT        *inventory.DeviceUnderTest
-	oldLabels  *inventory.SchedulableLabels
-	updateFunc UpdateFunc
+	DUT            *inventory.DeviceUnderTest
+	oldLabels      *inventory.SchedulableLabels
+	StableVersions map[string]string
+	updateFunc     UpdateFunc
 }
 
 // Close updates the DUT's inventory info.  This method does nothing on
@@ -68,8 +69,8 @@ type UpdateFunc func(dutID string, old *inventory.SchedulableLabels, new *invent
 // This function returns a Store that should be closed to update the inventory
 // with any changes to the info, using a supplied UpdateFunc.  If UpdateFunc is
 // nil, the inventory is not updated.
-func LoadCached(ctx context.Context, b *swmbot.Info, noCache bool, f UpdateFunc) (*Store, error) {
-	return load(ctx, b, f, getCached)
+func LoadCached(ctx context.Context, b *swmbot.Info, noCache bool, f UpdateFunc, sf GetStableVersionFunc) (*Store, error) {
+	return load(ctx, b, f, getCached, sf)
 }
 
 // LoadFresh loads the bot's DUT's info from the inventory. Returned inventory
@@ -80,13 +81,16 @@ func LoadCached(ctx context.Context, b *swmbot.Info, noCache bool, f UpdateFunc)
 // This function returns a Store that should be closed to update the inventory
 // with any changes to the info, using a supplied UpdateFunc.  If UpdateFunc is
 // nil, the inventory is not updated.
-func LoadFresh(ctx context.Context, b *swmbot.Info, noCache bool, f UpdateFunc) (*Store, error) {
-	return load(ctx, b, f, getUncached)
+func LoadFresh(ctx context.Context, b *swmbot.Info, noCache bool, f UpdateFunc, sf GetStableVersionFunc) (*Store, error) {
+	return load(ctx, b, f, getUncached, sf)
 }
 
 type getDutInfoFunc func(context.Context, fleet.InventoryClient, *fleet.GetDutInfoRequest) (*fleet.GetDutInfoResponse, error)
 
-func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc) (*Store, error) {
+// GetStableVersionFunc is a function which gets a stable version
+type GetStableVersionFunc func(context.Context, fleet.InventoryClient, string, string) (map[string]string, error)
+
+func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc, sf GetStableVersionFunc) (*Store, error) {
 	ctx, err := swmbot.WithSystemAccount(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
@@ -103,11 +107,19 @@ func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc)
 	if err := proto.Unmarshal(resp.Spec, &d); err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
-	return &Store{
-		DUT:        &d,
-		oldLabels:  proto.Clone(d.GetCommon().GetLabels()).(*inventory.SchedulableLabels),
-		updateFunc: uf,
-	}, nil
+	buildTarget := d.GetCommon().GetLabels().GetBoard()
+	model := d.GetCommon().GetLabels().GetModel()
+	sv, err := sf(ctx, c, buildTarget, model)
+	store := &Store{
+		DUT:            &d,
+		oldLabels:      proto.Clone(d.GetCommon().GetLabels()).(*inventory.SchedulableLabels),
+		updateFunc:     uf,
+		StableVersions: sv,
+	}
+	if err != nil {
+		log.Printf("getting stable version: %s\n", err)
+	}
+	return store, nil
 }
 
 // getCached obtains DUT info from the inventory service ignoring cache
