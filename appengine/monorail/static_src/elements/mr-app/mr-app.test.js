@@ -73,7 +73,7 @@ describe('mr-app', () => {
   });
 
   it('_loadIssuePage dispatches setJumpingToIssue to false', async () => {
-    sinon.stub(store, 'dispatch');
+    sinon.spy(store, 'dispatch');
     await element._loadIssuePage({
       query: {id: '234'},
       params: {project: 'chromium'},
@@ -81,7 +81,6 @@ describe('mr-app', () => {
     await element.updateComplete;
 
     sinon.assert.calledWith(store.dispatch, setJumpingToIssue(false));
-    store.dispatch.restore();
   });
 
   it('_loadListPage loads list page', async () => {
