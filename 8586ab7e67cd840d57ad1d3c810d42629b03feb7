@@ -16,6 +16,24 @@
       "revId": "8586ab7e67cd840d57ad1d3c810d42629b03feb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3a238c3_9ee5e67f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-11-01T00:55:19Z",
+      "side": 1,
+      "message": "Thanks for checking, that\u0027s correct, the \"global.try\" bucket is used for our rollers. It\u0027s not running for \"fuchsia\", so with that combination nothing would show if \"fuchsia\" (the treename) is used for buildbucket project. But once we update the admin setting, the correct builders will show.",
+      "parentUuid": "90b88aaf_14cc8188",
+      "revId": "8586ab7e67cd840d57ad1d3c810d42629b03feb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
