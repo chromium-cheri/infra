@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1c2f3d77_5418ea12",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-01T05:28:31Z",
+      "side": 1,
+      "message": "Assuming you mean ret.MergeFrom(req)\nThis doesn\u0027t really work. Because req.Builder, which can be an empty object, will overwrite ret.Builder.",
+      "parentUuid": "e16675af_ebf0e676",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67651dcc_1d9ec119",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 3
