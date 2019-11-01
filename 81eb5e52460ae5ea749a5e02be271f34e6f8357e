@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b03a1209_1382eb46",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-01T05:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff601889_4f3ffcde",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caa5e23f_630af7ee",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd3577e4_68e612a1",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-01T05:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caa5e23f_630af7ee",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "c649465f_e682a553",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-01T05:22:17Z",
+      "side": 1,
+      "message": "I see. thx",
+      "parentUuid": "67651dcc_1d9ec119",
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d91fcdc_ab82eaa0",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 3
@@ -81,6 +135,30 @@
       "writtenOn": "2019-10-31T23:22:53Z",
       "side": 1,
       "message": "not sure why do we need this loop again. we already have the L482 loop. why not\n\n  valid_entries.append((\n    prepare_schedule_build_request_async(rr.request),\n    rr.response,\n    mask\n  ))\n\nthere, and then\n\nvalid_items \u003d [\n  _ScheduleItem(req_fut.get_result(), res, fut)\n  req_fut, res, mask in valid_entries\n]\n\nhere",
+      "range": {
+        "startLine": 510,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 3
+      },
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29712188_edf360d7",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-01T05:22:17Z",
+      "side": 1,
+      "message": "Unless I miss something, doesn\u0027t get_result() blocks the code? utils.async_apply have the ability to drive multiple futures concurrently.",
+      "parentUuid": "4d91fcdc_ab82eaa0",
       "range": {
         "startLine": 510,
         "startChar": 2,
@@ -113,6 +191,30 @@
       "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4100376b_96233140",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-01T05:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede30fff_959353f8",
+      "range": {
+        "startLine": 516,
+        "startChar": 16,
+        "endLine": 516,
+        "endChar": 20
+      },
+      "revId": "81eb5e52460ae5ea749a5e02be271f34e6f8357e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
