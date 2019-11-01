@@ -5,7 +5,7 @@
 import sinon from 'sinon';
 import {assert} from 'chai';
 
-import {store, stateUpdated} from 'reducers/base.js';
+import {store, stateUpdated, resetState} from 'reducers/base.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import * as sitewide from './sitewide.js';
 import {SITEWIDE_DEFAULT_COLUMNS} from 'shared/issue-fields.js';
@@ -13,6 +13,9 @@ import {SITEWIDE_DEFAULT_COLUMNS} from 'shared/issue-fields.js';
 let prpcCall;
 
 describe('sitewide selectors', () => {
+  beforeEach(() => {
+    store.dispatch(resetState());
+  });
   it('queryParams', () => {
     assert.deepEqual(sitewide.queryParams({}), {});
     assert.deepEqual(sitewide.queryParams({sitewide: {}}), {});
@@ -145,6 +148,18 @@ describe('sitewide selectors', () => {
       }), 'owner:me');
     });
   });
+
+  describe('jumpingToIssue', () => {
+    it('defaults to false', () => {
+      assert.deepEqual(sitewide.jumpingToIssue({}), false);
+    });
+
+    it('selects using \'jumpingToIssue\'', () => {
+      assert.deepEqual(sitewide.jumpingToIssue({
+        sitewide: {'jumpingToIssue': true},
+      }), true);
+    });
+  });
 });
 
 
@@ -163,6 +178,11 @@ describe('sitewide action creators', () => {
     await stateUpdated;
 
     assert.deepEqual(sitewide.queryParams(store.getState()), {test: 'param'});
+  });
+
+  it('setJumpingToIssue updates jumpingToIssue', () => {
+    store.dispatch(sitewide.setJumpingToIssue(true));
+    assert.deepEqual(sitewide.jumpingToIssue(store.getState()), true);
   });
 
   describe('getServerStatus', () => {
