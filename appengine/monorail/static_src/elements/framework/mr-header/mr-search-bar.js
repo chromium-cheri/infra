@@ -355,6 +355,7 @@ export class MrSearchBar extends connectStore(LitElement) {
    * Attempt to jump-to-issue, otherwise continue to list view
    * @param {Object} params URL navigation parameters
    * @param {Boolean} newTab
+   * @return {Promise} Return promise to enable testing
    */
   async _continue(params, newTab = false) {
     let resp;
@@ -381,6 +382,7 @@ export class MrSearchBar extends connectStore(LitElement) {
     } else {
       this._navigateToList(params, newTab);
     }
+    return Promise.resolve();
   }
 
   /**

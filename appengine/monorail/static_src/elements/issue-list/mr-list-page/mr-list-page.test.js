@@ -24,6 +24,10 @@ describe('mr-list-page', () => {
     assert.instanceOf(element, MrListPage);
   });
 
+  it('defaults jumpingToIssue to false', () => {
+    assert.isFalse(element._jumpingToIssue);
+  });
+
   it('shows loading when issues loading', async () => {
     element.fetchingIssueList = true;
 
@@ -116,20 +120,22 @@ describe('mr-list-page', () => {
   });
 
   it('refreshes when queryParams.sort changes', async () => {
-    element.queryParams = {};
-    await element.updateComplete;
-
     sinon.stub(element, 'refresh');
+
+    await element.updateComplete;
+    sinon.assert.callCount(element.refresh, 1);
 
     element.queryParams = {colspec: 'Summary+ID'};
 
     await element.updateComplete;
-    sinon.assert.notCalled(element.refresh);
+    sinon.assert.callCount(element.refresh, 1);
 
     element.queryParams = {sort: '-Summary'};
 
     await element.updateComplete;
-    sinon.assert.calledOnce(element.refresh);
+    sinon.assert.callCount(element.refresh, 2);
+
+    element.refresh.restore();
   });
 
   it('startIndex parses queryParams for value', () => {
@@ -184,6 +190,23 @@ describe('mr-list-page', () => {
 
     assert.deepEqual(element.groups,
         ['Priority', 'Custom-Status']);
+  });
+
+  describe('updated', () => {
+    it('does not refresh when jumpingToIssue', async () => {
+      sinon.stub(element, 'refresh');
+
+      await element.updateComplete;
+      sinon.assert.callCount(element.refresh, 1);
+
+      element._jumpingToIssue = true;
+      element.queryParams = {sort: '-Summary'};
+
+      await element.updateComplete;
+      sinon.assert.callCount(element.refresh, 1);
+
+      element.refresh.restore();
+    });
   });
 
   describe('pagination', () => {

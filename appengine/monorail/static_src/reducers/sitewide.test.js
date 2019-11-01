@@ -145,6 +145,18 @@ describe('sitewide selectors', () => {
       }), 'owner:me');
     });
   });
+
+  describe('jumpingToIssue', () => {
+    it('defaults to false', () => {
+      assert.deepEqual(sitewide.jumpingToIssue({}), false);
+    });
+
+    it('selects using \'jumpingToIssue\'', () => {
+      assert.deepEqual(sitewide.jumpingToIssue({
+        sitewide: {'jumpingToIssue': true}
+      }), true);
+    });
+  });
 });
 
 
@@ -163,6 +175,11 @@ describe('sitewide action creators', () => {
     await stateUpdated;
 
     assert.deepEqual(sitewide.queryParams(store.getState()), {test: 'param'});
+  });
+
+  it('setJumpingToIssue updates jumpingToIssue', () => {
+    store.dispatch(sitewide.setJumpingToIssue(true));
+    assert.deepEqual(sitewide.jumpingToIssue(store.getState()), true);
   });
 
   describe('getServerStatus', () => {

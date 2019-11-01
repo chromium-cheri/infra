@@ -297,6 +297,7 @@ export class MrListPage extends connectStore(LitElement) {
       _isLoggedIn: {type: Boolean},
       _currentUser: {type: Object},
       _usersProjects: {type: Object},
+      _jumpingToIssue: {type: Boolean},
     };
   };
 
