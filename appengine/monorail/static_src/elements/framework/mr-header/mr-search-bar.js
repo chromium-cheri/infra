@@ -13,6 +13,8 @@ import {connectStore, store} from 'reducers/base.js';
 import * as sitewide from 'reducers/sitewide.js';
 import {issueRefToUrl} from 'shared/converters.js';
 
+// Assuming digits as query, for attempting jump-to-issue
+const JUMP_RE = /^\d+$/;
 
 /**
  * `<mr-search-bar>`
@@ -346,16 +348,16 @@ export class MrSearchBar extends connectStore(LitElement) {
     params.q = form.q.value.trim();
     params.can = form.can.value;
 
-    this._navigate(params, newTab);
+    this._continue(params, newTab);
   }
 
   /**
-   * @param  {Object}
-   * @param  {Boolean}
    * Attempt to jump-to-issue, otherwise continue to list view
+   * @param {Object} params URL navigation parameters
+   * @param {Boolean} newTab
    */
-  async _navigate(params, newTab = false) {
-    const JUMP_RE = /^\d+$/;
+  async _continue(params, newTab = false) {
+    let resp;
     if (JUMP_RE.test(params.q)) {
       const message = {
         issueRef: {
@@ -365,21 +367,27 @@ export class MrSearchBar extends connectStore(LitElement) {
       };
 
       try {
-        const resp = await prpcClient.call(
+        resp = await prpcClient.call(
             'monorail.Issues', 'GetIssue', message
         );
-
-        const link = issueRefToUrl(resp.issue, params);
-        store.dispatch(sitewide.setJumpingToIssue(true));
-        return this._page(link);
       } catch (error) {
-        // Do something here 
-        console.log('oh no!');
+        // Fall through to navigateToList
       }
     }
-    this._navigateToList(params, newTab);
+    if (resp && resp.issue) {
+      const link = issueRefToUrl(resp.issue, params);
+      store.dispatch(sitewide.setJumpingToIssue(true));
+      this._page(link);
+    } else {
+      this._navigateToList(params, newTab);
+    }
   }
 
+  /**
+   * Navigate to list view, currently splits on old and new view
+   * @param {Object} params URL navigation parameters
+   * @param {Boolean} newTab
+   */
   _navigateToList(params, newTab = false) {
     // TODO(zhangtiff): Remove this check once list_new is removed
     // when the new list page switches to default.

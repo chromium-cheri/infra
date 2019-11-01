@@ -322,6 +322,7 @@ export class MrListPage extends connectStore(LitElement) {
         handler: () => this._flagIssues(false),
       },
     ];
+    this._jumpingToIssue = false;
 
     // Expose page.js for test stubbing.
     this.page = page;
@@ -348,7 +349,7 @@ export class MrListPage extends connectStore(LitElement) {
   /** @override */
   updated(changedProperties) {
     // Do not refresh if attempting to jump-to-issue
-    if (!this.jumpingToIssue) {
+    if (!this._jumpingToIssue) {
       if (changedProperties.has('projectName') ||
           changedProperties.has('currentQuery') ||
           changedProperties.has('currentCan')) {
@@ -399,7 +400,7 @@ export class MrListPage extends connectStore(LitElement) {
     this.currentQuery = sitewide.currentQuery(state);
     this.currentCan = sitewide.currentCan(state);
     this.columns = sitewide.currentColumns(state);
-    this.jumpingToIssue = sitewide.jumpingToIssue(state);
+    this._jumpingToIssue = sitewide.jumpingToIssue(state);
   }
 
   get starringEnabled() {
