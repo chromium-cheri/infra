@@ -44,8 +44,8 @@ type Args struct {
 	Timeout           time.Duration
 	Priority          int64
 	ParentTaskID      string
-	//Pubsub Topic for status updates on the tests run for the request
-	StatusTopic string
+	//Message identifier to mark status updates on the tests run for this request
+	StatusIdentifier string
 }
 
 // SwarmingNewTaskRequest returns the Swarming request to create the Skylab
@@ -61,12 +61,12 @@ func (a *Args) SwarmingNewTaskRequest() (*swarming.SwarmingRpcsNewTaskRequest, e
 	}
 
 	req := &swarming.SwarmingRpcsNewTaskRequest{
-		Name:         a.Cmd.TaskName,
-		Tags:         a.SwarmingTags,
-		TaskSlices:   slices,
-		Priority:     a.Priority,
-		ParentTaskId: a.ParentTaskID,
-		PubsubTopic:  a.StatusTopic,
+		Name:           a.Cmd.TaskName,
+		Tags:           a.SwarmingTags,
+		TaskSlices:     slices,
+		Priority:       a.Priority,
+		ParentTaskId:   a.ParentTaskID,
+		PubsubUserdata: a.StatusIdentifier,
 	}
 	return req, nil
 }

@@ -68,16 +68,17 @@ func TestProvisionableDimensions(t *testing.T) {
 }
 
 func TestStatusTopic(t *testing.T) {
-	Convey("Given request arguments that specify a Pubsub topic for status updates", t, func() {
+	subtopic := "a subtopic name"
+	Convey("Given request arguments that specify an identifier for status updates", t, func() {
 		args := request.Args{
-			StatusTopic: "a topic name",
+			StatusIdentifier: subtopic,
 		}
 		Convey("when a request is formed", func() {
 			req, err := args.SwarmingNewTaskRequest()
 			So(err, ShouldBeNil)
 			So(req, ShouldNotBeNil)
-			Convey("then request should have the Pubsub topic assigned.", func() {
-				So(req.PubsubTopic, ShouldEqual, "a topic name")
+			Convey("then request should have the identifier assigned.", func() {
+				So(req.PubsubUserdata, ShouldEqual, subtopic)
 			})
 		})
 	})

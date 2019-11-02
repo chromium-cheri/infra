@@ -128,7 +128,7 @@ func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) 
 		ParentTaskID:            a.parentTaskID,
 		Priority:                a.params.GetScheduling().GetPriority(),
 		ProvisionableDimensions: provisionableDimensions,
-		StatusTopic:             a.params.GetNotification().GetPubsubTopic(),
+		StatusIdentifier:        a.params.GetNotification().GetPubsubIdentifier(),
 		SwarmingTags:            a.swarmingTags(cmd),
 		Timeout:                 timeout,
 	}, nil
