@@ -27,6 +27,11 @@ import {prpcClient} from 'prpc-client-instance.js';
 import loadGapi, {fetchGapiEmail} from 'shared/gapi-loader.js';
 import 'shared/typedef.js';
 
+// prpcClient is not actually a protobuf client and therefore not
+// hydrating default values. See crbug.com/monorail/6641
+// Until that is fixed, we have to explicitly define it.
+const DEFAULT_FETCH_ISSUE_LIST_RESPONSE = {totalResults: 0, issues: []};
+
 // Actions
 const SET_ISSUE_REF = 'SET_ISSUE_REF';
 
@@ -863,7 +868,10 @@ export const fetchIssueList =
             sortSpec: params.sort,
           });
 
-      updateData = (resp || {});
+      updateData =
+        Object.entries(resp).length === 0 ?
+          DEFAULT_FETCH_ISSUE_LIST_RESPONSE :
+          resp;
       issuesByRequest[0] = updateData.issues;
       issueLimit = updateData.totalResults;
 
