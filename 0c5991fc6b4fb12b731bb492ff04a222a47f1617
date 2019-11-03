@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e45c5ce1_3b67767f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-03T02:41:53Z",
+      "side": 1,
+      "message": "Does this also work?\n\nIn chromeos it\u0027s CQ-DEPEND\u003d CL:****** (cl number, e.g. 1892425)",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "0c5991fc6b4fb12b731bb492ff04a222a47f1617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7409673_f786ae30",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-03T02:41:53Z",
+      "side": 1,
+      "message": "you can directly return s.StableVersions, line 125, 128, 131 can be removed.",
+      "range": {
+        "startLine": 137,
+        "startChar": 15,
+        "endLine": 137,
+        "endChar": 17
+      },
+      "revId": "0c5991fc6b4fb12b731bb492ff04a222a47f1617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
