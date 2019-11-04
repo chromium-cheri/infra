@@ -16,6 +16,24 @@
       "revId": "ac67de57c83d649f5987e0b39b3e6a336472db98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c5105f_983e7703",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-04T18:04:19Z",
+      "side": 1,
+      "message": "When the app tries to use it, it will get an error.  Errors when accessing replicas are caught in sql.py and the replica name is temporarily added to an \"avoid\" list and the next replica is used.  After 45 seconds the avoid entry is obsolete and the app can try to use that replica again.  That\u0027s on a per GAE instance basis, so each GAE instance will see one error per missing SQL instance per 45 seconds.",
+      "parentUuid": "6e7d5dbe_07971176",
+      "revId": "ac67de57c83d649f5987e0b39b3e6a336472db98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
