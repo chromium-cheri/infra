@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb2eb0dc_93d4242a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1362293
+      },
+      "writtenOn": "2019-11-04T19:23:53Z",
+      "side": 1,
+      "message": "Thanks for checking, I initially thought we needed it but I ran a sql looking for builders that satisfied\n\nAND Bucket \u003d \"global.try\"\nAND Builder NOT LIKE \"%bisect%\"\nAND MasterName !\u003d \"global_try\"\n\n----- Also -----\n\nAND Bucket !\u003d \"global.try\"\nAND Builder NOT LIKE \"%bisect%\"\nAND MasterName \u003d \"global_try\"\n\nAnd found nothing in both queries. So it should be safe to remove this condition.",
+      "parentUuid": "270f37c9_1e2cb773",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "8586ab7e67cd840d57ad1d3c810d42629b03feb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90b88aaf_14cc8188",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
         "patchSetId": 1
