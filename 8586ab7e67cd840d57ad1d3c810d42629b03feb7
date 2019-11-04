@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "270f37c9_1e2cb773",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-04T18:14:12Z",
+      "side": 1,
+      "message": "Do you need the MasterName \u003d \"global_try\" bit, or is the Bucket \u003d \"global.try\" sufficient?\n\nIf the MasterName check doesn\u0027t do anything, let\u0027s get rid of it. We\u0027re slowly trying to phase out the use of master names.",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "8586ab7e67cd840d57ad1d3c810d42629b03feb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90b88aaf_14cc8188",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
         "patchSetId": 1
