@@ -9,8 +9,6 @@ import qs from 'qs';
 import '../mr-dropdown/mr-dropdown.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import ClientLogger from 'monitoring/client-logger';
-import {connectStore, store} from 'reducers/base.js';
-import * as sitewide from 'reducers/sitewide.js';
 import {issueRefToUrl} from 'shared/converters.js';
 
 // Assuming digits as query, for attempting jump-to-issue
@@ -22,7 +20,7 @@ const JUMP_RE = /^\d+$/;
  * The searchbar for Monorail.
  *
  */
-export class MrSearchBar extends connectStore(LitElement) {
+export class MrSearchBar extends LitElement {
   /** @override */
   static get styles() {
     return css`
@@ -377,7 +375,6 @@ export class MrSearchBar extends connectStore(LitElement) {
     }
     if (resp && resp.issue) {
       const link = issueRefToUrl(resp.issue, params);
-      store.dispatch(sitewide.setJumpingToIssue(true));
       this._page(link);
     } else {
       this._navigateToList(params, newTab);

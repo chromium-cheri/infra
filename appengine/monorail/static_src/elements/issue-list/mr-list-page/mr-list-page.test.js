@@ -26,10 +26,6 @@ describe('mr-list-page', () => {
     assert.instanceOf(element, MrListPage);
   });
 
-  it('defaults jumpingToIssue to false', () => {
-    assert.isFalse(element._jumpingToIssue);
-  });
-
   it('shows loading when issues loading', async () => {
     element.fetchingIssueList = true;
 
@@ -192,23 +188,6 @@ describe('mr-list-page', () => {
 
     assert.deepEqual(element.groups,
         ['Priority', 'Custom-Status']);
-  });
-
-  describe('updated', () => {
-    it('does not refresh when jumpingToIssue', async () => {
-      sinon.stub(element, 'refresh');
-
-      await element.updateComplete;
-      sinon.assert.callCount(element.refresh, 1);
-
-      element._jumpingToIssue = true;
-      element.queryParams = {sort: '-Summary'};
-
-      await element.updateComplete;
-      sinon.assert.callCount(element.refresh, 1);
-
-      element.refresh.restore();
-    });
   });
 
   describe('pagination', () => {

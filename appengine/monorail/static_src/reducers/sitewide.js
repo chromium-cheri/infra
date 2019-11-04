@@ -10,7 +10,6 @@ import {prpcClient} from 'prpc-client-instance.js';
 import {SITEWIDE_DEFAULT_CAN, parseColSpec} from 'shared/issue-fields.js';
 
 // Actions
-const SET_JUMPING_TO_ISSUE = 'SET_JUMPING_TO_ISSUE';
 const SET_PAGE_TITLE = 'SET_PAGE_TITLE';
 const SET_QUERY_PARAMS = 'SET_QUERY_PARAMS';
 
@@ -23,7 +22,6 @@ const GET_SERVER_STATUS_SUCCESS = 'GET_SERVER_STATUS_SUCCESS';
 {
   bannerMessage: String,
   bannerTime: Number,
-  jumpingToIssue: Boolean,
   pageTitle: String,
   queryParams: Object,
   readOnly: Boolean,
@@ -42,13 +40,6 @@ const bannerMessageReducer = createReducer('', {
 const bannerTimeReducer = createReducer(0, {
   [GET_SERVER_STATUS_SUCCESS]:
     (_state, action) => action.serverStatus.bannerTime || 0,
-});
-
-/**
- * Sets jumpingToIssue. Used to not reload issuesList page
- */
-const jumpingToIssueReducer = createReducer(false, {
-  [SET_JUMPING_TO_ISSUE]: (_state, action) => action.jumpingToIssue || false,
 });
 
 /**
@@ -80,7 +71,6 @@ export const reducer = combineReducers({
   readOnly: readOnlyReducer,
   queryParams: queryParamsReducer,
   pageTitle: pageTitleReducer,
-  jumpingToIssue: jumpingToIssueReducer,
 
   requests: requestsReducer,
 });
@@ -91,8 +81,6 @@ export const bannerMessage = createSelector(sitewide,
     (sitewide) => sitewide.bannerMessage);
 export const bannerTime = createSelector(sitewide,
     (sitewide) => sitewide.bannerTime);
-export const jumpingToIssue = createSelector(sitewide,
-    (sitewide) => sitewide.jumpingToIssue || false);
 export const queryParams = createSelector(sitewide,
     (sitewide) => sitewide.queryParams || {});
 export const pageTitle = createSelector(sitewide,
@@ -189,11 +177,4 @@ export const getServerStatus = () => async (dispatch) => {
   } catch (error) {
     dispatch({type: GET_SERVER_STATUS_FAILURE, error});
   }
-};
-
-export const setJumpingToIssue = (jumpingToIssue) => {
-  return {
-    type: SET_JUMPING_TO_ISSUE,
-    jumpingToIssue,
-  };
 };
