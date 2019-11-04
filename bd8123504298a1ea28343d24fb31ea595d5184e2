@@ -93,6 +93,30 @@
       "revId": "bd8123504298a1ea28343d24fb31ea595d5184e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e51f9efb_07eb6b2c",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-04T17:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d705083_2f61007e",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 66
+      },
+      "revId": "bd8123504298a1ea28343d24fb31ea595d5184e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
