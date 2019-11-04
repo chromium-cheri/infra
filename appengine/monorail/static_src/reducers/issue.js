@@ -844,6 +844,11 @@ export const fetchIssueList =
     let totalCalls;
     const itemsPerCall = (pagination.maxItems || 1000);
 
+    // prpcClient is not actually a protobuf client and therefore not
+    // hydrating default values. See crbug.com/monorail/6641
+    // Until that is fixed, we have to explicitly define it.
+    const defaultFetchListResponse = {totalResults: 0, issues: []};
+
     const can = Number.parseInt(params.can) || undefined;
 
     dispatch({type: FETCH_ISSUE_LIST_START});
@@ -863,7 +868,10 @@ export const fetchIssueList =
             sortSpec: params.sort,
           });
 
-      updateData = (resp || {});
+      updateData =
+        Object.entries(resp).length === 0 ?
+          defaultFetchListResponse :
+          resp;
       issuesByRequest[0] = updateData.issues;
       issueLimit = updateData.totalResults;
 
