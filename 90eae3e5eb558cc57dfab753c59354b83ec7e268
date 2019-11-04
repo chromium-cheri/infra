@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "948a1cff_a46ed687",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-04T18:41:28Z",
+      "side": 1,
+      "message": "It would be great if the list page didn\u0027t have to know about jump to issue.\n\nI\u0027m assuming this is here to prevent temporarily switching to the list view and/or triggering a refresh?\n\nAny alternatives that can achieve the same result?",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 52
+      },
+      "revId": "90eae3e5eb558cc57dfab753c59354b83ec7e268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "332f4f41_3d604a69",
         "filename": "appengine/monorail/static_src/test/setup.js",
         "patchSetId": 6
