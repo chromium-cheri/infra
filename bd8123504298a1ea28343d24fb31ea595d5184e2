@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9369156b_6d2851b8",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-04T17:39:49Z",
+      "side": 1,
+      "message": "Good catch! Fixed",
+      "parentUuid": "e84030ea_e0c84f49",
+      "range": {
+        "startLine": 869,
+        "startChar": 12,
+        "endLine": 869,
+        "endChar": 28
+      },
+      "revId": "bd8123504298a1ea28343d24fb31ea595d5184e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69aa0fc3_464c65eb",
         "filename": "appengine/monorail/static_src/reducers/issue.test.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "bd8123504298a1ea28343d24fb31ea595d5184e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d705083_2f61007e",
+        "filename": "appengine/monorail/static_src/reducers/issue.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-04T17:39:49Z",
+      "side": 1,
+      "message": "Remove this test case overall as jspb enforces this.",
+      "parentUuid": "69aa0fc3_464c65eb",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 66
+      },
+      "revId": "bd8123504298a1ea28343d24fb31ea595d5184e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
