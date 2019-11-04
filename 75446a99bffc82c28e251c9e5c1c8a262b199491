@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a1c277_3c5921a4",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-04T17:47:55Z",
+      "side": 1,
+      "message": "one more nit, please move this closer to where it is used\nhttp://go/js-style#features-declared-when-needed",
+      "revId": "75446a99bffc82c28e251c9e5c1c8a262b199491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
