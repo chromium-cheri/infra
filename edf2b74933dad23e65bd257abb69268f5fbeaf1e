@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9882171f_e6c5d427",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-05T22:30:30Z",
+      "side": 1,
+      "message": "this is confusing given that --json-output\u003d- exists\nhow about \"render-to-stdout\"?",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "edf2b74933dad23e65bd257abb69268f5fbeaf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff97f82_1a5c4c44",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-05T22:30:30Z",
+      "side": 1,
+      "message": "error out if json-output \u003d\u003d \"-\" \u0026\u0026 emitToStdout !\u003d \"\" ?",
+      "revId": "edf2b74933dad23e65bd257abb69268f5fbeaf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
