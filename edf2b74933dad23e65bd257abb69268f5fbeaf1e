@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0c98a40_92fb6d25",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-05T22:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9882171f_e6c5d427",
+      "range": {
+        "startLine": 65,
+        "startChar": 38,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "edf2b74933dad23e65bd257abb69268f5fbeaf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ff97f82_1a5c4c44",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "edf2b74933dad23e65bd257abb69268f5fbeaf1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb9a9dad_dbf22bd1",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-05T22:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff97f82_1a5c4c44",
+      "revId": "edf2b74933dad23e65bd257abb69268f5fbeaf1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
