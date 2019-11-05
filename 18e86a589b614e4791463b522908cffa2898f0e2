@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f164f3b9_12ae4096",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-05T22:40:13Z",
+      "side": 1,
+      "message": "Why * instead of Object?",
+      "revId": "18e86a589b614e4791463b522908cffa2898f0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd747045_a9123ef2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-05T22:40:13Z",
+      "side": 1,
+      "message": "Here\u0027s an opportunity for another one: Boolean -\u003e boolean.",
+      "revId": "18e86a589b614e4791463b522908cffa2898f0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
