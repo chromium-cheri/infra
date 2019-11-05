@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0ce2a5d_a08bd4e1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-05T20:33:06Z",
+      "side": 1,
+      "message": "This would only make sense in the prod skylab environment. We shouldn\u0027t have environment-specific strings hard coded into our tools.",
+      "revId": "dea06cd5f247efea90545d0493a19193c2aff156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
