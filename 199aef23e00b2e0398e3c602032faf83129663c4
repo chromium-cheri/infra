@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d5dceb_e5c5a20d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-05T19:31:30Z",
+      "side": 1,
+      "message": "scriptS",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "199aef23e00b2e0398e3c602032faf83129663c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2386d985_2525b3e2",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-05T19:31:30Z",
+      "side": 1,
+      "message": "is the impossibility of misspelled version actually caught in tests? :P",
+      "revId": "199aef23e00b2e0398e3c602032faf83129663c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
