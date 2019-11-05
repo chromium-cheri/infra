@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6195ee9b_955d6fd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-05T20:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65d5dceb_e5c5a20d",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "199aef23e00b2e0398e3c602032faf83129663c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2386d985_2525b3e2",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "199aef23e00b2e0398e3c602032faf83129663c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46745796_bb5c8723",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-05T20:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2386d985_2525b3e2",
+      "revId": "199aef23e00b2e0398e3c602032faf83129663c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
