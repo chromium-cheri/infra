@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8f426e3_5aeebafa",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-05T01:04:48Z",
+      "side": 1,
+      "message": "This docstring is out of date.  Also, maybe rewrite it to say what is checked since there is a Returns section that describes the return object.",
+      "revId": "c63522959db3bf084a5f7112dbf683f1193a262a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
