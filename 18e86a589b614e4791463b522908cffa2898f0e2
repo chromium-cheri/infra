@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8962d50_4f0f1293",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-06T21:59:39Z",
+      "side": 1,
+      "message": "Ah, that was a flag to myself that it isn\u0027t actually clear what is being passed in here. Did some digging and sorted these cases out.",
+      "parentUuid": "f164f3b9_12ae4096",
+      "revId": "18e86a589b614e4791463b522908cffa2898f0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd747045_a9123ef2",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "18e86a589b614e4791463b522908cffa2898f0e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752e3e51_0ebcd1c1",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-06T21:59:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd747045_a9123ef2",
+      "revId": "18e86a589b614e4791463b522908cffa2898f0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
