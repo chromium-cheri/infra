@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e9a0f9f_e0a96956",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-06T22:04:27Z",
+      "side": 1,
+      "message": "can we mark in the logs that this is a firmware SV e.g.\n\nlogging.Debugf(ctx, \"firmware: %v\", u)\n\nand change the other to\n\nlogging.Debugf(ctx, \"cros stable version: %v\", u)",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f06a85e_2a17abb8",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-06T22:04:27Z",
+      "side": 1,
+      "message": "can we add a dedicated error if the file `res` is empty?\n\nThe stable version file should never be empty, but surfacing it as a dedicated error early could be useful.",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99f72be_bc40a250",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-06T22:04:27Z",
+      "side": 1,
+      "message": "can we add a check and dedicated error if outDir is \"\"?",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefe7240_467e85f1",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-06T22:04:27Z",
+      "side": 1,
+      "message": "Do we want to abort the entire loop if we have an error?",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e707441_ccb65a0a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-06T22:04:27Z",
+      "side": 1,
+      "message": "can we validate the input and make sure that name and version are not empty and don\u0027t contain the character \u0027/\u0027.",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d56030e4_f5b69f1b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-06T22:04:27Z",
+      "side": 1,
+      "message": "same comment, can we check that ...GetName() and ...GetVersion() are not empty and don\u0027t contain \u0027/\u0027 ...",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccdab473_da2327f2",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-06T22:04:27Z",
+      "side": 1,
+      "message": "Can we restructure this as:\n\nreadwrite :\u003d mm.GetReadwriteFirmwareVersion()\nif readwrite !\u003d \"\" {\n    return readwrite\n}\nreadonly :\u003d mm.GetReadonlyFirmwareVersion()\nreturn readonly\n\nAlso, should we panic or return an error if both readwrite and readonly are \"\"?",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
