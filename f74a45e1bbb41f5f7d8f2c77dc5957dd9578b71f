@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76b2f7f2_370d082f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T22:59:01Z",
+      "side": 1,
+      "message": "please add manual test \"stable_version2 --version\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a96ed55_ac7195a9",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T22:59:01Z",
+      "side": 1,
+      "message": "re-sort",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73aef71f_217b268a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T22:59:01Z",
+      "side": 1,
+      "message": "order:\n\nvar Version \u003d \u0026subcommands.Command{\n..\n\n\ntype versionRun..\n\nfunc (c *versionRun) Run ...\n\nfunc (c *versionRun) innerRun ...",
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3daf773_f9c224d0",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T22:59:01Z",
+      "side": 1,
+      "message": "do you run \"stable_version2 --version\" to verify? I don\u0027t see this function actually. Same for findStableVersion2Package.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b93e3cc4_7a523545",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T22:59:01Z",
+      "side": 1,
+      "message": "I don\u0027t get this order of the words here probably because of my poor english ...",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
