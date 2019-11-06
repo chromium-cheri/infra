@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e94e369c_b8e2dab0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T23:02:05Z",
+      "side": 1,
+      "message": "add manual test for this subcommand.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "1fd495062b7b4fcf30bccdf658d5c0a7384e6cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4270862b_6897e98c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T23:02:05Z",
+      "side": 1,
+      "message": "re-sort",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "1fd495062b7b4fcf30bccdf658d5c0a7384e6cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed743127_292a56c0",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T23:02:05Z",
+      "side": 1,
+      "message": "It\u0027s not true, update_lab_tools doesn\u0027t include this tool.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "1fd495062b7b4fcf30bccdf658d5c0a7384e6cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fe4dde1_c86d79e9",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-06T23:02:05Z",
+      "side": 1,
+      "message": "same comments as last CL, I don\u0027t see this CL could actually run as it may miss some imports. Please verify it can be run before submitting.",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "1fd495062b7b4fcf30bccdf658d5c0a7384e6cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
