@@ -12,6 +12,7 @@ DEPS="$2"
 
 CPPFLAGS="-I${DEPS}/include"
 LDFLAGS="-L$DEPS/lib"
+EXPATDIR="${DEPS}"
 CFLAGS=""
 
 # Write the "version" file. This is used by the "GIT-VERSION-GEN" script to pull
@@ -92,9 +93,10 @@ fi
 
 export CPPFLAGS
 export CFLAGS
+export EXPATDIR
 export LDFLAGS
 export LIBS
 
 make configure
-./configure --host="$CROSS_TRIPLE" --prefix="$PREFIX" --with-libpcre2
+./configure --host="$CROSS_TRIPLE" --prefix="$PREFIX" --with-libpcre2 --with-expat="$EXPATDIR"
 make install -j$(nproc)

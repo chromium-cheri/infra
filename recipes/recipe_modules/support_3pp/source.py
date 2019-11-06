@@ -51,17 +51,20 @@ def resolve_latest(api, spec):
 
     highest_cmp = parse_version('0')
     highest_str = ''
+    print 'asdf2'
     for line in step.stdout.splitlines():
       _hash, ref = line.split('\t')
       if ref.startswith('refs/tags/'):
         tag = ref[len('refs/tags/'):]
         m = rx.match(tag)
         if m:
+          print 'm :' + str(m)
           v_str = m.group(1)
           if source_method_pb.version_join:
             v_str = '.'.join(v_str.split(source_method_pb.version_join))
 
           v = parse_version(v_str)
+          print v
           if v > highest_cmp:
             highest_cmp = v
             highest_str = v_str
@@ -152,12 +155,15 @@ def fetch_source(api, workdir, spec, version, spec_lookup, ensure_built):
 
 
 def _do_checkout(api, workdir, spec, version):
+  print '_do_checkout'
+  print workdir
   method_name, source_method_pb = spec.source_method
   source_pb = spec.create_pb.source
 
   checkout_dir = workdir.checkout
   if source_pb.subdir:
     checkout_dir = checkout_dir.join(*(source_pb.subdir.split('/')))
+  print checkout_dir
 
   api.file.ensure_directory(
     'mkdir -p [workdir]/checkout/%s' % (str(source_pb.subdir),), checkout_dir)

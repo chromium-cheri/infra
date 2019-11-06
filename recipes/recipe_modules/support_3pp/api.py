@@ -549,6 +549,9 @@ class Support3ppApi(recipe_api.RecipeApi):
     known_package_specs = self.m.file.glob_paths(
       'find package specs', path,
       self.m.path.join('*', '3pp.pb'))
+    print 'asdf1'
+    print path
+    print known_package_specs
 
     discovered = set()
 
