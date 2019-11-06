@@ -33,6 +33,91 @@
       "revId": "84519f023a85b4a0e9413b18eb4fd29b86fe3e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7d1159_6773709d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/track-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-06T00:18:45Z",
+      "side": 1,
+      "message": "in keeping with that I think this field will be called elsewhere, pubsub-tag",
+      "revId": "84519f023a85b4a0e9413b18eb4fd29b86fe3e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b232d3_d7981cc5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/track-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-06T00:18:45Z",
+      "side": 1,
+      "message": "This should be the only behavior. swarming IDs on their own are not meaningful, without knowing which namespace (e.g. which swarmig instance) they correspond to. We\u0027ve falling into this trap in a few places before, of treating ID strings as useful in their own right, and needed to go fix it several times.",
+      "revId": "84519f023a85b4a0e9413b18eb4fd29b86fe3e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d930fb_e7b78af7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/track-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-06T00:18:45Z",
+      "side": 1,
+      "message": "delete commented-out code",
+      "revId": "84519f023a85b4a0e9413b18eb4fd29b86fe3e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb976f2e_dd8c7d2d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/track-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-06T00:18:45Z",
+      "side": 1,
+      "message": "this struct is mixing arguments (determined at argument parsing time) with fields that are determined during the run. That\u0027s confusing and potentially brittle. For instance, idChannel here is only valid after we follow the right codepath withing innerRun.\n\nInstead, results or runtime information should just not be stored on this struct; instead, it should be passed around as arguments when necessary.",
+      "revId": "84519f023a85b4a0e9413b18eb4fd29b86fe3e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85a4a5e_efac69cb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/track-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-06T00:18:45Z",
+      "side": 1,
+      "message": "mutating this field is a code smell. Instead, create the channel as a local variable and pass it to the methods that need to use it.",
+      "revId": "84519f023a85b4a0e9413b18eb4fd29b86fe3e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
