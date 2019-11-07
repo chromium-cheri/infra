@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "62fab015_4f4f5c50",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-07T05:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d78d56_28397230",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "afc5232379e2ee0095abe7298d2ce1789a63552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9aa4f8de_6fcf3b36",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "afc5232379e2ee0095abe7298d2ce1789a63552d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c53ae70_1558957b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-07T05:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa4f8de_6fcf3b36",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "afc5232379e2ee0095abe7298d2ce1789a63552d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
