@@ -125,7 +125,7 @@ func (i *Info) loadDUTInfo(ctx context.Context, b *swmbot.Info) (*inventory.Devi
 	if i.fetchFreshDUTInfo {
 		s, i.err = dutinfo.LoadFresh(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update, GetStableVersion)
 	} else {
-		s, i.err = dutinfo.LoadCached(ctx, b, i.fetchFreshDUTInfo, i.labelUpdater.update, GetStableVersion)
+		s, i.err = dutinfo.LoadCached(ctx, b, i.labelUpdater.update, GetStableVersion)
 	}
 	if i.err != nil {
 		return nil, nil
