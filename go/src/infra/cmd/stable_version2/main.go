@@ -35,6 +35,7 @@ func getApplication() *cli.Application {
 			cmd.UpdateWithOmaha,
 			subcommands.Section("Misc"),
 			cmd.Version,
+			cmd.Update,
 		},
 	}
 }
