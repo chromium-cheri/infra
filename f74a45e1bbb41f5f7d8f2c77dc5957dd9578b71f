@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2619378f_c497e251",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-07T01:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a96ed55_ac7195a9",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73aef71f_217b268a",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
         "patchSetId": 2
@@ -62,6 +86,24 @@
       "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e56443_aaacfff5",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-07T01:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73aef71f_217b268a",
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "da116d45_4d793b6b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-07T01:00:29Z",
+      "side": 1,
+      "message": "That was intentionally not included in this commit originally. This commit just defined the command rather than wiring it up in main.go.\n\nAdding the command in main.go",
+      "parentUuid": "f3daf773_f9c224d0",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b93e3cc4_7a523545",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
         "patchSetId": 2
@@ -108,6 +174,30 @@
       "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1a189be_f77c91cd",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-07T01:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93e3cc4_7a523545",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "f74a45e1bbb41f5f7d8f2c77dc5957dd9578b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
