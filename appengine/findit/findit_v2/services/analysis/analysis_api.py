@@ -1532,60 +1532,61 @@ class AnalysisAPI(object):
     self.RerunBasedAnalysis(context, build.id)
 
   @staticmethod
-  def _RequestReview(project_api, revert, culprit):
+  @ndb.transactional
+  def _RequestReview(project_api, revert_description, culprit):
     """Requests manual review of the created revert with appropriate message.
 
     Args:
       project_api (ProjectAPI): API for project specific logic.
-      revert: The created revert's information as returned by
-          project_api.CreatRevert().
+      revert_description(str): Description for the revert.
       culprit: The culprit entity.
 
     Returns:
       The CulpritAction entity describing the action taken, None if no action
       was performed.
     """
-    bug_link = gerrit.CreateFinditWrongBugLink(
-        gerrit.FINDIT_BUILD_FAILURE_COMPONENT, culprit.key.id(),
-        culprit.gitiles_id)
-    request_review_message = project_api.REQUEST_REVIEW.format(
-        bug_link=bug_link)
-    project_api.RequestReview(revert, request_review_message)
-    action = CulpritAction.Create(
-        culprit,
-        CulpritAction.REVERT,
-        revert_committed=False,
-        revert_change=revert['_number'])
-    action.put()
-    return action
+    previous_action = CulpritAction.CreateKey(culprit).get()
+    if not previous_action:
+      bug_link = gerrit.CreateFinditWrongBugLink(
+          gerrit.FINDIT_BUILD_FAILURE_COMPONENT, culprit.key.id(),
+          culprit.gitiles_id)
+      request_review_message = project_api.REQUEST_REVIEW.format(
+          bug_link=bug_link)
+      project_api.AsyncRequestReview(culprit, revert_description,
+                                     request_review_message)
+      action = CulpritAction.Create(
+          culprit, CulpritAction.REVERT, revert_committed=False)
+      action.put()
+      return action
+    return previous_action
 
   @staticmethod
-  def _CommitRevert(project_api, revert, culprit):
+  @ndb.transactional
+  def _CommitRevert(project_api, revert_description, culprit):
     """Commits a previously created revert, and saves action to datastore.
 
     Args:
       project_api (ProjectAPI): API for project specific logic.
-      revert: The created revert's information as returned by
-          project_api.CreatRevert().
+      revert_description (str): Description for the revert.
       culprit: The culprit entity.
 
     Returns:
       The CulpritAction entity describing the action taken, None if no action
       was performed.
     """
-    bug_link = gerrit.CreateFinditWrongBugLink(
-        gerrit.FINDIT_BUILD_FAILURE_COMPONENT, culprit.key.id(),
-        culprit.gitiles_id)
-    if project_api.CommitRevert(
-        revert, project_api.REQUEST_CONFIRMATION.format(bug_link=bug_link)):
-      action = CulpritAction.Create(
-          culprit,
-          CulpritAction.REVERT,
-          revert_committed=True,
-          revert_change=revert['_number'])
+    previous_action = CulpritAction.CreateKey(culprit).get()
+    if not previous_action:
+      bug_link = gerrit.CreateFinditWrongBugLink(
+          gerrit.FINDIT_BUILD_FAILURE_COMPONENT, culprit.key.id(),
+          culprit.gitiles_id)
+      request_confirmation_message = project_api.REQUEST_CONFIRMATION.format(
+          bug_link=bug_link)
+      project_api.AsyncCommitRevert(culprit, revert_description,
+                                    request_confirmation_message)
+      action = CulpritAction.Create(culprit, CulpritAction.REVERT)
       action.put()
       return action
-    return None
+    return previous_action
 
   @staticmethod
   def _CheckIfReverted(cl_details, culprit, service_account):
@@ -1611,6 +1612,8 @@ class AnalysisAPI(object):
       return True, False
     return False, False
 
+
+  @ndb.transactional(xg=True)
   def _Notify(self, project_api, culprit, log_message, silent=False):
     """Posts notification to the culprit CL and save the change to datastore.
 
@@ -1626,12 +1629,16 @@ class AnalysisAPI(object):
       The CulpritAction entity describing the action taken, None if no action
       was performed.
     """
-    logging.info('Notifying culprit %s, %s', culprit.key.id(), log_message)
-    message = self._ComposeRevertDescription(project_api, culprit, silent)
-    project_api.NotifyCulprit(culprit, message, silent_notification=silent)
-    action = CulpritAction.Create(culprit, CulpritAction.CULPRIT_NOTIFIED)
-    action.put()
-    return action
+    previous_action = CulpritAction.CreateKey(culprit).get()
+    if not previous_action:
+      logging.info('Notifying culprit %s, %s', culprit.key.id(), log_message)
+      message = self._ComposeRevertDescription(project_api, culprit, silent)
+      project_api.AsyncNotifyCulprit(
+          culprit, message, silent_notification=silent)
+      action = CulpritAction.Create(culprit, CulpritAction.CULPRIT_NOTIFIED)
+      action.put()
+      return action
+    return previous_action
 
   @staticmethod
   def _ComposeRevertDescription(project_api, culprit, confirm_only=False):

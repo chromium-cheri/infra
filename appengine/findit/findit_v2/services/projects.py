@@ -136,7 +136,7 @@ GERRIT_PROJECTS = {
 # Project related configs.
 PROJECT_CFG = {
     'chromium': {
-        'project_api': ChromiumProjectAPI(),
+        'project_api': ChromiumProjectAPI('chromium'),
         'should_group_failures': False,
         # Heurisitic analysis.
         'should_get_compile_suspects': True,
@@ -151,7 +151,7 @@ PROJECT_CFG = {
         'automated_account_whitelist': constants.NO_AUTO_COMMIT_REVERT_ACCOUNTS,
     },
     'chromeos': {
-        'project_api': ChromeOSProjectAPI(),
+        'project_api': ChromeOSProjectAPI('chromeos'),
         'should_group_failures': True,
         'should_get_compile_suspects': False,
     }

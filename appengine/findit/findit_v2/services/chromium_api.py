@@ -28,6 +28,9 @@ from waterfall import build_util
 
 class ChromiumProjectAPI(ProjectAPI):
 
+  def __init__(self, project_name='chromium'):
+    self.project_name = project_name
+
   def ExtractSignalsForCompileFailure(self, failure_info):
     return extract_compile_signal.ExtractSignalsForCompileFailure(
         failure_info, FinditHttpClient())
