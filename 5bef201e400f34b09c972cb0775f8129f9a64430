@@ -16,6 +16,24 @@
       "revId": "5bef201e400f34b09c972cb0775f8129f9a64430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b965270_9f01595e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-07T00:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f59b931_6da6ec02",
+      "revId": "5bef201e400f34b09c972cb0775f8129f9a64430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
