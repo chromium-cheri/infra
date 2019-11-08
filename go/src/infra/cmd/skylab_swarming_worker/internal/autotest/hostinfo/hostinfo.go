@@ -15,8 +15,9 @@ import (
 // pass host information to Autotest and receive host information
 // changes from Autotest.
 type HostInfo struct {
-	Labels     []string          `json:"labels"`
-	Attributes map[string]string `json:"attributes"`
+	Labels         []string          `json:"labels"`
+	Attributes     map[string]string `json:"attributes"`
+	StableVersions map[string]string `json:"stable_versions"`
 }
 
 type versionedHostInfo struct {
@@ -24,7 +25,9 @@ type versionedHostInfo struct {
 	SerializerVersion int `json:"serializer_version"`
 }
 
-const supportedSerializerVersion = 1
+// current serializer version:                 2
+// current supported serializer versions:  {1, 2}
+const currentSerializerVersion = 2
 
 // Unmarshal deserializes a HostInfo struct from a slice of bytes.
 func Unmarshal(blob []byte) (*HostInfo, error) {
@@ -32,18 +35,20 @@ func Unmarshal(blob []byte) (*HostInfo, error) {
 	if err := json.Unmarshal(blob, &vhi); err != nil {
 		return nil, err
 	}
-	if vhi.SerializerVersion != supportedSerializerVersion {
-		return nil, fmt.Errorf("Can not unmarshal HostInfo with serializer version %d",
-			vhi.SerializerVersion)
+	version := vhi.SerializerVersion
+	switch version {
+	case 1:
+	case 2:
+		return vhi.HostInfo, nil
 	}
-	return vhi.HostInfo, nil
+	return nil, fmt.Errorf("Can not unmarshal HostInfo with serializer version %d", version)
 }
 
 // Marshal serializes the HostInfo struct into a slice of bytes.
 func Marshal(hi *HostInfo) ([]byte, error) {
 	vhi := versionedHostInfo{
 		HostInfo:          hi,
-		SerializerVersion: supportedSerializerVersion,
+		SerializerVersion: currentSerializerVersion,
 	}
 	return json.Marshal(vhi)
 }
