@@ -1,0 +1,358 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0de4b16_0d075d25",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "what is the target audience? the taskqueue service will ignore this\n\nsame below",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9180f06_1037d6b0",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "please decode ndb.Key from urlsafe-string here",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4805dbdd_9181df24",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "it would be simpler if we passed the task args as JSON-encoded request body. Then we wouldn\u0027t have to do things like this",
+      "range": {
+        "startLine": 44,
+        "startChar": 63,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c18b7a_8a63530f",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "non-success can be different, but we have the same reaction to it: retry.\nwhat if the CL was deleted? this means we will keep trying for nothing, although Gerrit told us that the Cl does not exist. In this case, there is no point in retrying",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d30e12e_56a5885c",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "this must be done in a transaction\n\nthe general rule is: if you read an entity from DS, change it and save it back, it gotta be in a transaction",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdca350_0a0db1ce",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "there is a slight chance of overwriting revert_change field in case the task got triggered twice (it may happen). Let\u0027s at least log revert[\u0027id\u0027] so that we can debug this if this happens",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3fe074_1cc8214d",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "so, we didn\u0027t have this check before, i.e. we could request review multiple times?",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43c305f3_bbdf08d1",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "please invert this condition, so that the code below is less indented\n\nsame below. In general, I wish this code was not copied 3 times.",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83e28182_fceefb89",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "this parameter is culprit_link, a human-consumable URL. culprit.key.id() is not a human consumable URL. Do we have tests that verify correctness of this code?",
+      "range": {
+        "startLine": 1551,
+        "startChar": 49,
+        "endLine": 1551,
+        "endChar": 66
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7c8eac_c4a50674",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "why is this needed? i see only one entity group: CulpritAction",
+      "range": {
+        "startLine": 1616,
+        "startChar": 21,
+        "endLine": 1616,
+        "endChar": 28
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016110a5_fec6896c",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "this ignores __init__ in the base class. it should call it instead of copy-pasting the function body here",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "475adfa0_114ddb3d",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "this seems to be specific to the callsite. I think this func should accept an ndb.Key, and it is handler\u0027s job to decode a string to an ndb.key",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8b947b_54829a4a",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "code below is not project specific. why is it in project_api.py? is there a module about gerrit? same below",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed0f814_348a574d",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "looks like we are encoding python value as query string parameters? this is not very type safe.\nit would be more type safe to pass it as a JSON object in the request body\nexample: https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/cr-buildbucket/tq.py;l\u003d24?q\u003denqueue_async\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "range": {
+        "startLine": 389,
+        "startChar": 8,
+        "endLine": 389,
+        "endChar": 14
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbee0473_d26066d8",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "please add an assert that ndb.in_transaction()",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a94e6a_effe8712",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "most of this is copy-pasted 3 times. Can we reduce the duplication?",
+      "range": {
+        "startLine": 471,
+        "startChar": 3,
+        "endLine": 484,
+        "endChar": 5
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7adbaa_0beb2777",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4abb29f8_2da15eaa",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-08T20:54:31Z",
+      "side": 1,
+      "message": "why 2?\nthis means the task will have only 3 attempts to post a CL comment. if gerrit is having an outage, then it will be never posted\n\ni think i\u0027d rather define the limit with a duration, not number of attempts",
+      "range": {
+        "startLine": 107,
+        "startChar": 22,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
