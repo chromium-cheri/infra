@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acc572d2_a9716352",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-08T06:59:51Z",
+      "side": 1,
+      "message": "The way this should be landed is that both ssw and autotest need to be modified to accept v2 before any of them start writing v2.  Otherwise, one of them will start writing v2 before the other supports unmarshaling v2.",
+      "revId": "d8aa82ac7b977780b6f780b9cfeba30341a4ea17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9421a26b_ea855a84",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-08T06:59:51Z",
+      "side": 1,
+      "message": "I think it\u0027s more natural as a switch/case.  This range test on the version is weird.",
+      "revId": "d8aa82ac7b977780b6f780b9cfeba30341a4ea17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0fd7a4a_de78b4b6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-08T06:59:51Z",
+      "side": 1,
+      "message": "This is inaccurate since you\u0027re roundtripping as v2.  We only marshal as v2.",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "d8aa82ac7b977780b6f780b9cfeba30341a4ea17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
