@@ -65,10 +65,10 @@ func GetCrosStableVersion(ctx context.Context, buildTarget string) (string, erro
 // PutCrosStableVersion writes a stable version for ChromeOS to datastore
 func PutCrosStableVersion(ctx context.Context, buildTarget string, cros string) error {
 	if buildTarget == "" {
-		return fmt.Errorf("PutCrosStableVersion: buildTarget cannot be nil")
+		return fmt.Errorf("PutCrosStableVersion: buildTarget cannot be \"\"")
 	}
 	if cros == "" {
-		return fmt.Errorf("PutCrosStableVersion: cros cannot be nil")
+		return fmt.Errorf("PutCrosStableVersion: cros cannot be \"\"")
 	}
 	entity := &crosStableVersionEntity{ID: buildTarget, Cros: cros}
 	if err := datastore.Put(ctx, entity); err != nil {
@@ -133,6 +133,28 @@ func PutFaftStableVersion(ctx context.Context, buildTarget string, model string,
 		return errors.Annotate(err, "PutFaftStableVersion").Err()
 	}
 	return nil
+}
+
+// PutStableVersion -- put a kind of stableversion selected by kind to datastore
+func PutStableVersion(ctx context.Context, kind string, buildTarget string, model string, version string) error {
+	if kind == "" {
+		return fmt.Errorf("PutStableVersion: kind cannot be \"\"")
+	}
+	if buildTarget == "" {
+		return fmt.Errorf("PutStableVersion: buildTarget cannot be \"\"")
+	}
+	switch kind {
+	case "cros":
+		if model == "" {
+			return PutCrosStableVersion(ctx, buildTarget, version)
+		}
+		return fmt.Errorf("PutStableVersion: model must be \"\" for cros version")
+	case "faft":
+		return PutFaftStableVersion(ctx, buildTarget, model, version)
+	case "firmware":
+		return PutFirmwareStableVersion(ctx, buildTarget, model, version)
+	}
+	return fmt.Errorf("PutStableVersion: unrecognized kind %s", kind)
 }
 
 func combineBuildTargetModel(buildTarget string, model string) (string, error) {
