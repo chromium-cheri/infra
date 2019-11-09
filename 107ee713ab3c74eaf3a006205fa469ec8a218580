@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ab4c00db_81e669ef",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-09T01:22:55Z",
+      "side": 1,
+      "message": "ok, if the codebase is already using both, then i\u0027m not qualified to know which is preferable here.",
+      "parentUuid": "cb97bbad_f785642d",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 29
+      },
+      "revId": "107ee713ab3c74eaf3a006205fa469ec8a218580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6e37705_88dc42f8",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.test.js",
         "patchSetId": 7
