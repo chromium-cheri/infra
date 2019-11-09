@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "04fc2ffd_53a8258f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-09T00:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c08c953_65f57c6b",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "107ee713ab3c74eaf3a006205fa469ec8a218580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ae3e52f_07c334c2",
         "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1692918a_fd804a28",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-09T00:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae3e52f_07c334c2",
+      "range": {
+        "startLine": 358,
+        "startChar": 8,
+        "endLine": 358,
+        "endChar": 18
+      },
+      "revId": "107ee713ab3c74eaf3a006205fa469ec8a218580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34dc7746_9cf73849",
         "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-08T15:15:31Z",
       "side": 1,
       "message": "Could we keep this consistent with how the rest of the frontend makes and processes pRPC calls\nthe thenable. \n\ni.e\nconst getIssuePromise \u003d prpcClient.call(\n\t  \u0027monorail.Issues\u0027, \u0027GetIssue\u0027, message\n      );\n      getIssuePromise.then((resp) \u003d\u003e {\n\tconst link \u003d issueRefToUrl(resp.issue, params);\n\tthis._page(link);\n      }, (error) \u003d\u003e {\n\tthis._navigateToList(params, newTab);\n      });\n    } else {\n      this._navigateToList(params, newTab);\n    }\n\n\nAnd we wouldn\u0027t have to return the empty promise.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 29
+      },
+      "revId": "107ee713ab3c74eaf3a006205fa469ec8a218580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb97bbad_f785642d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-09T00:55:23Z",
+      "side": 1,
+      "message": "async / await is syntatic sugar to make the code appear more synchronous. I believe async await is the preferred method. A quick search in monorail\u0027s codebase shows that we\u0027re using a mixture of await/await and promise chain.\nIf you\u0027d like I can change the the other prpc client call in this file to use async await.\n\nIn regards to the promise return, don\u0027t actually need it here. Removed.",
+      "parentUuid": "34dc7746_9cf73849",
       "range": {
         "startLine": 368,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "05c7c10b_1365d864",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-09T00:55:23Z",
+      "side": 1,
+      "message": "adding \"x\" before \"it\" skips the test, though I can\u0027t find mocha\u0027s documentation on it. It\u0027s ported from Jasmine though: https://jasmine.github.io/api/3.5/global.html#xit\n\nYeah, will file a bug and move the TODO to that bug.",
+      "parentUuid": "d6e37705_88dc42f8",
+      "range": {
+        "startLine": 250,
+        "startChar": 17,
+        "endLine": 251,
+        "endChar": 3
+      },
+      "revId": "107ee713ab3c74eaf3a006205fa469ec8a218580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f97e3797_771f8195",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 7
@@ -125,6 +221,24 @@
       "revId": "107ee713ab3c74eaf3a006205fa469ec8a218580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0089a65a_2e40009f",
+        "filename": "appengine/monorail/static_src/test/setup.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-09T00:55:23Z",
+      "side": 1,
+      "message": "Nevermind, verified that beforeEach is actually running.",
+      "parentUuid": "802180ca_e613f6ce",
+      "revId": "107ee713ab3c74eaf3a006205fa469ec8a218580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
