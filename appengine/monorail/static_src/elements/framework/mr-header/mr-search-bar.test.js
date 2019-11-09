@@ -167,7 +167,7 @@ describe('mr-search-bar', () => {
 
       form.dispatchEvent(new Event('submit'));
 
-      await element._continue;
+      await element._navigateToNext;
 
       const expected = issueRefToUrl('hello world', {q: '123', can: '1'});
       sinon.assert.calledWith(element._page, expected);

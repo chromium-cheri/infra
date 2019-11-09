@@ -259,7 +259,7 @@ export class MrApp extends connectStore(LitElement) {
       lowerCaseParams[key.toLowerCase()] = params[key];
     });
     ctx.query = lowerCaseParams;
-    
+
     // Do not update queryParam if attempting to jump-to-issue
     // As updating query forces a list refresh
     if (!params.hasOwnProperty('id')) {

@@ -11,7 +11,8 @@ import {prpcClient} from 'prpc-client-instance.js';
 import ClientLogger from 'monitoring/client-logger';
 import {issueRefToUrl} from 'shared/converters.js';
 
-// Assuming digits as query, for attempting jump-to-issue
+// Search field input regext testing for all digits
+// indicating that the user wants to jump to the specified issue.
 const JUMP_RE = /^\d+$/;
 
 /**
@@ -346,16 +347,15 @@ export class MrSearchBar extends LitElement {
     params.q = form.q.value.trim();
     params.can = form.can.value;
 
-    this._continue(params, newTab);
+    this._navigateToNext(params, newTab);
   }
 
   /**
    * Attempt to jump-to-issue, otherwise continue to list view
    * @param {Object} params URL navigation parameters
    * @param {Boolean} newTab
-   * @return {Promise} Return promise to enable testing
    */
-  async _continue(params, newTab = false) {
+  async _navigateToNext(params, newTab = false) {
     let resp;
     if (JUMP_RE.test(params.q)) {
       const message = {
@@ -379,7 +379,6 @@ export class MrSearchBar extends LitElement {
     } else {
       this._navigateToList(params, newTab);
     }
-    return Promise.resolve();
   }
 
   /**
