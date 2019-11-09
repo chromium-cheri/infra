@@ -9,8 +9,6 @@
 
 import {resetState, store} from 'reducers/base.js';
 
-// TODO(kweng@)
-// Don't believe this is executed before each test file. Verify and delete
 Mocha.beforeEach(() => {
   // We reset the Redux state before each test run to prevent Redux
   // state changes in previous tests from affecting results.
