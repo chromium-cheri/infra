@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f53781b_19cf3e34",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-09T01:20:43Z",
+      "side": 0,
+      "message": "Was not actually used outside of this file",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "f49852cc3eb659b70f1f7dfe8135d7e45047941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762391e5_107e869c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-09T01:20:43Z",
+      "side": 0,
+      "message": "this was an odd function mutating both parameters. Removed it",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 25
+      },
+      "revId": "f49852cc3eb659b70f1f7dfe8135d7e45047941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ebfaba3_a06696b9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-09T01:20:43Z",
+      "side": 0,
+      "message": "underscore not needed here \n\nhttp://go/js-style#es-module-exports",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "f49852cc3eb659b70f1f7dfe8135d7e45047941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63e97f7_c5d72f50",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-09T01:20:43Z",
+      "side": 0,
+      "message": "This checking didn\u0027t really buy us anything\n\nIt does result in one change thought\n\n1. set queryparam x\u003dinvalid\nold behavior\n  2. see \u0027all\u0027 in the header\n\nnew behavior\n  2. see empty value (\"---\") in the header\n\nNote: the \u0027field\u0027 string comes from the query param, but we don\u0027t really validate it anyway currently (i.e. we get a JS error if I add \u0026x\u003d1\u0026x\u003d2)",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "f49852cc3eb659b70f1f7dfe8135d7e45047941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc5619d_9360dcf0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-09T01:20:43Z",
+      "side": 0,
+      "message": "we push it at the end thus it\u0027s last rather than first. Updated the comment.",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "f49852cc3eb659b70f1f7dfe8135d7e45047941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
