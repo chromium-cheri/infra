@@ -247,8 +247,7 @@ describe('mr-issue-page', () => {
     assert.equal(link.getAttribute('href'), '/p/hello/issues/detail?id=10');
   });
 
-  // TODO(crbug.com/monorail/6706): Fix test
-  xit('moving to a restricted issue', async () => {
+  it('moving to a restricted issue', async () => {
     element.fetchingIssue = false;
     element.issue = {localId: 111};
 
@@ -257,8 +256,8 @@ describe('mr-issue-page', () => {
     element.issue = {localId: 222};
     element.fetchIssueError = 'error';
 
-    populateElementReferences();
     await element.updateComplete;
+    populateElementReferences();
 
     assert.isNull(loadingElement);
     assert.isNotNull(fetchErrorElement);
