@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b681b9c_34e7941d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-10T06:57:30Z",
+      "side": 1,
+      "message": "please convert all Put*** function to save \"many\" directly.",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "f4b210129bcaf208fb93b14876f09ee9b7d10db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf8f07a_400c6f37",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-10T06:57:30Z",
+      "side": 1,
+      "message": "add it to config file: https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/master/configs/chromeos-skylab-bot-fleet/config.cfg#42",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 86
+      },
+      "revId": "f4b210129bcaf208fb93b14876f09ee9b7d10db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94334733_6b889816",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-10T06:57:30Z",
+      "side": 1,
+      "message": "datastore supports to put many records together for the same kind.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "f4b210129bcaf208fb93b14876f09ee9b7d10db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab6bf15_87af91c3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-10T06:57:30Z",
+      "side": 1,
+      "message": "why this record is needed?\n\nyou can directly parse them to 3 lists of cros/***/***StableVersionEntity, then put them in datastore directly.",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 19
+      },
+      "revId": "f4b210129bcaf208fb93b14876f09ee9b7d10db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
