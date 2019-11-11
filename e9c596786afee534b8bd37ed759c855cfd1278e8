@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab1ebe37_860340b9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-11T20:09:41Z",
+      "side": 1,
+      "message": "I think this should also include TaskState_VERDICT_NO_VERDICT. It\u0027s a technically passing verdict that can occur when a test was skipped because the requested DUT was missing some capabilities. This verdict is unlikely to be fixed by retrying.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 94
+      },
+      "revId": "e9c596786afee534b8bd37ed759c855cfd1278e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88d2d11d_57fc8734",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-11T20:09:41Z",
+      "side": 1,
+      "message": "Also add tests for \n- TaskState_LIFE_CYCLE_ABORTED, TaskState_VERDICT_UNSPECIFIED\n- TaskState_LIFE_CYCLE_REJECTED, TaskState_VERDICT_UNSPECIFIED\n\nas they commonly occur in real life and the default value case\n- TaskState_LIFE_CYCLE_UNSPECIFIED, TaskState_VERDICT_UNSPECIFIED.",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "e9c596786afee534b8bd37ed759c855cfd1278e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329c41fc_6dad9550",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-11T20:09:41Z",
+      "side": 1,
+      "message": "Perhaps, add an explicit \"Want: nil\", otherwise this looks puzzling.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "e9c596786afee534b8bd37ed759c855cfd1278e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
