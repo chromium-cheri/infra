@@ -372,6 +372,24 @@
     },
     {
       "key": {
+        "uuid": "e7643d92_5b001a19",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/testdata/meta_data.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T18:09:35Z",
+      "side": 1,
+      "message": "Done. matches pre-existing json file.",
+      "parentUuid": "53a0fd1b_e8258b1c",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bb92e9c_7d0505c3",
         "filename": "go/src/infra/libs/cros/stableversion/proto/build_metadata.proto",
         "patchSetId": 4
@@ -386,6 +404,24 @@
       "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9970f31_81e4cf8d",
+        "filename": "go/src/infra/libs/cros/stableversion/proto/build_metadata.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T18:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb92e9c_7d0505c3",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
