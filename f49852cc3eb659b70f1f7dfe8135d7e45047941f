@@ -114,6 +114,30 @@
       "revId": "f49852cc3eb659b70f1f7dfe8135d7e45047941f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6bc761_a1987006",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-11T19:08:31Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "7cc5619d_9360dcf0",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "f49852cc3eb659b70f1f7dfe8135d7e45047941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

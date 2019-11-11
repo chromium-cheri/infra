@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "690ee966_73ad9892",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-11T19:08:31Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "c112862b_80e26009",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0722130e_ef7452e0",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85285aa3_dba9bc71",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-11T19:08:31Z",
+      "side": 1,
+      "message": "Great suggestion",
+      "parentUuid": "0722130e_ef7452e0",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 34
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4d890361_37dffa3f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-11T19:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0299d1d8_dfd825b8",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e57366a5_9e5a43e7",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-11-11T17:31:07Z",
       "side": 1,
       "message": "completely optional depending on how you think a new SWE ramping up on monorail would feel about this.\nI think we could consider using \"fieldName\" here and anywhere else where we want to represent the field by just the \"fieldName\".\nthis is probably just due to my habits in the backend, where this would definitely need to be one of fieldValue, fieldDef, or fieldName, rather than just \u0027field\u0027.\n\nand maybe the jsdoc indicating that this is a string is enough. I just want to voice my initial reaction to this, but would also be fine with things as is.",
+      "range": {
+        "startLine": 135,
+        "startChar": 19,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6869eaeb_b8af97ff",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-11T19:08:31Z",
+      "side": 1,
+      "message": "I strongly agree with this feedback.\n\nI was tempted to do this, but I wasn\u0027t sure if there was some reason we were preferring field over fieldName.",
+      "parentUuid": "e57366a5_9e5a43e7",
       "range": {
         "startLine": 135,
         "startChar": 19,
@@ -114,6 +210,30 @@
       "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0811b2b1_4416f456",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-11T19:08:31Z",
+      "side": 1,
+      "message": "Thank you for calling this out. I agree with the concerns here.\n\nThe issues naming it are tied to the fact that it does a weird combination of things. \n\nI was able to restructure the code for a much clearer outcome.",
+      "parentUuid": "e0ee32db_27784cd4",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 30
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
