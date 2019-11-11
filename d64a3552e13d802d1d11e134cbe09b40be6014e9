@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "61fc9d06_99d5e368",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:17:39Z",
+      "side": 1,
+      "message": "it\u0027s already logged in logInvalidCrosSV()",
+      "parentUuid": "0597708b_291fb624",
+      "revId": "d64a3552e13d802d1d11e134cbe09b40be6014e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b90f2f4b_d6738546",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-06T22:30:51Z",
       "side": 1,
       "message": "what should happen if `cp \u003d\u003d 0`? The log message is only applicable if `cp \u003d\u003d 1`.",
+      "revId": "d64a3552e13d802d1d11e134cbe09b40be6014e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d8345c5_28665cec",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:17:39Z",
+      "side": 1,
+      "message": "ack, change the logging info to \"not newer\" instead of \"older\".",
+      "parentUuid": "b90f2f4b_d6738546",
       "revId": "d64a3552e13d802d1d11e134cbe09b40be6014e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
