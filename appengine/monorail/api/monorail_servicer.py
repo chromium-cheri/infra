@@ -139,7 +139,8 @@ class MonorailServicer(object):
   def GetAndAssertRequesterAuth(self, cnxn, metadata, services):
     """Gets the requester identity and checks if the user has permission
        to make the request.
-       Any users successfully authenticated with oauth must be whitelisted.
+       Any users successfully authenticated with oauth must be whitelisted or
+       have accounts with the domains in api_allowed_email_domains.
        Users identified using cookie-based auth must have valid XSRF tokens.
        Test accounts ending with @example.com are only allowed in the
        local_mode.
@@ -173,7 +174,19 @@ class MonorailServicer(object):
       logging.info('Using test_account: %r' % test_account)
       requester_auth = authdata.AuthData.FromEmail(cnxn, test_account, services)
 
-    # TODO(jojwang): Oauth using Monorail's scope
+    # Oauth for users with email domains in api_allowed_email_domains.
+    if not requester_auth:
+      try:
+        monorail_scope_user = oauth.get_current_user(
+            framework_constants.MONORAIL_SCOPE)
+        if (monorail_scope_user and monorail_scope_user.email().endswith(
+            settings.api_allowed_email_domains)):
+          logging.info('Oauth client ID for monorail scope %s', client_id)
+          requester_auth = authdata.FromEmail(cnxn, monorail_scope_user.email(),
+                                              services)
+      except oauth.Error as ex:
+        logging.info('oauth.Error for monorail scope: %s' % ex)
+
     # Oauth for whitelisted users
     if not requester_auth:
       try:
@@ -239,13 +252,13 @@ class MonorailServicer(object):
   def GetRequestProject(self, cnxn, request):
     """Return the Project business object that the user is viewing or None."""
     if hasattr(request, 'project_name'):
-        project = self.services.project.GetProjectByName(
-            cnxn, request.project_name)
-        if not project:
-          logging.info('Request has project_name: %r but it does not exist.',
-                       request.project_name)
-          return None
-        return project
+      project = self.services.project.GetProjectByName(
+          cnxn, request.project_name)
+      if not project:
+        logging.info('Request has project_name: %r but it does not exist.',
+                     request.project_name)
+        return None
+      return project
     else:
       return None
 
