@@ -53,6 +53,54 @@ const (
   }
 }
 `
+
+	emptyStableVersions = `{
+	"cros": [],
+	"faft": [],
+	"firmware": []
+}`
+
+	stableVersions = `{
+    "cros":[
+        {
+            "key":{
+                "build_target":{
+                    "name":"auron_paine"
+                },
+                "model_id":{
+                    "value":""
+                }
+            },
+            "version":"R78-12499.40.0"
+        }
+    ],
+    "faft":[
+        {
+            "key": {
+                "build_target": {
+                    "name": "auron_paine"
+                },
+                "model_id": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": "auron_paine-firmware/R39-6301.58.98"
+        }
+    ],
+    "firmware":[
+        {
+            "key": {
+                "build_target": {
+                    "name": "auron_paine"
+                },
+                "model_id": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": "Google_Auron_paine.6301.58.98"
+        }
+    ]
+}`
 )
 
 func fakeDeviceConfig(ctx context.Context, ids []DeviceConfigID) map[string]*device.Config {
@@ -170,5 +218,40 @@ func TestUpdateDeviceConfig(t *testing.T) {
 		url, err := updateDeviceConfig(tf.C, deviceConfigs, store)
 		So(err, ShouldBeNil)
 		So(url, ShouldNotContainSubstring, config.Get(ctx).Inventory.GerritHost)
+	})
+}
+
+func TestDumpStableVersionToDatastore(t *testing.T) {
+	getEmptyFile := func(ctx context.Context, path string) (string, error) {
+		return emptyStableVersions, nil
+	}
+	Convey("Update Datastore from empty stableversions file", t, func() {
+		ctx := testingContext()
+		_, err := DumpStableVersionToDatastoreImpl(ctx, getEmptyFile)
+		So(err, ShouldBeNil)
+	})
+	Convey("Parse non-empty stableversions", t, func() {
+		parsed, err := parseStableVersions(stableVersions)
+		So(err, ShouldBeNil)
+		So(parsed, ShouldNotBeNil)
+		So(len(parsed.GetCros()), ShouldEqual, 1)
+		So(parsed.GetCros()[0].GetVersion(), ShouldEqual, "R78-12499.40.0")
+		So(parsed.GetCros()[0].GetKey(), ShouldNotBeNil)
+		So(parsed.GetCros()[0].GetKey().GetBuildTarget(), ShouldNotBeNil)
+		So(parsed.GetCros()[0].GetKey().GetBuildTarget().GetName(), ShouldEqual, "auron_paine")
+		records := getStableVersionRecords(parsed)
+		So(len(records), ShouldEqual, 3)
+		So(records[0].kind, ShouldEqual, "cros")
+		So(records[0].buildTarget, ShouldEqual, "auron_paine")
+		So(records[0].model, ShouldEqual, "")
+		So(records[0].version, ShouldEqual, "R78-12499.40.0")
+	})
+	getNonEmptyFile := func(ctx context.Context, path string) (string, error) {
+		return stableVersions, nil
+	}
+	Convey("Update Datastore from non-empty stableversions file", t, func() {
+		ctx := testingContext()
+		_, err := DumpStableVersionToDatastoreImpl(ctx, getNonEmptyFile)
+		So(err, ShouldBeNil)
 	})
 }

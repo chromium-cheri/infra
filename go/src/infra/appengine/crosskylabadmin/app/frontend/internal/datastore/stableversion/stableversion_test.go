@@ -33,6 +33,12 @@ func TestUpdateAndGet(t *testing.T) {
 	firmwareVersion := "xxx-firmware-version"
 	faftVersion := "xxx-faft-version"
 
+	model2 := "xxx-model-2"
+	buildTarget2 := "xxx-buildTarget-2"
+	crosVersion2 := "xxx-cros-version-2"
+	firmwareVersion2 := "xxx-firmware-version-2"
+	faftVersion2 := "xxx-faft-version-2"
+
 	Convey("StableVersion datastore", t, func() {
 		Convey("Cros", func() {
 			Convey("Cros not present initially", func() {
@@ -48,6 +54,26 @@ func TestUpdateAndGet(t *testing.T) {
 				item, err := GetCrosStableVersion(ctx, buildTarget)
 				So(err, ShouldBeNil)
 				So(item, ShouldEqual, crosVersion)
+			})
+		})
+		Convey("Cros-Put", func() {
+			Convey("Cros not present initially", func() {
+				item, err := GetCrosStableVersion(ctx, buildTarget2)
+				So(err, ShouldNotBeNil)
+				So(item, ShouldEqual, "")
+			})
+			Convey("Cros write non-trivial model should fail", func() {
+				err := PutStableVersion(ctx, "cros", buildTarget2, "nontrivial model", crosVersion2)
+				So(err, ShouldNotBeNil)
+			})
+			Convey("Cros write should succeed", func() {
+				err := PutStableVersion(ctx, "cros", buildTarget2, "", crosVersion2)
+				So(err, ShouldBeNil)
+			})
+			Convey("Cros present after write", func() {
+				item, err := GetCrosStableVersion(ctx, buildTarget2)
+				So(err, ShouldBeNil)
+				So(item, ShouldEqual, crosVersion2)
 			})
 		})
 		Convey("Faft", func() {
@@ -66,6 +92,22 @@ func TestUpdateAndGet(t *testing.T) {
 				So(item, ShouldEqual, faftVersion)
 			})
 		})
+		Convey("Faft-Put", func() {
+			Convey("Faft not present initially", func() {
+				item, err := GetFaftStableVersion(ctx, buildTarget2, model2)
+				So(err, ShouldNotBeNil)
+				So(item, ShouldEqual, "")
+			})
+			Convey("Faft write should succeed", func() {
+				err := PutStableVersion(ctx, "faft", buildTarget2, model2, faftVersion2)
+				So(err, ShouldBeNil)
+			})
+			Convey("Faft present after write", func() {
+				item, err := GetFaftStableVersion(ctx, buildTarget2, model2)
+				So(err, ShouldBeNil)
+				So(item, ShouldEqual, faftVersion2)
+			})
+		})
 		Convey("Firmware", func() {
 			Convey("Firmware not present initially", func() {
 				item, err := GetFirmwareStableVersion(ctx, buildTarget, model)
@@ -80,6 +122,32 @@ func TestUpdateAndGet(t *testing.T) {
 				item, err := GetFirmwareStableVersion(ctx, buildTarget, model)
 				So(err, ShouldBeNil)
 				So(item, ShouldEqual, firmwareVersion)
+			})
+		})
+		Convey("Firmware-Put", func() {
+			Convey("Firmware not present initially", func() {
+				item, err := GetFirmwareStableVersion(ctx, buildTarget2, model2)
+				So(err, ShouldNotBeNil)
+				So(item, ShouldEqual, "")
+			})
+			Convey("Firmware write should succeed", func() {
+				err := PutStableVersion(ctx, "firmware", buildTarget2, model2, firmwareVersion2)
+				So(err, ShouldBeNil)
+			})
+			Convey("Firmware present after write", func() {
+				item, err := GetFirmwareStableVersion(ctx, buildTarget2, model2)
+				So(err, ShouldBeNil)
+				So(item, ShouldEqual, firmwareVersion2)
+			})
+		})
+		Convey("Put nonexistent kind", func() {
+			Convey("nonexistent kind should fail", func() {
+				err := PutStableVersion(ctx, "nonexistent kind", buildTarget2, model2, firmwareVersion2)
+				So(err, ShouldNotBeNil)
+			})
+			Convey("emptry kind should fail", func() {
+				err := PutStableVersion(ctx, "", buildTarget2, model2, firmwareVersion2)
+				So(err, ShouldNotBeNil)
 			})
 		})
 	})
