@@ -16,6 +16,24 @@
       "revId": "af0289e7cbca742219203d192d4d5a5a57f1a448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "446a14ab_9d3a8396",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf6e7ab_3cef1b23",
+      "revId": "af0289e7cbca742219203d192d4d5a5a57f1a448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
