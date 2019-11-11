@@ -91,6 +91,40 @@
       "revId": "f4b210129bcaf208fb93b14876f09ee9b7d10db0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1005af_9e94860f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-11T18:04:55Z",
+      "side": 1,
+      "message": "use this to parse JSON!\n\ngithub.com/golang/protobuf/jsonpb",
+      "revId": "f4b210129bcaf208fb93b14876f09ee9b7d10db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a14c2c_bbd7c773",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-11T18:04:55Z",
+      "side": 1,
+      "message": "change this back to CamelCase!",
+      "revId": "f4b210129bcaf208fb93b14876f09ee9b7d10db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
