@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c112862b_80e26009",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-11T17:31:07Z",
+      "side": 1,
+      "message": "typo, \"prepended\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0722130e_ef7452e0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-11T17:31:07Z",
+      "side": 1,
+      "message": "Could this be something like \n\"Used as the optional \u0027compareFunction\u0027 for Array.sort()\" \ninstead?",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 34
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0299d1d8_dfd825b8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-11T17:31:07Z",
+      "side": 1,
+      "message": "same as above comment",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57366a5_9e5a43e7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-11T17:31:07Z",
+      "side": 1,
+      "message": "completely optional depending on how you think a new SWE ramping up on monorail would feel about this.\nI think we could consider using \"fieldName\" here and anywhere else where we want to represent the field by just the \"fieldName\".\nthis is probably just due to my habits in the backend, where this would definitely need to be one of fieldValue, fieldDef, or fieldName, rather than just \u0027field\u0027.\n\nand maybe the jsdoc indicating that this is a string is enough. I just want to voice my initial reaction to this, but would also be fine with things as is.",
+      "range": {
+        "startLine": 135,
+        "startChar": 19,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0ee32db_27784cd4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-11T17:31:07Z",
+      "side": 1,
+      "message": "This name is really similar to stringValuesForIssueField.\nCould this be named something like \n\"getGridValuesForIssueField\" or \"getDisplayValuesForIssueField\"\nOR could the jsdoc indicate why this method is necessary in addition to stringValuesForIssueField",
+      "range": {
+        "startLine": 141,
+        "startChar": 9,
+        "endLine": 141,
+        "endChar": 30
+      },
+      "revId": "e79c1a6aed294a20942a8251293cd3539d787ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
