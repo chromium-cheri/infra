@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "973d35d0_fcd1b174",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-11T23:46:39Z",
+      "side": 1,
+      "message": "Inline:\n\nswitch version :\u003d ...; version {}",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a986785e_ca1964f9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-11T23:46:39Z",
+      "side": 1,
+      "message": "Is this supposed to be fallthrough?  Go doesn\u0027t fallthrough by default (and generally not preferred unless it\u0027s the clear best alternative).\n\nYou may want to initialize an empty map for StableVersions for the v1 case.",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a3f65f_8184b1bb",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-11T23:46:39Z",
+      "side": 1,
+      "message": "The test coverage provided by the tests coupled with the naming scheme is a little confusing.  (I think the round trip test provides a bad example).\n\nThe cases that need testing:\n\nTestUnmarshalV1\nTestUnmarshalV2\nTestMarshal (various cases for null fields/other validation if applicable)\n\nHostInfo does not have a version, only the serialized JSON has a version.   We only need to support Unmarshal of multiple version.\n\nIf there are any conditions we want to satisfy in Marshal, those should be tested irrespective of \"version\" (it\u0027s assumed that all readers understand v2).\n\n(You might add a TestRoundTrip for the HostInfo -\u003e V2 JSON -\u003e HostInfo, but I don\u0027t think that adds a lot of value over  TestUnmarshalV2, TestMarshal).",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89108f99_00224baf",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-11T23:46:39Z",
+      "side": 1,
+      "message": "Should call this v1 so that the reader knows what version this is backward compat with.",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33292149_9b73e7de",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-11T23:46:39Z",
+      "side": 1,
+      "message": "why underscore here?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9add0d5_327d9678",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-11T23:46:39Z",
+      "side": 1,
+      "message": "I think an empty object is better here, so the receiver does not have to do a null check AND a membership test.",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1943823_0cb58995",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-11T23:46:39Z",
+      "side": 1,
+      "message": "The skylab_local_state change should probably be a separate CL.  I\u0027m not the most familiar with it since it\u0027s new Test Plat code.\n\nWhy is there a serializer version here?  The point of protobuf is that every version is backward compatible with the previous, the only use a serializer version would have is give you something to increment purely for cosmetic value (as it appears to be the case here).",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
