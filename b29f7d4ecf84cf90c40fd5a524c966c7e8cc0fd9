@@ -179,6 +179,29 @@
     },
     {
       "key": {
+        "uuid": "08ebfecb_7305dc15",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-11T17:38:54Z",
+      "side": 1,
+      "message": "So Findit will only take one action on a culprit?\n\nI was thinking, if Findit was not confident enough to revert a culprit in one analysis, but confident enough to revert it in another analysis, it should go ahead do it.",
+      "range": {
+        "startLine": 1578,
+        "startChar": 4,
+        "endLine": 1578,
+        "endChar": 27
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea7c8eac_c4a50674",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -327,6 +350,23 @@
       "writtenOn": "2019-11-08T20:54:31Z",
       "side": 1,
       "message": "same here",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6013b8be_ad0b805b",
+        "filename": "appengine/findit/findit_v2/services/projects.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-11T17:38:54Z",
+      "side": 1,
+      "message": "Since each project_api is for one project, should the project name just be hard coded?",
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
