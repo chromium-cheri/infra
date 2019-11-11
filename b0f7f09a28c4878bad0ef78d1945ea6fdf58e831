@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91ece9c8_d3969b96",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-11T22:58:51Z",
+      "side": 1,
+      "message": "canary\u003dreq.canary or build.canary",
+      "range": {
+        "startLine": 235,
+        "startChar": 13,
+        "endLine": 235,
+        "endChar": 79
+      },
+      "revId": "b0f7f09a28c4878bad0ef78d1945ea6fdf58e831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7591136_72975879",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-11T22:58:51Z",
+      "side": 1,
+      "message": "build.experimental is bool. ScheduleBuildRequest.experimental is an enum. please do the type conversion properly",
+      "range": {
+        "startLine": 236,
+        "startChar": 19,
+        "endLine": 237,
+        "endChar": 73
+      },
+      "revId": "b0f7f09a28c4878bad0ef78d1945ea6fdf58e831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1725aeca_3c970014",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-11T22:58:51Z",
+      "side": 1,
+      "message": "nit: indentation is incorrect\n\nproperties\u003d(\n  if req.HasField(\u0027properties\u0027) else build.proto.input.properties,\n  gitiles_commit\u003dreq.gitiles_commit  \n)",
+      "revId": "b0f7f09a28c4878bad0ef78d1945ea6fdf58e831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2249ea0_ec06f1bf",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-11T22:58:51Z",
+      "side": 1,
+      "message": "critical\u003dbuild.proto.critical or req.critical,",
+      "revId": "b0f7f09a28c4878bad0ef78d1945ea6fdf58e831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9b4f78_ff6cead6",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-11T22:58:51Z",
+      "side": 1,
+      "message": "i don\u0027t think we want to copy this from the build. Otherwise, it is very easy to create a dead-born build because parent of the original build has already completed.",
+      "revId": "b0f7f09a28c4878bad0ef78d1945ea6fdf58e831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7043a244_8117d984",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-11T22:58:51Z",
+      "side": 1,
+      "message": "did you mean new_req?\n\nhow come tests passed?",
+      "range": {
+        "startLine": 258,
+        "startChar": 25,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "b0f7f09a28c4878bad0ef78d1945ea6fdf58e831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
