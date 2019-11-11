@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "55f3b77e_fd791670",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:40:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9a0f9f_e0a96956",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f06a85e_2a17abb8",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-06T22:04:27Z",
       "side": 1,
       "message": "can we add a dedicated error if the file `res` is empty?\n\nThe stable version file should never be empty, but surfacing it as a dedicated error early could be useful.",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c490929f_f8b8d081",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:40:53Z",
+      "side": 1,
+      "message": "add it for now. Better to surface it as an independent tool and call it in builder.",
+      "parentUuid": "0f06a85e_2a17abb8",
       "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "eec54881_3b766c32",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:40:53Z",
+      "side": 1,
+      "message": "I don\u0027t see why as its only caller is internal. The code itself ensures that outDir won\u0027t be \"\".",
+      "parentUuid": "a99f72be_bc40a250",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aefe7240_467e85f1",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2019-11-06T22:04:27Z",
       "side": 1,
       "message": "Do we want to abort the entire loop if we have an error?",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f306aef_80308646",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:40:53Z",
+      "side": 1,
+      "message": "correct, change this and below to continue instead of return.",
+      "parentUuid": "aefe7240_467e85f1",
       "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c9c59f43_536a9d32",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:40:53Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary here as if it has sth wrong, gsc.Download will show it\u0027s wrong.\n\nProbably a separate tool to validate the config file is needed. Add a TODO in line 151.",
+      "parentUuid": "9e707441_ccb65a0a",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d56030e4_f5b69f1b",
         "filename": "go/src/infra/cmd/stable_version2/internal/gs/gs.go",
         "patchSetId": 4
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "65e96cd8_e001dd5a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:40:53Z",
+      "side": 1,
+      "message": "I don\u0027t want to add check everywhere as I don\u0027t think it\u0027s actually needed as everything is called internal. For format checking, a subcommand to check it would be better.",
+      "parentUuid": "d56030e4_f5b69f1b",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccdab473_da2327f2",
         "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
         "patchSetId": 4
@@ -115,6 +223,24 @@
       "writtenOn": "2019-11-06T22:04:27Z",
       "side": 1,
       "message": "Can we restructure this as:\n\nreadwrite :\u003d mm.GetReadwriteFirmwareVersion()\nif readwrite !\u003d \"\" {\n    return readwrite\n}\nreadonly :\u003d mm.GetReadonlyFirmwareVersion()\nreturn readonly\n\nAlso, should we panic or return an error if both readwrite and readonly are \"\"?",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9890367_81dd4045",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-11T05:40:53Z",
+      "side": 1,
+      "message": "the reason of this restructure? \n\nI first thought to capture it, but after a thought I think there\u0027s no need as it will be recorded in logging.",
+      "parentUuid": "ccdab473_da2327f2",
       "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
