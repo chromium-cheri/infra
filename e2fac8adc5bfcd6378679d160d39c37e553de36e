@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "51b6da69_70ac5089",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c490929f_f8b8d081",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a99f72be_bc40a250",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 4
@@ -104,6 +122,24 @@
       "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5da7341_2872f597",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec54881_3b766c32",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "f2806727_3186ea90",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f306aef_80308646",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e707441_ccb65a0a",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 4
@@ -174,6 +228,24 @@
       "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "711a01de_17d9f23c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c59f43_536a9d32",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -212,6 +284,24 @@
     },
     {
       "key": {
+        "uuid": "2d6f9b12_437491b2",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "I understand your desire not to pollute the code with meaningless error checks, but this function is module-public.\n\nAlso, in this one specific case, depending on where `crosSV` came from, it could easily not have BuildTarget or Name (I ran into an issue earlier where `build_target` in JSON was correctly handled but `buildTarget` was not). \n\nLogging the error here or changing the API here to return a gs.Path and an error could potentially simplify future debugging.\n\nUp to you.",
+      "parentUuid": "65e96cd8_e001dd5a",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccdab473_da2327f2",
         "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
         "patchSetId": 4
@@ -241,6 +331,58 @@
       "side": 1,
       "message": "the reason of this restructure? \n\nI first thought to capture it, but after a thought I think there\u0027s no need as it will be recorded in logging.",
       "parentUuid": "ccdab473_da2327f2",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bb71b2a_b4cbf243",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "It includes multiple calls to the getter for no reason and I think the proposed rewrite reads better.\n\nUp to you.",
+      "parentUuid": "f9890367_81dd4045",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53a0fd1b_e8258b1c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/testdata/meta_data.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "should words in the keys be separated with `-` or `_` or in camelCase?\n\nI think we should try to get some consistency.",
+      "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb92e9c_7d0505c3",
+        "filename": "go/src/infra/libs/cros/stableversion/proto/build_metadata.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2019-11-11T17:39:18Z",
+      "side": 1,
+      "message": "same comment as before. any particular reason to use a hyphen in the key name?",
       "revId": "e2fac8adc5bfcd6378679d160d39c37e553de36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
