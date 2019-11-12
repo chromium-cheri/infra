@@ -50,6 +50,65 @@ type firmwareStableVersionEntity struct {
 
 const separator = ";"
 
+// MakeStableVersionEntity -- create a stableversion entity to save in datastore from a
+// map of properties
+func MakeStableVersionEntity(properties map[string]string) (interface{}, error) {
+	kind := properties["kind"]
+	switch kind {
+	case "cros":
+		buildTarget := properties["buildTarget"]
+		model := properties["model"]
+		version := properties["version"]
+		if model != "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: model must be \"\"")
+		}
+		if buildTarget == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: buildTarget cannot be \"\"")
+		}
+		if version == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: version cannot be \"\"")
+		}
+		return &crosStableVersionEntity{ID: buildTarget, Cros: version}, nil
+	case "firmware":
+		buildTarget := properties["buildTarget"]
+		model := properties["model"]
+		version := properties["version"]
+		if model == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: model cannot be \"\"")
+		}
+		if buildTarget == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: buildTarget cannot be \"\"")
+		}
+		if version == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: version cannot be \"\"")
+		}
+		key, err := JoinBuildTargetModel(buildTarget, model)
+		if err != nil {
+			return nil, errors.Annotate(err, "key for firmware sv").Err()
+		}
+		return &firmwareStableVersionEntity{ID: key, Firmware: version}, nil
+	case "faft":
+		buildTarget := properties["buildTarget"]
+		model := properties["model"]
+		version := properties["version"]
+		if model == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: model cannot be \"\"")
+		}
+		if buildTarget == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: buildTarget cannot be \"\"")
+		}
+		if version == "" {
+			return nil, fmt.Errorf("MakeStableVersionEntity: version cannot be \"\"")
+		}
+		key, err := JoinBuildTargetModel(buildTarget, model)
+		if err != nil {
+			return nil, errors.Annotate(err, "key for faft sv").Err()
+		}
+		return &faftStableVersionEntity{ID: key, Faft: version}, nil
+	}
+	return nil, fmt.Errorf("MakeStableVersionEntity: unrecognized kind (%s)", kind)
+}
+
 // JoinBuildTargetModel -- join a buildTarget string and a model string to produce a combined key
 func JoinBuildTargetModel(buildTarget string, model string) (string, error) {
 	if err := ValidateJoinBuildTargetModel(buildTarget, model); err != nil {
@@ -255,6 +314,87 @@ func ValidatePutManyFaftStableVersion(faftOfJoinedKey map[string]string) error {
 		}
 		if v == "" {
 			return fmt.Errorf("PutManyFaftStableVersion: faftOfJoinedKey cannot contain \"\" as value for key (%s)", k)
+		}
+	}
+	return nil
+}
+
+// PutStableVersion write one of any stable version
+func PutStableVersion(ctx context.Context, kind string, buildTarget string, model string, version string) error {
+	if kind == "" {
+		return fmt.Errorf("PutStableVersion: kind cannot be \"\"")
+	}
+	if buildTarget == "" {
+		return fmt.Errorf("PutStableVersion: buildTarget cannot be \"\"")
+	}
+	switch kind {
+	case "cros":
+		if model == "" {
+			return PutCrosStableVersion(ctx, buildTarget, version)
+		}
+		return fmt.Errorf("PutStableVersion: model must be \"\" for cros version")
+	case "faft":
+		return PutFaftStableVersion(ctx, buildTarget, model, version)
+	case "firmware":
+		return PutFirmwareStableVersion(ctx, buildTarget, model, version)
+	}
+	return fmt.Errorf("PutStableVersion: unrecognized kind %s", kind)
+}
+
+// PutManyStableVersion writes many stable versions in a map keyed by the kind of stableversion
+// entity to datastore
+func PutManyStableVersion(ctx context.Context, entities map[string][]interface{}) error {
+	if err := ValidatePutManyStableVersion(entities); err != nil {
+		return err
+	}
+	merr := errors.NewMultiError()
+	if err := datastore.Put(ctx, entities["cros"]...); err != nil {
+		merr = append(merr, errors.Annotate(err, "PutManyStableVersion (1/3)").Err())
+	}
+	if err := datastore.Put(ctx, entities["faft"]...); err != nil {
+		merr = append(merr, errors.Annotate(err, "PutManyStableVersion (2/3)").Err())
+	}
+	if err := datastore.Put(ctx, entities["firwmare"]...); err != nil {
+		merr = append(merr, errors.Annotate(err, "PutManyStableVersion (3/3)").Err())
+	}
+	if len(merr) != 0 {
+		return merr
+	}
+	return nil
+}
+
+// ValidatePutManyStableVersion -- check that a map mapping strings to lists of entities
+// has the right keys and the right types of entities
+func ValidatePutManyStableVersion(entities map[string][]interface{}) error {
+	var ok bool
+	if len(entities) == 0 {
+		return fmt.Errorf("ValidatePutManyStableVersions: entities cannot be empty")
+	}
+	_, ok = entities["cros"]
+	if !ok {
+		return fmt.Errorf("ValidatePutManyStableVersions: \"cros\" key must be provided")
+	}
+	for _, item := range entities["cros"] {
+		if _, ok := item.(*crosStableVersionEntity); !ok {
+			return fmt.Errorf("ValidatePutManyStableVersions: \"cros\" key must be of type *crosStableVersionEntity")
+		}
+	}
+	_, ok = entities["faft"]
+	if !ok {
+		return fmt.Errorf("ValidatePutManyStableVersions: \"faft\" key must be provided")
+	}
+	for _, item := range entities["faft"] {
+		if _, ok := item.(*faftStableVersionEntity); !ok {
+			return fmt.Errorf("ValidatePutManyStableVersions: \"faft\" key must be of type *faftStableVersionEntity")
+		}
+	}
+	_, ok = entities["firmware"]
+	if !ok {
+		return fmt.Errorf("ValidatePutManyStableVersions: \"firmware\" key must be provided")
+	}
+	for _, item := range entities["firmware"] {
+		if _, ok := item.(*firmwareStableVersionEntity); !ok {
+			return fmt.Errorf("ValidatePutManyStableVersions: \"firmware\" key must be of type *firmwareStableVersionEntity")
 		}
 	}
 	return nil

@@ -118,6 +118,13 @@ func testingContext() context.Context {
 			FleetAdminTaskTag: "fake-tag",
 			LuciProjectTag:    "fake-project",
 		},
+		StableVersionConfig: &config.StableVersionConfig{
+			GerritHost:            "a",
+			GitilesHost:           "b",
+			Project:               "c",
+			Branch:                "d",
+			StableVersionDataPath: "e",
+		},
 	})
 	datastore.GetTestable(c).Consistent(true)
 
