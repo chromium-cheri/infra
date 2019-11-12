@@ -13,6 +13,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_tool"
 	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -33,6 +34,7 @@ var WaitTasks = &subcommands.Command{
 
 		c.Flags.IntVar(&c.timeoutMins, "timeout-mins", -1, "The maxinum number of minutes to wait for the task to finish. Default: no timeout.")
 		c.Flags.BoolVar(&c.buildBucket, "bb", true, "(Default: True) Use buildbucket recipe backend. If so, TASK_ID is interpreted as a buildbucket task id.")
+		c.Flags.BoolVar(&c.isolateLink, "isolate", false, "(Default: False) Print links to the isolate output of the tasks after other output")
 		return c
 	},
 }
@@ -43,6 +45,7 @@ type waitTasksRun struct {
 	envFlags    envFlags
 	timeoutMins int
 	buildBucket bool
+	isolateLink bool
 }
 
 func (c *waitTasksRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -84,6 +87,7 @@ func (c *waitTasksRun) innerRun(a subcommands.Application, args []string, env su
 	// still use the partial results.
 	resultMap, consumeErr := consumeToMap(ctx, len(uniqueIDs), results)
 
+	var ids []string
 	output := &skylab_tool.WaitTasksResult{Incomplete: consumeErr != nil}
 	for _, ID := range args {
 		r, ok := resultMap[ID]
@@ -97,6 +101,8 @@ func (c *waitTasksRun) innerRun(a subcommands.Application, args []string, env su
 					TaskRequestId: ID,
 				},
 			}
+		} else {
+			ids = append(ids, ID)
 		}
 		output.Results = append(output.Results, r)
 	}
@@ -107,6 +113,25 @@ func (c *waitTasksRun) innerRun(a subcommands.Application, args []string, env su
 	}
 
 	fmt.Fprintf(a.GetOut(), string(outputJSON))
+	if c.isolateLink {
+		ser, err := swarming.NewService(ctx)
+		if err != nil {
+			fmt.Fprintf(a.GetOut(), "Failed to fetch isolate links with error %s", err)
+			return consumeErr
+		}
+		ts := swarming.NewTaskService(ser)
+		for _, id := range ids {
+			call := ts.Result(id)
+			call = call.Fields("outputsRef/isolatedserver", "outputsRef/namespace", "outputsRef/isolated")
+			res, err := call.Do()
+			if err != nil {
+				fmt.Fprintf(a.GetOut(), "Failed to fetch isolate link for build %s with error %s", id, err)
+				return consumeErr
+			}
+			fr := res.OutputsRef
+			fmt.Fprintf(a.GetOut(), "Output for build %s is at %s/browse?namespace=%s&digest=%s", id, fr.Isolatedserver, fr.Namespace, fr.Isolated)
+		}
+	}
 
 	return consumeErr
 }
