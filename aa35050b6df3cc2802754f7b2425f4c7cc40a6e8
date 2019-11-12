@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6b73b13_0a2e1a17",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c26ce37_7f02f100",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 116
+      },
+      "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43f67e8d_c9b34dfe",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06631c5_a9e14200",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:06:53Z",
+      "side": 1,
+      "message": "stableversion.go:163:25: cannot use entities (type []*crosStableVersionEntity) as type []interface {} in argument to \"go.chromium.org/gae/service/datastore\".Put",
+      "parentUuid": "43f67e8d_c9b34dfe",
+      "range": {
+        "startLine": 123,
+        "startChar": 14,
+        "endLine": 123,
+        "endChar": 27
+      },
+      "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "80cdef84_cf985153",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:06:53Z",
+      "side": 1,
+      "message": "stableversion.go:200:25: cannot use entities (type []*firmwareStableVersionEntity) as type []interface {} in argument to \"go.chromium.org/gae/service/datastore\".Put\n\nIf I do this, I need to insert an explicit cast.",
+      "parentUuid": "227234c8_9e754872",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 27
+      },
+      "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5027ab51_f054e359",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e743857d_25c494e0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:06:53Z",
+      "side": 1,
+      "message": "stableversion.go:237:25: cannot use entities (type []*faftStableVersionEntity) as type []interface {} in argument to \"go.chromium.org/gae/service/datastore\".Put\n\nIf I do this, I need to insert an explicit cast.",
+      "parentUuid": "5027ab51_f054e359",
+      "range": {
+        "startLine": 197,
+        "startChar": 14,
+        "endLine": 197,
+        "endChar": 27
+      },
+      "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9c36e79c_0a33ee24",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9df1d5_c13b6bcd",
+      "range": {
+        "startLine": 202,
+        "startChar": 31,
+        "endLine": 202,
+        "endChar": 59
+      },
+      "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6e1783e_f952fd9f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9e0bdea2_e8cb46e7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6e1783e_f952fd9f",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 2
+      },
+      "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ce251c4_45e54b6d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 2
@@ -160,6 +304,30 @@
       "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf7424f_9c49a99a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:06:53Z",
+      "side": 1,
+      "message": "Done\n\nerror message is intentionally different depending on whether a key or value is empty.",
+      "parentUuid": "0ce251c4_45e54b6d",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 12
+      },
+      "revId": "aa35050b6df3cc2802754f7b2425f4c7cc40a6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
