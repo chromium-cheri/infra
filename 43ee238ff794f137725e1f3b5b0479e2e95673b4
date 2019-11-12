@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76b9ebdf_00b1cefd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-12T17:08:33Z",
+      "side": 1,
+      "message": "Looks like the output from this command is serialized JSON.\n\nIn that case, I suggest that you *always* include the isolate link in the JSON as a new field. Anybody parsing the output had better be parsing the JSON properly. If they\u0027re doing underhanded like regex parsing the output, let them break.",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "43ee238ff794f137725e1f3b5b0479e2e95673b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50100c7_51344969",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-12T17:08:33Z",
+      "side": 1,
+      "message": "Extract into a helper function. Also, |ids| duplicates the information already stored in |output.Results|. \n\nI recommend something like:\n\n  func addOutputIsolatePaths(result *skylab_tool.WaitTaskResult) error {\n   .. extract TaskRequestIds from the result and then use it to get the outputs and then update result.\n  }",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "43ee238ff794f137725e1f3b5b0479e2e95673b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073c4630_6f6bba73",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-12T17:08:33Z",
+      "side": 1,
+      "message": "Use errors.MultiError to collect all errors that occur and then return that in the end. \n\nDon\u0027t log errors individually via fmt.Fprintf()",
+      "range": {
+        "startLine": 120,
+        "startChar": 10,
+        "endLine": 120,
+        "endChar": 20
+      },
+      "revId": "43ee238ff794f137725e1f3b5b0479e2e95673b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5fe074_1859447b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-12T17:08:33Z",
+      "side": 1,
+      "message": "* Raw swarming client binding calls here seem wrong to me. See waitMultiSwarming() below. There is a wrapper that handles paging etc for you. Prefer extending that wrapper so you can fake the call for testing.\n* You should make the swarming calls concurrently using https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/sync/parallel/workPool.go\n\nThere is a huge number of skylab tasks per ctp build nowadays so that this step will become pretty slow.",
+      "range": {
+        "startLine": 123,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "43ee238ff794f137725e1f3b5b0479e2e95673b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
