@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a8fa323_7fa846e1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T17:51:07Z",
+      "side": 1,
+      "message": "refer Inventory config, include examples for each config.",
+      "range": {
+        "startLine": 221,
+        "startChar": 8,
+        "endLine": 221,
+        "endChar": 27
+      },
+      "revId": "41fad6ba93613b95fe0b9283b08d4c0c9f9bcccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
