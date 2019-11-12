@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8875399c_062be4dc",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-12T23:33:16Z",
+      "side": 1,
+      "message": "Using an SQL LIMIT clause might have prevented the outage.  Would it be worth it to add a LIMIT clause to more of the methods called below (and in some of our other SQL code)?  Even if that limit is just for safety rather than for incrementally.",
+      "revId": "1b2072c58d7202aab3553980fdd632cd95de4f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
