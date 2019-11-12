@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d717aff4_f102207d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-12T00:31:01Z",
+      "side": 1,
+      "message": "Agreed, but I\u0027m not pushing hard for it.\n\nOnce we\u0027re entirely on CTP, Test Plat no longer cares about this support in SSW right?\n\nWe\u0027re not planning to keep this around for the long term either.",
+      "parentUuid": "14f1b195_801debf5",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87a3f65f_8184b1bb",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
         "patchSetId": 13
