@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0403e325_b3b8b55f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-12T06:15:33Z",
+      "side": 1,
+      "message": "Good to know. Thanks!",
+      "parentUuid": "6b9d4795_457ce5af",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8562a8c_b5151b15",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-12T05:29:08Z",
       "side": 1,
       "message": "by \"single virtual ENV\", do you mean sharing the same \"ENV\" dir? If so, does this really work if I have package with the same name actually has different code for py2 and py3?",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9a480a8_97f8c0bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-12T06:15:33Z",
+      "side": 1,
+      "message": "\u003e\u003e  have package with the same name actually has different code for py2 and py3?\n\nYes, virtualenv creates ENV/lib/python${version}/site-packages, and installs the given wheel under the site-package folder.\n\nHere is the actual result of a sample run.\n- ENV/lib/python2.7/site-packages/expect_tests\n- ENV/lib/python3.8/site-packages/expect_tests\n\n\nThe ${version} is taken from sys.version_info. Thus, if I run `python2.7 bootstrap.py --deps_file\u003ddeps.pyl`, then virtualenv downloads and installs all the packages, listed in deps.pyl, under ENV/lib/python2.7/site-packages.\n\nIf I run `python3.8 bootstrap.py --deps_file\u003ddeps.pyl`, then virtualenv installs all the pakcages under ENV/lib/python3.8/site-packages.\n\nThe suffix of the wheel packages are just used to find which wheel to download from the GS bucket. Therefore, if a wheel package has py2.py3 suffix, but actually supports py2 only, then the wheel will be installed under ENV/lib/python-3.8/site-packages, and causes syntax errors.\n\nThat\u0027s why crbug/1018020 proposes to revise all of the existing wheel packages and correct the suffix to py2, instead of py2.py3, if a given wheel only supports py2.",
+      "parentUuid": "b8562a8c_b5151b15",
       "range": {
         "startLine": 20,
         "startChar": 13,
