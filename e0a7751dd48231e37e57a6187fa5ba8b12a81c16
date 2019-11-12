@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f81127ec_f9070855",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-12T04:31:30Z",
+      "side": 1,
+      "message": "i guess this is an alternative to trinary operator in general 😊\n\n  [trueValue, falseValue][condition]",
+      "range": {
+        "startLine": 238,
+        "startChar": 10,
+        "endLine": 238,
+        "endChar": 61
+      },
+      "revId": "e0a7751dd48231e37e57a6187fa5ba8b12a81c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
