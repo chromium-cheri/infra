@@ -16,6 +16,24 @@
       "revId": "a94464b6846d89ddf3809af0c2e1f624fb98c99e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108a6cbb_341c4647",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T22:36:54Z",
+      "side": 1,
+      "message": "I would prefer to reject the whole map in the spirit of failing fast.\n\nSwitching to logging instead.",
+      "parentUuid": "0a2b3fd7_e88e4180",
+      "revId": "a94464b6846d89ddf3809af0c2e1f624fb98c99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
