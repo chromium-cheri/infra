@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f689d125_d429daab",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T18:31:15Z",
+      "side": 1,
+      "message": "in your parse, you will generate []*crosStableVersionEntity, or you will generate a map?\n\nkeep CL:1904256 be consistent with this CL as it\u0027s the direct caller.",
+      "range": {
+        "startLine": 119,
+        "startChar": 51,
+        "endLine": 119,
+        "endChar": 86
+      },
+      "revId": "7a09d26773b5671ad85e79375a94926b99f281dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
