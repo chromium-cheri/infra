@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5e2adb1_88ffb0ef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T01:08:35Z",
+      "side": 1,
+      "message": "PutSingleCrosStableVersion, if you do want to keep it.",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "2e1d918adf20bfdf5ade1da94c92f55e3edfcd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f45ceda_58384cce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T01:08:35Z",
+      "side": 1,
+      "message": "I do think we have too many validation codes here. \n\nlen(crosOfBuildTarget) \u003d\u003d 0, no need to check, if it\u0027s empty, let it be empty.\n\nif _, ok :\u003d crosOfBuildTarget[\"\"]; this can be merged to next checking, if k\u003d\u003d\"\" or v\u003d\u003d\"\"",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "2e1d918adf20bfdf5ade1da94c92f55e3edfcd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844e3d24_2353bbb6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T01:08:35Z",
+      "side": 1,
+      "message": "all validate** function can be merged to one, which only checks the value \u0026 key that cannot be empty.\n\nSimilar as above, length doesn\u0027t need to be checked, check SplitJoinedKey is not needed, as you call your own function to join it, then call your own function to split it then check. It doesn\u0027t make too much sense. Add a unittest for JoinBuildTargetModel to validate some cases.",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 188,
+        "endChar": 41
+      },
+      "revId": "2e1d918adf20bfdf5ade1da94c92f55e3edfcd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
