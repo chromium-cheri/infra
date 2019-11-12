@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b9d4795_457ce5af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-12T05:29:08Z",
+      "side": 1,
+      "message": "it\u0027s also tested in CQ, so if CQ builders are green, this is a good sign.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8562a8c_b5151b15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-12T05:29:08Z",
+      "side": 1,
+      "message": "by \"single virtual ENV\", do you mean sharing the same \"ENV\" dir? If so, does this really work if I have package with the same name actually has different code for py2 and py3?",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2bdcca4f_91119ab6",
         "filename": "bootstrap/build_deps.py",
         "patchSetId": 7
