@@ -18,12 +18,16 @@ package inventory
 
 import (
 	"fmt"
+	"net/http"
+	"strings"
 	"sync"
 	"time"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
 	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/gerrit"
@@ -42,10 +46,19 @@ import (
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg"
+	dataSV "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 	"infra/appengine/drone-queen/api"
+	"infra/libs/cros/stableversion/git"
 	"infra/libs/skylab/inventory"
 )
+
+// TODO(gregorynisbet): deduplicate these constants
+const gerritHost = "chrome-internal-review.googlesource.com"
+const gitilesHost = "chrome-internal.googlesource.com"
+const project = "chromeos/infra/config"
+const branch = "master"
+const stableVersionConfigPath = "lab_platform/stable_version_data/stable_versions.cfg"
 
 // GerritFactory is a contsructor for a GerritClient
 type GerritFactory func(c context.Context, host string) (gerrit.GerritClient, error)
@@ -304,7 +317,38 @@ func UpdateDCAndCheckIfSkipLabelUpdate(ctx context.Context, req updateDutLabelsR
 // DumpStableVersionToDatastore takes stable version info from the git repo where it lives
 // and dumps it to datastore
 func (is *ServerImpl) DumpStableVersionToDatastore(ctx context.Context, in *fleet.DumpStableVersionToDatastoreRequest) (*fleet.DumpStableVersionToDatastoreResponse, error) {
-	return nil, fmt.Errorf("not yet implemented")
+	// TODO(gregorynisbet): redirect function?
+	var getFile GetFileType
+	hc := http.Client{}
+	client, err := git.NewClient(ctx, &hc, gerritHost, gitilesHost, project, branch)
+	if err != nil {
+		return nil, errors.Annotate(err, "get http client").Err()
+	}
+	getFile = client.GetFile
+	return DumpStableVersionToDatastoreImpl(ctx, getFile)
+}
+
+// GetFileType TODO(gregorynisbet): move to cros libs
+type GetFileType func(context.Context, string) (string, error)
+
+// DumpStableVersionToDatastoreImpl takes some way of getting a file and a context and writes to datastore
+func DumpStableVersionToDatastoreImpl(ctx context.Context, getFile GetFileType) (*fleet.DumpStableVersionToDatastoreResponse, error) {
+	contents, err := getFile(ctx, stableVersionConfigPath)
+	if err != nil {
+		return nil, errors.Annotate(err, "fetch file").Err()
+	}
+	stableVersions, err := parseStableVersions(contents)
+	if err != nil {
+		return nil, errors.Annotate(err, "parse json").Err()
+	}
+	records, err := getStableVersionRecords(stableVersions)
+	if err != nil {
+		return nil, errors.Annotate(err, "get stable version map").Err()
+	}
+	if err := dataSV.PutManyStableVersion(ctx, records); err != nil {
+		return nil, errors.Annotate(err, "put many stable versions").Err()
+	}
+	return &fleet.DumpStableVersionToDatastoreResponse{}, nil
 }
 
 // initUpdateLimiterOnce initializes the updateLimiter.  This should
@@ -384,4 +428,67 @@ func mapHostnameToDUTs(duts []*inventory.DeviceUnderTest) map[string]*inventory.
 		m[d.GetCommon().GetHostname()] = d
 	}
 	return m
+}
+
+// TODO(gregorynisbet): this way of parsing the json inventory file expects
+// keys to have snake_case (e.g. build_target) rather than (buildTarget)
+func parseStableVersions(contents string) (*lab_platform.StableVersions, error) {
+	var stableVersions lab_platform.StableVersions
+	if err := jsonpb.Unmarshal(strings.NewReader(contents), &stableVersions); err != nil {
+		return nil, errors.Annotate(err, "unmarshal stableversions json").Err()
+	}
+	return &stableVersions, nil
+}
+
+// getStableVersionRecords takes a lab_platform proto file and transforms it into a list of datastore
+// entries stored in a map keyed by the type of entry
+func getStableVersionRecords(stableVersions *lab_platform.StableVersions) (map[string][]interface{}, error) {
+	merr := errors.NewMultiError()
+	out := make(map[string][]interface{})
+	out["cros"] = []interface{}{}
+	out["faft"] = []interface{}{}
+	out["firmware"] = []interface{}{}
+	for _, item := range stableVersions.GetCros() {
+		entity, err := dataSV.MakeStableVersionEntity(map[string]string{
+			"kind":        "cros",
+			"buildTarget": item.GetKey().GetBuildTarget().GetName(),
+			"model":       item.GetKey().GetModelId().GetValue(),
+			"version":     item.GetVersion(),
+		})
+		if err != nil {
+			merr = append(merr, err)
+			continue
+		}
+		out["cros"] = append(out["cros"], entity)
+	}
+	for _, item := range stableVersions.GetFirmware() {
+		entity, err := dataSV.MakeStableVersionEntity(map[string]string{
+			"kind":        "firmware",
+			"buildTarget": item.GetKey().GetBuildTarget().GetName(),
+			"model":       item.GetKey().GetModelId().GetValue(),
+			"version":     item.GetVersion(),
+		})
+		if err != nil {
+			merr = append(merr, err)
+			continue
+		}
+		out["firmware"] = append(out["firmware"], entity)
+	}
+	for _, item := range stableVersions.GetFaft() {
+		entity, err := dataSV.MakeStableVersionEntity(map[string]string{
+			"kind":        "faft",
+			"buildTarget": item.GetKey().GetBuildTarget().GetName(),
+			"model":       item.GetKey().GetModelId().GetValue(),
+			"version":     item.GetVersion(),
+		})
+		if err != nil {
+			merr = append(merr, err)
+			continue
+		}
+		out["faft"] = append(out["faft"], entity)
+	}
+	if len(merr) != 0 {
+		return nil, merr
+	}
+	return out, nil
 }
