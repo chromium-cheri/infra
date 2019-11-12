@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "8091bce7_5ed02181",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-12T06:20:34Z",
+      "side": 1,
+      "message": "Perhaps, my previous comment didn\u0027t answer your question clearly. 😄\n\n\u003e\u003e If so, does this really work if I have package with the same name actually has different code for py2 and py3?\n\nThen, the wheel packages should be named with a different suffix.\nFor example, nose distributes separate wheel packages for py2 and py3.\n\nhttps://pypi.org/project/nose/#files\n- nose-1.3.7-py2-none-any.whl\n- nose-1.3.7-py3-none-any.whl\n\nIf we upload two wheel packages into the GS bucket with a correct suffix, then bootstrap.py should be able to find which wheel file that it should download and install.",
+      "parentUuid": "b9a480a8_97f8c0bd",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "16b797140ddbab5865046cd48fc2880448d9bfd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bdcca4f_91119ab6",
         "filename": "bootstrap/build_deps.py",
         "patchSetId": 7
