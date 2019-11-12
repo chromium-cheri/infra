@@ -18,12 +18,16 @@ package inventory
 
 import (
 	"fmt"
+	"net/http"
+	"strings"
 	"sync"
 	"time"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
 	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/gerrit"
@@ -42,8 +46,10 @@ import (
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg"
+	dataSV "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 	"infra/appengine/drone-queen/api"
+	"infra/libs/cros/stableversion/git"
 	"infra/libs/skylab/inventory"
 )
 
@@ -304,7 +310,57 @@ func UpdateDCAndCheckIfSkipLabelUpdate(ctx context.Context, req updateDutLabelsR
 // DumpStableVersionToDatastore takes stable version info from the git repo where it lives
 // and dumps it to datastore
 func (is *ServerImpl) DumpStableVersionToDatastore(ctx context.Context, in *fleet.DumpStableVersionToDatastoreRequest) (*fleet.DumpStableVersionToDatastoreResponse, error) {
-	return nil, fmt.Errorf("not yet implemented")
+	// TODO(gregorynisbet): redirect function?
+	var getFile GetFileType
+	hc := http.Client{}
+	cfg := config.Get(ctx)
+	if cfg == nil {
+		return nil, fmt.Errorf("DumpStableVersionToDatastore: failed to get app config")
+	}
+	s := cfg.StableVersionConfig
+	if s == nil {
+		return nil, fmt.Errorf("DumpStableVersionToDatastore: app config does not have StableVersionConfig")
+	}
+	client, err := git.NewClient(ctx, &hc, s.GerritHost, s.GitilesHost, s.Project, s.Branch)
+	if err != nil {
+		return nil, errors.Annotate(err, "get http client").Err()
+	}
+	getFile = client.GetFile
+	return DumpStableVersionToDatastoreImpl(ctx, getFile)
+}
+
+// GetFileType TODO(gregorynisbet): move to cros libs
+type GetFileType func(context.Context, string) (string, error)
+
+// DumpStableVersionToDatastoreImpl takes some way of getting a file and a context and writes to datastore
+func DumpStableVersionToDatastoreImpl(ctx context.Context, getFile GetFileType) (*fleet.DumpStableVersionToDatastoreResponse, error) {
+	contents, err := getFile(ctx, config.Get(ctx).StableVersionConfig.StableVersionDataPath)
+	if err != nil {
+		return nil, errors.Annotate(err, "fetch file").Err()
+	}
+	stableVersions, err := parseStableVersions(contents)
+	if err != nil {
+		return nil, errors.Annotate(err, "parse json").Err()
+	}
+	// m is guaranteed to contain exactly the keys {"cros", "faft", "firmware"}
+	m, err := getStableVersionRecords(stableVersions)
+	if err != nil {
+		return nil, errors.Annotate(err, "get stable version map").Err()
+	}
+	merr := errors.NewMultiError()
+	if err := dataSV.PutManyCrosStableVersion(ctx, m["cros"]); err != nil {
+		merr = append(merr, errors.Annotate(err, "put cros stable version").Err())
+	}
+	if err := dataSV.PutManyFirmwareStableVersion(ctx, m["firmware"]); err != nil {
+		merr = append(merr, errors.Annotate(err, "put firmware stable version").Err())
+	}
+	if err := dataSV.PutManyFaftStableVersion(ctx, m["faft"]); err != nil {
+		merr = append(merr, errors.Annotate(err, "put firmware stable version").Err())
+	}
+	if len(merr) != 0 {
+		return nil, merr
+	}
+	return &fleet.DumpStableVersionToDatastoreResponse{}, nil
 }
 
 // initUpdateLimiterOnce initializes the updateLimiter.  This should
@@ -384,4 +440,73 @@ func mapHostnameToDUTs(duts []*inventory.DeviceUnderTest) map[string]*inventory.
 		m[d.GetCommon().GetHostname()] = d
 	}
 	return m
+}
+
+func parseStableVersions(contents string) (*lab_platform.StableVersions, error) {
+	var stableVersions lab_platform.StableVersions
+	if err := jsonpb.Unmarshal(strings.NewReader(contents), &stableVersions); err != nil {
+		return nil, errors.Annotate(err, "unmarshal stableversions json").Err()
+	}
+	return &stableVersions, nil
+}
+
+// getStableVersionRecords takes a lab_platform proto file and transforms it into a list of datastore
+// entries stored in a map keyed by the type of entry
+func getStableVersionRecords(stableVersions *lab_platform.StableVersions) (map[string]map[string]string, error) {
+	merr := errors.NewMultiError()
+	cros := make(map[string]string)
+	faft := make(map[string]string)
+	firmware := make(map[string]string)
+	for _, item := range stableVersions.GetCros() {
+		buildTarget := item.GetKey().GetBuildTarget().GetName()
+		version := item.GetVersion()
+		if buildTarget == "" {
+			merr = append(merr, fmt.Errorf("empty buildTarget"))
+			continue
+		}
+		if version == "" {
+			merr = append(merr, fmt.Errorf("empty version"))
+			continue
+		}
+		cros[buildTarget] = version
+	}
+	for _, item := range stableVersions.GetFirmware() {
+		buildTarget := item.GetKey().GetBuildTarget().GetName()
+		model := item.GetKey().GetModelId().GetValue()
+		version := item.GetVersion()
+		key, err := dataSV.JoinBuildTargetModel(buildTarget, model)
+		if err != nil {
+			merr = append(merr, err)
+			continue
+		}
+		if version == "" {
+			merr = append(merr, fmt.Errorf("empty version"))
+			continue
+		}
+		firmware[key] = version
+	}
+	for _, item := range stableVersions.GetFaft() {
+		buildTarget := item.GetKey().GetBuildTarget().GetName()
+		model := item.GetKey().GetModelId().GetValue()
+		version := item.GetVersion()
+		key, err := dataSV.JoinBuildTargetModel(buildTarget, model)
+		if err != nil {
+			merr = append(merr, err)
+			continue
+		}
+		if version == "" {
+			merr = append(merr, fmt.Errorf("empty version"))
+			continue
+		}
+		faft[key] = version
+	}
+	if len(merr) != 0 {
+		return nil, merr
+	}
+	out := map[string]map[string]string{
+		"cros":     cros,
+		"faft":     faft,
+		"firmware": firmware,
+	}
+	return out, nil
 }

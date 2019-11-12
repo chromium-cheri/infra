@@ -75,29 +75,6 @@ func ValidateJoinBuildTargetModel(buildTarget string, model string) error {
 	return nil
 }
 
-// SplitJoinedKey takes a key and splits it into a buildTarget and a model
-func SplitJoinedKey(key string) (string, string, error) {
-	if key == "" {
-		return "", "", fmt.Errorf("SplitJoinedKey: key cannot be empty")
-	}
-	out := strings.Split(key, separator)
-	switch len(out) {
-	case 0:
-		return "", "", fmt.Errorf("SplitJoinedKey: cannot contain zero sections after split")
-	case 1:
-		return "", "", fmt.Errorf("SplitJoinedKey: key must contain separator")
-	case 2:
-		if out[0] == "" {
-			return "", "", fmt.Errorf("SplitJoinedKey: buildTarget cannot be \"\"")
-		}
-		if out[1] == "" {
-			return "", "", fmt.Errorf("SplitJoinedKey: model cannot be \"\"")
-		}
-		return out[0], out[1], nil
-	}
-	return "", "", fmt.Errorf("SplitJoinedKey: key must contain exactly one instance of separator, not (%d)", len(out))
-}
-
 // GetCrosStableVersion gets a stable version for ChromeOS from datastore
 func GetCrosStableVersion(ctx context.Context, buildTarget string) (string, error) {
 	if buildTarget == "" {
