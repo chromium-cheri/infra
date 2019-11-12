@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "12f94730_6335e75b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T18:25:13Z",
+      "side": 1,
+      "message": "remove the concept of kind.\n\nseparate this to 3 single functions. return []*...Entity directly instead of interface.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 81
+      },
+      "revId": "f3b16e30f434c538168e0f24cb183059ff26b77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ddc65ab_5581a2e6",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
         "patchSetId": 6
