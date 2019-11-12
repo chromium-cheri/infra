@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "b4b9621a_ad0c6eec",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "I see, you need to use transported auth:\n\nhttps://cs.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/clients/gerrit.go?type\u003dcs\u0026q\u003dNewGerritClientAsSelf\u0026sq\u003dpackage:%5Echromium_infra$\u0026g\u003d0\u0026l\u003d47",
+      "parentUuid": "f148bef6_0971397b",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 43
+      },
+      "revId": "f3b16e30f434c538168e0f24cb183059ff26b77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86b13b4f_c911d84d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 6

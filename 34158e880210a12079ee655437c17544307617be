@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "940de8a4_258fca23",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 0,
+      "message": "oops, it\u0027s done in the wrong CL.",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "34158e880210a12079ee655437c17544307617be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

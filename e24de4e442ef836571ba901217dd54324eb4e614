@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2b30fc6_20c8efbb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "no need to check, it will fail when the whole service is setup if config is not set.",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2330a69b_8fcbe668",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "overall I think the error handling is too strict. Do we want to raise directly if there\u0027s only some entries which are not valid?\n\nIf as line 504 shows that one error, we will return exception, why we don\u0027t just return directly when we meet the first error?\n\nSo Please consider if we want to only log or we want to raise the failure for each error you current raise.",
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20581549_264c17ab",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "it will be checked here: https://chromium-review.googlesource.com/c/infra/infra/+/1910963/",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 3
+      },
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040d5a51_cfd4e159",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "log the errors.\n\nSo as long as one buildtarget is empty, we will raise error for this cron job?",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 27
+      },
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3bdd37b_e1a83b20",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "it will be checked in https://chromium-review.googlesource.com/c/infra/infra/+/1910963/.",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 3
+      },
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbca05a8_3dfc0a13",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "log the errors.",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 27
+      },
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6ab7cf_a1f236a9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "it will be checked here: https://chromium-review.googlesource.com/c/infra/infra/+/1910963/",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 3
+      },
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff7c5053_73abf313",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-12T21:26:17Z",
+      "side": 1,
+      "message": "make it a struct.",
+      "range": {
+        "startLine": 506,
+        "startChar": 8,
+        "endLine": 506,
+        "endChar": 36
+      },
+      "revId": "e24de4e442ef836571ba901217dd54324eb4e614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
