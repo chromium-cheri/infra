@@ -22,6 +22,30 @@
       "revId": "7a09d26773b5671ad85e79375a94926b99f281dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93360594_b16b1f67",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion/stableversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-12T18:57:37Z",
+      "side": 1,
+      "message": "will modify CL:1904256 to build a map instead.\n\nDone",
+      "parentUuid": "f689d125_d429daab",
+      "range": {
+        "startLine": 119,
+        "startChar": 51,
+        "endLine": 119,
+        "endChar": 86
+      },
+      "revId": "7a09d26773b5671ad85e79375a94926b99f281dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
