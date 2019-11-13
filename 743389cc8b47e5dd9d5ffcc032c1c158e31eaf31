@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acd08cb7_20123137",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-13T01:40:41Z",
+      "side": 1,
+      "message": "What does this mean?  Fingerprint sensor?  Can you add a comment clarifying? My first reaction was that it was some kind of hash or id for the DUT, but it\u0027s a bool.",
+      "revId": "743389cc8b47e5dd9d5ffcc032c1c158e31eaf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
