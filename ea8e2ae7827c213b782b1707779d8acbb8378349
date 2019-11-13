@@ -22,6 +22,30 @@
       "revId": "ea8e2ae7827c213b782b1707779d8acbb8378349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6482efe3_2c508253",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-13T00:51:49Z",
+      "side": 1,
+      "message": "Agree. I think it\u0027s safer to add a condition to this.",
+      "parentUuid": "6e81b7f4_d2473242",
+      "range": {
+        "startLine": 380,
+        "startChar": 8,
+        "endLine": 380,
+        "endChar": 43
+      },
+      "revId": "ea8e2ae7827c213b782b1707779d8acbb8378349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
