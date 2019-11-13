@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d36525d0_efbb0a26",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-13T01:10:33Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t make it clear in the doc: all input properties of the normal rerun build will also be required by deflake build. isolate_objects and test_repeat_count should be additions to that.\n\n(doc updated)",
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50a8955_e04e05c8",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-13T01:10:33Z",
+      "side": 1,
+      "message": "Since this is for a chromium only feature, I would suggest return an empty dict instead so that chromeos_api.py is not affected.",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
