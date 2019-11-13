@@ -71,6 +71,21 @@ class ProjectCfgTest(testing.AppengineTestCase):
             }
           }
           builders {
+            name: "custom executable"
+            swarming_tags: "a:b'"
+            dimensions: "os:Linux"
+            dimensions: "cpu:"
+            service_account: "robot@example.com"
+            caches {
+              name: "git_chromium"
+              path: "git_cache"
+            }
+            exe {
+              cipd_package: "infra/executable"
+              cipd_version: "refs/heads/master"
+            }
+          }
+          builders {
             name: "release cipd"
             recipe {
               cipd_package: "some/package"
@@ -154,6 +169,29 @@ class ProjectCfgTest(testing.AppengineTestCase):
             'builder #1: swarming_host: unspecified',
             'builder #1: recipe: name: unspecified',
             'builder #1: recipe: cipd_package: unspecified',
+        ],
+    )
+
+    self.cfg_test(
+        '''
+          builder_defaults {
+            swarming_host: "example.com"
+          }
+          builders {
+            name: "foo"
+          }
+          builders {
+            name: "bar"
+            exe {
+              cipd_version: "refs/heads/master"
+            }
+          }
+        ''',
+        '',
+        [
+            'builder foo: recipe: name: unspecified',
+            'builder foo: recipe: cipd_package: unspecified',
+            'builder bar: exe: cipd_package: unspecified',
         ],
     )
 
