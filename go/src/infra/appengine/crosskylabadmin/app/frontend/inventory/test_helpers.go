@@ -17,16 +17,20 @@ package inventory
 import (
 	"bytes"
 	"fmt"
+	"net/http"
+	"sync"
 	"testing"
 
-	"go.chromium.org/chromiumos/infra/proto/go/device"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/clients/mock"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
+	"infra/libs/cros/stableversion/git"
 	"infra/libs/skylab/inventory"
+
+	"go.chromium.org/chromiumos/infra/proto/go/device"
 
 	"github.com/golang/mock/gomock"
 	"github.com/golang/protobuf/jsonpb"
@@ -36,6 +40,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/proto/gerrit"
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/proto/gitiles"
 	"golang.org/x/net/context"
 )
@@ -50,6 +55,64 @@ type testFixture struct {
 	FakeGitiles  *fakes.GitilesClient
 	MockSwarming *mock.MockSwarmingClient
 	MockTracker  *fleet.MockTrackerServer
+}
+
+type fakeGitClient struct {
+	getFile      func(ctx context.Context, path string) (string, error)
+	updateFiles  func(ctx context.Context, subject string, contents map[string]string) (*gerritpb.ChangeInfo, error)
+	submitChange func(ctx context.Context, changeInfo *gerritpb.ChangeInfo) (string, error)
+}
+
+func (f *fakeGitClient) GetFile(ctx context.Context, path string) (string, error) {
+	return f.getFile(ctx, path)
+}
+
+func (f *fakeGitClient) UpdateFiles(ctx context.Context, subject string, contents map[string]string) (*gerritpb.ChangeInfo, error) {
+	return f.updateFiles(ctx, subject, contents)
+}
+
+func (f *fakeGitClient) SubmitChange(ctx context.Context, changeInfo *gerritpb.ChangeInfo) (string, error) {
+	return f.submitChange(ctx, changeInfo)
+}
+
+// asServerImpl -- takes the content of a test fixture and repackages it in the
+// serverImpl API to facilitate testing
+// takes some optional params:
+//    stableVersionFileContent -- content to return from the fake upstream stableversion git client
+func (tf *testFixture) asServerImpl(params map[string]string) *ServerImpl {
+	var is *ServerImpl = &ServerImpl{}
+	is.GerritFactory = func(c context.Context, host string) (gerrit.GerritClient, error) {
+		return tf.FakeGerrit, nil
+	}
+	is.GitilesFactory = func(c context.Context, host string) (gitiles.GitilesClient, error) {
+		return tf.FakeGitiles, nil
+	}
+	is.SwarmingFactory = func(c context.Context, host string) (clients.SwarmingClient, error) {
+		return tf.MockSwarming, nil
+	}
+	is.TrackerFactory = func() fleet.TrackerServer {
+		return tf.MockTracker
+	}
+	is.AuthenticatedHTTPClientFactory = func(c context.Context) (*http.Client, error) {
+		panic("attempted to acquire authenticated HTTP client in test")
+	}
+	is.StableVersionGitClientFactory = func(c context.Context) (git.ClientInterface, error) {
+		gc := &fakeGitClient{}
+		gc.getFile = func(ctx context.Context, path string) (string, error) {
+			return params["stableVersionFileContent"], nil
+		}
+		gc.updateFiles = func(ctx context.Context, subject string, contents map[string]string) (*gerritpb.ChangeInfo, error) {
+			panic("called fake stable version git UpdateFiles")
+		}
+		gc.submitChange = func(ctx context.Context, changeInfo *gerritpb.ChangeInfo) (string, error) {
+			panic("called fake stable version git SubmitChange")
+		}
+		return gc, nil
+	}
+	// TODO(gregorynisbet): what should the mock updateLimiter be?
+	is.updateLimiter = rateLimiter{}
+	is.updateLimiterOnce = sync.Once{}
+	return is
 }
 
 // newTextFixture creates a new testFixture to be used in unittests.
@@ -117,6 +180,13 @@ func testingContext() context.Context {
 			BotPool:           "ChromeOSSkylab",
 			FleetAdminTaskTag: "fake-tag",
 			LuciProjectTag:    "fake-project",
+		},
+		StableVersionConfig: &config.StableVersionConfig{
+			GerritHost:            "xxx-fake-gerrit-review.googlesource.com",
+			GitilesHost:           "xxx-gitiles.googlesource.com",
+			Project:               "xxx-project",
+			Branch:                "xxx-branch",
+			StableVersionDataPath: "xxx-stable_version_data_path",
 		},
 	})
 	datastore.GetTestable(c).Consistent(true)

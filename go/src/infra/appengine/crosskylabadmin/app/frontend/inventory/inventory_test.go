@@ -53,6 +53,54 @@ const (
   }
 }
 `
+
+	emptyStableVersions = `{
+	"cros": [],
+	"faft": [],
+	"firmware": []
+}`
+
+	stableVersions = `{
+    "cros":[
+        {
+            "key":{
+                "buildTarget":{
+                    "name":"auron_paine"
+                },
+                "modelId":{
+                    "value":""
+                }
+            },
+            "version":"R78-12499.40.0"
+        }
+    ],
+    "faft":[
+        {
+            "key": {
+                "buildTarget": {
+                    "name": "auron_paine"
+                },
+                "modelId": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": "auron_paine-firmware/R39-6301.58.98"
+        }
+    ],
+    "firmware":[
+        {
+            "key": {
+                "buildTarget": {
+                    "name": "auron_paine"
+                },
+                "modelId": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": "Google_Auron_paine.6301.58.98"
+        }
+    ]
+}`
 )
 
 func fakeDeviceConfig(ctx context.Context, ids []DeviceConfigID) map[string]*device.Config {
@@ -170,5 +218,51 @@ func TestUpdateDeviceConfig(t *testing.T) {
 		url, err := updateDeviceConfig(tf.C, deviceConfigs, store)
 		So(err, ShouldBeNil)
 		So(url, ShouldNotContainSubstring, config.Get(ctx).Inventory.GerritHost)
+	})
+}
+
+func TestDumpStableVersionToDatastore(t *testing.T) {
+	Convey("Update Datastore from empty stableversions file", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		is := tf.asServerImpl(map[string]string{"stableVersionFileContent": "{}"})
+		resp, err := is.DumpStableVersionToDatastore(ctx, nil)
+		So(err, ShouldBeNil)
+		So(resp, ShouldNotBeNil)
+	})
+}
+
+func TestDumpStableVersionToDatastoreImpl(t *testing.T) {
+	getEmptyFile := func(ctx context.Context, path string) (string, error) {
+		return emptyStableVersions, nil
+	}
+	Convey("Update Datastore from empty stableversions file", t, func() {
+		ctx := testingContext()
+		_, err := DumpStableVersionToDatastoreImpl(ctx, getEmptyFile)
+		So(err, ShouldBeNil)
+	})
+	Convey("Parse non-empty stableversions", t, func() {
+		ctx := testingContext()
+		parsed, err := parseStableVersions(stableVersions)
+		So(err, ShouldBeNil)
+		So(parsed, ShouldNotBeNil)
+		So(len(parsed.GetCros()), ShouldEqual, 1)
+		So(parsed.GetCros()[0].GetVersion(), ShouldEqual, "R78-12499.40.0")
+		So(parsed.GetCros()[0].GetKey(), ShouldNotBeNil)
+		So(parsed.GetCros()[0].GetKey().GetBuildTarget(), ShouldNotBeNil)
+		So(parsed.GetCros()[0].GetKey().GetBuildTarget().GetName(), ShouldEqual, "auron_paine")
+		records := getStableVersionRecords(ctx, parsed)
+		So(len(records.cros), ShouldEqual, 1)
+		So(len(records.firmware), ShouldEqual, 1)
+		So(len(records.faft), ShouldEqual, 1)
+	})
+	getNonEmptyFile := func(ctx context.Context, path string) (string, error) {
+		return stableVersions, nil
+	}
+	Convey("Update Datastore from non-empty stableversions file", t, func() {
+		ctx := testingContext()
+		_, err := DumpStableVersionToDatastoreImpl(ctx, getNonEmptyFile)
+		So(err, ShouldBeNil)
 	})
 }
