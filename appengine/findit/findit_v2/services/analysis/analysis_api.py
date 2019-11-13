@@ -4,6 +4,7 @@
 """Defines the APIs that each type of failure analysis must implement. """
 
 from collections import defaultdict
+from inspect import getargspec
 import logging
 
 from buildbucket_proto import common_pb2
@@ -49,6 +50,33 @@ def _UpdateToEarlierBuild(failure_info, build2):
   if (not failure_info.get('last_passed_build') or
       (build2 and failure_info['last_passed_build']['id'] < build2['id'])):
     failure_info['last_passed_build'] = build2
+
+
+def _CheckPreviousActionOnCulprit(action_types=None):
+  """Decorates a function to check if a previous action for the culprit exists.
+
+  The decorated function, must have an argument named 'culprit' of type
+  findit_v2.model.gitiles_commit.Culprit.
+
+  KWArgs:
+    action_types (list of int): If not None, only return a previous action when
+        its action_type is set to one of these values.
+  """
+
+  def _Inner(f):
+    culprit_index = getargspec(f).args.index('culprit')
+
+    def _Decorated(*args, **kwargs):
+      culprit = args[culprit_index]
+      previous_action = CulpritAction.CreateKey(culprit).get()
+      if previous_action and (not action_types or
+                              previous_action.action_type in action_types):
+        return previous_action
+      return f(*args, **kwargs)
+
+    return _Decorated
+
+  return _Inner
 
 
 class AnalysisAPI(object):
@@ -1532,13 +1560,14 @@ class AnalysisAPI(object):
     self.RerunBasedAnalysis(context, build.id)
 
   @staticmethod
-  def _RequestReview(project_api, revert, culprit):
+  @ndb.transactional
+  @_CheckPreviousActionOnCulprit(action_types=[CulpritAction.REVERT])
+  def _RequestReview(project_api, revert_description, culprit):
     """Requests manual review of the created revert with appropriate message.
 
     Args:
       project_api (ProjectAPI): API for project specific logic.
-      revert: The created revert's information as returned by
-          project_api.CreatRevert().
+      revert_description(str): Description for the revert.
       culprit: The culprit entity.
 
     Returns:
@@ -1550,23 +1579,22 @@ class AnalysisAPI(object):
         culprit.gitiles_id)
     request_review_message = project_api.REQUEST_REVIEW.format(
         bug_link=bug_link)
-    project_api.RequestReview(revert, request_review_message)
+    project_api.AsyncRequestReview(culprit, revert_description,
+                                   request_review_message)
     action = CulpritAction.Create(
-        culprit,
-        CulpritAction.REVERT,
-        revert_committed=False,
-        revert_change=revert['_number'])
+        culprit, CulpritAction.REVERT, revert_committed=False)
     action.put()
     return action
 
   @staticmethod
-  def _CommitRevert(project_api, revert, culprit):
+  @ndb.transactional
+  @_CheckPreviousActionOnCulprit(action_types=[CulpritAction.REVERT])
+  def _CommitRevert(project_api, revert_description, culprit):
     """Commits a previously created revert, and saves action to datastore.
 
     Args:
       project_api (ProjectAPI): API for project specific logic.
-      revert: The created revert's information as returned by
-          project_api.CreatRevert().
+      revert_description (str): Description for the revert.
       culprit: The culprit entity.
 
     Returns:
@@ -1576,16 +1604,13 @@ class AnalysisAPI(object):
     bug_link = gerrit.CreateFinditWrongBugLink(
         gerrit.FINDIT_BUILD_FAILURE_COMPONENT, culprit.key.id(),
         culprit.gitiles_id)
-    if project_api.CommitRevert(
-        revert, project_api.REQUEST_CONFIRMATION.format(bug_link=bug_link)):
-      action = CulpritAction.Create(
-          culprit,
-          CulpritAction.REVERT,
-          revert_committed=True,
-          revert_change=revert['_number'])
-      action.put()
-      return action
-    return None
+    request_confirmation_message = project_api.REQUEST_CONFIRMATION.format(
+        bug_link=bug_link)
+    project_api.AsyncCommitRevert(culprit, revert_description,
+                                  request_confirmation_message)
+    action = CulpritAction.Create(culprit, CulpritAction.REVERT)
+    action.put()
+    return action
 
   @staticmethod
   def _CheckIfReverted(cl_details, culprit, service_account):
@@ -1611,6 +1636,9 @@ class AnalysisAPI(object):
       return True, False
     return False, False
 
+
+  @ndb.transactional(xg=True)
+  @_CheckPreviousActionOnCulprit()
   def _Notify(self, project_api, culprit, log_message, silent=False):
     """Posts notification to the culprit CL and save the change to datastore.
 
@@ -1628,7 +1656,7 @@ class AnalysisAPI(object):
     """
     logging.info('Notifying culprit %s, %s', culprit.key.id(), log_message)
     message = self._ComposeRevertDescription(project_api, culprit, silent)
-    project_api.NotifyCulprit(culprit, message, silent_notification=silent)
+    project_api.AsyncNotifyCulprit(culprit, message, silent_notification=silent)
     action = CulpritAction.Create(culprit, CulpritAction.CULPRIT_NOTIFIED)
     action.put()
     return action

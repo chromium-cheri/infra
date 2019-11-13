@@ -4,7 +4,6 @@
 
 import hashlib
 import mock
-import unittest
 
 from buildbucket_proto.build_pb2 import Build
 from buildbucket_proto.common_pb2 import Log
@@ -18,9 +17,10 @@ from infra_api_clients.codereview import gerrit
 from services import git
 from services.compile_failure import compile_failure_analysis
 from services.test_failure import test_failure_analysis
+from waterfall.test.wf_testcase import WaterfallTestCase
 
 
-class ChromiumProjectAPITest(unittest.TestCase):
+class ChromiumProjectAPITest(WaterfallTestCase):
 
   def testCompileStep(self):
     step = Step()
@@ -557,6 +557,7 @@ class ChromiumProjectAPITest(unittest.TestCase):
   def testCreateRevert(self, mock_change_info, mock_gerrit):
     culprit = Culprit.Create('x.googlesource.com', 'x', 'refs/heads/master',
                              hashlib.sha1('1').hexdigest(), 1)
+    culprit.put()
     mock_change_info.return_value = {
         'review_server_host': 'x-review.googlesource.com',
         'review_change_id': 1234,
@@ -572,6 +573,7 @@ class ChromiumProjectAPITest(unittest.TestCase):
   def testSubmitRevert(self, mock_change_info, mock_gerrit):
     culprit = Culprit.Create('x.googlesource.com', 'x', 'refs/heads/master',
                              hashlib.sha1('2').hexdigest(), 2)
+    culprit.put()
     mock_change_info.return_value = {
         'review_server_host': 'x-review.googlesource.com',
         'review_change_id': 2345,
@@ -593,6 +595,7 @@ class ChromiumProjectAPITest(unittest.TestCase):
   def testRequestReview(self, mock_change_info, mock_gerrit):
     culprit = Culprit.Create('x.googlesource.com', 'x', 'refs/heads/master',
                              hashlib.sha1('3').hexdigest(), 3)
+    culprit.put()
     mock_change_info.return_value = {
         'review_server_host': 'x-review.googlesource.com',
         'review_change_id': 3456,
@@ -618,6 +621,7 @@ class ChromiumProjectAPITest(unittest.TestCase):
   def testNotifyCulprit(self, mock_change_info, mock_gerrit):
     culprit = Culprit.Create('x.googlesource.com', 'x', 'refs/heads/master',
                              hashlib.sha1('4').hexdigest(), 4)
+    culprit.put()
     mock_change_info.return_value = {
         'review_server_host': 'x-review.googlesource.com',
         'review_change_id': 4567,
