@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "874044da_38dc2ed7",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-13T02:13:11Z",
+      "side": 1,
+      "message": "it would be cleaner if we had a separate func that returns an error message and does not do logging, and this func would log the returned value as error (unless it is empty)\n\nalso, unclear why \"data\" key. What other keys do you anticipate? To keep it simple, should we just return the error message?",
+      "parentUuid": "6ee8ce0e_98037f3b",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9180f06_1037d6b0",
         "filename": "appengine/findit/findit_v2/handlers/async_action.py",
         "patchSetId": 2
@@ -172,6 +196,24 @@
       "side": 1,
       "message": "My thought was that if there\u0027s a Gerrit outage (such as crbug.com/1023498 ongoing at the time of writing) it might be worth retrying the notification. I made the taskqueue configuration retry only a couple times with a long delay to maximize the chance of this notification to go through if the problem is transient.",
       "parentUuid": "52c18b7a_8a63530f",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6b98f4_b4e42378",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-13T02:13:11Z",
+      "side": 1,
+      "message": "i\u0027ve responded to that comment. This is still a problem.",
+      "parentUuid": "9c0471cc_4815b7d4",
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -353,6 +395,30 @@
       "side": 1,
       "message": "This used to be a URL to culprit view in Findit V1. We no longer intend to have UI in findit v2. My intention was to provide a readable way to know what culprit the bug refers to, and I thought that the id of the culprit was readable enough for this purpose. E.g. \"chromium.googlesource.com/chromium/src/refs/heads/master/ceb2e12cd767eed76fa98bc9838af5ee8559f427\"",
       "parentUuid": "83e28182_fceefb89",
+      "range": {
+        "startLine": 1551,
+        "startChar": 49,
+        "endLine": 1551,
+        "endChar": 66
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1630a80_43587b1e",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-13T02:13:11Z",
+      "side": 1,
+      "message": "if i was user and read \n  Detail: chromium.googlesource.com/chromium/src/refs/heads/master/ceb2e12cd767eed76fa98bc9838af5ee8559f427\n\nmy immediate reaction would that this is a URL. I\u0027d try to click it and it wouldn\u0027t work (because it is not a valid URL). I\u0027d be confused.\n\nshould we slightly change the wording so that a user does not expect it to work as a URL?",
+      "parentUuid": "0d248b2d_638952f0",
       "range": {
         "startLine": 1551,
         "startChar": 49,
@@ -804,6 +870,30 @@
       "side": 1,
       "message": "Agreed.",
       "parentUuid": "e8da92c3_70162d3a",
+      "range": {
+        "startLine": 107,
+        "startChar": 22,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924ff4da_b9f0033a",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-13T02:13:11Z",
+      "side": 1,
+      "message": "there is a standard solution to this kind of problems in distributed systems: idempotency. My 5s of googling lead to this article https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb\n\nAll RPCs must be idempotent. I assume we use CreateDraft API to post comments https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#create-draft\nIt appears to support idempotency: CommentInput.id field \"The URL encoded UUID of the comment if an existing draft comment should be updated.\"\n\nin this case we should use task id as draft id, or generate a UUID on task creation, and then reuse the same draft id each time we execute this task. This way, even if we created a draft but did not receive success, next time we try, it will reuse the previously created draft.\n\n--\n\nanother example of idempotency is client_operation_id/request_id in a buildbucket request to create a build",
+      "parentUuid": "4d80359a_6e1cae39",
       "range": {
         "startLine": 107,
         "startChar": 22,
