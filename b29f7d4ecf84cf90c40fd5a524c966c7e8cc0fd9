@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ee8ce0e_98037f3b",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "I intended this to examined by tests. If we want to verify that the correct error message is logged, I think examining the body of the response may be less awkward than examining logging from a test.",
+      "parentUuid": "a0de4b16_0d075d25",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9180f06_1037d6b0",
         "filename": "appengine/findit/findit_v2/handlers/async_action.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7add19a_2d05a2f8",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9180f06_1037d6b0",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a80b81aa_ffaf0d3d",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4805dbdd_9181df24",
+      "range": {
+        "startLine": 44,
+        "startChar": 63,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52c18b7a_8a63530f",
         "filename": "appengine/findit/findit_v2/handlers/async_action.py",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2019-11-08T20:54:31Z",
       "side": 1,
       "message": "non-success can be different, but we have the same reaction to it: retry.\nwhat if the CL was deleted? this means we will keep trying for nothing, although Gerrit told us that the Cl does not exist. In this case, there is no point in retrying",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0471cc_4815b7d4",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "My thought was that if there\u0027s a Gerrit outage (such as crbug.com/1023498 ongoing at the time of writing) it might be worth retrying the notification. I made the taskqueue configuration retry only a couple times with a long delay to maximize the chance of this notification to go through if the problem is transient.",
+      "parentUuid": "52c18b7a_8a63530f",
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "21e5d302_a77e6689",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d30e12e_56a5885c",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbdca350_0a0db1ce",
         "filename": "appengine/findit/findit_v2/handlers/async_action.py",
         "patchSetId": 2
@@ -119,6 +227,24 @@
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdfef2ad_4cf51e95",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbdca350_0a0db1ce",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "6c3ae5eb_4aeef143",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "It was in the design, but I somehow missed it in the implementation.",
+      "parentUuid": "1a3fe074_1cc8214d",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43c305f3_bbdf08d1",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "8bc005de_c3f4dcf6",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Made it into a decorator.",
+      "parentUuid": "43c305f3_bbdf08d1",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83e28182_fceefb89",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -167,6 +329,30 @@
       "writtenOn": "2019-11-08T20:54:31Z",
       "side": 1,
       "message": "this parameter is culprit_link, a human-consumable URL. culprit.key.id() is not a human consumable URL. Do we have tests that verify correctness of this code?",
+      "range": {
+        "startLine": 1551,
+        "startChar": 49,
+        "endLine": 1551,
+        "endChar": 66
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d248b2d_638952f0",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "This used to be a URL to culprit view in Findit V1. We no longer intend to have UI in findit v2. My intention was to provide a readable way to know what culprit the bug refers to, and I thought that the id of the culprit was readable enough for this purpose. E.g. \"chromium.googlesource.com/chromium/src/refs/heads/master/ceb2e12cd767eed76fa98bc9838af5ee8559f427\"",
+      "parentUuid": "83e28182_fceefb89",
       "range": {
         "startLine": 1551,
         "startChar": 49,
@@ -202,6 +388,30 @@
     },
     {
       "key": {
+        "uuid": "2ce857c4_fdc9ca70",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done. PTAL",
+      "parentUuid": "08ebfecb_7305dc15",
+      "range": {
+        "startLine": 1578,
+        "startChar": 4,
+        "endLine": 1578,
+        "endChar": 27
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea7c8eac_c4a50674",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -225,6 +435,30 @@
     },
     {
       "key": {
+        "uuid": "7b1ff08f_56ac34a4",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "self._ComposeRevertDescription reads from the failures associated to the culprit to get the a sample failed build. (line 1661 of this patchset).\n\nI added this as per a runtime error\u0027s suggestion.",
+      "parentUuid": "ea7c8eac_c4a50674",
+      "range": {
+        "startLine": 1616,
+        "startChar": 21,
+        "endLine": 1616,
+        "endChar": 28
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "016110a5_fec6896c",
         "filename": "appengine/findit/findit_v2/services/chromium_api.py",
         "patchSetId": 2
@@ -242,6 +476,24 @@
     },
     {
       "key": {
+        "uuid": "99962da9_8535200e",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Yup, forgot to clean this up. As per Chan\u0027s comment elsewhere I decided to hard-code this per project, as this is only ever called from projects.py",
+      "parentUuid": "016110a5_fec6896c",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "475adfa0_114ddb3d",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
@@ -256,6 +508,24 @@
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c097ba_0e53cac9",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475adfa0_114ddb3d",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -299,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "3227173a_0839349a",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed0f814_348a574d",
+      "range": {
+        "startLine": 389,
+        "startChar": 8,
+        "endLine": 389,
+        "endChar": 14
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbee0473_d26066d8",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
@@ -313,6 +607,24 @@
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81d17f2_3a90a3e3",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbee0473_d26066d8",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -339,6 +651,30 @@
     },
     {
       "key": {
+        "uuid": "a5b0988b_c41cfd86",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a94e6a_effe8712",
+      "range": {
+        "startLine": 471,
+        "startChar": 3,
+        "endLine": 484,
+        "endChar": 5
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e7adbaa_0beb2777",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
@@ -353,6 +689,24 @@
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dfa426_51f3a61f",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7adbaa_0beb2777",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -373,6 +727,24 @@
     },
     {
       "key": {
+        "uuid": "ead91062_a6dc1a7c",
+        "filename": "appengine/findit/findit_v2/services/projects.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6013b8be_ad0b805b",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4abb29f8_2da15eaa",
         "filename": "appengine/findit/queue.yaml",
         "patchSetId": 2
@@ -384,6 +756,30 @@
       "writtenOn": "2019-11-08T20:54:31Z",
       "side": 1,
       "message": "why 2?\nthis means the task will have only 3 attempts to post a CL comment. if gerrit is having an outage, then it will be never posted\n\ni think i\u0027d rather define the limit with a duration, not number of attempts",
+      "range": {
+        "startLine": 107,
+        "startChar": 22,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8da92c3_70162d3a",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-13T00:41:13Z",
+      "side": 1,
+      "message": "My concern with having a high number of retries is that the notification could be made, but we could not be getting a success response back, so if we retry too much we might be spamming the CL.\n\nWith 2 retries and a min backoff of ten minutes, we get at most 3 notifications, even in the case I mentioned above.\nIn cased of an outage, if gerrit service is restored within 30 minutes we still get the notification posted, but if it takes longer than that, then sheriffs will probably have found the culprit already.\n\nI believe Findit\u0027s actions are only useful if they are done within a reasonable time. +Chan",
+      "parentUuid": "4abb29f8_2da15eaa",
       "range": {
         "startLine": 107,
         "startChar": 22,
