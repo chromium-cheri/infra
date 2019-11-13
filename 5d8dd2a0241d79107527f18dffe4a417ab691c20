@@ -381,6 +381,24 @@
       "revId": "5d8dd2a0241d79107527f18dffe4a417ab691c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41839c75_e44ba2a8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T22:29:15Z",
+      "side": 1,
+      "message": "see I1b460189a1d6456c82e0a24ddc464cf6d7a7680e",
+      "parentUuid": "41c16f31_6a3671a3",
+      "revId": "5d8dd2a0241d79107527f18dffe4a417ab691c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
