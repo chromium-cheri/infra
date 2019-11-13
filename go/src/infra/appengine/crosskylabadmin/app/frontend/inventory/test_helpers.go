@@ -19,7 +19,6 @@ import (
 	"fmt"
 	"testing"
 
-	"go.chromium.org/chromiumos/infra/proto/go/device"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/clients/mock"
@@ -27,6 +26,8 @@ import (
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 	"infra/libs/skylab/inventory"
+
+	"go.chromium.org/chromiumos/infra/proto/go/device"
 
 	"github.com/golang/mock/gomock"
 	"github.com/golang/protobuf/jsonpb"
