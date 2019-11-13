@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "03f8e40b_692fea09",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-13T05:06:17Z",
+      "side": 1,
+      "message": "At least \u0027tests\u0027 should still be included, since they are the only tests to retry.\n\nAnd I think we\u0027ll also need master and builder to let swarming know what demensions should it use to run the task.\n\n+Roberto to confirm",
+      "parentUuid": "7bc36929_caebdc48",
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c50a8955_e04e05c8",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
