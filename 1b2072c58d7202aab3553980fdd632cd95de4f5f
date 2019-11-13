@@ -16,6 +16,24 @@
       "revId": "1b2072c58d7202aab3553980fdd632cd95de4f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a414612_cf6ab902",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-13T02:13:17Z",
+      "side": 1,
+      "message": "If we do this, some rows may not be deleted/updated, and because the user_id rows are not keyed to the ids in the User table, the final Delete command for User rows will execute successfully. \n\nmeaning these tables may be left with columns containing user_ids of users that no longer exist. \n\nSo, from my understanding, adding a limit to these might require some more significant changes, and I\u0027m not sure what that would look like right now.",
+      "parentUuid": "8875399c_062be4dc",
+      "revId": "1b2072c58d7202aab3553980fdd632cd95de4f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
