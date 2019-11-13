@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e64f36b_c120acf5",
+        "filename": "appengine/cr-buildbucket/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1340253
+      },
+      "writtenOn": "2019-11-13T23:44:53Z",
+      "side": 1,
+      "message": "Apparently bool(builder.exe) evaluates to True even if exe was never defined; it\u0027s still an empty common_pb2.Executable, which evaluates to True.\n\nstr(builder.exe) evaluates to \"\", so that\u0027s what I\u0027m using here to check whether exe was defined. Kinda weird though.",
+      "revId": "88671790b80e516d095177670364cfebefd5a62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
