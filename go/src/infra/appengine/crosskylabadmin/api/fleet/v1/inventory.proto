@@ -586,6 +586,27 @@ message ListServersResponse {
   repeated Server servers = 1;
 }
 
+// List the DUTs corresponding to a given list of properties
+// board, model, pool, servo-type
+message ListDutsRequest {
+  string board      = 1;
+  string model      = 2;
+  string pool       = 3;
+  string servo_type = 4;
+}
+
+// List of the DUTs corresponding to a given ListDutsRequest
+// Every DUT is uniquely determined by its dut_id. Its hostname
+// is also unique at any given moment in time, but is not stable
+// over the lifetime of the DUT.
+message ListDutsResponse {
+  message Dut {
+    string hostname = 1;
+    string dut_id = 2;
+  }
+  repeated Dut dut = 1;
+}
+
 message GetDutInfoRequest {
   // id of the DUT to get info for.
   //
