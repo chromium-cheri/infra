@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "9c684cb6_a6b790a7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-13T00:45:41Z",
+      "side": 1,
+      "message": "That\u0027s correct, Test Plat is going to stop using SSW by the end of this quarter. The relevant logic will live in skylab_local_state instead (in particular, it will have to be modified to also populate stable version).",
+      "parentUuid": "d717aff4_f102207d",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87a3f65f_8184b1bb",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
         "patchSetId": 13
