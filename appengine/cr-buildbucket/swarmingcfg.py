@@ -7,6 +7,7 @@
 import collections
 import copy
 import json
+from operator import xor
 import re
 
 from components.config import validation
@@ -162,6 +163,16 @@ def _validate_relative_path(path, ctx):
     ctx.error('cannot start with "/"')
 
 
+def _validate_exe_cfg(exe, ctx, final=True):
+  """Validates an Executable message.
+
+  If final is False, does not validate for completeness.
+  """
+  if final:
+    if not exe.cipd_package:
+      ctx.error('cipd_package: unspecified')
+
+
 def _validate_recipe_cfg(recipe, ctx, final=True):
   """Validates a Recipe message.
 
@@ -275,8 +286,16 @@ def validate_builder_cfg(builder, mixin_names, final, ctx):
         len(fallback_secs)
     )
 
-  with ctx.prefix('recipe: '):
-    _validate_recipe_cfg(builder.recipe, ctx, final=final)
+  has_exe = bool(str(builder.exe))
+  has_recipe = bool(str(builder.recipe))
+  if final and not xor(has_exe, has_recipe):
+    ctx.error('exactly one of exe or recipe must be specified')
+  if has_exe:
+    with ctx.prefix('exe: '):
+      _validate_exe_cfg(builder.exe, ctx, final=final)
+  if has_recipe:
+    with ctx.prefix('recipe: '):
+      _validate_recipe_cfg(builder.recipe, ctx, final=final)
 
   if builder.priority and (builder.priority < 20 or builder.priority > 255):
     ctx.error('priority: must be in [20, 255] range; got %d', builder.priority)
