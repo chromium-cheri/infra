@@ -162,6 +162,7 @@ func parseReport(rep *report) (*steps.ExecuteResponse, error) {
 			Name:    testName,
 			LogUrl:  result.LinkToLogs,
 			TaskUrl: taskURL(rep.AutotestInstance, result.JobID),
+			GsUrl:   "unsupported from autotest backend",
 			State:   state,
 		}
 		resp.TaskResults = append(resp.TaskResults, taskResult)
