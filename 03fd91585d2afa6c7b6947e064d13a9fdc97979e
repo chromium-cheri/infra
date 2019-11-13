@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7e0eb03_ddcac4d1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "remove all these only-test-related codes as you\u0027re mocking a client for testing DumpStableVersionToDatastore, but the only func you need is getFile.\n\nSo just test DumpStableVersionToDatastoreImpl with a mock getFile.",
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f6ea64_6c683eff",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "I think I commented this before, that this will be definitely checked before you dump to datastore. So don\u0027t do double check.",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 3
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ea029e_4b85d13b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "more context",
+      "range": {
+        "startLine": 501,
+        "startChar": 23,
+        "endLine": 501,
+        "endChar": 25
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9a6699_5c130a4a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 3
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06f8f696_0d58b635",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "more context",
+      "range": {
+        "startLine": 515,
+        "startChar": 23,
+        "endLine": 515,
+        "endChar": 25
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f358d48_794fd15d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 3
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddbd9a8f_93c02c8a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "I don\u0027t see any difference with this test and the below one as they\u0027re both named as \"Update Datastore from empty stableversions file\".",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 53
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "214ab909_fbb9a7bb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "it\u0027s not testing DumpStableVersionToDatastoreImpl as a whole. Please move to other test func if you want to keep it.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 3
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b57a3b99_9f8ab489",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-13T21:09:00Z",
+      "side": 1,
+      "message": "please verify this:\n\n1) verify everything is successfully stored.\n2) verify empty string will be skipped.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 3
+      },
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
