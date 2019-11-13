@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "517b4fde_d5f84cc6",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-13T01:36:47Z",
+      "side": 1,
+      "message": "Could you tell me what\u0027s the benefit of having this decorator?",
+      "revId": "21677e84fe83a95c4800b97b52f01dfc8ceac255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c86dd417_1fd41bff",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-13T01:36:47Z",
+      "side": 1,
+      "message": "revert_committed is default to False, so probably this is not needed?",
+      "range": {
+        "startLine": 1585,
+        "startChar": 39,
+        "endLine": 1585,
+        "endChar": 61
+      },
+      "revId": "21677e84fe83a95c4800b97b52f01dfc8ceac255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
