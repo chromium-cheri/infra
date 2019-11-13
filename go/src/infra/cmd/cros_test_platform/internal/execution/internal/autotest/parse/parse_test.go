@@ -84,6 +84,7 @@ func TestFullSample(t *testing.T) {
 				State:   passed,
 				Name:    "tast.video.SeekSwitchVP8",
 				LogUrl:  "http://cautotest/tko/retrieve_logs.cgi?job=/results/319091084-chromeos-test/",
+				GsUrl:   "unsupported from autotest backend",
 			})
 		})
 

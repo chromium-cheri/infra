@@ -64,10 +64,14 @@ func getAutotestResult(ctx context.Context, sResult *swarming_api.SwarmingRpcsTa
 }
 
 func toTaskResult(testName string, attempt *attempt, attemptNum int, urler swarming.URLer) *steps.ExecuteResponse_TaskResult {
-	// TODO(akeshet): Determine this URL in a more principled way. See crbug.com/987487
+	// TODO(akeshet): Determine these URLs in a more principled way. See crbug.com/987487
 	// for context.
 	logURL := fmt.Sprintf(
 		"https://stainless.corp.google.com/browse/chromeos-autotest-results/swarming-%s/",
+		attempt.taskID,
+	)
+	gsURL := fmt.Sprintf(
+		"gs://chromeos-autotest-results/swarming-%s/",
 		attempt.taskID,
 	)
 
@@ -79,6 +83,7 @@ func toTaskResult(testName string, attempt *attempt, attemptNum int, urler swarm
 		},
 		TaskUrl: urler.GetTaskURL(attempt.taskID),
 		LogUrl:  logURL,
+		GsUrl:   gsURL,
 		Attempt: int32(attemptNum),
 	}
 }
