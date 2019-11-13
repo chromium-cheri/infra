@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7bc36929_caebdc48",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-11-13T02:37:19Z",
+      "side": 1,
+      "message": "Hm, does that mean my previous CLs updating single_revision.py (https://crrev.com/c/1863895, https://crrev.com/c/1884401) were wrong? I thought the other properties would be unnecessary in this case, as the isolate already identifies the tests to run.",
+      "parentUuid": "d36525d0_efbb0a26",
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c50a8955_e04e05c8",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "34287385bce967293093e9fb46874e793f45b6af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "233d0ada_0452bf96",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2019-11-13T02:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50a8955_e04e05c8",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
