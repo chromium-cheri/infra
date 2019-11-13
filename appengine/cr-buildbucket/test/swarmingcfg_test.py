@@ -71,6 +71,22 @@ class ProjectCfgTest(testing.AppengineTestCase):
             }
           }
           builders {
+            name: "custom exe"
+            swarming_tags: "a:b'"
+            dimensions: "os:Linux"
+            dimensions: "cpu:"
+            service_account: "robot@example.com"
+            caches {
+              name: "git_chromium"
+              path: "git_cache"
+            }
+            exe {
+              cipd_package: "infra/executable"
+              cipd_version: "refs/heads/master"
+            }
+            properties: "{a:b',x:true}"
+          }
+          builders {
             name: "release cipd"
             recipe {
               cipd_package: "some/package"
@@ -152,8 +168,41 @@ class ProjectCfgTest(testing.AppengineTestCase):
         [
             'builder #1: name: unspecified',
             'builder #1: swarming_host: unspecified',
-            'builder #1: recipe: name: unspecified',
-            'builder #1: recipe: cipd_package: unspecified',
+            'builder #1: exactly one of exe or recipe must be specified',
+        ],
+    )
+
+    self.cfg_test(
+        '''
+          builder_defaults {
+            swarming_host: "example.com"
+          }
+          builders {
+            name: "neither"
+          }
+          builders {
+            name: "both"
+          }
+          builders {
+            name: "bad exe"
+            exe {
+              cipd_version: "refs/heads/master"
+            }
+          }
+          builders {
+            name: "bad recipe"
+            recipe {
+              cipd_version: "refs/heads/master"
+            }
+          }
+        ''',
+        '',
+        [
+            'builder neither: exactly one of exe or recipe must be specified',
+            'builder both: exactly one of exe or recipe must be specified',
+            'builder bad exe: exe: cipd_package: unspecified',
+            'builder bad recipe: recipe: name: unspecified',
+            'builder bad recipe: recipe: cipd_package: unspecified',
         ],
     )
 
