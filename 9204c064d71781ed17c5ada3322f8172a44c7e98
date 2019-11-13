@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3c5d93ca_1a3f132e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T01:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973d35d0_fcd1b174",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a986785e_ca1964f9",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
         "patchSetId": 13
@@ -90,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "b11b4015_87299a4f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T01:13:58Z",
+      "side": 1,
+      "message": "Can we kill the serializerversion after this diff?\n\nDone.",
+      "parentUuid": "d717aff4_f102207d",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87a3f65f_8184b1bb",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
         "patchSetId": 13
@@ -104,6 +140,24 @@
       "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9e407d_1303860c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T01:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a3f65f_8184b1bb",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -130,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "6920cd0a_4a2d97d5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T01:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89108f99_00224baf",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33292149_9b73e7de",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
         "patchSetId": 13
@@ -153,6 +231,30 @@
     },
     {
       "key": {
+        "uuid": "3ef9f619_83250d43",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T01:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33292149_9b73e7de",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9add0d5_327d9678",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
         "patchSetId": 13
@@ -167,6 +269,24 @@
       "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aeca73e_2b4d0868",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T01:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9add0d5_327d9678",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -202,6 +322,24 @@
       "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3faee0_204f7544",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/common.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-13T01:13:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6660ff83_9da6ee7c",
+      "revId": "9204c064d71781ed17c5ada3322f8172a44c7e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
