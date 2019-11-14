@@ -1,0 +1,72 @@
+// Copyright 2019 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package inventory;
+
+option go_package = "api";
+
+import "go.chromium.org/chromiumos/infra/proto/src/lab/device.proto";
+
+service Inventory {
+  // Sync inventory from crosskylabadmin service, for migrating existing inventory data.
+  rpc Sync(SyncRequest) returns (SyncResponse);
+
+  // AddDuts adds new DUTs to inventory.
+  rpc AddDuts(AddDutsRequest) returns (AddDutsResponse);
+
+  // DeleteDuts delete existing DUTs from inventory.
+  rpc DeleteDuts(DeleteDutsRequest) returns (DeleteDutsResponse);
+
+  // UpdateDuts update existing DUTs in inventory.
+  rpc UpdateDuts(UpdateDutsRequest) returns (UpdateDutsResponse);
+
+  // GetDuts retrieve existing DUTs in inventory.
+  rpc GetDuts(GetDutsRequest) returns (GetDutsResponse);
+}
+
+message SyncRequest {
+}
+
+message SyncResponse {
+}
+
+message AddDutsRequest {
+  // The raw bytes to represent a DUT's lab config, encoded by proto:
+  // https://chromium.googlesource.com/chromiumos/infra/proto/+/refs/heads/master/src/lab/device.proto
+  repeated lab.DeviceUnderTest new_duts = 1;
+}
+
+message AddDutsResponse {
+}
+
+message DeleteDutsRequest {
+  repeated string hostnames = 1;
+}
+
+message DeleteDutsResponse {
+}
+
+message UpdateDutsRequest {
+  repeated lab.DeviceUnderTest duts = 1;
+}
+
+message UpdateDutsResponse {
+}
+
+message GetDutsRequest {
+  repeated DutID dut_id = 1;
+}
+
+message GetDutsResponse {
+  repeated lab.DeviceUnderTest duts = 1;
+}
+
+message DutID {
+  oneof DutID {
+    string id = 1;
+    string hostname = 2;
+  };
+}
