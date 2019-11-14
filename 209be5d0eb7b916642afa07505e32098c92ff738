@@ -46,6 +46,30 @@
       "revId": "209be5d0eb7b916642afa07505e32098c92ff738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52aeeb6_b26e4811",
+        "filename": "appengine/cr-buildbucket/test/swarmingcfg_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-14T03:40:39Z",
+      "side": 1,
+      "message": "Probably, if it actually requires validation.",
+      "parentUuid": "818adbc0_5909bd10",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "209be5d0eb7b916642afa07505e32098c92ff738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
