@@ -8,7 +8,99 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
 )
+
+const hostinfo1JSONV1 = `
+	{
+		"labels": [
+			"cros-version:lumpy-release/R66-0.0.0.0",
+			"another-label"
+		],
+		"attributes": {
+			"job_repo_url": "http://127.0.0.1"
+		},
+		"stable_versions": {
+		},
+		"serializer_version": 1
+	}`
+
+const hostinfo1JSONV2 = `
+	{
+		"labels": [
+			"cros-version:lumpy-release/R66-0.0.0.0",
+			"another-label"
+		],
+		"attributes": {
+			"job_repo_url": "http://127.0.0.1"
+		},
+		"stable_versions": {
+		},
+		"serializer_version": 2
+	}`
+
+var hostinfo1Parsed *HostInfo = &HostInfo{
+	Labels: []string{
+		"cros-version:lumpy-release/R66-0.0.0.0",
+		"another-label",
+	},
+	Attributes: map[string]string{
+		"job_repo_url": "http://127.0.0.1",
+	},
+	StableVersions: map[string]string{},
+}
+
+const hostinfo2JSONV1 = `
+{
+	"serializer_version": 1
+}
+`
+
+const hostinfo2JSONV2 = `
+{
+	"serializer_version": 2
+}
+`
+
+var hostinfo2Parsed *HostInfo = &HostInfo{}
+
+var hostInfoNoStableVersion = &HostInfo{
+	Labels: []string{
+		"cros-version:lumpy-release/R66-0.0.0.0",
+	},
+	Attributes: map[string]string{
+		"job_repo_url": "http://127.0.0.1",
+	},
+}
+
+var hostInfoToJSONToHostInfoTests = []struct {
+	in   *HostInfo
+	name string
+}{
+	{&HostInfo{}, `empty hostinfo`},
+	{hostInfoNoStableVersion, `hostInfoNoStableVersion`},
+}
+
+// Test the HostInfo -> Json -> HostInfo conversion path
+func TestHostInfoToJSONToHostInfo(t *testing.T) {
+	t.Parallel()
+	for i, tt := range hostInfoToJSONToHostInfoTests {
+		t.Run(tt.name, func(t *testing.T) {
+			marshalled, err := Marshal(tt.in)
+			if err != nil {
+				t.Fatalf("failed to marshal: %s", err)
+			}
+			unmarshalled, err := Unmarshal(marshalled)
+			if err != nil {
+				t.Errorf("failed to unmarshal: %s", err)
+			}
+			if !reflect.DeepEqual(unmarshalled, tt.in) {
+				t.Errorf("subtest #%d wanted: (%s) got: (%s)", i, tt.in, unmarshalled)
+			}
+		})
+	}
+}
 
 func TestMarshalRoundTrip(t *testing.T) {
 	t.Parallel()
@@ -20,6 +112,11 @@ func TestMarshalRoundTrip(t *testing.T) {
 			},
 			Attributes: map[string]string{
 				"job_repo_url": "http://127.0.0.1",
+			},
+			StableVersions: map[string]string{
+				"cros":     "xxx-cros",
+				"faft":     "xxx-faft",
+				"firmware": "xxx-firmware",
 			},
 		},
 	}
@@ -35,6 +132,7 @@ func TestMarshalRoundTrip(t *testing.T) {
 		}
 		if !reflect.DeepEqual(got, hi) {
 			t.Errorf("Write/Read roundtrip of %#v does not match, got %#v", hi, got)
+			t.Errorf("Diff %s", cmp.Diff(got, hi))
 		}
 	}
 }
@@ -50,6 +148,11 @@ func TestWriteFormat(t *testing.T) {
 		Attributes: map[string]string{
 			"job_repo_url": "http://127.0.0.1",
 		},
+		StableVersions: map[string]string{
+			"cros":     "xxx-cros",
+			"faft":     "xxx-faft",
+			"firmware": "xxx-firmware",
+		},
 	}
 	got, err := Marshal(&hi)
 	if err != nil {
@@ -63,6 +166,11 @@ func TestWriteFormat(t *testing.T) {
 		],
 		"attributes": {
 			"job_repo_url": "http://127.0.0.1"
+		},
+		"stable_versions": {
+			"cros": "xxx-cros",
+			"faft": "xxx-faft",
+			"firmware": "xxx-firmware"
 		},
 		"serializer_version": 1
 	}`
@@ -105,7 +213,7 @@ const hostInfoWithNonemptyAttributes = `
 
 var hostInfoWithNonemptyAttributesParsed = &HostInfo{Attributes: map[string]string{"a": "b"}}
 
-var testMarshalTests = []struct {
+var testUnMarshalTests = []struct {
 	in   string
 	out  *HostInfo
 	name string
@@ -115,17 +223,23 @@ var testMarshalTests = []struct {
 	{emptyHostInfoWithSerializerOne, emptyHostInfoParsed, `serializer_version=1`},
 	{hostInfoWithNonemptyLabels, hostInfoWithNonemptyLabelsParsed, `nonempty labels`},
 	{hostInfoWithNonemptyAttributes, hostInfoWithNonemptyAttributesParsed, `nonempty attributes`},
+	{hostinfo1JSONV1, hostinfo1Parsed, "nontrivial with serializer version 1"},
+	{hostinfo1JSONV2, hostinfo1Parsed, "nontrivial with serializer version 2"},
+	{hostinfo2JSONV1, hostinfo2Parsed, "trivial with serializer version 1"},
+	{hostinfo2JSONV2, hostinfo2Parsed, "trivial with serializer version 2"},
 }
 
-func TestMarshal(t *testing.T) {
-	for i, tt := range testMarshalTests {
+func TestUnMarshal(t *testing.T) {
+	for i, tt := range testUnMarshalTests {
 		t.Run(tt.name, func(t *testing.T) {
 			unmarshalled, err := Unmarshal([]byte(tt.in))
 			if err != nil {
 				t.Errorf("failed to unmarshal: %s", err)
 			}
 			if !reflect.DeepEqual(unmarshalled, tt.out) {
-				t.Errorf("subtest #%d wanted: (%s) got: (%s)", i, tt.out, unmarshalled)
+				t.Errorf(`subtest #%d
+wanted: (%v)
+got:    (%v)`, i, tt.out, unmarshalled)
 			}
 		})
 	}
