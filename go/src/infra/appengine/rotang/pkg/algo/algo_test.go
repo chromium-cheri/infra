@@ -5,6 +5,7 @@
 package algo
 
 import (
+	"fmt"
 	"infra/appengine/rotang"
 	"sort"
 	"strings"
@@ -637,6 +638,105 @@ func TestPersonalOutage(t *testing.T) {
 		res := PersonalOutage(start.Add(-4*fullDay), 5, tst.duration, *tst.member)
 		if got, want := res, tst.want; got != want {
 			t.Errorf("%s: PersonalOutage() = %t, want: %t", tst.name, got, want)
+		}
+	}
+}
+
+func TestHandleDST(t *testing.T) {
+	timeFormat := "2006-01-02 15:04:05 -0700 MST"
+
+	baseTime, err := time.Parse("2006-01-02T15:05:05.000-07:00", "2018-09-28T00:00:00.000-07:00")
+	if err != nil {
+		t.Fatalf("time.Parse(\"2006-01-02T15:05:05.000-07:00\", \"2018-09-28T00:00:00.000-07:00\") failed: %v", err)
+	}
+
+	t.Logf("baseTime: %v", baseTime)
+
+	tests := []struct {
+		name     string
+		fail     bool
+		schedule int
+		start    string
+		want     [][2]string
+	}{
+		{
+			name:     "PDT -> PST",
+			start:    "2019-10-28 00:00:00 -0700 PDT",
+			schedule: 10,
+			want: [][2]string{
+				{"2019-10-28 00:00:00 -0700 PDT", "2019-10-30 00:00:00 -0700 PDT"},
+				{"2019-10-30 00:00:00 -0700 PDT", "2019-11-01 00:00:00 -0700 PDT"},
+				{"2019-11-01 00:00:00 -0700 PDT", "2019-11-03 00:00:00 -0700 PDT"},
+				{"2019-11-03 00:00:00 -0700 PDT", "2019-11-05 00:00:00 -0800 PST"},
+				{"2019-11-05 00:00:00 -0800 PST", "2019-11-07 00:00:00 -0800 PST"},
+				{"2019-11-07 00:00:00 -0800 PST", "2019-11-09 00:00:00 -0800 PST"},
+				{"2019-11-09 00:00:00 -0800 PST", "2019-11-11 00:00:00 -0800 PST"},
+				{"2019-11-11 00:00:00 -0800 PST", "2019-11-13 00:00:00 -0800 PST"},
+				{"2019-11-13 00:00:00 -0800 PST", "2019-11-15 00:00:00 -0800 PST"},
+				{"2019-11-15 00:00:00 -0800 PST", "2019-11-17 00:00:00 -0800 PST"},
+			},
+		}, {
+			name:     "PST -> PDT",
+			start:    "2020-03-02 00:00:00 -0800 PST",
+			schedule: 10,
+			want: [][2]string{
+				{"2020-03-02 00:00:00 -0800 PST", "2020-03-04 00:00:00 -0800 PST"},
+				{"2020-03-04 00:00:00 -0800 PST", "2020-03-06 00:00:00 -0800 PST"},
+				{"2020-03-06 00:00:00 -0800 PST", "2020-03-08 00:00:00 -0800 PST"},
+				{"2020-03-08 00:00:00 -0800 PST", "2020-03-10 00:00:00 -0700 PDT"},
+				{"2020-03-10 00:00:00 -0700 PDT", "2020-03-12 00:00:00 -0700 PDT"},
+				{"2020-03-12 00:00:00 -0700 PDT", "2020-03-14 00:00:00 -0700 PDT"},
+				{"2020-03-14 00:00:00 -0700 PDT", "2020-03-16 00:00:00 -0700 PDT"},
+				{"2020-03-16 00:00:00 -0700 PDT", "2020-03-18 00:00:00 -0700 PDT"},
+				{"2020-03-18 00:00:00 -0700 PDT", "2020-03-20 00:00:00 -0700 PDT"},
+				{"2020-03-20 00:00:00 -0700 PDT", "2020-03-22 00:00:00 -0700 PDT"},
+			},
+		}}
+
+	cfg := rotang.Configuration{
+		Config: rotang.Config{
+			Description: "Test",
+			Name:        "test rota",
+			Shifts: rotang.ShiftConfig{
+				StartTime:    baseTime,
+				ShiftMembers: 1,
+				Length:       2,
+				Shifts: []rotang.Shift{
+					{
+						Name:     "MTV Shift",
+						Duration: 24 * time.Hour,
+					},
+				},
+			},
+		},
+		Members: []rotang.ShiftMember{
+			{
+				Email:     "mtv@oncall.com",
+				ShiftName: "MTV Shift",
+			},
+		},
+	}
+
+	memberPool := []rotang.Member{
+		{
+			Email: "mtv1@oncall.com",
+		},
+	}
+
+	for _, tst := range tests {
+		startTime, err := time.Parse(timeFormat, tst.start)
+		if err != nil {
+			t.Errorf("%s: time.Parse(%q, %q) failed: %v", tst.name, timeFormat, tst.start, err)
+			continue
+		}
+
+		shifts := MakeShifts(&cfg, startTime, HandleShiftMembers(&cfg, memberPool), tst.schedule)
+		var got [][2]string
+		for _, shift := range shifts {
+			got = append(got, [2]string{fmt.Sprint(shift.StartTime), fmt.Sprint(shift.EndTime)})
+		}
+		if diff := pretty.Compare(tst.want, got); diff != "" {
+			t.Errorf("%s: MakesShifts(_, %q, _, %d) differ -want +got\n%s", tst.name, startTime, tst.schedule, diff)
 		}
 	}
 }

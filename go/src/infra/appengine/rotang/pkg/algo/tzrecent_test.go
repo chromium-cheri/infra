@@ -400,7 +400,7 @@ func TestGenerateTZRecent(t *testing.T) {
 			tst.cfg.Members = append(tst.cfg.Members, stringToShiftMembers(m.members, "Test Shift")...)
 			members = append(members, stringToMembers(m.members, m.TZ)...)
 		}
-		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), members, tst.numShifts)
+		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name, midnight), members, tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate(_) = %t want: %t, err: %v", tst.name, got, want, err)
 			continue

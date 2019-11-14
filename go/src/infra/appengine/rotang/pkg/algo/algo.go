@@ -101,29 +101,37 @@ func (a *Generators) ListModifiers() []string {
 
 const fullDay = 24 * time.Hour
 
-// fixPDTPST handles PST/PDT changes.
-// This due to the StartTime read in from the configuration is set to
-// PDT.
-func fixPDTPST(in time.Time) time.Time {
-	z, _ := in.In(mtvTime).Zone()
-	if z != "PDT" {
-		return in.Add(1 * time.Hour)
-	}
-	return in
-}
-
-// ShiftStartEnd calculates the start and end time of a shift.
+// ShiftStartEnd provides Start and End times for shifts.
+// RotaNG shift times consider MTV time DST.
 func ShiftStartEnd(start time.Time, shiftNumber, shiftIdx int, sc *rotang.ShiftConfig) (time.Time, time.Time) {
-	hour, minute, _ := sc.StartTime.Clock()
-	year, month, day := start.Date()
-	shiftStart := time.Date(year, month, day, hour, minute, 0, 0, time.UTC).Add(time.Duration(shiftNumber) *
-		time.Duration(sc.Length+sc.Skip) * fullDay)
-	shiftStart = fixPDTPST(shiftStart)
+	sh, sm, _ := sc.StartTime.In(time.UTC).Clock()
+	shiftStart := time.Date(start.Year(), start.Month(), start.Day(), sh, sm, 0, 0, time.UTC)
+	shiftStart = shiftStart.Add(time.Duration(shiftNumber) * time.Duration(sc.Length+sc.Skip) * fullDay)
+
+	zone, _ := shiftStart.In(mtvTime).Zone()
+	switch {
+	case zone == "PST":
+		shiftStart = shiftStart.Add(1 * time.Hour)
+	default:
+	}
 	for i := 0; i < shiftIdx; i++ {
 		shiftStart = shiftStart.Add(sc.Shifts[i].Duration)
 	}
 	shiftEnd := shiftStart.Add(time.Duration(sc.Length) * fullDay)
+	sz, _ := shiftStart.In(mtvTime).Zone()
+	ez, _ := shiftEnd.In(mtvTime).Zone()
+	if sz != ez {
+		switch ez {
+		case "PST":
+			shiftEnd = shiftEnd.Add(1 * time.Hour)
+		case "PDT":
+			shiftEnd = shiftEnd.Add(-1 * time.Hour)
+		default:
+		}
+	}
+	// Account for split shift users.
 	shiftEnd = shiftEnd.Add(sc.Shifts[shiftIdx].Duration - fullDay)
+
 	return shiftStart.In(start.Location()), shiftEnd.In(start.Location())
 }
 
