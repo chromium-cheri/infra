@@ -211,6 +211,30 @@
       "revId": "43ee238ff794f137725e1f3b5b0479e2e95673b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef3d924_08a0624c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T05:33:56Z",
+      "side": 1,
+      "message": "Meh, ditch the wrapper.",
+      "parentUuid": "b4dceec1_85125190",
+      "range": {
+        "startLine": 123,
+        "startChar": 10,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "43ee238ff794f137725e1f3b5b0479e2e95673b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
