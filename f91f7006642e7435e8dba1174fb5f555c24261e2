@@ -34,6 +34,24 @@
       "revId": "f91f7006642e7435e8dba1174fb5f555c24261e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34fa2c3d_68d00460",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-14T18:20:13Z",
+      "side": 1,
+      "message": "yes, but that is just 1 CL \u0026\u0026 good dogfood.",
+      "parentUuid": "cfd777d7_31bc8724",
+      "revId": "f91f7006642e7435e8dba1174fb5f555c24261e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
