@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 import {LitElement, html, css} from 'lit-element';
+import qs from 'qs';
+
 import {prpcClient} from 'prpc-client-instance.js';
 import {linearRegression} from 'shared/math.js';
 import './chops-chart.js';
@@ -74,6 +76,7 @@ export default class MrChart extends LitElement {
     return {
       progress: {type: Number},
       projectName: {type: String},
+      queryParams: {type: Object},
       hotlistId: {type: Number},
       indices: {type: Array},
       values: {type: Array},
@@ -184,6 +187,13 @@ export default class MrChart extends LitElement {
         background-color: #00838F;
       }
     `;
+  }
+
+  /** @override */
+  updated(changedProperties) {
+    if(changedProperties.has('queryParams')) {
+      this._fetchData();
+    }
   }
 
   /** @override */
@@ -309,6 +319,7 @@ export default class MrChart extends LitElement {
     this.startDate = MrChart.getStartDate(this.endDate, DEFAULT_NUM_DAYS);
     this.predRange = predRangeType.HIDE;
     this.groupBy = MrChart.getGroupByURL();
+    this.queryParams = {};
   }
 
   // Set dropdown options menu in HTML.
@@ -630,6 +641,7 @@ export default class MrChart extends LitElement {
     this.shadowRoot.querySelector('#dropdown').text = e.target.text;
     this.shadowRoot.querySelector('#dropdown').close();
     this._fetchData();
+    // TODO(zhangtiff): Integrate with frontend routing once charts is part of the SPA.
     // Set groupby URL params.
     const urlParams = MrChart.getSearchParams();
     urlParams.set('groupby', this.groupBy.value);
@@ -697,7 +709,15 @@ export default class MrChart extends LitElement {
   static getSearchParams() {
     // TODO(zhangtiff): Make this use page.js's queryParams object instead
     // of parsing URL params multuple times, once charts is integrated with the SPA.
-    return new URLSearchParams(document.location.search.substring(1));
+    // TODO(monorail:6750): Remove native web API dependency after
+    // implementation of hotlist
+    let queryString;
+    if (document.location.pathname.endsWith('list_new')) {
+      queryString = qs.stringify(this.queryParams);
+    } else {
+      queryString = document.location.search.substring(1)
+    }
+    return new URLSearchParams(queryString);
   }
 
   // Returns a Date taken from URL param, defaults to current date.
