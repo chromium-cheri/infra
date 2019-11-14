@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "609262b6_86c17a83",
+        "filename": "appengine/cr-buildbucket/swarmingcfg.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-14T21:18:37Z",
+      "side": 1,
+      "message": "(python hax) this could also be:\n\n   if final and (has_exe + has_recipe) !\u003d 1:\n     ...\n\n(you can wrap each of has_* with int() if the underlying int-ness of booleans bugs you 😜)",
+      "range": {
+        "startLine": 290,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 78
+      },
+      "revId": "ee6828d49cc73ad7c2b876888326d2e5f6ab405b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
