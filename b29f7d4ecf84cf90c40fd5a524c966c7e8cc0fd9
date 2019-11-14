@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "7cc1a5ab_786fba73",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-14T01:42:28Z",
+      "side": 1,
+      "message": "\u0027data\u0027 key is required because that\u0027s the what BaseHandler expects.\n\nI did not find any place where this expectation is documented other than the code: https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/gae_libs/handlers/base_handler.py;l\u003d223?q\u003dbase_handler.py\u0026ss\u003dchromium\n\nBut since this is a task queue, I\u0027ve done what you suggested and factored out a function that returns a message without logging it.",
+      "parentUuid": "874044da_38dc2ed7",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9180f06_1037d6b0",
         "filename": "appengine/findit/findit_v2/handlers/async_action.py",
         "patchSetId": 2
@@ -217,6 +241,24 @@
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5ed8ad_8406d433",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-14T01:42:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f6b98f4_b4e42378",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -431,6 +473,30 @@
     },
     {
       "key": {
+        "uuid": "2ca737e7_5aa34881",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-14T01:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1630a80_43587b1e",
+      "range": {
+        "startLine": 1551,
+        "startChar": 49,
+        "endLine": 1551,
+        "endChar": 66
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08ebfecb_7305dc15",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -606,6 +672,24 @@
       "writtenOn": "2019-11-08T20:54:31Z",
       "side": 1,
       "message": "code below is not project specific. why is it in project_api.py? is there a module about gerrit? same below",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b79f1d59_a1bc6e5a",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-14T01:42:28Z",
+      "side": 1,
+      "message": "There is a couple modules about gerrit already (services/gerrit and infra_api_client/codereview/gerrit) but these are shared with V1. Chan and I decided to re-use as much of those as possible.\n\nShould we move these functions to one of those?",
+      "parentUuid": "fc8b947b_54829a4a",
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -927,6 +1011,30 @@
       "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff6be1bc_716ce4b6",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-14T01:42:28Z",
+      "side": 1,
+      "message": "Thanks for finding this Chan! I hadn\u0027t seen this feature before on Gerrit. Done.",
+      "parentUuid": "531cfaeb_415d6e50",
+      "range": {
+        "startLine": 107,
+        "startChar": 22,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
