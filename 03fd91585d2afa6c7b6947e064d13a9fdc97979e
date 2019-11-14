@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7be1ddcb_dc3213c9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T00:34:54Z",
+      "side": 1,
+      "message": "Ideally, it\u0027s always better to call DumpStableVersionToDatastore directly. But my initial thought is based on the time is ticking, test DumpStableVersionToDatastoreImpl is good enough for now.\n\nBut if you really want to make it 100% proper, from the perspective of code review:\n\n1) add your StableVersionGitClientFactory to newTestFixtureWithContext() directly. Not too much value to have a wrapper asServerImpl.\n\n2) no need to have AuthenticatedHTTPClientFactory as you already mock StableVersionGitClientFactory.\n\n3) remove unused gitClient\u0027s function, like UpdateFiles \u0026 SubmitChange.\n\n4) replace all tests of DumpStableVersionToDatastoreImpl with tests of DumpStableVersionToDatastore.",
+      "parentUuid": "4b05ae83_f17f9f39",
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4f6ea64_6c683eff",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 9
