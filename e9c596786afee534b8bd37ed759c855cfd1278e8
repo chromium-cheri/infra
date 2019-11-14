@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4617fb60_e449c610",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T06:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab1ebe37_860340b9",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 94
+      },
+      "revId": "e9c596786afee534b8bd37ed759c855cfd1278e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88d2d11d_57fc8734",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b1ac6632_06697e78",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T06:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d2d11d_57fc8734",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 36
+      },
+      "revId": "e9c596786afee534b8bd37ed759c855cfd1278e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "329c41fc_6dad9550",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
         "patchSetId": 10
@@ -68,6 +116,30 @@
       "revId": "e9c596786afee534b8bd37ed759c855cfd1278e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b2acc75_55f4ff91",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/backfill/compute_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T06:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329c41fc_6dad9550",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "e9c596786afee534b8bd37ed759c855cfd1278e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
