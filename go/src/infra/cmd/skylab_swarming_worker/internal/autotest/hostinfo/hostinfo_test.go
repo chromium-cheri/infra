@@ -78,7 +78,55 @@ func TestReadIncorrectSerializerVersion(t *testing.T) {
 	t.Parallel()
 	blob := []byte(`{"serializer_version": 0}`)
 	got, err := Unmarshal(blob)
-	if err == nil {
-		t.Errorf("Did not return error parsing corrupted HostInfo. Parsed `%s`to %#v", blob, got)
+	if err != nil {
+		t.Errorf("Unmarshal should have ignored the serializer version but didn't. Parsed `%s`to %#v", blob, got)
+	}
+}
+
+const emptyHostInfo = `{}`
+
+var emptyHostInfoParsed = &HostInfo{}
+
+const emptyHostInfoWithSerializerZero = `{"serializer_version": 0}`
+const emptyHostInfoWithSerializerOne = `{"serializer_version": 1}`
+const hostInfoWithNonemptyLabels = `
+{
+	"labels": [ "7" ]
+}
+`
+
+var hostInfoWithNonemptyLabelsParsed = &HostInfo{Labels: []string{"7"}}
+
+const hostInfoWithNonemptyAttributes = `
+{
+	"attributes": { "a" : "b" }
+}
+`
+
+var hostInfoWithNonemptyAttributesParsed = &HostInfo{Attributes: map[string]string{"a": "b"}}
+
+var testMarshalTests = []struct {
+	in   string
+	out  *HostInfo
+	name string
+}{
+	{emptyHostInfo, emptyHostInfoParsed, `{}`},
+	{emptyHostInfoWithSerializerZero, emptyHostInfoParsed, `serializer_version=0`},
+	{emptyHostInfoWithSerializerOne, emptyHostInfoParsed, `serializer_version=1`},
+	{hostInfoWithNonemptyLabels, hostInfoWithNonemptyLabelsParsed, `nonempty labels`},
+	{hostInfoWithNonemptyAttributes, hostInfoWithNonemptyAttributesParsed, `nonempty attributes`},
+}
+
+func TestMarshal(t *testing.T) {
+	for i, tt := range testMarshalTests {
+		t.Run(tt.name, func(t *testing.T) {
+			unmarshalled, err := Unmarshal([]byte(tt.in))
+			if err != nil {
+				t.Errorf("failed to unmarshal: %s", err)
+			}
+			if !reflect.DeepEqual(unmarshalled, tt.out) {
+				t.Errorf("subtest #%d wanted: (%s) got: (%s)", i, tt.out, unmarshalled)
+			}
+		})
 	}
 }
