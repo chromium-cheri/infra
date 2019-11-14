@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4b05ae83_f17f9f39",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-14T00:14:23Z",
+      "side": 1,
+      "message": "testing DumpStableVersionToDatastore directly instead of DumpStableVersionToDatastoreImpl.\n\nmost of the other functions are split in two, where you have a wrapper function that isn\u0027t tested and an implementation function that is.\n\nHaving the ability to mock out the http client and the git client makes this possible.",
+      "parentUuid": "b8daf580_7a4c0856",
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4f6ea64_6c683eff",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 9
