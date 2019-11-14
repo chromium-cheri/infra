@@ -25,6 +25,54 @@
     },
     {
       "key": {
+        "uuid": "b4d7f388_1bfd864c",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-14T01:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd0fc47_eed03e7f",
+      "range": {
+        "startLine": 248,
+        "startChar": 14,
+        "endLine": 248,
+        "endChar": 17
+      },
+      "revId": "0b90a48cbc9058bf21a2c8f0c0d6a729e47912e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cac4552b_523cc41a",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-14T01:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd0fc47_eed03e7f",
+      "range": {
+        "startLine": 248,
+        "startChar": 14,
+        "endLine": 248,
+        "endChar": 17
+      },
+      "revId": "0b90a48cbc9058bf21a2c8f0c0d6a729e47912e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bba2b5d3_615d1aae",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
         "patchSetId": 1
@@ -39,6 +87,24 @@
       "revId": "0b90a48cbc9058bf21a2c8f0c0d6a729e47912e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a8105b_bc4c4a74",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-14T01:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba2b5d3_615d1aae",
+      "revId": "0b90a48cbc9058bf21a2c8f0c0d6a729e47912e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
