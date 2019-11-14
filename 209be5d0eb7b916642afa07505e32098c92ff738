@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a47afc04_6578e4ba",
+        "filename": "appengine/cr-buildbucket/test/swarmingcfg_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-14T02:31:25Z",
+      "side": 1,
+      "message": "nit: should we add some \u0027properties\u0027 here somewhere to confirm they are preserved?",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "209be5d0eb7b916642afa07505e32098c92ff738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
