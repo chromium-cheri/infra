@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "006d2c8f_a1ad3581",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "useless.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 81
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec975c9_7e365e45",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "as you don\u0027t test dumpStableVersionToDatastoreImpl anymore, the whole GetFileType concept is meaningless. Users can always pass in getFile() by mock their StableVersionGitClient. Please remove.",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 0
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94ea987_f2662f45",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "stable_version config file, not proto, not lab_platform.",
+      "range": {
+        "startLine": 468,
+        "startChar": 33,
+        "endLine": 468,
+        "endChar": 58
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86ef53c_be177305",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "not true anymore.",
+      "range": {
+        "startLine": 468,
+        "startChar": 82,
+        "endLine": 469,
+        "endChar": 53
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ab8733_3e1998ee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "stableVersionWithEmptyVersions",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426a2025_724b1d35",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "merge all tests for DumpStableVersionToDatastore to one function, convey different conditions.",
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b216e27_4eac6ee7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "merge to TestDumpStableVersionToDatastore",
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e24e548_e115a186",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "this verification looks like the empty string is actually stored. Please remove these verifications of empty strings, only verify that the err is not nil.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 27
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8d64d8_2e463b36",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "same reason",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 31
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283bd75a_c9ec2619",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "same reason",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 27
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66cc60c5_a0f43942",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "I don\u0027t get the name, but anyway merge it to TestDumpStableVersionToDatastore.",
+      "range": {
+        "startLine": 318,
+        "startChar": 5,
+        "endLine": 318,
+        "endChar": 50
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f110987_8b4a60b2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "I cannot clearly tell what it actually tests. After 3 minutes I find it\u0027s testing emptyStableVersions. Please make test code simple enough to see the input.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 3
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1c50e7_9e1a198f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "The whole point of function is to add a SVFactory to tf, not to create a new serverimpl. So remove all duplicated codes here. Re-use tf.Inventory, rename this function to:\n\nfunc (tf *testFixture) addStable**Factory(stableVersionFileContent string) {\n    tf.Inventory.*** \u003d func() ***\n}",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 89
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1db4027_b7171d0c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "don\u0027t duplicate too many things here. Just set tf.Inventory.StableVersionGitClientFactory to the function you want.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55fd6315_c9ddf769",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T17:46:58Z",
+      "side": 1,
+      "message": "same, remove as everything can inherit tf.Inventory.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "22ea3b0d8bcf6fabf70308cf9d1df8f531b2ead1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
