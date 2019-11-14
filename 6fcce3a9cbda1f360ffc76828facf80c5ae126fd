@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbb714fb_0527768e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-14T20:58:17Z",
+      "side": 1,
+      "message": "Remove empty line?",
+      "revId": "6fcce3a9cbda1f360ffc76828facf80c5ae126fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7277d7_cd24aa97",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-14T20:58:17Z",
+      "side": 1,
+      "message": "Either add deploy-flake-.* or delete it. (I don\u0027t think we have a strong use case of deploying all the modules.)",
+      "revId": "6fcce3a9cbda1f360ffc76828facf80c5ae126fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
