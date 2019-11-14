@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51eae37e_45d34107",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-14T03:01:56Z",
+      "side": 1,
+      "message": "dejavu, it\u0027s actually easy:\nsee https://chrome-internal-review.googlesource.com/c/chrome/tools/build_limited/scripts/slave/+/2087395/1/recipe_modules/gce_provider/api.py#136",
+      "revId": "f91f7006642e7435e8dba1174fb5f555c24261e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
