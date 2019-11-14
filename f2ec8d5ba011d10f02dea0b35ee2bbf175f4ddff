@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ceb2345_52929727",
+        "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-14T21:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b7c061_62ddcae0",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a939fa5_e96105d9",
         "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d4ea9acb_32a70bdb",
+        "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-14T21:23:41Z",
+      "side": 1,
+      "message": "Made it more compact.\n\ngofmt was happy with it.\n\nAlso, this is how it is formatted in https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/client/cmd/cloudkms/decrypt.go?l\u003d46\u0026rcl\u003d460eecb6dbe45c43698f9d4a18ef04e9dcd3ea00",
+      "parentUuid": "3a939fa5_e96105d9",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ddf7be8_9eae8d4f",
         "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2cc1af_0846b8f6",
+        "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-14T21:23:41Z",
+      "side": 1,
+      "message": "gofmt is enforced by the presubmit, so it was happy to start with.",
+      "parentUuid": "7ddf7be8_9eae8d4f",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
