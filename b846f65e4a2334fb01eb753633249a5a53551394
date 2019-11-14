@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a0babbf_255e3fee",
+        "filename": "appengine/chromium_build/mailer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-11-14T16:49:04Z",
+      "side": 1,
+      "message": "If we lost revisions above, why is it still here?",
+      "range": {
+        "startLine": 58,
+        "startChar": 68,
+        "endLine": 58,
+        "endChar": 77
+      },
+      "revId": "b846f65e4a2334fb01eb753633249a5a53551394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c2a15b_c50b8dbe",
+        "filename": "appengine/chromium_build/tests/mail_test.files/test_html_format_status/expected_status.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-11-14T16:49:04Z",
+      "side": 1,
+      "message": "Looks like you lost some urlencoding. That might be a problem?",
+      "range": {
+        "startLine": 12,
+        "startChar": 168,
+        "endLine": 12,
+        "endChar": 169
+      },
+      "revId": "b846f65e4a2334fb01eb753633249a5a53551394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
