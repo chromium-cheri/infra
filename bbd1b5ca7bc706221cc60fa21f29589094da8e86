@@ -1,0 +1,254 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f30b6328_168b7dae",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "The fact that I can\u0027t look at these tests and see explicitly what it is testing is bad.  The test input, expected output, and the function under test should all be visible directly in the test.  None of those three key things are directly visible here.",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83dd4040_710eb738",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "nit: you probably want to use Fatalf to bail out, since the following checks are meaningless.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705ea6d6_300e8889",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "Prefer SerializeAndDeserialize to round trip, since round trip is ambiguous about the direction/order.",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90dc3c62_14d88b00",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure this test is providing value.  It\u0027s a change detector test.\n\nhttps://engdoc.corp.google.com/eng/doc/tott/episodes/350.md?cl\u003dhead",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96323840_57d1e353",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "This can be made a subtest to TestCanParseV1, as a table based test https://github.com/golang/go/wiki/TableDrivenTests",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d9b93d_3786dcc4",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "ditto as subtest",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a82e8ff_82014531",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "This name is incongruent with TestCanParseV1\n\nExample TestCannotParseInvalidVersion\n\nAlso move this next to the CanParse tests",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f46c699_0605dc9e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "What value is this providing?  If none, delete.\n\nWhat behavior is it testing?\n\nIf it\u0027s testing that missing stable version is unmarshalled properly, make a test specifically for that (a subtest probably).\n\nIf it\u0027s testing that missing stable version is marshalled properly, again a separate test.",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b165e88_987358a8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "This is just TestRoundTripThroughV2?  If not, it should be more obvious how it is different.",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "120f3a8d_30a0f8f6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "This should be next to the CanWrite/marshal test, or be a subtest to it.",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 34
+      },
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573bda7b_b4b35d37",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "Is this not TestCanSerializeV2?",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83f5479_873e4012",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "Is this not the same as TestHostinfoInvalidVersionShouldNotParse?",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1169ae_7cbe3679",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test_data.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "This should not be a separate file.  The test input should be part of the test.",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d302aa0_78ffb442",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test_helpers.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T00:58:30Z",
+      "side": 1,
+      "message": "The actual functions we\u0027re testing shouldn\u0027t be hidden away in wrapper functions, in a different file.",
+      "revId": "bbd1b5ca7bc706221cc60fa21f29589094da8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
