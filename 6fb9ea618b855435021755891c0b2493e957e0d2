@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8896a85e_05052636",
+        "filename": "appengine/cr-buildbucket/swarmingcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-14T01:35:14Z",
+      "side": 1,
+      "message": "please just use regular and/or/not",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "6fb9ea618b855435021755891c0b2493e957e0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "469f6939_48ee7295",
         "filename": "appengine/cr-buildbucket/swarmingcfg.py",
         "patchSetId": 4
@@ -13,6 +36,24 @@
       "writtenOn": "2019-11-14T01:18:03Z",
       "side": 1,
       "message": "bool(str(...)) is how I\u0027m validating whether builder.exe or builder.recipe was set, because empty protos are still truthy, but their str representation is \"\".\n\nMaybe there\u0027s a better way?",
+      "revId": "6fb9ea618b855435021755891c0b2493e957e0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d960c411_10bc9d8e",
+        "filename": "appengine/cr-buildbucket/swarmingcfg.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-14T01:35:14Z",
+      "side": 1,
+      "message": "builder.HasField(\u0027exe\u0027)",
+      "parentUuid": "469f6939_48ee7295",
       "revId": "6fb9ea618b855435021755891c0b2493e957e0d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
