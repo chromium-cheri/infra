@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35956603_86fdbdab",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T19:09:45Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 343,
+        "startChar": 1,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "4eb6037343f092e5bdfdc5bfdde6c2c113c7221b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210795e7_9d1f8629",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T19:09:45Z",
+      "side": 1,
+      "message": "client.GetFile",
+      "range": {
+        "startLine": 344,
+        "startChar": 46,
+        "endLine": 344,
+        "endChar": 53
+      },
+      "revId": "4eb6037343f092e5bdfdc5bfdde6c2c113c7221b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12a87f5_dd51cdbd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T19:09:45Z",
+      "side": 1,
+      "message": "I feel it\u0027s probably better to be renamed as setStableVersionFactory as it\u0027s not keep adding.",
+      "range": {
+        "startLine": 271,
+        "startChar": 5,
+        "endLine": 271,
+        "endChar": 28
+      },
+      "revId": "4eb6037343f092e5bdfdc5bfdde6c2c113c7221b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6011429_31efb293",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T19:09:45Z",
+      "side": 1,
+      "message": "remove\n\nsame for other Conveys, directly use tf.Inventory.***",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 20
+      },
+      "revId": "4eb6037343f092e5bdfdc5bfdde6c2c113c7221b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e13af7b3_cc2e3022",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T19:09:45Z",
+      "side": 1,
+      "message": "move it right after \"tf, validate :\u003d newTestFixtureWithContext(ctx, t)\"\n\nsame for other calls of validate()",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 18
+      },
+      "revId": "4eb6037343f092e5bdfdc5bfdde6c2c113c7221b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442a7d5d_67497b2a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T19:09:45Z",
+      "side": 1,
+      "message": "directly use tf.Inventory\n\nsame for other conveys",
+      "range": {
+        "startLine": 274,
+        "startChar": 15,
+        "endLine": 274,
+        "endChar": 17
+      },
+      "revId": "4eb6037343f092e5bdfdc5bfdde6c2c113c7221b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98644bb0_f09f4ed2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T19:09:45Z",
+      "side": 1,
+      "message": "same as emptyStableVersions",
+      "range": {
+        "startLine": 279,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 13
+      },
+      "revId": "4eb6037343f092e5bdfdc5bfdde6c2c113c7221b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
