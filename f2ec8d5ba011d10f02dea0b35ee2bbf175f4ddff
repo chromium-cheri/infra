@@ -22,6 +22,30 @@
       "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee7d4d1_e48b14ba",
+        "filename": "go/src/infra/libs/skylab/sideeffects/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-14T21:42:59Z",
+      "side": 0,
+      "message": "Currently, gs_offloader auth happens implicitly using a .boto file and it\u0027s non-trivial to change it to do auth on a per-upload basis. \n\nThe plan is to use the same credentials for dev and prod buckets for now (as is done for tko_proxy) and revisit this later if we want to. As long as the dev bucket is in the same project this should work automatically (AFAIU, the secret key in the boto file corresponds to the host project).",
+      "parentUuid": "82110e37_a16b65a2",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
