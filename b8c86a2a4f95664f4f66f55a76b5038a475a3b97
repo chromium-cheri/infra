@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ed2c92a_3afdbe25",
+        "filename": "appengine/findit/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-14T17:26:11Z",
+      "side": 1,
+      "message": "Wrap up the lines by 80 chars? To be consistent with other lines in this file.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 129
+      },
+      "revId": "b8c86a2a4f95664f4f66f55a76b5038a475a3b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
