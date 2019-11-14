@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e9297393_b3439d00",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-14T09:03:53Z",
+      "side": 1,
+      "message": "The recipe change seems correct to me. If we pass no properties other than the isolate details and the repeat counts, the recipe should correctly run the isolated command, but note that it will do so locally on the builder. This is different from what the recipe does in the normal case. In the normal case, the recipe builds the targets and triggers swarming tasks to perform the tests (using the additional properties as Chan mentioned to determine the dimensions).\n\nI apologize if I failed to bring this up during the review of the recipe changes.\n\nIf we want to bypass the building process as we already have isolated targets there is more than one option to do it:\n- Trigger the swarming tasks directly from Findit bypassing the recipe altogether\n- Use the recipe to trigger swarming tasks using the isolate (Seems wasteful as the builder will be blocked waiting for tasks and doing nothing else, since it doesn\u0027t actually build anything)\n- Use the recipe to run the isolated command locally on the builder. (This seems to be what we are doing here, the issue with this is that I am not sure how retrieving the results of a local run will work, as opposed to the swarming run, also we would have to change the way we schedule the builds, as we currently schedule them on a builder that has beefy machines intended for compile).\n\nIf I had to choose, I would go with the first option.",
+      "parentUuid": "03f8e40b_692fea09",
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c50a8955_e04e05c8",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
