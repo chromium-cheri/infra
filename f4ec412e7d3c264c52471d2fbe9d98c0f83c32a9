@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c7f1811_edb5daef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T00:09:47Z",
+      "side": 1,
+      "message": "move all of these after the next section of import\n\n         \"github.com/...\"\n\n        \"go.chromium.org/chromiumos/infra/proto/go/device\"\n\tfleet \"infra/appengine/crosskylabadmin/api/fleet/v1\"\n\t\"infra/appengine/crosskylabadmin/app/clients\"\n\t\"infra/appengine/crosskylabadmin/app/clients/mock\"\n\t\"infra/appengine/crosskylabadmin/app/config\"\n\t\"infra/appengine/crosskylabadmin/app/frontend/internal/fakes\"\n\t\"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore\"\n\t\"infra/libs/skylab/inventory\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "f4ec412e7d3c264c52471d2fbe9d98c0f83c32a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
