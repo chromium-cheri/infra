@@ -238,13 +238,39 @@ func TestDeviceUnderTestOfMcsvRecordEmptyServoSerial(t *testing.T) {
 	dut := deviceUnderTestOfMcsvRecord(input)
 	foundAttrs := getAttrMap(dut)
 	expected := map[string]string{
-		"servo_host":         "4",
-		"servo_port":         "",
-		"powerunit_hostname": "",
-		"powerunit_outlet":   "",
+		"servo_host": "4",
 	}
 	if diff := cmp.Diff(expected, foundAttrs); diff != "" {
 		t.Errorf("attribute map differs: %s", diff)
+	}
+}
+
+func TestValidCsv(t *testing.T) {
+	var err error
+	full := "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"
+	_, err = parseMCSV(full)
+	if err != nil {
+		t.Errorf("full csv row should be valid: %s", err)
+	}
+	noServoHostNoServoPort := "xxx-host,xxx-board,xxx-model,,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"
+	_, err = parseMCSV(noServoHostNoServoPort)
+	if err != nil {
+		t.Errorf("row lacking both servo port and servo host should be valid: %s", err)
+	}
+	noServoHost := "xxx-host,xxx-board,xxx-model,,xxx-servo-port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"
+	_, err = parseMCSV(noServoHost)
+	if err == nil {
+		t.Errorf("row lacking servo_host only should be invalid")
+	}
+	noServoSerial := "xxx-host,xxx-board,xxx-model,,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"
+	_, err = parseMCSV(noServoSerial)
+	if err != nil {
+		t.Errorf("row lacking both servo port and servo host should be valid: %s", err)
+	}
+	noPowerunitHostnameNoPowerunitOutlet := "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,"
+	_, err = parseMCSV(noPowerunitHostnameNoPowerunitOutlet)
+	if err != nil {
+		t.Errorf("row lacking both powerunit hostname and powerunit outlet should be valid: %s", err)
 	}
 }
 
