@@ -17,6 +17,7 @@ package inventory
 import (
 	"bytes"
 	"fmt"
+	"sync"
 	"testing"
 
 	"github.com/golang/mock/gomock"
@@ -36,6 +37,7 @@ import (
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
+	"infra/libs/cros/stableversion/git"
 	"infra/libs/skylab/inventory"
 
 	"go.chromium.org/chromiumos/infra/proto/go/device"
@@ -51,6 +53,43 @@ type testFixture struct {
 	FakeGitiles  *fakes.GitilesClient
 	MockSwarming *mock.MockSwarmingClient
 	MockTracker  *fleet.MockTrackerServer
+}
+
+type fakeGitClient struct {
+	getFile func(ctx context.Context, path string) (string, error)
+}
+
+func (f *fakeGitClient) GetFile(ctx context.Context, path string) (string, error) {
+	return f.getFile(ctx, path)
+}
+
+// createTestServerImpl -- creates a ServerImpl using a test fixture
+//    stableVersionFileContent -- content to return from the fake upstream stableversion git client
+func createTestServerImpl(tf *testFixture, stableVersionFileContent string) *ServerImpl {
+	var is *ServerImpl = &ServerImpl{}
+	is.GerritFactory = func(c context.Context, host string) (gerrit.GerritClient, error) {
+		return tf.FakeGerrit, nil
+	}
+	is.GitilesFactory = func(c context.Context, host string) (gitiles.GitilesClient, error) {
+		return tf.FakeGitiles, nil
+	}
+	is.SwarmingFactory = func(c context.Context, host string) (clients.SwarmingClient, error) {
+		return tf.MockSwarming, nil
+	}
+	is.TrackerFactory = func() fleet.TrackerServer {
+		return tf.MockTracker
+	}
+	is.StableVersionGitClientFactory = func(c context.Context) (git.ClientInterface, error) {
+		gc := &fakeGitClient{}
+		gc.getFile = func(ctx context.Context, path string) (string, error) {
+			return stableVersionFileContent, nil
+		}
+		return gc, nil
+	}
+	// TODO(gregorynisbet): what should the mock updateLimiter be?
+	is.updateLimiter = rateLimiter{}
+	is.updateLimiterOnce = sync.Once{}
+	return is
 }
 
 // newTextFixture creates a new testFixture to be used in unittests.
@@ -118,6 +157,13 @@ func testingContext() context.Context {
 			BotPool:           "ChromeOSSkylab",
 			FleetAdminTaskTag: "fake-tag",
 			LuciProjectTag:    "fake-project",
+		},
+		StableVersionConfig: &config.StableVersionConfig{
+			GerritHost:            "xxx-fake-gerrit-review.googlesource.com",
+			GitilesHost:           "xxx-gitiles.googlesource.com",
+			Project:               "xxx-project",
+			Branch:                "xxx-branch",
+			StableVersionDataPath: "xxx-stable_version_data_path",
 		},
 	})
 	datastore.GetTestable(c).Consistent(true)

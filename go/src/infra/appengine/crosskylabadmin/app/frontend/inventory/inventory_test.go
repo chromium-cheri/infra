@@ -23,6 +23,7 @@ import (
 	"golang.org/x/net/context"
 
 	"infra/appengine/crosskylabadmin/app/config"
+	dataSV "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
 )
@@ -53,6 +54,96 @@ const (
   }
 }
 `
+
+	emptyStableVersions = `{
+	"cros": [],
+	"faft": [],
+	"firmware": []
+}`
+
+	stableVersions = `{
+    "cros":[
+        {
+            "key":{
+                "buildTarget":{
+                    "name":"auron_paine"
+                },
+                "modelId":{
+                    "value":""
+                }
+            },
+            "version":"R78-12499.40.0"
+        }
+    ],
+    "faft":[
+        {
+            "key": {
+                "buildTarget": {
+                    "name": "auron_paine"
+                },
+                "modelId": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": "auron_paine-firmware/R39-6301.58.98"
+        }
+    ],
+    "firmware":[
+        {
+            "key": {
+                "buildTarget": {
+                    "name": "auron_paine"
+                },
+                "modelId": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": "Google_Auron_paine.6301.58.98"
+        }
+    ]
+}`
+
+	stableVersionEmptyString = `{
+    "cros":[
+        {
+            "key":{
+                "buildTarget":{
+                    "name":"auron_paine"
+                },
+                "modelId":{
+                    "value":""
+                }
+            },
+            "version":""
+        }
+    ],
+    "faft":[
+        {
+            "key": {
+                "buildTarget": {
+                    "name": "auron_paine"
+                },
+                "modelId": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": ""
+        }
+    ],
+    "firmware":[
+        {
+            "key": {
+                "buildTarget": {
+                    "name": "auron_paine"
+                },
+                "modelId": {
+                    "value": "auron_paine"
+                }
+            },
+            "version": ""
+        }
+    ]
+}`
 )
 
 func fakeDeviceConfig(ctx context.Context, ids []DeviceConfigID) map[string]*device.Config {
@@ -170,5 +261,82 @@ func TestUpdateDeviceConfig(t *testing.T) {
 		url, err := updateDeviceConfig(tf.C, deviceConfigs, store)
 		So(err, ShouldBeNil)
 		So(url, ShouldNotContainSubstring, config.Get(ctx).Inventory.GerritHost)
+	})
+}
+
+func TestDumpStableVersionToDatastore(t *testing.T) {
+	Convey("Dump Stable version smoke test", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		is := createTestServerImpl(&tf, "{}")
+		resp, err := is.DumpStableVersionToDatastore(ctx, nil)
+		So(err, ShouldBeNil)
+		So(resp, ShouldNotBeNil)
+	})
+}
+
+func TestDumpStableVersionSkipEmptyVersion(t *testing.T) {
+	Convey("skip entries with empty version strings", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		is := createTestServerImpl(&tf, stableVersionEmptyString)
+		resp, err := is.DumpStableVersionToDatastore(ctx, nil)
+		So(err, ShouldBeNil)
+		So(resp, ShouldNotBeNil)
+		cros, err := dataSV.GetCrosStableVersion(ctx, "auron_paine")
+		So(err, ShouldNotBeNil)
+		So(cros, ShouldEqual, "")
+		firmware, err := dataSV.GetFirmwareStableVersion(ctx, "auron_paine", "auron_paine")
+		So(err, ShouldNotBeNil)
+		So(firmware, ShouldEqual, "")
+		faft, err := dataSV.GetFaftStableVersion(ctx, "auron_paine", "auron_paine")
+		So(err, ShouldNotBeNil)
+		So(faft, ShouldEqual, "")
+	})
+}
+
+func TestStableVersionFileParsing(t *testing.T) {
+	Convey("Parse non-empty stableversions", t, func() {
+		ctx := testingContext()
+		parsed, err := parseStableVersions(stableVersions)
+		So(err, ShouldBeNil)
+		So(parsed, ShouldNotBeNil)
+		So(len(parsed.GetCros()), ShouldEqual, 1)
+		So(parsed.GetCros()[0].GetVersion(), ShouldEqual, "R78-12499.40.0")
+		So(parsed.GetCros()[0].GetKey(), ShouldNotBeNil)
+		So(parsed.GetCros()[0].GetKey().GetBuildTarget(), ShouldNotBeNil)
+		So(parsed.GetCros()[0].GetKey().GetBuildTarget().GetName(), ShouldEqual, "auron_paine")
+		records := getStableVersionRecords(ctx, parsed)
+		So(len(records.cros), ShouldEqual, 1)
+		So(len(records.firmware), ShouldEqual, 1)
+		So(len(records.faft), ShouldEqual, 1)
+	})
+}
+
+func TestDumpStableVersionToDatastoreEmptyNonEmpty(t *testing.T) {
+	Convey("Update Datastore from empty stableversions file", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		_, err := createTestServerImpl(&tf, emptyStableVersions).DumpStableVersionToDatastore(ctx, nil)
+		So(err, ShouldBeNil)
+	})
+	Convey("Update Datastore from non-empty stableversions file", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		_, err := createTestServerImpl(&tf, stableVersions).DumpStableVersionToDatastore(ctx, nil)
+		So(err, ShouldBeNil)
+		cros, err := dataSV.GetCrosStableVersion(ctx, "auron_paine")
+		So(err, ShouldBeNil)
+		So(cros, ShouldEqual, "R78-12499.40.0")
+		firmware, err := dataSV.GetFirmwareStableVersion(ctx, "auron_paine", "auron_paine")
+		So(err, ShouldBeNil)
+		So(firmware, ShouldEqual, "Google_Auron_paine.6301.58.98")
+		faft, err := dataSV.GetFaftStableVersion(ctx, "auron_paine", "auron_paine")
+		So(err, ShouldBeNil)
+		So(faft, ShouldEqual, "auron_paine-firmware/R39-6301.58.98")
 	})
 }
