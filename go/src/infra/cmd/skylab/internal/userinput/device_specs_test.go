@@ -238,13 +238,42 @@ func TestDeviceUnderTestOfMcsvRecordEmptyServoSerial(t *testing.T) {
 	dut := deviceUnderTestOfMcsvRecord(input)
 	foundAttrs := getAttrMap(dut)
 	expected := map[string]string{
-		"servo_host":         "4",
-		"servo_port":         "",
-		"powerunit_hostname": "",
-		"powerunit_outlet":   "",
+		"servo_host": "4",
 	}
 	if diff := cmp.Diff(expected, foundAttrs); diff != "" {
 		t.Errorf("attribute map differs: %s", diff)
+	}
+}
+
+var testValidCSVTable = []struct {
+	out bool
+	in  string
+}{
+	// 0. missing nothing
+	{true, "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
+	// 1. missing servo_port
+	{false, "xxx-host,xxx-board,xxx-model,xxx-servo_host,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
+	// 2. missing servo_host
+	{false, "xxx-host,xxx-board,xxx-model,,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
+	// 3. missing servo_host and servo_port
+	{true, "xxx-host,xxx-board,xxx-model,,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
+	// 4. missing servo_serial
+	{true, "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,,xxx-powerunit_hostname,xxx-powerunit_outlet"},
+	// 5. missing powerunit_hostname
+	{false, "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,xxx-powerunit_outlet"},
+	// 6. missing powerunit_outlet
+	{false, "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,"},
+	// 7. missing powerunit_hostname and powerunit_outlet
+	{true, "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,"},
+}
+
+func TestValidCSV(t *testing.T) {
+	for i, item := range testValidCSVTable {
+		_, err := parseMCSV(item.in)
+		res := (err == nil)
+		if res != item.out {
+			t.Errorf("misclassified csv row #%d expected: %t got: %t", i, item.out, res)
+		}
 	}
 }
 
