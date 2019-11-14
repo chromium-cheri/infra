@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82110e37_a16b65a2",
+        "filename": "go/src/infra/libs/skylab/sideeffects/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T05:51:56Z",
+      "side": 0,
+      "message": "Why is this gone",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
