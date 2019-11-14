@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "9caced30_7ee48e55",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-14T23:27:21Z",
+      "side": 1,
+      "message": "I suggested to use the recipe to deflake because:\n\n1. Findit will get notified as soon as the deflake build completes. If Findit triggers a bunch of swarming tasks directly, I don\u0027t know if there\u0027s a good way for swarming to notify Findit when the tasks are done (in v1 we add callback to the pipeline, I don\u0027t know if we can do similar things in v2 since we\u0027re using push tasks.)\n2. I assumed the change on Findit side should be easier if we just reuse our recipe.\n3. I assumed the change on recipe side should not be too bad since it\u0027s basically skipping compile and run tests using passed in targets.",
+      "parentUuid": "e9297393_b3439d00",
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c50a8955_e04e05c8",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
