@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e970cca9_9c1f5b29",
+        "filename": "appengine/findit/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-14T20:52:30Z",
+      "side": 1,
+      "message": "Should we clarify that go to these folks for FindIt while go to CTI members for flake portal and code coverage?",
+      "revId": "8a480f5114abe7e882356c2b44a8482c0309d4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8feaeaaa_11ff58cb",
+        "filename": "appengine/findit/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-14T20:52:30Z",
+      "side": 1,
+      "message": "Since you\u0027re touching this, can you add nodir@ and sajjadm@?",
+      "revId": "8a480f5114abe7e882356c2b44a8482c0309d4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
