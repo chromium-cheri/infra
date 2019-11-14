@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f3cd1dd_3390b413",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T22:50:41Z",
+      "side": 1,
+      "message": "Pretty sure you don\u0027t need this, you can confirm in the tests",
+      "revId": "e311ff8731370bf14aaeb51033eaab0d4f7a7811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af7a24d_d5f727ae",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T22:50:41Z",
+      "side": 1,
+      "message": "inline all of these",
+      "revId": "e311ff8731370bf14aaeb51033eaab0d4f7a7811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ececa61f_d5e26b42",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T22:50:41Z",
+      "side": 1,
+      "message": "TestMarshal? Unmarshal?",
+      "range": {
+        "startLine": 123,
+        "startChar": 24,
+        "endLine": 123,
+        "endChar": 33
+      },
+      "revId": "e311ff8731370bf14aaeb51033eaab0d4f7a7811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
