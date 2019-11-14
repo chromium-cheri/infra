@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "9acd7ed8_464e0be3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-14T18:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7be1ddcb_dc3213c9",
+      "revId": "03fd91585d2afa6c7b6947e064d13a9fdc97979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4f6ea64_6c683eff",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 9
