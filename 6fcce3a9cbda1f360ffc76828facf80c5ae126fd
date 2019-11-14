@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "053bb9a1_4d0e5384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-14T21:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb714fb_0527768e",
+      "revId": "6fcce3a9cbda1f360ffc76828facf80c5ae126fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b7277d7_cd24aa97",
         "filename": "appengine/findit/makefile",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6fcce3a9cbda1f360ffc76828facf80c5ae126fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ded6810_b8c5e8f7",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-14T21:41:11Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "7b7277d7_cd24aa97",
+      "revId": "6fcce3a9cbda1f360ffc76828facf80c5ae126fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
