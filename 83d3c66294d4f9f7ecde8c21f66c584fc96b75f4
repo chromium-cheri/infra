@@ -22,6 +22,30 @@
       "revId": "83d3c66294d4f9f7ecde8c21f66c584fc96b75f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "441a7d87_b8f80ac5",
+        "filename": "go/src/infra/appengine/lab-inventory/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T18:12:30Z",
+      "side": 1,
+      "message": "I see, removed.",
+      "parentUuid": "dd0268e1_351892e4",
+      "range": {
+        "startLine": 3,
+        "startChar": 21,
+        "endLine": 3,
+        "endChar": 23
+      },
+      "revId": "83d3c66294d4f9f7ecde8c21f66c584fc96b75f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
