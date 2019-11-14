@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81b7c061_62ddcae0",
+        "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T05:46:56Z",
+      "side": 1,
+      "message": "You should (almost) never store a context.Context object.\nImagine if there were a timeout in ctx. The clock is ticking while you hold on to ctx not really doing anything...\n\nInstead Client.Decrypt() should accept context.Context as the first argument.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a939fa5_e96105d9",
+        "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T05:46:56Z",
+      "side": 1,
+      "message": "This looks super weird formatting. Is `gofmt` OK with this?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ddf7be8_9eae8d4f",
+        "filename": "go/src/infra/libs/skylab/cloudkms/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-14T05:46:56Z",
+      "side": 1,
+      "message": "Also weird formatting. When you have many long arguments, the convention is\n\n f(\n    a,\n    b,\n    c,\n  )\n\nIn any case, please ensure you ran `gofmt`. If `gofmt` is happy I\u0027m also less sad...",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "f2ec8d5ba011d10f02dea0b35ee2bbf175f4ddff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
