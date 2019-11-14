@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c9ba44a_7eb81267",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-14T00:40:03Z",
+      "side": 1,
+      "message": "uh... It should be\n\n\t\"github.com/golang/mock/gomock\"\n\t\"github.com/golang/protobuf/jsonpb\"\n\t\"github.com/golang/protobuf/proto\"\n\t\"go.chromium.org/gae/service/datastore\"\n\t\"go.chromium.org/luci/appengine/gaetesting\"\n\t\"go.chromium.org/luci/common/logging\"\n\t\"go.chromium.org/luci/common/logging/gologger\"\n\t\"go.chromium.org/luci/common/proto/gerrit\"\n\t\"go.chromium.org/luci/common/proto/gitiles\"\n\t\"golang.org/x/net/context\"\n\n        \"go.chromium.org/chromiumos/infra/proto/go/device\"\n\tfleet \"infra/appengine/crosskylabadmin/api/fleet/v1\"\n\t\"infra/appengine/crosskylabadmin/app/clients\"\n\t\"infra/appengine/crosskylabadmin/app/clients/mock\"\n\t\"infra/appengine/crosskylabadmin/app/config\"\n\t\"infra/appengine/crosskylabadmin/app/frontend/internal/fakes\"\n\t\"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore\"\n\t\"infra/libs/skylab/inventory\"\n\n\nfirst third-party package, then our own package.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "bf20a9c3f47189e8a275e19c531442e924f7681c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
