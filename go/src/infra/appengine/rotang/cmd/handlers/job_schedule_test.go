@@ -121,6 +121,7 @@ func TestJobSchedule(t *testing.T) {
 }
 
 func TestScheduleShifts(t *testing.T) {
+
 	ctx := newTestContext()
 
 	tests := []struct {
