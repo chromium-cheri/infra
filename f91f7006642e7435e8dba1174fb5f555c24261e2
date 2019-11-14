@@ -16,6 +16,24 @@
       "revId": "f91f7006642e7435e8dba1174fb5f555c24261e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd777d7_31bc8724",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-11-14T03:36:35Z",
+      "side": 1,
+      "message": "I thought it requires opting in into bbagent?",
+      "parentUuid": "51eae37e_45d34107",
+      "revId": "f91f7006642e7435e8dba1174fb5f555c24261e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
