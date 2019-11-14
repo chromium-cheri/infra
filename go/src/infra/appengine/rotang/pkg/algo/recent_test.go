@@ -53,7 +53,7 @@ func TestMakeRecent(t *testing.T) {
 	}}
 
 	for _, tst := range tests {
-		res := makeRecent(stringToMembers(tst.members, mtvTime), stringToShifts(tst.shifts, "MTV all day"))
+		res := makeRecent(stringToMembers(tst.members, mtvTime), stringToShifts(tst.shifts, "MTV all day", midnight))
 		if got, want := membersToString(res), tst.want; got != want {
 			t.Errorf("%s: makeRecent(_, _ ) = %q want: %q", tst.name, got, want)
 		}
@@ -221,7 +221,7 @@ func TestGenerateRecent(t *testing.T) {
 
 	for _, tst := range tests {
 		tst.cfg.Members = stringToShiftMembers(tst.members, tst.cfg.Config.Shifts.Shifts[0].Name)
-		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), stringToMembers(tst.members, mtvTime), tst.numShifts)
+		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name, midnight), stringToMembers(tst.members, mtvTime), tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate(_) = %t want: %t, err: %v", tst.name, got, want, err)
 			continue
