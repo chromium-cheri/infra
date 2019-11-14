@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c68a934_b75d672e",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T01:56:01Z",
+      "side": 1,
+      "message": "nit: would expect input to come first",
+      "revId": "3160eaccf5da8164b33baefb4e5dcdfc1ebadeae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4091d981_4e5ae282",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T01:56:01Z",
+      "side": 1,
+      "message": "These should be descriptions for the subtests passed to t.RUn",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 22
+      },
+      "revId": "3160eaccf5da8164b33baefb4e5dcdfc1ebadeae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce99060_585c49ab",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-14T01:56:01Z",
+      "side": 1,
+      "message": "You\u0027re missing the t.Run",
+      "revId": "3160eaccf5da8164b33baefb4e5dcdfc1ebadeae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
