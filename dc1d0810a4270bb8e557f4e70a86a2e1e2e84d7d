@@ -22,6 +22,30 @@
       "revId": "dc1d0810a4270bb8e557f4e70a86a2e1e2e84d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4438abb_a7f2d60b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-11-15T00:36:54Z",
+      "side": 1,
+      "message": "Names more explicit, and more accurate.",
+      "parentUuid": "53811bae_4740ef88",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 56
+      },
+      "revId": "dc1d0810a4270bb8e557f4e70a86a2e1e2e84d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
