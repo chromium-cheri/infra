@@ -34,6 +34,24 @@
       "revId": "45d7f8b7537b7cd434557a4340a8c7eb2943ad94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be8fcdf5_bf52b217",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-15T17:56:21Z",
+      "side": 1,
+      "message": "it\u0027s a judgment call.",
+      "parentUuid": "e1e026fe_1f3d7d69",
+      "revId": "45d7f8b7537b7cd434557a4340a8c7eb2943ad94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
