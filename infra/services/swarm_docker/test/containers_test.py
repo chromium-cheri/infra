@@ -69,7 +69,7 @@ class FakeContainerBackend(object):
   containers.Container wraps each one. Mocked here to verify the wrapper class
   behaves correctly.
   """
-  def __init__(self, name, devices='not set'):
+  def __init__(self, name, devices='not set', volumes=None):
     self.name = name
     self.was_deleted = False
     self.was_started = False
@@ -79,6 +79,7 @@ class FakeContainerBackend(object):
     self.exec_inputs = []
     self.attrs = {}
     self.devices = devices
+    self.volumes = volumes if volumes else {}
 
   def remove(self, **_kwargs):
     self.was_deleted = True
@@ -108,7 +109,8 @@ class FakeContainerList(object):
     self._list = containers_list
 
   def create(self, **kwargs):
-    return FakeContainerBackend(kwargs['name'], kwargs['devices'])
+    return FakeContainerBackend(
+        kwargs['name'], devices=kwargs['devices'], volumes=kwargs['volumes'])
 
   def list(self, filters=None, **_kwargs):  # pylint: disable=unused-argument
     if filters is None:
@@ -330,6 +332,25 @@ class TestDockerClient(unittest.TestCase):
         containers.ContainerDescriptor('1'), 'image', 'swarm-url.com', {})
     self.assertEquals(container.name, '1')
     mock_chown.assert_called_with(mock_mkdir.call_args[0][0], 1, 2)
+
+  @mock.patch('os.chown')
+  @mock.patch('os.mkdir')
+  @mock.patch('os.path.exists')
+  @mock.patch('pwd.getpwnam')
+  @mock.patch('docker.from_env')
+  def test_create_container_with_vol(self, mock_from_env, mock_getpwnam,
+                                     mock_exists, _mock_mkdir, _mock_chown):
+    mock_getpwnam.return_value = collections.namedtuple(
+        'pwnam', 'pw_uid, pw_gid')(1,2)
+    mock_exists.return_value = False
+    running_containers = [FakeContainer('1'), FakeContainer('2')]
+    self.fake_client.containers = FakeContainerList(running_containers)
+    mock_from_env.return_value = self.fake_client
+
+    container = containers.DockerClient().create_container(
+        containers.ContainerDescriptor('1'), 'image', 'swarm-url.com', {},
+        additional_volumes={'/some/dir1/': '/another/dir2/'})
+    self.assertEqual(container.volumes.get('/some/dir1/'), '/another/dir2/')
 
   @mock.patch('os.chown')
   @mock.patch('os.mkdir')

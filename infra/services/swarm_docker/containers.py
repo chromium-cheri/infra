@@ -244,7 +244,7 @@ class DockerClient(object):
     self._num_configured_containers = num_configured_containers
 
   def create_container(self, container_desc, image_name, swarming_url, labels,
-                       additional_env=None, **kwargs):
+                       additional_env=None, additional_volumes=None, **kwargs):
     container_workdir = '/b/%s' % container_desc.name
     pw = pwd.getpwnam('chrome-bot')
     uid, gid = pw.pw_uid, pw.pw_gid
@@ -263,10 +263,13 @@ class DockerClient(object):
       devices = ['{0}:{0}'.format(_KVM_DEVICE)]
     else:
       devices = None
+    container_volumes = self._get_volumes(container_workdir)
+    if additional_volumes:
+      container_volumes.update(additional_volumes)
     new_container = self._client.containers.create(
         image=image_name,
         hostname=container_desc.hostname,
-        volumes=self._get_volumes(container_workdir),
+        volumes=container_volumes,
         environment=env,
         devices=devices,
         name=container_desc.name,

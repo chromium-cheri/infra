@@ -56,7 +56,7 @@ class CrosDockerClient(containers.DockerClient):
     super(CrosDockerClient, self).__init__()
 
   def create_container(self, container_desc, image_name, swarming_url, labels,
-                       additional_env=None):
+                       additional_env=None, **kwargs):
     assert isinstance(container_desc, CrosContainerDescriptor)
     env = {
         CROS_SSH_ID_ENV_VAR: container_desc.ssh_id_path,
@@ -67,11 +67,19 @@ class CrosDockerClient(containers.DockerClient):
     sysctls = {
       'net.ipv6.conf.lo.disable_ipv6': 0,
     }
+    # The flash tool also creates loopback devices to mount the CrOS images.
+    # Due to a bug, Docker is unable to create new loop devices in /dev/ within
+    # a container. So mount the host's /dev/ within each container as a
+    # workaround. See https://github.com/moby/moby/issues/27886 for more info.
+    volumes = {
+      '/dev/': '/dev/',
+    }
     # Create the container with elevated privileges so the CrOS chroot (needed
     # for DUT flashing) can be created.
     container = super(CrosDockerClient, self).create_container(
         container_desc, image_name, swarming_url, labels,
-        additional_env=env, privileged=True, sysctls=sysctls)
+        additional_env=env, additional_volumes=volumes, privileged=True,
+        sysctls=sysctls)
 
     # Add an entry to /etc/hosts that points a universal hostname to the
     # cros device.
