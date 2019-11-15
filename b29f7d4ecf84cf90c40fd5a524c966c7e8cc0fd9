@@ -696,6 +696,24 @@
     },
     {
       "key": {
+        "uuid": "093d433c_bf0fa0ea",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-15T00:42:42Z",
+      "side": 1,
+      "message": "Since this is v2 specific logic, probably we can create a gerrit module in this dir. \n\nLater when deleting v1 code, move the remain logic in findit/services/gerrit.python to the new module as well.\n\nWDYT?",
+      "parentUuid": "b79f1d59_a1bc6e5a",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fed0f814_348a574d",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2

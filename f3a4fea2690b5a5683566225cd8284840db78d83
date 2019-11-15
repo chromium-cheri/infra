@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2c4a0c_a2b9d4a7",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-15T00:42:42Z",
+      "side": 1,
+      "message": "How about adding a function with similar logic as the decorator before? Just pass in culprit and action_types to the function?",
+      "range": {
+        "startLine": 1550,
+        "startChar": 0,
+        "endLine": 1552,
+        "endChar": 28
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
