@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c38fa1a0_8ddd9d48",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2019-11-15T16:06:08Z",
+      "side": 1,
+      "message": "This might be a good time to document these parameters and the data types they expect.",
+      "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2461b905_f179b9b1",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2019-11-15T16:06:08Z",
+      "side": 1,
+      "message": "Might be better to mention the method/block that does this rather than specific line number or this could pretty easily become out of date.",
+      "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318c5ea3_c2fa605f",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2019-11-15T16:06:08Z",
+      "side": 1,
+      "message": "Recommend docstring here as well. I\u0027d be even happier with type annotations for either of these if feasible.",
+      "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
