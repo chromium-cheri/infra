@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5570147a_360b1f8a",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-15T19:50:20Z",
+      "side": 1,
+      "message": "The whole point of this code is to optimize page-to-page navigation within the SPA. However as currently structured, navigating between SPA pages is problematic. Fixing it requires a larger discussion on action / consumer structure.",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "d6765cf51d84cd03f8e962874bae981694a9f7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
