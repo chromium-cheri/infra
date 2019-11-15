@@ -137,11 +137,16 @@ func inspectContainer(ctx context.Context, dockerClient *client.Client, c docker
 	return updateContainerMetrics(ctx, c, cInfo, cStatsJSON)
 }
 
-func update(ctx context.Context) error {
+func update(ctx context.Context) (err error) {
 	dockerClient, err := client.NewEnvClient()
 	if err != nil {
 		return err
 	}
+	defer func() {
+		if closeErr := dockerClient.Close(); err == nil {
+			err = closeErr
+		}
+	}()
 
 	if _, err = dockerClient.Ping(ctx); err != nil {
 		// Don't log an error if the ping failed. Most bots don't have
