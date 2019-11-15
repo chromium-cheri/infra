@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0a48c453_f68971a2",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-15T17:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c38fa1a0_8ddd9d48",
+      "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2461b905_f179b9b1",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c15752b9_bb98f179",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-15T17:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2461b905_f179b9b1",
+      "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "318c5ea3_c2fa605f",
         "filename": "appengine/monorail/features/hotlist_helpers.py",
         "patchSetId": 7
@@ -47,6 +83,24 @@
       "writtenOn": "2019-11-15T16:06:08Z",
       "side": 1,
       "message": "Recommend docstring here as well. I\u0027d be even happier with type annotations for either of these if feasible.",
+      "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ad74a6_a65840dc",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-15T17:16:32Z",
+      "side": 1,
+      "message": "I found and tried the following:\n\n`def greeting(name: str) -\u003e str:`\n\nwhich seems like a python 3 only thing and results in the SyntaxError.\n\n\nAre these annotations the kind you had in mind or were you thinking of something else?",
+      "parentUuid": "318c5ea3_c2fa605f",
       "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
