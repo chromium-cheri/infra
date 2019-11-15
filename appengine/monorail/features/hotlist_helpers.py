@@ -29,25 +29,25 @@ from tracker import tablecell
 # Type to hold a HotlistRef
 HotlistRef = collections.namedtuple('HotlistRef', 'user_id, hotlist_name')
 
-
 def GetSortedHotlistIssues(
-    mr, hotlist_issues, issues_list, harmonized_config, services):
-  with mr.profiler.Phase('Checking issue permissions and getting ranks'):
+    cnxn, hotlist_issues, issues_list, auth, can, sort_spec, group_by_spec,
+    harmonized_config, services, profiler):
+  with profiler.Phase('Checking issue permissions and getting ranks'):
 
-    allowed_issues = FilterIssues(mr, issues_list, services)
+    allowed_issues = FilterIssues(cnxn, auth, can, issues_list, services)
     allowed_iids = [issue.issue_id for issue in allowed_issues]
     # The values for issues in a hotlist are specific to the hotlist
     # (rank, adder, added) without invalidating the keys, an issue will retain
     # the rank value it has in one hotlist when navigating to another hotlist.
     sorting.InvalidateArtValuesKeys(
-        mr.cnxn, [issue.issue_id for issue in allowed_issues])
+        cnxn, [issue.issue_id for issue in allowed_issues])
     sorted_ranks = sorted(
         [hotlist_issue.rank for hotlist_issue in hotlist_issues if
          hotlist_issue.issue_id in allowed_iids])
     friendly_ranks = {
         rank: friendly for friendly, rank in enumerate(sorted_ranks, 1)}
     issue_adders = framework_views.MakeAllUserViews(
-        mr.cnxn, services.user, [hotlist_issue.adder_id for
+        cnxn, services.user, [hotlist_issue.adder_id for
                                  hotlist_issue in hotlist_issues])
     hotlist_issues_context = {
         hotlist_issue.issue_id: {'issue_rank':
@@ -59,13 +59,13 @@ def GetSortedHotlistIssues(
         for hotlist_issue in hotlist_issues if
         hotlist_issue.issue_id in allowed_iids}
 
-  with mr.profiler.Phase('Making user views'):
+  with profiler.Phase('Making user views'):
     issues_users_by_id = framework_views.MakeAllUserViews(
-        mr.cnxn, services.user,
+        cnxn, services.user,
         tracker_bizobj.UsersInvolvedInIssues(allowed_issues or []))
     issues_users_by_id.update(issue_adders)
 
-  with mr.profiler.Phase('Sorting issues'):
+  with profiler.Phase('Sorting issues'):
     sortable_fields = tracker_helpers.SORTABLE_FIELDS.copy()
     sortable_fields.update(
         {'rank': lambda issue: hotlist_issues_context[
@@ -80,15 +80,10 @@ def GetSortedHotlistIssues(
     sortable_postproc.update(
         {'adder': lambda user_view: user_view.email,
         })
-    # With no sort_spec specified, a hotlist should default to be sorted by
-    # 'rank'. mr.sort_spec needs to be modified because hotlistissues.py:89
-    # checks for 'rank' in mr.sort_spec to determine if drag and drop reranking
-    # should be enabled.
-    if not mr.sort_spec:
-      mr.sort_spec = 'rank'
+
     sorted_issues = sorting.SortArtifacts(
         allowed_issues, harmonized_config, sortable_fields,
-        sortable_postproc, mr.group_by_spec, mr.sort_spec,
+        sortable_postproc, group_by_spec, sort_spec,
         users_by_id=issues_users_by_id, tie_breakers=['rank', 'id'])
     return sorted_issues, hotlist_issues_context, issues_users_by_id
 
@@ -113,9 +108,16 @@ def CreateHotlistTableData(mr, hotlist_issues, services):
         mr.cnxn, hotlist_issues_project_ids, services)
     harmonized_config = tracker_bizobj.HarmonizeConfigs(config_list)
 
+  # With no sort_spec specified, a hotlist should default to be sorted by
+  # 'rank'. sort_spec needs to be modified because hotlistissues.py:89
+  # checks for 'rank' in sort_spec to determine if drag and drop reranking
+  # should be enabled.
+  if not mr.sort_spec:
+    mr.sort_spec = 'rank'
   (sorted_issues, hotlist_issues_context,
    issues_users_by_id) = GetSortedHotlistIssues(
-       mr, hotlist_issues, issues_list, harmonized_config, services)
+       mr.cnxn, hotlist_issues, issues_list, mr.auth, mr.can, mr.sort_spec,
+       mr.group_by_spec, harmonized_config, services, mr.profiler)
 
   with mr.profiler.Phase("getting related issues"):
     related_iids = set()
@@ -201,26 +203,24 @@ def _MakeTableData(issues, starred_iid_set, lower_columns,
   return table_data
 
 
-def FilterIssues(mr, issues, services):
+def FilterIssues(cnxn, auth, can, issues, services):
   """Return a list of issues that the user is allowed to view."""
   allowed_issues = []
   project_ids = GetAllProjectsOfIssues(issues)
-  issue_projects = services.project.GetProjects(mr.cnxn, project_ids)
-  configs_by_project_id = services.config.GetProjectConfigs(
-      mr.cnxn, project_ids)
+  issue_projects = services.project.GetProjects(cnxn, project_ids)
+  configs_by_project_id = services.config.GetProjectConfigs(cnxn, project_ids)
   perms_by_project_id = {
-      pid: permissions.GetPermissions(
-          mr.auth.user_pb, mr.auth.effective_ids, p)
+      pid: permissions.GetPermissions(auth.user_pb, auth.effective_ids, p)
       for pid, p in issue_projects.items()}
   for issue in issues:
-    if (mr.can == 1) or not issue.closed_timestamp:
+    if (can == 1) or not issue.closed_timestamp:
       issue_project = issue_projects[issue.project_id]
       config = configs_by_project_id[issue.project_id]
       perms = perms_by_project_id[issue.project_id]
       granted_perms = tracker_bizobj.GetGrantedPerms(
-          issue, mr.auth.effective_ids, config)
+          issue, auth.effective_ids, config)
       permit_view = permissions.CanViewIssue(
-          mr.auth.effective_ids, perms,
+          auth.effective_ids, perms,
           issue_project, issue, granted_perms=granted_perms)
       if permit_view:
         allowed_issues.append(issue)
