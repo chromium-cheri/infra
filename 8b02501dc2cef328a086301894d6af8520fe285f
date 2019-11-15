@@ -104,6 +104,24 @@
       "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef01c65_f475ba37",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2019-11-15T20:42:26Z",
+      "side": 1,
+      "message": "\u003e I found and tried the following:\n\u003e \n\u003e `def greeting(name: str) -\u003e str:`\n\u003e \n\u003e which seems like a python 3 only thing and results in the SyntaxError.\n\u003e \n\u003e \n\u003e Are these annotations the kind you had in mind or were you thinking of something else?\n\nThank you for testing this out.\n\ntl;dr, stock Python 2.7 requires the \"single-line-comment\" form: https://www.python.org/dev/peps/pep-0484/#suggested-syntax-for-python-2-7-and-straddling-code\n\n```\ndef greeting(name):\n    # type: (str) -\u003e None\n    \"\"\"Present a greeting.\"\"\"\n    pass\n```\n\nThe syntax you mentioned is the Python 3.6+ and is only available in Python 2.7 using a patched interpreter (blessedly default in Google3): https://github.com/google/pytype/blob/master/2.7_patches/python_2_7_type_annotations.diff\n\nIn order to actually check these annotations, we\u0027ll need to do a bit of project setup. I\u0027ve filed https://crbug.com/monorail/6758 to track.",
+      "parentUuid": "47ad74a6_a65840dc",
+      "revId": "8b02501dc2cef328a086301894d6af8520fe285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
