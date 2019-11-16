@@ -16,6 +16,24 @@
       "revId": "7fc44c10df2b2e492d2adb79f7c0f5dd3654414c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d37bb49_d81756bd",
+        "filename": "appengine/monorail/features/hotlist_helpers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-16T00:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "347dd443_18484b01",
+      "revId": "7fc44c10df2b2e492d2adb79f7c0f5dd3654414c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
