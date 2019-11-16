@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f819249_531ab289",
+        "filename": "appengine/cr-buildbucket/swarmingcfg.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-16T01:16:30Z",
+      "side": 1,
+      "message": "this looks sort-of right, but I think it should be an error to set builder.recipe and also builder.properties... right?",
+      "range": {
+        "startLine": 312,
+        "startChar": 13,
+        "endLine": 312,
+        "endChar": 23
+      },
+      "revId": "b1845a6e2b3802e1f78eef1b744ef16c59c4cad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
