@@ -213,6 +213,7 @@ export class MrApp extends connectStore(LitElement) {
     page('*', this._universalRouteHandler.bind(this));
     page('/p/:project/issues/list_new', this._loadListPage.bind(this));
     page('/p/:project/issues/detail', this._loadIssuePage.bind(this));
+    page('*', this._postNavigationHandler.bind(this));
     page();
   }
 
@@ -260,14 +261,16 @@ export class MrApp extends connectStore(LitElement) {
     });
     ctx.query = lowerCaseParams;
 
-    store.dispatch(sitewide.setQueryParams(ctx.query));
-
     this._currentContext = ctx;
 
     // Increment the count of navigations in the Redux store.
     store.dispatch(ui.incrementNavigationCount());
 
     next();
+  }
+
+  _postNavigationHandler(ctx, next) {
+    store.dispatch(sitewide.setQueryParams(ctx.query));
   }
 
   async _loadIssuePage(ctx, next) {
@@ -281,6 +284,8 @@ export class MrApp extends connectStore(LitElement) {
 
     await import(/* webpackChunkName: "mr-issue-page" */ '../issue-detail/mr-issue-page/mr-issue-page.js');
     this.page = 'detail';
+
+    next();
   }
 
   async _loadListPage(ctx, next) {
@@ -299,6 +304,8 @@ export class MrApp extends connectStore(LitElement) {
         this.page = 'list';
         break;
     }
+
+    next();
   }
 
   _confirmDiscardMessage() {

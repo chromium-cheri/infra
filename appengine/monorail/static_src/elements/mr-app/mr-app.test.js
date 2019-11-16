@@ -6,6 +6,7 @@ import {assert} from 'chai';
 import sinon from 'sinon';
 import {MrApp} from './mr-app.js';
 import {store, resetState} from 'reducers/base.js';
+// import * as sitewide from 'reducers/sitewide.js';
 
 let element;
 
@@ -43,7 +44,7 @@ describe('mr-app', () => {
     const next = sinon.stub();
     element._universalRouteHandler(ctx, next);
 
-    assert.deepEqual(element.queryParams, {q: 'owner:me', colspec: 'Summary'});
+    assert.deepEqual(ctx.query, {q: 'owner:me', colspec: 'Summary'});
   });
 
   it('_universalRouteHandler ignores case for queryParams keys', () => {
@@ -51,15 +52,31 @@ describe('mr-app', () => {
     const next = sinon.stub();
     element._universalRouteHandler(ctx, next);
 
-    assert.deepEqual(element.queryParams, {q: 'owner:me', colspec: 'Summary',
+    assert.deepEqual(ctx.query, {q: 'owner:me', colspec: 'Summary',
       x: 'owner'});
+  });
+
+  describe('_postNavigationHandler', () => {
+    it('dispatches sitewide.setQueryParams', () => {
+      sinon.spy(store, 'dispatch');
+      element._postNavigationHandler({
+        query: {q: 'owner:me', colspec: 'Summary'},
+      });
+
+      sinon.assert.calledOnce(store.dispatch);
+      assert.deepEqual(element.queryParams, {
+        q: 'owner:me', colspec: 'Summary',
+      });
+
+      store.dispatch.restore();
+    });
   });
 
   it('_loadIssuePage loads issue page', async () => {
     await element._loadIssuePage({
       query: {id: '234'},
       params: {project: 'chromium'},
-    });
+    }, sinon.stub());
     await element.updateComplete;
 
     // Check that only one page element is rendering at a time.
@@ -75,7 +92,7 @@ describe('mr-app', () => {
   it('_loadListPage loads list page', async () => {
     await element._loadListPage({
       params: {project: 'chromium'},
-    });
+    }, sinon.stub());
     await element.updateComplete;
 
     // Check that only one page element is rendering at a time.
@@ -91,7 +108,7 @@ describe('mr-app', () => {
     element.queryParams = {mode: 'grid'};
     await element._loadListPage({
       params: {project: 'chromium'},
-    });
+    }, sinon.stub());
     await element.updateComplete;
 
     // Check that only one page element is rendering at a time.
