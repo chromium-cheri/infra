@@ -19,6 +19,7 @@ import (
 	"regexp"
 	"strings"
 
+	"go.chromium.org/luci/common/logging"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/libs/skylab/inventory"
 
@@ -120,6 +121,7 @@ func (g *InventoryStore) commitAll(ctx context.Context, reason string) (string, 
 		toDelete[p] = true
 	}
 
+	logging.Infof(ctx, "before commit")
 	g.commitDuts(ctx, changed, toDelete)
 	g.commitInfrastructure(ctx, changed, toDelete, ic.InfrastructureDataPath)
 
@@ -134,6 +136,7 @@ func (g *InventoryStore) commitAll(ctx context.Context, reason string) (string, 
 		return "", emptyError{errors.New("inventory store commit: nothing to commit")}
 	}
 
+	logging.Infof(ctx, "before commit2")
 	cn, err := commitFileContents(ctx, g.gerritC, ic.Project, ic.Branch, g.latestSHA1, reason, changed)
 	if err != nil {
 		return "", errors.Annotate(err, "inventory store commit").Err()
