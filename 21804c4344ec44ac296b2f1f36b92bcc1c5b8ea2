@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd69e504_ee12901e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "what do we do if hostnames is empty?",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dcbd6f9_46d2097a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "what do we do if the pool is \"\"?",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12e38b7_af79e8dd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please annotate this error for consistency",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d730b7d_e2957bd2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please log and keep going if there\u0027s an empty hostname.",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db40d7d_5e2ef9bf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please move this after the gitstore.IsEmptyErr check. even though committing an empty change is technically a failure, we treat it as a special kind of success from the perspective of this function.",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624349f2_01cdc4fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please have a dedicated logging message for an empty commit, e.g.\n\n    logging.Infof(ctx, \"empty commit\")",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5549627d_47961d49",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please document this function.",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10984d1_6f456943",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please annotate this error.",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e5d5db_5026a074",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please annotate this error",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0748337_d495f67e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please annotate this error",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f1262e9_2586c982",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please annotate this error",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33472fd4_5e88face",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-16T03:45:06Z",
+      "side": 1,
+      "message": "please rename this function appendHostnames or appendHostnamesFromFile or something similar since it invalidates its first parameter like append does.",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
