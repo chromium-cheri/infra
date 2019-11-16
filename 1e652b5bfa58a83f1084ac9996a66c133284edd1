@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c5d1077_ad5eb577",
+        "filename": "appengine/cr-buildbucket/swarmingcfg.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-16T01:29:29Z",
+      "side": 1,
+      "message": "maybe move this into the existing `if has_recipe`?\n\n  if has_exe:\n    if properties:\n      validate properties\n    validate exe\n  elif has_recipe:\n    if properties:\n      error\n    validate recipe\n\n?",
+      "range": {
+        "startLine": 300,
+        "startChar": 5,
+        "endLine": 300,
+        "endChar": 15
+      },
+      "revId": "1e652b5bfa58a83f1084ac9996a66c133284edd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
