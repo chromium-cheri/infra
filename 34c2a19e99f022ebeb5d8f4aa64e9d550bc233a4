@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bb680c9_d7971e1b",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "s/get/gets/",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 21
+      },
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7ce5d9_7853e792",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "s/get/gets/\ns/IDs/hostnames/",
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06132915_474fc058",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "The name indicates that we returns a single Device object pointer. Returning an array that makes me confused.\n\nI guess the reason is because we want to use this to indicate what exactly happened. We could define two customer error types, one for not found, another for too many.",
+      "range": {
+        "startLine": 137,
+        "startChar": 57,
+        "endLine": 137,
+        "endChar": 66
+      },
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f95b39_f46b89b9",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "Shall we change it to nil as I mentioned above?",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 11
+      },
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96906bec_0bfee5c8",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "updates",
+      "range": {
+        "startLine": 190,
+        "startChar": 17,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709e17ca_94677bfc",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "s/add/adds/\ns/update/updates/",
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d368b55b_2fd22e7b",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "It would be better to check error types.",
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbfc2ae0_a9eebc72",
+        "filename": "go/src/infra/appengine/cros-inventory/app/frontend/datastore/device_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-17T07:33:24Z",
+      "side": 1,
+      "message": "s/Device/Devices/",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 28
+      },
+      "revId": "34c2a19e99f022ebeb5d8f4aa64e9d550bc233a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
