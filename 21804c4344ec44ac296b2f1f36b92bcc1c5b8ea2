@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "0c40eaef_e7b6c9da",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-18T16:59:43Z",
+      "side": 1,
+      "message": "actually something like \"commit would have been empty\" or \"nothing to commit\" is probably better, since no empty commit was actually created.",
+      "parentUuid": "624349f2_01cdc4fc",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5549627d_47961d49",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 2
