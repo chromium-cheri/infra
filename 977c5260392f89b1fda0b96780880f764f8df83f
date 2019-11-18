@@ -22,6 +22,30 @@
       "revId": "977c5260392f89b1fda0b96780880f764f8df83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aabb6b4_bdaaecf8",
+        "filename": "appengine/findit/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-11-18T17:20:50Z",
+      "side": 1,
+      "message": "Oops, fix is at https://chromium-review.googlesource.com/c/infra/infra/+/1921699",
+      "parentUuid": "6caa480c_10f4487f",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 5
+      },
+      "revId": "977c5260392f89b1fda0b96780880f764f8df83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
