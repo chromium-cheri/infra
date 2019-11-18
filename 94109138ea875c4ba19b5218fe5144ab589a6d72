@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3b726028_b0458f4a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-18T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496cade1_36ebb796",
+      "range": {
+        "startLine": 36,
+        "startChar": 24,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "94109138ea875c4ba19b5218fe5144ab589a6d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70520e74_603be6d9",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
         "patchSetId": 16
@@ -39,6 +63,24 @@
       "revId": "94109138ea875c4ba19b5218fe5144ab589a6d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07c12a3_f27e1e11",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-18T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70520e74_603be6d9",
+      "revId": "94109138ea875c4ba19b5218fe5144ab589a6d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "94109138ea875c4ba19b5218fe5144ab589a6d72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45f76a65_197b77b9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-18T22:47:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7893cb2e_a72a5f3b",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "94109138ea875c4ba19b5218fe5144ab589a6d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
