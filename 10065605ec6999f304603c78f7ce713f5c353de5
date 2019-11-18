@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e60911f_4ec05f05",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-18T22:29:40Z",
+      "side": 1,
+      "message": "Please add js doc for this method",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 37
+      },
+      "revId": "10065605ec6999f304603c78f7ce713f5c353de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1989c11_16fe00a6",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-18T22:29:40Z",
+      "side": 1,
+      "message": "cut?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "10065605ec6999f304603c78f7ce713f5c353de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
