@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9a1c9862_d80299bf",
+        "filename": "appengine/chromium_build/gatekeeper_mailer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-18T04:26:17Z",
+      "side": 0,
+      "message": "Yeah, it seems to be broken (always says revision 0). Rather than trying to patch this up, my plan was to just remove all the broken stuff until we start using LUCI-Notify for this instead, at which point I\u0027ll make a nice new template.",
+      "parentUuid": "8bb1b8b4_8676d9eb",
+      "revId": "602f409d5b1d32d3b8084eeceac80877f25690ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "456b45a9_7b4dc691",
         "filename": "appengine/chromium_build/templates/mail_text.txt",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "602f409d5b1d32d3b8084eeceac80877f25690ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4908b95a_05a09513",
+        "filename": "appengine/chromium_build/templates/mail_text.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-18T04:26:17Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "456b45a9_7b4dc691",
+      "revId": "602f409d5b1d32d3b8084eeceac80877f25690ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

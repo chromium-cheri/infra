@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9af4d61_175051cf",
+        "filename": "appengine/chromium_build/mailer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-18T04:26:17Z",
+      "side": 1,
+      "message": "I didn\u0027t delete all the code that uses revisions, so I was hesitant to remove it here. I haven\u0027t fully investigated why the revision in the subject line isn\u0027t working; I didn\u0027t want to put too much time into it.",
+      "parentUuid": "1a0babbf_255e3fee",
+      "range": {
+        "startLine": 58,
+        "startChar": 68,
+        "endLine": 58,
+        "endChar": 77
+      },
+      "revId": "b846f65e4a2334fb01eb753633249a5a53551394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33c2a15b_c50b8dbe",
         "filename": "appengine/chromium_build/tests/mail_test.files/test_html_format_status/expected_status.html",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b846f65e4a2334fb01eb753633249a5a53551394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f50b66b_75957090",
+        "filename": "appengine/chromium_build/tests/mail_test.files/test_html_format_status/expected_status.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-18T04:26:17Z",
+      "side": 1,
+      "message": "That\u0027s just because the previous code was constructing the URL in-place (and urlencoding the builder name), and now we\u0027re just rendering the URL as passed in via the build_url variable, which we expect to already look like a URL.\n\nI\u0027ve updated the test input to better reflect what the build_url var looks like nowadays.",
+      "parentUuid": "33c2a15b_c50b8dbe",
+      "range": {
+        "startLine": 12,
+        "startChar": 168,
+        "endLine": 12,
+        "endChar": 169
+      },
+      "revId": "b846f65e4a2334fb01eb753633249a5a53551394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
