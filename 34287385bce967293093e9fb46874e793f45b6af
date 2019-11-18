@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "73a1ffe4_7c7bfb8c",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-18T20:10:55Z",
+      "side": 1,
+      "message": "\u003e I suggested to use the recipe to deflake because:\n\u003e \n\u003e 1. Findit will get notified as soon as the deflake build completes. If Findit triggers a bunch of swarming tasks directly, I don\u0027t know if there\u0027s a good way for swarming to notify Findit when the tasks are done (in v1 we add callback to the pipeline, I don\u0027t know if we can do similar things in v2 since we\u0027re using push tasks.)\nThis makes sense\n\u003e 2. I assumed the change on Findit side should be easier if we just reuse our recipe.\nIt makes sense to reuse the recipe so that we can use the same builders.\n\u003e 3. I assumed the change on recipe side should not be too bad since it\u0027s basically skipping compile and run tests using passed in targets.\nI don\u0027t know for sure how to make this work still re-using the chromium recipe code. Specifically, our recipe does not directly trigger the swarming jobs, it uses the code from chromium tests. We\u0027d have to look at how the chromium recipe deals with \u0027tester\u0027 type bots as opposed to \u0027builder-tester\u0027 bots. And change our recipe to work with these circumstances. In that case, we would not use the changes to the recipe to run isolates directly, and would need different changes to the recipe.",
+      "parentUuid": "9caced30_7ee48e55",
+      "revId": "34287385bce967293093e9fb46874e793f45b6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c50a8955_e04e05c8",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
