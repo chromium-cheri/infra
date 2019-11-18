@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "e71efd4b_166533dd",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-18T23:10:05Z",
+      "side": 1,
+      "message": "Would you mind including a short explanation for how this solves the issue? (In both a code comment and in the CL description.)",
+      "revId": "10065605ec6999f304603c78f7ce713f5c353de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d502bd68_2cf12b3d",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-18T23:10:05Z",
+      "side": 1,
+      "message": "Do we need to include this on all future routes? It seems easy to forget.",
+      "revId": "10065605ec6999f304603c78f7ce713f5c353de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1989c11_16fe00a6",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.test.js",
         "patchSetId": 2
