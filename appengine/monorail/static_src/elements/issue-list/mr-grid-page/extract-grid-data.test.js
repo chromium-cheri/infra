@@ -176,15 +176,14 @@ describe('extract headings from x and y attributes', () => {
     assert.deepEqual(data.groupedIssues, expectedIssues);
   });
 
-  // TODO(juliacordero): sort these like the current grid view (?)
-  it('extract headings from Status attribute', () => {
+  it('extract headings from Status in order of statusDefs provided', () => {
     const issues = [
       {'statusRef': {'status': 'New'}},
       {'statusRef': {'status': 'Accepted'}},
       {'statusRef': {'status': 'New'}},
     ];
-    const data = extractGridData(issues, '', 'Status');
-
+    const data = extractGridData(issues, '', 'Status', '', new Map(),
+        new Set(), [{status: 'New'}, {status: 'Accepted'}]);
     const expectedIssues = new Map();
     expectedIssues.set('All + Accepted',
         [{'statusRef': {'status': 'Accepted'}}]);
@@ -192,7 +191,7 @@ describe('extract headings from x and y attributes', () => {
       {'statusRef': {'status': 'New'}}]);
 
     assert.deepEqual(data.xHeadings, ['All']);
-    assert.deepEqual(data.yHeadings, ['Accepted', 'New']);
+    assert.deepEqual(data.yHeadings, ['New', 'Accepted']);
     assert.deepEqual(data.groupedIssues, expectedIssues);
   });
 

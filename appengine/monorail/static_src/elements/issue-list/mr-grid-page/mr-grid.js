@@ -8,6 +8,7 @@ import * as project from 'reducers/project.js';
 import {extractGridData, makeGridCellKey} from './extract-grid-data.js';
 import {EMPTY_FIELD_VALUE} from 'shared/issue-fields.js';
 import {issueRefToUrl} from 'shared/converters.js';
+import {setHasAny} from 'shared/helpers.js';
 import './mr-grid-tile.js';
 import qs from 'qs';
 
@@ -150,6 +151,7 @@ export class MrGrid extends connectStore(LitElement) {
       projectName: {type: String},
       _fieldDefMap: {type: Object},
       _labelPrefixSet: {type: Object},
+      _statusDefs: {type: Object},
     };
   }
 
@@ -218,22 +220,28 @@ export class MrGrid extends connectStore(LitElement) {
     this._fieldDefMap = new Map();
 
     this._labelPrefixSet = new Set();
+
+    /**
+     * Note: no default assigned here: it can be undefined in stateChanged.
+     * @type {Array<StatusDef>}
+     */
+    this._statusDefs;
   }
 
   /** @override */
   stateChanged(state) {
     this._fieldDefMap = project.fieldDefMap(state);
     this._labelPrefixSet = project.labelPrefixSet(state);
+    this._statusDefs = project.config(project.project(state)).statusDefs;
   }
 
   /** @override */
   update(changedProperties) {
-    if (changedProperties.has('xField') || changedProperties.has('yField') ||
-        changedProperties.has('issues') ||
-        changedProperties.has('_fieldDefMap') ||
-        changedProperties.has('_labelPrefixSet')) {
-      const gridData = extractGridData(this.issues, this.xField, this.yField,
-          this.projectName, this._fieldDefMap, this._labelPrefixSet);
+    if (setHasAny(changedProperties, 'xField', 'yField', 'issues',
+        '_fieldDefMap', '_labelPrefixSet', '_statusDefs')) {
+      const gridData = extractGridData(
+          this.issues, this.xField, this.yField, this.projectName,
+          this._fieldDefMap, this._labelPrefixSet, this._statusDefs);
       this._xHeadings = gridData.xHeadings;
       this._yHeadings = gridData.yHeadings;
       this._groupedIssues = gridData.groupedIssues;
