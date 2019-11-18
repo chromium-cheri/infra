@@ -5,7 +5,6 @@
 package stableversion
 
 import (
-	"fmt"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -263,22 +262,22 @@ func TestWriteSVToString(t *testing.T) {
 	"cros": [
 		{
 			"key": {
-				"modelId": {
-					"value": "m1"
-				},
 				"buildTarget": {
 					"name": "b1"
+				},
+				"modelId": {
+					"value": "m1"
 				}
 			},
 			"version": "R1-1.1.1"
 		},
 		{
 			"key": {
-				"modelId": {
-					"value": "m2"
-				},
 				"buildTarget": {
 					"name": "b2"
+				},
+				"modelId": {
+					"value": "m2"
 				}
 			},
 			"version": "R2-2.2.2"
@@ -287,22 +286,22 @@ func TestWriteSVToString(t *testing.T) {
 	"faft": [
 		{
 			"key": {
-				"modelId": {
-					"value": "m1"
-				},
 				"buildTarget": {
 					"name": "b1"
+				},
+				"modelId": {
+					"value": "m1"
 				}
 			},
 			"version": "a-firmware/R1-1.1.1"
 		},
 		{
 			"key": {
-				"modelId": {
-					"value": "m2"
-				},
 				"buildTarget": {
 					"name": "b1"
+				},
+				"modelId": {
+					"value": "m2"
 				}
 			},
 			"version": "a-firmware/R2-2.2.2"
@@ -311,22 +310,22 @@ func TestWriteSVToString(t *testing.T) {
 	"firmware": [
 		{
 			"key": {
-				"modelId": {
-					"value": "m1"
-				},
 				"buildTarget": {
 					"name": "a1"
+				},
+				"modelId": {
+					"value": "m1"
 				}
 			},
 			"version": "a-firmware/R1-1.1.1"
 		},
 		{
 			"key": {
-				"modelId": {
-					"value": "m2"
-				},
 				"buildTarget": {
 					"name": "b1"
+				},
+				"modelId": {
+					"value": "m2"
 				}
 			},
 			"version": "b-firmware/R1-1.1.1"
@@ -334,9 +333,6 @@ func TestWriteSVToString(t *testing.T) {
 	]
 }`
 		s, err := WriteSVToString(all)
-		fmt.Println(s)
-		fmt.Println("~~~~~~~")
-		fmt.Println(source)
 		So(err, ShouldBeNil)
 		So(s, ShouldEqual, source)
 	})
