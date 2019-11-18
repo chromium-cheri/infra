@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf959bb2_588814a6",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-18T18:29:40Z",
+      "side": 1,
+      "message": "If these are the only four callers to UsersOwnersOfHotlists(), then consider deleting that method from features_bizobj.py.",
+      "revId": "8a3110fc6ee36995ea3a084f933e98a4950ce83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
