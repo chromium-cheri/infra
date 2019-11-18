@@ -122,6 +122,15 @@ var (
 		field.Int("priority"),
 	)
 
+	gaugeLabelState = metric.NewInt(
+		"qscheduler/state/label",
+		"The number of running or idle bots with a given (non-provisionable) label.",
+		nil,
+		field.String("scheduler_id"),
+		field.String("label"),
+		field.Bool("running"),
+	)
+
 	gaugeProtoSize = metric.NewInt(
 		"qscheduler/store/proto_size",
 		"Size of a loaded store proto.",
@@ -151,6 +160,8 @@ var (
 		field.String("scheduler_id"),
 		field.Bool("success"),
 	)
+
+	utilizationCounter = newUtilizationCounter()
 )
 
 // Buffer implements scheduler.EventSink.
@@ -279,10 +290,19 @@ func RecordStateGaugeMetrics(ctx context.Context, s *scheduler.Scheduler, schedu
 		gaugeBotState.Set(ctx, val, schedulerID, "running", priority)
 	}
 
+	// Note: If an account is erased, its account balance metric will not be
+	// zeroed out until quotascheduler service is restarted. This is a known
+	// limitation of gauge metrics, but minor because accounts are seldom deleted.
 	for aid, balance := range s.GetBalances() {
 		for priority, value := range balance {
 			gaugeAccountBalance.Set(ctx, int64(value), schedulerID, string(aid), priority)
 		}
+	}
+
+	labelUtilizations := utilizationCounter.Compute(schedulerID, s)
+	for label, util := range labelUtilizations {
+		gaugeLabelState.Set(ctx, util.Idle, schedulerID, label, false)
+		gaugeLabelState.Set(ctx, util.Running, schedulerID, label, true)
 	}
 }
 
