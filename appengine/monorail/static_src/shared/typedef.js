@@ -181,6 +181,12 @@
  * @property {PhaseRef} [phaseRef]
  */
 
+/**
+  * @typedef {Object} StatusDef
+  * @property {string} docstring
+  * @property {boolean} meansOpen
+  * @property {string} status
+  */
 
 // TODO(zhangtiff): Define properties for the typedefs below.
 /**
