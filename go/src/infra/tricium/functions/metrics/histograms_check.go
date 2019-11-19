@@ -148,6 +148,9 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 	var histogramStart int
 	// If any line in the histogram showed up as an added or removed line in the diff.
 	var histogramChanged bool
+	// If specifically the histogram name was added or removed in the diff.
+	// We use this to determine whether the histogram was added or removed.
+	var histogramNameChanged bool
 	changedHistograms := make(stringset.Set)
 	namespaces := make(stringset.Set)
 	namespaceLineNums := make(map[string]int)
@@ -178,10 +181,12 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 				namespaceLineNums[namespace] = meta.HistogramLineNum
 			}
 			if histogramChanged {
-				changedHistograms.Add(hist.Name)
 				// Only check new (added) hists are correct.
 				if mode == ADDED {
 					comments = append(comments, checkHistogram(path, hist, meta, singletonEnums)...)
+				}
+				if histogramNameChanged {
+					changedHistograms.Add(hist.Name)
 				}
 			}
 			currHistogram = nil
@@ -196,6 +201,9 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 		}
 		if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
 			histogramChanged = true
+			if lineNum == histogramStart {
+				histogramNameChanged = true
+			}
 			changedIndex++
 		}
 		lineNum++
