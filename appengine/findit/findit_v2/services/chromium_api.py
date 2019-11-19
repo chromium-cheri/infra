@@ -7,6 +7,7 @@ from collections import defaultdict
 import json
 import logging
 
+from google.appengine.ext import ndb
 from google.protobuf.field_mask_pb2 import FieldMask
 
 from findit_v2.services.failure_type import StepTypeEnum
@@ -16,7 +17,9 @@ from common.findit_http_client import FinditHttpClient
 from common.rotations import current_sheriffs
 from common.waterfall import buildbucket_client
 from infra_api_clients import logdog_util
+from model.isolated_target import IsolatedTarget
 from services import git
+from services import step_util
 from services.compile_failure import extract_compile_signal
 from services.compile_failure import compile_failure_analysis
 from services.test_failure import extract_test_signal
@@ -159,6 +162,30 @@ class ChromiumProjectAPI(ProjectAPI):
     }
 
     return properties
+
+  def GetTestDeflakeBuildInputProperties(self, tests, analyzed_build_id):
+    isolate_hashes = set()
+    for test in tests:
+      for step_name in test:
+        isolate_target_name = step_util.GetIsolateTargetName(
+            analyzed_build_id, step_name)
+        if isolate_target_name is None:
+          continue
+
+        target = ndb.Key(
+            IsolatedTarget,
+            '%d/%s' % (analyzed_build_id, isolate_target_name)).get()
+        isolate_hashes.add(target.GetIsolatedHash())
+
+    return {
+        'isolate_objects': [{
+            'server': 'https://chrome-isolated.appspot.com',
+            'hash': h,
+        } for h in isolate_hashes],
+        'test_repeat_count':
+            30,
+    }
+
 
   def GetTestFailureInfo(self, context, build, first_failures_in_current_build):
     """Creates structured object expected by heuristic analysis code."""
