@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3af4baa_2b8b0d65",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-19T21:55:46Z",
+      "side": 1,
+      "message": "I don\u0027t think we detect a histogram suffix as removed, but I can implement that as a check.",
+      "parentUuid": "8ec95891_9115eb62",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 122
+      },
+      "revId": "d5e073d5bdfa86aef84033893018e4262609110b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b57a679_ad98d31f",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d5e073d5bdfa86aef84033893018e4262609110b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dc31deb_acbe96ae",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-19T21:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b57a679_ad98d31f",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 78
+      },
+      "revId": "d5e073d5bdfa86aef84033893018e4262609110b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
