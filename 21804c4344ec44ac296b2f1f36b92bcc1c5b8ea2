@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c09aee9_f9f86d3f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Actually it\u0027s already rejected in batch-update-duts tool.\n\nBut add validation of request here also in case someone directly calls this RPC.",
+      "parentUuid": "fd69e504_ee12901e",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dcbd6f9_46d2097a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-11-16T03:45:06Z",
       "side": 1,
       "message": "what do we do if the pool is \"\"?",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb89e554_93d2202f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "0dcbd6f9_46d2097a",
       "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "73fe89b1_8183a463",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e12e38b7_af79e8dd",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d730b7d_e2957bd2",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2019-11-16T03:45:06Z",
       "side": 1,
       "message": "please log and keep going if there\u0027s an empty hostname.",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee2dc48_e7709b7b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "what object will contain empty hostname?",
+      "parentUuid": "7d730b7d_e2957bd2",
       "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff889f6b_d990d845",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db40d7d_5e2ef9bf",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "cddb3107_edb84129",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c40eaef_e7b6c9da",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5549627d_47961d49",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 2
@@ -136,6 +244,24 @@
       "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4379f3f6_480bbcd6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5549627d_47961d49",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "8cf63944_773eec0a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d10984d1_6f456943",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65e5d5db_5026a074",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
         "patchSetId": 2
@@ -170,6 +314,24 @@
       "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d8083a2_09e7857d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e5d5db_5026a074",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "d5c70ff2_fb2e718e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0748337_d495f67e",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f1262e9_2586c982",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
         "patchSetId": 2
@@ -207,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "ac9a3455_08fe747d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f1262e9_2586c982",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33472fd4_5e88face",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
         "patchSetId": 2
@@ -218,6 +416,24 @@
       "writtenOn": "2019-11-16T03:45:06Z",
       "side": 1,
       "message": "please rename this function appendHostnames or appendHostnamesFromFile or something similar since it invalidates its first parameter like append does.",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7132748d_3bfe0eba",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-19T01:33:15Z",
+      "side": 1,
+      "message": "combineHostnames.",
+      "parentUuid": "33472fd4_5e88face",
       "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
