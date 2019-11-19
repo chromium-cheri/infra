@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94964787_1dd50a0f",
+        "filename": "go/src/infra/appengine/lab-inventory/api/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-11-19T14:40:37Z",
+      "side": 1,
+      "message": "what happens with labstations on this api\n\nhow does this align to the underlying storage proto concept of labdevice",
+      "revId": "8c5b9e43bde2e2ea46f977feebcdd3daef7ebe1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
