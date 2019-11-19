@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b7744a3_72c6ea63",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-19T01:59:12Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think wrapping errors from the validate function is needed.",
+      "revId": "d4fbbaf5ee7a23d6d8c5123de4e7604cac9d5452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

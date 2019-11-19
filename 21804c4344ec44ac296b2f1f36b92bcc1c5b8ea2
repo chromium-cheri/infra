@@ -437,6 +437,24 @@
       "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "121edeb1_c5f18fb9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-19T01:59:12Z",
+      "side": 1,
+      "message": "my concern is that we reuse the storage of the first parameter. But this is a small issue. marking resolved.",
+      "parentUuid": "7132748d_3bfe0eba",
+      "revId": "21804c4344ec44ac296b2f1f36b92bcc1c5b8ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
