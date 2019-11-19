@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "840786b5_7549c12c",
+        "filename": "go/src/infra/tricium/functions/metrics/prevdata/src/rm/remove_owner_line.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-19T22:00:46Z",
+      "side": 1,
+      "message": "Hmm, it\u0027s still not clear to me why this test file has two histograms rather than just one. It seems simpler to just have one. What am I missing?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "c270aef2fe33bdba2748c778aabdb03c895250b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
