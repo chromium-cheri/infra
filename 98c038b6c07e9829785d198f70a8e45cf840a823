@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "849152a1_6ede7dbf",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "This counts per-label utilization. Tasks actually want sets of labels. Thus what is counted is different in a subtle way from what would create bottlenecks...",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ae2e79_d03cfcb2",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "typo.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8efb1285_683c9eb4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "nit: Add newline before detailed description.",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6b6d941_a313d7d5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "The reader of this code is almost certain to not know what this \"common problem\" is.\nPlease describe the problem for their benefit, or remove this comment altogether (I think it *is* worth keeping, but needs to be less oblique)",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "933de0f1_c6abcc5d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "This type does two things:\n  [1] Stores whatever is needed to count labels for a single scheduler\n  [2] maps a schedulerID to its label counts.\n\nThese are independent concerns. Mixing them here leads to complexity in Compute() below (see comments there).\nIt\u0027d be better to make this specific to a single scheduler. In fact, since this type is then tied to a scheduler and depends on calling the Scheduler methods, it should keep a reference:\n\n  type labelUtilizationCounter struct {\n     lock sync.Mutex\n     scheduler *Scheduler\n     knownLabels stringset.Set\n  }\n\n\nThe client can then keep map[string]labelUtilizationCounter and call labelUtilizationCounter.Compute() to compute the counters for each scheduler. \n\nCompute() below only really computes the counters for a single scheduler. So, while this type holds information for all schedulers, the API only ever refers to one scheduler at a time. This confirms that you really want a counter-per-scheduler.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff319f3_d990a3b8",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "nit: just \"returns\" is enough.",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69b30e5c_84743dd5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "Please factor this out into two functions. One that deals with the logic that picks out the schedulerID and one that works only for one schedulerID, returning a single labelUtilization.\n\nCurrently, I have to keep too many concepts in my head when reading the code below.",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad90b951_c73b86c3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "s/luc/c. See https://talks.golang.org/2014/names.slide#11",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549a007e_f5a082d7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "Why only waiting requests? Why not running requests?",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86dc39ed_62e48f5b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "Isn\u0027t this guaranteed to be true?\n\nIs this filtering out provisionable labels? If yes, that is very non-obvious. Please wrap in appropriately named function to bring out the intent.",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 20
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8071bd91_4e0f8f6d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "Don\u0027t use booleans for (possible) enums. Instead, add a string field with possible values \u0027running\u0027 and \u0027idle\u0027.\nThis keeps open the possibility of adding other states in the future.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23e31cb2_cc5756cc",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-19T15:52:48Z",
+      "side": 1,
+      "message": "Use string enum. See comment above.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
