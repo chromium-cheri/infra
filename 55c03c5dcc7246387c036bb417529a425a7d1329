@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8213060a_3000d023",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-19T20:14:01Z",
+      "side": 1,
+      "message": "This could be formatted more clearly as\nif ([name, summary, description, is_private, default_col_spec] \u003d\u003d \n    [None, None, None, None, None]):",
+      "range": {
+        "startLine": 1990,
+        "startChar": 2,
+        "endLine": 1991,
+        "endChar": 40
+      },
+      "revId": "55c03c5dcc7246387c036bb417529a425a7d1329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
