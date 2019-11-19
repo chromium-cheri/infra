@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c892f34a_dc9a9934",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common-execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-19T19:52:07Z",
+      "side": 1,
+      "message": "Add a TODO to get rid of this and convert everything to maps.",
+      "range": {
+        "startLine": 79,
+        "startChar": 27,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "8029ae8e6708c24f2508c57b741e4da381498d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da0e430_57033acb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-19T19:52:07Z",
+      "side": 1,
+      "message": "You forgot to add tagged responses?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "8029ae8e6708c24f2508c57b741e4da381498d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
