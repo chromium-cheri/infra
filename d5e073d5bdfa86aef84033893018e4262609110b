@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ec95891_9115eb62",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-19T21:53:19Z",
+      "side": 1,
+      "message": "As we discussed this morning, this seems like it relies a bit too much on the diff parsing algorithm doing the precisely correct thing. Instead, I\u0027d suggest computing the set of histograms present in the previous version of the file and the set of histograms present in the new version of the file, and then subtracting these two sets. That should be guaranteed to give a correct answer, rather than relying on the diff algorithm\u0027s heuristics.\n\nBy the way, this is also making me wonder: Do we detect if a histogram suffix is removed?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 122
+      },
+      "revId": "d5e073d5bdfa86aef84033893018e4262609110b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b57a679_ad98d31f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-19T21:53:19Z",
+      "side": 1,
+      "message": "This check is being repeated. If we keep this implementation, let\u0027s store this to a local variable, both for brevity and for clarity",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 78
+      },
+      "revId": "d5e073d5bdfa86aef84033893018e4262609110b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
