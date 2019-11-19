@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5de65d1d_691f7dc9",
+        "filename": "appengine/findit/findit_v2/handlers/test/async_action_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-19T01:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f5f795_26dd7455",
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3239ffd0_c7785ba2",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a9fd651a_a58ac82e",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-19T01:32:06Z",
+      "side": 1,
+      "message": "It should, requesting a review has REVERT action type, only with revert_committed set to False.",
+      "parentUuid": "3239ffd0_c7785ba2",
+      "range": {
+        "startLine": 1551,
+        "startChar": 27,
+        "endLine": 1551,
+        "endChar": 78
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d2c4a0c_a2b9d4a7",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2019-11-15T00:42:42Z",
       "side": 1,
       "message": "How about adding a function with similar logic as the decorator before? Just pass in culprit and action_types to the function?",
+      "range": {
+        "startLine": 1550,
+        "startChar": 0,
+        "endLine": 1552,
+        "endChar": 28
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c8b1e8b_44ae2a47",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-19T01:32:06Z",
+      "side": 1,
+      "message": "Imo this would make it harder to read and only removes a minimal amount of duplication (not exactly duplication as there are different conditions).",
+      "parentUuid": "8d2c4a0c_a2b9d4a7",
       "range": {
         "startLine": 1550,
         "startChar": 0,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "d1c737cb_9b8bf432",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-19T01:32:06Z",
+      "side": 1,
+      "message": "+Chan mentioned that we probably should do a revert even if we previously notified as some analyses may find more convincing evidence of a culprit than others, and the ones that do not have enough evidence to create a revert could complete earlier.\n\nSo, we can revert on top of a notification, but not notify on top of a revert. That\u0027s what these conditions are meant to allow.",
+      "parentUuid": "ead2fc71_aea4e9c4",
+      "range": {
+        "startLine": 1581,
+        "startChar": 22,
+        "endLine": 1581,
+        "endChar": 79
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52dc4d12_50e9b6f0",
         "filename": "appengine/findit/services/gerrit.py",
         "patchSetId": 4
@@ -99,6 +189,30 @@
       "writtenOn": "2019-11-15T17:30:03Z",
       "side": 1,
       "message": "did you test this? i don\u0027t know how this looks like, or whether this format is lossy.\nurlsafe would be definitely safe",
+      "range": {
+        "startLine": 66,
+        "startChar": 65,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea23bfc7_09368a49",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-19T01:32:06Z",
+      "side": 1,
+      "message": "This is meant to be human-readable and urlsafe is not.\naccording to the documentation ndb.Key.id() should return the string part of the last pair of kind/id. According to this http://shortn/_5dSJmZv6lC the string part is more readable.\ne.g. chromium.googlesource.com/chromium/src/refs/heads/master/735232390e9de8fe155af38823db1d4ac6cabed6\n\nI prefer to provide this string as-is because it allows two things: copy the sha into crrev.com/\u003csha\u003e to go to the culprit commit, and copy the whole string into a cloud ds GQL query like ``select * where __key__ has ancestor Key(Culprit, \u0027chromium.googlesource.com/chromium/src/refs/heads/master/735232390e9de8fe155af38823db1d4ac6cabed6\u0027)``",
+      "parentUuid": "52dc4d12_50e9b6f0",
       "range": {
         "startLine": 66,
         "startChar": 65,

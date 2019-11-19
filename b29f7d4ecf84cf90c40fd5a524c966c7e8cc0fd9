@@ -714,6 +714,24 @@
     },
     {
       "key": {
+        "uuid": "c30f36b4_b9431993",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-19T01:32:06Z",
+      "side": 1,
+      "message": "SGTM, Done. PTAL",
+      "parentUuid": "093d433c_bf0fa0ea",
+      "revId": "b29f7d4ecf84cf90c40fd5a524c966c7e8cc0fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fed0f814_348a574d",
         "filename": "appengine/findit/findit_v2/services/project_api.py",
         "patchSetId": 2
