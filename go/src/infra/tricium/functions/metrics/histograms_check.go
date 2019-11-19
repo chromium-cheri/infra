@@ -148,6 +148,8 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 	var histogramStart int
 	// If any line in the histogram showed up as an added or removed line in the diff.
 	var histogramChanged bool
+	// If the entire histogram was added or removed in the diff.
+	var fullHistogramChanged bool
 	changedHistograms := make(stringset.Set)
 	namespaces := make(stringset.Set)
 	namespaceLineNums := make(map[string]int)
@@ -163,12 +165,16 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			currHistogram = append(currHistogram, newBytes...)
 		}
 		line := strings.TrimSpace(scanner.Text())
+		fullHistogramChanged = fullHistogramChanged && changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex]
+		if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
+			histogramChanged = true
+			changedIndex++
+		}
 		if histogramStartPattern.MatchString(line) {
 			// Initialize currHistogram and metadata when a new histogram is encountered.
 			histogramStart = lineNum
 			meta = newMetadata(histogramStart)
 			currHistogram = newBytes
-			histogramChanged = false
 		} else if strings.HasPrefix(line, histogramEndTag) {
 			// Analyze entire histogram after histogram end tag is encountered.
 			hist := bytesToHistogram(currHistogram, meta)
@@ -178,13 +184,17 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 				namespaceLineNums[namespace] = meta.HistogramLineNum
 			}
 			if histogramChanged {
-				changedHistograms.Add(hist.Name)
 				// Only check new (added) hists are correct.
 				if mode == ADDED {
 					comments = append(comments, checkHistogram(path, hist, meta, singletonEnums)...)
 				}
+				if fullHistogramChanged {
+					changedHistograms.Add(hist.Name)
+				}
 			}
 			currHistogram = nil
+			histogramChanged = false
+			fullHistogramChanged = true
 		} else if strings.HasPrefix(line, ownerStartTag) {
 			if meta.OwnerLineNum == histogramStart {
 				meta.OwnerLineNum = lineNum
@@ -193,10 +203,6 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			meta.ObsoleteLineNum = lineNum
 		} else if neverExpiryCommentPattern.MatchString(line) {
 			meta.HasNeverExpiryComment = true
-		}
-		if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
-			histogramChanged = true
-			changedIndex++
 		}
 		lineNum++
 	}
