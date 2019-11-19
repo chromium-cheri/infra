@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a578ae2b_67d9c2a1",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-19T02:30:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem guaranteed to be accurate. For example,\n\n\u003chistogram name\u003d\"Something.Short\" units\u003d\"ms\" expires_after\u003d\"M87\"\u003e\n\ncould change to \n\n\u003chistogram name\u003d\"Something.Short\" units\u003d\"macroseconds\" expires_after\u003d\"M404\"\u003e\n\nThe histogram name in this example didn\u0027t change, while other attributes did. I think the code still works, but (1) the variable names are a bit misleading, and (2) I don\u0027t think we have a test case covering quite this example. Let\u0027s fix both of those.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 31
+      },
+      "revId": "a2a2ad1c3fe40d31a7f9e5c4bb59000a6bc0e667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70c80e9e_324df7ff",
+        "filename": "go/src/infra/tricium/functions/metrics/prevdata/src/rm/remove_owner_line.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-19T02:30:26Z",
+      "side": 1,
+      "message": "nit: Is this histogram needed? If not, let\u0027s remove it to have a simpler test case.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "a2a2ad1c3fe40d31a7f9e5c4bb59000a6bc0e667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
