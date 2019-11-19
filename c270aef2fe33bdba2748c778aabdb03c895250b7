@@ -22,6 +22,30 @@
       "revId": "c270aef2fe33bdba2748c778aabdb03c895250b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e38f1a8_2274a027",
+        "filename": "go/src/infra/tricium/functions/metrics/prevdata/src/rm/remove_owner_line.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-19T23:02:47Z",
+      "side": 1,
+      "message": "Oops sorry I thought I removed this. I think I uploaded two versions of the patch that weren\u0027t synced up.",
+      "parentUuid": "840786b5_7549c12c",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "c270aef2fe33bdba2748c778aabdb03c895250b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
