@@ -13,14 +13,17 @@ from common.waterfall import buildbucket_client
 from findit_v2.model.gitiles_commit import Culprit
 from findit_v2.services.chromium_api import ChromiumProjectAPI
 from findit_v2.services.failure_type import StepTypeEnum
+from gae_libs.testcase import TestCase
 from infra_api_clients import logdog_util
 from infra_api_clients.codereview import gerrit
 from services import git
+from model.isolated_target import IsolatedTarget
+from services import step_util
 from services.compile_failure import compile_failure_analysis
 from services.test_failure import test_failure_analysis
 
 
-class ChromiumProjectAPITest(unittest.TestCase):
+class ChromiumProjectAPITest(TestCase):
 
   def testCompileStep(self):
     step = Step()
@@ -530,6 +533,42 @@ class ChromiumProjectAPITest(unittest.TestCase):
     self.assertEqual(props['tests'], {
         'complexitor_tests': ['TestTrueNatureOf42', 'ValidateFTLCommunication']
     })
+
+  @mock.patch.object(step_util, 'GetIsolateTargetName')
+  def testGetTestDeflakeBuildInputProperties(self,
+                                             mock_get_isolate_target_name):
+    mock_get_isolate_target_name.return_value = 'browser_tests'
+
+    target = IsolatedTarget.Create(
+        800000009999, 'chromium', 'ci', 'chromium.linux', 'Linux Builder',
+        'chromium.googlesource.com', 'chromium/src', 'refs/heads/master', '',
+        'browser_tests', 'hashhash', 12345, '12345')
+    target.put()
+
+    props = ChromiumProjectAPI().GetTestDeflakeBuildInputProperties({
+        'complexitor_tests': {
+            'tests': [
+                {
+                    'name': 'TestTrueNatureOf42',
+                    'properties': {
+                        'ignored': 'at the moment'
+                    }
+                },
+                {
+                    'name': 'ValidateFTLCommunication',
+                    'properties': {
+                        'ignored': 'also'
+                    }
+                },
+            ],
+            'properties': {
+                'this is': 'ignored',
+            },
+        },
+    }, 800000009999)
+
+    for obj in props['isolate_objects']:
+      self.assertEqual(obj['hash'], 'hashhash')
 
   @mock.patch.object(buildbucket_client, 'GetV2Build')
   def testGetRerunDimensions(self, mock_bb):
