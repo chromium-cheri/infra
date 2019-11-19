@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "58602d20_6e34e0b5",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-19T18:21:32Z",
+      "side": 1,
+      "message": "i did not understand your repsonse\n\nmy point is, we might get a non-None previous_action with action_type different from REVERT. Then we proceed to L1563 where we overwrite the entity without even logging an error.\n\nThis means we make to actions for the same CL, and also silently overwrites data in our datastore\n\nsee also my comment below",
+      "parentUuid": "a9fd651a_a58ac82e",
+      "range": {
+        "startLine": 1551,
+        "startChar": 27,
+        "endLine": 1551,
+        "endChar": 78
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d2c4a0c_a2b9d4a7",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 4
@@ -190,6 +214,30 @@
       "side": 1,
       "message": "+Chan mentioned that we probably should do a revert even if we previously notified as some analyses may find more convincing evidence of a culprit than others, and the ones that do not have enough evidence to create a revert could complete earlier.\n\nSo, we can revert on top of a notification, but not notify on top of a revert. That\u0027s what these conditions are meant to allow.",
       "parentUuid": "ead2fc71_aea4e9c4",
+      "range": {
+        "startLine": 1581,
+        "startChar": 22,
+        "endLine": 1581,
+        "endChar": 79
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0af344b_681ab528",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-19T18:21:32Z",
+      "side": 1,
+      "message": "this is different from the design we\u0027ve agreed on. From the design doc:\n\n  This helps guarantee that we will only take one action for each culprit at most\n\nDid we change that decision? If so, please update the doc accordingly. Also, please communicate that clearly, e.g. in CL description, with reasoning, otherwise it like we not following our own spec.\n\n----\n\nit is still a concern that we loose data in L1593: we might be overwriting previous entity. At the very least, we should log if this is the case. Otherwise, if we need to debug something, it will be hard to understand what happened",
+      "parentUuid": "d1c737cb_9b8bf432",
       "range": {
         "startLine": 1581,
         "startChar": 22,
