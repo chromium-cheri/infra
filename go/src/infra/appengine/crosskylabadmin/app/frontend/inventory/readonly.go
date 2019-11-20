@@ -285,7 +285,7 @@ func getStableVersionImpl(ctx context.Context, buildTarget string, model string)
 	}
 	out.FaftVersion, err = dssv.GetFaftStableVersion(ctx, buildTarget, model)
 	if err != nil {
-		merr = append(merr, err)
+		logging.Infof("faft stable version does not exist: %v", err)
 	}
 	out.FirmwareVersion, err = dssv.GetFirmwareStableVersion(ctx, buildTarget, model)
 	if err != nil {
