@@ -2408,6 +2408,24 @@ class WorkEnv(object):
       self.services.features.UpdateHotlistItemsFields(
           self.mc.cnxn, hotlist_id, new_notes=new_notes)
 
+  def ListHotlistPermissions(self, hotlist_id):
+    # type: (int) -> List(str)
+    """Return the list of permissions the current user has for the given
+       hotlist."""
+    # Only fetches permissions of the current user, so a user can only look up
+    # permissions for themselves, which we always allow.
+    hotlist = self.GetHotlist(hotlist_id)
+    if permissions.CanAdministerHotlist(
+        self.mc.auth.effective_ids, self.mc.perms, hotlist):
+      return permissions.HOTLIST_OWNER_PERMISSIONS
+    if permissions.CanEditHotlist(
+        self.mc.auth.effective_ids, self.mc.perms, hotlist):
+      return permissions.HOTLIST_EDITOR_PERMISSIONS
+    if permissions.CanViewHotlist(
+        self.mc.auth.effective_ids, self.mc.perms, hotlist):
+      return permissions.STANDARD_HOTLIST_PERMISSIONS
+    return []
+
   # FUTURE: UpdateHotlist()
   # FUTURE: DeleteHotlist()
 
