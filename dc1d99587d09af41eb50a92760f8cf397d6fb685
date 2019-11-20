@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ba35d31_b7c7d832",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T18:47:49Z",
+      "side": 1,
+      "message": "To avoid a double negative, we could phrase differently, e.g.\n\nIf false, this comment may be filtered out if it\u0027s\noutside of the changed lines; this is the default.\nIf set to true, this comment will be posted even if\nit is outside of the changed lines.\n\nWDYT? Hope that\u0027s not too verbose.",
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2f5e89_63ee9fc8",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T18:47:49Z",
+      "side": 1,
+      "message": "Note: In most cases one would avoid using negatives in names, but in this case we want the default to be \"filter\" if not specified, so this is what what we want.\n\nTo make the name positive instead of negative, we could perhaps call it something like always_retain? But no_filter also seems good to me.",
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c468ebe5_853347e4",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T18:47:49Z",
+      "side": 1,
+      "message": "Instead of adding this logic here, I would add it in rpc_worker_done.go; regardless of whether we want to filter, if it\u0027s in the changed lines it\u0027s in the changed lines. A comment that\u0027s outside of the changed lines and has NoFilter set is techncially still outside of the changed lines.\n\nIn rpc_worker_done.go there is\n\n\tselections[i].Included \u003d isChanged \u0026\u0026 !isSuppressed\n\nwhich can be changed to\n\n\tselections[i].Included \u003d (comment.NoFilter || isChanged) \u0026\u0026 !isSuppressed\n\nThe isSuppressed there will be set to true if someone has marked the comment as not useful in a previous patchset.",
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
