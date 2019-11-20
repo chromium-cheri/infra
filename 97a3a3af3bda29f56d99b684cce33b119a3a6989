@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "264378fd_609b3a41",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-20T19:18:41Z",
+      "side": 1,
+      "message": "please just add logging here like \"Getting stable_version for buildtarget: **, model: **\", so that if it fails again, we don\u0027t need second push for logging.",
+      "revId": "97a3a3af3bda29f56d99b684cce33b119a3a6989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
