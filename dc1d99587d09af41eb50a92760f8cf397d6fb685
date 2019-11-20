@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "deca2541_de86ba83",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T22:51:51Z",
+      "side": 1,
+      "message": "Your suggestion is similar to the Tricorder comment:\n\n  // When true, show on both changed and unchanged lines.\n  // When false, only show on changed lines.",
+      "parentUuid": "7ba35d31_b7c7d832",
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc2f5e89_63ee9fc8",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -33,6 +51,29 @@
       "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760f0149_b61ff3f1",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T22:51:51Z",
+      "side": 1,
+      "message": "The corresponding Tricorder field name (from finding.proto) is\n\n  optional bool show_on_unchanged_lines \u003d 3 [default \u003d false];\n\nThat\u0027s proto2 syntax. In proto3 syntax, I think the equivalent would be\n\n  bool show_on_unchanged_lines \u003d 11;\n\nI think it makes sense to match the Tricorder field name absent any reason not to.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 24
+      },
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
