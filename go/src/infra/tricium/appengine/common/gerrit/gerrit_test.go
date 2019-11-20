@@ -327,6 +327,18 @@ func TestCommentIsInChangedLines(t *testing.T) {
 			comment := &track.Comment{Comment: []byte(json)}
 			So(CommentIsInChangedLines(ctx, comment, lines), ShouldBeTrue)
 		})
+
+		Convey("Comments with NoFilter=true are included", func() {
+			json, err := (&jsonpb.Marshaler{}).MarshalToString(&tricium.Data_Comment{
+				Path:      "dir/file.txt",
+				StartLine: 3,
+				NoFilter:  true,
+			})
+			So(err, ShouldBeNil)
+			lines := map[string][]int{"dir/file.txt": {2, 5, 10}}
+			comment := &track.Comment{Comment: []byte(json)}
+			So(CommentIsInChangedLines(ctx, comment, lines), ShouldBeTrue)
+		})
 	})
 }
 

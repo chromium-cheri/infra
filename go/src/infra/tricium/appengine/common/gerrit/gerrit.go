@@ -437,6 +437,10 @@ func CommentIsInChangedLines(c context.Context, trackComment *track.Comment, cha
 		return true // File-level comment, should be kept.
 	}
 
+	if data.NoFilter {
+		return true // Comment with "NoFilter" field should always be kept.
+	}
+
 	// If the file has changed lines tracked, pass over comments that aren't in the diff.
 	if lines, ok := changedLines[data.Path]; ok {
 		start, end := int(data.StartLine), int(data.EndLine)
