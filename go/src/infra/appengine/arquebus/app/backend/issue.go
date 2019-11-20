@@ -26,6 +26,7 @@ import (
 	"github.com/golang/protobuf/ptypes/wrappers"
 
 	"go.chromium.org/gae/service/info"
+	"go.chromium.org/gae/service/memcache"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 
@@ -99,10 +100,9 @@ func searchIssues(c context.Context, mc monorail.IssuesClient, assigner *model.A
 		CannedQuery:  uint32(monorail.SearchScope_OPEN),
 		ProjectNames: assigner.IssueQuery.ProjectNames,
 
-		// This assumes that the search query includes a filter to exclude
-		// the previously updated issues.
-		// TODO(crbug/965385) - provide a solution to write search queries
-		// easier and safer.
+		// TODO(crbug/965385) - paginate through the search results, until
+		// the total number of issues to be updated reaches the maximum number
+		// of issues to be updated in one Task.
 		Pagination: &monorail.Pagination{
 			Start:    0,
 			MaxItems: 20,
@@ -122,6 +122,34 @@ func searchIssues(c context.Context, mc monorail.IssuesClient, assigner *model.A
 // temporarily. Therefore, updateIssues tries to update as many issues as
 // possible.
 func updateIssues(c context.Context, mc monorail.IssuesClient, assigner *model.Assigner, task *model.Task, issues []*monorail.Issue, assignee *monorail.UserRef, ccs []*monorail.UserRef) (nUpdated, nFailed int32) {
+	mh := config.Get(c).MonorailHostname
+
+	isThrottled := func(issue *monorail.Issue) bool {
+		key := fmt.Sprintf("%s/%s/%d", mh, issue.ProjectName, issue.LocalId)
+		item, err := memcache.GetKey(c, key)
+
+		if err == nil {
+			writeTaskLogWithLink(c, task, issue, "issue update throttled - %s", item.Expiration())
+			return true
+		}
+		if err == memcache.ErrCacheMiss {
+			item.SetExpiration(assigner.IssueUpdateThrottleDuration)
+			writeTaskLogWithLink(
+				c, task, issue, "Throttling issue updates with expiration %s",
+				item.Expiration(),
+			)
+			if err = memcache.Set(c, item); err != nil {
+				writeTaskLogWithLink(c, task, issue, "failed to throttle issue updates: %s", err.Error())
+			}
+			return false
+		}
+		// memcache.GetKey() failed.
+		writeTaskLogWithLink(
+			c, task, issue, "failed to look up a throttle duration: %s", err.Error(),
+		)
+		return false
+	}
+
 	update := func(issue *monorail.Issue) {
 		delta, err := createIssueDelta(c, mc, task, issue, assignee, ccs)
 		switch {
@@ -165,6 +193,9 @@ func updateIssues(c context.Context, mc monorail.IssuesClient, assigner *model.A
 		for _, issue := range issues {
 			// In-Scope variable for goroutine closure.
 			issue := issue
+			if isThrottled(issue) {
+				continue
+			}
 			tasks <- func() error {
 				update(issue)
 				return nil

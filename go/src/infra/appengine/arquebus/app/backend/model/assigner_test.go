@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/golang/protobuf/ptypes"
 	. "github.com/smartystreets/goconvey/convey"
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/clock"
@@ -78,6 +79,27 @@ func TestUpdateAssigners(t *testing.T) {
 			assigners = updateAndGetAllAssigners(c, rev3, cfg)
 			So(assigners[0].ID, ShouldEqual, id)
 		})
+
+		Convey("Sets issue_update_throttle_duration", func() {
+			cfg := createConfig("test-a")
+			cfg.IssueUpdateThrottleDuration = nil
+			defD := defaultIssueUpdateThrottleDuration
+
+			Convey("With the default duration, if missing", func() {
+				assigners := updateAndGetAllAssigners(c, rev1, cfg)
+				So(len(assigners), ShouldEqual, 1)
+				So(assigners[0].ID, ShouldEqual, "test-a")
+				So(assigners[0].IssueUpdateThrottleDuration, ShouldEqual, defD)
+			})
+			Convey("With the custom duration, if the config has", func() {
+				cfg.IssueUpdateThrottleDuration = ptypes.DurationProto(2 * defD)
+				assigners := updateAndGetAllAssigners(c, rev1, cfg)
+				So(len(assigners), ShouldEqual, 1)
+				So(assigners[0].ID, ShouldEqual, "test-a")
+				So(assigners[0].IssueUpdateThrottleDuration, ShouldEqual, 2*defD)
+			})
+		})
+
 	})
 }
 
