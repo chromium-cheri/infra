@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eca93d5_84dde0c6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:22:42Z",
+      "side": 1,
+      "message": "Nit: add period.",
+      "range": {
+        "startLine": 129,
+        "startChar": 41,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "fdb8af9597c72cd44d1fed721bc7c38472160f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ad93ac_5711b342",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:22:42Z",
+      "side": 1,
+      "message": "Nit: add period.",
+      "range": {
+        "startLine": 135,
+        "startChar": 42,
+        "endLine": 135,
+        "endChar": 43
+      },
+      "revId": "fdb8af9597c72cd44d1fed721bc7c38472160f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4b265d_e44c0d36",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:22:42Z",
+      "side": 1,
+      "message": "Here newHistograms and oldHistograms are (1) histograms present in the new revision and (2) histograms present in the parent revision, right?",
+      "revId": "fdb8af9597c72cd44d1fed721bc7c38472160f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f23d56f_cd7f4064",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:22:42Z",
+      "side": 1,
+      "message": "It might be worth adding a function-level comment for analyzeChangedLines that clarifies what is returned, since it\u0027s a pretty complicated function: comments, all histograms present (?) and all namespaces present (?) and namespace numbers - right?",
+      "revId": "fdb8af9597c72cd44d1fed721bc7c38472160f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
