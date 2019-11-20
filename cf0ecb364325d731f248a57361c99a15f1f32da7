@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "03de49ca_9dc67914",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T19:08:53Z",
+      "side": 1,
+      "message": "I\u0027d argue that:\na) this error forgiveness and logging belongs in produceStableVersion (or getStableVersion; unclear to me what all the layers here are for).\nb) It would then be up to that method to return an initialized empty map in case of error.\nc) It would be up to that method to examine the error and only forgive certain types of error (for instance, RPC failures, but not parsing failures).",
+      "revId": "cf0ecb364325d731f248a57361c99a15f1f32da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "047193ba_c74c052b",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 1
