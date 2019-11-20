@@ -79,6 +79,9 @@ func (w *WeekendSkip) Modify(sc *rotang.ShiftConfig, shifts []rotang.ShiftEntry)
 			}
 		}
 	}
+	for i := 0; i < len(shifts); i++ {
+		shifts[i].StartTime, shifts[i].EndTime = handleDST(sc, shifts[i].StartTime, shifts[i].EndTime)
+	}
 	return shifts, nil
 }
 

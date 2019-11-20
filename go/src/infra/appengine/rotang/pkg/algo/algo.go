@@ -6,6 +6,7 @@
 package algo
 
 import (
+	"fmt"
 	"math/rand"
 	"time"
 
@@ -101,30 +102,142 @@ func (a *Generators) ListModifiers() []string {
 
 const fullDay = 24 * time.Hour
 
-// fixPDTPST handles PST/PDT changes.
-// This due to the StartTime read in from the configuration is set to
-// PDT.
-func fixPDTPST(in time.Time) time.Time {
-	z, _ := in.In(mtvTime).Zone()
-	if z != "PDT" {
-		return in.Add(1 * time.Hour)
-	}
-	return in
-}
-
-// ShiftStartEnd calculates the start and end time of a shift.
+// ShiftStartEnd provides Start and End times for shifts.
+// RotaNG shift times consider MTV time DST.
 func ShiftStartEnd(start time.Time, shiftNumber, shiftIdx int, sc *rotang.ShiftConfig) (time.Time, time.Time) {
-	hour, minute, _ := sc.StartTime.Clock()
-	year, month, day := start.Date()
-	shiftStart := time.Date(year, month, day, hour, minute, 0, 0, time.UTC).Add(time.Duration(shiftNumber) *
-		time.Duration(sc.Length+sc.Skip) * fullDay)
-	shiftStart = fixPDTPST(shiftStart)
+	sh, sm, _ := sc.StartTime.In(time.UTC).Clock()
+	shiftStart := time.Date(start.Year(), start.Month(), start.Day(), sh, sm, 0, 0, time.UTC)
+	shiftStart = shiftStart.Add(time.Duration(shiftNumber) * time.Duration(sc.Length+sc.Skip) * fullDay)
+
+	/*	zone, _ := shiftStart.In(mtvTime).Zone()
+		switch {
+		case zone == "PST":
+			shiftStart = shiftStart.Add(1 * time.Hour)
+		default:
+		}
+		for i := 0; i < shiftIdx; i++ {
+			shiftStart = shiftStart.Add(sc.Shifts[i].Duration)
+		}
+		shiftEnd := shiftStart.Add(time.Duration(sc.Length) * fullDay)
+		sz, _ := shiftStart.In(mtvTime).Zone()
+		ez, _ := shiftEnd.In(mtvTime).Zone()
+		if sz != ez {
+			switch ez {
+			case "PST":
+				shiftEnd = shiftEnd.Add(1 * time.Hour)
+			case "PDT":
+				shiftEnd = shiftEnd.Add(-1 * time.Hour)
+			default:
+			}
+		}
+	*/
 	for i := 0; i < shiftIdx; i++ {
 		shiftStart = shiftStart.Add(sc.Shifts[i].Duration)
 	}
 	shiftEnd := shiftStart.Add(time.Duration(sc.Length) * fullDay)
-	shiftEnd = shiftEnd.Add(sc.Shifts[shiftIdx].Duration - fullDay)
+	shiftStart, shiftEnd = handleDST(sc, shiftStart, shiftEnd)
+	// Account for split shift users.
+	//shiftEnd = shiftEnd.Add(sc.Shifts[shiftIdx].Duration - fullDay)
+
 	return shiftStart.In(start.Location()), shiftEnd.In(start.Location())
+}
+
+/*
+func handleDST(sc *rotang.ShiftConfig, start, end time.Time) (time.Time, time.Time) {
+	// What I want this to do.
+	// - Walk through all the options an apply fix only if all options have been tested.
+	shiftStart := sc.StartTime.In(mtvTime)
+	fixStart, fixEnd := true, true
+	sH, sM, _ := start.In(mtvTime).Clock()
+	eH, eM, _ := end.In(mtvTime).Clock()
+	shiftDuration := sc.Shifts[0].Duration
+	for shiftIdx := 0; shiftIdx < len(sc.Shifts); shiftIdx++ {
+		shiftStart = shiftStart.Add(sc.Shifts[shiftIdx].Duration)
+		cH, cM, _ := shiftStart.Clock()
+
+		if sH == cH && sM == cM {
+			fixStart = false
+			if eH == cH && eM == cM {
+				fixEnd = false
+			}
+			fmt.Println("Shifts:", sc.Shifts)
+			fmt.Println("Le time:", sc.Shifts[shiftIdx].Name, "duration:", sc.Shifts[shiftIdx].Duration)
+			shiftDuration = sc.Shifts[shiftIdx].Duration
+			break
+		}
+	}
+	if fixStart {
+		fmt.Println("borked StartTime:", start)
+		startZone, _ := start.In(mtvTime).Zone()
+		if startZone == "PST" {
+			start = start.Add(1 * time.Hour)
+		}
+	}
+	if fixEnd {
+		fmt.Println("borked EndTime:", start)
+		endZone, _ := end.In(mtvTime).Zone()
+		if endZone == "PST" {
+			end = end.Add(1 * time.Hour)
+		}
+	}
+	fmt.Println("shiftDuration:", shiftDuration, "end:", end.In(mtvTime), "after:", end.Add(shiftDuration-fullDay).In(mtvTime))
+
+	return start, end.Add(shiftDuration - fullDay)
+}
+*/
+
+func handleDST(sc *rotang.ShiftConfig, start, end time.Time) (time.Time, time.Time) {
+	// Build the sets.
+	startSet, endSet := make(map[[2]int]int), make(map[[2]int]struct{})
+	shiftStart := sc.StartTime.In(mtvTime)
+	for i := 0; i < len(sc.Shifts); i++ {
+		cH, cM, _ := shiftStart.Clock()
+		startSet[[2]int{cH, cM}] = i
+		eH, eM, _ := shiftStart.Add(sc.Shifts[i].Duration - fullDay).Clock()
+		endSet[[2]int{eH, eM}] = struct{}{}
+		shiftStart = shiftStart.Add(sc.Shifts[i].Duration)
+
+	}
+	sH, sM, _ := start.In(mtvTime).Clock()
+	fmt.Println("start Trying sH/sM:", sH, sM, "startSet:", startSet)
+	idx, ok := startSet[[2]int{sH, sM}]
+	if !ok {
+		fmt.Println("Before Start sH/sM:", sH, sM, "no match in startSet:", startSet)
+		startZone, _ := start.In(mtvTime).Zone()
+		switch startZone {
+		case "PST":
+			start = start.Add(1 * time.Hour)
+			fmt.Println("PST adding an hour to start before/after:", start.Add(-1*time.Hour), start)
+			//case "PDT":
+			//	start = start.Add(-1 * time.Hour)
+		case "PDT":
+			start = start.Add(-1 * time.Hour)
+			fmt.Println("PDT subtracting an hour to start before/after:", start.Add(1*time.Hour), start)
+		}
+		sH, sM, _ = start.In(mtvTime).Clock()
+		if idx, ok = startSet[[2]int{sH, sM}]; !ok {
+			fmt.Println("After Start sH/sM:", sH, sM, "no match in startSet:", startSet)
+			return start, end
+		}
+	}
+	eH, eM, _ := end.In(mtvTime).Clock()
+	fmt.Println("end Trying eH/eM:", eH, eM, "startSet:", startSet)
+	if _, ok = startSet[[2]int{eH, eM}]; !ok {
+		fmt.Println("Before End eH/eM:", eH, eM, "no match in startSet:", startSet)
+		endZone, _ := end.In(mtvTime).Zone()
+		switch endZone {
+		case "PST":
+			end = end.Add(1 * time.Hour)
+		case "PDT":
+			end = end.Add(-1 * time.Hour)
+		}
+		eH, eM, _ = end.In(mtvTime).Clock()
+		if _, ok = startSet[[2]int{eH, eM}]; !ok {
+			fmt.Println("After End eH/eM:", eH, eM, "no match in startSet:", startSet)
+			fmt.Println("End Le shit!")
+		}
+	}
+	return start, end.Add(sc.Shifts[idx].Duration - fullDay)
 }
 
 // PersonalOutage checks the users OOO entries before scheduling a rotation.

@@ -57,7 +57,7 @@ func TestJobSchedule(t *testing.T) {
 					Expiration:       2,
 					ShiftsToSchedule: 2,
 					Shifts: rotang.ShiftConfig{
-						StartTime:    midnight,
+						StartTime:    midnightPDT,
 						Length:       5,
 						Skip:         2,
 						Generator:    "Fair",
@@ -149,16 +149,16 @@ func TestScheduleShifts(t *testing.T) {
 		shifts: []rotang.ShiftEntry{
 			{
 				Name:      "MTV All Day",
-				StartTime: midnight,
-				EndTime:   midnight.Add(5 * fullDay),
+				StartTime: midnightPDT,
+				EndTime:   midnightPDT.Add(5 * fullDay),
 			}, {
 				Name:      "MTV All Day",
-				StartTime: midnight.Add(7 * fullDay),
-				EndTime:   midnight.Add(12 * fullDay),
+				StartTime: midnightPDT.Add(7 * fullDay),
+				EndTime:   midnightPDT.Add(12 * fullDay),
 			}, {
 				Name:      "MTV All Day",
-				StartTime: midnight.Add(14 * fullDay),
-				EndTime:   midnight.Add(19 * fullDay),
+				StartTime: midnightPDT.Add(14 * fullDay),
+				EndTime:   midnightPDT.Add(19 * fullDay),
 			},
 		},
 	}, {
@@ -175,7 +175,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       2,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT,
 					Length:       5,
 					Skip:         2,
 					Generator:    "NotExist",
@@ -220,7 +220,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       2,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT,
 					Length:       5,
 					Skip:         2,
 					Generator:    "Fair",
@@ -258,7 +258,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       2,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT,
 					Length:       5,
 					Skip:         2,
 					Generator:    "Fair",
@@ -298,8 +298,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight,
-				EndTime:   midnight.Add(5 * fullDay),
+				StartTime: midnightPDT,
+				EndTime:   midnightPDT.Add(5 * fullDay),
 			}, {
 				Name: "MTV All Day",
 				OnCall: []rotang.ShiftMember{
@@ -308,8 +308,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(7 * fullDay),
-				EndTime:   midnight.Add(12 * fullDay),
+				StartTime: midnightPDT.Add(7 * fullDay),
+				EndTime:   midnightPDT.Add(12 * fullDay),
 			}, {
 				Name: "MTV All Day",
 				OnCall: []rotang.ShiftMember{
@@ -318,8 +318,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(14 * fullDay),
-				EndTime:   midnight.Add(19 * fullDay),
+				StartTime: midnightPDT.Add(14 * fullDay),
+				EndTime:   midnightPDT.Add(19 * fullDay),
 			},
 		},
 	}, {
@@ -335,7 +335,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       1,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT,
 					Length:       5,
 					Skip:         2,
 					Generator:    "Fair",
@@ -375,8 +375,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(-weekDuration),
-				EndTime:   midnight.Add(-weekDuration + 5*fullDay),
+				StartTime: midnightPDT.Add(-weekDuration),
+				EndTime:   midnightPDT.Add(-weekDuration + 5*fullDay),
 				EvtID:     "before 1",
 			}, {
 				Name: "MTV All Day",
@@ -386,8 +386,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight,
-				EndTime:   midnight.Add(5 * fullDay),
+				StartTime: midnightPDT,
+				EndTime:   midnightPDT.Add(5 * fullDay),
 				EvtID:     "before 2",
 			},
 		},
@@ -400,8 +400,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(7 * fullDay),
-				EndTime:   midnight.Add(12 * fullDay),
+				StartTime: midnightPDT.Add(7 * fullDay),
+				EndTime:   midnightPDT.Add(12 * fullDay),
 				EvtID:     "0",
 				Comment:   genComment,
 			}, {
@@ -412,8 +412,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(14 * fullDay),
-				EndTime:   midnight.Add(19 * fullDay),
+				StartTime: midnightPDT.Add(14 * fullDay),
+				EndTime:   midnightPDT.Add(19 * fullDay),
 				EvtID:     "1",
 				Comment:   genComment,
 			},
@@ -431,7 +431,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       2,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT,
 					Length:       5,
 					Skip:         2,
 					Generator:    "Fair",
@@ -471,8 +471,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight,
-				EndTime:   midnight.Add(5 * fullDay),
+				StartTime: midnightPDT,
+				EndTime:   midnightPDT.Add(5 * fullDay),
 			}, {
 				Name: "MTV All Day",
 				OnCall: []rotang.ShiftMember{
@@ -481,8 +481,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(7 * fullDay),
-				EndTime:   midnight.Add(12 * fullDay),
+				StartTime: midnightPDT.Add(7 * fullDay),
+				EndTime:   midnightPDT.Add(12 * fullDay),
 			},
 		},
 		want: []rotang.ShiftEntry{
@@ -494,8 +494,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(14 * fullDay),
-				EndTime:   midnight.Add(19 * fullDay),
+				StartTime: midnightPDT.Add(14 * fullDay),
+				EndTime:   midnightPDT.Add(19 * fullDay),
 				EvtID:     "0",
 				Comment:   genComment,
 			}, {
@@ -506,8 +506,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(21 * fullDay),
-				EndTime:   midnight.Add(26 * fullDay),
+				StartTime: midnightPDT.Add(21 * fullDay),
+				EndTime:   midnightPDT.Add(26 * fullDay),
 				EvtID:     "1",
 				Comment:   genComment,
 			},
@@ -525,7 +525,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       2,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT.Add(-2 * fullDay),
 					Length:       5,
 					Skip:         2,
 					Generator:    "Fair",
@@ -566,8 +566,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight,
-				EndTime:   midnight.Add(5 * fullDay),
+				StartTime: midnightPDT,
+				EndTime:   midnightPDT.Add(5 * fullDay),
 			}, {
 				Name: "MTV All Day",
 				OnCall: []rotang.ShiftMember{
@@ -576,8 +576,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(7 * fullDay),
-				EndTime:   midnight.Add(12 * fullDay),
+				StartTime: midnightPDT.Add(7 * fullDay),
+				EndTime:   midnightPDT.Add(12 * fullDay),
 			},
 		},
 		want: []rotang.ShiftEntry{
@@ -589,8 +589,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(16 * fullDay),
-				EndTime:   midnight.Add(21 * fullDay),
+				StartTime: midnightPDT.Add(16 * fullDay),
+				EndTime:   midnightPDT.Add(21 * fullDay),
 				EvtID:     "0",
 				Comment:   genComment,
 			}, {
@@ -601,8 +601,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(23 * fullDay),
-				EndTime:   midnight.Add(28 * fullDay),
+				StartTime: midnightPDT.Add(23 * fullDay),
+				EndTime:   midnightPDT.Add(28 * fullDay),
 				EvtID:     "1",
 				Comment:   genComment,
 			},
@@ -621,7 +621,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       2,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT,
 					Length:       5,
 					Skip:         2,
 					Generator:    "Fair",
@@ -662,8 +662,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight,
-				EndTime:   midnight.Add(5 * fullDay),
+				StartTime: midnightPDT,
+				EndTime:   midnightPDT.Add(5 * fullDay),
 			}, {
 				Name: "MTV All Day",
 				OnCall: []rotang.ShiftMember{
@@ -672,8 +672,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(7 * fullDay),
-				EndTime:   midnight.Add(12 * fullDay),
+				StartTime: midnightPDT.Add(7 * fullDay),
+				EndTime:   midnightPDT.Add(12 * fullDay),
 			},
 		},
 		want: []rotang.ShiftEntry{
@@ -685,8 +685,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(14 * fullDay),
-				EndTime:   midnight.Add(19 * fullDay),
+				StartTime: midnightPDT.Add(14 * fullDay),
+				EndTime:   midnightPDT.Add(19 * fullDay),
 				EvtID:     "0",
 				Comment:   genComment,
 			}, {
@@ -697,8 +697,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV All Day",
 					},
 				},
-				StartTime: midnight.Add(21 * fullDay),
-				EndTime:   midnight.Add(26 * fullDay),
+				StartTime: midnightPDT.Add(21 * fullDay),
+				EndTime:   midnightPDT.Add(26 * fullDay),
 				EvtID:     "1",
 				Comment:   genComment,
 			},
@@ -716,7 +716,7 @@ func TestScheduleShifts(t *testing.T) {
 				Expiration:       2,
 				ShiftsToSchedule: 2,
 				Shifts: rotang.ShiftConfig{
-					StartTime:    midnight,
+					StartTime:    midnightPDT,
 					Length:       5,
 					Skip:         2,
 					Generator:    "Fair",
@@ -788,8 +788,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV Shift",
 					},
 				},
-				StartTime: midnight,
-				EndTime:   midnight.Add(4*fullDay + 8*time.Hour),
+				StartTime: midnightPDT,
+				EndTime:   midnightPDT.Add(4*fullDay + 8*time.Hour),
 			}, {
 				Name: "SYD Shift",
 				OnCall: []rotang.ShiftMember{
@@ -798,8 +798,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "SYD Shift",
 					},
 				},
-				StartTime: midnight.Add(8 * time.Hour),
-				EndTime:   midnight.Add(4*fullDay + 16*time.Hour),
+				StartTime: midnightPDT.Add(8 * time.Hour),
+				EndTime:   midnightPDT.Add(4*fullDay + 16*time.Hour),
 			}, {
 				Name: "EU Shift",
 				OnCall: []rotang.ShiftMember{
@@ -808,8 +808,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "EU Shift",
 					},
 				},
-				StartTime: midnight.Add(16 * time.Hour),
-				EndTime:   midnight.Add(5 * fullDay),
+				StartTime: midnightPDT.Add(16 * time.Hour),
+				EndTime:   midnightPDT.Add(5 * fullDay),
 			},
 			{
 				Name: "MTV Shift",
@@ -819,8 +819,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV Shift",
 					},
 				},
-				StartTime: midnight.Add(7 * fullDay),
-				EndTime:   midnight.Add(4*fullDay + 8*time.Hour + weekDuration),
+				StartTime: midnightPDT.Add(7 * fullDay),
+				EndTime:   midnightPDT.Add(4*fullDay + 8*time.Hour + weekDuration),
 			}, {
 				Name: "SYD Shift",
 				OnCall: []rotang.ShiftMember{
@@ -829,8 +829,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "SYD Shift",
 					},
 				},
-				StartTime: midnight.Add(8*time.Hour + weekDuration),
-				EndTime:   midnight.Add(4*fullDay + 16*time.Hour + weekDuration),
+				StartTime: midnightPDT.Add(8*time.Hour + weekDuration),
+				EndTime:   midnightPDT.Add(4*fullDay + 16*time.Hour + weekDuration),
 			}, {
 				Name: "EU Shift",
 				OnCall: []rotang.ShiftMember{
@@ -839,8 +839,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "EU Shift",
 					},
 				},
-				StartTime: midnight.Add(16*time.Hour + weekDuration),
-				EndTime:   midnight.Add(5*fullDay + weekDuration),
+				StartTime: midnightPDT.Add(16*time.Hour + weekDuration),
+				EndTime:   midnightPDT.Add(5*fullDay + weekDuration),
 			},
 		},
 		want: []rotang.ShiftEntry{
@@ -852,8 +852,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV Shift",
 					},
 				},
-				StartTime: midnight.Add(2 * weekDuration),
-				EndTime:   midnight.Add(4*fullDay + 8*time.Hour + 2*weekDuration),
+				StartTime: midnightPDT.Add(2 * weekDuration),
+				EndTime:   midnightPDT.Add(4*fullDay + 8*time.Hour + 2*weekDuration),
 				EvtID:     "0",
 				Comment:   genComment,
 			}, {
@@ -864,8 +864,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "SYD Shift",
 					},
 				},
-				StartTime: midnight.Add(8*time.Hour + 2*weekDuration),
-				EndTime:   midnight.Add(4*fullDay + 16*time.Hour + 2*weekDuration),
+				StartTime: midnightPDT.Add(8*time.Hour + 2*weekDuration),
+				EndTime:   midnightPDT.Add(4*fullDay + 16*time.Hour + 2*weekDuration),
 				EvtID:     "1",
 				Comment:   genComment,
 			}, {
@@ -876,8 +876,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "EU Shift",
 					},
 				},
-				StartTime: midnight.Add(16*time.Hour + 2*weekDuration),
-				EndTime:   midnight.Add(5*fullDay + 2*weekDuration),
+				StartTime: midnightPDT.Add(16*time.Hour + 2*weekDuration),
+				EndTime:   midnightPDT.Add(5*fullDay + 2*weekDuration),
 				EvtID:     "2",
 				Comment:   genComment,
 			},
@@ -889,8 +889,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "MTV Shift",
 					},
 				},
-				StartTime: midnight.Add(3 * weekDuration),
-				EndTime:   midnight.Add(4*fullDay + 8*time.Hour + 3*weekDuration),
+				StartTime: midnightPDT.Add(3 * weekDuration),
+				EndTime:   midnightPDT.Add(4*fullDay + 8*time.Hour + 3*weekDuration),
 				EvtID:     "3",
 				Comment:   genComment,
 			}, {
@@ -901,8 +901,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "SYD Shift",
 					},
 				},
-				StartTime: midnight.Add(8*time.Hour + 3*weekDuration),
-				EndTime:   midnight.Add(4*fullDay + 16*time.Hour + 3*weekDuration),
+				StartTime: midnightPDT.Add(8*time.Hour + 3*weekDuration),
+				EndTime:   midnightPDT.Add(4*fullDay + 16*time.Hour + 3*weekDuration),
 				EvtID:     "4",
 				Comment:   genComment,
 			}, {
@@ -913,8 +913,8 @@ func TestScheduleShifts(t *testing.T) {
 						ShiftName: "EU Shift",
 					},
 				},
-				StartTime: midnight.Add(16*time.Hour + 3*weekDuration),
-				EndTime:   midnight.Add(5*fullDay + 3*weekDuration),
+				StartTime: midnightPDT.Add(16*time.Hour + 3*weekDuration),
+				EndTime:   midnightPDT.Add(5*fullDay + 3*weekDuration),
 				EvtID:     "5",
 				Comment:   genComment,
 			},
@@ -943,9 +943,9 @@ func TestScheduleShifts(t *testing.T) {
 			defer h.shiftStore(ctx).DeleteAllShifts(ctx, tst.cfg.Config.Name)
 
 			h.calendar.(*fakeCal).Set(nil, false, false, 0)
-			err := h.scheduleShifts(tst.ctx, tst.cfg, midnight)
+			err := h.scheduleShifts(tst.ctx, tst.cfg, midnightPDT)
 			if got, want := (err != nil), tst.fail; got != want {
-				t.Fatalf("%s: scheduleShifts(ctx, _, %v) = %t want: %t, err: %v", tst.name, midnight, got, want, err)
+				t.Fatalf("%s: scheduleShifts(ctx, _, %v) = %t want: %t, err: %v", tst.name, midnightPDT, got, want, err)
 			}
 			if err != nil {
 				return
@@ -957,7 +957,7 @@ func TestScheduleShifts(t *testing.T) {
 			}
 
 			if diff := pretty.Compare(append(tst.shifts, tst.want...), got); diff != "" {
-				t.Fatalf("%s: scheduleShifts(ctx, _, %v) differ -want +got, %s", tst.name, midnight, diff)
+				t.Fatalf("%s: scheduleShifts(ctx, _, %v) differ -want +got, %s", tst.name, midnightPDT, diff)
 			}
 		})
 	}

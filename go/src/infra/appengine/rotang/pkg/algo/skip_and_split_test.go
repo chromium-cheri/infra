@@ -1,6 +1,7 @@
 package algo
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -22,7 +23,11 @@ func checkWeekend(t *testing.T, ss []rotang.ShiftEntry) error {
 			return status.Errorf(codes.Internal, "shift, Start: %v, End: %v, EndTime on a Saturday", s.StartTime, s.EndTime)
 		case s.EndTime.Weekday() == time.Monday:
 			return status.Errorf(codes.Internal, "shift, Start: %v, End: %v, EndTime on a Monday", s.StartTime, s.EndTime)
+		case s.EndTime.Sub(s.StartTime)%fullDay != 0:
+			t.Logf("shift, Start: %v, End: %v, Not a full day: %v", s.StartTime.In(mtvTime), s.EndTime.In(mtvTime), s.EndTime.Sub(s.StartTime))
+			// return status.Errorf(codes.Internal, "shift, Start: %v, End: %v, Not a full day: %v", s.StartTime.In(mtvTime), s.EndTime.In(mtvTime), s.EndTime.Sub(s.StartTime))
 		}
+		fmt.Println("Shift start/end:", s.StartTime.In(mtvTime), s.EndTime.In(mtvTime))
 	}
 	return nil
 }
@@ -31,6 +36,15 @@ func checkSplit(t *testing.T, ss []rotang.ShiftEntry) error {
 	t.Helper()
 	for _, s := range ss {
 		if s.EndTime.Sub(s.StartTime) != fullDay {
+			sz, _ := s.StartTime.In(mtvTime).Zone()
+			ez, _ := s.EndTime.In(mtvTime).Zone()
+			switch {
+			case (sz == "PST" || ez == "PST") && s.EndTime.Sub(s.StartTime) == 25*time.Hour:
+				return nil
+			case (sz == "PDT" || ez == "PDT") && s.EndTime.Sub(s.StartTime) == 23*time.Hour:
+				return nil
+			}
+
 			return status.Errorf(codes.Internal, "shift: %v Start: %v, End: %v, Duration: %v not full day", s, s.StartTime, s.EndTime, s.EndTime.Sub(s.StartTime))
 		}
 	}
@@ -38,6 +52,10 @@ func checkSplit(t *testing.T, ss []rotang.ShiftEntry) error {
 }
 
 func TestMultiModify(t *testing.T) {
+	pstToPDT, err := time.Parse("2006-01-02 15:04:05 -0700 MST", "2020-03-02 00:00:00 -0800 PST")
+	if err != nil {
+		t.Fatalf("time.Parse(\"2006-01-02 15:04:05 -0700 MST\", \"2020-03-02 00:00:00 -0800 PST\") failed: %v", err)
+	}
 
 	tests := []struct {
 		name             string
@@ -56,6 +74,7 @@ func TestMultiModify(t *testing.T) {
 			Config: rotang.Config{
 				Shifts: rotang.ShiftConfig{
 					Length:       3,
+					StartTime:    midnight,
 					ShiftMembers: 1,
 					TZ:           *time.UTC,
 					Shifts: []rotang.Shift{
@@ -80,6 +99,7 @@ func TestMultiModify(t *testing.T) {
 			Config: rotang.Config{
 				Shifts: rotang.ShiftConfig{
 					Length:       4,
+					StartTime:    midnight,
 					ShiftMembers: 1,
 					TZ:           *time.UTC,
 					Shifts: []rotang.Shift{
@@ -104,6 +124,7 @@ func TestMultiModify(t *testing.T) {
 			Config: rotang.Config{
 				Shifts: rotang.ShiftConfig{
 					Length:       5,
+					StartTime:    midnight,
 					ShiftMembers: 1,
 					TZ:           *time.UTC,
 					Shifts: []rotang.Shift{
@@ -127,6 +148,7 @@ func TestMultiModify(t *testing.T) {
 		cfg: &rotang.Configuration{
 			Config: rotang.Config{
 				Shifts: rotang.ShiftConfig{
+					StartTime:    midnight,
 					Length:       5,
 					ShiftMembers: 1,
 					TZ:           *time.UTC,
@@ -146,6 +168,56 @@ func TestMultiModify(t *testing.T) {
 		modifiers:        []string{"WeekendSkip", "SplitShift"},
 		shiftsToSchedule: 10,
 		checkFunc:        checkSplit,
+	}, {
+		name: "SplitShift - Only - pstToPDT",
+		cfg: &rotang.Configuration{
+			Config: rotang.Config{
+				Shifts: rotang.ShiftConfig{
+					StartTime:    pstToPDT,
+					Length:       5,
+					ShiftMembers: 1,
+					TZ:           *time.UTC,
+					Shifts: []rotang.Shift{
+						{
+							Name:     "MTV All Day",
+							Duration: fullDay,
+						},
+					},
+				},
+			},
+		},
+		lenRange:         [2]int{1, 14},
+		members:          "ABCDEFGHIJK",
+		shifts:           "ABCDEFGHIJK",
+		generator:        "Recent",
+		modifiers:        []string{"WeekendSkip", "SplitShift"},
+		shiftsToSchedule: 10,
+		checkFunc:        checkSplit,
+	}, {
+		name: "WeekendSkip - Only - pstToPDT",
+		cfg: &rotang.Configuration{
+			Config: rotang.Config{
+				Shifts: rotang.ShiftConfig{
+					Length:       3,
+					StartTime:    pstToPDT,
+					ShiftMembers: 1,
+					TZ:           *time.UTC,
+					Shifts: []rotang.Shift{
+						{
+							Name:     "MTV All Day",
+							Duration: fullDay,
+						},
+					},
+				},
+			},
+		},
+		lenRange:         [2]int{1, 14},
+		members:          "ABCDEFGHIJK",
+		shifts:           "ABCDEFGHIJK",
+		generator:        "Recent",
+		modifiers:        []string{"WeekendSkip"},
+		shiftsToSchedule: 10,
+		checkFunc:        checkWeekend,
 	}}
 
 	// Sort out the generators.
@@ -177,7 +249,7 @@ L1:
 			t.Errorf("%s: Fetch(%q) failed: %v", tst.name, tst.generator, err)
 			continue
 		}
-		shifts := stringToShifts(tst.shifts, "MTV All Day")
+		shifts := stringToShifts(tst.shifts, "MTV All Day", tst.cfg.Config.Shifts.StartTime)
 		members := stringToMembers(tst.members, mtvTime)
 
 		tst.cfg.Members = stringToShiftMembers(tst.members, "MTV All Day")
