@@ -60,13 +60,13 @@ func (w *WeekendSkip) Description() string {
 //			6     Thu - Fri
 //			7			Mon - Tue
 func (w *WeekendSkip) Modify(sc *rotang.ShiftConfig, shifts []rotang.ShiftEntry) ([]rotang.ShiftEntry, error) {
+	var err error
 	for i := 0; i < len(shifts); i++ {
 		start, end := shifts[i].StartTime.In(&sc.TZ), shifts[i].EndTime.In(&sc.TZ)
 		for st := start; st.Before(end); st = st.Add(fullDay) {
 			if st.Weekday() == time.Saturday || st.Weekday() == time.Sunday {
 				// Shift having a day on a weekend needs to be split.
 				if !st.Equal(start) {
-					var err error
 					shifts, err = splitShift(shifts, st, i)
 					if err != nil {
 						return nil, err
@@ -79,6 +79,11 @@ func (w *WeekendSkip) Modify(sc *rotang.ShiftConfig, shifts []rotang.ShiftEntry)
 			}
 		}
 	}
+	for i := 0; i < len(shifts); i++ {
+		if shifts[i].StartTime, shifts[i].EndTime, err = handleDST(sc, shifts[i].StartTime, shifts[i].EndTime); err != nil {
+			return nil, err
+		}
+	}
 	return shifts, nil
 }
 
@@ -89,6 +94,10 @@ func splitShift(shifts []rotang.ShiftEntry, splitTime time.Time, idx int) ([]rot
 	}
 	newShift := shifts[idx]
 	shifts[idx].EndTime, newShift.StartTime = splitTime, splitTime
+	if newShift.EndTime.Sub(newShift.StartTime) <= 1*time.Hour {
+		// This handles DST adjusted shifts sometimes being longar than a fullDay after adding on an extra hour.
+		return shifts, nil
+	}
 	idx++
 	return append(shifts[:idx], append([]rotang.ShiftEntry{newShift}, shifts[idx:]...)...), nil
 }

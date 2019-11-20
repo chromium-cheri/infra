@@ -16,10 +16,10 @@ import (
 
 var midnight = time.Date(2006, 8, 2, 0, 0, 0, 0, time.UTC)
 
-func stringToShifts(in, shiftName string) []rotang.ShiftEntry {
+func stringToShifts(in, shiftName string, at time.Time) []rotang.ShiftEntry {
 	var res []rotang.ShiftEntry
 	for tm, c := range in {
-		baseTime := midnight.Add(-time.Duration(len(in)-tm) * time.Hour * 24)
+		baseTime := at.Add(-time.Duration(len(in)-tm) * time.Hour * 24)
 		res = append(res, rotang.ShiftEntry{
 			Name:      shiftName,
 			StartTime: baseTime,
@@ -107,7 +107,7 @@ func TestMakeFair(t *testing.T) {
 	}}
 
 	for _, tst := range tests {
-		res := makeFair(stringToMembers(tst.members, mtvTime), stringToShifts(tst.shifts, "MTV all day"), midnight)
+		res := makeFair(stringToMembers(tst.members, mtvTime), stringToShifts(tst.shifts, "MTV all day", midnight), midnight)
 		if got, want := membersToString(res), tst.want; got != want {
 			t.Errorf("%s: makeFair(_, _ ) = %q want: %q", tst.name, got, want)
 		}
@@ -131,8 +131,9 @@ func TestGenerateFair(t *testing.T) {
 				Config: rotang.Config{
 					Name: "Test Rota",
 					Shifts: rotang.ShiftConfig{
-						Length: 5,
-						Skip:   2,
+						StartTime: midnight,
+						Length:    5,
+						Skip:      2,
 						Shifts: []rotang.Shift{
 							{
 								Name:     "Test Shift",
@@ -275,7 +276,7 @@ func TestGenerateFair(t *testing.T) {
 
 	for _, tst := range tests {
 		tst.cfg.Members = stringToShiftMembers(tst.members, tst.cfg.Config.Shifts.Shifts[0].Name)
-		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), stringToMembers(tst.members, mtvTime), tst.numShifts)
+		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name, midnight), stringToMembers(tst.members, mtvTime), tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate(_) = %t want: %t, err: %v", tst.name, got, want, err)
 			continue
@@ -299,7 +300,7 @@ func TestIgnoreOldShifts(t *testing.T) {
 	var members = stringToMembers("ABCDE", mtvTime)
 	const previous = "ABABABABABCDABCDABCD"
 	const want = "EABCD"
-	res := makeFair(members, stringToShifts(previous, "MTV all day"), midnight)
+	res := makeFair(members, stringToShifts(previous, "MTV all day", midnight), midnight)
 	if got, want := membersToString(res), want; got != want {
 		t.Errorf("TestIgnoreOldShifts: makeFair(_, _ ) = %q want: %q", got, want)
 	}

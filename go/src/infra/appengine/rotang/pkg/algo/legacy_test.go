@@ -112,6 +112,8 @@ func TestLegacyWithHistory(t *testing.T) {
 	}
 
 	cfg, _ := buildFromJSON(t, minimalConfig)
+	// The time from buildFromJSON is PDT while the "midnight" variable is UTC.
+	cfg.Config.Shifts.StartTime = midnight
 
 	tests := []struct {
 		name      string
@@ -256,6 +258,8 @@ func TestLegacyNoHistory(t *testing.T) {
 
 	cfg, _ := buildFromJSON(t, minimalConfig)
 	euOtherCfg, _ := buildFromJSON(t, usEuOther)
+	cfg.Config.Shifts.StartTime = midnight
+	euOtherCfg.Config.Shifts.StartTime = midnight
 
 	tests := []struct {
 		name      string
