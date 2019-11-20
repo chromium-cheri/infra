@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6874df30_48bd67e7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Agreed, but monarch doesn\u0027t support stringset fields. I think this is the closest we can get to bottleneck measuring metrics with monarch.",
+      "parentUuid": "849152a1_6ede7dbf",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45ae2e79_d03cfcb2",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bddcf8b6_9b3c6ad1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ae2e79_d03cfcb2",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cf418f3c_22123b0c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8efb1285_683c9eb4",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6b6d941_a313d7d5",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fb0b1ad8_d6609df6",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b6d941_a313d7d5",
+      "range": {
+        "startLine": 41,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "933de0f1_c6abcc5d",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2019-11-19T15:52:48Z",
       "side": 1,
       "message": "This type does two things:\n  [1] Stores whatever is needed to count labels for a single scheduler\n  [2] maps a schedulerID to its label counts.\n\nThese are independent concerns. Mixing them here leads to complexity in Compute() below (see comments there).\nIt\u0027d be better to make this specific to a single scheduler. In fact, since this type is then tied to a scheduler and depends on calling the Scheduler methods, it should keep a reference:\n\n  type labelUtilizationCounter struct {\n     lock sync.Mutex\n     scheduler *Scheduler\n     knownLabels stringset.Set\n  }\n\n\nThe client can then keep map[string]labelUtilizationCounter and call labelUtilizationCounter.Compute() to compute the counters for each scheduler. \n\nCompute() below only really computes the counters for a single scheduler. So, while this type holds information for all schedulers, the API only ever refers to one scheduler at a time. This confirms that you really want a counter-per-scheduler.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a8e2d3_862d9820",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Disagree. We can\u0027t hold a long lived reference to an individual scheduler in labelUtilizationCounter, the scheduler instance itself is not long lived, it is being recreated on each batched RPC run of quotascheduler.\n\nIf we kept a separate labelUtilizationCounter per scheduler_id, then that pushes additional complexity up to metrics.go, which would need to use a concurrency-safe map to retrieve or create the correct one.",
+      "parentUuid": "933de0f1_c6abcc5d",
       "range": {
         "startLine": 45,
         "startChar": 5,
@@ -137,6 +257,30 @@
       "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22026212_1db2efab",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff319f3_d990a3b8",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,54 @@
     },
     {
       "key": {
+        "uuid": "284ffb58_e9476e10",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b30e5c_84743dd5",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7510bd0_82036256",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad90b951_c73b86c3",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "549a007e_f5a082d7",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
         "patchSetId": 3
@@ -206,6 +398,30 @@
       "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43df58b_fa2ad68b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Running requests are handled below in the loop that starts on line 80",
+      "parentUuid": "549a007e_f5a082d7",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 41
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "bd1a942a_e2fa601d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Yes, this is filtering out non-provisionable labels. I\u0027ll add a comment to make this clear.",
+      "parentUuid": "86dc39ed_62e48f5b",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 20
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8071bd91_4e0f8f6d",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
         "patchSetId": 3
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "5a70ceb8_f00dcd2f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "Disagree. Using a bool here is consistent with bool usage above. I don\u0027t forsee any states other than running and idle.",
+      "parentUuid": "8071bd91_4e0f8f6d",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23e31cb2_cc5756cc",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
         "patchSetId": 3
@@ -266,6 +530,30 @@
       "writtenOn": "2019-11-19T15:52:48Z",
       "side": 1,
       "message": "Use string enum. See comment above.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f25f52f_7de38e9e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T21:18:38Z",
+      "side": 1,
+      "message": "see above",
+      "parentUuid": "23e31cb2_cc5756cc",
       "range": {
         "startLine": 140,
         "startChar": 8,
