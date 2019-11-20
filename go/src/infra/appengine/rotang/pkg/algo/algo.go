@@ -101,30 +101,66 @@ func (a *Generators) ListModifiers() []string {
 
 const fullDay = 24 * time.Hour
 
-// fixPDTPST handles PST/PDT changes.
-// This due to the StartTime read in from the configuration is set to
-// PDT.
-func fixPDTPST(in time.Time) time.Time {
-	z, _ := in.In(mtvTime).Zone()
-	if z != "PDT" {
-		return in.Add(1 * time.Hour)
-	}
-	return in
-}
+// ShiftStartEnd provides Start and End times for shifts.
+// RotaNG shift times consider MTV time DST.
+func ShiftStartEnd(start time.Time, shiftNumber, shiftIdx int, sc *rotang.ShiftConfig) (time.Time, time.Time, error) {
+	sh, sm, _ := sc.StartTime.In(time.UTC).Clock()
+	shiftStart := time.Date(start.Year(), start.Month(), start.Day(), sh, sm, 0, 0, time.UTC)
+	shiftStart = shiftStart.Add(time.Duration(shiftNumber) * time.Duration(sc.Length+sc.Skip) * fullDay)
 
-// ShiftStartEnd calculates the start and end time of a shift.
-func ShiftStartEnd(start time.Time, shiftNumber, shiftIdx int, sc *rotang.ShiftConfig) (time.Time, time.Time) {
-	hour, minute, _ := sc.StartTime.Clock()
-	year, month, day := start.Date()
-	shiftStart := time.Date(year, month, day, hour, minute, 0, 0, time.UTC).Add(time.Duration(shiftNumber) *
-		time.Duration(sc.Length+sc.Skip) * fullDay)
-	shiftStart = fixPDTPST(shiftStart)
 	for i := 0; i < shiftIdx; i++ {
 		shiftStart = shiftStart.Add(sc.Shifts[i].Duration)
 	}
 	shiftEnd := shiftStart.Add(time.Duration(sc.Length) * fullDay)
-	shiftEnd = shiftEnd.Add(sc.Shifts[shiftIdx].Duration - fullDay)
-	return shiftStart.In(start.Location()), shiftEnd.In(start.Location())
+	var err error
+	if shiftStart, shiftEnd, err = handleDST(sc, shiftStart, shiftEnd); err != nil {
+		return time.Time{}, time.Time{}, err
+	}
+
+	return shiftStart.In(start.Location()), shiftEnd.In(start.Location()), nil
+}
+
+func handleDST(sc *rotang.ShiftConfig, start, end time.Time) (time.Time, time.Time, error) {
+	// Build a set of the valid times for all shifts.
+	startSet := make(map[[2]int]int)
+	shiftStart := sc.StartTime.In(mtvTime)
+	for i := 0; i < len(sc.Shifts); i++ {
+		cH, cM, _ := shiftStart.Clock()
+		startSet[[2]int{cH, cM}] = i
+		shiftStart = shiftStart.Add(sc.Shifts[i].Duration)
+	}
+
+	sH, sM, _ := start.In(mtvTime).Clock()
+	idx, ok := startSet[[2]int{sH, sM}]
+	if !ok {
+		startZone, _ := start.In(mtvTime).Zone()
+		switch startZone {
+		case "PST":
+			start = start.Add(1 * time.Hour)
+		case "PDT":
+			start = start.Add(-1 * time.Hour)
+		}
+		sH, sM, _ = start.In(mtvTime).Clock()
+		if idx, ok = startSet[[2]int{sH, sM}]; !ok {
+			return time.Time{}, time.Time{}, status.Errorf(codes.Internal, "fixing StartTime: %v failed, not in startSet: %v", start, startSet)
+		}
+	}
+
+	eH, eM, _ := end.In(mtvTime).Clock()
+	if _, ok = startSet[[2]int{eH, eM}]; !ok {
+		endZone, _ := end.In(mtvTime).Zone()
+		switch endZone {
+		case "PST":
+			end = end.Add(1 * time.Hour)
+		case "PDT":
+			end = end.Add(-1 * time.Hour)
+		}
+		eH, eM, _ = end.In(mtvTime).Clock()
+		if _, ok = startSet[[2]int{eH, eM}]; !ok {
+			return time.Time{}, time.Time{}, status.Errorf(codes.Internal, "fixing EndTime: %v failed, not in startSet: %v", start, startSet)
+		}
+	}
+	return start, end.Add(sc.Shifts[idx].Duration - fullDay), nil
 }
 
 // PersonalOutage checks the users OOO entries before scheduling a rotation.
@@ -182,13 +218,16 @@ func HandleShiftMembers(sc *rotang.Configuration, cm []rotang.Member) [][]rotang
 // and split shifts.
 //
 // Eg. Members ["A", "B", "C", "D"] with shiftsToSchedule == 8 -> []rotang.ShiftEntry{"A", "B", "C", "D"}
-func MakeShifts(sc *rotang.Configuration, start time.Time, membersByShift [][]rotang.Member, shiftsToSchedule int) []rotang.ShiftEntry {
+func MakeShifts(sc *rotang.Configuration, start time.Time, membersByShift [][]rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
 	// TODO(olakar): Un-encrypt this function.
 	var res []rotang.ShiftEntry
 	perShiftIdx := make([]int, len(sc.Config.Shifts.Shifts))
 	for i := 0; i < shiftsToSchedule; i++ {
 		for shiftIdx, shift := range sc.Config.Shifts.Shifts {
-			shiftStart, shiftEnd := ShiftStartEnd(start, i, shiftIdx, &sc.Config.Shifts)
+			shiftStart, shiftEnd, err := ShiftStartEnd(start, i, shiftIdx, &sc.Config.Shifts)
+			if err != nil {
+				return nil, err
+			}
 			se := rotang.ShiftEntry{
 				Name:      shift.Name,
 				StartTime: shiftStart,
@@ -219,7 +258,7 @@ func MakeShifts(sc *rotang.Configuration, start time.Time, membersByShift [][]ro
 			res = append(res, se)
 		}
 	}
-	return res
+	return res, nil
 }
 
 // Random arranges a slice of members randomly.
