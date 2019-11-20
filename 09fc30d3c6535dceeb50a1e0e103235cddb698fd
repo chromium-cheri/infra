@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a66d129_a8056c29",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-20T22:11:48Z",
+      "side": 1,
+      "message": "Actually do you need the \"MasterName IS NULL\" at all?\n\nWill this work if we changed this to \n\n```\nOR (builder IN\n\"android-arm-official-tests\",\n\"android-arm64-official-tests\",\n\"android-arm-beta-tests\",\n\"android-arm64-beta-tests\",\n\"android-arm-stable-tests\",\n\"android-arm64-stable-tests\")\n```\n\n?",
+      "revId": "09fc30d3c6535dceeb50a1e0e103235cddb698fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
