@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a48f012c_d3e7c776",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-11-20T19:15:30Z",
+      "side": 0,
+      "message": "Just an empty GetHotlistRequest()\nwould have a truthy request.hotlist_ref  and truthy request.hotlist_ref.owner\n\nThe test that tested for the InputException only succeeded because hotlist_ref.name was false.\n\nI think there\u0027s a lot of param checking in issues_servicer and other *_servicers that we will need to correct.",
+      "range": {
+        "startLine": 165,
+        "startChar": 12,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "709102f3ef36c3673f2a1386597cac68df2e93f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
