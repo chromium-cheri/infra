@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba9d9393_3717f62d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T23:18:15Z",
+      "side": 1,
+      "message": "Separately from what? It might make sense to group lineMappings with these two fields, and more clearly describe the connection",
+      "range": {
+        "startLine": 94,
+        "startChar": 21,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "f9c69abc66b23272900865d3d5fb970440ee9f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c1a750_7735c2cd",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T23:18:15Z",
+      "side": 1,
+      "message": "Basically the distinction here is that the \u003cowner\u003e tag can be repeated, whereas others cannot, right? I\u0027d suggest mentioning that distinction more clearly.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "f9c69abc66b23272900865d3d5fb970440ee9f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98eaaf62_956865dc",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T23:18:15Z",
+      "side": 1,
+      "message": "What makes this extra check necessary for obsolete tags, when it\u0027s not needed for others?",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 3
+      },
+      "revId": "f9c69abc66b23272900865d3d5fb970440ee9f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f602579a_0bd94994",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T23:18:15Z",
+      "side": 1,
+      "message": "nit: Does it make sense to move this into `createExpiryComment`?",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 110
+      },
+      "revId": "f9c69abc66b23272900865d3d5fb970440ee9f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
