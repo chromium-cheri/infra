@@ -48,7 +48,7 @@ fi
 # want it. Kitchen will set credential.helper=luci anyway on bots.
 ./cmd/git.exe config -f $mingw_dir/etc/gitconfig --unset credential.helper
 
-
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
+echo "GOT $SCRIPT_DIR"
 cp $SCRIPT_DIR/profile.d.python.sh etc/profile.d/python.sh
 cp $SCRIPT_DIR/profile.d.vpython.sh etc/profile.d/vpython.sh
