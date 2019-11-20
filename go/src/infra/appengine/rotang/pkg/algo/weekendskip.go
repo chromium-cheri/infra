@@ -60,13 +60,13 @@ func (w *WeekendSkip) Description() string {
 //			6     Thu - Fri
 //			7			Mon - Tue
 func (w *WeekendSkip) Modify(sc *rotang.ShiftConfig, shifts []rotang.ShiftEntry) ([]rotang.ShiftEntry, error) {
+	var err error
 	for i := 0; i < len(shifts); i++ {
 		start, end := shifts[i].StartTime.In(&sc.TZ), shifts[i].EndTime.In(&sc.TZ)
 		for st := start; st.Before(end); st = st.Add(fullDay) {
 			if st.Weekday() == time.Saturday || st.Weekday() == time.Sunday {
 				// Shift having a day on a weekend needs to be split.
 				if !st.Equal(start) {
-					var err error
 					shifts, err = splitShift(shifts, st, i)
 					if err != nil {
 						return nil, err
@@ -77,6 +77,11 @@ func (w *WeekendSkip) Modify(sc *rotang.ShiftConfig, shifts []rotang.ShiftEntry)
 				moveShifts(shifts[i:], fullDay)
 				start, end = start.Add(fullDay), end.Add(fullDay)
 			}
+		}
+	}
+	for i := 0; i < len(shifts); i++ {
+		if shifts[i].StartTime, shifts[i].EndTime, err = handleDST(sc, shifts[i].StartTime, shifts[i].EndTime); err != nil {
+			return nil, err
 		}
 	}
 	return shifts, nil
