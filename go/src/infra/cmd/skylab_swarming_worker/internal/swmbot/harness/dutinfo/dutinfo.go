@@ -15,6 +15,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -130,8 +131,12 @@ func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc)
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
 	sv, err := produceStableVersion(ctx, &d, c)
+	// TODO(gregorynisbet): consider whether lack of the stable version
+	// should cause the request to fail.
+	// chromium:1026694
 	if err != nil {
-		return nil, errors.Annotate(err, "getting stable version").Err()
+		err := errors.Annotate(err, "getting stable version").Err()
+		logging.Infof(ctx, "attempt to get stable version failed: %v", err)
 	}
 	store := &Store{
 		DUT:            &d,
