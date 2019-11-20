@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "07699971_a3e5d276",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-20T23:53:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6874df30_48bd67e7",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "98c038b6c07e9829785d198f70a8e45cf840a823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45ae2e79_d03cfcb2",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics/label_utilization.go",
         "patchSetId": 3
