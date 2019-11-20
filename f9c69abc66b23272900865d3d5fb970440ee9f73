@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "06e0c956_dc46e7d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T23:20:37Z",
+      "side": 1,
+      "message": "Please add more detail (on separate lines) – what specifically is being improved?",
+      "revId": "f9c69abc66b23272900865d3d5fb970440ee9f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba9d9393_3717f62d",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 3
