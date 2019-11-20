@@ -125,6 +125,23 @@
       "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf66e6d_7ddcde37",
+        "filename": "go/src/infra/tricium/functions/metrics/create_diff.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-20T22:57:12Z",
+      "side": 1,
+      "message": "nit: I\u0027d break this up into multiple lines:\n\ngit diff --src-prefix\u003d\"a/$FILE_FOLDER/\" --dst-prefix\u003d\"b/$FILE_FOLDER/\" \\\n         --output\u003d\"$DIR/prevdata/$PATCH_NAME\" \"$FILE_NAME\"",
+      "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
