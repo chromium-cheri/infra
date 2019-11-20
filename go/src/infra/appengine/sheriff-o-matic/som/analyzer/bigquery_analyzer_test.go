@@ -146,7 +146,7 @@ func TestGenerateSQLQuery(t *testing.T) {
 			      "Android Builder",
 				    "Webkit Android (Nexus4)"))
 			  OR (
-			    MasterName = "official.chrome"
+			    MasterName IS NULL
 				  AND builder IN (
 					  "android-arm-official-tests",
 					  "android-arm64-official-tests",
@@ -155,7 +155,7 @@ func TestGenerateSQLQuery(t *testing.T) {
 					  "android-arm-stable-tests",
 					  "android-arm64-stable-tests"))
 			  OR (
-			    MasterName = "official.chrome.continuous"
+			    MasterName IS NULL
 				  AND builder IN (
 					  "android-arm-beta",
 					  "android-arm64-beta",
