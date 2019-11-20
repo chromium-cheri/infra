@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c36101cb_2b11afb2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-20T05:10:01Z",
+      "side": 1,
+      "message": "This docstring is stale.",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "5551dd112718e0224073f16e47ed43c245fd0cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9de0eef_95ddb49f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-20T05:10:01Z",
+      "side": 1,
+      "message": "debugging printf?\n\nAn error should be logged exactly once. Since you\u0027re returning an annotated error here, don\u0027t print it. The caller gets to decide whether to log.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "5551dd112718e0224073f16e47ed43c245fd0cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7997d440_ca99f481",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-20T05:10:01Z",
+      "side": 1,
+      "message": "nit: the load* drop* function names are similar so that at the callsite I expected them to be loading/dropping in the same place (I assumed both were from filesystem)\n\nPerhaps call this parseSideEffectsConfig() ?\n\nbtw, I\u0027d move these to side_effects.ParseConfig() and side_effects.WriteConfig() in a follow up CL.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "5551dd112718e0224073f16e47ed43c245fd0cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
