@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "262f9db8_84816b00",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-20T19:02:47Z",
+      "side": 0,
+      "message": "This was preventing the type from being used in most cases.\n\nheadingSet are the headings for the grid. In the case of status this might be \u0027New\u0027 \u0027Accepted\u0027, etc\n\nfieldName would be \u0027status\u0027\n\nthus we\u0027d fall through to the default comparator.\n\n---\nOriginal intent remains unclear to me (maybe they were intending to check that fieldName was a valid field or something?), but things work better with the check gone.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 74
+      },
+      "revId": "5f8b391894811b724b10c6ecedcaf58f0402a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "258e115e_61fe7a49",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-20T19:02:47Z",
+      "side": 0,
+      "message": "It seems that fieldDefMap was incorrectly not passed in here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "5f8b391894811b724b10c6ecedcaf58f0402a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d9ad8ec_f18a9add",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-20T19:02:47Z",
+      "side": 0,
+      "message": "Note: I added more statuses to the test, because the default (arbitrary) ordering when providing no status defs happened to give the correct result (putting new before accepted)",
+      "revId": "5f8b391894811b724b10c6ecedcaf58f0402a4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
