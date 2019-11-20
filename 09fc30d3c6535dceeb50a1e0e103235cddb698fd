@@ -16,6 +16,24 @@
       "revId": "09fc30d3c6535dceeb50a1e0e103235cddb698fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f42cc7b_1a6c13de",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-20T22:41:07Z",
+      "side": 1,
+      "message": "+1, if we don\u0027t need MasterName then let\u0027s remove it",
+      "parentUuid": "4a66d129_a8056c29",
+      "revId": "09fc30d3c6535dceeb50a1e0e103235cddb698fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
