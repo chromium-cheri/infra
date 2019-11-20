@@ -22,6 +22,30 @@
       "revId": "ebcf2c9179fbd3c9299dfd3a225402b6a6aebd37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2547cd5_483c1033",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-20T21:40:53Z",
+      "side": 1,
+      "message": "yes, that\u0027s ok; raising a more explicit exception would be nice, but you\u0027re not trying to extract any information from this other than \"something failed\", so it\u0027s fine.",
+      "parentUuid": "a5fdb3f3_9590f392",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "ebcf2c9179fbd3c9299dfd3a225402b6a6aebd37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
