@@ -31,7 +31,9 @@ import (
 
 const (
 	// The interval of schedule-assigners cron job.
-	scheduleAssignerCronInterval = time.Second * 60
+	scheduleAssignerCronInterval = 60 * time.Second
+	// The default value for Assigner.ReevaluationDelay
+	defaultIssueUpdateThrottleDuration = 20 * time.Minute
 )
 
 // Assigner is a job object that periodically runs to perform issue update
@@ -83,11 +85,24 @@ type Assigner struct {
 	// If an Assigner config is removed, this is the revision of the first
 	// config push without the removed Assigner config.
 	ConfigRevision string `gae:",noindex"`
+
+	// IssueUpdateThrottleDuration specifies the time duration, where an issue
+	// can be updated at most once.
+	//
+	// Monorail sometimesreturns stale data from GetIssue() and ListIssues(),
+	// due to DB replication delay and stale cache entries in search indexes.
+	// As a result, Arquebus sometimes misjudges whether it needs to invoke
+	// UpdateIssue(), based on the stale data of an issue.
+	//
+	// This config should be long enough to cover most of noraml replicaion
+	// delay and the duration of a search cache entry in Monorail. In default,
+	// it is set to "20m".
+	IssueUpdateThrottleDuration time.Duration `gae:",noindex"`
 }
 
 // updateIfChanged updates the Assigner entity, based on the valid config.
 //
-// This Returns whether the content has been updated.
+// It returns true if an update has been performed. False, otherwise.
 func (a *Assigner) updateIfChanged(c context.Context, cfg *config.Assigner, rev string) bool {
 	// skip updating if the revision is the same.
 	if a.ConfigRevision == rev {
@@ -110,6 +125,10 @@ func (a *Assigner) updateIfChanged(c context.Context, cfg *config.Assigner, rev 
 	a.CCsRaw = make([][]byte, len(cfg.Ccs))
 	for i, cc := range cfg.Ccs {
 		a.CCsRaw[i], _ = proto.Marshal(cc)
+	}
+	a.IssueUpdateThrottleDuration = defaultIssueUpdateThrottleDuration
+	if cfg.IssueUpdateThrottleDuration != nil {
+		a.IssueUpdateThrottleDuration, _ = ptypes.Duration(cfg.IssueUpdateThrottleDuration)
 	}
 
 	return true
