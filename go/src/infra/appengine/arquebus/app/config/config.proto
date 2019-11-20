@@ -97,4 +97,11 @@ message Assigner {
   // Comment is an additional message that is added to the body of the issue
   // comment that is posted when an issue gets updated.
   string comment = 10;
+
+  // This is the duration of an window, where an issue can be updated at most
+  // once. For example, if an issue was updated, then Arquebus will not update
+  // the issue again for the time duration, specified in this field.
+  //
+  // If this field is optional, and "20m" is the default value.
+  google.protobuf.Duration issue_update_throttle_duration = 11;
 }
