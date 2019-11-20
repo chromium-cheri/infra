@@ -114,6 +114,13 @@ func TestHistogramsCheck(t *testing.T) {
 		})
 	})
 
+	Convey("Analyze XML file with no errors: good expiry date, expiry on new line", t, func() {
+		results := analyzeHistogramTestFile(t, "expiry/expiry_new_line.xml", patchPath, inputDir)
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			defaultExpiryInfoLine("expiry/expiry_new_line.xml", 4),
+		})
+	})
+
 	Convey("Analyze XML file with no expiry", t, func() {
 		results := analyzeHistogramTestFile(t, "expiry/no_expiry.xml", patchPath, inputDir)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
@@ -306,6 +313,7 @@ func TestHistogramsCheck(t *testing.T) {
 				Category:  category + "/Obsolete",
 				Message:   obsoleteDateError,
 				StartLine: 4,
+				EndLine:   6,
 				Path:      "obsolete/obsolete_no_date.xml",
 			},
 			defaultExpiryInfo("obsolete/obsolete_no_date.xml"),
@@ -316,15 +324,15 @@ func TestHistogramsCheck(t *testing.T) {
 		fullPath := "obsolete/obsolete_unformatted_date.xml"
 		results := analyzeHistogramTestFile(t, "obsolete/obsolete_unformatted_date.xml", patchPath, inputDir)
 		So(results, ShouldResemble, []*tricium.Data_Comment{
-			makeObsoleteDateError(fullPath, 4),
+			makeObsoleteDateError(fullPath, 4, 6),
 			defaultExpiryInfoLine(fullPath, 3),
-			makeObsoleteDateError(fullPath, 14),
+			makeObsoleteDateError(fullPath, 14, 16),
 			defaultExpiryInfoLine(fullPath, 13),
-			makeObsoleteDateError(fullPath, 24),
+			makeObsoleteDateError(fullPath, 24, 26),
 			defaultExpiryInfoLine(fullPath, 23),
-			makeObsoleteDateError(fullPath, 34),
+			makeObsoleteDateError(fullPath, 34, 36),
 			defaultExpiryInfoLine(fullPath, 33),
-			makeObsoleteDateError(fullPath, 44),
+			makeObsoleteDateError(fullPath, 44, 46),
 			defaultExpiryInfoLine(fullPath, 43),
 		})
 	})
@@ -345,6 +353,7 @@ func TestHistogramsCheck(t *testing.T) {
 				Category:  category + "/Owners",
 				Message:   oneOwnerError,
 				StartLine: 4,
+				EndLine:   4,
 				Path:      "owners/one_owner.xml",
 			},
 			defaultExpiryInfo("owners/one_owner.xml"),
@@ -358,6 +367,7 @@ func TestHistogramsCheck(t *testing.T) {
 				Category:  category + "/Owners",
 				Message:   oneOwnerError,
 				StartLine: 3,
+				EndLine:   3,
 				Path:      "owners/no_owners.xml",
 			},
 			defaultExpiryInfo("owners/no_owners.xml"),
@@ -371,6 +381,7 @@ func TestHistogramsCheck(t *testing.T) {
 				Category:  category + "/Owners",
 				Message:   firstOwnerTeamError,
 				StartLine: 4,
+				EndLine:   5,
 				Path:      "owners/first_team_owner.xml",
 			},
 			defaultExpiryInfo("owners/first_team_owner.xml"),
@@ -384,6 +395,7 @@ func TestHistogramsCheck(t *testing.T) {
 				Category:  category + "/Owners",
 				Message:   firstOwnerTeamError,
 				StartLine: 4,
+				EndLine:   5,
 				Path:      "owners/first_owner_file.xml",
 			},
 			defaultExpiryInfo("owners/first_owner_file.xml"),
@@ -397,6 +409,7 @@ func TestHistogramsCheck(t *testing.T) {
 				Category:  category + "/Owners",
 				Message:   oneOwnerTeamError,
 				StartLine: 4,
+				EndLine:   4,
 				Path:      "owners/first_team_one_owner.xml",
 			},
 			defaultExpiryInfo("owners/first_team_one_owner.xml"),
@@ -410,6 +423,7 @@ func TestHistogramsCheck(t *testing.T) {
 				Category:  category + "/Owners",
 				Message:   oneOwnerTeamError,
 				StartLine: 4,
+				EndLine:   4,
 				Path:      "owners/first_file_one_owner.xml",
 			},
 			defaultExpiryInfo("owners/first_file_one_owner.xml"),
@@ -501,11 +515,12 @@ func defaultExpiryInfoLine(path string, startLine int) *tricium.Data_Comment {
 	}
 }
 
-func makeObsoleteDateError(path string, startLine int) *tricium.Data_Comment {
+func makeObsoleteDateError(path string, startLine int, endLine int) *tricium.Data_Comment {
 	return &tricium.Data_Comment{
 		Category:  category + "/Obsolete",
 		Message:   obsoleteDateError,
 		StartLine: int32(startLine),
+		EndLine:   int32(endLine),
 		Path:      path,
 	}
 }
