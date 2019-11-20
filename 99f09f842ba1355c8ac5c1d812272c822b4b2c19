@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "746addde_6aab53af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:08:45Z",
+      "side": 1,
+      "message": "Question: Is there one generated patch per changed file? I thought there was one for the whole change which included changes to all files?",
+      "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153498cc_4276b123",
+        "filename": "go/src/infra/tricium/functions/metrics/create_diff.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:08:45Z",
+      "side": 1,
+      "message": "1. Usage info could be added here.\n2. Perhaps the script could exit and print usage if there are not 2 args.",
+      "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f17fb9a_4a81f9fc",
+        "filename": "go/src/infra/tricium/functions/metrics/create_diff.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:08:45Z",
+      "side": 1,
+      "message": "\"folder\" is a synonym of \"directory\", this could also optionally be called FILE_DIR or something.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca02b6c1_6e473af0",
+        "filename": "go/src/infra/tricium/functions/metrics/create_diff.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:08:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t get the directory of the script; rather it gets the pwd when the script is invoked.\n\nOne simple way to get the dirname of the script is `DIR\u003d\"$(dirname $0)\"`, more discussion online... (e.g. https://stackoverflow.com/questions/59895/get-the-source-directory-of-a-bash-script-from-within-the-script-itself)",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375f2b52_39fa96ed",
+        "filename": "go/src/infra/tricium/functions/metrics/create_diff.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:08:45Z",
+      "side": 1,
+      "message": "Nit: for consistency you can write \"initialize\"; the other verbs don\u0027t have an \"-s\".",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db1d46f_966c430a",
+        "filename": "go/src/infra/tricium/functions/metrics/create_diff.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-20T00:08:45Z",
+      "side": 1,
+      "message": "Why \"ci-\"?",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "99f09f842ba1355c8ac5c1d812272c822b4b2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
