@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31da4644_92d57421",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart-page/mr-chart-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-20T21:48:15Z",
+      "side": 1,
+      "message": "This section is copied from https://cs.chromium.org/chromium/infra/appengine/monorail/templates/tracker/issue-chart-body.ezt?l\u003d1",
+      "revId": "6f2e09f73685e5b7d3e3e754a336263c6e1ef1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415d079c_2558cf25",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-20T21:48:15Z",
+      "side": 1,
+      "message": "Add JSDoc",
+      "revId": "6f2e09f73685e5b7d3e3e754a336263c6e1ef1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40551ab1_5deed839",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-20T21:48:15Z",
+      "side": 1,
+      "message": "A bit more explaination plz",
+      "range": {
+        "startLine": 371,
+        "startChar": 10,
+        "endLine": 371,
+        "endChar": 42
+      },
+      "revId": "6f2e09f73685e5b7d3e3e754a336263c6e1ef1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5add2e7_56d1a25d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-20T21:48:15Z",
+      "side": 1,
+      "message": "Remove this section entirely",
+      "range": {
+        "startLine": 750,
+        "startChar": 7,
+        "endLine": 750,
+        "endChar": 11
+      },
+      "revId": "6f2e09f73685e5b7d3e3e754a336263c6e1ef1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61d9215_9f32458f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-20T21:48:15Z",
+      "side": 1,
+      "message": "In production today, aka prior to this cl landing, this page set and parsed urlParams, so whatever this page set was the truth. But I\u0027ve refactored this to be a dependent of mr-app which lowercases params before passing onto children.\n\nAdditionally all other params were lowercased. So this only makes sense.\n\nThough to preserve functionality of old linkes that use labelPrefix, we may need to add lower-case everything in _setPropsFromQueryParams()",
+      "range": {
+        "startLine": 919,
+        "startChar": 10,
+        "endLine": 919,
+        "endChar": 17
+      },
+      "revId": "6f2e09f73685e5b7d3e3e754a336263c6e1ef1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
