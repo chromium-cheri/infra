@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "047193ba_c74c052b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-11-20T19:06:08Z",
+      "side": 1,
+      "message": "if you followed the error pathway above, then what is sv\u0027s value? My guess is nil. In which case, anything code that later attempts to index into store.StableVersions will throw a panic.\n\nIf you\u0027re going to squelch an error above, then I think at least ensure sv is an initialized empty map instead of nil.",
+      "revId": "cf0ecb364325d731f248a57361c99a15f1f32da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
