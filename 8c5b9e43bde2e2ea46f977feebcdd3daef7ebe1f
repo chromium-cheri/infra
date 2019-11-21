@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "82641e95_25fec904",
+        "filename": "go/src/infra/appengine/lab-inventory/OWNERS",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-11-21T12:53:26Z",
+      "side": 1,
+      "message": "please don\u0027t use my google account on public repos",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 8
+      },
+      "revId": "8c5b9e43bde2e2ea46f977feebcdd3daef7ebe1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52a23d36_37fd6193",
         "filename": "go/src/infra/appengine/lab-inventory/api/gen.go",
         "patchSetId": 6
