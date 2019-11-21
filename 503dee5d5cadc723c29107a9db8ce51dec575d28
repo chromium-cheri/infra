@@ -16,6 +16,24 @@
       "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be517b83_3117f959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-21T01:27:32Z",
+      "side": 1,
+      "message": "Right now, I don\u0027t think we\u0027re commenting on summary. The only time we look at the summary is if units\u003d\"microseconds\" I think, but we\u0027re leaving the comment on the \"units\" attribute rather than the summary. I can change this to leave the comment on the summary instead?",
+      "parentUuid": "b8145409_618bcfbf",
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
