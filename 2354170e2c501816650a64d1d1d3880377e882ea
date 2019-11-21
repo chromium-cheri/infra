@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "689e2581_fc582ffe",
+        "filename": "3pp/cpython/python_ssl_suffix.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1111977
+      },
+      "writtenOn": "2019-11-21T18:53:45Z",
+      "side": 1,
+      "message": "I feel your pain; AFAICS there\u0027s no standardization around this :-( Go needs to hardcode a bunch of locations as well: https://golang.org/src/crypto/x509/root_linux.go and https://golang.org/src/crypto/x509/root_unix.go, for example.",
+      "parentUuid": "68f6fc27_6310ad71",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "2354170e2c501816650a64d1d1d3880377e882ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d7ca56d_a519543c",
         "filename": "3pp/cpython3/README.md",
         "patchSetId": 2
