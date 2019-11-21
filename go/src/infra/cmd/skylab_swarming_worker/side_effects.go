@@ -5,6 +5,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"strings"
@@ -13,13 +14,17 @@ import (
 	"github.com/pkg/errors"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/side_effects"
+	"go.chromium.org/luci/auth"
 	"infra/cmd/skylab_swarming_worker/internal/annotations"
+	"infra/libs/skylab/cloudkms"
 	"infra/libs/skylab/sideeffects"
 )
 
+const keyPath = "projects/cros-test-platform-kms/locations/global/keyRings/tko/cryptoKeys/default"
+
 // parseSideEffectsConfig parses and validates a side_effects.Config JSONpb
 // string.
-func parseSideEffectsConfig(content string, logdogOutput io.Writer) (sec *side_effects.Config, err error) {
+func parseSideEffectsConfig(ctx context.Context, content string, logdogOutput io.Writer) (sec *side_effects.Config, err error) {
 	annotations.SeedStep(logdogOutput, "Parse side_effects.Config")
 	annotations.StepCursor(logdogOutput, "Parse side_effects.Config")
 	annotations.StepStarted(logdogOutput)
@@ -42,6 +47,21 @@ func parseSideEffectsConfig(content string, logdogOutput io.Writer) (sec *side_e
 	if err := sideeffects.ValidateConfig(&c); err != nil {
 		return nil, errors.Wrap(err, "parse side_effects.Config")
 	}
+
+	o := auth.Options{
+		Method: auth.LUCIContextMethod,
+		Scopes: []string{
+			auth.OAuthScopeEmail,
+		},
+	}
+	ckc, err := cloudkms.NewClient(ctx, o, keyPath)
+	if err != nil {
+		return nil, errors.Wrap(err, "parse side_effects.Config")
+	}
+	if err = sideeffects.PopulateTKOPasswordFile(ctx, ckc, &c); err != nil {
+		return nil, errors.Wrap(err, "parse side_effects.Config")
+	}
+
 	return &c, nil
 }
 

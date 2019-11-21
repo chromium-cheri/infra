@@ -149,7 +149,7 @@ func mainInner(a *args) error {
 	gsBucket := "chromeos-autotest-results"
 
 	if a.sideEffectsConfig != "" {
-		sec, err := parseSideEffectsConfig(a.sideEffectsConfig, annotWriter)
+		sec, err := parseSideEffectsConfig(ctx, a.sideEffectsConfig, annotWriter)
 		if err != nil {
 			return err
 		}
