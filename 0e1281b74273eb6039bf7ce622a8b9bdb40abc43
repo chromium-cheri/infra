@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24365952_1beb808a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-21T17:22:00Z",
+      "side": 1,
+      "message": "why not in parallel?",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 4
+      },
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f796cd9_1120fb97",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-21T17:22:00Z",
+      "side": 1,
+      "message": "are you sure err can be ignored?",
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46f8a223_f13bd115",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-21T17:22:00Z",
+      "side": 1,
+      "message": "Note that this is best effort, since memcache can\u0027t guarantee anything.\n\nIn light of this, do you really need this configurable? If not, you can get rid of this + entry in data store.",
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
