@@ -52,6 +52,69 @@
       "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "650a6663_fc9b6aea",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-21T21:39:53Z",
+      "side": 1,
+      "message": "I wonder if there\u0027s a clearer name here. (I can\u0027t think of anything; if there\u0027s no clearer name, maybe it\u0027s worth adding a comment noting that it\u0027s a map of (start or end) tag to line numbers?",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d173b8_5ad2cecd",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-21T21:39:53Z",
+      "side": 1,
+      "message": "Are we assuming owner end tag is always on the same line as start tag?",
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb144b2_915e2756",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-21T21:39:53Z",
+      "side": 1,
+      "message": "Optional: How complex would it be to add also track start/end *column*?\n\nIf lineMappings was a map of tag to *position* (line + column number) then startChar and endChar could also be added to the comment range, and the exact range could be highlighted, which might look slightly better or clearer?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
