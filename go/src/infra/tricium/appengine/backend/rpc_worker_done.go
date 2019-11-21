@@ -467,7 +467,7 @@ func createCommentSelections(c context.Context, request *track.AnalyzeRequest, c
 		if err = jsonpb.UnmarshalString(string(comment.Comment), &tcomment); err != nil {
 			return nil, err
 		}
-		selections[i].Included = isChanged && !isSuppressed
+		selections[i].Included = (tcomment.ShowOnUnchangedLines || isChanged) && !isSuppressed
 	}
 
 	return selections, nil
