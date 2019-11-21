@@ -98,6 +98,9 @@ led get-builder -canary 'luci.infra-internal.try:infra-internal-presubmit' | \
   # task slices (which, if we remove the named cache, the two slices will be the
   # same).
   python $SCRIPT_DIR/run_remotely_tweak_task.py | \
+  # Move to public
+  # TODO: need to switch service account as well
+  # led edit -S chromium-swarm.appspot.com -d pool=luci.flex.try | \
   # Tweak dimensions
   led edit -d builder= -d caches= -d os=$TARG_OS | \
   # Remove LUCI global properties
