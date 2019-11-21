@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "022d6c97_e14ffea4",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-21T02:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba35d31_b7c7d832",
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc2f5e89_63ee9fc8",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -77,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "01e227d9_c84416b3",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-21T02:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760f0149_b61ff3f1",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 24
+      },
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c468ebe5_853347e4",
         "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
         "patchSetId": 4
@@ -91,6 +133,24 @@
       "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c154084a_b6922f99",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-21T02:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c468ebe5_853347e4",
+      "revId": "dc1d99587d09af41eb50a92760f8cf397d6fb685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
