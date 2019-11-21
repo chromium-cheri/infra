@@ -90,11 +90,21 @@ func (c *Client) ScheduleBuild(ctx context.Context, request *test_platform.Reque
 	return c.scheduleBuildRaw(ctx, reqStruct, tags)
 }
 
+const defaultRequestTag = "request"
+
 // scheduleBuildRaw schedules a new cros_test_platform build for the given request struct.
 func (c *Client) scheduleBuildRaw(ctx context.Context, request *structpb.Struct, tags []string) (int64, error) {
 	recipeStruct := &structpb.Struct{}
 	recipeStruct.Fields = map[string]*structpb.Value{
-		"request": {Kind: &structpb.Value_StructValue{StructValue: request}},
+		"requests": {
+			Kind: &structpb.Value_StructValue{
+				StructValue: &structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						defaultRequestTag: {Kind: &structpb.Value_StructValue{StructValue: request}},
+					},
+				},
+			},
+		},
 	}
 	tagPairs, err := splitTagPairs(tags)
 	if err != nil {
