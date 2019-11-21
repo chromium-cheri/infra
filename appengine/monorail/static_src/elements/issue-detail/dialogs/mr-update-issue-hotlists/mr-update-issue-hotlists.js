@@ -184,32 +184,44 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
     if (!issueRefs || !changes) return;
 
     const promises = [];
-    if (changes.added && changes.added.length) {
-      promises.push(prpcClient.call(
-          'monorail.Features', 'AddIssuesToHotlists', {
-            hotlistRefs: changes.added,
-            issueRefs,
-          }
-      ));
-    }
-    if (changes.removed && changes.removed.length) {
-      promises.push(prpcClient.call(
-          'monorail.Features', 'RemoveIssuesFromHotlists', {
-            hotlistRefs: changes.removed,
-            issueRefs,
-          }
-      ));
-    }
-    if (changes.created) {
-      promises.push(prpcClient.call(
-          'monorail.Features', 'CreateHotlist', {
-            name: changes.created.name,
-            summary: changes.created.summary,
-            issueRefs,
-          }
-      ));
-    }
 
+    if (true) {
+      promises.push(prpcClient.call(
+	  'monorail.Features', 'UpdateHotlistSettings', {
+	    hotlistRef: {name: 'Hotlist-1', owner: {display_name: 'jojwang@google.com'}},
+	    update_mask: 'summary,description',
+	    summary: 'new summary',
+	    description: 'new description',
+	    name: 'Hotlist-1',
+	  }));
+    } else {
+
+      if (changes.added && changes.added.length) {
+	promises.push(prpcClient.call(
+            'monorail.Features', 'AddIssuesToHotlists', {
+              hotlistRefs: changes.added,
+              issueRefs,
+            }
+	));
+      }
+      if (changes.removed && changes.removed.length) {
+	promises.push(prpcClient.call(
+            'monorail.Features', 'RemoveIssuesFromHotlists', {
+              hotlistRefs: changes.removed,
+              issueRefs,
+            }
+	));
+      }
+      if (changes.created) {
+	promises.push(prpcClient.call(
+            'monorail.Features', 'CreateHotlist', {
+              name: changes.created.name,
+              summary: changes.created.summary,
+              issueRefs,
+            }
+	));
+      }
+    }
     try {
       await Promise.all(promises);
 
