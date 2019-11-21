@@ -184,6 +184,7 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
     if (!issueRefs || !changes) return;
 
     const promises = [];
+
     if (changes.added && changes.added.length) {
       promises.push(prpcClient.call(
           'monorail.Features', 'AddIssuesToHotlists', {
