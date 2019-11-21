@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8351990e_f1b68ffb",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-21T20:16:21Z",
+      "side": 1,
+      "message": "Can we not name this details?\n\nThe details route is clearly the settings page:\nhttps://screenshot.googleplex.com/QZYxgW9ZTjz.png",
+      "revId": "12177bcf43da892318cca18c88c019242817d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a7b7e0_1e13d968",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-21T20:16:21Z",
+      "side": 1,
+      "message": "In some ways the user pages which include the hostlist pages shouldn\u0027t even be here and should be its own entry point\n\nHierachy-wise, here\u0027s what I envision:\n\nPrepend everything with mr-\napp:\n  header:\n    dropdown\n    search-bar\n  list-page OR grid-page OR chart-page\n\nuser:\n  user-header:\n  profile OR updates OR settings OR saved-queries OR hotlist",
+      "revId": "12177bcf43da892318cca18c88c019242817d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
