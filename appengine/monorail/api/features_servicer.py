@@ -343,6 +343,43 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
     return features_pb2.UpdateHotlistRolesResponse()
 
   @monorail_servicer.PRPCMethod
+  def UpdateHotlistSettings(self, mc, request):
+    """Update the hotlist settings."""
+    hotlist_id = converters.IngestHotlistRef(
+        mc.cnxn, self.services.user, self.services.features,
+        request.hotlist_ref)
+    if request.update_mask.paths:
+      # Filter update using update_mask.paths if there are paths.
+      name, summary, description, is_private, default_col_spec = (
+          None, None, None, None, None)
+      for path in request.update_mask.paths:
+        if path == 'name':
+          name = request.name
+        elif path == 'summary':
+          summary = request.summary
+        elif path == 'description':
+          description = request.description
+        elif path == 'is_private':
+          is_private = request.is_private
+        elif path == 'default_col_spec':
+          default_col_spec = request.default_col_spec
+        else:
+          raise exceptions.InputException(
+              'Unmappable path %s in update_mask' % path)
+    else:
+      # User all values found in request to update hotlist settings.
+      name, summary, description, is_private, default_col_spec = (
+          request.name, request.summary, request.description,
+          request.is_private, request.default_col_spec)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      we.UpdateHotlistSettings(
+          hotlist_id, name=name, summary=summary, description=description,
+          is_private=is_private, default_col_spec=default_col_spec)
+
+    return features_pb2.UpdateHotlistSettingsRequest()
+
+  @monorail_servicer.PRPCMethod
   def DeleteHotlist(self, mc, request):
     """Delete the given hotlist"""
     hotlist_id = converters.IngestHotlistRef(
