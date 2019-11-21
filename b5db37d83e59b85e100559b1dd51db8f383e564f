@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ae4967d_6a04e1b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-21T21:03:45Z",
+      "side": 1,
+      "message": "do a real test with skylab add-duts *** a_csv_with_pool_info",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "b5db37d83e59b85e100559b1dd51db8f383e564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288df00e_149778a1",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-21T21:03:45Z",
+      "side": 1,
+      "message": "we need to support non-critical pool as it\u0027s designed to pass in pool like performance \u0026 faft.",
+      "range": {
+        "startLine": 554,
+        "startChar": 5,
+        "endLine": 554,
+        "endChar": 28
+      },
+      "revId": "b5db37d83e59b85e100559b1dd51db8f383e564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
