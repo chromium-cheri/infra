@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "38466fe1_76272351",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-21T02:36:44Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "c36101cb_2b11afb2",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 65
+      },
+      "revId": "5551dd112718e0224073f16e47ed43c245fd0cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9de0eef_95ddb49f",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "863760e3_a97d5b25",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-21T02:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9de0eef_95ddb49f",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "5551dd112718e0224073f16e47ed43c245fd0cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7997d440_ca99f481",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "5551dd112718e0224073f16e47ed43c245fd0cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e6e75d_6f835f8b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/side_effects.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-21T02:36:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7997d440_ca99f481",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "5551dd112718e0224073f16e47ed43c245fd0cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
