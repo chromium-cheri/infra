@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "955969a6_c90c3a42",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-11-21T22:12:38Z",
+      "side": 1,
+      "message": "When I tried this while writing CL:1911373, I got a syntax error where Go didn\u0027t believe MultiError was a slice. (Line marked in the deletion side.) If this compiles, it\u0027s fine, but I\u0027m confused why it works now and didn\u0027t before.",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 29
+      },
+      "revId": "ba95fce832c3a2c355f6fb5254fd16540c353428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
