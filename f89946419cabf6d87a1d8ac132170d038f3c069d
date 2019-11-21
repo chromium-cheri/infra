@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e42e49a_c38d4dba",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-21T17:57:34Z",
+      "side": 1,
+      "message": "subscribedQuery and queryParamsHaveChanged are the two methods we should use throughout the app. Since almost all pages listen for query parameter changes, they\u0027re often over-subscribed and update when not needed.",
+      "revId": "f89946419cabf6d87a1d8ac132170d038f3c069d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b996e70f_37cb1452",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-21T17:57:34Z",
+      "side": 1,
+      "message": "Let queryParams change drive this page",
+      "revId": "f89946419cabf6d87a1d8ac132170d038f3c069d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

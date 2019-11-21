@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a53555f_5d19753f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/chops-chart.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-21T17:57:34Z",
+      "side": 0,
+      "message": "FYI there was no reason to dynamically import this. This just slows things down and makes the app more complex",
+      "revId": "ea941a9910b797eb29a8d2fae85e19c6e8ab3afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
