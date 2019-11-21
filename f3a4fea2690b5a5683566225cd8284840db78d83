@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "d66eabba_317fbeb7",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-21T21:45:58Z",
+      "side": 1,
+      "message": "I have added logging, and edited the design document to spell this out.",
+      "parentUuid": "58602d20_6e34e0b5",
+      "range": {
+        "startLine": 1551,
+        "startChar": 27,
+        "endLine": 1551,
+        "endChar": 78
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d2c4a0c_a2b9d4a7",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 4
@@ -247,6 +271,30 @@
       "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f27326f0_d1b9ba11",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-21T21:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0af344b_681ab528",
+      "range": {
+        "startLine": 1581,
+        "startChar": 22,
+        "endLine": 1581,
+        "endChar": 79
+      },
+      "revId": "f3a4fea2690b5a5683566225cd8284840db78d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
