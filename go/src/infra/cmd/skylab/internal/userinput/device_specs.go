@@ -17,6 +17,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
+var defaultCriticalPool = mustBeValidCriticalPool("DUT_POOL_QUOTA")
+
 // GetDeviceSpecs interactively obtains inventory.DeviceUnderTest from the
 // user.
 //
@@ -207,12 +209,18 @@ func parseMCSV(text string) ([]*inventory.DeviceUnderTest, error) {
 		if err != nil {
 			return nil, errors.Annotate(err, fmt.Sprintf(`nonconforming entry for csv file on line %d`, linum)).Err()
 		}
-		out = append(out, deviceUnderTestOfMcsvRecord(mcsvRecord))
+		dut, err := deviceUnderTestOfMcsvRecord(mcsvRecord)
+		if err != nil {
+			return nil, errors.Annotate(err, fmt.Sprintf(`internal error on line %d`, linum)).Err()
+		}
+		out = append(out, dut)
 	}
 
 	return out, nil
 }
 
+// looksLikeHeader heuristically determines whether a CSV line looks like
+// a CSV header for the MCSV format.
 func looksLikeHeader(rec []string) bool {
 	if len(rec) == 0 {
 		return false
@@ -220,10 +228,14 @@ func looksLikeHeader(rec []string) bool {
 	return rec[0] == "host"
 }
 
+// parseMcsvRecord takes a row of a csv file and inflates it into a mcsvRecord
+// it rejects unknown fields and rows that have the wrong length.
+// parseMcsvRecord also applies default values to fields that have default values
+// parseMcsvRecord does not attempt to determine whether values of enum-like fields are valid.
 func parseMcsvRecord(header []string, rec []string) (*mcsvRecord, error) {
 	out := &mcsvRecord{}
 	if len(header) != len(rec) {
-		return nil, errors.New(fmt.Sprintf("length mismatch: expected (%d) actual (%d)", len(header), len(rec)))
+		return nil, fmt.Errorf("length mismatch: expected (%d) actual (%d)", len(header), len(rec))
 	}
 	for i := range header {
 		name := header[i]
@@ -245,10 +257,13 @@ func parseMcsvRecord(header []string, rec []string) (*mcsvRecord, error) {
 			out.powerunitHostname = value
 		case "powerunit_outlet", "powerunitOutlet":
 			out.powerunitOutlet = value
+		case "critical_pool", "criticalPool":
+			out.criticalPool = value
 		default:
 			return nil, errors.New(fmt.Sprintf(`unknown field: %s`, name))
 		}
 	}
+	out.applyDefaults()
 	return out, nil
 }
 
@@ -266,7 +281,7 @@ func dutAddAttributeIfNonzero(dut *inventory.DeviceUnderTest, key string, value 
 	}
 }
 
-func deviceUnderTestOfMcsvRecord(rec *mcsvRecord) *inventory.DeviceUnderTest {
+func deviceUnderTestOfMcsvRecord(rec *mcsvRecord) (*inventory.DeviceUnderTest, error) {
 	out := &inventory.DeviceUnderTest{
 		Common: &inventory.CommonDeviceSpecs{
 			Labels: &inventory.SchedulableLabels{},
@@ -275,6 +290,17 @@ func deviceUnderTestOfMcsvRecord(rec *mcsvRecord) *inventory.DeviceUnderTest {
 	out.Common.Hostname = &rec.host
 	out.Common.Labels.Board = &rec.board
 	out.Common.Labels.Model = &rec.model
+
+	// add critical pool if recognized. an unrecognized critical pool is fatal
+	pool, poolOK := inventory.SchedulableLabels_DUTPool_value[rec.criticalPool]
+	if poolOK {
+		p := inventory.SchedulableLabels_DUTPool(pool)
+		out.Common.Labels.CriticalPools = append(out.Common.Labels.CriticalPools, p)
+	} else {
+		err := fmt.Errorf("deviceUnderTestOfMcsvRecord: invalid critical pool (%s) keys must be one of (%v)", rec.criticalPool, inventory.SchedulableLabels_DUTPool_name)
+		return nil, err
+	}
+
 	// servo_host and servo_port is optional
 	dutAddAttributeIfNonzero(out, `servo_host`, rec.servoHost)
 	dutAddAttributeIfNonzero(out, `servo_port`, rec.servoPort)
@@ -283,7 +309,7 @@ func deviceUnderTestOfMcsvRecord(rec *mcsvRecord) *inventory.DeviceUnderTest {
 	// powerunit information is optional.
 	dutAddAttributeIfNonzero(out, `powerunit_hostname`, rec.powerunitHostname)
 	dutAddAttributeIfNonzero(out, `powerunit_outlet`, rec.powerunitOutlet)
-	return out
+	return out, nil
 }
 
 func validateSameStringArray(expected []string, actual []string) error {
@@ -353,9 +379,10 @@ var mcsvFields = []string{
 	"servo_serial",
 	"powerunit_hostname",
 	"powerunit_outlet",
+	"critical_pool",
 }
 
-const mcsvFieldsPrompt = `host,board,model,servo_host,servo_port,servo_serial,powerunit_hostname,powerunit_outlet`
+const mcsvFieldsPrompt = `host,board,model,servo_host,servo_port,servo_serial,powerunit_hostname,powerunit_outlet,critical_pool`
 
 type mcsvRecord struct {
 	host              string
@@ -366,6 +393,13 @@ type mcsvRecord struct {
 	servoSerial       string
 	powerunitHostname string
 	powerunitOutlet   string
+	criticalPool      string
+}
+
+func (m *mcsvRecord) applyDefaults() {
+	if m.criticalPool == "" {
+		m.criticalPool = defaultCriticalPool
+	}
 }
 
 func validateMcsvRecord(rec *mcsvRecord) error {
@@ -392,6 +426,12 @@ func validateMcsvRecord(rec *mcsvRecord) error {
 	hasPowerunitOutlet := (rec.powerunitOutlet != "")
 	if hasPowerunitHostname != hasPowerunitOutlet {
 		return errors.New("powerunit_hostname and powerunit_outlet must both be empty or both be non-empty")
+	}
+	if rec.criticalPool == "" {
+		return errors.New("critical pool cannot be empty")
+	}
+	if _, ok := inventory.SchedulableLabels_DUTPool_value[rec.criticalPool]; !ok {
+		return fmt.Errorf("validateMcsvRecord: invalid critical pool (%s) keys must be one of (%v)", rec.criticalPool, inventory.SchedulableLabels_DUTPool_name)
 	}
 	return nil
 }
@@ -508,3 +548,13 @@ const example = `{
 		"serialNumber": "5CD45009QJ"
 	}
 }`
+
+// mustBeValidCriticalPool checks whether a given string is a valid DUTPool label.
+// it is similar to regexp.MustCompile and intended to be used with global pseudo-constants.
+func mustBeValidCriticalPool(s string) string {
+	if _, ok := inventory.SchedulableLabels_DUTPool_value[s]; !ok {
+		err := fmt.Errorf("mustBeValidCriticalPool: invalid critical pool (%s). pool must be one of (%v)", s, inventory.SchedulableLabels_DUTPool_name)
+		panic(err)
+	}
+	return s
+}

@@ -235,7 +235,11 @@ func getAttrMap(dut *inventory.DeviceUnderTest) map[string]string {
 
 func TestDeviceUnderTestOfMcsvRecordEmptyServoSerial(t *testing.T) {
 	input := &mcsvRecord{servoSerial: "", servoHost: "4"}
-	dut := deviceUnderTestOfMcsvRecord(input)
+	input.applyDefaults()
+	dut, err := deviceUnderTestOfMcsvRecord(input)
+	if err != nil {
+		panic(err)
+	}
 	foundAttrs := getAttrMap(dut)
 	expected := map[string]string{
 		"servo_host": "4",
@@ -250,14 +254,16 @@ var testValidCSVTable = []struct {
 	name string
 	in   string
 }{
-	{true, "missing nothing", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
-	{false, "missing servo_port", "xxx-host,xxx-board,xxx-model,xxx-servo_host,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
-	{false, "missing servo_host", "xxx-host,xxx-board,xxx-model,,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
-	{true, "missing servo_host and servo_port", "xxx-host,xxx-board,xxx-model,,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet"},
-	{true, "missing servo_serial", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,,xxx-powerunit_hostname,xxx-powerunit_outlet"},
-	{false, "missing powerunit_hostname", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,xxx-powerunit_outlet"},
-	{false, "missing powerunit_outlet", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,"},
-	{true, "missing powerunit_hostname and powerunit_outlet", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,"},
+	{true, "missing nothing", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet,DUT_POOL_QUOTA"},
+	{false, "missing servo_port", "xxx-host,xxx-board,xxx-model,xxx-servo_host,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet,DUT_POOL_QUOTA"},
+	{false, "missing servo_host", "xxx-host,xxx-board,xxx-model,,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet,DUT_POOL_QUOTA"},
+	{true, "missing servo_host and servo_port", "xxx-host,xxx-board,xxx-model,,,xxx-servo_serial,xxx-powerunit_hostname,xxx-powerunit_outlet,DUT_POOL_QUOTA"},
+	{true, "missing servo_serial", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,,xxx-powerunit_hostname,xxx-powerunit_outlet,DUT_POOL_QUOTA"},
+	{false, "missing powerunit_hostname", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,xxx-powerunit_outlet,DUT_POOL_QUOTA"},
+	{false, "missing powerunit_outlet", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,xxx-powerunit_hostname,,DUT_POOL_QUOTA"},
+	{true, "missing powerunit_hostname and powerunit_outlet", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,,DUT_POOL_QUOTA"},
+	{true, "defaulted critical pool", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,,"},
+	{false, "invalid critical pool", "xxx-host,xxx-board,xxx-model,xxx-servo_host,xxx-servo_port,xxx-servo_serial,,,@@@@@@@@@@"},
 }
 
 func TestValidCSV(t *testing.T) {
