@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import {LitElement, html, css} from 'lit-element';
+import 'chart.js/dist/Chart.bundle.min.js';
 
 /**
  * `<chops-chart>`
@@ -45,8 +46,7 @@ export class ChopsChart extends LitElement {
     this.options = {};
   }
 
-  async updated(changedProperties) {
-    await import(/* webpackChunkName: "chartjs" */ 'chart.js/dist/Chart.bundle.min.js');
+  updated(changedProperties) {
     if (!this._chart) {
       const {type, data, options} = this;
       const ctx = this.shadowRoot.querySelector('canvas').getContext('2d');
