@@ -78,6 +78,7 @@ class ProjectCfgTest(unittest.TestCase):
               dimensions: "pool:Chrome"
               dimensions: "cpu:"
               priority: 108
+              properties: "{}"
               recipe {
                 properties: "predefined-property:x"
                 properties_j: "predefined-property-bool:true"
