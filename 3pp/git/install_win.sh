@@ -46,9 +46,13 @@ fi
 ./cmd/git.exe config -f $mingw_dir/etc/gitconfig core.fscache      true
 # Disable "Git Credential Manager", which pops modal dialogs when we don't
 # want it. Kitchen will set credential.helper=luci anyway on bots.
+echo WAT
 ./cmd/git.exe config -f $mingw_dir/etc/gitconfig --unset credential.helper
+echo NAT
 
-
+echo "BASH_SOURCE ${BASH_SOURCE[0]}"
+echo "dirname $(which dirname)"
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
+echo "GOT $SCRIPT_DIR"
 cp $SCRIPT_DIR/profile.d.python.sh etc/profile.d/python.sh
 cp $SCRIPT_DIR/profile.d.vpython.sh etc/profile.d/vpython.sh
