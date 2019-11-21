@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68f6fc27_6310ad71",
+        "filename": "3pp/cpython/python_ssl_suffix.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-21T18:45:37Z",
+      "side": 1,
+      "message": "lgtm, though I really wish there was a more direct way to calculate this.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "2354170e2c501816650a64d1d1d3880377e882ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7ca56d_a519543c",
+        "filename": "3pp/cpython3/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-21T18:45:37Z",
+      "side": 1,
+      "message": "thx :)",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "2354170e2c501816650a64d1d1d3880377e882ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
