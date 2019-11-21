@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "52a23d36_37fd6193",
+        "filename": "go/src/infra/appengine/lab-inventory/api/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-21T08:31:34Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we use this license. This is not part of LUCI project, why not continue to use chrome os license?",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 26
+      },
+      "revId": "8c5b9e43bde2e2ea46f977feebcdd3daef7ebe1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94964787_1dd50a0f",
         "filename": "go/src/infra/appengine/lab-inventory/api/service.proto",
         "patchSetId": 6
