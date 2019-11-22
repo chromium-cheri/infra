@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c059c612_7248d594",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T22:35:54Z",
+      "side": 1,
+      "message": "this is the only usage of clean_task_outputs, so there is no diff whether we pass it or not",
+      "revId": "2aba89a44dc0916fd16281ca9000735583c25e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
