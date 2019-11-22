@@ -16,6 +16,24 @@
       "revId": "ea941a9910b797eb29a8d2fae85e19c6e8ab3afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e1c39c_34674929",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/chops-chart.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T00:26:56Z",
+      "side": 0,
+      "message": "Using a dynamic import hints at webpack to separate the bundle into its own chunk, so that users who don\u0027t use charts can skip downloading and parsing Chart.js. (To visualize the chunks, use `npx webpack --production --analyze`.)",
+      "parentUuid": "8a53555f_5d19753f",
+      "revId": "ea941a9910b797eb29a8d2fae85e19c6e8ab3afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

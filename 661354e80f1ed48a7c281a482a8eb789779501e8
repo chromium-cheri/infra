@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "789c0262_27e19247",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart-page/mr-chart-page.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T00:26:56Z",
+      "side": 1,
+      "message": "Are these needed? Looks like the list view sets them but the grid view doesn\u0027t.",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a72ce8_2ad77942",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart-page/mr-chart-page.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T00:26:56Z",
+      "side": 1,
+      "message": "html style nit: no `style` attributes",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b091b24a_fd3a60f3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T00:26:56Z",
+      "side": 1,
+      "message": "This page and \u003cmr-list-page\u003e both solve the problem of pulling out interesting query params, but in pretty different ways. I\u0027d like us to pick one solution and keep that consistent across both.",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89d4c07_afb5151f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T00:26:56Z",
+      "side": 1,
+      "message": "I think we\u0027ll have better separation of concerns if we handle the queryParams in \u003cmr-chart-page\u003e instead, especially since \u003cmr-chart\u003e is already pretty long. Then \u003cmr-chart\u003e can assume all the properties are set correctly. It would also be more similar to how \u003cmr-list-page\u003e and \u003cmr-grid-page\u003e organize it.\n\nOkay, I realize this is probably here because we\u0027re still reusing the same component for the EZT version? I almost think it\u0027s better to just make a copy of \u003cmr-chart\u003e for the SPA and maintenance-mode the EZT version until deletion.",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffa51e14_6295d4a1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T00:26:56Z",
+      "side": 1,
+      "message": "I think this should be \"value\" instead of \"groupBy\"? Do we not test this case?\nThe simplest thing might be `const groupBy \u003d {value: queryParams[\u0027groupby\u0027] || \u0027\u0027};` at the beginning of the function.",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3061561b_3e487b1b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T00:26:56Z",
+      "side": 1,
+      "message": "nit: this",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
