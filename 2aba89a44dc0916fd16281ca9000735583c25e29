@@ -16,6 +16,24 @@
       "revId": "2aba89a44dc0916fd16281ca9000735583c25e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf473b65_afedf1d9",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-22T23:13:40Z",
+      "side": 1,
+      "message": "I had forgotten to do what I had intended. I\u0027ve added a clause after PS3, line 192 to do shutil.rmdir(options.temp_dir) if this options is set.",
+      "parentUuid": "c059c612_7248d594",
+      "revId": "2aba89a44dc0916fd16281ca9000735583c25e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
