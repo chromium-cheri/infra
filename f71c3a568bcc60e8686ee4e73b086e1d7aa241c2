@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ce006e9_e7523321",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "pool field",
+      "range": {
+        "startLine": 233,
+        "startChar": 31,
+        "endLine": 233,
+        "endChar": 37
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87842143_fd2ebc42",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "fmt.Errorf?",
+      "range": {
+        "startLine": 262,
+        "startChar": 15,
+        "endLine": 262,
+        "endChar": 65
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f73d59_f3b5b4f8",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "it\u0027s already checked in splitPoolList. if it\u0027s not a value here, you won\u0027t put it as criticalPool in splitPoolList",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 303,
+        "endChar": 2
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7311eef4_73527111",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "the two append confuse me a little bit. Why not directly set the value?",
+      "range": {
+        "startLine": 304,
+        "startChar": 35,
+        "endLine": 304,
+        "endChar": 41
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270d14c9_71ff4677",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "It\u0027s not correct. If both self-serve pools \u0026 critical pool are not provided, then it\u0027s set to QUOTA.",
+      "range": {
+        "startLine": 544,
+        "startChar": 52,
+        "endLine": 545,
+        "endChar": 43
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583c0e52_4a6b2454",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "continue or raise error?",
+      "range": {
+        "startLine": 551,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 3
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2670588c_c102854a",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "it\u0027s a multiple pool failure, not duplicated pool failure.",
+      "range": {
+        "startLine": 561,
+        "startChar": 46,
+        "endLine": 561,
+        "endChar": 55
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad1251a9_e9b90546",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "\u0026\u0026 len(selfServePools) \u003d\u003d 0",
+      "range": {
+        "startLine": 566,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 22
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6518a67_0cbf0faa",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "do you need to deduplicate selfServePools?",
+      "range": {
+        "startLine": 569,
+        "startChar": 22,
+        "endLine": 569,
+        "endChar": 36
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8af9afe_8bc0ea08",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "Add failed parse case, e.g. multiple critical pool.",
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ee0b5e_9071930c",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "we probably want to limit the pool should only contain alphabet \u0026 number, as special characters may not be accepted by swarming.",
+      "range": {
+        "startLine": 266,
+        "startChar": 131,
+        "endLine": 266,
+        "endChar": 141
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91406ca_959d2bae",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T00:01:02Z",
+      "side": 1,
+      "message": "test multiple critical pool.",
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
