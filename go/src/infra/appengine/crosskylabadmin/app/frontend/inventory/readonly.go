@@ -35,6 +35,7 @@ import (
 	dsinventory "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory"
 	dssv "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/stableversion"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization"
 	"infra/libs/skylab/inventory"
 )
 
@@ -131,6 +132,23 @@ func (is *ServerImpl) GetStableVersion(ctx context.Context, req *fleet.GetStable
 	}()
 
 	return getStableVersionImpl(ctx, req.BuildTarget, req.Model)
+}
+
+// ReportInventory reports metrics of duts in inventory.
+func (is *ServerImpl) ReportInventory(ctx context.Context, req *fleet.ReportInventoryRequest) (resp *fleet.ReportInventoryResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	store, err := is.newStore(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if err := store.Refresh(ctx); err != nil {
+		return nil, err
+	}
+	utilization.ReportInventoryMetrics(ctx, store.Lab.GetDuts())
+	return &fleet.ReportInventoryResponse{}, nil
 }
 
 // UpdateCachedInventory implements the method from fleet.InventoryServer interface.
