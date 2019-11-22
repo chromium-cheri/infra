@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62bc24ee_bb5c1548",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-22T20:27:25Z",
+      "side": 1,
+      "message": "there is no longer any use for this field in datastore entity. It\u0027s effectively always equal to constant.\nAdd it only when config allows to customize it.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 67
+      },
+      "revId": "b0ab12e246479c8846e0650c473822ba0c4728fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

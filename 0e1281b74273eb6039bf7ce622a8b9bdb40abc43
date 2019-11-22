@@ -116,6 +116,24 @@
       "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aff9e44d_1e17004c",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-22T20:27:25Z",
+      "side": 1,
+      "message": "tl;dr memcache is fine.\n\n\nI\u0027m not worried about use memcache as an optimization to avoid double update spam.\n\n\nI do mind memcache as something on which users may start relying if you allow to configure this. At least you\u0027d need to document that \"worst case regardless of what you configure here, it\u0027ll have no effect\"",
+      "parentUuid": "b5d767f4_d2e63957",
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
