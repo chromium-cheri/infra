@@ -22,6 +22,30 @@
       "revId": "6c54ae537d62fddc36cf97b6a65b5491ea559dae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "392407ad_bb01d524",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1117419
+      },
+      "writtenOn": "2019-11-22T13:57:14Z",
+      "side": 0,
+      "message": "Should we include such a message?  It\u0027s \"expires *after*\" because the actual expiry tends to much significantly later.",
+      "parentUuid": "8b4f7305_63947928",
+      "range": {
+        "startLine": 347,
+        "startChar": 3,
+        "endLine": 349,
+        "endChar": 31
+      },
+      "revId": "6c54ae537d62fddc36cf97b6a65b5491ea559dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
