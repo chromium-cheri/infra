@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d709e5bc_8c9d2164",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart-page/mr-chart-page.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-22T17:20:00Z",
+      "side": 1,
+      "message": "Yes we need this. grid-page should be fixed. Flipping between the list_new\u0027s list mode and grid mode you\u0027ll see the difference in position of the mr-mode-selector\nlist: https://screenshot.googleplex.com/kAnE2OOQRPS.png\nchart: https://screenshot.googleplex.com/MGh57H4GcUX.png\ngrid: https://screenshot.googleplex.com/hkVipifMuor.png",
+      "parentUuid": "789c0262_27e19247",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4a72ce8_2ad77942",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart-page/mr-chart-page.js",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "23852229_6054c90e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart-page/mr-chart-page.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-22T17:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a72ce8_2ad77942",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b091b24a_fd3a60f3",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 11
@@ -47,6 +83,24 @@
       "writtenOn": "2019-11-22T00:26:56Z",
       "side": 1,
       "message": "This page and \u003cmr-list-page\u003e both solve the problem of pulling out interesting query params, but in pretty different ways. I\u0027d like us to pick one solution and keep that consistent across both.",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5700d5_27e41d53",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-22T17:20:00Z",
+      "side": 1,
+      "message": "We should use the \"hasChanged\" attribute of declared properties to assess whether it actually changes. I strongly believe mr-list-page should use this pattern.\n\nIt would look something like this:\n```\nif (changedProperties.has(\u0027projectName\u0027) || changedProperties.has(\u0027currentyQuery\u0027) || changedProperties.has(\u0027currentCan\u0027) || changedProperties.has(\u0027queryParams\u0027)) {\n  this.refresh()\n}\n```",
+      "parentUuid": "b091b24a_fd3a60f3",
       "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fcdbad1a_3e59c11b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-22T17:20:00Z",
+      "side": 1,
+      "message": "I am a fan of making a copy of \u003cmr-chart\u003e for the EZT and call it \u003cmr-chart-ezt\u003e and just letting it sit in maintenance mode. However that would remove the dual-existence constraint and opens the door to more refactoring such as making mr-chart-page a connected litElement, moving  _setPropsFromQueryParams() into mr-chart-page, removing references to queryParams in mr-chart, changing mr-chart\u0027s initialization etc.\n\nThat would stablish good patterns, however that\u0027s a lot of work and the lesson learned here is not lost.\n\nPerhaps if you think it\u0027s really worth it, please do take a stab at it!",
+      "parentUuid": "e89d4c07_afb5151f",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffa51e14_6295d4a1",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 11
@@ -81,6 +153,24 @@
       "writtenOn": "2019-11-22T00:26:56Z",
       "side": 1,
       "message": "I think this should be \"value\" instead of \"groupBy\"? Do we not test this case?\nThe simplest thing might be `const groupBy \u003d {value: queryParams[\u0027groupby\u0027] || \u0027\u0027};` at the beginning of the function.",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30797ab6_75900299",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-22T17:20:00Z",
+      "side": 1,
+      "message": "Nto sure. Trying to touch as little as possible",
+      "parentUuid": "ffa51e14_6295d4a1",
       "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -101,6 +191,24 @@
       "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eeb423d_51c8855b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-22T17:20:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3061561b_3e487b1b",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
