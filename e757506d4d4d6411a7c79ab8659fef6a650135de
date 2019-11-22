@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a944bf95_0255c587",
+        "filename": "3pp/git/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-11-22T18:24:47Z",
+      "side": 1,
+      "message": "do you need to set --with-expat\u003d\"$EXPATDIR\" ?\n\nHave you confirmed that the binaries produced statically link libexpat without that?",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "e757506d4d4d6411a7c79ab8659fef6a650135de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaa6d18e_aad24690",
+        "filename": "3pp/libexpat/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-11-22T18:24:47Z",
+      "side": 1,
+      "message": "is it cleanr/easier to set subdir: \"expat\" in the pb file?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "e757506d4d4d6411a7c79ab8659fef6a650135de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
