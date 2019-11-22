@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e9fa1af_5e7d2347",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T16:18:16Z",
+      "side": 1,
+      "message": "\u003e Unused import base64.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "43d1f091_b5b15929",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d81977_954b941b",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T16:18:16Z",
+      "side": 1,
+      "message": "nit: let\u0027s mix string concatenation and string formatting: \u0027%s_%d.log\u0027 % (path, i)",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bba2e25_cb8d53e7",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T16:18:16Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8e8c43f_1e5fbd00",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T16:18:16Z",
+      "side": 1,
+      "message": "break\n\nor to make this code more clearly entail the intent\n\n  if any(log[\u0027name\u0027] \u003d\u003d MERGE_SCRIPT_LOG_NAME for log in step.get([\u0027logs\u0027]):",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca59825_d7e553fc",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T16:18:16Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027temp_path\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\nPlease Fix",
+      "parentUuid": "94b44070_cd2e738d",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70fd66f0_9cd5ee04",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T16:18:16Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f243132f_004075a2",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T16:18:16Z",
+      "side": 1,
+      "message": "this looks like the default is different every time. Can we create a temp dir if --temp-dir is empty?\n\nideally we also remove the tempdir too",
+      "range": {
+        "startLine": 174,
+        "startChar": 44,
+        "endLine": 174,
+        "endChar": 62
+      },
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
