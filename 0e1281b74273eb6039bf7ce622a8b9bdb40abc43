@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "afcc0151_6e7c5448",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T07:16:09Z",
+      "side": 1,
+      "message": "Now it\u0027s done in parallel.",
+      "parentUuid": "24365952_1beb808a",
+      "range": {
+        "startLine": 196,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 4
+      },
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f796cd9_1120fb97",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 8
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "02ca8596_958bf336",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T07:16:09Z",
+      "side": 1,
+      "message": "Good point. The config validator should validate the value, and it should fallback to the default value with an error message logged, if the config validator and Assigner.updateIfChanged() don\u0027t agree with each other.\n\nHowever, the config field has been removed, and ptypes.Duration() is no longer invoked for the value.",
+      "parentUuid": "6f796cd9_1120fb97",
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46f8a223_f13bd115",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 8
@@ -56,6 +98,24 @@
       "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d767f4_d2e63957",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T07:16:09Z",
+      "side": 1,
+      "message": "Agreed and removed the config. If it becomes necessary, I can easily bring the code back.\n\nAs for the memcache alternative, it will be probably ok to rely on memcached for the thing. Indeed, I believe that monorail.GetIssueStatus() should return the up-to-date information of the issue always, as stated in https://crbug.com/monorail/5629#c5. Even if a fraction of the memcache entries are expired earlier than the intended time OR unavailable, Arquebus will probably work fine.\n\nHow about this? If unreliability of memcache makes noises more than I expect, then I can send a separate CL to change the implementation to Arquebus\u0027s own Datastore table. The time that I spent on writing the memcache statement is \u003c 1h, including tests. It won\u0027t be a huge lose. Also, implementing the datastore requires a separate cron job to remove old data, and, probably, it will take longer than the time that I spent on writing this CL. Let me land this CL first to mitigate the issue, and make a follow-up CL, as you suggested, if things are worse than expected.",
+      "parentUuid": "46f8a223_f13bd115",
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
