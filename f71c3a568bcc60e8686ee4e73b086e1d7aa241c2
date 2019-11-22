@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "4ec52454_13762b84",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T05:59:58Z",
+      "side": 1,
+      "message": "I mean the \"if\" part is not correct, it also requires self-serve pool are not provided.",
+      "parentUuid": "cf81a997_63ff5f16",
+      "range": {
+        "startLine": 544,
+        "startChar": 52,
+        "endLine": 545,
+        "endChar": 43
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "583c0e52_4a6b2454",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
         "patchSetId": 4
@@ -307,6 +331,30 @@
       "side": 1,
       "message": "raise error is better. this code runs when the csv file is being validated, before the deploy has been attempted, it\u0027s better to fail early.",
       "parentUuid": "583c0e52_4a6b2454",
+      "range": {
+        "startLine": 551,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 3
+      },
+      "revId": "f71c3a568bcc60e8686ee4e73b086e1d7aa241c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a36e70c_c5560609",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T05:59:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30d91439_6651f71f",
       "range": {
         "startLine": 551,
         "startChar": 2,

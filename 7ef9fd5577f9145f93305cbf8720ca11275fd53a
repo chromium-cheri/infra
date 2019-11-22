@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11691e65_7e13373b",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T05:59:58Z",
+      "side": 1,
+      "message": "I still don\u0027t get the panic part.\n\ncriticalPools[0] passes inventory.SchedulableLabels_DUTPool_value[pool] check in splitPoolList, how could this be not ok then?",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 3
+      },
+      "revId": "7ef9fd5577f9145f93305cbf8720ca11275fd53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cfbc93c_d18a72a1",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T05:59:58Z",
+      "side": 1,
+      "message": "use inventory.SchedulableLabels_DUTPool(criticalPoolNum) directly",
+      "range": {
+        "startLine": 306,
+        "startChar": 74,
+        "endLine": 306,
+        "endChar": 76
+      },
+      "revId": "7ef9fd5577f9145f93305cbf8720ca11275fd53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec61ff54_bdeec560",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-22T05:59:58Z",
+      "side": 1,
+      "message": "we don\u0027t limit pool label in our system now, e.g. in update-dut people can add more pool label. so it\u0027s ok to contain both critical pool \u0026 customized pool.\n\nBut I vote for adding this constraint here though as we do want people talk to us when they want to deploy multiple pools...",
+      "range": {
+        "startLine": 575,
+        "startChar": 2,
+        "endLine": 577,
+        "endChar": 3
+      },
+      "revId": "7ef9fd5577f9145f93305cbf8720ca11275fd53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
