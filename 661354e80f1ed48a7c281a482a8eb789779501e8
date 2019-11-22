@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "fe99dace_b47670f4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-22T23:35:54Z",
+      "side": 1,
+      "message": "I just thought of another idea. queryParams is already in the Redux state so we don\u0027t need to pass it around as a property. If we connect this element to the Redux store, then we can use `stateChanged()` to set the params we care about from queryParams. Since the params themselves are all strings, we don\u0027t need to modify hasChanged or do any extra filtering work.",
+      "parentUuid": "9e5700d5_27e41d53",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e89d4c07_afb5151f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 11
