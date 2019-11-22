@@ -332,6 +332,8 @@ def GenTests(api):
     source {
       git {
         repo: "https://go.repo/tool"
+        version_restriction { op: LessThan         val: "1.5rc" }
+        version_restriction { op: GreaterThanEqual val: "1.4" }
       }
     }
     build {
