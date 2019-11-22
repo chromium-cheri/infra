@@ -306,6 +306,11 @@ class ProjectCfgTest(unittest.TestCase):
               builders {
                 name: "ng-1000"
                 mixins: "mixme"
+                exe: {
+                  cipd_package: "infra/executable"
+                  cipd_version: "refs/heads/master"
+                }
+                properties: "{\\\"a\\\":\\\"b\\\"}"
               }
             }
           }
@@ -314,6 +319,11 @@ class ProjectCfgTest(unittest.TestCase):
           name: "ng-1000"
           dimensions: "pool:mixed"
           auto_builder_dimension: YES
+          exe: {
+            cipd_package: "infra/executable"
+            cipd_version: "refs/heads/master"
+          }
+          properties: "{\\\"a\\\":\\\"b\\\"}"
       ''',
     )
 
