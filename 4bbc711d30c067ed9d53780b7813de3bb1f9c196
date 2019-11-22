@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "888d6a22_9afa8f1d",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-22T23:24:37Z",
+      "side": 1,
+      "message": "I think this can be just _, which implies \"dont care\"",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "4bbc711d30c067ed9d53780b7813de3bb1f9c196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b27d55e_86c02a29",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-22T23:24:37Z",
+      "side": 1,
+      "message": "Remove period given that other help messages don\u0027t have it.",
+      "range": {
+        "startLine": 156,
+        "startChar": 76,
+        "endLine": 156,
+        "endChar": 77
+      },
+      "revId": "4bbc711d30c067ed9d53780b7813de3bb1f9c196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e555e82_a2aaf1f7",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-22T23:24:37Z",
+      "side": 1,
+      "message": "D for consistency.",
+      "range": {
+        "startLine": 169,
+        "startChar": 50,
+        "endLine": 169,
+        "endChar": 51
+      },
+      "revId": "4bbc711d30c067ed9d53780b7813de3bb1f9c196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78fa5549_f414df91",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-22T23:24:37Z",
+      "side": 1,
+      "message": "Should this be a map instead? Otherwise, we lose the connection between files and functions.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 51
+      },
+      "revId": "4bbc711d30c067ed9d53780b7813de3bb1f9c196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8429c602_971ea7e7",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-22T23:24:37Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be easier if we change the input to be build ids?",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 70
+      },
+      "revId": "4bbc711d30c067ed9d53780b7813de3bb1f9c196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02f3425_3fcdeab6",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-11-22T23:24:37Z",
+      "side": 1,
+      "message": "If anyone is using this script to diagnose overflow, why wouldn\u0027t they want to see the function names? (I think it should just be true by default)",
+      "range": {
+        "startLine": 193,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 32
+      },
+      "revId": "4bbc711d30c067ed9d53780b7813de3bb1f9c196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
