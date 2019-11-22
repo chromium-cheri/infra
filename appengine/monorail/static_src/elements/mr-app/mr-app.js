@@ -79,6 +79,10 @@ export class MrApp extends connectStore(LitElement) {
 
   _renderPage() {
     if (this.page === 'detail') {
+      console.log('hello world');
+      const a = {a: 'a',b:'b',c:'c',
+        d:'d'
+      };
       return html`
         <mr-issue-page
           .projectName=${this.projectName}
