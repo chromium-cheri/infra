@@ -38,8 +38,6 @@ type BatchedQSchedulerServer struct {
 
 	// batchersLock governs access to batchers.
 	batchersLock sync.RWMutex
-
-	// TODO(akeshet): Add close / shutdown handlers.
 }
 
 // NewBatchedServer initializes a new BatchedQSchedulerServer
@@ -67,7 +65,6 @@ func (s *BatchedQSchedulerServer) getOrCreateBatcher(schedulerID string) *state.
 	}
 	batcher = state.NewBatcher(schedulerID)
 	store := nodestore.For(schedulerID)
-	// TODO(akeshet): close all started batchers in the server's close handler.
 	batcher.Start(store)
 	s.batchers[schedulerID] = batcher
 	return batcher

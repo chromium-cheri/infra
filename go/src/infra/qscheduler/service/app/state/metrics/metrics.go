@@ -95,8 +95,6 @@ var (
 		field.Int("priority"),
 	)
 
-	// TODO(akeshet): Deprecate and delete this metric in favor of
-	// qscheduler/state/task_state which already incorporates it.
 	gaugeQueueSize = metric.NewInt(
 		"qscheduler/state/queue_size",
 		"The number of tasks in the queue.",
