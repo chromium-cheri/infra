@@ -1214,6 +1214,7 @@ func TestOncall(t *testing.T) {
 				Description: "Test",
 				Name:        "test rota",
 				Shifts: rotang.ShiftConfig{
+					StartTime:    midnight,
 					ShiftMembers: 0,
 					Length:       2,
 					Shifts: []rotang.Shift{
@@ -1457,7 +1458,11 @@ func TestOncall(t *testing.T) {
 				t.Fatalf("%s: store.CreateRotaConfig(ctx, _) failed: %v", tst.name, err)
 			}
 			defer store.DeleteRotaConfig(ctx, tst.rotaCfg.Config.Name)
-			if err := store.AddShifts(ctx, tst.rotaCfg.Config.Name, algo.MakeShifts(tst.rotaCfg, midnight, algo.HandleShiftMembers(tst.rotaCfg, tst.memberPool), tst.nrShifts)); err != nil {
+			shifts, err := algo.MakeShifts(tst.rotaCfg, midnight, algo.HandleShiftMembers(tst.rotaCfg, tst.memberPool), tst.nrShifts)
+			if err != nil {
+				t.Fatalf("%s: MakeShifts(_, %v, _, %d) failed: %v", tst.name, midnight, tst.nrShifts, err)
+			}
+			if err := store.AddShifts(ctx, tst.rotaCfg.Config.Name, shifts); err != nil {
 				t.Fatalf("%s: store.AddShifts(_, _) failed: %v", tst.name, err)
 			}
 			defer store.DeleteAllShifts(ctx, tst.rota)

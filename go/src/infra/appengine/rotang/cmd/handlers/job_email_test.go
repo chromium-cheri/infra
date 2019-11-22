@@ -23,7 +23,10 @@ func (t *testableMail) Send(ctx context.Context, msg *mail.Message) error {
 	return mail.Send(ctx, msg)
 }
 
-var midnight = time.Date(2006, 4, 2, 0, 0, 0, 0, time.UTC)
+var (
+	midnight    = time.Date(2006, 4, 2, 0, 0, 0, 0, time.UTC)
+	midnightPDT = time.Date(2006, 7, 2, 0, 0, 0, 0, time.UTC)
+)
 
 const pacificTZ = "US/Pacific"
 

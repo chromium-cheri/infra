@@ -1478,6 +1478,8 @@ type MemberAdminClient interface {
 	// Owner permissions for the rotation is required.
 	RotationMembers(ctx context.Context, in *RotationMembersRequest, opts ...grpc.CallOption) (*RotationMembersResponse, error)
 	// MakeAllMembersOwners makes all rotation members part of the rotation Owners.
+	// In cases where the caller is an owner of a rotation but not a member the caller will be added
+	// to the owners along with all the members.
 	MakeAllMembersOwners(ctx context.Context, in *MakeAllMembersOwnersRequest, opts ...grpc.CallOption) (*MakeAllMembersOwnersResponse, error)
 }
 type memberAdminPRPCClient struct {
@@ -1538,6 +1540,8 @@ type MemberAdminServer interface {
 	// Owner permissions for the rotation is required.
 	RotationMembers(context.Context, *RotationMembersRequest) (*RotationMembersResponse, error)
 	// MakeAllMembersOwners makes all rotation members part of the rotation Owners.
+	// In cases where the caller is an owner of a rotation but not a member the caller will be added
+	// to the owners along with all the members.
 	MakeAllMembersOwners(context.Context, *MakeAllMembersOwnersRequest) (*MakeAllMembersOwnersResponse, error)
 }
 

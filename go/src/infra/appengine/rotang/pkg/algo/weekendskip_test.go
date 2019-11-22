@@ -23,7 +23,15 @@ func TestWeekendModify(t *testing.T) {
 	}{{
 		name: "No Skip",
 		cfg: &rotang.ShiftConfig{
-			TZ: *mtvTime,
+			StartTime: baseTime,
+			TZ:        *mtvTime,
+			Length:    2,
+			Shifts: []rotang.Shift{
+				{
+					Name:     "MTV Shift",
+					Duration: 24 * time.Hour,
+				},
+			},
 		},
 		shifts: []rotang.ShiftEntry{
 			{
@@ -46,7 +54,15 @@ func TestWeekendModify(t *testing.T) {
 	}, {
 		name: "2 days split weekend",
 		cfg: &rotang.ShiftConfig{
-			TZ: *mtvTime,
+			StartTime: baseTime,
+			TZ:        *mtvTime,
+			Length:    2,
+			Shifts: []rotang.Shift{
+				{
+					Name:     "MTV Shift",
+					Duration: 24 * time.Hour,
+				},
+			},
 		},
 		shifts: []rotang.ShiftEntry{
 			{
@@ -110,7 +126,15 @@ func TestWeekendModify(t *testing.T) {
 	}, {
 		name: "shift starts on Saturday",
 		cfg: &rotang.ShiftConfig{
-			TZ: *mtvTime,
+			StartTime: baseTime,
+			TZ:        *mtvTime,
+			Length:    2,
+			Shifts: []rotang.Shift{
+				{
+					Name:     "MTV Shift",
+					Duration: 24 * time.Hour,
+				},
+			},
 		},
 		shifts: []rotang.ShiftEntry{
 			{
@@ -133,7 +157,15 @@ func TestWeekendModify(t *testing.T) {
 	}, {
 		name: "shift starts on Sunday",
 		cfg: &rotang.ShiftConfig{
-			TZ: *mtvTime,
+			StartTime: baseTime,
+			TZ:        *mtvTime,
+			Length:    2,
+			Shifts: []rotang.Shift{
+				{
+					Name:     "MTV Shift",
+					Duration: 24 * time.Hour,
+				},
+			},
 		},
 		shifts: []rotang.ShiftEntry{
 			{
@@ -156,7 +188,15 @@ func TestWeekendModify(t *testing.T) {
 	}, {
 		name: "split last shift",
 		cfg: &rotang.ShiftConfig{
-			TZ: *mtvTime,
+			StartTime: baseTime,
+			TZ:        *mtvTime,
+			Length:    2,
+			Shifts: []rotang.Shift{
+				{
+					Name:     "MTV Shift",
+					Duration: 24 * time.Hour,
+				},
+			},
 		},
 		shifts: []rotang.ShiftEntry{
 			{
@@ -187,6 +227,11 @@ func TestWeekendModify(t *testing.T) {
 		if err != nil {
 			continue
 		}
+
+		for i := range shifts {
+			shifts[i].StartTime, shifts[i].EndTime = shifts[i].StartTime.In(mtvTime), shifts[i].EndTime.In(mtvTime)
+		}
+
 		if diff := pretty.Compare(tst.want, shifts); diff != "" {
 			t.Errorf("%s: Modify(cfg, shifts) differ -want +got, %s", tst.name, diff)
 		}

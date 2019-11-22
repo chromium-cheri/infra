@@ -94,11 +94,17 @@ func (h *State) HandleGenerate(ctx *router.Context) {
 			http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
 			return
 		}
+		logging.Infof(ctx.Context, "Calling Modify with, cfg: %v, ss: %v", rota.Config.Shifts, ss)
 		if ss, err = mod.Modify(&rota.Config.Shifts, ss); err != nil {
 			http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
 			return
 		}
 		logging.Infof(ctx.Context, "modifier: %q applied to generated shifts for rota: %q", m, rota.Config.Name)
+
+	}
+
+	for _, s := range ss {
+		logging.Infof(ctx.Context, "Generated shift times: start/end: %v/%v", s.StartTime.In(mtvTime), s.EndTime.In(mtvTime))
 	}
 
 	res := RotaShifts{

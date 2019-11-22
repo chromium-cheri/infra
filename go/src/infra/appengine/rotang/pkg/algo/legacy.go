@@ -67,5 +67,5 @@ func (l *Legacy) Generate(sc *rotang.Configuration, start time.Time, previous []
 		membersByShift[i] = append(usMembers, otherMembers...)
 	}
 
-	return MakeShifts(sc, start, membersByShift, shiftsToSchedule), nil
+	return MakeShifts(sc, start, membersByShift, shiftsToSchedule)
 }
