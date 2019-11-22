@@ -12,6 +12,7 @@ DEPS="$2"
 
 CPPFLAGS="-I${DEPS}/include"
 LDFLAGS="-L$DEPS/lib"
+EXPATDIR="${DEPS}"
 CFLAGS=""
 
 # Write the "version" file. This is used by the "GIT-VERSION-GEN" script to pull
@@ -92,6 +93,7 @@ fi
 
 export CPPFLAGS
 export CFLAGS
+export EXPATDIR
 export LDFLAGS
 export LIBS
 

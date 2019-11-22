@@ -18,6 +18,7 @@ create {
     dep: "zlib"
     dep: "curl"
     dep: "pcre2"
+    dep: "libexpat"
   }
 }
 
