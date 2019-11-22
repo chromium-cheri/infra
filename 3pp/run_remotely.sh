@@ -78,6 +78,9 @@ for arg in "$@"; do
 done
 
 CL_URL=$(git cl issue --json >(python ./run_remotely_slurp_cl.py) > /dev/null)
+if [[ ${PIPESTATUS[1]} != 0 ]]; then
+  exit 1
+fi
 
 echo Using upload prefix: experimental/$CIPD_EMAIL
 echo Using os:$TARG_OS
