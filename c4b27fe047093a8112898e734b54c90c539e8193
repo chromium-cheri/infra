@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ab7e4982_bfe82f2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T06:41:37Z",
+      "side": 1,
+      "message": "I updated the description with more details, but am open to hear other opinions. thanks",
+      "parentUuid": "4805b2d5_3aa2fb78",
+      "range": {
+        "startLine": 22,
+        "startChar": 46,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "238907d9_6897475b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -69,6 +93,53 @@
       "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005e0a5d_7512a553",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T06:41:37Z",
+      "side": 1,
+      "message": "In python 2, __func__ exists in both unbound and bound methods, and it always returns the function object of the method.\n\nHowever, in python 3, __func__ only exists in bound methods.\n\n\n```\nPython 3.7.5rc1\n\u003e\u003e\u003e class Foo:\n...   def bar(self):\n...     pass\n... \n\u003e\u003e\u003e Foo().bar\n\u003cbound method Foo.bar of \u003c__main__.Foo object at 0x7f8a2cd1a250\u003e\u003e\n\u003e\u003e\u003e Foo().bar.__func__\n\u003cfunction Foo.bar at 0x7f8a2ccf2cb0\u003e\n\u003e\u003e\u003e Foo.bar.__func__\nTraceback (most recent call last):\n  File \"\u003cstdin\u003e\", line 1, in \u003cmodule\u003e\nAttributeError: \u0027function\u0027 object has no attribute \u0027__func__\u0027\n```\n\n```\n$ python\nPython 2.7.17rc1\n\u003e\u003e\u003e class Foo:\n...   def bar(self):\n...     pass\n... \n\u003e\u003e\u003e Foo().bar\n\u003cbound method Foo.bar of \u003c__main__.Foo instance at 0x7f1612d874b0\u003e\u003e\n\u003e\u003e\u003e Foo().bar.__func__\n\u003cfunction bar at 0x7f1612d69750\u003e\n\u003e\u003e\u003e Foo.bar.__func__\n\u003cfunction bar at 0x7f1612d69750\u003e\n\u003e\u003e\u003e \n```\n\nAs I said in another comment, HTTP traffic should be reported with the HTTP request path. Then, this middleware wouldn\u0027t have to use any of __func__, im_func, etc, to resolve the path of a function object.",
+      "parentUuid": "238907d9_6897475b",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "220ab1e2_672a76d0",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T06:41:37Z",
+      "side": 1,
+      "message": "having im_class and im_func doesn\u0027t necessarily indicate that fn is a bound method.\n\nhttps://docs.python.org/2/reference/datamodel.html\n\u003e\u003e im_class is the class of im_self for bound methods or the class that asked for the method for unbound methods\n\nIndeed, python-modernize proposes to replace im_class with __class__ with the following changes, but a unit test fails, because the test view_func is \"not\" a bound method.\n\n- fn.im_class.__module__, fn.im_class.__name__, fn.im_func.func_name \n+ fn.__self__.__class__.__module__, fn.__self__.__class__.__name__, fn.__func__.__name__\n\n```\n\u003e\u003e\u003e \".\".join([fn.im_class.__module__, fn.im_class.__name__, fn.im_func.func_name])                                                                                        \n\u0027gae_ts_mon.test.config_test.ViewClass.view_method\u0027                                                                                                                       \n\u003e\u003e\u003e \".\".join([fn.__self__.__class__.__module__, fn.__self__.__class__.__name__, fn.__func__.__name__])                                                                    \n\u0027__builtin__.NoneType.view_method\u0027                                                                                                                              \n\u003e\u003e\u003e \n```\n\nI\u0027m not really sure if it\u0027s necessary to resolve the symbol path of a given view_func in process_view(). In my quick look, state[\u0027name\u0027] is only used in L354 to report http server-metric, but....why does it report an HTTP metric data with the symbol path of a function object?\n\nIt should be reported with the HTTP request path, like /foo/bar/list, not config.my_module.my_class.view_func1. I might misunderstand the intent of this code, but I feel I\u0027m quiet against with this code, and I believe that a separate CL should be sent, if there is a need to use this Django Middleware.\n\nPlease feel free to give me other opinions.",
+      "range": {
+        "startLine": 310,
+        "startChar": 9,
+        "endLine": 310,
+        "endChar": 77
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6cf8a39f_887a4708",
+        "filename": "appengine_module/gae_ts_mon/test/__init__.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T06:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e9bb95_d00f1142",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "377608b6_d96c07af",
         "filename": "appengine_module/gae_ts_mon/test/config_test.py",
         "patchSetId": 4
@@ -115,6 +210,30 @@
       "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f441819_0ebd7124",
+        "filename": "appengine_module/gae_ts_mon/test/config_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-22T06:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "377608b6_d96c07af",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
