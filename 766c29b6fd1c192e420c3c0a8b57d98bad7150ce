@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ad840dd_4d0849f0",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-22T23:18:35Z",
+      "side": 1,
+      "message": "note: this will be catastrophic if someone runs\n\n  --temp-dir ~ --clean-task-outputs\n\nit would be better to run rmtree only if we\u0027ve created temp dir with tempfile.mkdtemp()\n\nstepping back i think it would be cleaner if both creation and deletion were in one function, this one, rather than scattered across two functions. It would also make GetOptions have one responsibility. Currently it has two: getting the options and creating the temp dir.",
+      "revId": "766c29b6fd1c192e420c3c0a8b57d98bad7150ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
