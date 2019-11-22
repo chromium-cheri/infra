@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44a2f1d0_7350c3c3",
+        "filename": "3pp/git/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-22T20:10:48Z",
+      "side": 1,
+      "message": "YUP\n\n$ ldd libexec/git-core/git-http-fetch  libexec/git-core/git-http-push\nlibexec/git-core/git-http-fetch:\n\tlinux-vdso.so.1 \u003d\u003e  (0x00007ffe43d74000)\n\tlibdl.so.2 \u003d\u003e /lib64/libdl.so.2 (0x00007f34869bd000)\n\tlibpthread.so.0 \u003d\u003e /lib64/libpthread.so.0 (0x00007f34867a1000)\n\tlibrt.so.1 \u003d\u003e /lib64/librt.so.1 (0x00007f3486598000)\n\tlibc.so.6 \u003d\u003e /lib64/libc.so.6 (0x00007f348623f000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f3486bc1000)\nlibexec/git-core/git-http-push:\n\tlinux-vdso.so.1 \u003d\u003e  (0x00007ffec64da000)\n\tlibdl.so.2 \u003d\u003e /lib64/libdl.so.2 (0x00007fa636065000)\n\tlibpthread.so.0 \u003d\u003e /lib64/libpthread.so.0 (0x00007fa635e49000)\n\tlibrt.so.1 \u003d\u003e /lib64/librt.so.1 (0x00007fa635c40000)\n\tlibc.so.6 \u003d\u003e /lib64/libc.so.6 (0x00007fa6358e7000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa636269000)",
+      "parentUuid": "a944bf95_0255c587",
+      "range": {
+        "startLine": 101,
+        "startChar": 37,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "e757506d4d4d6411a7c79ab8659fef6a650135de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaa6d18e_aad24690",
         "filename": "3pp/libexpat/install.sh",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "e757506d4d4d6411a7c79ab8659fef6a650135de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc54cb6a_76cbd6c1",
+        "filename": "3pp/libexpat/install.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-22T20:10:48Z",
+      "side": 1,
+      "message": "The \u0027subdir\u0027 option doesn\u0027t do what you think it does :). Normally:\n\n   .../checkout/\u003cexpat repo\u003e\n   cd .../checkout \u0026\u0026 install.sh\n\nWith subdir: \u0027expat\u0027\n\n   .../checkout/expat/\u003cexpat repo\u003e\n   cd .../checkout \u0026\u0026 install.sh\n\nIt\u0027s not an option to only fetch a subdirectory of the source. See https://cs.chromium.org/chromium/infra/recipes/recipe_modules/support_3pp/spec.proto?q\u003dspec.proto\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d49",
+      "parentUuid": "aaa6d18e_aad24690",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "e757506d4d4d6411a7c79ab8659fef6a650135de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
