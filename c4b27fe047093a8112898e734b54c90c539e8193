@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4805b2d5_3aa2fb78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-11-22T02:58:29Z",
+      "side": 1,
+      "message": "Can\u0027t be, until the content is copied to a static content service or something like that.\n\nCould make a reasonable argument that its monitoring could be ripped out, though, in which case the DjangoMiddleware could just be removed entirely.",
+      "parentUuid": "6d61ed42_c52054a1",
+      "range": {
+        "startLine": 22,
+        "startChar": 46,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "238907d9_6897475b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
