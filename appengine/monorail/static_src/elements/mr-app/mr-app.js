@@ -2,25 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {LitElement, html, css} from 'lit-element';
+import {LitElement, html} from 'lit-element';
 import page from 'page';
-import qs from 'qs';
 
 import {getServerStatusCron} from 'shared/cron.js';
-import 'elements/framework/mr-site-banner/mr-site-banner.js';
 import {store, connectStore} from 'reducers/base.js';
-import * as project from 'reducers/project.js';
-import * as issue from 'reducers/issue.js';
-import * as user from 'reducers/user.js';
 import * as ui from 'reducers/ui.js';
-import * as sitewide from 'reducers/sitewide.js';
+import * as user from 'reducers/user.js';
 import {arrayToEnglish} from 'shared/helpers.js';
-import 'elements/framework/mr-header/mr-header.js';
-import 'elements/framework/mr-keystrokes/mr-keystrokes.js';
-import 'elements/help/mr-cue/mr-cue.js';
-import {cueNames} from 'elements/help/mr-cue/cue-helpers.js';
-
-import {SHARED_STYLES} from 'shared/shared-styles.js';
 
 /**
  * `<mr-app>`
@@ -30,85 +19,32 @@ import {SHARED_STYLES} from 'shared/shared-styles.js';
  */
 export class MrApp extends connectStore(LitElement) {
   /** @override */
-  static get styles() {
-    return [
-      SHARED_STYLES,
-      css`
-        :host {
-          display: block;
-          padding-top: var(--monorail-header-height);
-          margin-top: -1px; /* Prevent a double border from showing up. */
-        }
-        main {
-          border-top: var(--chops-normal-border);
-        }
-      `,
-    ];
-  }
-
-  /** @override */
   render() {
-    return html`
-      <mr-keystrokes
-        .projectName=${this.projectName}
-        .issueId=${this.queryParams.id}
-        .queryParams=${this.queryParams}
-        .issueEntryUrl=${this.issueEntryUrl}
-      ></mr-keystrokes>
-      <mr-header
-        .projectName=${this.projectName}
-        .userDisplayName=${this.userDisplayName}
-        .issueEntryUrl=${this.issueEntryUrl}
-        .loginUrl=${this.loginUrl}
-        .logoutUrl=${this.logoutUrl}
-      ></mr-header>
-      <mr-site-banner></mr-site-banner>
-      <mr-cue
-        cuePrefName=${cueNames.SWITCH_TO_PARENT_ACCOUNT}
-        .loginUrl=${this.loginUrl}
-        centered
-        nondismissible
-      ></mr-cue>
-      <mr-cue
-        cuePrefName=${cueNames.SEARCH_FOR_NUMBERS}
-        centered
-      ></mr-cue>
-      <main>${this._renderPage()}</main>
-    `;
-  }
-
-  _renderPage() {
-    if (this.page === 'detail') {
-      return html`
-        <mr-issue-page
-          .projectName=${this.projectName}
+    switch (this.childPath) {
+      case 'p':
+        return html`<mr-p
           .userDisplayName=${this.userDisplayName}
-          .queryParams=${this.queryParams}
+          .issueEntryUrl=${this.issueEntryUrl}
           .loginUrl=${this.loginUrl}
-        ></mr-issue-page>
-      `;
-    } else if (this.page === 'grid') {
-      return html`
-        <mr-grid-page
-          .projectName=${this.projectName}
-          .queryParams=${this.queryParams}
+          .logoutUrl=${this.logoutUrl}
+          .versionBase=${this.versionBase}>`;
+      case 'u':
+        return html`<mr-u
           .userDisplayName=${this.userDisplayName}
-        ></mr-grid-page>
-      `;
-    } else if (this.page === 'list') {
-      return html`
-        <mr-list-page
-          .projectName=${this.projectName}
-          .queryParams=${this.queryParams}
-          .userDisplayName=${this.userDisplayName}
-        ></mr-list-page>
-      `;
+          .issueEntryUrl=${this.issueEntryUrl}
+          .loginUrl=${this.loginUrl}
+          .logoutUrl=${this.logoutUrl}
+          .versionBase=${this.versionBase}>`;
     }
   }
 
   /** @override */
   static get properties() {
     return {
+      /**
+       * First section of the path for children
+       */
+      childPath: {type: String},
       /**
        * Backend-generated URL for the page the user is redirected to
        * for filing issues. This functionality is a bit complicated by the
@@ -126,18 +62,9 @@ export class MrApp extends connectStore(LitElement) {
        */
       logoutUrl: {type: String},
       /**
-       * If the user is within a project page, this will be a string with
-       * the name of the project the user is currently viewing.
-       */
-      projectName: {type: String},
-      /**
        * The display name of the currently logged in user.
        */
       userDisplayName: {type: String},
-      /**
-       * The search parameters in the user's current URL.
-       */
-      queryParams: {type: Object},
       /**
        * A list of forms to check for "dirty" values when the user navigates
        * across pages.
@@ -148,11 +75,8 @@ export class MrApp extends connectStore(LitElement) {
        */
       versionBase: {type: String},
       /**
-       * A String identifier for the page that the user is viewing.
-       */
-      page: {type: String},
-      /**
-       * A String for the title of the page that the user will see in their browser
+       * A String for the title of the page that the user will see
+       * in their browser
        * tab. ie: equivalent to the <title> tag.
        */
       pageTitle: {type: String},
@@ -167,16 +91,14 @@ export class MrApp extends connectStore(LitElement) {
   /** @override */
   constructor() {
     super();
-    this.queryParams = {};
     this.dirtyForms = [];
     this._currentContext = {};
+    this.childPath = 'p';
   }
 
   /** @override */
   stateChanged(state) {
     this.dirtyForms = ui.dirtyForms(state);
-    this.queryParams = sitewide.queryParams(state);
-    this.pageTitle = sitewide.pageTitle(state);
   }
 
   /** @override */
@@ -184,11 +106,6 @@ export class MrApp extends connectStore(LitElement) {
     if (changedProperties.has('userDisplayName')) {
       store.dispatch(user.fetch(this.userDisplayName));
     }
-
-    if (changedProperties.has('projectName')) {
-      store.dispatch(project.fetch(this.projectName));
-    }
-
     if (changedProperties.has('pageTitle')) {
       // To ensure that changes to the page title are easy to reason about,
       // we want to sync the current pageTitle in the Redux state to
@@ -211,12 +128,22 @@ export class MrApp extends connectStore(LitElement) {
     getServerStatusCron.start();
 
     page('*', this._universalRouteHandler.bind(this));
-    page('/p/:project/issues/list_new', this._loadListPage.bind(this));
-    page('/p/:project/issues/detail', this._loadIssuePage.bind(this));
+    // Ultimately the list of projects should live under /p/ instead /hosting
+    page('/p', '/p/');
+    page('/p/', this._loadMrP.bind(this));
+    page('/p/*', this._loadMrP.bind(this));
+
+    page('/u', '/u/');
+    page('/u/', this._loadMrU.bind(this));
+    page('/u/*', this._loadMrU.bind(this));
     page();
   }
 
-  // Functionality that runs on every single route change.
+  /**
+   * Functionality that runs on every single route change.
+   * @param {Object} ctx
+   * @param {Function} next
+   */
   _universalRouteHandler(ctx, next) {
     // Scroll to the requested element if a hash is present.
     if (ctx.hash) {
@@ -249,19 +176,6 @@ export class MrApp extends connectStore(LitElement) {
       return;
     }
 
-    // Run query string parsing on all routes.
-    // Based on: https://visionmedia.github.io/page.js/#plugins
-    const params = qs.parse(ctx.querystring);
-
-    // Make sure queryPrams are not case sensitive.
-    const lowerCaseParams = {};
-    Object.keys(params).forEach((key) => {
-      lowerCaseParams[key.toLowerCase()] = params[key];
-    });
-    ctx.query = lowerCaseParams;
-
-    store.dispatch(sitewide.setQueryParams(ctx.query));
-
     this._currentContext = ctx;
 
     // Increment the count of navigations in the Redux store.
@@ -270,37 +184,30 @@ export class MrApp extends connectStore(LitElement) {
     next();
   }
 
-  async _loadIssuePage(ctx, next) {
-    performance.clearMarks('start load issue detail page');
-    performance.mark('start load issue detail page');
-
-    store.dispatch(issue.setIssueRef(
-      Number.parseInt(ctx.query.id), ctx.params.project));
-
-    this.projectName = ctx.params.project;
-
-    await import(/* webpackChunkName: "mr-issue-page" */ '../issue-detail/mr-issue-page/mr-issue-page.js');
-    this.page = 'detail';
+  /**
+   * load the /p routes
+   * @param {Object} ctx
+   * @param {Function} next
+   */
+  async _loadMrP(ctx, next) {
+    await import(/* webpackChunkName: "mr-p" */ '../mr-p/mr-p.js');
+    this.childPath = 'p';
   }
 
-  async _loadListPage(ctx, next) {
-    this.projectName = ctx.params.project;
-
-    switch (this.queryParams && this.queryParams.mode
-        && this.queryParams.mode.toLowerCase()) {
-      case 'grid':
-        await import(/* webpackChunkName: "mr-grid-page" */ '../issue-list/mr-grid-page/mr-grid-page.js');
-        this.page = 'grid';
-        break;
-      // TODO(zhangtiff): Add case for loading chart SPA page.
-      // case 'chart':
-      default:
-        await import(/* webpackChunkName: "mr-list-page" */ '../issue-list/mr-list-page/mr-list-page.js');
-        this.page = 'list';
-        break;
-    }
+  /**
+   * load the /u routes
+   * @param {Object} ctx
+   * @param {Function} next
+   */
+  async _loadMrU(ctx, next) {
+    await import(/* webpackChunkName: "mr-u" */ '../mr-u/mr-u.js');
+    this.childPath = 'u';
   }
 
+  /**
+   * Constructs UI message to confirm discarding change
+   * @return {string} [description]
+   */
   _confirmDiscardMessage() {
     if (!this.dirtyForms.length) return null;
     const dirtyFormsMessage =
