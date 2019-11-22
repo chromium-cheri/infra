@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fe64eff1_02409ba0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-22T06:47:06Z",
+      "side": 1,
+      "message": "oh, right, I keep forgetting about that 😞",
+      "parentUuid": "ab7e4982_bfe82f2f",
+      "range": {
+        "startLine": 22,
+        "startChar": 46,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "238907d9_6897475b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -120,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "eea723c3_c466d6d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-22T06:47:06Z",
+      "side": 1,
+      "message": "Wow, TIL!",
+      "parentUuid": "005e0a5d_7512a553",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "220ab1e2_672a76d0",
         "filename": "appengine_module/gae_ts_mon/config.py",
         "patchSetId": 4
@@ -131,6 +179,30 @@
       "writtenOn": "2019-11-22T06:41:37Z",
       "side": 1,
       "message": "having im_class and im_func doesn\u0027t necessarily indicate that fn is a bound method.\n\nhttps://docs.python.org/2/reference/datamodel.html\n\u003e\u003e im_class is the class of im_self for bound methods or the class that asked for the method for unbound methods\n\nIndeed, python-modernize proposes to replace im_class with __class__ with the following changes, but a unit test fails, because the test view_func is \"not\" a bound method.\n\n- fn.im_class.__module__, fn.im_class.__name__, fn.im_func.func_name \n+ fn.__self__.__class__.__module__, fn.__self__.__class__.__name__, fn.__func__.__name__\n\n```\n\u003e\u003e\u003e \".\".join([fn.im_class.__module__, fn.im_class.__name__, fn.im_func.func_name])                                                                                        \n\u0027gae_ts_mon.test.config_test.ViewClass.view_method\u0027                                                                                                                       \n\u003e\u003e\u003e \".\".join([fn.__self__.__class__.__module__, fn.__self__.__class__.__name__, fn.__func__.__name__])                                                                    \n\u0027__builtin__.NoneType.view_method\u0027                                                                                                                              \n\u003e\u003e\u003e \n```\n\nI\u0027m not really sure if it\u0027s necessary to resolve the symbol path of a given view_func in process_view(). In my quick look, state[\u0027name\u0027] is only used in L354 to report http server-metric, but....why does it report an HTTP metric data with the symbol path of a function object?\n\nIt should be reported with the HTTP request path, like /foo/bar/list, not config.my_module.my_class.view_func1. I might misunderstand the intent of this code, but I feel I\u0027m quiet against with this code, and I believe that a separate CL should be sent, if there is a need to use this Django Middleware.\n\nPlease feel free to give me other opinions.",
+      "range": {
+        "startLine": 310,
+        "startChar": 9,
+        "endLine": 310,
+        "endChar": 77
+      },
+      "revId": "c4b27fe047093a8112898e734b54c90c539e8193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9aec7699_cbdcdf0f",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-22T06:47:06Z",
+      "side": 1,
+      "message": "It sounds like you\u0027ve done everything you can :)",
+      "parentUuid": "220ab1e2_672a76d0",
       "range": {
         "startLine": 310,
         "startChar": 9,
