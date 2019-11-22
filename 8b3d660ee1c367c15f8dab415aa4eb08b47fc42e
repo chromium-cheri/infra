@@ -20,6 +20,24 @@
     },
     {
       "key": {
+        "uuid": "520ff84e_10bca203",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2019-11-22T22:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e9fa1af_5e7d2347",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37d81977_954b941b",
         "filename": "appengine/findit/util_scripts/counter_overflows.py",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     },
     {
       "key": {
+        "uuid": "ed404f9b_544c68fd",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2019-11-22T22:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37d81977_954b941b",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 41
+      },
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bba2e25_cb8d53e7",
         "filename": "appengine/findit/util_scripts/counter_overflows.py",
         "patchSetId": 1
@@ -60,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "94104fab_c535b12f",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2019-11-22T22:31:29Z",
+      "side": 1,
+      "message": "It is used in line 55.",
+      "parentUuid": "0bba2e25_cb8d53e7",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8e8c43f_1e5fbd00",
         "filename": "appengine/findit/util_scripts/counter_overflows.py",
         "patchSetId": 1
@@ -74,6 +134,24 @@
       "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1050c407_c3b44169",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2019-11-22T22:31:29Z",
+      "side": 1,
+      "message": "Done, thanks for the suggestion, it looks a lot better now.",
+      "parentUuid": "a8e8c43f_1e5fbd00",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "24ba54ca_c3636a2e",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2019-11-22T22:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca59825_d7e553fc",
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70fd66f0_9cd5ee04",
         "filename": "appengine/findit/util_scripts/counter_overflows.py",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2019-11-22T16:18:16Z",
       "side": 1,
       "message": "why is this needed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 31,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88f0179_750085e0",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2019-11-22T22:31:29Z",
+      "side": 1,
+      "message": "I have added a comment. Whenever I download the isolated output of a single-shard task using swarming.py it puts everything under /0/, according to the command line docco it\u0027s supposed to have a subdir named as a zero-based index for shards. (I wonder if they meant task slices). Even though each shard is a separate swarming task.",
+      "parentUuid": "70fd66f0_9cd5ee04",
       "range": {
         "startLine": 133,
         "startChar": 31,
@@ -138,6 +258,30 @@
       "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50085c63_9f473914",
+        "filename": "appengine/findit/util_scripts/counter_overflows.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2019-11-22T22:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f243132f_004075a2",
+      "range": {
+        "startLine": 174,
+        "startChar": 44,
+        "endLine": 174,
+        "endChar": 62
+      },
+      "revId": "8b3d660ee1c367c15f8dab415aa4eb08b47fc42e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
