@@ -30,8 +30,10 @@ import (
 )
 
 const (
-	// The interval of schedule-assigners cron job.
-	scheduleAssignerCronInterval = time.Second * 60
+	// The interval of schedule-assigners cron job
+	scheduleAssignerCronInterval = 60 * time.Second
+	// This default value for Assigner.IssueUpdateThrottleDuration
+	defaultIssueUpdateThrottleDuration = 20 * time.Minute
 )
 
 // Assigner is a job object that periodically runs to perform issue update
@@ -83,11 +85,23 @@ type Assigner struct {
 	// If an Assigner config is removed, this is the revision of the first
 	// config push without the removed Assigner config.
 	ConfigRevision string `gae:",noindex"`
+
+	// IssueUpdateThrottleDuration specifies the length of a window, where
+	// an issue can be updated at most once.
+	//
+	// Monorail sometimes returns stale data in response to GetIssue() and
+	// ListIssues() due to DB replication delay and stale cache entries
+	// in search indexes. As a result, Arquebus sometimes misjudges whether it
+	// needs to invoke UpdateIssue(), based on the stale data of an issue.
+	//
+	// This field value should be long enough to cover most of normal replicaion
+	// delay and the duration of a search cache entry in Monorail.
+	IssueUpdateThrottleDuration time.Duration `gae:",noindex"`
 }
 
 // updateIfChanged updates the Assigner entity, based on the valid config.
 //
-// This Returns whether the content has been updated.
+// It returns true if an update has been performed. False, otherwise.
 func (a *Assigner) updateIfChanged(c context.Context, cfg *config.Assigner, rev string) bool {
 	// skip updating if the revision is the same.
 	if a.ConfigRevision == rev {
@@ -112,6 +126,10 @@ func (a *Assigner) updateIfChanged(c context.Context, cfg *config.Assigner, rev 
 		a.CCsRaw[i], _ = proto.Marshal(cc)
 	}
 
+	// If necessary, the value of Assigner.IssueUpdateThrottleDuration can be
+	// taken from cfg, if there are needs to make IssueUpdateThrottleDuration
+	// configurable for each Assigner individually.
+	a.IssueUpdateThrottleDuration = defaultIssueUpdateThrottleDuration
 	return true
 }
 
