@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f58ac4ab_b5354c4d",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-22T22:25:36Z",
+      "side": 1,
+      "message": "nit: I thought we use () for this",
+      "range": {
+        "startLine": 15,
+        "startChar": 53,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "ab84ed77665217a715f3b3ea8ec5e51d51009888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf3ffe0_5bce3b9f",
+        "filename": "recipes/recipe_modules/support_3pp/source.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-22T22:25:36Z",
+      "side": 1,
+      "message": "👍 \"made good use of standard library and advanced coding idioms\" :)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "ab84ed77665217a715f3b3ea8ec5e51d51009888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c647c845_8e9a26cb",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-22T22:25:36Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t these be UPPER_CASE?",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 10
+      },
+      "revId": "ab84ed77665217a715f3b3ea8ec5e51d51009888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
