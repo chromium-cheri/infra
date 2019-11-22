@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9a5aed4_abc5761a",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-22T17:40:34Z",
+      "side": 1,
+      "message": "I don\u0027t like assuming that values are going to be present in a map when looking them up.\n\nI replaced the panic with logging.",
+      "parentUuid": "11691e65_7e13373b",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 3
+      },
+      "revId": "7ef9fd5577f9145f93305cbf8720ca11275fd53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cfbc93c_d18a72a1",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ef9fddd4_ac227d44",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-22T17:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cfbc93c_d18a72a1",
+      "range": {
+        "startLine": 306,
+        "startChar": 74,
+        "endLine": 306,
+        "endChar": 76
+      },
+      "revId": "7ef9fd5577f9145f93305cbf8720ca11275fd53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec61ff54_bdeec560",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-22T05:59:58Z",
       "side": 1,
       "message": "we don\u0027t limit pool label in our system now, e.g. in update-dut people can add more pool label. so it\u0027s ok to contain both critical pool \u0026 customized pool.\n\nBut I vote for adding this constraint here though as we do want people talk to us when they want to deploy multiple pools...",
+      "range": {
+        "startLine": 575,
+        "startChar": 2,
+        "endLine": 577,
+        "endChar": 3
+      },
+      "revId": "7ef9fd5577f9145f93305cbf8720ca11275fd53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21097b07_6486a887",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-22T17:40:34Z",
+      "side": 1,
+      "message": "I added a logging message telling people what to do when they encounter this warning.\n\nNot sure if resolved.",
+      "parentUuid": "ec61ff54_bdeec560",
       "range": {
         "startLine": 575,
         "startChar": 2,
