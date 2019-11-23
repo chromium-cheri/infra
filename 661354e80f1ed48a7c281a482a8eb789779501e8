@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "d4a50fe9_8339ec0e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-11-23T01:22:33Z",
+      "side": 1,
+      "message": "Understood. So is the conclusion that we should make a SPA copy of mr-chart in the future? Or just leave it as-is? Or we would like to do so but it\u0027s not worth it at this time?",
+      "parentUuid": "fb084ebd_71b2f73f",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e89d4c07_afb5151f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 11
