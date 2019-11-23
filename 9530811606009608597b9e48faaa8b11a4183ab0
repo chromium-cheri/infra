@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1367e71e_45f65af8",
+        "filename": "go/src/infra/qscheduler/cmd/qscheduler/internal/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-23T04:48:33Z",
+      "side": 0,
+      "message": "Don\u0027t drop this one. This behaviour is actually egregious.",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "9530811606009608597b9e48faaa8b11a4183ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
