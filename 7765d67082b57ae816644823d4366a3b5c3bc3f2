@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c55a01ea_19abfba9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-23T00:11:43Z",
+      "side": 1,
+      "message": "TODO format is TODO(...):\n\nUse colon not dash",
+      "revId": "7765d67082b57ae816644823d4366a3b5c3bc3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01ca4b1f_a9d80d3d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-23T00:11:43Z",
+      "side": 1,
+      "message": "this assignment could happen in the if block above.\n\nlen() \u003d\u003d 0 is not the same thing as \u003d\u003d nil.  If sv is an empty map you\u0027re doing an extra unnecessary malloc and init of a map here.",
+      "revId": "7765d67082b57ae816644823d4366a3b5c3bc3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888fd270_4a2e02c4",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-23T00:11:43Z",
+      "side": 1,
+      "message": "IMO this function doesn\u0027t provide a lot of value, could be inlined.",
+      "revId": "7765d67082b57ae816644823d4366a3b5c3bc3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
