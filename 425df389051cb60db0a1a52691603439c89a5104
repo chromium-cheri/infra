@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1308110e_5a10996d",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-23T00:20:17Z",
+      "side": 1,
+      "message": "Should be called description.  We don\u0027t want this to be guaranteed to be a valid hostname.\n\nNeeds a comment like everything else here.",
+      "revId": "425df389051cb60db0a1a52691603439c89a5104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2097e4f9_6b134206",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-23T00:20:17Z",
+      "side": 1,
+      "message": "Space after //\n\nPlease follow the style of the surrounding code.\n\nShould be description.",
+      "revId": "425df389051cb60db0a1a52691603439c89a5104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
