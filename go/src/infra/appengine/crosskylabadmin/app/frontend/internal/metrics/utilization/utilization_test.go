@@ -22,11 +22,18 @@ import (
 
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/tsmon"
+
+	"infra/appengine/crosskylabadmin/app/config"
 )
 
 func TestReportMetrics(t *testing.T) {
 	Convey("with fake tsmon context", t, func() {
 		ctx := context.Background()
+		ctx = config.Use(ctx, &config.Config{
+			Inventory: &config.Inventory{
+				Environment: "ENVIRONMENT_STAGING",
+			},
+		})
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
 
 		Convey("ReportMetric for single bot should report 0 for unknown statuses", func() {
