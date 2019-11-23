@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ba6df7f_48c8829f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-23T00:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55a01ea_19abfba9",
+      "revId": "7765d67082b57ae816644823d4366a3b5c3bc3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01ca4b1f_a9d80d3d",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e1749d18_8557f069",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-23T00:35:27Z",
+      "side": 1,
+      "message": "replaced with nil check. Done.",
+      "parentUuid": "01ca4b1f_a9d80d3d",
+      "revId": "7765d67082b57ae816644823d4366a3b5c3bc3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "888fd270_4a2e02c4",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "7765d67082b57ae816644823d4366a3b5c3bc3f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c1883e_06896774",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-23T00:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888fd270_4a2e02c4",
+      "revId": "7765d67082b57ae816644823d4366a3b5c3bc3f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
