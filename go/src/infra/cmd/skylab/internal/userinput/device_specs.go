@@ -217,7 +217,7 @@ func looksLikeHeader(rec []string) bool {
 	if len(rec) == 0 {
 		return false
 	}
-	return rec[0] == "host"
+	return strings.EqualFold(rec[0], "host")
 }
 
 func parseMcsvRecord(header []string, rec []string) (*mcsvRecord, error) {
