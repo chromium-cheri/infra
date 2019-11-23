@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9507dc62_25da99eb",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-23T00:02:09Z",
+      "side": 1,
+      "message": "Nit, maybe this could be phrased as \"keeps comments on unchanged lines if ...\"\n\n(Same below)",
+      "revId": "db2085c4ad61578a93af26b6707eaaabd396cb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
