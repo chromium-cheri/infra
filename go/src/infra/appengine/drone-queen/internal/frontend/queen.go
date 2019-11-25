@@ -45,7 +45,7 @@ func (q *DroneQueenImpl) ReportDrone(ctx context.Context, req *api.ReportDroneRe
 	id := entities.DroneID(req.GetDroneUuid())
 	// Assign a new UUID if needed.
 	if id == "" {
-		id, err = queries.CreateNewDrone(ctx, q.now())
+		id, err = queries.CreateNewDrone(ctx, q.now(), req.GetDroneDescription())
 		if err != nil {
 			return nil, err
 		}
@@ -228,6 +228,7 @@ func (q *DroneQueenImpl) ListDrones(ctx context.Context, req *api.ListDronesRequ
 		res.Drones = append(res.Drones, &api.ListDronesResponse_Drone{
 			Id:             string(d.ID),
 			ExpirationTime: t,
+			DroneDescription:  d.DroneDescription,
 		})
 	}
 	return res, nil

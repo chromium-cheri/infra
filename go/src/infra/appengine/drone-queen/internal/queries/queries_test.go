@@ -30,17 +30,18 @@ func TestCreateNewDrone(t *testing.T) {
 		AssignmentDuration: ptypes.DurationProto(dur),
 	})
 	now := time.Date(2000, 1, 2, 3, 4, 5, 7006, time.UTC)
-	id, err := CreateNewDrone(ctx, now)
+	id, err := CreateNewDrone(ctx, now, "dronename")
 	if err != nil {
 		t.Fatal(err)
 	}
-	d := entities.Drone{ID: id}
+	d := entities.Drone{ID: id, DroneDescription: "dronename"}
 	if err := datastore.Get(ctx, &d); err != nil {
 		t.Errorf("Could not get drone entity %v missing: %v", id, err)
 	}
 	want := entities.Drone{
-		ID:         id,
-		Expiration: now.Add(dur).Truncate(time.Microsecond),
+		ID:            id,
+		Expiration:    now.Add(dur).Truncate(time.Microsecond),
+		DroneDescription: "dronename",
 	}
 	if diff := cmp.Diff(want, d); diff != "" {
 		t.Errorf("Unexpected drone (-want +got):\n%s", diff)
@@ -52,7 +53,7 @@ func TestCreateNewDrone_with_generator(t *testing.T) {
 	t.Run("retry uuid generation", func(t *testing.T) {
 		t.Parallel()
 		ctx := gaetesting.TestingContextWithAppID("go-test")
-		if err := datastore.Put(ctx, &entities.Drone{ID: "drone1"}); err != nil {
+		if err := datastore.Put(ctx, &entities.Drone{ID: "drone1", DroneDescription: "drone1"}); err != nil {
 			t.Fatal(err)
 		}
 		i := 0
@@ -60,7 +61,7 @@ func TestCreateNewDrone_with_generator(t *testing.T) {
 			i++
 			return fmt.Sprintf("drone%d", i)
 		}
-		id, err := createNewDrone(ctx, time.Time{}, generator)
+		id, err := createNewDrone(ctx, time.Time{}, generator, fmt.Sprintf("drone%d", i))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -77,8 +78,9 @@ func TestCreateNewDrone_with_generator(t *testing.T) {
 		ctx := gaetesting.TestingContextWithAppID("go-test")
 		now := time.Date(2000, 1, 2, 3, 4, 5, 7006, time.UTC)
 		d := entities.Drone{
-			ID:         "drone1",
-			Expiration: now.Add(-time.Minute),
+			ID:            "drone1",
+			Expiration:    now.Add(-time.Minute),
+			DroneDescription: "drone1",
 		}
 		if err := datastore.Put(ctx, &d); err != nil {
 			t.Fatal(err)
@@ -88,14 +90,14 @@ func TestCreateNewDrone_with_generator(t *testing.T) {
 			i++
 			return fmt.Sprintf("drone%d", i)
 		}
-		id, err := createNewDrone(ctx, time.Time{}, generator)
+		id, err := createNewDrone(ctx, time.Time{}, generator, fmt.Sprintf("drone%d", i))
 		if err != nil {
 			t.Fatal(err)
 		}
 		if id != "drone2" {
 			t.Errorf("Got drone id %v; expected drone2", id)
 		}
-		d = entities.Drone{ID: id}
+		d = entities.Drone{ID: id, DroneDescription: fmt.Sprintf("drone%d", i)}
 		if err := datastore.Get(ctx, &d); err != nil {
 			t.Errorf("Could not get drone entity %v missing: %v", id, err)
 		}

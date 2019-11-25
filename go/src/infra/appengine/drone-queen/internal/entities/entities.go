@@ -18,6 +18,9 @@ type DUTID string
 // DroneID is a drone ID.
 type DroneID string
 
+// DroneDescription is description about the drone (hostname).
+type DroneDescription string
+
 const (
 	// DUTKind is the datastore entity kind for DUT entities.
 	DUTKind string = "DUT"
@@ -62,9 +65,10 @@ func (d DUT) Equal(v DUT) bool {
 
 // Drone is a datastore entity that tracks a drone.
 type Drone struct {
-	_kind      string  `gae:"$kind,Drone"`
-	ID         DroneID `gae:"$id"`
-	Expiration time.Time
+	_kind         string  `gae:"$kind,Drone"`
+	ID            DroneID `gae:"$id"`
+	Expiration    time.Time
+	DroneDescription string
 }
 
 // Equal implements equality.

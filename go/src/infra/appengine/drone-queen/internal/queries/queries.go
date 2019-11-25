@@ -21,14 +21,14 @@ import (
 
 // CreateNewDrone creates a new Drone datastore entity with a unique ID.
 // This function cannot be called in a transaction.
-func CreateNewDrone(ctx context.Context, now time.Time) (entities.DroneID, error) {
-	return createNewDrone(ctx, now, func() string { return uuid.New().String() })
+func CreateNewDrone(ctx context.Context, now time.Time, droneDescription string) (entities.DroneID, error) {
+	return createNewDrone(ctx, now, func() string { return uuid.New().String() }, droneDescription)
 }
 
 // createNewDrone creates a new Drone datastore entity with a unique
 // ID.  An ID generator function must be provided.  This function
 // cannot be called in a transaction.
-func createNewDrone(ctx context.Context, now time.Time, generator func() string) (entities.DroneID, error) {
+func createNewDrone(ctx context.Context, now time.Time, generator func() string, droneDescription string) (entities.DroneID, error) {
 	const maxAttempts = 10
 	var id entities.DroneID
 	retry := errors.New("retry")
@@ -48,8 +48,9 @@ func createNewDrone(ctx context.Context, now time.Time, generator func() string)
 			}
 			id = entities.DroneID(proposed)
 			drone := entities.Drone{
-				ID:         id,
-				Expiration: now.Add(config.AssignmentDuration(ctx)).UTC(),
+				ID:            id,
+				Expiration:    now.Add(config.AssignmentDuration(ctx)).UTC(),
+				DroneDescription: droneDescription,
 			}
 			if err := datastore.Put(ctx, &drone); err != nil {
 				return err
