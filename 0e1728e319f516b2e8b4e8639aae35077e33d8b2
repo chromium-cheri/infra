@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfb7763d_dd0b369c",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-25T22:30:24Z",
+      "side": 1,
+      "message": "This end index is based on the length of the regex pattern, which doesn\u0027t seem like it\u0027s necessarily the end index of the text that we actually want to highlight. Am I overlooking a reason why this would always highlight specifically the text that we want it to?\n\n(It might be worth splitting off column tracking to a separate CL, so that this one doesn\u0027t get too bogged down in that discussion. Having start and end lines is already a good improvement, so it\u0027s reasonable to land that on its own.)",
+      "range": {
+        "startLine": 220,
+        "startChar": 60,
+        "endLine": 220,
+        "endChar": 85
+      },
+      "revId": "0e1728e319f516b2e8b4e8639aae35077e33d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d515e85_11493dd8",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-25T22:30:24Z",
+      "side": 1,
+      "message": "Let\u0027s give these attributes names, rather than just treating them as positionally indexed arguments. It\u0027s very easy to get indices swapped, and it\u0027s much harder to notice that than swapping semantics when we use names.",
+      "range": {
+        "startLine": 220,
+        "startChar": 38,
+        "endLine": 220,
+        "endChar": 86
+      },
+      "revId": "0e1728e319f516b2e8b4e8639aae35077e33d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7eb33c6_52693ebd",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-25T22:30:24Z",
+      "side": 1,
+      "message": "To continue my previous comment: For an attribute like units\u003d\"ms\", I think this would highlight just `units\u003d`, and omit `\"ms\"`, whereas we\u0027d really want to include all of that text.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 34
+      },
+      "revId": "0e1728e319f516b2e8b4e8639aae35077e33d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

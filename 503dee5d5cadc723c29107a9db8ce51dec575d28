@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "cc00ed5e_a6d77adf",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-25T22:30:24Z",
+      "side": 1,
+      "message": "I think it\u0027s theoretically possible to have the owners tag split across multiple lines, though I\u0027d be a bit surprised if we were to see this in practice. I guess a long path to an OWNERS file is the most plausible reason that we might...",
+      "parentUuid": "655aa8d3_d253e741",
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bb144b2_915e2756",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
