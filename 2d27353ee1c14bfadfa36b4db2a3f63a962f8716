@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ca38592_28e01a4b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-25T22:13:11Z",
+      "side": 1,
+      "message": "Move these under the package line\n\nYou should probably generate the protos and include them in this CL.",
+      "revId": "2d27353ee1c14bfadfa36b4db2a3f63a962f8716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39274a44_8dff3a9e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-25T22:13:11Z",
+      "side": 1,
+      "message": "you should use Duts because the proto generator isn\u0027t smart enough to understand it if it isn\u0027t dumb CamelCase",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "2d27353ee1c14bfadfa36b4db2a3f63a962f8716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
