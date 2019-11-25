@@ -16,6 +16,24 @@
       "revId": "aa9896933aa3ab648baad039c65b4ecfca1cf4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcfc44a1_dc578fae",
+        "filename": "appengine/monorail/static_src/shared/helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-11-25T18:10:14Z",
+      "side": 1,
+      "message": "I might have missed something, but I think iterable does not necessarily support \u0027some\u0027\n\ne.g. \n(new Set()).some \u003d\u003d undefined",
+      "parentUuid": "d97ccf43_b66ca2f1",
+      "revId": "aa9896933aa3ab648baad039c65b4ecfca1cf4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
