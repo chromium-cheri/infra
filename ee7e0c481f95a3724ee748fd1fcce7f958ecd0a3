@@ -22,6 +22,30 @@
       "revId": "ee7e0c481f95a3724ee748fd1fcce7f958ecd0a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90e6e17_313d7294",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-11-25T20:21:48Z",
+      "side": 1,
+      "message": "previous_action is the action that will be overwritten, so I am logging its details before returning.\n\nThe action that will be overwritten has no information other than the type and the timestamp. We only allow overwriting notifications, and those do not have anything in the other two fields of the entity: revert_created and revert_id.\n\nI have shortened the logging message and added a clarifying comment, I also fixed a bug in this code: previous_action.key.id() would be a constant. What we want to log instead is the .id() of the parent key (the culprit).",
+      "parentUuid": "52c07e54_e3e8283d",
+      "range": {
+        "startLine": 1546,
+        "startChar": 10,
+        "endLine": 1546,
+        "endChar": 34
+      },
+      "revId": "ee7e0c481f95a3724ee748fd1fcce7f958ecd0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
