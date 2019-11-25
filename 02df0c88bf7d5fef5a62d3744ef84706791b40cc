@@ -16,6 +16,24 @@
       "revId": "02df0c88bf7d5fef5a62d3744ef84706791b40cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f46ab5e9_4c11f174",
+        "filename": "go/src/infra/tools/bugtemplate/templates/luci-registration.pb.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-25T22:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab09790_d85af6a0",
+      "revId": "02df0c88bf7d5fef5a62d3744ef84706791b40cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
