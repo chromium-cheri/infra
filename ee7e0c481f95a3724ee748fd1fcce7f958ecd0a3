@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52c07e54_e3e8283d",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-11-25T19:25:30Z",
+      "side": 1,
+      "message": "this refers to data that is about to be overwritten, so it still does not record the data that we are about to loose.\n\nbesides, making the log message very verbose does not help. it is the comment that needs to be elaborate, not the log messages that we might see a lot. The log message should only contain relevant info. One can code-search for the log message to find the pattern if really needed.\n\n  logging.warning(\n    \u0027Entity %s already exists, but it is not revert; overwriting.\\nprevious_action: %s\u0027,\n    previous_action,\n  )",
+      "range": {
+        "startLine": 1546,
+        "startChar": 10,
+        "endLine": 1546,
+        "endChar": 34
+      },
+      "revId": "ee7e0c481f95a3724ee748fd1fcce7f958ecd0a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
