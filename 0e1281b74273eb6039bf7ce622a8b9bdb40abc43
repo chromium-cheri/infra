@@ -134,6 +134,24 @@
       "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f57d57c6_387598cb",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-25T03:08:44Z",
+      "side": 1,
+      "message": "Acked. Filed crbug/1027998 and added a TODO in issue.go with the link.",
+      "parentUuid": "aff9e44d_1e17004c",
+      "revId": "0e1281b74273eb6039bf7ce622a8b9bdb40abc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

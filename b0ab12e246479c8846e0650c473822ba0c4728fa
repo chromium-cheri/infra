@@ -22,6 +22,30 @@
       "revId": "b0ab12e246479c8846e0650c473822ba0c4728fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c70035b_b8baa7a9",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-25T03:08:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62bc24ee_bb5c1548",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 67
+      },
+      "revId": "b0ab12e246479c8846e0650c473822ba0c4728fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
