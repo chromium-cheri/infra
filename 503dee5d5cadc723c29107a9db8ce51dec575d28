@@ -78,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "a9d123f0_a67a0b72",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-25T19:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650a6663_fc9b6aea",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21d173b8_5ad2cecd",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
@@ -89,6 +113,24 @@
       "writtenOn": "2019-11-21T21:39:53Z",
       "side": 1,
       "message": "Are we assuming owner end tag is always on the same line as start tag?",
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "655aa8d3_d253e741",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-25T19:10:44Z",
+      "side": 1,
+      "message": "Yes, I am. I\u0027m not sure if there are cases where they will be different, i.e. if there is a particularly long owner email or path to an OWNERS file. @isherman will probably have a clear answer",
+      "parentUuid": "21d173b8_5ad2cecd",
       "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -115,6 +157,30 @@
       "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3061766_71889d87",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-25T19:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb144b2_915e2756",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
