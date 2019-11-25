@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "14e43209_087499a4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-25T22:40:55Z",
+      "side": 1,
+      "message": "Making a copy for the sake of refactor is not worth it. It opens the door for other refactors that really should be punted. The learnings we got from working through this is valuable enough.  So leave this as is.",
+      "parentUuid": "d4a50fe9_8339ec0e",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e89d4c07_afb5151f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 11
