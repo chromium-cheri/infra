@@ -635,7 +635,7 @@ class FeaturesServicerTest(unittest.TestCase):
     with self.assertRaises(features_svc.NoSuchHotlistException):
       self.CallWrapped(self.features_svcr.GetHotlist, mc, request)
 
-  def testListHotlistIssues(self):
+  def testListHotlistItems(self):
     hotlist_id = self.services.features.CreateHotlist(
         self.cnxn, 'Fake-Hotlist', 'Summary', 'Description',
         owner_ids=[111], editor_ids=[]).hotlist_id
