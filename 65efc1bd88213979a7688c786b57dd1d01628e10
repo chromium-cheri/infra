@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f381f286_939a55f1",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-25T22:21:28Z",
+      "side": 1,
+      "message": "Fix weird indentation.\n\nDon\u0027t mention hostname here, e.g.\n\n // drone_description is a human friendly description of the current drone.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea07072_77a4741a",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-25T22:21:28Z",
+      "side": 1,
+      "message": "You don\u0027t need a type for this, it will just be a regular string.  Also you aren\u0027t using the type.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388a225d_22bc807c",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-25T22:21:28Z",
+      "side": 1,
+      "message": "This can just be called Description.",
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afc1d94_bd0f873f",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-25T22:21:28Z",
+      "side": 1,
+      "message": "This would only set the drone description when the drone is first registered.  It\u0027d be better to set the drone description along with expiration refresh below.  (for example if we need a quick hack we could put the pid count in the description too, or if the drone is overloaded, etc).",
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
