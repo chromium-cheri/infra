@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3dd12d28_302897ba",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-25T23:08:15Z",
+      "side": 1,
+      "message": "Ack\n\nI\u0027d like to just include the proto change first for easier review, then upload generated files once approved.",
+      "parentUuid": "8ca38592_28e01a4b",
+      "revId": "2d27353ee1c14bfadfa36b4db2a3f63a962f8716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39274a44_8dff3a9e",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "2d27353ee1c14bfadfa36b4db2a3f63a962f8716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54cb71af_1587c837",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-25T23:08:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39274a44_8dff3a9e",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "2d27353ee1c14bfadfa36b4db2a3f63a962f8716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
