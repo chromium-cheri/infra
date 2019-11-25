@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f539137a_1c56bb7b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-11-25T19:54:14Z",
+      "side": 1,
+      "message": "can you add here timestamp (as reported by monorail) of latest issue modification?",
+      "range": {
+        "startLine": 368,
+        "startChar": 27,
+        "endLine": 368,
+        "endChar": 29
+      },
+      "revId": "bb25122bd2829354f46da82ea9de9d385ac88830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
