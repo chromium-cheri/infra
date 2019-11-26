@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b24b9d49_6b256396",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-26T05:39:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "572a0942_202a100e",
+      "range": {
+        "startLine": 646,
+        "startChar": 8,
+        "endLine": 646,
+        "endChar": 18
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a853ba0_34678997",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d902d2_1a86799e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-26T05:39:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a853ba0_34678997",
+      "range": {
+        "startLine": 720,
+        "startChar": 21,
+        "endLine": 720,
+        "endChar": 51
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6b99fc61_432b327e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-26T05:39:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "869f53be_0facdff9",
+      "range": {
+        "startLine": 717,
+        "startChar": 6,
+        "endLine": 728,
+        "endChar": 7
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50a801e6_842e70bc",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c2615a37_aa940781",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-26T05:39:07Z",
+      "side": 1,
+      "message": "Yup, those are 3 different annotations and can be executed in any order",
+      "parentUuid": "50a801e6_842e70bc",
+      "range": {
+        "startLine": 731,
+        "startChar": 17,
+        "endLine": 731,
+        "endChar": 66
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e430dfe6_c989e592",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d391b92_fd0acc9d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-26T05:39:07Z",
+      "side": 1,
+      "message": "Yup, I also prefer the async syntax but I don\u0027t think it worth the effort doing it for the current SoM",
+      "parentUuid": "e430dfe6_c989e592",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 738,
+        "endChar": 7
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
