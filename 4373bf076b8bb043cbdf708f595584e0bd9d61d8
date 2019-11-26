@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc41eba4_b282244c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T20:44:01Z",
+      "side": 1,
+      "message": "Nit: string -\u003e String? It\u0027s an arbitrary style choice that neither I nor JS doc seems to not really have a strong opinion on, but we\u0027ve been using capitalized primitive names mostly, so consistency is nice.",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c086a048_e8a8101d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T20:44:01Z",
+      "side": 1,
+      "message": "Nit: string -\u003e String, boolean -\u003e Boolean (see comment above)",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c106d8cd_e05355bd",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T20:44:01Z",
+      "side": 1,
+      "message": "Could this be implemented using Array.some() (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some) instead of reduce?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1093f9f0_6208a40b",
+        "filename": "appengine/monorail/templates/tracker/issue-chart-controls-bottom.ezt",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T20:44:01Z",
+      "side": 1,
+      "message": "😊",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 35
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

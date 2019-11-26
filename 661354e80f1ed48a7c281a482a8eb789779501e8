@@ -179,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "2a909881_fce6a27c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T20:44:01Z",
+      "side": 1,
+      "message": "Jumping into this discussion: \n\nEZT + SPA integration is definitely a pain. \n\nOne pattern we\u0027ve used in the past to help with this problem is that we\u0027ve actually created a minimal SPA harness type element that\u0027s loaded on all EZT pages. \u003cezt-app-base\u003e: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/ezt/ezt-app-base.js \n\nIt does a few basic things like initializing key pieces of Redux state used on the EZT page. We created this element specifically to make it easier to use elements like \u003cmr-header\u003e between EZT pages and SPA pages without having to write a lot of glue code or create a bunch of extra alternate code paths in new components. \n\nIt probably would need to be tweaked some to work for Charts, especially the URL parsing. So adding this is probably out of scope for this CL, but throwing this context out there in case this element can make some of these problems easier.",
+      "parentUuid": "14e43209_087499a4",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e89d4c07_afb5151f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 11

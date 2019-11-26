@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "175fb990_6e89f940",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/chops-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T20:44:01Z",
+      "side": 0,
+      "message": "This dynamic import was included because Chart.js was increasing our bundle size significantly on unrelated EZT pages. \n\nWith this refactor, mr-chart-page is already a separate bundle for the SPA, so that\u0027s taken care of, but what about on the EZT pages? \n\n\u003cmr-chart\u003e is included in EZT through \u003cezt-element-package\u003e: \n\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/ezt/ezt-element-package.js?l\u003d17 \n\nWhich is then included in master header: https://cs.chromium.org/chromium/infra/appengine/monorail/templates/framework/master-header.ezt?l\u003d14 \n\nWhich is included on all EZT pages. \n\nSo I think this change will increase the load time on all EZT pages, including ones that aren\u0027t charts. We could probably change how our bundling is done to handle this problem, but since this CL is already quite large, WDYT about leaving the dynamic import for now?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 88
+      },
+      "revId": "4cba048317d499655e7df2680ea1e8bb859a3ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
