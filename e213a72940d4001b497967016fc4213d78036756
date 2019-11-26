@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "286a256f_b3a832a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-11-26T19:48:59Z",
+      "side": 1,
+      "message": "Ah good point. I\u0027ll limit it to 10 now and put a TODO to go back as far as the currently pinned version.",
+      "parentUuid": "1cc79553_1aa814d2",
+      "range": {
+        "startLine": 26,
+        "startChar": 46,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "e213a72940d4001b497967016fc4213d78036756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "700351e9_c217e07f",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b21965b1_03995779",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-11-26T19:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "700351e9_c217e07f",
+      "range": {
+        "startLine": 299,
+        "startChar": 27,
+        "endLine": 299,
+        "endChar": 43
+      },
+      "revId": "e213a72940d4001b497967016fc4213d78036756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad86bcda_ead7b7b0",
         "filename": "recipes/recipes/recipe_roll_tryjob.py",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "e213a72940d4001b497967016fc4213d78036756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58019800_108cdbd8",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2019-11-26T19:48:59Z",
+      "side": 1,
+      "message": "Fair - we probably don\u0027t even need this handling since the currently pinned version shouldn\u0027t cause a crash, like you mentioned... I\u0027ll leave it in for now though until I have a chance to modify it to only go back as far as the currently pinned version.",
+      "parentUuid": "ad86bcda_ead7b7b0",
+      "range": {
+        "startLine": 310,
+        "startChar": 10,
+        "endLine": 310,
+        "endChar": 15
+      },
+      "revId": "e213a72940d4001b497967016fc4213d78036756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
