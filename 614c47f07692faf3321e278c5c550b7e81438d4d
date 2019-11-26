@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "572a0942_202a100e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-26T05:32:58Z",
+      "side": 1,
+      "message": "probably better to trim the string as well",
+      "range": {
+        "startLine": 646,
+        "startChar": 8,
+        "endLine": 646,
+        "endChar": 18
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a853ba0_34678997",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-26T05:32:58Z",
+      "side": 1,
+      "message": "nit: I think we don\u0027t need the extra brackets here.",
+      "range": {
+        "startLine": 720,
+        "startChar": 21,
+        "endLine": 720,
+        "endChar": 51
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869f53be_0facdff9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-26T05:32:58Z",
+      "side": 1,
+      "message": "nit: this can be simplified to\n\n```\nconst bugList \u003d alerts.map((alert) \u003d\u003e this.computeAnnotation(this.annotations, alert))\n        .map((annotation) \u003d\u003e this.computeBugs(annotation))\n        .flat()\n        .map((bug) \u003d\u003e ({\n          id: bug.id.toString(),\n          projectId: bug.projectId,\n        }));\n```\n\nafter that, you can maybe combine all the property declaration to a single JS object declaration.\n\n```\nconst groupChanges \u003d {\n  group_id: groupName,  // if groupName is undefined, it will be undefined here anyway. unless the presence of the key matters on the server side.\n  bugs: alerts.map((alert) \u003d\u003e this.computeAnnotation(this.annotations, alert))\n        .map((annotation) \u003d\u003e this.computeBugs(annotation))\n        .flat()\n        .map((bug) \u003d\u003e ({\n          id: bug.id.toString(),\n          projectId: bug.projectId,\n        })),\n}\n```",
+      "range": {
+        "startLine": 717,
+        "startChar": 6,
+        "endLine": 728,
+        "endChar": 7
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a801e6_842e70bc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-26T05:32:58Z",
+      "side": 1,
+      "message": "does this need to happen after all the alert annotation update? or are they ok to be executed out of order?",
+      "range": {
+        "startLine": 731,
+        "startChar": 17,
+        "endLine": 731,
+        "endChar": 66
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e430dfe6_c989e592",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2019-11-26T05:32:58Z",
+      "side": 1,
+      "message": "we have both callbacks and promises here. converting everything to async/await syntax would probably be cleaner. not sure if it worth doing given the current status of SoM though. your call.",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 738,
+        "endChar": 7
+      },
+      "revId": "614c47f07692faf3321e278c5c550b7e81438d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
