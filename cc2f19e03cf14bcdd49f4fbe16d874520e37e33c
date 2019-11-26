@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "616d735c_b7e4a544",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-26T16:26:16Z",
+      "side": 1,
+      "message": "swmbot is the wrong place for creating sub-paths in isolatedDir. swmbot.Info\u0027s only purpose is the relay environment information into the task. This package in particular sits on the test platform / lab platform boundary.\nAll sub-directory logic should live squarely in test platform. Perhaps inside lucifer?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
