@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de6cc8f4_9fe3f5f5",
+        "filename": "go/src/infra/cmd/cros/thin-tls/api/rpm.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-26T16:12:43Z",
+      "side": 1,
+      "message": "Rpm.SetRpm() vs Rpm.Set()",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "398e346a884ce4c02af5a61d348e393886b22b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58bcb6e_4aeeb5e2",
+        "filename": "go/src/infra/cmd/cros/thin-tls/api/rpm.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-26T16:12:43Z",
+      "side": 1,
+      "message": "In similar vein, since the \"Rpm\" here is really working as a namespace, SetRpmRequest vs Rpm* (RpmSetRequest, RpmSetResponse etc.)\n.. or consider creating a sub-package rpm. My experience with protobuf API so far suggests that smaller packages are more maintainable.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "398e346a884ce4c02af5a61d348e393886b22b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
