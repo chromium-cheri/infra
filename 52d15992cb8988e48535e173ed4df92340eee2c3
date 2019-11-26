@@ -114,6 +114,30 @@
       "revId": "52d15992cb8988e48535e173ed4df92340eee2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dae6acd_1b7f9001",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/som-annotations-test.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-26T23:37:04Z",
+      "side": 1,
+      "message": "Yeah, probably. But I think it\u0027s not directly related to this CL. I can do it in another CL though (after this one lands)",
+      "parentUuid": "97621bcd_5dfc2ed5",
+      "range": {
+        "startLine": 730,
+        "startChar": 10,
+        "endLine": 730,
+        "endChar": 47
+      },
+      "revId": "52d15992cb8988e48535e173ed4df92340eee2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
