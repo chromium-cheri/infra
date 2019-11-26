@@ -19,6 +19,12 @@ const (
 	dutStateFileSuffix = ".json"
 )
 
+// ResultsDir constructs the path to the task results dir.
+func ResultsDir(autotestDir string, runID string) string {
+	taskID := runID[:len(runID)-1] + "0"
+	return filepath.Join(autotestDir, "results", taskID, runID[len(runID)-1:])
+}
+
 // HostInfoFilePath constructs the path to the autotest host info store.
 func HostInfoFilePath(resultsDir string, dutName string) string {
 	return filepath.Join(resultsDir, hostInfoSubDir, dutName+hostInfoFileSuffix)
