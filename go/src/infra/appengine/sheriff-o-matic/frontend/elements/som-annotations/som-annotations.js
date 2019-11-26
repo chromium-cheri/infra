@@ -13,7 +13,12 @@ const MONORAIL_PROJECTS = ['chromium',
   'fuchsia', 'gn', 'monorail', 'v8', 'webrtc'];
 
 class SomAnnotations extends Polymer.mixinBehaviors(
-    [AnnotationManagerBehavior, PostBehavior, AlertTypeBehavior],
+    [
+      AnnotationManagerBehavior,
+      PostBehavior,
+      AlertTypeBehavior,
+      BugManagerBehavior,
+    ],
     Polymer.Element) {
   static get is() {
     return 'som-annotations';
@@ -72,7 +77,9 @@ class SomAnnotations extends Polymer.mixinBehaviors(
         value: false,
       },
       _groupErrorMessage: String,
+      _groupName: String,
       _groupModel: Object,
+      _groupCallback: Function,
       _removeBugErrorMessage: String,
       _removeBugModel: Object,
       _snoozeErrorMessage: String,
@@ -222,6 +229,19 @@ class SomAnnotations extends Polymer.mixinBehaviors(
     this._snoozeModel = alerts;
     this._snoozeErrorMessage = '';
     this.$.snoozeDialog.open();
+  }
+
+  handleGroupAlerts(alerts, callback) {
+    this._groupModel = alerts;
+    this._groupErrorMessage = '';
+    this._groupCallback = callback;
+    this._groupName = '';
+    for (const i in alerts) {
+      if (alerts[i].grouped) {
+        this._groupName = alerts[i].title;
+      }
+    }
+    this.$.groupDialog.open();
   }
 
   handleUngroup(alert) {
@@ -620,18 +640,20 @@ class SomAnnotations extends Polymer.mixinBehaviors(
   }
 
   // //////////////////// Groups ///////////////////////////
-  _group(evt) {
-    // Group the current alert and all checked alerts.
-    const alerts = this._groupModel.targets.filter((t) => {
-      return t.checked;
-    });
-    alerts.push(this._groupModel.alert);
 
-    this.group(alerts);
+  _group() {
+    const groupName = this.$.groupName.value;
+    if (!groupName) {
+      this._groupErrorMessage = 'Please enter a group name';
+      return;
+    }
+    const shouldMergeBug = this.$.mergeBugs.checked;
+    this.group(this._groupModel, groupName, shouldMergeBug);
   }
 
-  group(alerts) {
+  group(alerts, groupName, shouldMergeBugs) {
     this._groupErrorMessage = '';
+    const changes = [];
 
     // Determine group ID.
     let groupAlert = null;
@@ -680,15 +702,40 @@ class SomAnnotations extends Polymer.mixinBehaviors(
       if (this._groupErrorMessage) {
         break;
       }
-      this.sendAnnotation(alerts[i].key, 'add', {group_id: groupID})
-          .then(
-              (response) => {
-                alerts[i].checked = false;
-              },
-              (error) => {
-                this._groupErrorMessage = error;
-              });
+      changes.push(
+          this.sendAnnotation(alerts[i].key, 'add', {group_id: groupID}));
     }
+
+    // Rename the group
+    let groupChanges = {};
+    if (groupName) {
+      groupChanges = {group_id: groupName};
+    }
+
+    // Link bugs to the new group
+    if (shouldMergeBugs) {
+      let bugList = [];
+      for (let i = 0; i < alerts.length; i++) {
+        const annotation = this.computeAnnotation(this.annotations, alerts[i]);
+        const bugs = (this.computeBugs(annotation)).map(
+            (bug) => {
+              return {
+                id: bug.id.toString(),
+                projectId: bug.projectId,
+              };
+            });
+        bugList = bugList.concat(bugs);
+      }
+      groupChanges['bugs'] = bugList;
+    }
+    changes.push(this.sendAnnotation(groupID, 'add', groupChanges));
+
+    Promise.all(changes).then((resps) => {
+      this.$.groupDialog.close();
+      this._groupCallback();
+    }, (error) => {
+      this._groupErrorMessage = error;
+    });
   }
 
   _ungroup() {
