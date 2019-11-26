@@ -46,6 +46,30 @@
       "revId": "bb25122bd2829354f46da82ea9de9d385ac88830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be90a54e_99d066ff",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-26T00:49:47Z",
+      "side": 1,
+      "message": "Done for the additional logging with modified_timestamp",
+      "parentUuid": "101c8f03_d6d43147",
+      "range": {
+        "startLine": 368,
+        "startChar": 27,
+        "endLine": 368,
+        "endChar": 29
+      },
+      "revId": "bb25122bd2829354f46da82ea9de9d385ac88830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
