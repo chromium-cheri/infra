@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cc79553_1aa814d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-26T19:18:37Z",
+      "side": 1,
+      "message": "TECHNICALLY, you should only walk back as far as what\u0027s in the downstream repos\u0027 recipes.cfg file. If THAT still crashes, something is terribly wrong and you could abort at that point.\n\nOtherwise if something is terribly wrong, this will potentially walk back to the beginning of the repo\u0027s history...\n\nMaybe just limit the walkback to 10 commits for now?",
+      "range": {
+        "startLine": 26,
+        "startChar": 46,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "e213a72940d4001b497967016fc4213d78036756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "700351e9_c217e07f",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-26T19:18:37Z",
+      "side": 1,
+      "message": "then this could be xrange",
+      "range": {
+        "startLine": 299,
+        "startChar": 27,
+        "endLine": 299,
+        "endChar": 43
+      },
+      "revId": "e213a72940d4001b497967016fc4213d78036756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad86bcda_ead7b7b0",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-26T19:18:37Z",
+      "side": 1,
+      "message": "probably should `raise` here?\n\nalso probably want to make the step on line 309 INFRA_FAILURE.",
+      "range": {
+        "startLine": 310,
+        "startChar": 10,
+        "endLine": 310,
+        "endChar": 15
+      },
+      "revId": "e213a72940d4001b497967016fc4213d78036756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
