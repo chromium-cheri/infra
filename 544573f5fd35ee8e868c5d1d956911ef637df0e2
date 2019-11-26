@@ -2,6 +2,236 @@
   "comments": [
     {
       "key": {
+        "uuid": "40c6e1a5_814aee8a",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "Nit: This comment seems a bit unclear. It might be a good place to add more context on the architecture idea where we\u0027re splitting up subsets of routes into different route handlers.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d55ff5b_a8511dee",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "This code is currently duplicated across mr-app and mr-p. WDYT about keeping it in only \u003cmr-app\u003e for now? We might be able to clean it up more in the future, but the functionality of preventing users form accidentally losing dirty form changes isn\u0027t inherently project-scoped, so I think mr-app makes more sense as a home for this than mr-p.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d2f9ad2_f9c97b60",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "/p and /u aren\u0027t really valid routes in Monorail, so I think we can omit these lines.",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 42
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b2a1aa2_bf5879c4",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "How does this end up working in the case where you navigate from an existing SPA page to an unconverted page under the /p or /u URL space? \n\nCan we verify that this doesn\u0027t break navigation to old EZT pages from SPA pages?",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3e3e271_23f2bb8e",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "/p routes -\u003e project routes.",
+      "range": {
+        "startLine": 188,
+        "startChar": 14,
+        "endLine": 188,
+        "endChar": 23
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32095001_cd853583",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "Nit: load -\u003e Load?",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 188,
+        "endChar": 23
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00167322_9cccd9f6",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "Would this architecture mean that Webpack would have to, for example, sequentially load: mr-app -\u003e mr-p -\u003e mr-issue-page as opposed to mr-app -\u003e mr-issue-page? \n\nCan we verify that adding more intermediate steps to loading doesn\u0027t cause performance regressions?",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 67
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3d7ad90_9501a1e6",
+        "filename": "appengine/monorail/static_src/elements/mr-p/mr-p.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "Could we rename this to \u003cmr-project-pages\u003e or similar? All routes under /p are project-scoped routes and mr-p feels like a slightly cryptic name.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df85614_c59a3efc",
+        "filename": "appengine/monorail/static_src/elements/mr-p/mr-p.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "Project pages will always have a project defined, so this could probably be /p/:project",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 20
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a006bb_cf9254b1",
+        "filename": "appengine/monorail/static_src/elements/mr-p/mr-p.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "This URL change seems outside the scope of this refactor. Could we hold off on making this change for now so that we can discuss whether we want to change URLs separately?",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 198,
+        "endChar": 32
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d48f17f4_53e8f0c1",
         "filename": "appengine/monorail/static_src/elements/mr-p/mr-p.js",
         "patchSetId": 6
@@ -13,6 +243,29 @@
       "writtenOn": "2019-11-25T19:17:32Z",
       "side": 1,
       "message": "This is for supporting EZT routes",
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdee8100_c9d3bdaa",
+        "filename": "appengine/monorail/static_src/elements/mr-u/mr-u.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-26T01:26:06Z",
+      "side": 1,
+      "message": "Similar to mr-p, something like \u003cmr-user-pages\u003e might be more clear.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 37
+      },
       "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
