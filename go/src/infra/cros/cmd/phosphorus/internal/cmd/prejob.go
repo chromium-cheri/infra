@@ -15,6 +15,7 @@ import (
 	"github.com/pkg/errors"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/phosphorus"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/cros/cmd/phosphorus/internal/autotest/atutil"
 )
@@ -25,8 +26,9 @@ var Prejob = &subcommands.Command{
 	ShortDesc: "Run a prejob against a DUT.",
 	LongDesc: `Run a prejob against a DUT.
 
-Provision the DUT via 'autoserv --provision' if provisionable labels are set.
-Otherwise, reset the DUT via 'autosev --reset'`,
+Provision the DUT via 'autoserv --provision' if desired provisionable labels
+do not match the existing ones. Otherwise, reset the DUT via 
+'autosev --reset'`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &prejobRun{}
 		c.Flags.StringVar(&c.inputPath, "input_json", "", "Path that contains JSON encoded test_platform.phosphorus.PrejobRequest")
@@ -64,7 +66,14 @@ func (c *prejobRun) innerRun(a subcommands.Application, args []string, env subco
 
 	ctx := cli.GetContext(a, c, env)
 
-	if len(r.ProvisionableLabels) > 0 {
+	for k, v := range r.ExistingProvisionableLabels {
+		if r.DesiredProvisionableLabels[k] == v {
+			logging.Debugf(ctx, "ignoring provisionable label %s:%s as it is already present on the DUT", k, v)
+			delete(r.DesiredProvisionableLabels, k)
+		}
+	}
+
+	if len(r.DesiredProvisionableLabels) > 0 {
 		return runProvision(ctx, r)
 	}
 
@@ -91,7 +100,7 @@ func runProvision(ctx context.Context, r phosphorus.PrejobRequest) error {
 	j := getMainJob(r.Config)
 
 	var labels []string
-	for k, v := range r.ProvisionableLabels {
+	for k, v := range r.DesiredProvisionableLabels {
 		labels = append(labels, k+":"+v)
 	}
 
