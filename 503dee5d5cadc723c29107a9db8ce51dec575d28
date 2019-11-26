@@ -155,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "b3b75495_eba4e9eb",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-26T02:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc00ed5e_a6d77adf",
+      "revId": "503dee5d5cadc723c29107a9db8ce51dec575d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bb144b2_915e2756",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 6
