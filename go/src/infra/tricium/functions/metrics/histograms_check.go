@@ -31,7 +31,12 @@ const (
 	dateMilestoneFormat = "2006-01-02T15:04:05"
 	histogramEndTag     = "</histogram>"
 	obsoleteStartTag    = "<obsolete"
+	obsoleteEndTag      = "</obsolete>"
 	ownerStartTag       = "<owner"
+	ownerEndTag         = "</owner"
+	expiryAttribute     = "expires_after="
+	enumAttribute       = "enum="
+	unitsAttribute      = "units="
 
 	oneOwnerError            = `[WARNING] It's a best practice to list multiple owners, so that there's no single point of failure for communication: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
 	firstOwnerTeamError      = `[WARNING] Please list an individual as the primary owner for this metric: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
@@ -52,6 +57,7 @@ const (
 )
 
 var (
+	patterns = []string{ownerEndTag, obsoleteStartTag, obsoleteEndTag, expiryAttribute, enumAttribute, unitsAttribute}
 	// We need a pattern for matching the histogram start tag because
 	// there are other tags that share the "histogram" prefix like "histogram-suffixes"
 	histogramStartPattern     = regexp.MustCompile(`^<histogram($|\s|>)`)
@@ -85,9 +91,15 @@ type histogram struct {
 
 // metadata contains metadata about histogram tags and required comments.
 type metadata struct {
-	HistogramLineNum      int
-	OwnerLineNum          int
-	ObsoleteLineNum       int
+	HistogramLineNum int
+	// Handle the line numbers for owner tags separately from other tags and
+	// attributes because the <owner> tag can be repeated while the other
+	// patterns cannot.
+	OwnerStartLineNum int
+	// Map of XML tags and attributes to an array containing the line number,
+	// start character number, and end character number
+	lineMappings map[string]*lineColumnNum
+
 	HasNeverExpiryComment bool
 	HistogramBytes        []byte
 }
@@ -100,6 +112,12 @@ type milestone struct {
 
 type milestones struct {
 	Milestones []milestone `json:"mstones"`
+}
+
+type lineColumnNum struct {
+	LineNum    int
+	StartIndex int
+	EndIndex   int
 }
 
 type changeMode int
@@ -171,8 +189,8 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 		if histogramStartPattern.MatchString(line) {
 			// Initialize currHistogram and metadata when a new histogram is encountered.
 			histogramStart = lineNum
-			meta = newMetadata(histogramStart)
 			currHistogram = newBytes
+			meta = newMetadata(lineNum)
 			histogramChanged = false
 		} else if strings.HasPrefix(line, histogramEndTag) {
 			// Analyze entire histogram after histogram end tag is encountered.
@@ -181,7 +199,7 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 			namespaces.Add(namespace)
 			allHistograms.Add(hist.Name)
 			if namespaceLineNums[namespace] == 0 {
-				namespaceLineNums[namespace] = meta.HistogramLineNum
+				namespaceLineNums[namespace] = histogramStart
 			}
 			if histogramChanged {
 				// Only check new (added) histograms are correct.
@@ -190,18 +208,23 @@ func analyzeChangedLines(scanner *bufio.Scanner, path string, linesChanged []int
 				}
 			}
 			currHistogram = nil
-		} else if strings.HasPrefix(line, ownerStartTag) {
-			if meta.OwnerLineNum == histogramStart {
-				meta.OwnerLineNum = lineNum
-			}
-		} else if strings.HasPrefix(line, obsoleteStartTag) {
-			meta.ObsoleteLineNum = lineNum
+		} else if strings.HasPrefix(line, ownerStartTag) && meta.OwnerStartLineNum == histogramStart {
+			meta.OwnerStartLineNum = lineNum
 		} else if neverExpiryCommentPattern.MatchString(line) {
 			meta.HasNeverExpiryComment = true
 		}
 		if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
 			histogramChanged = true
 			changedIndex++
+		}
+		for _, pattern := range patterns {
+			startIndex := strings.Index(scanner.Text(), pattern)
+			if startIndex >= 0 {
+				// The EndChar index should only include the lenghth of the
+				// pattern (+ 2 for the quotation marks around the pattern's
+				// value) if the pattern is found in the line
+				meta.lineMappings[pattern] = &lineColumnNum{lineNum, startIndex, startIndex + len(pattern) + 2}
+			}
 		}
 		lineNum++
 	}
@@ -258,17 +281,21 @@ func createOwnerComment(message, path string, meta *metadata) *tricium.Data_Comm
 		Category:  category + "/Owners",
 		Message:   message,
 		Path:      path,
-		StartLine: int32(meta.OwnerLineNum),
+		StartLine: int32(meta.OwnerStartLineNum),
+		EndLine:   int32(meta.lineMappings[ownerEndTag].LineNum),
 	}
 }
 
 func checkUnits(path string, hist *histogram, meta *metadata) *tricium.Data_Comment {
 	if strings.Contains(hist.Units, "microseconds") && !microsecondsSummary.MatchString(hist.Summary) {
+		unitsLine := meta.lineMappings[unitsAttribute]
 		comment := &tricium.Data_Comment{
 			Category:  category + "/Units",
 			Message:   unitsMicrosecondsWarning,
 			Path:      path,
-			StartLine: int32(meta.HistogramLineNum),
+			StartLine: int32(unitsLine.LineNum),
+			StartChar: int32(unitsLine.StartIndex),
+			EndChar:   int32(unitsLine.EndIndex + len(hist.Units)),
 		}
 		log.Printf("ADDING Comment for %s at line %d: %s", hist.Name, comment.StartLine, "[ERROR]: Units Microseconds Bad Summary")
 		return comment
@@ -285,7 +312,8 @@ func checkObsolete(path string, hist *histogram, meta *metadata) *tricium.Data_C
 			Category:  category + "/Obsolete",
 			Message:   obsoleteDateError,
 			Path:      path,
-			StartLine: int32(meta.ObsoleteLineNum),
+			StartLine: int32(meta.lineMappings[obsoleteStartTag].LineNum),
+			EndLine:   int32(meta.lineMappings[obsoleteEndTag].LineNum),
 		}
 		log.Printf("ADDING Comment for %s at line %d: %s", hist.Name, comment.StartLine, "[ERROR]: Obsolete no date")
 		return comment
@@ -335,7 +363,7 @@ func checkExpiry(path string, hist *histogram, meta *metadata) []*tricium.Data_C
 	}
 	var expiryComments []*tricium.Data_Comment
 	if commentMessage != "" {
-		expiryComments = []*tricium.Data_Comment{createExpiryComment(commentMessage, path, meta)}
+		expiryComments = []*tricium.Data_Comment{createExpiryComment(commentMessage, hist.Expiry, path, meta)}
 		log.Printf("ADDING Comment for %s at line %d: %s", hist.Name, meta.HistogramLineNum, logMessage)
 	}
 	return expiryComments
@@ -387,23 +415,30 @@ func getMilestoneDateImpl(milestone int) (time.Time, error) {
 	return milestoneDate, nil
 }
 
-func createExpiryComment(message, path string, meta *metadata) *tricium.Data_Comment {
+func createExpiryComment(message, expiry, path string, meta *metadata) *tricium.Data_Comment {
+	expiryLine := meta.lineMappings[expiryAttribute]
+	log.Printf("ADDING Comment at line %d: %s", meta.lineMappings[expiryAttribute], message)
 	return &tricium.Data_Comment{
 		Category:  category + "/Expiry",
 		Message:   message,
 		Path:      path,
-		StartLine: int32(meta.HistogramLineNum),
+		StartLine: int32(expiryLine.LineNum),
+		StartChar: int32(expiryLine.StartIndex),
+		EndChar:   int32(expiryLine.EndIndex + len(expiry)),
 	}
 }
 
 func checkEnums(path string, hist *histogram, meta *metadata, singletonEnums stringset.Set) *tricium.Data_Comment {
 	if singletonEnums.Has(hist.Enum) && !strings.Contains(hist.Summary, "baseline") {
-		log.Printf("ADDING Comment for %s at line %d: %s", hist.Name, meta.HistogramLineNum, "Single Element Enum No Baseline")
+		enumLine := meta.lineMappings[enumAttribute]
+		log.Printf("ADDING Comment for %s at line %d: %s", hist.Name, meta.lineMappings[enumAttribute], "Single Element Enum No Baseline")
 		return &tricium.Data_Comment{
 			Category:  category + "/Enums",
 			Message:   singleElementEnumWarning,
 			Path:      path,
-			StartLine: int32(meta.HistogramLineNum),
+			StartLine: int32(enumLine.LineNum),
+			StartChar: int32(enumLine.StartIndex),
+			EndChar:   int32(enumLine.EndIndex + len(hist.Enum)),
 		}
 	}
 	return nil
@@ -443,8 +478,13 @@ func findAddedNamespaces(path string, addedNamespaces stringset.Set, removedName
 
 // newMetadata is a constructor for creating a Metadata struct with defaultLineNum.
 func newMetadata(defaultLineNum int) *metadata {
+	lineMappings := make(map[string]*lineColumnNum)
+	for _, pattern := range patterns {
+		lineMappings[pattern] = &lineColumnNum{defaultLineNum, 0, 0}
+	}
 	return &metadata{
-		HistogramLineNum: defaultLineNum,
-		OwnerLineNum:     defaultLineNum,
+		HistogramLineNum:  defaultLineNum,
+		OwnerStartLineNum: defaultLineNum,
+		lineMappings:      lineMappings,
 	}
 }
