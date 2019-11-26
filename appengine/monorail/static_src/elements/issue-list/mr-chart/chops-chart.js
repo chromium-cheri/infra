@@ -45,8 +45,16 @@ export class ChopsChart extends LitElement {
     this.options = {};
   }
 
-  async updated(changedProperties) {
+  /**
+   * Dynamically chartJs to reduce single EZT bundle size
+   * Move to top-of-file import once EZT is deprecated
+   */
+  async connectedCallback() {
+    super.connectedCallback();
     await import(/* webpackChunkName: "chartjs" */ 'chart.js/dist/Chart.bundle.min.js');
+  }
+
+  updated(changedProperties) {
     if (!this._chart) {
       const {type, data, options} = this;
       const ctx = this.shadowRoot.querySelector('canvas').getContext('2d');
