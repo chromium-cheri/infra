@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "730b6c26_34d83520",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/outputdir/outputdir.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-26T22:27:14Z",
+      "side": 1,
+      "message": "s/intern/internal\n\nwhat is this intended for exactly? If we don\u0027t know what we\u0027ll put here, just add the client_output_dir subdir for now.",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c94219_7e607df9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/outputdir/outputdir.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-26T22:27:14Z",
+      "side": 1,
+      "message": "Don\u0027t you want to also create the internal output directory? Having the two output directories created in different ways is confusing.\n\nAlso, CLIENT_OUTPUT_DIR may not be very meaningful in isolation inside the test harness (mixed in with bazillion other envvars).\nHow about LOGDATA_DIR to reflect the naming in go/skylab-logdata-prod ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "616d735c_b7e4a544",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
         "patchSetId": 2
@@ -37,6 +83,30 @@
       "side": 1,
       "message": "This part just defines the names, it\u0027s the other file (harness/outputdir) which creates them. This seemed analogous to the existing harness/resultsdir, is that not a good example to follow?",
       "parentUuid": "616d735c_b7e4a544",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343bc178_799d36c8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-26T22:27:14Z",
+      "side": 1,
+      "message": "Ack, if the results dir manipulation is here, then it\u0027s best to keep this manipulation in the same place.\n\nIn that case, I think these two should be getter methods on Info, not fields (similar to Info.ResultsDir())",
+      "parentUuid": "1bcb3fd1_4efb6e6f",
       "range": {
         "startLine": 51,
         "startChar": 1,
