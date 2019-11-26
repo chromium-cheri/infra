@@ -22,6 +22,30 @@
       "revId": "687badbfa1485dde29e907a530a8f107e9f107aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d09286_78297d78",
+        "filename": "go/src/infra/cmd/cros/thin-tls/api/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-26T19:35:57Z",
+      "side": 1,
+      "message": "Added as discussion point to doc.\n\nAPIs having some way of advertising supported features is a common pattern.\n\nIf a test wants to handle RPCs being unsupported, they will need to do flag checking anyway (whether on AvailableServices or on UNSUPPORTED enum).\n\nClient side code can still go ahead and call RPCs without AvailableServices, they\u0027ll just get an error, but having this API allows clients to check all capabilities at once without having to probe the APIs for RPM, chameleon, servo, etc. individually.\n\nThis approach also means that not all implementors of the TLS API have to implement all services (e.g., RPM?).  The extra services will be provided as separate proto blocks.  (This is also convenient in that those extra services may have a lot of RPCs.",
+      "parentUuid": "6d0a5882_31763e97",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "687badbfa1485dde29e907a530a8f107e9f107aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
