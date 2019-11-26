@@ -45,7 +45,7 @@ This user guide is organized into the following chapters:
 * [Power user features](/power-users.md)
 * [Email notifications and replies](/email.md)
 <!-- Feature launch tracking and approvals -->
-<!-- Other project pages for users -->
+* [Other project pages for users](/project-pages.md)
 <!-- User profiles and hotlists -->
 <!-- Project owner guide -->
 <!-- Site admin guide -->
