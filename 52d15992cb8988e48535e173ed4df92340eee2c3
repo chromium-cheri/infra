@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12a15fc4_bc994d80",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-26T23:20:03Z",
+      "side": 1,
+      "message": "Nit: Seems like some odd whitespace here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 56
+      },
+      "revId": "52d15992cb8988e48535e173ed4df92340eee2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95200a6c_c76292af",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-26T23:20:03Z",
+      "side": 1,
+      "message": "Use a for...of loop here if possible.",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 29
+      },
+      "revId": "52d15992cb8988e48535e173ed4df92340eee2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5ba162_fb33c54a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-26T23:20:03Z",
+      "side": 1,
+      "message": "nit: call this shouldMergeBugs for consistency",
+      "range": {
+        "startLine": 650,
+        "startChar": 10,
+        "endLine": 650,
+        "endChar": 24
+      },
+      "revId": "52d15992cb8988e48535e173ed4df92340eee2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5689cf6f_b9f8e548",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-26T23:20:03Z",
+      "side": 1,
+      "message": "nit: trailing whitespace here?",
+      "range": {
+        "startLine": 719,
+        "startChar": 14,
+        "endLine": 719,
+        "endChar": 20
+      },
+      "revId": "52d15992cb8988e48535e173ed4df92340eee2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97621bcd_5dfc2ed5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/test/som-annotations-test.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-11-26T23:20:03Z",
+      "side": 1,
+      "message": "Do we need a test for ungrouping?",
+      "range": {
+        "startLine": 730,
+        "startChar": 10,
+        "endLine": 730,
+        "endChar": 47
+      },
+      "revId": "52d15992cb8988e48535e173ed4df92340eee2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
