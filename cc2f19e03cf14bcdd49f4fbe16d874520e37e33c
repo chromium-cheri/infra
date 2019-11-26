@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "15e24161_5fffe1aa",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/outputdir/outputdir.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-11-26T23:09:57Z",
+      "side": 1,
+      "message": "Fair point.",
+      "parentUuid": "730b6c26_34d83520",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31c94219_7e607df9",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/outputdir/outputdir.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8729f5_42036b98",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/outputdir/outputdir.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-11-26T23:09:57Z",
+      "side": 1,
+      "message": "MkdirAll creates all parent directories. Name suggestion is a good one.",
+      "parentUuid": "31c94219_7e607df9",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +164,30 @@
       "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c62c050_d340521f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-11-26T23:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343bc178_799d36c8",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
