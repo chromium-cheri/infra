@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94e33f1b_65136758",
+        "filename": "go/src/infra/cmd/cros/thin-tls/api/rpm.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-26T19:44:35Z",
+      "side": 1,
+      "message": "Ack, 1. This is a protobuf, not straight Go.  2. This RPC may also be implemented as part of other services (as it is here), so it needs to be disambiguated.",
+      "parentUuid": "de6cc8f4_9fe3f5f5",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "398e346a884ce4c02af5a61d348e393886b22b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c58bcb6e_4aeeb5e2",
         "filename": "go/src/infra/cmd/cros/thin-tls/api/rpm.proto",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-26T16:12:43Z",
       "side": 1,
       "message": "In similar vein, since the \"Rpm\" here is really working as a namespace, SetRpmRequest vs Rpm* (RpmSetRequest, RpmSetResponse etc.)\n.. or consider creating a sub-package rpm. My experience with protobuf API so far suggests that smaller packages are more maintainable.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "398e346a884ce4c02af5a61d348e393886b22b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9235f240_1964897d",
+        "filename": "go/src/infra/cmd/cros/thin-tls/api/rpm.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-26T19:44:35Z",
+      "side": 1,
+      "message": "Ack, this is an experimental package for a reason.  Added to doc.\n\nAs with SetRpm, currently, all the RPCs are part of the same namespace, but they will be grouped as part of separate protobuf services so that protobuf clients are created separately.  In the AvailableServices flow, it would look like:\n\n    Make Tls client\n    Check Tls.AvailableServices if RPM is available\n    If not, use alternate logic\n    Make Rpm client\n    Call Rpm.SetRpm, etc.\n\nWhat problems have you run into with big protobuf packages?",
+      "parentUuid": "c58bcb6e_4aeeb5e2",
       "range": {
         "startLine": 15,
         "startChar": 8,
