@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "84c6aa87_de82b280",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-26T01:50:12Z",
+      "side": 1,
+      "message": "Ah, that was a clean-up that I missed.",
+      "parentUuid": "5d55ff5b_a8511dee",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d2f9ad2_f9c97b60",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 6
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3834a0b3_9ff6547f",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-26T01:50:12Z",
+      "side": 1,
+      "message": "I would like the future monorail to serve list of projects on /p/ instead of/hosting.\nI would also like the additional functionality for /u to have a frontend redirect to /u/\u003ccurrent_user\u003e/ like https://bugs.chromium.org/u/kweng@google.com/",
+      "parentUuid": "5d2f9ad2_f9c97b60",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 42
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b2a1aa2_bf5879c4",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 6
@@ -82,6 +130,30 @@
       "writtenOn": "2019-11-26T01:26:06Z",
       "side": 1,
       "message": "How does this end up working in the case where you navigate from an existing SPA page to an unconverted page under the /p or /u URL space? \n\nCan we verify that this doesn\u0027t break navigation to old EZT pages from SPA pages?",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820cb21a_05b4fa54",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-26T01:50:12Z",
+      "side": 1,
+      "message": "I believe this still falls back to a full page navigation, but let me verify",
+      "parentUuid": "5b2a1aa2_bf5879c4",
       "range": {
         "startLine": 134,
         "startChar": 4,
@@ -163,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "35bc8342_31cb48ed",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-26T01:50:12Z",
+      "side": 1,
+      "message": "Good call out. I failed to address this in the refactoring. Adding intermediate steps to loading WILL cause performance regressiosn.\n\nmr-p and mr-u can be imported sychronously in mr-app at the top ie:\n\nmr-app.js\nimport \u0027../mr-p/mr-p.js\u0027\nimport \u0027../mr-u/mr-u.js\u0027\n\nThat way it has the same effect as before: mr-app -\u003e mr-issue-page",
+      "parentUuid": "00167322_9cccd9f6",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 67
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3d7ad90_9501a1e6",
         "filename": "appengine/monorail/static_src/elements/mr-p/mr-p.js",
         "patchSetId": 6
@@ -174,6 +270,30 @@
       "writtenOn": "2019-11-26T01:26:06Z",
       "side": 1,
       "message": "Could we rename this to \u003cmr-project-pages\u003e or similar? All routes under /p are project-scoped routes and mr-p feels like a slightly cryptic name.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19be34f8_44f82508",
+        "filename": "appengine/monorail/static_src/elements/mr-p/mr-p.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-26T01:50:12Z",
+      "side": 1,
+      "message": "Naming is free for the taking. I simply named it something so I can get the CL out and a conversation started",
+      "parentUuid": "b3d7ad90_9501a1e6",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -220,6 +340,30 @@
       "writtenOn": "2019-11-26T01:26:06Z",
       "side": 1,
       "message": "This URL change seems outside the scope of this refactor. Could we hold off on making this change for now so that we can discuss whether we want to change URLs separately?",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 198,
+        "endChar": 32
+      },
+      "revId": "544573f5fd35ee8e868c5d1d956911ef637df0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03aa2504_a81a1d34",
+        "filename": "appengine/monorail/static_src/elements/mr-p/mr-p.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-26T01:50:12Z",
+      "side": 1,
+      "message": "That\u0027s fair, though the sooner the better.",
+      "parentUuid": "57a006bb_cf9254b1",
       "range": {
         "startLine": 198,
         "startChar": 10,
