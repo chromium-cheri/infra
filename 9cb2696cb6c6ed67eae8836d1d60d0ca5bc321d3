@@ -22,6 +22,30 @@
       "revId": "9cb2696cb6c6ed67eae8836d1d60d0ca5bc321d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40771cc1_3ba20466",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-annotations/som-annotations.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-11-26T23:14:05Z",
+      "side": 1,
+      "message": "I\u0027ll trim it in line 647 instead",
+      "parentUuid": "0527e846_5f1cca9b",
+      "range": {
+        "startLine": 653,
+        "startChar": 33,
+        "endLine": 653,
+        "endChar": 42
+      },
+      "revId": "9cb2696cb6c6ed67eae8836d1d60d0ca5bc321d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
