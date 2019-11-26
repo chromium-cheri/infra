@@ -37,6 +37,7 @@ const (
 	firstOwnerTeamError      = `[WARNING] Please list an individual as the primary owner for this metric: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
 	oneOwnerTeamError        = `[WARNING] Please list an individual as the primary owner for this metric. Please also ensure to list multiple owners, so there's no single point of failure for communication: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
 	noExpiryError            = `[ERROR] Please specify an expiry condition for this histogram: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	noExpiryObsoleteError    = `[WARNING] Please set "expires_after" to today's date when marking a metric as "obsolete".`
 	badExpiryError           = `[ERROR] Could not parse histogram expiry. Please format as YYYY-MM-DD or MXX: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
 	pastExpiryWarning        = `[WARNING] This expiry date is in the past. Did you mean to set an expiry date in the future?`
 	farExpiryWarning         = `[WARNING] It's a best practice to choose an expiry that is at most one year out: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
@@ -292,8 +293,13 @@ func checkExpiry(path string, hist *histogram, meta *metadata) []*tricium.Data_C
 	var commentMessage string
 	var logMessage string
 	if expiry := hist.Expiry; expiry == "" {
-		commentMessage = noExpiryError
-		logMessage = "[ERROR]: No Expiry"
+		if hist.Obsolete != "" {
+			commentMessage = noExpiryObsoleteError
+			logMessage = "[ERROR]: No Expiry, Obsolete"
+		} else {
+			commentMessage = noExpiryError
+			logMessage = "[ERROR]: No Expiry"
+		}
 	} else if expiry == "never" {
 		if !meta.HasNeverExpiryComment {
 			commentMessage = neverExpiryError
