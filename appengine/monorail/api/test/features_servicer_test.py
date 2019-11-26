@@ -635,7 +635,7 @@ class FeaturesServicerTest(unittest.TestCase):
     with self.assertRaises(features_svc.NoSuchHotlistException):
       self.CallWrapped(self.features_svcr.GetHotlist, mc, request)
 
-  def testListHotlistIssues(self):
+  def testListHotlistItems(self):
     hotlist_id = self.services.features.CreateHotlist(
         self.cnxn, 'Fake-Hotlist', 'Summary', 'Description',
         owner_ids=[111], editor_ids=[]).hotlist_id
@@ -647,13 +647,13 @@ class FeaturesServicerTest(unittest.TestCase):
 
     owner_ref = common_pb2.UserRef(user_id=111)
     hotlist_ref = common_pb2.HotlistRef(name='Fake-Hotlist', owner=owner_ref)
-    request = features_pb2.ListHotlistIssuesRequest(hotlist_ref=hotlist_ref)
+    request = features_pb2.ListHotlistItemsRequest(hotlist_ref=hotlist_ref)
 
     mc = monorailcontext.MonorailContext(
         self.services, cnxn=self.cnxn, requester='foo@example.com')
     mc.LookupLoggedInUserPerms(self.project)
     response = self.CallWrapped(
-        self.features_svcr.ListHotlistIssues, mc, request)
+        self.features_svcr.ListHotlistItems, mc, request)
 
     self.assertEqual(1, len(response.items))
     self.assertEqual(10, response.items[0].rank)
