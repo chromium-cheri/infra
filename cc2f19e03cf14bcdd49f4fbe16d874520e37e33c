@@ -22,6 +22,30 @@
       "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bcb3fd1_4efb6e6f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-11-26T22:13:34Z",
+      "side": 1,
+      "message": "This part just defines the names, it\u0027s the other file (harness/outputdir) which creates them. This seemed analogous to the existing harness/resultsdir, is that not a good example to follow?",
+      "parentUuid": "616d735c_b7e4a544",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 56
+      },
+      "revId": "cc2f19e03cf14bcdd49f4fbe16d874520e37e33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
