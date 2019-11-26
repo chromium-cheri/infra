@@ -22,6 +22,30 @@
       "revId": "bb25122bd2829354f46da82ea9de9d385ac88830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "101c8f03_d6d43147",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-26T00:09:02Z",
+      "side": 1,
+      "message": "ahhhhh, I totally missed the idea! Arquebus should be able to justify whether a given issue status is fresh enough or not, based on issue.modified_timestamp, otherwise I totally misunderstood the meaning of the field.\n: https://cs.chromium.org/chromium/infra/appengine/monorail/api/api_proto/issue_objects.proto?l\u003d121\u0026rcl\u003dd1a121eafd4ef09067fd424707c1e22514010c8e\n\nI should consider to use the field in crbug/1027998. Thanks for a great point.",
+      "parentUuid": "f539137a_1c56bb7b",
+      "range": {
+        "startLine": 368,
+        "startChar": 27,
+        "endLine": 368,
+        "endChar": 29
+      },
+      "revId": "bb25122bd2829354f46da82ea9de9d385ac88830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
