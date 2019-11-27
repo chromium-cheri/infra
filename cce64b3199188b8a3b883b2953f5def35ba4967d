@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8380d29b_e585d667",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1318533
+      },
+      "writtenOn": "2019-11-27T00:49:07Z",
+      "side": 1,
+      "message": "these are legacy auto codes",
+      "parentUuid": "97c3c1d3_5ff8978f",
+      "revId": "cce64b3199188b8a3b883b2953f5def35ba4967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7007fa1_3cdc3bcb",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization/utilization.go",
         "patchSetId": 2
