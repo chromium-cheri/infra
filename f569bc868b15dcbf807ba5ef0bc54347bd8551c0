@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d446a4_95d2b4c4",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T19:27:43Z",
+      "side": 1,
+      "message": "Currently, the isolatedOutdir is set by test tasks (scheduled by CTP) and *not* set by admin tasks (scheduled by the admin service).\n\nIn the proposed flow, IsolateOutputDirectory is always set (since $ISOLATED_OUTDIR is always set), so this codepath will start being executed by the admin tasks which is not smth the lab platform team wants AFAIU. (The parser was designed to parse test results, I have no idea how it will interact with the admin tasks.)\n\nI propose changing the conditional to \"if the task is a test task execute this codepath\".",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 36
+      },
+      "revId": "f569bc868b15dcbf807ba5ef0bc54347bd8551c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

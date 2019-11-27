@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a8da033_c2210172",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T19:27:43Z",
+      "side": 0,
+      "message": "Currently CTP calls SSW with this flag, so removing it from SSW without changing CTP will result in all tasks failing.\n\nIf you want to switch from using this flag to getting the envvar directly, I would recommend to\n1. Change the code to read from the env var instead of the flag, but keep the flag around and mark it as deprecated in its description.\n2. Wait for 1. to make it to prod.\n3. Change CTP to stop using the flag.\n4. Wait for 3. to make it to prod.\n5. Remove the flag.",
+      "revId": "909276c4c6b4f202ffdfb59fa3a71a6b27568a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
