@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f58a14cf_ba6c0caf",
+        "filename": "go/src/infra/libs/skylab/dutstate/dutstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T01:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f703de17_308fa780",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "428d528f3a25fc95e4a254df0bb5748ce03a965f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7145661_68bfac5b",
         "filename": "go/src/infra/libs/skylab/dutstate/dutstate_test.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "428d528f3a25fc95e4a254df0bb5748ce03a965f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d75e40_9e49274f",
+        "filename": "go/src/infra/libs/skylab/dutstate/dutstate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T01:51:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7145661_68bfac5b",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "428d528f3a25fc95e4a254df0bb5748ce03a965f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
