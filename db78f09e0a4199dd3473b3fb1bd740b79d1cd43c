@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd1e6409_a8e570c0",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-11-27T00:39:35Z",
+      "side": 1,
+      "message": "nit: I think it would be more clear if the variable \u0027project\u0027 was renamed to \u0027project_name\u0027 or \u0027pn\u0027.  Other places in the code the variable \u0027project\u0027 usually refers to a project object, not a project name.",
+      "revId": "db78f09e0a4199dd3473b3fb1bd740b79d1cd43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
