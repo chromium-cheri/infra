@@ -1,0 +1,79 @@
+// Copyright 2019 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package cros.tls.experimental;
+
+option go_package = "api";
+
+// Wiring APIs are implemented by TLS wiring providers for all low
+// level access to lab services.
+// All TLEs should implement CommonWiring and optionally additional wiring services.
+//
+// All clients should pass gRPC metadata key request_trace_id with at least one value.
+// Clients who do not pass this key may be hunted down and fixed.
+
+service CommonWiring {
+  // Open a port for the caller to the DUT.
+  // The port may close suddenly (e.g., network issues).
+  rpc OpenDutPort(OpenDutPortRequest) returns (OpenDutPortResponse);
+
+  // Close previously opened ports to DUTs.
+  // Clients must call this to clean up open ports or they will be hunted down.
+  rpc ClosePorts(ClosePortsRequest) returns (ClosePortsResponse);
+}
+
+message OpenDutPortRequest {
+  string dut = 1;
+  int32 dut_port = 2;
+}
+message OpenDutPortResponse {
+  enum Status {
+    status_unknown = 0;
+    status_ok = 1;
+    status_error = 2;
+  }
+  Status status = 1;
+  int32 port = 2; // 16 bits
+  string reason = 3;
+}
+
+message ClosePortsRequest {
+  repeated int32 ports = 1;
+}
+message ClosePortsResponse {}
+
+service LabCacheWiring {
+  // DownloadToLabCache some data from HTTP or Google Storage.
+  // This will be made available to the DUT via a returned URL.
+  rpc DownloadToLabCache(DownloadToLabCacheRequest) returns (stream DownloadToLabCacheResponse);
+}
+
+message DownloadToLabCacheRequest {
+  string location = 1;
+}
+message DownloadToLabCacheResponse {
+  enum Status {
+    STATUS_UNKNOWN = 0;
+    STATUS_CONTINUE = 1;
+    STATUS_OK = 2;
+    STATUS_NOT_FOUND = 3;
+    STATUS_TIMEOUT = 4;
+  }
+  Status status = 1;
+  string url = 2;
+  string reason = 3;
+}
+
+service ServoWiring {
+  rpc CallServoRpc(CallServoRpcRequest) returns (CallServoRpcResponse);
+}
+
+message CallServoRpcRequest {
+  string dut = 1;
+  string method = 2;
+  repeated string args = 3;
+}
+message CallServoRpcResponse {}

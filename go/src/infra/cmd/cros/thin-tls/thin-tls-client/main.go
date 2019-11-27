@@ -44,7 +44,7 @@ func getApplication() *cli.Application {
 type commandRunFunc func()
 
 var cmdShell = &subcommands.Command{
-	UsageLine: "shell COMMAND",
+	UsageLine: "shell DUT COMMAND",
 	ShortDesc: "test DutShell RPC",
 	LongDesc: `Test DutShell RPC.
 
@@ -62,14 +62,19 @@ type cmdShellRun struct {
 }
 
 func (r *cmdShellRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	var dut string
 	var command string
 	switch len(args) {
-	case 0:
-		return logFatalf(a, "missing command argument")
 	case 1:
-		command = args[0]
+		fallthrough
+	case 0:
+		return logFatalf(a, "missing required arguments")
+	case 2:
+		dut = args[0]
+		command = args[1]
 	default:
-		command = strings.Join(args, " ")
+		dut = args[0]
+		command = strings.Join(args[1:], " ")
 	}
 
 	conn, err := grpc.Dial(r.address, grpc.WithInsecure(), grpc.WithBlock())
@@ -81,6 +86,7 @@ func (r *cmdShellRun) Run(a subcommands.Application, args []string, env subcomma
 
 	ctx := context.Background()
 	stream, err := c.DutShell(ctx, &api.DutShellRequest{
+		Dut:     dut,
 		Command: command,
 	})
 	if err != nil {

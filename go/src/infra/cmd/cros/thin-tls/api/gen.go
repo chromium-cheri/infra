@@ -6,5 +6,5 @@
 // This API is not final or stable.
 package api
 
+//go:generate protoc wiring.proto --go_out=plugins=grpc:.
 //go:generate protoc service.proto --go_out=plugins=grpc:.
-//go:generate protoc rpm.proto --go_out=plugins=grpc:.

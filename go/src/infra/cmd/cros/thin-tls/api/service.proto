@@ -12,13 +12,15 @@ service Tls {
   // Runs a shell command with the default shell.
   // Does not spawn a tty.
   rpc DutShell(DutShellRequest) returns (stream DutShellResponse);
-
-  // List available optional service
-  rpc AvailableServices(AvailableServicesRequest) returns (AvailableServicesResponse);
 }
 
 message DutShellRequest {
-  string command = 1;
+  // dut is some identifier for the DUT.  This could be the DUT
+  // hostname, but the caller shouldn't know or care whether this is a
+  // hostname or not, as they would not be able to use the hostname to
+  // SSH or otherwise interact with the DUT directly.
+  string dut = 1;
+  string command = 2;
 
 }
 // For the last response in the stream, exited will be true and status
@@ -29,6 +31,9 @@ message DutShellResponse {
   bytes stdout = 3;
   bytes stderr = 4;
 }
+
+message DownloadRequest {}
+message DownloadResponse {}
 
 message AvailableServicesRequest {}
 message AvailableServicesResponse {

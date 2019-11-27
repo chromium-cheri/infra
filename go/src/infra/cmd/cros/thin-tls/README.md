@@ -20,9 +20,6 @@ The config file is in JSON format.
 
 Keys:
 
-- `dutHostname`: The hostname of the DUT for SSH.  Your user SSH
-  configuration should be able to SSH to the DUT with just `ssh
-  HOSTNAME`.
 - `rpmMachine`, `powerOutlet`, `powerunitHostname`, `hydraHostname`:
   These are all used for RPM.  See `rpm_client` for the meaning of
   these.
