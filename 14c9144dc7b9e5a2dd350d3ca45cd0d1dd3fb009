@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5406d603_b47376e9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-27T10:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59da196_42c4abd5",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "14c9144dc7b9e5a2dd350d3ca45cd0d1dd3fb009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d1a2efa_ec906060",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f6c27961_ae813527",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-27T10:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1a2efa_ec906060",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 72
+      },
+      "revId": "14c9144dc7b9e5a2dd350d3ca45cd0d1dd3fb009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d44bae99_3b8778b4",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "14c9144dc7b9e5a2dd350d3ca45cd0d1dd3fb009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1672933_50c5fd06",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-27T10:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44bae99_3b8778b4",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 23
+      },
+      "revId": "14c9144dc7b9e5a2dd350d3ca45cd0d1dd3fb009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
