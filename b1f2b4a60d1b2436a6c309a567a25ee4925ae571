@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed8e9179_015fda6a",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-27T02:09:42Z",
+      "side": 1,
+      "message": "just inline the call to getDutState()\n\nThere is a convention to only use local variables if you\u0027ll use them at least twice.",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 21
+      },
+      "revId": "b1f2b4a60d1b2436a6c309a567a25ee4925ae571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
