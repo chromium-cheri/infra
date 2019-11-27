@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32c9dd46_6e5263eb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T00:17:51Z",
+      "side": 1,
+      "message": "This should go inside the if, otherwise it\u0027s confusing when no errors occurred.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 44
+      },
+      "revId": "0fc4fd432da4d94a68db2d2d5150c53b2ed4d571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
