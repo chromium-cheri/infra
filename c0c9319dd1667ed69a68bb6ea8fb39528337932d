@@ -22,6 +22,30 @@
       "revId": "c0c9319dd1667ed69a68bb6ea8fb39528337932d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6035c312_6f024fe1",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-11-27T23:28:11Z",
+      "side": 1,
+      "message": "Yeah, I tried to make this clearer by separating tags and attributes. Tags could span multiple lines, and since there\u0027s no more than 1 start/end tag pair on a line, it\u0027s sufficient to only keep track of line numbers for tags. For attributes, we care about the start/end characters, so I changed this to use regular expressions for attributes and get the start/end character numbers from the indices of the regular expression match.",
+      "parentUuid": "91017ea7_b8cc08bb",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "c0c9319dd1667ed69a68bb6ea8fb39528337932d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
