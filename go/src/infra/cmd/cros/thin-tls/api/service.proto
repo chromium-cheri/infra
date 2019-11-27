@@ -18,7 +18,12 @@ service Tls {
 }
 
 message DutShellRequest {
-  string command = 1;
+  // dut is some identifier for the DUT.  This could be the DUT
+  // hostname, but the caller shouldn't know or care whether this is a
+  // hostname or not, as they would not be able to use the hostname to
+  // SSH or otherwise interact with the DUT directly.
+  string dut = 1;
+  string command = 2;
 
 }
 // For the last response in the stream, exited will be true and status

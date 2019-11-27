@@ -13,7 +13,7 @@ import (
 )
 
 func (s *server) DutShell(req *api.DutShellRequest, stream api.Tls_DutShellServer) error {
-	cmd := exec.Command("ssh", s.config.DutHostname, req.GetCommand())
+	cmd := exec.Command("ssh", req.GetDut(), req.GetCommand())
 	outw := bufio.NewWriter(dutShellStdoutWriter{stream})
 	errw := bufio.NewWriter(dutShellStderrWriter{stream})
 	cmd.Stdout = outw

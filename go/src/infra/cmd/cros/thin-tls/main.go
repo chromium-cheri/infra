@@ -53,8 +53,6 @@ func main() {
 }
 
 type config struct {
-	DutHostname string `json:"dutHostname"`
-
 	// Config for RPM, see rpm_client.
 	RPMMachine        string `json:"rpmMachine"`
 	PowerOutlet       string `json:"powerOutlet"`
