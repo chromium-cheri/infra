@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "5a547b1c_caf59fcd",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-27T19:58:26Z",
+      "side": 1,
+      "message": "DroneDescription is redundant here.  It will be called drone.DroneDescription.\n\nReportDrone is different since that is a request and not a drone object.",
+      "parentUuid": "5fbf286c_4f576fae",
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8afc1d94_bd0f873f",
         "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
         "patchSetId": 4
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "If we want to do some hacks, I assume that we have to roll out a new image for drone-agent, which re-register new drone.",
       "parentUuid": "8afc1d94_bd0f873f",
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de65de2a_ede6daed",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-11-27T19:58:26Z",
+      "side": 1,
+      "message": "Yes and no.  You could run a drone-agent on your local machine for example, and things other than drone-agent could technically talk to drone queen as long as it follows the API.",
+      "parentUuid": "d04794b1_0df09694",
       "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
