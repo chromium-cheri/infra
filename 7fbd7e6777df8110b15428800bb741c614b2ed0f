@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e79afcd0_800a0c02",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T23:09:12Z",
+      "side": 1,
+      "message": "TestAddDeviceWithExisting",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b039d0c_20dfe4de",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T23:09:12Z",
+      "side": 1,
+      "message": "it could be merged to TestAddDevice",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8e405b_fc746dd1",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T23:09:12Z",
+      "side": 1,
+      "message": "could we add a prefix for visibility?",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbae39cb_e7eb08f0",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T23:09:12Z",
+      "side": 1,
+      "message": "It\u0027s better to check existence of these device hostname \u0026 IDs first, then batch save the left devices to datastore as batch operation is recommended for datastore: https://cloud.google.com/datastore/docs/best-practices#api_calls",
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77af2721_22c89d5f",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T23:09:12Z",
+      "side": 1,
+      "message": "check ID also?",
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e02c04b_1ead767d",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T23:09:12Z",
+      "side": 1,
+      "message": "I don\u0027t fully get why we need parent here. Do you want parent to distinguish sth inside the store? otherwise we can use kind to make key then use key directly to check existence, search, ...",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
