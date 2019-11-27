@@ -184,30 +184,43 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
     if (!issueRefs || !changes) return;
 
     const promises = [];
-    if (changes.added && changes.added.length) {
+    if (true) {
       promises.push(prpcClient.call(
-          'monorail.Features', 'AddIssuesToHotlists', {
-            hotlistRefs: changes.added,
-            issueRefs,
-          }
-      ));
-    }
-    if (changes.removed && changes.removed.length) {
-      promises.push(prpcClient.call(
-          'monorail.Features', 'RemoveIssuesFromHotlists', {
-            hotlistRefs: changes.removed,
-            issueRefs,
-          }
-      ));
-    }
-    if (changes.created) {
-      promises.push(prpcClient.call(
-          'monorail.Features', 'CreateHotlist', {
-            name: changes.created.name,
-            summary: changes.created.summary,
-            issueRefs,
-          }
-      ));
+	  'monorail.Features', 'UpdateHotlistSettings', {
+	    hotlistRef: {name: 'Hotlist-1', owner: {display_name: 'example@example.com'}},
+	    updateMask: 'description,defaultColSpec',
+	    summary: 'cow',
+	    description: 'cow',
+	    name: 'Hotlist-1',
+	    defaultColSpec: 'rank cc cow'
+	  }));
+    } else {
+
+      if (changes.added && changes.added.length) {
+	promises.push(prpcClient.call(
+            'monorail.Features', 'AddIssuesToHotlists', {
+              hotlistRefs: changes.added,
+              issueRefs,
+            }
+	));
+      }
+      if (changes.removed && changes.removed.length) {
+	promises.push(prpcClient.call(
+            'monorail.Features', 'RemoveIssuesFromHotlists', {
+              hotlistRefs: changes.removed,
+              issueRefs,
+            }
+	));
+      }
+      if (changes.created) {
+	promises.push(prpcClient.call(
+            'monorail.Features', 'CreateHotlist', {
+              name: changes.created.name,
+              summary: changes.created.summary,
+              issueRefs,
+            }
+	));
+      }
     }
 
     try {

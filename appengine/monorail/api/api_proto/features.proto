@@ -10,6 +10,8 @@ package monorail;
 import "api/api_proto/common.proto";
 import "api/api_proto/features_objects.proto";
 
+import "google/protobuf/field_mask.proto";
+
 service Features {
   rpc ListHotlistsByUser (ListHotlistsByUserRequest) returns (ListHotlistsByUserResponse) {}
   rpc ListHotlistsByIssue (ListHotlistsByIssueRequest) returns (ListHotlistsByIssueResponse) {}
@@ -26,6 +28,7 @@ service Features {
   rpc RerankHotlistIssues (RerankHotlistIssuesRequest) returns (RerankHotlistIssuesResponse) {}
   rpc UpdateHotlistIssueNote (UpdateHotlistIssueNoteRequest) returns (UpdateHotlistIssueNoteResponse) {}
   rpc UpdateHotlistRoles (UpdateHotlistRolesRequest) returns (UpdateHotlistRolesResponse) {}
+  rpc UpdateHotlistSettings (UpdateHotlistSettingsRequest) returns (UpdateHotlistSettingsResponse) {}
   rpc DeleteHotlist (DeleteHotlistRequest) returns (DeleteHotlistResponse) {}
   rpc ListHotlistPermissions (ListHotlistPermissionsRequest) returns (ListHotlistPermissionsResponse) {}
   rpc PredictComponent (PredictComponentRequest) returns (PredictComponentResponse) {}
@@ -211,6 +214,35 @@ message UpdateHotlistRolesRequest {
 
 // Next available tag: 1
 message UpdateHotlistRolesResponse {
+}
+
+
+// Use the FieldMask to communicate which settings values
+// should be updated.
+// In proto, the update_mask may look like:
+//   update_mask: {
+//     paths: "summary",
+//     paths: "default_col_spec",
+//   }
+//
+// In JSON, the same mask would look like:
+//   updateMask: "summary,defaultColSpec"
+//
+// If no mask or paths are given, all settings values will be updated.
+// Next available tag: 8
+message UpdateHotlistSettingsRequest {
+  HotlistRef hotlist_ref = 1;
+  string name = 2;
+  string summary = 3;
+  string description = 4;
+  bool is_private = 5;
+  string default_col_spec = 6;
+  google.protobuf.FieldMask update_mask = 7;
+}
+
+
+// Next available tag: 1
+message UpdateHotlistSettingsResponse {
 }
 
 
