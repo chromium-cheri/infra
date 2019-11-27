@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1fa0eeef_bfec62e6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-27T00:22:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc41eba4_b282244c",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c086a048_e8a8101d",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "849c2a5d_c9e0365f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-27T00:22:30Z",
+      "side": 1,
+      "message": "JSDoc should not be mixed with LitElement property type declaration.\n\nGenerally jsdoc type annotations for primitives use lowercase:\nhttps://engdoc.corp.google.com/eng/doc/devguide/js/styleguide.md?cl\u003dhead#jsdoc-property-comments\nhttps://engdoc.corp.google.com/eng/doc/devguide/js/styleguide.md?cl\u003dhead#jsdoc-template-parameter-types\n\nA quick search for \"\u003cstring\" in our codebase reveals this practice.",
+      "parentUuid": "c086a048_e8a8101d",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c106d8cd_e05355bd",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 13
@@ -68,6 +116,30 @@
       "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6536b14c_d63362b0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-27T00:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c106d8cd_e05355bd",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

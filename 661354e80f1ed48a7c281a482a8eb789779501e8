@@ -197,6 +197,24 @@
     },
     {
       "key": {
+        "uuid": "6db61670_26a75d7c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-27T00:22:30Z",
+      "side": 1,
+      "message": "Thanks for the context. Going to leave this as is, and let the EZT world slowly die off. At least with this CL, we have a singlular entry point.",
+      "parentUuid": "2a909881_fce6a27c",
+      "revId": "661354e80f1ed48a7c281a482a8eb789779501e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e89d4c07_afb5151f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 11

@@ -22,6 +22,30 @@
       "revId": "4cba048317d499655e7df2680ea1e8bb859a3ad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50a83c6_4c37c0ee",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/chops-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-11-27T00:22:30Z",
+      "side": 0,
+      "message": "Oh good call out. Since there are some refactors on mr-chart I would like to do after EZT turns down, I\u0027ll leave it as a dynamic import for now, and update once EZT turns down.",
+      "parentUuid": "175fb990_6e89f940",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 88
+      },
+      "revId": "4cba048317d499655e7df2680ea1e8bb859a3ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
