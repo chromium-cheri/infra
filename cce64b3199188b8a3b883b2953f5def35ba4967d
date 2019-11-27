@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97c3c1d3_5ff8978f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-27T00:24:10Z",
+      "side": 1,
+      "message": "The new statuses are not on the list of valid statuses at https://chromium.googlesource.com/chromiumos/third_party/autotest/+/master/client/common_lib/host_states.py#13\n\nDo we need to update the statuses reported there too?",
+      "revId": "cce64b3199188b8a3b883b2953f5def35ba4967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7007fa1_3cdc3bcb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-27T00:24:10Z",
+      "side": 1,
+      "message": "can we add logging for this?",
+      "revId": "cce64b3199188b8a3b883b2953f5def35ba4967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
