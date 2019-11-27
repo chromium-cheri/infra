@@ -16,6 +16,24 @@
       "revId": "909276c4c6b4f202ffdfb59fa3a71a6b27568a7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a38e47_5036a197",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T19:32:09Z",
+      "side": 0,
+      "message": "This is the line responsible for adding \"-isolated-outdir\" to SSW invocation from CTP: https://cs.chromium.org/chromium/infra/go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/args_generator.go?l\u003d113\u0026rcl\u003db452209c78ab54cb5397cd6e6d397b2ff579f9c3",
+      "parentUuid": "8a8da033_c2210172",
+      "revId": "909276c4c6b4f202ffdfb59fa3a71a6b27568a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
