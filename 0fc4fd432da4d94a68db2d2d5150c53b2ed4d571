@@ -22,6 +22,30 @@
       "revId": "0fc4fd432da4d94a68db2d2d5150c53b2ed4d571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b218effe_67d8c63f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-27T00:29:15Z",
+      "side": 1,
+      "message": "Intentionally outside. When logging, I *want* to print an empty list rather than have the topic missing. Looking at the logs I know that this code path was executed and didn\u0027t find any errors.\n\nEntirely missing sections leave me spelunking to figure out of this code-block got skipped for some reason.",
+      "parentUuid": "32c9dd46_6e5263eb",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 44
+      },
+      "revId": "0fc4fd432da4d94a68db2d2d5150c53b2ed4d571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
