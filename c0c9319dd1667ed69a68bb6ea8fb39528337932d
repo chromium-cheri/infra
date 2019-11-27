@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91017ea7_b8cc08bb",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-27T00:39:02Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m still not understanding why the pattern length is meaningful, here. Perhaps you could explain by way of an example?\n\nFor example, suppose the line being matched contains the text `units\u003d\"microseconds\"`, and we want to highlight that entire range of text. The pattern that we\u0027re scanning for is `units\u003d`, which has length 6... but the entire range that we want to select has length 20. What am I misunderstanding?\n\nFrom reading the code below, it seems like what I\u0027m misunderstanding is the semantics of this field – it\u0027s not actually providing an end char index, and is instead providing part of that computation, and the rest is done later (e.g., `len(hist.Units)` computes the remainder for the units attribute). I think that if we keep that split, we should rename the field to be clearer about its semantics.\n\nI think the other suggestion that I have would be to have a pattern that is more like `units\u003d\"[^\"]+\"`, and to set the end char based on the number of characters matched by the pattern, rather than based on the pattern length.\n\n\nNote that one of the patterns that we\u0027re now including is `\u003c/owner`, which doesn\u0027t actually have an attribute value that\u0027s in quotation marks, so adding +2 for that pattern seems strange as well. It would also be reasonable to have a pattern that uses wildcards or other special regex syntax, at which point measuring the pattern\u0027s length is also likely to be the wrong thing to measure. (Though, maybe part of my confusion is that \"pattern\" is typically used to refer to regex patterns, whereas perhaps these are intended to never be regexes, and always literal substrings? If so, I\u0027d suggest choosing a name that isn\u0027t associated with regexes so much.)",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "c0c9319dd1667ed69a68bb6ea8fb39528337932d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
