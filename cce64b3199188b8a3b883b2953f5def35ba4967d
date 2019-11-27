@@ -104,6 +104,24 @@
       "revId": "cce64b3199188b8a3b883b2953f5def35ba4967d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9f29d50_e0cb3a6a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-11-27T00:41:55Z",
+      "side": 1,
+      "message": "marking done as per conversation, adding logging here is too invasive a change.",
+      "parentUuid": "314e5456_26780cf4",
+      "revId": "cce64b3199188b8a3b883b2953f5def35ba4967d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
