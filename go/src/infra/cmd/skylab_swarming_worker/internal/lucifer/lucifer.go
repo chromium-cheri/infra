@@ -36,10 +36,11 @@ const (
 // TaskArgs contains the arguments shared between all Lucifer task
 // types.  This can be used to facilitate share common setup code.
 type TaskArgs struct {
-	AbortSock  string
-	GCPProject string
-	ResultsDir string
-	LogDogFile string
+	AbortSock      string
+	GCPProject     string
+	ResultsDir     string
+	LogDogFile     string
+	IsolatedOutdir string
 }
 
 // TestArgs contains the arguments for creating a lucifer test
@@ -160,6 +161,9 @@ func appendCommonArgs(args []string, a TaskArgs) []string {
 	args = append(args, "-resultsdir", a.ResultsDir)
 	if a.LogDogFile != "" {
 		args = append(args, "-logdog-file", a.LogDogFile)
+	}
+	if a.IsolatedOutdir != "" {
+		args = append(args, "-isolated-outdir", a.IsolatedOutdir)
 	}
 	return args
 }

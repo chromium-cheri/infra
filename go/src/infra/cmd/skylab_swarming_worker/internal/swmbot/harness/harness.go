@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"os"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
@@ -88,6 +89,11 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 	hi := i.makeHostInfo(d, sv)
 	i.addBotInfoToHostInfo(hi, i.BotInfo)
 	i.ResultsDir = i.makeResultsDir(b)
+	i.makeClientDir(b)
+	if i.err != nil {
+		return nil, errors.Annotate(i.err, "open harness").Err()
+	}
+
 	i.exposeHostInfo(hi, i.ResultsDir, i.DUTName)
 	if i.err != nil {
 		return nil, errors.Annotate(i.err, "open harness").Err()
@@ -149,6 +155,25 @@ func (i *Info) addBotInfoToHostInfo(hi *hostinfo.HostInfo, bi *swmbot.LocalState
 	}
 	hib := h_hostinfo.BorrowBotInfo(hi, bi)
 	i.closers = append(i.closers, hib)
+}
+
+const clientOutdir = "LOG_DATA_DIR"
+
+// makeClientDir creates the client-usable log-data directory and sets its alias
+//	It returns the path to the directory.
+func (i *Info) makeClientDir(b *swmbot.Info) string {
+	clientDirPath := b.LogDataDir()
+	if err := os.MkdirAll(clientDirPath, 0755); err != nil {
+		i.err = errors.Annotate(err, "open log-data dir %s", clientDirPath).Err()
+		return ""
+	}
+	if err := os.Setenv(clientOutdir, clientDirPath); err != nil {
+		i.err = errors.Annotate(
+			err, "set output dir envvar %s: %s",
+			clientOutdir, clientDirPath).Err()
+		return ""
+	}
+	return clientDirPath
 }
 
 func (i *Info) makeResultsDir(b *swmbot.Info) string {
