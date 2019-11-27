@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "bacbe23e_699ca2df",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T20:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8f81be2_06b5b70b",
+      "range": {
+        "startLine": 30,
+        "startChar": 60,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "cddeee31b9277ca5c7fecda6daf9c3267da68fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eac12cc_a4768978",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
         "patchSetId": 1
@@ -46,6 +70,30 @@
       "revId": "cddeee31b9277ca5c7fecda6daf9c3267da68fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4c7564_d157087c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T20:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eac12cc_a4768978",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "cddeee31b9277ca5c7fecda6daf9c3267da68fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
