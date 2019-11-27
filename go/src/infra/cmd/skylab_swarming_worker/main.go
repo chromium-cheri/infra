@@ -72,7 +72,6 @@ type args struct {
 	xProvisionLabels    []string
 	xTestArgs           string
 	deployActions       string
-	isolatedOutdir      string
 	sideEffectsConfig   string
 }
 
@@ -97,8 +96,6 @@ func parseArgs() *args {
 		"Test args (meaning depends on test)")
 	flag.StringVar(&a.deployActions, "actions", "",
 		"Actions to execute for a deploytask")
-	flag.StringVar(&a.isolatedOutdir, "isolated-outdir", "",
-		"Directory to place isolated output into. Generate no isolated output if not set.")
 	flag.StringVar(&a.sideEffectsConfig, "side-effect-config", "",
 		"JSONpb string of side_effects.Config to be dropped into the results directory. No file is created if empty.")
 	flag.Parse()
@@ -168,7 +165,7 @@ func mainInner(a *args) error {
 			"Error: %s", luciferErr)
 	}
 
-	if a.isolatedOutdir != "" {
+	if b.IsolateOutputDirectory != "" {
 		pa := i.ParserArgs()
 		pa.Failed = luciferErr != nil
 
@@ -181,7 +178,7 @@ func mainInner(a *args) error {
 			GsUrl: i.Task.GsURL(gsBucket),
 		}
 
-		err = writeResultsFile(a.isolatedOutdir, r, annotWriter)
+		err = writeResultsFile(b.LogDataDir(), r, annotWriter)
 
 		if err != nil {
 			return errors.Wrap(err, "writing results to isolated output file")
