@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8f81be2_06b5b70b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-27T00:27:00Z",
+      "side": 1,
+      "message": "\u003e Found trailing space\n\nPlease Fix",
+      "parentUuid": "72d1a32a_52f36792",
+      "range": {
+        "startLine": 30,
+        "startChar": 60,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "cddeee31b9277ca5c7fecda6daf9c3267da68fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eac12cc_a4768978",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-27T00:27:00Z",
+      "side": 1,
+      "message": "This is a bit insidious. It\u0027s clearer to just compute the set difference here and pass it into runProvision() as an argument if non-empty.\n\nImmutable data structures are much easier to reason about than mutable ones.\nWhenever possible, make your data structures immutable.",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "cddeee31b9277ca5c7fecda6daf9c3267da68fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
