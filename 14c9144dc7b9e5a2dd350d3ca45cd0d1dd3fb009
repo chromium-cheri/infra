@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b59da196_42c4abd5",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T07:09:54Z",
+      "side": 1,
+      "message": "better to use message to define each group, then do an internal mapping inside project.\n\nhere we\n1) unclear the meaning of the 2 string here based on proto\n2) expose RPC info to config file\n3) has an extra burden to align the real RPCs to external config, if both are internal, we can use unittest to make sure every RPC at least matches to one group.\n4) the strict 1:1 mapping of RPC\u003c\u003d\u003egroup has many limits for future extension, e.g. if an RPC doesn\u0027t need ACL, or RPC shares group, the config will be very long, or if RPC has multiple group.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "14c9144dc7b9e5a2dd350d3ca45cd0d1dd3fb009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d1a2efa_ec906060",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T07:09:54Z",
+      "side": 1,
+      "message": "can we log a more accurate msg here, e.g. \"*** is not a member of ***\" for debugging",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 72
+      },
+      "revId": "14c9144dc7b9e5a2dd350d3ca45cd0d1dd3fb009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44bae99_3b8778b4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-11-27T07:09:54Z",
+      "side": 1,
+      "message": "why it\u0027s in this CL?",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 23
+      },
+      "revId": "14c9144dc7b9e5a2dd350d3ca45cd0d1dd3fb009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
