@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4602dfa5_fcbedc69",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-11-27T00:30:09Z",
+      "side": 1,
+      "message": "SGTM. I hadn\u0027t seen that particular style guide before. In the past, I looked this up and mostly only found public docs where people said it was up to user preference and made an arbitrary judgement call. Since it sounds like its a Google recommendation, that seems like a pretty solid reason to go with lowercase. \n\nWe have a lot of capitalized {String} and {Boolean} references in our codebase. ie: https://cs.chromium.org/search/?q\u003d%7BString+file:%5Einfra/appengine/monorail/static_src/+package:%5Echromium$\u0026type\u003dcs \n\nSo at some point we\u0027ll probably want to do a quick find and replace to uncapitalize those.",
+      "parentUuid": "849c2a5d_c9e0365f",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 20
+      },
+      "revId": "4373bf076b8bb043cbdf708f595584e0bd9d61d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c106d8cd_e05355bd",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 13
