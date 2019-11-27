@@ -109,6 +109,8 @@ export const reducer = combineReducers({
 
 // Selectors
 export const project = (state) => state.project || {};
+export const projectName = createSelector(project,
+    (project) => project.projectName);
 export const config = createSelector(project,
     (project) => project.config || {});
 export const visibleMembers = createSelector(project,

@@ -10,6 +10,8 @@ import {labelRefsToStrings, issueRefsToStrings, componentRefsToStrings,
 import {removePrefix} from './helpers.js';
 import {STATUS_ENUM_TO_TEXT} from 'shared/approval-consts.js';
 import {fieldValueMapKey} from 'shared/metadata-helpers.js';
+// import * as user from 'reducers/user.js';
+// import {store} from 'reducers/base.js';
 
 // TODO(zhangtiff): Merge this file with metadata-helpers.js.
 
@@ -261,6 +263,18 @@ const defaultIssueFields = Object.freeze([
     fieldName: 'OwnerLastVisit',
     type: fieldTypes.TIME_TYPE,
     extractor: (issue) => [],
+    getAsyncThing: async (issues) => {
+      const ownersSet = new Set();
+      issues.forEach((issue) => {
+        if (!issue.ownerRef) return;
+        ownersSet.add(issue.ownerRef);
+      });
+
+      const userRefs = [...ownersSet];
+
+      //store.dispatch(user.fetchReferencedUsers(userRefs));
+      console.log('thing is happening!');
+    },
   }, {
     fieldName: 'OwnerModified',
     type: fieldTypes.TIME_TYPE,
@@ -276,7 +290,7 @@ const defaultIssueFields = Object.freeze([
  * Lowercase field name -> field object.
  * @type {Map<string, DefaultIssueField>}
  */
-const defaultIssueFieldMap = new Map();
+export const defaultIssueFieldMap = new Map();
 
 defaultIssueFields.forEach((field) => {
   defaultIssueFieldMap.set(field.fieldName.toLowerCase(), field);
@@ -284,6 +298,12 @@ defaultIssueFields.forEach((field) => {
 
 export const DEFAULT_ISSUE_FIELD_LIST = defaultIssueFields.map(
     (field) => field.fieldName);
+
+export const getAsyncThingForField = (columnName) => {
+  const columnKey = columnName.toLowerCase();
+  if (!defaultIssueFieldMap.get(columnKey)) return;
+  return defaultIssueFieldMap.get(columnKey).getAsyncThing;
+};
 
 // TODO(zhangtiff): Integrate this logic with Redux selectors.
 export const stringValuesForIssueField = (issue, columnName, projectName,

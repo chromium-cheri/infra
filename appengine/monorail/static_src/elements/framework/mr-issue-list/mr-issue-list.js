@@ -8,6 +8,7 @@ import page from 'page';
 import {connectStore, store} from 'reducers/base.js';
 import * as project from 'reducers/project.js';
 import * as issue from 'reducers/issue.js';
+import {extractFieldFromIssue} from 'reducers/issue-fields.js';
 import 'elements/framework/links/mr-issue-link/mr-issue-link.js';
 import 'elements/framework/links/mr-crbug-link/mr-crbug-link.js';
 import 'elements/framework/mr-dropdown/mr-dropdown.js';
@@ -18,7 +19,7 @@ import {issueRefToUrl, issueRefToString, issueStringToRef,
 import {isTextInput} from 'shared/dom-helpers.js';
 import {urlWithNewParams, pluralize, setHasAny,
   objectValuesForKeys} from 'shared/helpers.js';
-import {stringValuesForIssueField, parseColSpec,
+import {parseColSpec, getAsyncThingForField,
   EMPTY_FIELD_VALUE} from 'shared/issue-fields.js';
 import './mr-show-columns-dropdown.js';
 
@@ -457,8 +458,7 @@ export class MrIssueList extends connectStore(LitElement) {
           `)}
         `;
     }
-    const values = stringValuesForIssueField(issue, column, this.projectName,
-        this._fieldDefMap, this._labelPrefixSet);
+    const values = this._extractFieldFromIssue(issue, column);
     return values.join(', ');
   }
 
@@ -533,18 +533,10 @@ export class MrIssueList extends connectStore(LitElement) {
        */
       _selectedIssues: {type: Object},
       /**
-       * Map of fieldDefs in currently viewed project, used for computing
-       * displayed values.
-       */
-      _fieldDefMap: {type: Object},
-      /**
-       * Set of label prefixes.
-       */
-      _labelPrefixSet: {type: Object},
-      /**
        * List of unique phase names for all phases in issues.
        */
       _phaseNames: {type: Array},
+      _extractFieldFromIssue: {type: Object},
     };
   };
 
@@ -595,15 +587,14 @@ export class MrIssueList extends connectStore(LitElement) {
 
   /** @override */
   stateChanged(state) {
-    this._fieldDefMap = project.fieldDefMap(state);
-    this._labelPrefixSet = project.labelPrefixSet(state);
-
     this._starredIssues = issue.starredIssues(state);
     this._fetchingStarredIssues =
         issue.requests(state).fetchStarredIssues.requesting;
     this._starringIssues = issue.starringIssues(state);
 
     this._phaseNames = (issue.issueListPhaseNames(state) || []);
+
+    this._extractFieldFromIssue = extractFieldFromIssue(state);
   }
 
   /** @override */
@@ -634,8 +625,7 @@ export class MrIssueList extends connectStore(LitElement) {
       this._lastSelectedCheckbox = -1;
     }
 
-    const valuesByColumnArgs = ['issues', 'columns', 'projectName',
-      '_fieldDefMap', '_labelPrefixSet'];
+    const valuesByColumnArgs = ['issues', 'columns', 'projectName'];
     if (setHasAny(changedProperties, valuesByColumnArgs)) {
       this._uniqueValuesByColumn = this._computeUniqueValuesByColumn(
           ...objectValuesForKeys(this, valuesByColumnArgs));
@@ -653,6 +643,15 @@ export class MrIssueList extends connectStore(LitElement) {
         row.focus();
       }
     }
+
+    if (changedProperties.has('columns')) {
+      this.columns.forEach((columnName) => {
+        const func = getAsyncThingForField(columnName);
+        if (func) {
+          func(this.issues);
+        }
+      });
+    }
   }
 
   /**
@@ -662,14 +661,11 @@ export class MrIssueList extends connectStore(LitElement) {
    * @param {Array} issues
    * @param {Array} columns
    * @param {string} projectName
-   * @param {Map} fieldDefMap
-   * @param {Set} labelPrefixSet
    * @return {Map} Map where each entry has a String key for the
    *   lowercase column name and a Set value, continuing all values for
    *   that column.
    */
-  _computeUniqueValuesByColumn(issues, columns, projectName, fieldDefMap,
-      labelPrefixSet) {
+  _computeUniqueValuesByColumn(issues, columns) {
     const valueMap = new Map(
         columns.map((col) => [col.toLowerCase(), new Set()]));
 
@@ -678,8 +674,7 @@ export class MrIssueList extends connectStore(LitElement) {
         const key = col.toLowerCase();
         const valueSet = valueMap.get(key);
 
-        const values = stringValuesForIssueField(issue, col,
-            projectName, fieldDefMap, labelPrefixSet);
+        const values = this._extractFieldFromIssue(issue, col);
         // Note: This allows multiple casings of the same values to be added
         // to the Set.
         values.forEach((v) => valueSet.add(v));
@@ -750,8 +745,7 @@ export class MrIssueList extends connectStore(LitElement) {
     const keyPieces = [];
 
     groups.forEach((group) => {
-      const values = stringValuesForIssueField(issue, group, this.projectName,
-          this._fieldDefMap, this._labelPrefixSet);
+      const values = this._extractFieldFromIssue(issue, group);
       if (!values.length) {
         keyPieces.push(`-has:${group}`);
       } else {
