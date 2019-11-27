@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e2fcad3_73805815",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/lucifer/lucifer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-11-27T19:27:39Z",
+      "side": 1,
+      "message": "I\u0027m a little confused.\nThis is part of the command line invocation of lucifer which currently does not support an \"-isolated-outdir\" arg. Is the plan to add that arg to lucifer? If so, that change should be submitted first, until then this new code path will fail.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "909276c4c6b4f202ffdfb59fa3a71a6b27568a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
