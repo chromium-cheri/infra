@@ -20,6 +20,7 @@ from .test_support import test_case
 
 from infra_libs.ts_mon import config
 from infra_libs.ts_mon import exporter
+from infra_libs.ts_mon import instrument
 from infra_libs.ts_mon import shared
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import interface
@@ -161,7 +162,7 @@ class InstrumentTest(test_case.TestCase):
         self.response.write('success!')
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app, time_fn=self.fake_time)
+    instrument.instrument_wsgi_application(app, time_fn=self.fake_time)
 
     app.get_response('/')
 
@@ -177,7 +178,7 @@ class InstrumentTest(test_case.TestCase):
         self.abort(417)
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/')
 
@@ -190,7 +191,7 @@ class InstrumentTest(test_case.TestCase):
         self.response.set_status(418)
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/')
 
@@ -203,7 +204,7 @@ class InstrumentTest(test_case.TestCase):
         raise ValueError
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/')
 
@@ -216,7 +217,7 @@ class InstrumentTest(test_case.TestCase):
         raise webapp2.exc.HTTPExpectationFailed()
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/')
 
@@ -231,7 +232,7 @@ class InstrumentTest(test_case.TestCase):
         return ret
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/')
 
@@ -246,7 +247,7 @@ class InstrumentTest(test_case.TestCase):
         return ret
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/', user_agent='GoogleBot')
 
@@ -259,7 +260,7 @@ class InstrumentTest(test_case.TestCase):
         del self.response.headers['content-length']
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/')
 
@@ -269,7 +270,7 @@ class InstrumentTest(test_case.TestCase):
 
   def test_not_found(self):
     app = webapp2.WSGIApplication([])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/notfound')
 
@@ -282,7 +283,7 @@ class InstrumentTest(test_case.TestCase):
         pass
 
     app = webapp2.WSGIApplication([('/', Handler)])
-    config.instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
 
     app.get_response('/', POST='foo')
 

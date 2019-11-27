@@ -40,9 +40,9 @@ sys.modules['infra_libs'].httplib2_utils = infra_libs.ts_mon.httplib2_utils
 sys.modules['infra_libs.httplib2_utils'] = infra_libs.ts_mon.httplib2_utils
 
 from .config import initialize
-from .config import instrument_endpoint
-from .config import instrument_wsgi_application
 from .config import reset_for_unittest
+from .instrument import instrument_endpoint
+from .instrument import instrument_wsgi_application
 from infra_libs.ts_mon.handlers import app
 from infra_libs.ts_mon.handlers import TSMonJSHandler
 

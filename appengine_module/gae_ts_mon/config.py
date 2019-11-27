@@ -25,6 +25,7 @@ from google.appengine.ext import ndb
 
 from infra_libs.ts_mon import exporter
 from infra_libs.ts_mon import handlers
+from infra_libs.ts_mon import instrument
 from infra_libs.ts_mon import shared
 from infra_libs.ts_mon.common import http_metrics
 from infra_libs.ts_mon.common import interface
@@ -83,9 +84,9 @@ def initialize(app=None, is_enabled_fn=None, cron_module='default',
     interface.state.flush_enabled_fn = is_enabled_fn
 
   if app is not None:
-    instrument_wsgi_application(app)
+    instrument.instrument_wsgi_application(app)
     if is_local_unittest or modules.get_current_module_name() == cron_module:
-      instrument_wsgi_application(handlers.app)
+      instrument.instrument_wsgi_application(handlers.app)
 
   # Use the application ID as the service name and the module name as the job
   # name.
@@ -131,95 +132,6 @@ def initialize(app=None, is_enabled_fn=None, cron_module='default',
 
   logging.info('Initialized ts_mon with service_name=%s, job_name=%s, '
                'hostname=%s', service_name, job_name, hostname)
-
-
-def _instrumented_dispatcher(dispatcher, request, response, time_fn=time.time):
-  start_time = time_fn()
-  response_status = 0
-  flush_thread = None
-  time_now = time_fn()
-  flush_thread = exporter.create_flush_thread_if_needed(time_now)
-  if flush_thread is not None:
-    flush_thread.start()
-
-  try:
-    ret = dispatcher(request, response)
-  except webapp2.HTTPException as ex:
-    response_status = ex.code
-    raise
-  except Exception:
-    response_status = 500
-    raise
-  else:
-    if isinstance(ret, webapp2.Response):
-      response = ret
-    response_status = response.status_int
-  finally:
-    if flush_thread is not None:
-      flush_thread.join()
-    elapsed_ms = int((time_fn() - start_time) * 1000)
-
-    # Use the route template regex, not the request path, to prevent an
-    # explosion in possible field values.
-    name = request.route.template if request.route is not None else ''
-
-    http_metrics.update_http_server_metrics(
-        name, response_status, elapsed_ms,
-        request_size=request.content_length,
-        response_size=response.content_length,
-        user_agent=request.user_agent)
-
-  return ret
-
-
-def instrument_wsgi_application(app, time_fn=time.time):
-  # Don't instrument the same router twice.
-  if hasattr(app.router, '__instrumented_by_ts_mon'):
-    return
-
-  old_dispatcher = app.router.dispatch
-
-  def dispatch(router, request, response):
-    return _instrumented_dispatcher(old_dispatcher, request, response,
-                                    time_fn=time_fn)
-
-  app.router.set_dispatcher(dispatch)
-  app.router.__instrumented_by_ts_mon = True
-
-
-def instrument_endpoint(time_fn=time.time):
-  """Decorator to instrument Cloud Endpoint methods."""
-  def decorator(fn):
-    method_name = fn.__name__
-    assert method_name
-    @functools.wraps(fn)
-    def decorated(service, *args, **kwargs):
-      service_name = service.__class__.__name__
-      endpoint_name = '/_ah/spi/%s.%s' % (service_name, method_name)
-      start_time = time_fn()
-      response_status = 0
-      time_now = time_fn()
-      flush_thread = exporter.create_flush_thread_if_needed(time_now)
-      if flush_thread is not None:
-        flush_thread.start()
-      try:
-        ret = fn(service, *args, **kwargs)
-        response_status = 200
-        return ret
-      except endpoints.ServiceException as e:
-        response_status = e.http_status
-        raise
-      except Exception:
-        response_status = 500
-        raise
-      finally:
-        if flush_thread is not None:
-          flush_thread.join()
-        elapsed_ms = int((time_fn() - start_time) * 1000)
-        http_metrics.update_http_server_metrics(
-            endpoint_name, response_status, elapsed_ms)
-    return decorated
-  return decorator
 
 
 def reset_for_unittest(disable=False):
