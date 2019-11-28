@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d83465a_95ecd5a1",
+        "filename": "appengine_module/gae_ts_mon/test/exporter_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T00:08:52Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027targets\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\ndone",
+      "parentUuid": "721631d4_a905b303",
+      "revId": "d93c52bd6241f0599e97717a40f31c280951e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b10a68a_d4e80531",
+        "filename": "appengine_module/gae_ts_mon/test/exporter_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T00:08:52Z",
+      "side": 1,
+      "message": "\u003e Unused variable \u0027more_than_min_ago\u0027.\n\u003e To disable, add: # pylint: disable\u003dunused-variable\n\ndone",
+      "parentUuid": "1759a155_54b53216",
+      "revId": "d93c52bd6241f0599e97717a40f31c280951e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc372291_08967fb8",
+        "filename": "appengine_module/gae_ts_mon/test/exporter_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T00:08:52Z",
+      "side": 1,
+      "message": "\u003e Unused argument \u0027mock_need\u0027.\n\u003e To disable, add: # pylint: disable\u003dunused-argument\n\ndone",
+      "parentUuid": "c907a128_5aa4df1b",
+      "revId": "d93c52bd6241f0599e97717a40f31c280951e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6706932_0c9f9c80",
+        "filename": "appengine_module/gae_ts_mon/test/exporter_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T00:08:52Z",
+      "side": 1,
+      "message": "\u003e Unused argument \u0027mock_need\u0027.\n\u003e To disable, add: # pylint: disable\u003dunused-argument\n\ndone",
+      "parentUuid": "ebd2ac70_5438e5a5",
+      "revId": "d93c52bd6241f0599e97717a40f31c280951e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

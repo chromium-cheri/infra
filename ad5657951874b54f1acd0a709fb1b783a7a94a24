@@ -22,6 +22,30 @@
       "revId": "ad5657951874b54f1acd0a709fb1b783a7a94a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8162f9_b9daf97f",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T00:08:52Z",
+      "side": 1,
+      "message": "The reason of not invoking thread.start() inside create_flush_thread_if_needed() is because the caller needs to invoke thread.join(). If start() and join() are not invoked in the same scope, I\u0027d feel that the code is fragile and hard to follow. If the caller wouldn\u0027t have to call join(), then create_flush_thread_if_needed() wouldn\u0027t even have to return the thread object. It could just return true or false for error checks.\n\nHowever, I just searched to find the consequence of a Python app not joining a spawned thread, and it turns out that the caller may not have to!\n\nfrom https://cloud.google.com/appengine/docs/standard/python/runtime#threads\n\u003e\u003e Threads can be created in Python version 2.7 using the thread or threading modules. Note that threads will be joined by the runtime when the request ends so the threads cannot run past the end of the request.\n\nThere is a caveat. The above document applies for Python-2.7 only, and there is on python-3 document clearly stating the same topic, but the below doc may imply some.\n\nFrom https://cloud.google.com/appengine/docs/standard/python3/python-differences#background_threads\n\u003e\u003e Threads and processes can be spawned using Python\u0027s built-in threading ... However note that new threads or processes may not run after the inbound request is served.\n\nI\u0027m afraid that this may cause unexpected memory leak in Python 3 apps. If gae doesn\u0027t collect threads when the life of a given request ends, then the context of the thread will last in kernel space; at least, in Linux with the implementation of cpython and the threading module. It may not be a huge leak, if we assume that instances are restarted once in a while. I\u0027d propose to spawn a persistent background thread, instead.\n\n---------------------------------------------------------\nIn summary, I prefer to have thread.start() and thread.join() invoked in the same scope, or controlled by the same class/module. I considered to refactor the logic such that the caller won\u0027t have to manage the life of the thread by itself, but all required some behavior changes in the existing call flow or have some caveats. If it is a concern that this function returns a thread that hasn\u0027t started yet, then I\u0027d write a separate CL to implement a better async call flow. Please let me know other opinions.",
+      "parentUuid": "377ed666_3619fdba",
+      "range": {
+        "startLine": 142,
+        "startChar": 5,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "ad5657951874b54f1acd0a709fb1b783a7a94a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

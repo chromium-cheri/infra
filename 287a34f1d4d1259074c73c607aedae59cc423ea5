@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d6880c9_8aaca328",
+        "filename": "appengine_module/gae_ts_mon/test/config_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T00:08:52Z",
+      "side": 1,
+      "message": "\u003e Unused exporter imported from infra_libs.ts_mon.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nThis is false-positive",
+      "parentUuid": "195e99c9_2d8f9255",
+      "revId": "287a34f1d4d1259074c73c607aedae59cc423ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
