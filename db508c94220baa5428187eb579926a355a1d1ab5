@@ -45,6 +45,30 @@
       "revId": "db508c94220baa5428187eb579926a355a1d1ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72b483be_d5008962",
+        "filename": "appengine_module/gae_ts_mon/exporter.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-11-28T04:38:15Z",
+      "side": 1,
+      "message": "Maybe just\n\n  with exporter.parallel_flush(time_now):\n\n\nAnd just document that \u0027parallel_flush\u0027 MAY start a thread in parallel with the contents of the with statement; If it does, the `with` statement will block until the flushing thread terminates. Whether or not parallel_flush actually starts the thread is calculated from the last flush time and `time_now`",
+      "parentUuid": "253b5ff1_1ee3a7fc",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "db508c94220baa5428187eb579926a355a1d1ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
