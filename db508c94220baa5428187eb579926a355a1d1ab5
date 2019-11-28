@@ -69,6 +69,30 @@
       "revId": "db508c94220baa5428187eb579926a355a1d1ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a2af524_0d91aa00",
+        "filename": "appengine_module/gae_ts_mon/exporter.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T06:03:01Z",
+      "side": 1,
+      "message": "I like the new name. Done",
+      "parentUuid": "72b483be_d5008962",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "db508c94220baa5428187eb579926a355a1d1ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
