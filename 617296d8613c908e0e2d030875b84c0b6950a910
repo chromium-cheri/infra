@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7674ace_7c1a244d",
+        "filename": "go/src/infra/tricium/functions/update.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-11-28T02:46:55Z",
+      "side": 1,
+      "message": "Optional nit: I\u0027d swap this line and the blank line below",
+      "revId": "617296d8613c908e0e2d030875b84c0b6950a910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
