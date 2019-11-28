@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d67b41d_ff8ba89b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-11-28T17:47:12Z",
+      "side": 1,
+      "message": "nit: I really dislike this predictive comments. Only leave a future reference if it is a TODO() with a clear blocker (as in, why isn\u0027t it already done).\n\nSuch \"eventually\" comments tend to live for years. If / when we want to add that feature to the tool, we\u0027ll do it. Having this comment in the code adds noise to the reader for no value. e.g. http://shortn/_Hk42BqQcVz",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 55
+      },
+      "revId": "76bd08c0d9d55467ce696b43487e4f65ca386ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
