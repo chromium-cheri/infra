@@ -125,7 +125,10 @@ func (a *Args) TestPlatformRequest() (*test_platform.Request, error) {
 		Path:   a.Image,
 	}
 	params.Metadata = &test_platform.Request_Params_Metadata{
+		// Note: it will eventually be possible to independently specify
+		// test metadata location and debug symbols location.
 		TestMetadataUrl: u.String(),
+		DebugSymbolsArchiveUrl: u.String(),
 	}
 
 	duration := ptypes.DurationProto(a.Timeout)
