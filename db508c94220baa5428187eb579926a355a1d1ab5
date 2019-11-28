@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd26490b_2d963a80",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T03:29:00Z",
+      "side": 1,
+      "message": "JFYI, it was necessary to place this with statement inside try to ensure that flush thread terminates before L210, which is the existing behaviour.\n\nIn other words, the below logic would not necessarily produce the same result.\n```\nwith exporter.start_flush_thread(time_now):\n  try:\n    ret \u003d fn(...)\n    ...\n  finally:\n    elapsed_ms \u003d ...\n    http_metrics.update_http_server_metrics(...)\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 8,
+        "endLine": 199,
+        "endChar": 60
+      },
+      "revId": "db508c94220baa5428187eb579926a355a1d1ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "253b5ff1_1ee3a7fc",
+        "filename": "appengine_module/gae_ts_mon/exporter.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-11-28T03:29:00Z",
+      "side": 1,
+      "message": "I also considered the following names\n(1) async_flush_metrics_if_needed()\n(2) flush_metrics_background_if_needed()\n\nbut both feel, to me, that they completely offload the flush work from the current session, but it\u0027s not true. I\u0027d be happy to remove *thread* from the func name, but I can\u0027t think of a better name. :(",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "db508c94220baa5428187eb579926a355a1d1ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
