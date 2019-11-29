@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac5ba809_365c1688",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-29T08:44:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e79afcd0_800a0c02",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b039d0c_20dfe4de",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd7ac47_dae27656",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-29T08:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b039d0c_20dfe4de",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 3
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6a0671d6_79c411e2",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-29T08:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c8e405b_fc746dd1",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbae39cb_e7eb08f0",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 4
@@ -85,6 +157,24 @@
       "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa194ff3_02b4d957",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-29T08:44:51Z",
+      "side": 1,
+      "message": "Reimplement this logic by using batch operation. Please see patch set 7.",
+      "parentUuid": "fbae39cb_e7eb08f0",
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "cfd42715_840bf285",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-29T08:44:51Z",
+      "side": 1,
+      "message": "Done in patch set 7.",
+      "parentUuid": "77af2721_22c89d5f",
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e02c04b_1ead767d",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 4
@@ -116,6 +224,30 @@
       "writtenOn": "2019-11-27T23:09:12Z",
       "side": 1,
       "message": "I don\u0027t fully get why we need parent here. Do you want parent to distinguish sth inside the store? otherwise we can use kind to make key then use key directly to check existence, search, ...",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d2807b_8ccd209f",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-29T08:44:51Z",
+      "side": 1,
+      "message": "We have to use this if we want to run query in a transaction, see https://cloud.google.com/appengine/docs/standard/python/datastore/query-restrictions#queries_inside_transactions_must_include_ancestor_filters\n\ni.e. We have to add an ancestor filter when make the query, and accordingly, we have to add a Parent key when we creating entities. Otherwise they cannot be queried.",
+      "parentUuid": "4e02c04b_1ead767d",
       "range": {
         "startLine": 114,
         "startChar": 0,
