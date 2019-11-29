@@ -12,6 +12,8 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
+
+	"infra/libs/cros/lab_inventory/utils"
 )
 
 // DeviceOpResult is the common response of all device-related datastore
@@ -25,7 +27,7 @@ type DeviceOpResult struct {
 
 func (d *DeviceOpResult) sanityCheck(ctx context.Context, q *datastore.Query) {
 	id := d.Device.GetId().GetValue()
-	hostname := getHostname(d.Device)
+	hostname := utils.GetHostname(d.Device)
 	var devs []*DeviceEntity
 	if err := datastore.GetAll(ctx, q.Eq("Hostname", hostname), &devs); err != nil {
 		d.logError(errors.Annotate(err, "failed to get host by hostname %s", hostname).Err())
