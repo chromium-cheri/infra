@@ -33,23 +33,29 @@ WITH
     3,
     4),
   recent_tests AS (
-  SELECT
-    tr.build_id,
-    tr.step_name,
-    tr.path,
-    tr.run
-  FROM
-    `test-results-hrd.events.test_results` tr
-  WHERE
-    # Add extra conditions to filter for actual unexpectedly failing tests.
-    # As-is, this may pick up tests that have unexpected results but do not
-    # represent actual "failures".
-    tr.run.is_unexpected
-    # This is limited to 1 day of test results because this table is huge
-    # and will cost a lot of money to scan for longer periods of time.
-    # Increase this INTERVAL value only if it turns out that we need test
-    # results from futher than 1 day back in practice.
-    AND _PARTITIONTIME > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY) )
+    WITH tests_with_num_expected_run AS (
+      SELECT
+        tr.build_id,
+        tr.step_name,
+        tr.path,
+        tr.run,
+        (
+          SELECT (
+            COUNTIF(actual='PASS' OR actual in UNNEST(tr.run.expected))
+          ) FROM UNNEST(tr.run.actual) as actual
+        )as num_expected_run
+      FROM `test-results-hrd.events.test_results` tr
+      WHERE start_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
+    )
+    SELECT
+      build_id,
+      step_name,
+      path,
+      run
+    FROM
+      tests_with_num_expected_run
+    WHERE run.is_unexpected OR num_expected_run = 0
+  )
 SELECT
   project,
   bucket,
