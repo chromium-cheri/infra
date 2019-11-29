@@ -213,6 +213,24 @@
     },
     {
       "key": {
+        "uuid": "2ba3e9b2_98dfb524",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-11-29T08:45:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd42715_840bf285",
+      "revId": "7fbd7e6777df8110b15428800bb741c614b2ed0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e02c04b_1ead767d",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 4
