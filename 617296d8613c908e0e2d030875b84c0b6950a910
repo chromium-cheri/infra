@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "09e8b6e3_bde26f3b",
+        "filename": "go/src/infra/tricium/functions/update.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-30T17:37:24Z",
+      "side": 1,
+      "message": "Optional:\n\nNow that this expression has multiple operators with no parentheses, it\u0027s not obvious to me what the order of precedence is going to be.\n\nI know it\u0027s meant to be\n\n    if (number of args is zero OR (number of args is 1 AND the first arg is --test))\n        OR the first arg is --help)...\n\nAnd I think that this is correct, since according to https://www.tldp.org/LDP/abs/html/opprecedence.html,  `\u0026\u0026` has higher precedence than `||`. But it might be clearer if we try to add groupings; I *think* that this can be done if we use `[[ ]]` instead of `[ ]`.\n\n    if [[ $#\" -eq 0 || ( \"$#\" -eq 1 \u0026\u0026 \"$1\" \u003d\u003d \"--test\" ) || \"$1\" \u003d\u003d \"--help\" ]]; ...",
+      "revId": "617296d8613c908e0e2d030875b84c0b6950a910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7674ace_7c1a244d",
         "filename": "go/src/infra/tricium/functions/update.sh",
         "patchSetId": 3
@@ -13,6 +30,24 @@
       "writtenOn": "2019-11-28T02:46:55Z",
       "side": 1,
       "message": "Optional nit: I\u0027d swap this line and the blank line below",
+      "revId": "617296d8613c908e0e2d030875b84c0b6950a910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe48eba_7abe49df",
+        "filename": "go/src/infra/tricium/functions/update.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-11-30T17:37:24Z",
+      "side": 1,
+      "message": "(Agree)",
+      "parentUuid": "e7674ace_7c1a244d",
       "revId": "617296d8613c908e0e2d030875b84c0b6950a910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
