@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f3511ff_2e841527",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-12-02T23:44:41Z",
+      "side": 1,
+      "message": "nit: Did you mean to keep this, or was this temporary debugging code?",
+      "revId": "35be81fe708c68ba741c0b4f5b1749dfea44ff6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
