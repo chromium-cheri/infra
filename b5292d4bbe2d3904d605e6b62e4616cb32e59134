@@ -69,6 +69,54 @@
       "revId": "b5292d4bbe2d3904d605e6b62e4616cb32e59134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91ea6a6_7f95ac1e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-02T23:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4b1335_3fc3dbbf",
+      "range": {
+        "startLine": 143,
+        "startChar": 44,
+        "endLine": 143,
+        "endChar": 46
+      },
+      "revId": "b5292d4bbe2d3904d605e6b62e4616cb32e59134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5c55731_f41864c8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-02T23:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a31e3d5_16ba75fb",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 11
+      },
+      "revId": "b5292d4bbe2d3904d605e6b62e4616cb32e59134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
