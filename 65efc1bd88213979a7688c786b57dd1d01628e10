@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f39b7fbb_ce6b38d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2019-12-02T22:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e004eab0_80940df1",
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f381f286_939a55f1",
         "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
         "patchSetId": 4
@@ -89,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "c1b1dff7_358aae98",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2019-12-02T22:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ea07072_77a4741a",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "388a225d_22bc807c",
         "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
         "patchSetId": 4
@@ -142,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "5d07a7d8_1ad9892f",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2019-12-02T22:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a547b1c_caf59fcd",
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8afc1d94_bd0f873f",
         "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
         "patchSetId": 4
@@ -192,6 +252,24 @@
       "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "623aef6d_31a9f068",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2019-12-02T22:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de65de2a_ede6daed",
+      "revId": "65efc1bd88213979a7688c786b57dd1d01628e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
