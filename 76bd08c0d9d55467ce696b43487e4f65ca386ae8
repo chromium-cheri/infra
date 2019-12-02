@@ -22,6 +22,30 @@
       "revId": "76bd08c0d9d55467ce696b43487e4f65ca386ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa768f3f_65171aac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-12-02T19:22:56Z",
+      "side": 1,
+      "message": "dropped",
+      "parentUuid": "4d67b41d_ff8ba89b",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 55
+      },
+      "revId": "76bd08c0d9d55467ce696b43487e4f65ca386ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
