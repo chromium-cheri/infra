@@ -45,6 +45,30 @@
       "revId": "b5292d4bbe2d3904d605e6b62e4616cb32e59134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a31e3d5_16ba75fb",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-02T22:00:52Z",
+      "side": 1,
+      "message": "oh yeah, these are fmt.Printf, not log.Printf",
+      "parentUuid": "f0aab74a_825f75cc",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 11
+      },
+      "revId": "b5292d4bbe2d3904d605e6b62e4616cb32e59134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
