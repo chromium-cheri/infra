@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a67e983_4b8058db",
+        "filename": "go/src/infra/tricium/functions/update.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-12-02T20:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e8b6e3_bde26f3b",
+      "revId": "617296d8613c908e0e2d030875b84c0b6950a910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7674ace_7c1a244d",
         "filename": "go/src/infra/tricium/functions/update.sh",
         "patchSetId": 3
@@ -51,6 +69,24 @@
       "revId": "617296d8613c908e0e2d030875b84c0b6950a910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab83b64b_7bea87b5",
+        "filename": "go/src/infra/tricium/functions/update.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-12-02T20:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe48eba_7abe49df",
+      "revId": "617296d8613c908e0e2d030875b84c0b6950a910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
