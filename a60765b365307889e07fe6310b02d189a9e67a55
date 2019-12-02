@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c72eaf32_be1490c8",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-12-02T20:25:28Z",
+      "side": 1,
+      "message": "nit: Trailing period, here and below",
+      "revId": "a60765b365307889e07fe6310b02d189a9e67a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd297f7_db5c7907",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-12-02T20:25:28Z",
+      "side": 1,
+      "message": "nit: Perhaps `tagLocations` and `attributeLocations` below?",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 7
+      },
+      "revId": "a60765b365307889e07fe6310b02d189a9e67a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

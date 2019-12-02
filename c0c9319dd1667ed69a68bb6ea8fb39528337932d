@@ -46,6 +46,30 @@
       "revId": "c0c9319dd1667ed69a68bb6ea8fb39528337932d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "434a908d_1e187070",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-12-02T20:25:28Z",
+      "side": 1,
+      "message": "Thanks, this is much clearer now :)",
+      "parentUuid": "6035c312_6f024fe1",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "c0c9319dd1667ed69a68bb6ea8fb39528337932d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
