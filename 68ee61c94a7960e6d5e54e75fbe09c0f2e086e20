@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6dd91385_7672d3cb",
+        "filename": "appengine/monorail/doc/userguide/project-owners.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-03T20:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b606779a_f55e29b7",
+      "range": {
+        "startLine": 124,
+        "startChar": 43,
+        "endLine": 124,
+        "endChar": 50
+      },
+      "revId": "68ee61c94a7960e6d5e54e75fbe09c0f2e086e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08656d17_e514ef05",
         "filename": "appengine/monorail/doc/userguide/project-owners.md",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-03T17:51:30Z",
       "side": 1,
       "message": "~somewhere in this chapter or another chapter~\nMention that Field names cannot be changed after they\u0027ve been created.\nAnd deleting a field does not delete existing values for that field and does not free-up the field name to be used for a new field.",
+      "range": {
+        "startLine": 141,
+        "startChar": 3,
+        "endLine": 141,
+        "endChar": 55
+      },
+      "revId": "68ee61c94a7960e6d5e54e75fbe09c0f2e086e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2486286a_dc32a1f2",
+        "filename": "appengine/monorail/doc/userguide/project-owners.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-03T20:29:25Z",
+      "side": 1,
+      "message": "I added the notes about the field name.\nField values are not actually deleted.  That is still a TODO.",
+      "parentUuid": "08656d17_e514ef05",
       "range": {
         "startLine": 141,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f1e904a0_c0081e51",
+        "filename": "appengine/monorail/doc/userguide/project-owners.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-03T20:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9f1465_98f4455e",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 30
+      },
+      "revId": "68ee61c94a7960e6d5e54e75fbe09c0f2e086e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b34e5607_c8d52499",
         "filename": "appengine/monorail/doc/userguide/project-owners.md",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9d10298c_3e45d09f",
+        "filename": "appengine/monorail/doc/userguide/project-owners.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-03T20:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34e5607_c8d52499",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "68ee61c94a7960e6d5e54e75fbe09c0f2e086e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9281db2_b421f22e",
         "filename": "appengine/monorail/doc/userguide/project-owners.md",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "68ee61c94a7960e6d5e54e75fbe09c0f2e086e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ab81df_fccede8e",
+        "filename": "appengine/monorail/doc/userguide/project-owners.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-03T20:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9281db2_b421f22e",
+      "range": {
+        "startLine": 247,
+        "startChar": 41,
+        "endLine": 247,
+        "endChar": 47
+      },
+      "revId": "68ee61c94a7960e6d5e54e75fbe09c0f2e086e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
