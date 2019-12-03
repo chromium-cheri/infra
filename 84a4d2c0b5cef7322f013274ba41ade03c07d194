@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0b82f9f_08c77dc8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-03T22:52:56Z",
+      "side": 1,
+      "message": "can we just put \n\ncontents, err :\u003d hostinfo.MarshalIndent(hi, \"\\t\")\nif err !\u003d nil {\n        log.Printf...\n\treturn nil, errors.Annotate(err, \"marshalling custom hostinfo file\").Err()\n}\n\nif err :\u003d ioutil.WriteFile(storeFile2, contents, 0644); err !\u003d nil {\n\tlog.Printf...\n}\n\nto here: https://cs.corp.google.com/chromium_infra/go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/file.go?sq\u003dpackage:%5Echromium_infra$\u0026g\u003d0\u0026l\u003d43\n\nthen no matter what, just return the old \u0026File?\n\nBy looking at the codes, I think the main point is to marshal it first then write. no need to involve mkdir and more functions. Also closer is not needed as you don\u0027t expect the hostinfo in this store2 file is dumped back.",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "84a4d2c0b5cef7322f013274ba41ade03c07d194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
