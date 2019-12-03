@@ -22,6 +22,30 @@
       "revId": "b18dd6fe4597595c9450491b1e3a03cb07580c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a306d92f_20078dcc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-03T23:22:46Z",
+      "side": 1,
+      "message": "Will use chromeos_device_id.",
+      "parentUuid": "f7bf684c_b1733b3a",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "b18dd6fe4597595c9450491b1e3a03cb07580c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
