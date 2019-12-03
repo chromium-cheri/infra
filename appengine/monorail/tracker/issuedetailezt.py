@@ -141,8 +141,10 @@ class FlipperRedirectBase(servlet.Servlet):
           pass
 
       try:
-        adj_issue = GetAdjacentIssue(we, current_issue,
-            hotlist=hotlist, next_issue=self.next_handler)
+        adj_issue = GetAdjacentIssue(
+            we, current_issue, self.mr.can, self.mr.sort_spec,
+            self.mr.group_by_spec, hotlist=hotlist,
+            next_issue=self.next_handler)
         path = '/p/%s%s' % (adj_issue.project_name, urls.ISSUE_DETAIL)
         url = framework_helpers.FormatURL(
             [(name, self.mr.GetParam(name)) for
@@ -285,12 +287,16 @@ def _ShouldShowFlipper(mr, services):
   return True
 
 
-def GetAdjacentIssue(we, issue, hotlist=None, next_issue=False):
+def GetAdjacentIssue(
+    we, issue, can, sort_spec, groub_by_spec, hotlist=None, next_issue=False):
   """Compute next or previous issue given params of current issue.
 
   Args:
     we: A WorkEnv instance.
     issue: The current issue (from which to compute prev/next).
+    can: int "canned_query" number to scope the issues list.
+    sort_spec: string that lists the sort order of the issues list.
+    group_by_spec: string that lists the grouping order of the issues list.
     hotlist (optional): The current hotlist.
     next_issue (bool): If True, return next, issue, else return previous issue.
 
@@ -302,7 +308,8 @@ def GetAdjacentIssue(we, issue, hotlist=None, next_issue=False):
   """
   if hotlist:
     (prev_iid, _cur_index, next_iid, _total_count
-        ) = we.GetIssuePositionInHotlist(issue, hotlist)
+        ) = we.GetIssuePositionInHotlist(
+            issue, hotlist, can, sort_spec, groub_by_spec)
   else:
     (prev_iid, _cur_index, next_iid, _total_count
         ) = we.FindIssuePositionInSearch(issue)

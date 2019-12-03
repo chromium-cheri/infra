@@ -72,7 +72,11 @@ class GetAdjacentIssueTest(unittest.TestCase):
       we.FindIssuePositionInSearch = mock.Mock(
           return_value=[78901, 1, 78903, 3])
 
-      actual_issue = issuedetailezt.GetAdjacentIssue(we, cur_issue)
+      can = 2
+      sort_spec = ''
+      group_by_spec = ''
+      actual_issue = issuedetailezt.GetAdjacentIssue(
+          we, cur_issue, can, sort_spec, group_by_spec)
       self.assertEqual(prev_issue, actual_issue)
       we.FindIssuePositionInSearch.assert_called_once_with(cur_issue)
 
@@ -88,8 +92,11 @@ class GetAdjacentIssueTest(unittest.TestCase):
       we.FindIssuePositionInSearch = mock.Mock(
           return_value=[78901, 1, 78903, 3])
 
+      can = 2
+      group_by_spec = ''
+      sort_spec = ''
       actual_issue = issuedetailezt.GetAdjacentIssue(
-          we, cur_issue, next_issue=True)
+          we, cur_issue, can, sort_spec, group_by_spec, next_issue=True)
       self.assertEqual(next_issue, actual_issue)
       we.FindIssuePositionInSearch.assert_called_once_with(cur_issue)
 
@@ -104,7 +111,11 @@ class GetAdjacentIssueTest(unittest.TestCase):
           return_value=[78901, 1, 78903, 3])
 
       with self.assertRaises(exceptions.NoSuchIssueException):
-        issuedetailezt.GetAdjacentIssue(we, cur_issue, next_issue=True)
+        can = 2
+        group_by_spec = ''
+        sort_spec = ''
+        issuedetailezt.GetAdjacentIssue(
+            we, cur_issue, can, sort_spec, group_by_spec, next_issue=True)
       we.FindIssuePositionInSearch.assert_called_once_with(cur_issue)
 
 
