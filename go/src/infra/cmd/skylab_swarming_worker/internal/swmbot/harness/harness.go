@@ -92,6 +92,14 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 	if i.err != nil {
 		return nil, errors.Annotate(i.err, "open harness").Err()
 	}
+	path := fmt.Sprintf("%s.%s", i.DUTName, "host_info_store2")
+	log.Printf("harness::Open: attempt writeCustomHostInfo (%s)", path)
+	closer, err := writeCustomHostInfo(hi, i.ResultsDir, path)
+	if err != nil {
+		log.Printf("harness::Open: writeCustomHostInfo failed (%s)", err)
+	}
+	// NOTE: appending an empty/invalid closer is fine
+	i.closers = append(i.closers, closer)
 	return i, nil
 }
 
@@ -236,4 +244,18 @@ func (u labelUpdater) makeRequest(dutID string, old *inventory.SchedulableLabels
 		OldLabels: ol,
 	}
 	return &req, nil
+}
+
+// writeCustomHostInfo takes a hostinfo object, a directory, and a filename and writes an
+// indented json file there
+func writeCustomHostInfo(hi *hostinfo.HostInfo, dir string, name string) (io.Closer, error) {
+	contents, err := hostinfo.MarshalIndent(hi, "\t")
+	if err != nil {
+		return nil, errors.Annotate(err, "marshalling custom hostinfo file").Err()
+	}
+	cf, err := h_hostinfo.WriteCustomFile(contents, dir, name)
+	if err != nil {
+		return nil, errors.Annotate(err, "writing custom hostinfo file").Err()
+	}
+	return cf, nil
 }
