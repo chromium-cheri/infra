@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff767189_83e65470",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-03T20:13:53Z",
+      "side": 1,
+      "message": "I think these trailing commas were added by eslint --fix. They weren\u0027t suggested before, but I\u0027m guessing our ES lint version / Google style rules version got updated at some point.",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 6
+      },
+      "revId": "9ee430627494ddbc64282c40e437d716140cf2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
