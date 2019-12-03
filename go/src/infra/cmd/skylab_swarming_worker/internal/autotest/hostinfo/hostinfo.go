@@ -56,6 +56,21 @@ func Marshal(hi *HostInfo) ([]byte, error) {
 	return out, err
 }
 
+// MarshalIndent serializes the HostInfo struct into a slice of bytes.
+// the prefix option of json.MarshalIndent is not exposed to the user because You Don't Need It.
+func MarshalIndent(hi *HostInfo, indent string) ([]byte, error) {
+	log.Printf("hostinfo::MarshalIndent: before default values applied (%#v)", hi)
+	ensureDefaultFieldValues(hi)
+	log.Printf("hostinfo::MarshalIndent: after default values applied (%#v)", hi)
+	vhi := versionedHostInfo{
+		HostInfo:          hi,
+		SerializerVersion: currentSerializerVersion,
+	}
+	out, err := json.MarshalIndent(vhi, "", indent)
+	log.Printf("hostinfo::MarshalIndent: marshalled hostinfo (%s) err (%s)", string(out), err)
+	return out, err
+}
+
 // ensureDefaultFieldValues -- ensure that maps and slices in HostInfo are non-nil
 func ensureDefaultFieldValues(hi *HostInfo) {
 	if hi.Labels == nil {
