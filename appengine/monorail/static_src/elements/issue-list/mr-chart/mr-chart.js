@@ -297,19 +297,29 @@ export default class MrChart extends LitElement {
           <div id="prediction">
             <label for="two-toggle">Choose prediction range:</label>
             <div id="two-toggle">
-              <chops-button @click="${() => {this.predRange = predRangeType.NEXT_MONTH; this._fetchData()}}"
+              <chops-button @click="${() => {
+    this.predRange = predRangeType.NEXT_MONTH; this._fetchData()
+    ;
+  }}"
                 class="${this.predRange === predRangeType.NEXT_MONTH ? 'choice checked': 'choice'}">
                 Future Month
               </chops-button>
-              <chops-button @click="${() => {this.predRange = predRangeType.NEXT_QUARTER; this._fetchData()}}"
+              <chops-button @click="${() => {
+    this.predRange = predRangeType.NEXT_QUARTER; this._fetchData();
+  }}"
                 class="${this.predRange === predRangeType.NEXT_QUARTER ? 'choice checked': 'choice'}">
                 Future Quarter
               </chops-button>
-              <chops-button @click="${() => {this.predRange = predRangeType.NEXT_50; this._fetchData()}}"
+              <chops-button @click="${() => {
+    this.predRange = predRangeType.NEXT_50; this._fetchData()
+    ;
+  }}"
                 class="${this.predRange === predRangeType.NEXT_50 ? 'choice checked': 'choice'}">
                 Future 50%
               </chops-button>
-              <chops-button @click="${() => {this.predRange = predRangeType.HIDE; this._fetchData()}}"
+              <chops-button @click="${() => {
+    this.predRange = predRangeType.HIDE; this._fetchData();
+  }}"
                 class="${this.predRange === predRangeType.HIDE ? 'choice checked': 'choice'}">
                 Hide
               </chops-button>
