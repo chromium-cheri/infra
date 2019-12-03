@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40dc6ee5_39890cfb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/validation_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-03T04:31:39Z",
+      "side": 1,
+      "message": "[]*lab.ChromeOSDevice",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "51ae4a89dce2acac88580dd9f50c3c657f110471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
