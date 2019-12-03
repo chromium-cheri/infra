@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ce314bb_73edaa29",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-12-03T23:22:51Z",
+      "side": 1,
+      "message": "Even though Tricium calls this StartChar and EndChar, you could also call it the start/end column numbers, or the start/end indexes within the line.",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 26
+      },
+      "revId": "afb82bf5908873fdd1daa8685189517dcebac22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "393bccdc_a562b266",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-12-03T23:22:51Z",
+      "side": 1,
+      "message": "We\u0027re assuming that we never want to have separate start and end lines. This might be OK. Optionally you could add a comment saying that we don\u0027t expect separate end lines because this is used for attributes which aren\u0027t split across lines?",
+      "revId": "afb82bf5908873fdd1daa8685189517dcebac22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "989355c3_1310f18f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-12-03T23:22:51Z",
+      "side": 1,
+      "message": "It might work as-is, but I suggest also specifying EndLine (which would also be int32(enumLine.LineNum)) -- just so that the range is fully specified.",
+      "revId": "afb82bf5908873fdd1daa8685189517dcebac22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
