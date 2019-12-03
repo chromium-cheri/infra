@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628b144b_379b3a68",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-03T01:39:47Z",
+      "side": 1,
+      "message": "drone_description, this should match the field name.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "74608a182ee42f9a098705ec014801b0900ab905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "616f1bb8_fb22ad5a",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-03T01:39:47Z",
+      "side": 1,
+      "message": "We don\u0027t need to attach the description here since we will overwrite it anyway below.  This function is mainly for atomically assigning a unique UUID, the rest of the fields get set below.",
+      "revId": "74608a182ee42f9a098705ec014801b0900ab905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
