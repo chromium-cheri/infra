@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54801610_c89f20da",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-03T22:51:55Z",
+      "side": 1,
+      "message": "FYI: Some of these lines are over 80 characters long, but I couldn\u0027t find an easy way to split up the lines without having ESLint fix them to have odd indentation. \n\nThis is an issue we regularly run into with ESLint + lit-html templating, which I believe stems from: https://github.com/eslint/eslint/issues/10814 \n\nI\u0027ve filed https://crbug.com/monorail/6844 to describe this issue on our end.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 68
+      },
+      "revId": "4671dfe60e7b782459c2b6033adb61194830469a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
