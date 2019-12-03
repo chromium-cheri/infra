@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "429c69dc_adddc9c9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-03T04:20:57Z",
+      "side": 1,
+      "message": "Just be curious, is Passed \u0026 Failed only for unittest?",
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb21606_90363729",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-03T04:20:57Z",
+      "side": 1,
+      "message": "I guess deviceOpResult is passed in for logging error? But it\u0027s a little bit confused as we pass in a ***result for sanity check. It\u0027s more clear that\n\nerr :\u003d sanityCheckForAdding(***, device, ***)\nif err !\u003d nil {\n    **.logError(err)\n}",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2857cbc5_f67dc78c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-03T04:20:57Z",
+      "side": 1,
+      "message": "getHostname?",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c336d01_e6116381",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-03T04:20:57Z",
+      "side": 1,
+      "message": "why this is a map? by code seems the int here is the index, array is already enough?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8acfc472_5c078120",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-03T04:20:57Z",
+      "side": 1,
+      "message": "why Entity is part of DeviceOpResult? Seems it\u0027s not used anywhere?",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 19
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
