@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0c6c052d_6819f9d0",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-03T23:19:43Z",
+      "side": 1,
+      "message": "Not really. In RPC layer, we also use them to group the results.",
+      "parentUuid": "429c69dc_adddc9c9",
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fb21606_90363729",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 9
@@ -39,6 +57,30 @@
       "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc58139_c64ee9e4",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-03T23:19:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0fb21606_90363729",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a994265d_0ae6c903",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-03T23:19:43Z",
+      "side": 1,
+      "message": "ah, this is an error caused by rebasing/merging conflicts. In following CLs, I moved this function to package utils and renamed to `GetHostname`.",
+      "parentUuid": "2857cbc5_f67dc78c",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c336d01_e6116381",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 9
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "c81d4b8a_484f2cbd",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-03T23:19:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c336d01_e6116381",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8acfc472_5c078120",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 9
@@ -108,6 +198,30 @@
       "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179dfe16_5ffab840",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-03T23:19:43Z",
+      "side": 1,
+      "message": "I prefer to use it because it\u0027s the \"raw\" data either will be saved to backend, or retrieved from backend. It can give the client side code flexibility to generate user-friendly result.",
+      "parentUuid": "8acfc472_5c078120",
+      "range": {
+        "startLine": 104,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 19
+      },
+      "revId": "439a6a502bf1033086f46b34efb216e142e789a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
