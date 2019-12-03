@@ -6,7 +6,7 @@ import {combineReducers} from 'redux';
 import {createSelector} from 'reselect';
 import {createReducer, createRequestReducer} from './redux-helpers.js';
 import {fieldTypes, SITEWIDE_DEFAULT_COLUMNS,
-  parseColSpec} from 'shared/issue-fields.js';
+  parseColSpec, stringValuesForIssueField} from 'shared/issue-fields.js';
 import {hasPrefix, removePrefix} from 'shared/helpers.js';
 import {fieldNameToLabelPrefix,
   labelNameToLabelPrefix} from 'shared/converters.js';
@@ -111,6 +111,8 @@ export const reducer = combineReducers({
 export const project = (state) => state.project || {};
 export const config = createSelector(project,
     (project) => project.config || {});
+export const projectName = createSelector(config,
+    (config) => config.projectName);
 export const visibleMembers = createSelector(project,
     (project) => project.visibleMembers || {});
 export const presentationConfig = createSelector(project,
@@ -144,11 +146,11 @@ export const componentsMap = createSelector(
         acc.set(v.path, v);
       }
       return acc;
-    }
+    },
 );
 
 export const fieldDefs = createSelector(
-    config, (config) => ((config && config.fieldDefs) || [])
+    config, (config) => ((config && config.fieldDefs) || []),
 );
 
 export const fieldDefMap = createSelector(
@@ -158,11 +160,11 @@ export const fieldDefMap = createSelector(
         map.set(fd.fieldRef.fieldName.toLowerCase(), fd);
       });
       return map;
-    }
+    },
 );
 
 export const labelDefs = createSelector(
-    config, (config) => ((config && config.labelDefs) || [])
+    config, (config) => ((config && config.labelDefs) || []),
 );
 
 // labelDefs stored in an easily findable format with label names as keys.
@@ -173,7 +175,7 @@ export const labelDefMap = createSelector(
         map.set(ld.label.toLowerCase(), ld);
       });
       return map;
-    }
+    },
 );
 
 // Find the options that exist for a given label prefix.
@@ -191,7 +193,7 @@ export const labelPrefixOptions = createSelector(
       });
 
       return prefixMap;
-    }
+    },
 );
 
 // Some labels are implicitly used as custom fields in the grid and list view.
@@ -211,7 +213,7 @@ export const labelPrefixFields = createSelector(
       });
 
       return prefixes;
-    }
+    },
 );
 
 // Wrap label prefixes in a Set for fast lookup.
@@ -225,7 +227,26 @@ export const enumFieldDefs = createSelector(
     (fieldDefs) => {
       return fieldDefs.filter(
           (fd) => fd.fieldRef.type === fieldTypes.ENUM_TYPE);
-    }
+    },
+);
+
+/**
+ * A selector that builds a function that's used to compute the value of
+ * a given field name on a given issue. This function abstracts the difference
+ * between custom fields, built-in fields, and implicit fields created
+ * from labels and considers these values in the context of the current
+ * project configuration.
+ * @param {Object} state Current Redux state.
+ * @return {function(Issue, string): Array<string>} A function that processes a
+ *   given issue and field name to find the string value for that field, in
+ *   the issue.
+ */
+export const extractFieldFromIssue = createSelector(projectName,
+    labelPrefixSet, fieldDefMap,
+    (projectName, labelPrefixSet, fieldDefMap) => {
+      return (issue, fieldName) => stringValuesForIssueField(issue, fieldName,
+          projectName, fieldDefMap, labelPrefixSet);
+    },
 );
 
 export const optionsPerEnumField = createSelector(
@@ -249,7 +270,7 @@ export const optionsPerEnumField = createSelector(
         }
       });
       return map;
-    }
+    },
 );
 
 export const fieldDefsForPhases = createSelector(
@@ -257,7 +278,7 @@ export const fieldDefsForPhases = createSelector(
     (fieldDefs) => {
       if (!fieldDefs) return [];
       return fieldDefs.filter((f) => f.isPhaseField);
-    }
+    },
 );
 
 export const fieldDefsByApprovalName = createSelector(
@@ -275,7 +296,7 @@ export const fieldDefsByApprovalName = createSelector(
         }
       }
       return acc;
-    }
+    },
 );
 
 export const fetchingConfig = (state) => {
@@ -356,7 +377,7 @@ export const fetchFields = (projectName) => async (dispatch) => {
         'monorail.Projects', 'ListFields', {
           projectName: projectName,
           includeUserChoices: true,
-        }
+        },
     );
     const fieldDefs = (resp.fieldDefs || []);
     dispatch({type: FETCH_FIELDS_LIST_SUCCESS, fieldDefs});
