@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e115f5bd_21f7d8b5",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-03T23:38:24Z",
+      "side": 1,
+      "message": "I\u0027m going to rebase this after Kevin\u0027s routing CL[1].\n\n[1] https://chromium-review.googlesource.com/c/infra/infra/+/1930024",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe5e6eb_06a5407b",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-03T23:38:24Z",
+      "side": 1,
+      "message": "In my testing, I found that the URL might contain either the display name [1] or user id [2] (but never both). So we need to cover both cases.\n\nAlso, the HotlistRef might be missing the user id, and our hotlists dict is indexed by user id only. So, we will need to update it with the full information once we fetch the Hotlist. This will come in a follow-up CL.\n\n[1] https://bugs.chromium.org/u/dtu@google.com/hotlists/Untitled-Geese/details\n[2] https://bugs.chromium.org/u/110247670/hotlists/Hotlist-bugs-Hotlist/details",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "122fcbf9_210935bc",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-03T23:38:24Z",
+      "side": 1,
+      "message": "There isn\u0027t a good way to annotate the types of curried functions. There are workarounds that work only for VS Code [1], but they don\u0027t work with our eslint checks. So `any` is the best we can do for now.\n\n[1] https://github.com/jsdoc/jsdoc/issues/1286",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
