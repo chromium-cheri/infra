@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b28f63f7_9f45564c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T00:42:02Z",
+      "side": 1,
+      "message": "uhhh... do we really want to panic instead of using an ordinary error?",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9ef6ca_17f8f837",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T00:42:02Z",
+      "side": 1,
+      "message": "please call `server.GetDutUids()` once.\n\nalso, please log if `server.GetDutUids()` is empty.",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab7b058e_35db5171",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T00:42:02Z",
+      "side": 1,
+      "message": "can we add a comment here or somewhere that a nil dut selector means no duts are filtered?",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e426886_cc264442",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T00:42:02Z",
+      "side": 1,
+      "message": "what does this line do if DutSelector is nil?",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61fe02bb_b93609c7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T00:42:02Z",
+      "side": 1,
+      "message": "please combine these conditions\n\nif sel \u003d\u003d nil || dutMatchesSelector(d, sel) {\n\n}",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
