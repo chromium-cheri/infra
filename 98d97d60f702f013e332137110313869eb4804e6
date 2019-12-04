@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee12b73c_9d4181c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-04T13:19:08Z",
+      "side": 1,
+      "message": "What exactly is the purpose of this additional file?  Describe in commit and probably also in a comment.",
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7881e461_92ac5021",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-04T13:19:08Z",
+      "side": 1,
+      "message": "Capitalize sentences.\n\nYou may as well hide the indent parameter too?",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 95
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74202fd9_df78cdd1",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-04T13:19:08Z",
+      "side": 1,
+      "message": "These two should be subtests.  You can nest t.Runs.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463376f8_ed7142aa",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-04T13:19:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d4bfca_10aaee7f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/file.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-04T13:19:08Z",
+      "side": 1,
+      "message": "NOTE() isn\u0027t a standard syntax as far as I know.  If it\u0027s an informational comment (not BUG or TODO), it should just be a regular comment.\n\nCapitalize and punctuate sentences.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
