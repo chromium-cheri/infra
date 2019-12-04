@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4dba2150_6d059feb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-04T07:00:58Z",
+      "side": 1,
+      "message": "so when should we use the \"raw\" data?",
+      "parentUuid": "0baaa221_6b756ea8",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "3a0c49eb59f19282902acbd9a9395e754e663a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11d6f8ae_9b0ce36a",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory_test.go",
         "patchSetId": 6
