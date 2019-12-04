@@ -16,6 +16,24 @@
       "revId": "3d4b4b0e64610237536a187aa1c82719b9857529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34971e4a_8fb4c1a8",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T17:39:51Z",
+      "side": 1,
+      "message": "I do agree with finding it weird as well - when I saw this at first I did keep thinking it was a syntax error because of Python. \n\nI double checked to make sure this wasn\u0027t a config bug. I believe this is the configuration rule that causes this: https://github.com/google/eslint-config-google/blob/master/index.js#L195 \n\nES Lint\u0027s docs do say that \u0027comma-dangle\u0027 set to \u0027always-multiline\u0027 includes functions as well: https://eslint.org/docs/rules/comma-dangle#options \n\nSo this seems to be WAI, at least as configured. \n\nThe Google style guide itself seems to not offer explicit recommendations for or against adding trailing commas for functions. \n\nWe could always override the rule, but I want to use vanilla eslint-config-google as much as we can, so I say we stick with it for now. If we need to change this later, it should be easy to change the rule and re-run eslint --fix.",
+      "parentUuid": "9f2fe47d_6429e1e7",
+      "revId": "3d4b4b0e64610237536a187aa1c82719b9857529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
