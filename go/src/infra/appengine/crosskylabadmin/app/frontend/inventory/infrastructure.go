@@ -33,6 +33,25 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+// GetDutsByEnvironment returns Duts belong to a given environment.
+func GetDutsByEnvironment(ctx context.Context, s *gitstore.InventoryStore) []*inventory.DeviceUnderTest {
+	c := newGlobalInvCache(ctx, s)
+	cfg := config.Get(ctx).Inventory
+	d := queenDroneName(cfg.Environment)
+	logging.Debugf(ctx, "Using pseudo-drone %s", d)
+	server, ok := c.hostnameToDrone[d]
+	if !ok {
+		panic(fmt.Sprintf("drone %s does not exist", d))
+	}
+	duts := make([]*inventory.DeviceUnderTest, 0, len(server.GetDutUids()))
+	for _, duid := range server.GetDutUids() {
+		if d, ok := c.idToDUT[duid]; ok {
+			duts = append(duts, d)
+		}
+	}
+	return duts
+}
+
 // AssignDutsToDrones implements the method from fleet.InventoryServer interface.
 func (is *ServerImpl) AssignDutsToDrones(ctx context.Context, req *fleet.AssignDutsToDronesRequest) (resp *fleet.AssignDutsToDronesResponse, err error) {
 	defer func() {
