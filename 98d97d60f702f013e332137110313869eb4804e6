@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "330852c0_d189e092",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T18:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee12b73c_9d4181c0",
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7881e461_92ac5021",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "98d97d60f702f013e332137110313869eb4804e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9fd628_41644f87",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T18:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7881e461_92ac5021",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 95
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f2805fc4_6f231d9a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T18:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74202fd9_df78cdd1",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "463376f8_ed7142aa",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
         "patchSetId": 4
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "65f26f0a_ad41caa3",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/autotest/hostinfo/hostinfo_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T18:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "463376f8_ed7142aa",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97d4bfca_10aaee7f",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/file.go",
         "patchSetId": 4
@@ -108,6 +198,30 @@
       "revId": "98d97d60f702f013e332137110313869eb4804e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd0240b_65b898d0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/hostinfo/file.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-04T18:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d4bfca_10aaee7f",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "98d97d60f702f013e332137110313869eb4804e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
