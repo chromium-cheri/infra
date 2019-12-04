@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51fe6e58_0f74e4cc",
+        "filename": "appengine/monorail/api/api_proto/features_objects.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-04T17:59:35Z",
+      "side": 1,
+      "message": "Did you mean to keep these a and b fields?",
+      "revId": "4083dbd8d87f48fc1b02cd24f6c609b0bd377fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
