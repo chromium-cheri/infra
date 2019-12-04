@@ -39,6 +39,24 @@
       "revId": "4671dfe60e7b782459c2b6033adb61194830469a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9bc8802_adb4e884",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T03:17:55Z",
+      "side": 1,
+      "message": "Agree, out of scope of the CL.",
+      "parentUuid": "ac3efe21_948f987b",
+      "revId": "4671dfe60e7b782459c2b6033adb61194830469a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
