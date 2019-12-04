@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6db9814b_b8238c38",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-04T18:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28f63f7_9f45564c",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd9ef6ca_17f8f837",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "55a13736_21f81161",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-04T18:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd9ef6ca_17f8f837",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab7b058e_35db5171",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2019-12-04T00:42:02Z",
       "side": 1,
       "message": "can we add a comment here or somewhere that a nil dut selector means no duts are filtered?",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee117b9f_3f6fcb67",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-04T18:40:14Z",
+      "side": 1,
+      "message": "natually a nil dut selector means no filter criteria. so no duts are filtered out.",
+      "parentUuid": "ab7b058e_35db5171",
       "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "b23330a6_9ba86f09",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-04T18:40:14Z",
+      "side": 1,
+      "message": "just empty string",
+      "parentUuid": "3e426886_cc264442",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61fe02bb_b93609c7",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e972efd3_e27297db",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/pool_operations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-04T18:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61fe02bb_b93609c7",
+      "revId": "8e80f25eadc365f132eb5916a655345ff7fb7165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
