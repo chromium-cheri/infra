@@ -39,6 +39,8 @@ func getApplication() *cli.Application {
 			cmd.DutInfo,
 			cmd.DutList,
 			cmd.ListRemovedDuts,
+			subcommands.Section("Stable Version Queries"),
+			cmd.GetStableVersion,
 			subcommands.Section("Inventory Operations"),
 			cmd.AddDut,
 			cmd.QuickAddDuts,
