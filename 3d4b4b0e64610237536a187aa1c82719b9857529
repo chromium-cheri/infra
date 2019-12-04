@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f2fe47d_6429e1e7",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T03:04:51Z",
+      "side": 1,
+      "message": "I find it weird to add trailing commas for function arguments, but maybe that\u0027s just a holdover from Python 2 style. I suppose it is more consistent with JS objects and arrays.",
+      "revId": "3d4b4b0e64610237536a187aa1c82719b9857529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
