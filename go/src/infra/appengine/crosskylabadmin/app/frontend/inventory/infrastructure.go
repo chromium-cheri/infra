@@ -33,6 +33,28 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+// GetDutsByEnvironment returns Duts belong to a given environment.
+func GetDutsByEnvironment(ctx context.Context, s *gitstore.InventoryStore) []*inventory.DeviceUnderTest {
+	c := newGlobalInvCache(ctx, s)
+	cfg := config.Get(ctx).Inventory
+	d := queenDroneName(cfg.Environment)
+	logging.Debugf(ctx, "Using pseudo-drone %s", d)
+	logging.Debugf(ctx, "%v", c.hostnameToDrone)
+	logging.Debugf(ctx, "%v", c.idToDUT)
+	server, ok := c.hostnameToDrone[d]
+	if !ok {
+		panic(fmt.Sprintf("drone %s does not exist", d))
+	}
+	duts := make([]*inventory.DeviceUnderTest, 0, len(server.GetDutUids()))
+	for _, duid := range server.GetDutUids() {
+		logging.Debugf(ctx, "handling %s", duid)
+		if d, ok := c.idToDUT[duid]; ok {
+			duts = append(duts, d)
+		}
+	}
+	return duts
+}
+
 // AssignDutsToDrones implements the method from fleet.InventoryServer interface.
 func (is *ServerImpl) AssignDutsToDrones(ctx context.Context, req *fleet.AssignDutsToDronesRequest) (resp *fleet.AssignDutsToDronesResponse, err error) {
 	defer func() {
@@ -146,6 +168,7 @@ func newGlobalInvCache(ctx context.Context, s *gitstore.InventoryStore) *globalI
 		idToDUT:         make(map[string]*inventory.DeviceUnderTest),
 		hostnameToDrone: make(map[string]*inventory.Server),
 	}
+	logging.Debugf(ctx, "%v", s.Lab.GetDuts())
 	for _, d := range s.Lab.GetDuts() {
 		c := d.GetCommon()
 		ic.hostnameToID[c.GetHostname()] = c.GetId()

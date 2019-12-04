@@ -117,6 +117,7 @@ func (g *GitilesClient) SetSplitInventory(ic *config.Inventory, data InventoryDa
 	tw := tar.NewWriter(gw)
 
 	for path, dut := range data.Duts {
+		fmt.Println(path)
 		if err := writeTarFile(tw, path, dut); err != nil {
 			return err
 		}
