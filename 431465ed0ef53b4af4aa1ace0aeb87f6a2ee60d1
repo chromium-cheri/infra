@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cb7fa2c_65676c7f",
+        "filename": "appengine/monorail/doc/userguide/site-admins.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-12-04T00:05:52Z",
+      "side": 1,
+      "message": "Should we look to it here or was it kept out on purpose cause this is external?",
+      "range": {
+        "startLine": 72,
+        "startChar": 42,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "431465ed0ef53b4af4aa1ace0aeb87f6a2ee60d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c0563b_00d25082",
+        "filename": "appengine/monorail/doc/userguide/site-admins.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-12-04T00:05:52Z",
+      "side": 1,
+      "message": "rm extra \"site\"",
+      "range": {
+        "startLine": 80,
+        "startChar": 43,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "431465ed0ef53b4af4aa1ace0aeb87f6a2ee60d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
