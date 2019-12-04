@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "b3e60b4c_e692f205",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T20:07:26Z",
+      "side": 1,
+      "message": "The question of _setContext was whether we should centralize adding URL params to the Redux store, including any necessary conversions. That way they all get updated simultaneously when the URL is updated. The question came up because hotlists pull out two pieces of data from the uRL - the user and the hotlist name. We may duplicate work or have synchronization issues if we have separate redux actions for selecting both user and hotlist.\n\nI\u0027m still not sure if it\u0027s the right way to go -- I wouldn\u0027t mind deleting the entire code path in a follow-up if we choose to keep them separate.",
+      "parentUuid": "8829b9fa_2d95343d",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 32
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d8b02a7_bf7fafee",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 1
@@ -103,6 +127,30 @@
       "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3147ff7c_3540fda4",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T20:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d8b02a7_bf7fafee",
+      "range": {
+        "startLine": 336,
+        "startChar": 2,
+        "endLine": 336,
+        "endChar": 8
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -146,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "848c6514_a16cc292",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T20:07:26Z",
+      "side": 1,
+      "message": "Done. Originally I had omitted them because it seems excessive to have JS Doc for a one-line function. But maybe it\u0027s still better to include it for all public-facing functions.",
+      "parentUuid": "3d60b3e5_ff8d7ae2",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa5e0407_73c8c09c",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 1
@@ -166,6 +238,30 @@
       "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6879cf54_bd0cebae",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T20:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa5e0407_73c8c09c",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "bcf2d872_9bfdf48f",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T20:07:26Z",
+      "side": 1,
+      "message": "Will do in a follow-up.",
+      "parentUuid": "0478dd38_ba6dd642",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abc0bf85_c6f023b6",
         "filename": "appengine/monorail/static_src/shared/converters.test.js",
         "patchSetId": 1
@@ -231,6 +345,24 @@
       "writtenOn": "2019-12-04T00:14:30Z",
       "side": 1,
       "message": "Can we also add a case to have this throw on an invalid ID?",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7784ce03_2f6083a4",
+        "filename": "appengine/monorail/static_src/shared/converters.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T20:07:26Z",
+      "side": 1,
+      "message": "The function itself has only 3 branches, which are covered by the 3 tests. It doesn\u0027t have separate cases for invalid email and invalid ID. I\u0027ve renamed the test.",
+      "parentUuid": "abc0bf85_c6f023b6",
       "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -257,6 +389,30 @@
       "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3830c5e7_4715c012",
+        "filename": "appengine/monorail/static_src/shared/converters.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-04T20:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27fd4721_557523d2",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
