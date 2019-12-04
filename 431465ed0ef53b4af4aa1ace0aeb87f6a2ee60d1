@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c0f749c1_8ea15279",
+        "filename": "appengine/monorail/doc/userguide/site-admins.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-04T18:33:06Z",
+      "side": 1,
+      "message": "I didn\u0027t link to it because this is visible to external users and the link would not work for them, they would just create a lot of \"request for access\" emails that would not be approved.  Team members should know how to access it.",
+      "parentUuid": "2cb7fa2c_65676c7f",
+      "range": {
+        "startLine": 72,
+        "startChar": 42,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "431465ed0ef53b4af4aa1ace0aeb87f6a2ee60d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0c0563b_00d25082",
         "filename": "appengine/monorail/doc/userguide/site-admins.md",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "431465ed0ef53b4af4aa1ace0aeb87f6a2ee60d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6a2e563_51d8f860",
+        "filename": "appengine/monorail/doc/userguide/site-admins.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-04T18:33:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c0563b_00d25082",
+      "range": {
+        "startLine": 80,
+        "startChar": 43,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "431465ed0ef53b4af4aa1ace0aeb87f6a2ee60d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
