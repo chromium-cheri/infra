@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "557373d9_b593a359",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-04T18:51:10Z",
+      "side": 1,
+      "message": "nit: _extractFieldValuesFromIssue?\n\nI don\u0027t love that it makes the name longer, but it does make it more obvious (to me at least) that I\u0027m getting a list of values back rather than a FieldDef",
+      "range": {
+        "startLine": 590,
+        "startChar": 9,
+        "endLine": 590,
+        "endChar": 31
+      },
+      "revId": "f7e5385a8c788b83274f5097b9f9e80598104264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcd34519_2b1b722c",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-04T18:51:10Z",
+      "side": 1,
+      "message": "values",
+      "range": {
+        "startLine": 241,
+        "startChar": 51,
+        "endLine": 241,
+        "endChar": 56
+      },
+      "revId": "f7e5385a8c788b83274f5097b9f9e80598104264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21bba7e8_f8a72d89",
+        "filename": "appengine/monorail/static_src/reducers/project.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-04T18:51:10Z",
+      "side": 1,
+      "message": "very minor nit - consider putting the values after the defs",
+      "range": {
+        "startLine": 445,
+        "startChar": 7,
+        "endLine": 463,
+        "endChar": 10
+      },
+      "revId": "f7e5385a8c788b83274f5097b9f9e80598104264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa726c75_a5b8bedc",
+        "filename": "appengine/monorail/static_src/reducers/project.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-04T18:51:10Z",
+      "side": 1,
+      "message": "Nice case to include!",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 24
+      },
+      "revId": "f7e5385a8c788b83274f5097b9f9e80598104264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
