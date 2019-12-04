@@ -19,6 +19,156 @@
     },
     {
       "key": {
+        "uuid": "854f8d96_e7916d90",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "e115f5bd_21f7d8b5",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20cf16c_a7f684fa",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Nit: Is this _setContext() call necessary? IIUC, page.js should run the handler for \u0027/u/:user/*\u0027 in addition to the handler for \u0027/u/:user/hotlists/:hotlist/*\u0027, which would mean that _setContext would get called by the prior handler.",
+      "range": {
+        "startLine": 231,
+        "startChar": 41,
+        "endLine": 231,
+        "endChar": 57
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8829b9fa_2d95343d",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Retroactive nit: (but it came up when trying to read this CL) Could be add a JS Doc for this function? _setContext() feels a bit vague, and it took me a bit to figure out what was happening here.",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 32
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8b02a7_bf7fafee",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Nit: Does this function need to be async? I think everything it does is synchronous.",
+      "range": {
+        "startLine": 336,
+        "startChar": 2,
+        "endLine": 336,
+        "endChar": 8
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb30120f_0307962c",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Thanks for creating a new file for this - that will help keep our Ducks organized!",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d60b3e5_ff8d7ae2",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Nit: I\u0027ve tried to see if we could JS Doc selectors - I couldn\u0027t find any clear existing patterns for them, but one way I\u0027ve found that seems like it might be reasonable is to JS doc the functions that are created by createSelector(). ie: something like: \n\n/**\n * Selector to retrieve the current hotlist. \n * @param {Object} state The current Redux state. \n * @return {Hotlist} The currently viewed Hotlist.\n */",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5e0407_73c8c09c",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Nit: I know there\u0027s existing old code that uses patterns like setIssueRef, but I recently saw that Redux\u0027s style guide explicitly recommends avoiding setters: https://redux.js.org/style-guide/style-guide#model-actions-as-events-not-setters \n\nIn the spirit of modeling events rather than setters, WDYT about naming this something like \"selectHotlist\" or \"showHotlist\"?",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8fe5e6eb_06a5407b",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 1
@@ -47,6 +197,63 @@
       "writtenOn": "2019-12-03T23:38:24Z",
       "side": 1,
       "message": "There isn\u0027t a good way to annotate the types of curried functions. There are workarounds that work only for VS Code [1], but they don\u0027t work with our eslint checks. So `any` is the best we can do for now.\n\n[1] https://github.com/jsdoc/jsdoc/issues/1286",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0478dd38_ba6dd642",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "FYI, it probably makes sense to save for a follow-up CL, but there are fetchHotlist action creators in our other ducks that should probably eventually migrate here as well: \n\n- ListHotlistsByIssue: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/reducers/issue.js?q\u003dHotlists+file:%5Einfra/appengine/monorail/static_src/reducers/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d802 \n- ListHotlistsByUser: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/reducers/user.js?type\u003dcs\u0026q\u003dHotlists+file:%5Einfra/appengine/monorail/static_src/reducers/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d229",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc0bf85_c6f023b6",
+        "filename": "appengine/monorail/static_src/shared/converters.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Can we also add a case to have this throw on an invalid ID?",
+      "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27fd4721_557523d2",
+        "filename": "appengine/monorail/static_src/shared/converters.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-04T00:14:30Z",
+      "side": 1,
+      "message": "Could we make sure this assert.throws() a UserInputError so that this test won\u0027t pass on unrelated errors?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 61
+      },
       "revId": "57091605ef8cea2802baf19160ced16456d9e17a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
