@@ -31,10 +31,11 @@ handled by the Systems team, please follow their
 
 For fastest response, please use the provided templates:
 
-*   [Machine restart requests]
-*   [Mobile device restart requests]
-*   [ChromeOS Waterfall Pin Bumps / Restarts (Internal)](http://goto.google.com/cros-restart)
 *   [General requests]
+*   [Machine restart requests] or [Mobile device restart requests] when:
+    * Your bot is down and it's not pingable or ssh-able
+    * You need a bot to be rebooted
+*   [ChromeOS Waterfall Pin Bumps / Restarts (Internal)](http://goto.google.com/cros-restart)
 
 Also make sure to include the machine name (e.g. build11-m1)
 as well as the waterfall name (Builder: Win).
