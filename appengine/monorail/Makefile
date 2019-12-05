@@ -46,8 +46,12 @@ prpc_proto:
 	PATH=../../luci/appengine/components/tools:$(PATH) \
 	../../cipd/protoc \
 	--python_out=. --prpc-python_out=. api/api_proto/*.proto
+	../../cipd/protoc \
+	--python_out=. --prpc-python_out=. api/api_proto2/*.proto
 	cd ../../go/src/infra/monorailv2 && \
 	cproto -proto-path ../../../../appengine/monorail/ ../../../../appengine/monorail/api/api_proto/
+	cd ../../go/src/infra/monorailv2 && \
+	cproto -proto-path ../../../../appengine/monorail/ ../../../../appengine/monorail/api/api_proto2/
 
 
 test:

@@ -37,6 +37,7 @@ from components import prpc
 
 def RegisterApiHandlers(registry, services):
   server = prpc.Server()
+  server.add_service(features_servicer.FeaturesServicer_v2(services))
   server.add_service(features_servicer.FeaturesServicer(services))
   server.add_service(issues_servicer.IssuesServicer(services))
   server.add_service(projects_servicer.ProjectsServicer(services))

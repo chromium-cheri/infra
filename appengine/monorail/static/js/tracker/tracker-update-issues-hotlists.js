@@ -134,8 +134,9 @@
         display_name: window.CS_env.loggedInUserEmail,
       }
     };
+    console.log('poop');
     const userHotlistsResponse = await window.prpcClient.call(
-        'monorail.Features', 'ListHotlistsByUser', userHotlistsMessage);
+        'monorail_v2.Features', 'ListHotlistsByUser', userHotlistsMessage);
 
     // Here we have the list of all hotlists owned by the user. We filter out
     // the hotlists that already contain issueRef in the next paragraph of code.

@@ -20,6 +20,8 @@ import logging
 from six import string_types
 
 import settings
+from api.api_proto2 import common_pb2 as common_pb2_v2
+from api.api_proto2 import features_objects_pb2 as features_objects_pb2_v2
 from api.api_proto import common_pb2
 from api.api_proto import features_objects_pb2
 from api.api_proto import issue_objects_pb2
@@ -117,6 +119,18 @@ def ConvertUserRef(explicit_user_id, derived_user_id, users_by_id):
     return None;
 
   return common_pb2.UserRef(
+      user_id=user_id,
+      is_derived=is_derived,
+      display_name=users_by_id[user_id].display_name)
+
+def ConvertUserRef_v2(explicit_user_id, derived_user_id, users_by_id):
+  """Use the given user IDs to create a UserRef."""
+  user_id = explicit_user_id or derived_user_id
+  is_derived = not explicit_user_id
+  if not user_id:
+    return None;
+
+  return common_pb2_v2.UserRef(
       user_id=user_id,
       is_derived=is_derived,
       display_name=users_by_id[user_id].display_name)
@@ -512,6 +526,15 @@ def ConvertCommentList(
 
 
 def IngestUserRef(cnxn, user_ref, user_service, autocreate=False):
+  """Return ID of specified user or raise NoSuchUserException."""
+  try:
+    return IngestUserRefs(
+        cnxn, [user_ref], user_service, autocreate=autocreate)[0]
+  except IndexError:
+    # user_ref.display_name was not a valid email.
+    raise exceptions.NoSuchUserException
+
+def IngestUserRef_v2(cnxn, user_ref, user_service, autocreate=False):
   """Return ID of specified user or raise NoSuchUserException."""
   try:
     return IngestUserRefs(
@@ -1058,6 +1081,22 @@ def ConvertHotlist(hotlist, users_by_id):
   follower_refs = ConvertUserRefs(
       hotlist.follower_ids, [], users_by_id, False)
   result = features_objects_pb2.Hotlist(
+      owner_ref=owner_ref,
+      editor_refs=editor_refs,
+      follower_refs=follower_refs,
+      name=hotlist.name,
+      summary=hotlist.summary,
+      description=hotlist.description)
+  return result
+
+def ConvertHotlist_v2(hotlist, users_by_id):
+  """Convert a protorpc Hotlist into a protoc Hotlist."""
+  owner_ref = ConvertUserRef_v2(
+      hotlist.owner_ids[0], None, users_by_id)
+  editor_refs = ConvertUserRefs(hotlist.editor_ids, [], users_by_id, False)
+  follower_refs = ConvertUserRefs(
+      hotlist.follower_ids, [], users_by_id, False)
+  result = features_objects_pb2_v2.Hotlist(
       owner_ref=owner_ref,
       editor_refs=editor_refs,
       follower_refs=follower_refs,

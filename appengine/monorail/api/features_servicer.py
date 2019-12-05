@@ -12,8 +12,13 @@ import logging
 from api import monorail_servicer
 from api import converters
 from api.api_proto import common_pb2
+from api.api_proto import features_objects_pb2
 from api.api_proto import features_pb2
 from api.api_proto import features_prpc_pb2
+from api.api_proto2 import common_pb2 as common_pb2_v2
+from api.api_proto2 import features_objects_pb2 as features_objects_pb2_v2
+from api.api_proto2 import features_pb2 as features_pb2_v2
+from api.api_proto2 import features_prpc_pb2 as features_prpc_pb2_v2
 from businesslogic import work_env
 from features import component_helpers
 from features import features_bizobj
@@ -24,21 +29,16 @@ from framework import paginate
 from services import features_svc
 from tracker import tracker_bizobj
 
+class FeaturesServicer_v2(monorail_servicer.MonorailServicer):
+  DESCRIPTION = features_prpc_pb2_v2.FeaturesServiceDescription
 
-class FeaturesServicer(monorail_servicer.MonorailServicer):
-  """Handle API requests related to Features objects.
+  def ListHotlistsByUser(self, request, prpc_context, cnxn=None, _auth=None):
+    return self.Run(self.DoListHotlistsByUser, request, prpc_context,
+                    cnxn=cnxn)
 
-  Each API request is implemented with a method as defined in the .proto
-  file that does any request-specific validation, uses work_env to
-  safely operate on business objects, and returns a response proto.
-  """
-
-  DESCRIPTION = features_prpc_pb2.FeaturesServiceDescription
-
-  @monorail_servicer.PRPCMethod
-  def ListHotlistsByUser(self, mc, request):
+  def DoListHotlistsByUser(self, _prpc_context, mc, request):
     """Return the hotlists for the given user."""
-    user_id = converters.IngestUserRef(
+    user_id = converters.IngestUserRef_v2(
         mc.cnxn, request.user, self.services.user)
 
     with work_env.WorkEnv(mc, self.services) as we:
@@ -51,14 +51,66 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
           mc.cnxn, self.services.user, users_involved)
       framework_views.RevealAllEmailsToMembers(mc.auth, None, users_by_id)
 
-    converted_hotlists = [
-        converters.ConvertHotlist(hotlist, users_by_id)
+    _converted_hotlists = [
+        converters.ConvertHotlist_v2(hotlist, users_by_id)
         for hotlist in hotlists]
 
-    result = features_pb2.ListHotlistsByUserResponse(
-        hotlists=converted_hotlists)
+    #result = features_pb2.ListHotlistsByUserResponse(
+    #    hotlists=converted_hotlists)
+
+    result = features_pb2_v2.ListHotlistsByUserResponse(
+        hotlists=[features_objects_pb2_v2.Hotlist(
+            owner_ref=common_pb2_v2.UserRef(display_name='example@example.com'),
+            name="Chicken-hotlist",
+            summary="chicken chicken chicken",
+            description="cows tho.",
+        )])
 
     return result
+
+
+class FeaturesServicer(monorail_servicer.MonorailServicer):
+  """Handle API requests related to Features objects.
+
+  Each API request is implemented with a method as defined in the .proto
+  file that does any request-specific validation, uses work_env to
+  safely operate on business objects, and returns a response proto.
+  """
+
+  DESCRIPTION = features_prpc_pb2.FeaturesServiceDescription
+
+  def __init__(self, services, make_rate_limiter=True, xsrf_timeout=None):
+    super(FeaturesServicer, self).__init__(
+        services, make_rate_limiter, xsrf_timeout)
+    self.V2 = FeaturesServicer_v2(services)
+
+  def ListHotlistsByUser(self, request, prpc_context, cnxn=None, _auth=None):
+    return self.Run(self.DoListHotlistsByUser, request, prpc_context,
+                    cnxn=cnxn)
+
+  def DoListHotlistsByUser(self, prpc_context, mc, request):
+    # Convert request, features_pb2.ListHotlistsByUserRequest
+    # to features_pb2_v2.ListHotlistsByUserRequest
+    v2_request = features_pb2_v2.ListHotlistsByUserRequest(
+        user = common_pb2_v2.UserRef(
+            user_id=request.user.user_id,
+            display_name=request.user.display_name,
+            is_derived=request.user.is_derived))
+
+    # Make necessary adjustments here for any functional differences
+    # between v1 and v2.
+
+    v2_response = self.V2.DoListHotlistsByUser(prpc_context, mc, v2_request)
+
+    # Convert v2 response objects into v1 response objects.
+    response = features_pb2.ListHotlistsByUserResponse(
+        hotlists = [features_objects_pb2.Hotlist(
+            name=hotlist.name,
+            # Other conversions...
+        ) for hotlist in v2_response.hotlists])
+
+    return response
+
 
   @monorail_servicer.PRPCMethod
   def ListHotlistsByIssue(self, mc, request):
