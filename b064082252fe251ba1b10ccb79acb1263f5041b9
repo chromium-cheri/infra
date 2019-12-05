@@ -83,6 +83,29 @@
     },
     {
       "key": {
+        "uuid": "70f7744e_40e93cd8",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-05T22:06:29Z",
+      "side": 1,
+      "message": "Consider renaming? this.hotlist \u003d hotlist.hotlist(state) just looks ugly.",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f4deafe_a2d4d9c2",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 1
