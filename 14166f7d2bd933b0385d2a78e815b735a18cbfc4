@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79b56084_39ffa264",
+        "filename": "infra/services/service_manager/cloudtail_factory.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-05T21:54:31Z",
+      "side": 1,
+      "message": "it is cute that it explicitly set the log level and then devnulled all the logs",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "14166f7d2bd933b0385d2a78e815b735a18cbfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
