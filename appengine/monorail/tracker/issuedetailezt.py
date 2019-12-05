@@ -21,7 +21,7 @@ import time
 from third_party import ezt
 
 import settings
-from api import converters
+from api1 import converters
 from businesslogic import work_env
 from features import features_bizobj
 from features import send_notifications

@@ -743,7 +743,7 @@ export const fetchRelatedIssues = (issue) => async (dispatch) => {
     dispatch(fetchFederatedReferences(issue));
 
     const resp = await prpcClient.call(
-        'monorail.Issues', 'ListReferencedIssues', message);
+        'monorail_v1.Issues', 'ListReferencedIssues', message);
 
     const relatedIssues = {};
 
@@ -778,7 +778,7 @@ export const fetch = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'GetIssue', message,
+        'monorail_v1.Issues', 'GetIssue', message,
     );
     const movedToRef = resp.movedToRef;
     const issue = {...resp.issue};
@@ -804,7 +804,7 @@ export const fetchHotlists = (issue) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Features', 'ListHotlistsByIssue', {issue});
+        'monorail_v1.Features', 'ListHotlistsByIssue', {issue});
 
     const hotlists = (resp.hotlists || []);
     hotlists.sort((hotlistA, hotlistB) => {
@@ -854,7 +854,7 @@ export const fetchIssueList =
       // TODO(zhangtiff): Refactor this action creator when adding issue
       // list pagination.
       const resp = await prpcClient.call(
-          'monorail.Issues', 'ListIssues', {
+          'monorail_v1.Issues', 'ListIssues', {
             query: params.q,
             cannedQuery: can,
             projectNames: [projectName],
@@ -896,7 +896,7 @@ export const fetchIssueList =
       for (let i = 1; i <= totalCalls; i++) {
         promises[i - 1] = (async () => {
           const resp = await prpcClient.call(
-              'monorail.Issues', 'ListIssues', {
+              'monorail_v1.Issues', 'ListIssues', {
                 query: params.q,
                 cannedQuery: can,
                 projectNames: [projectName],
@@ -930,7 +930,7 @@ export const fetchPermissions = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'ListIssuePermissions', message,
+        'monorail_v1.Issues', 'ListIssuePermissions', message,
     );
 
     dispatch({type: FETCH_PERMISSIONS_SUCCESS, permissions: resp.permissions});
@@ -944,7 +944,7 @@ export const fetchComments = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'ListComments', message);
+        'monorail_v1.Issues', 'ListComments', message);
 
     dispatch({type: FETCH_COMMENTS_SUCCESS, comments: resp.comments});
     dispatch(fetchCommentReferences(
@@ -962,7 +962,7 @@ export const fetchIsStarred = (message) => async (dispatch) => {
   dispatch({type: FETCH_IS_STARRED_START});
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'IsIssueStarred', message,
+        'monorail_v1.Issues', 'IsIssueStarred', message,
     );
 
     dispatch({
@@ -980,7 +980,7 @@ export const fetchStarredIssues = () => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'ListStarredIssues', {},
+        'monorail_v1.Issues', 'ListStarredIssues', {},
     );
     const issueIds = (resp.starredIssueRefs || []).map(
         (ref) => issueRefToString(ref));
@@ -998,7 +998,7 @@ export const star = (issueRef, starred) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'StarIssue', message,
+        'monorail_v1.Issues', 'StarIssue', message,
     );
     const ref = issueRefToString(issueRef);
 
@@ -1019,7 +1019,7 @@ export const presubmit = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'PresubmitIssue', message);
+        'monorail_v1.Issues', 'PresubmitIssue', message);
 
     dispatch({type: PRESUBMIT_SUCCESS, presubmitResponse: resp});
   } catch (error) {
@@ -1037,7 +1037,7 @@ export const predictComponent = (projectName, text) => async (dispatch) => {
 
   try {
     const response = await prpcClient.call(
-        'monorail.Features', 'PredictComponent', message);
+        'monorail_v1.Features', 'PredictComponent', message);
     const component = response.componentRef && response.componentRef.path ?
       response.componentRef.path : '';
     dispatch({type: PREDICT_COMPONENT_SUCCESS, component});
@@ -1051,7 +1051,7 @@ export const updateApproval = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'UpdateApproval', message);
+        'monorail_v1.Issues', 'UpdateApproval', message);
 
     dispatch({type: UPDATE_APPROVAL_SUCCESS, approval: resp.approval});
     const baseMessage = {issueRef: message.issueRef};
@@ -1067,7 +1067,7 @@ export const update = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'UpdateIssue', message);
+        'monorail_v1.Issues', 'UpdateIssue', message);
 
     dispatch({type: UPDATE_SUCCESS, issue: resp.issue});
     const fetchCommentsMessage = {issueRef: message.issueRef};
@@ -1084,7 +1084,7 @@ export const convert = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'ConvertIssueApprovalsTemplate', message);
+        'monorail_v1.Issues', 'ConvertIssueApprovalsTemplate', message);
 
     dispatch({type: CONVERT_SUCCESS, issue: resp.issue});
     const fetchCommentsMessage = {issueRef: message.issueRef};
