@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "f9da77c6_b71ae5f6",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-05T22:47:16Z",
+      "side": 1,
+      "message": "Joanna offered to fix it. Will add to this page in a later CL.",
+      "parentUuid": "26b378cf_e18b3158",
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8366244_ab7f0b9a",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
         "patchSetId": 1
@@ -83,6 +101,30 @@
     },
     {
       "key": {
+        "uuid": "a39d14bf_c6a298b2",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-05T22:47:16Z",
+      "side": 1,
+      "message": "Style guide says to omit optional tags.",
+      "parentUuid": "e8366244_ab7f0b9a",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70f7744e_40e93cd8",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
         "patchSetId": 1
@@ -103,6 +145,30 @@
       "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d73b1c_f0423616",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-05T22:47:16Z",
+      "side": 1,
+      "message": "Done. I\u0027ve used `viewedHotlist`. We\u0027ll use `viewedUser` for the user you\u0027re looking at and `currentUser` for the user who you are.",
+      "parentUuid": "70f7744e_40e93cd8",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
