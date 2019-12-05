@@ -104,6 +104,29 @@
       "revId": "9dea252197f2d43a1807235ff39b5b3681aa0ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c44efb55_1d1ed770",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-05T00:43:53Z",
+      "side": 1,
+      "message": "Nit: This should probably match the action creator name. ie: SELECT_HOTLIST",
+      "range": {
+        "startLine": 110,
+        "startChar": 20,
+        "endLine": 110,
+        "endChar": 35
+      },
+      "revId": "9dea252197f2d43a1807235ff39b5b3681aa0ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
