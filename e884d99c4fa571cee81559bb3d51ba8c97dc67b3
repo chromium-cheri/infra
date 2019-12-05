@@ -52,6 +52,24 @@
       "revId": "e884d99c4fa571cee81559bb3d51ba8c97dc67b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942a77ba_092f2fcb",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-05T23:30:58Z",
+      "side": 1,
+      "message": "Discussed offline, it shouldn\u0027t make a difference in datastore.",
+      "parentUuid": "bfdf0317_16f3c5cf",
+      "revId": "e884d99c4fa571cee81559bb3d51ba8c97dc67b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
