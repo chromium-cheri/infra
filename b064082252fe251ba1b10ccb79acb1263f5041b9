@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed6a84dc_4589f058",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-05T21:26:33Z",
+      "side": 1,
+      "message": "I\u0027d actually never heard of the \u003cdl\u003e tag before. Neat.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78ac0462_506f8497",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
         "patchSetId": 1
@@ -16,6 +39,64 @@
       "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b378cf_e18b3158",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-05T21:26:33Z",
+      "side": 1,
+      "message": "I noticed that default_col_spec is specified in the response proto object for Hotlist, but the only reference to default_col_spec in features_servicer.py is in the UpdateHotlistSettings() endpoint: \n\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/api/features_servicer.py?q\u003ddefault_col_spec+file:%5Einfra/appengine/monorail/api/+package:%5Echromium$\u0026dr\u003dC\u0026l\u003d336\n\nSo looks like it\u0027s probably not in the API yet, but seems like a simple fix.",
+      "parentUuid": "78ac0462_506f8497",
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8366244_ab7f0b9a",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-05T21:26:33Z",
+      "side": 1,
+      "message": "Missing closing \u003c/p\u003e?",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4deafe_a2d4d9c2",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-05T21:26:33Z",
+      "side": 1,
+      "message": "Thanks for adding missing JS docs!",
+      "revId": "b064082252fe251ba1b10ccb79acb1263f5041b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
