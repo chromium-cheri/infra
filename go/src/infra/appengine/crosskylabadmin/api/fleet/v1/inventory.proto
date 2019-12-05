@@ -683,6 +683,12 @@ message UpdateDutLabelsResponse {
 message BatchUpdateDutsRequest {
   repeated string hostnames = 1;
   string pool = 2;
+
+  message RPM {
+    string powerunit_hostname = 1;
+    string powerunit_outlet = 2;
+  }
+  RPM rpm = 3;
 }
 
 message BatchUpdateDutsResponse {

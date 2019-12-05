@@ -267,8 +267,8 @@ func validateBatchUpdateDutsRequest(req *fleet.BatchUpdateDutsRequest) error {
 		return errors.New("must specify at least one hostname")
 	}
 
-	if req.GetPool() == "" {
-		return errors.New("must specify a non-empty pool")
+	if req.GetPool() == "" && req.GetRpm() == nil {
+		return errors.New("must specify a non-empty pool or a non-empty RPM info")
 	}
 
 	return nil
@@ -287,7 +287,6 @@ func (is *ServerImpl) BatchUpdateDuts(ctx context.Context, req *fleet.BatchUpdat
 	for _, h := range req.GetHostnames() {
 		hostnames[h] = true
 	}
-	pool := req.GetPool()
 
 	store, err := is.newStore(ctx)
 	if err != nil {
@@ -297,12 +296,27 @@ func (is *ServerImpl) BatchUpdateDuts(ctx context.Context, req *fleet.BatchUpdat
 		return nil, errors.Annotate(err, "BatchUpdateDuts").Err()
 	}
 
+	duts := make([]*inventory.DeviceUnderTest, 0, len(hostnames))
 	for _, d := range store.Lab.GetDuts() {
 		if hostnames[d.GetCommon().GetHostname()] {
-			logging.Debugf(ctx, "assign pool to host: %s", d.GetCommon().GetHostname())
-			assignPool(d, pool)
+			duts = append(duts, d)
 		}
 	}
+
+	pool := req.GetPool()
+	if pool == "" {
+		logging.Infof(ctx, "skip pool update as no pool is passed in")
+	} else {
+		assignPool(duts, pool)
+	}
+
+	rpm := req.GetRpm()
+	if rpm == nil {
+		logging.Infof(ctx, "skip rpm update as no rpm is passed in")
+	} else {
+		assignRPM(duts, rpm)
+	}
+
 	url, err := store.Commit(ctx, "Batch update DUT labels")
 	if gitstore.IsEmptyErr(err) {
 		logging.Infof(ctx, "no updates, so nothing to commit")
@@ -318,16 +332,42 @@ func (is *ServerImpl) BatchUpdateDuts(ctx context.Context, req *fleet.BatchUpdat
 	}, nil
 }
 
-// Assign pool to a given device.
-func assignPool(d *inventory.DeviceUnderTest, pool string) {
-	cp, ok := inventory.SchedulableLabels_DUTPool_value[pool]
-	if ok {
-		d.GetCommon().GetLabels().CriticalPools = []inventory.SchedulableLabels_DUTPool{inventory.SchedulableLabels_DUTPool(cp)}
-		d.GetCommon().GetLabels().SelfServePools = nil
-	} else {
-		d.GetCommon().GetLabels().CriticalPools = nil
-		d.GetCommon().GetLabels().SelfServePools = []string{pool}
+// Assign pool to a batch of devices.
+func assignPool(duts []*inventory.DeviceUnderTest, pool string) {
+	for _, d := range duts {
+		cp, ok := inventory.SchedulableLabels_DUTPool_value[pool]
+		if ok {
+			d.GetCommon().GetLabels().CriticalPools = []inventory.SchedulableLabels_DUTPool{inventory.SchedulableLabels_DUTPool(cp)}
+			d.GetCommon().GetLabels().SelfServePools = nil
+		} else {
+			d.GetCommon().GetLabels().CriticalPools = nil
+			d.GetCommon().GetLabels().SelfServePools = []string{pool}
+		}
 	}
+}
+
+// Assign rpm info to a batch of devices.
+func assignRPM(duts []*inventory.DeviceUnderTest, rpm *fleet.BatchUpdateDutsRequest_RPM) {
+	for _, d := range duts {
+		attrs := d.GetCommon().GetAttributes()
+		attrs = setOrAppend(attrs, "powerunit_hostname", rpm.GetPowerunitHostname())
+		attrs = setOrAppend(attrs, "powerunit_outlet", rpm.GetPowerunitOutlet())
+		d.GetCommon().Attributes = attrs
+	}
+}
+
+func setOrAppend(attrs []*inventory.KeyValue, key string, value string) []*inventory.KeyValue {
+	for _, att := range attrs {
+		if att.GetKey() == key {
+			att.Value = &value
+			return attrs
+		}
+	}
+	attrs = append(attrs, &inventory.KeyValue{
+		Key:   &key,
+		Value: &value,
+	})
+	return attrs
 }
 
 // PushInventoryToQueen implements the method from fleet.InventoryServer interface.
