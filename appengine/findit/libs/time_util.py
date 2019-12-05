@@ -177,6 +177,11 @@ def GetDateDaysBeforeNow(days):
   """
   return GetUTCNow() - timedelta(days=days)
 
+def GetDateHoursBeforeNow(hours):
+  """
+  """
+  return GetUTCNow() - timedelta(hours=hours)
+
 
 class TimeZoneInfo(object):
   """Gets time zone info from string like: +0800.

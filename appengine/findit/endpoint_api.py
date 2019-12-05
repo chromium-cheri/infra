@@ -37,6 +37,7 @@ from libs.cache_decorator import Cached
 from model import analysis_approach_type
 from model.base_build_model import BaseBuildModel
 from model.flake.analysis.flake_analysis_request import FlakeAnalysisRequest
+from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.suspected_cl_confidence import SuspectedCLConfidence
 from model.test_inventory import LuciTest
 from model.wf_analysis import WfAnalysis
@@ -180,6 +181,27 @@ class _DisabledTestsRequest(messages.Message):
   exclude_tags = messages.StringField(2, repeated=True)
   request_type = messages.EnumField(
       _DisabledTestRequestType, 3, default=_DisabledTestRequestType.NAME_ONLY)
+
+
+class _StepAndTestName(messages.Message):
+  step_ui_name = messages.StringField(1)
+  test_name = messages.StringField(2)
+
+
+class _CQFlakesRequest(messages.Message):
+  project = messages.StringField(1)
+  bucket = messages.StringField(2)
+  builder = messages.StringField(3)
+  tests = messages.MessageField(_StepAndTestName, 4, repeated=True)
+
+
+class _CQFlake(messages.Message):
+  test = messages.MessageField(_StepAndTestName, 1)
+  affected_gerrit_changes = messages.IntegerField(2, repeated=True)
+
+
+class _CQFlakeResponse(messages.Message):
+  flakes = messages.MessageField(_CQFlake, 1, repeated=True)
 
 
 @Cached(
@@ -962,3 +984,38 @@ class FindItApi(remote.Service):
                                          request.exclude_tags)
     return _DisabledTestsResponse(
         test_data=self._CreateDisabledTestData(tests, request.request_type))
+
+
+  # TODO: think about a better name.
+  def _GetFlakeInfo(project, bucket, builder, step_ui_name, test_name):
+    """
+
+    TODO: explain the algorithm.
+    """
+
+
+
+
+
+  @gae_ts_mon.instrument_endpoint()
+  @endpoints.method(
+      _CQFlakesRequest,
+      _CQFlakeResponse,
+      path='get_cq_flakes',
+      name='get_cq_flakes')
+  def GetCQFlakes(self, request):
+    """TODO
+
+    """
+    if not request.project or not request.bucket or not request.builder:
+      raise endpoints.BadRequestException(
+          'invalid request, missing project, bucket or builder properties')
+
+    if not request.tests:
+      return _CQFlakeResponse(flakes=[])
+
+    return _CQFlakeResponse(flakes=[
+        _CQFlake(
+            test=_StepAndTestName(step_ui_name='a', test_name='b'),
+            affected_gerrit_changes=[123])
+    ])
