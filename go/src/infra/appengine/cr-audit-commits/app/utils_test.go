@@ -57,4 +57,25 @@ func TestUtils(t *testing.T) {
 			So(tc, ShouldEqual, unescapeToken(escapeToken(tc)))
 		}
 	})
+	Convey("Ensure bug ID prefixed with Bug works as intended", t, func() {
+		commitMsg := "Test\n\nBug: chromium:123456"
+		bugId, _ := bugIDFromCommitMessage(commitMsg)
+		So(bugId, ShouldEqual, "123456")
+	})
+	Convey("Ensure bug ID prefixed with Fixed works as intended", t, func() {
+		commitMsg := "Test\n\nFixed: 123456"
+		bugId, _ := bugIDFromCommitMessage(commitMsg)
+		So(bugId, ShouldEqual, "123456")
+	})
+	Convey("Ensure bug ID prefixed with Closed works as intended", t, func() {
+		commitMsg := "Test\n\nClosed: 123456"
+		bugId, _ := bugIDFromCommitMessage(commitMsg)
+		So(bugId, ShouldEqual, "123456")
+	})
+	Convey("Ensure bug ID prefixed with anything else fails", t, func() {
+		commitMsg := "Test\n\nAnything: 123456"
+		bugId, err := bugIDFromCommitMessage(commitMsg)
+		So(bugId, ShouldEqual, "")
+		So(err.Error(), ShouldEqual, "commit message does not contain any bug id")
+	})
 }
