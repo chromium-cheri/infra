@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9608c7b6_17609e17",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-05T18:15:53Z",
+      "side": 1,
+      "message": "Done. I was torn on whether to use a longer or shorter name, so the feedback is helpful!",
+      "parentUuid": "557373d9_b593a359",
+      "range": {
+        "startLine": 590,
+        "startChar": 9,
+        "endLine": 590,
+        "endChar": 31
+      },
+      "revId": "f7e5385a8c788b83274f5097b9f9e80598104264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcd34519_2b1b722c",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "f7e5385a8c788b83274f5097b9f9e80598104264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac72487a_0aa6dd25",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-05T18:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd34519_2b1b722c",
+      "range": {
+        "startLine": 241,
+        "startChar": 51,
+        "endLine": 241,
+        "endChar": 56
+      },
+      "revId": "f7e5385a8c788b83274f5097b9f9e80598104264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
