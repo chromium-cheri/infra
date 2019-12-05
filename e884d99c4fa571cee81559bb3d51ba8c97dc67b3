@@ -34,6 +34,24 @@
       "revId": "e884d99c4fa571cee81559bb3d51ba8c97dc67b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfdf0317_16f3c5cf",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-05T21:51:03Z",
+      "side": 1,
+      "message": "this is an index. It is always sorted. The default is asc.\nmy suggestion is based on https://cloud.google.com/spanner/docs/schema-design#ordering_timestamp-based_keys\ni assume the reasons of that guideline are same in datastore (it is/will be implemented on top of spanner)\n\nbut the assumption might be wrong too, so I am going to unblock this CL",
+      "parentUuid": "0050c7d6_0038dcd5",
+      "revId": "e884d99c4fa571cee81559bb3d51ba8c97dc67b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
