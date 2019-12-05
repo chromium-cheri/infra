@@ -8,9 +8,9 @@
 
 syntax = "proto3";
 
-import "api/api_proto/common.proto";
+import "api/api_proto/v1/common.proto";
 
-package monorail;
+package monorail.v1;
 
 // TODO(jojwang): monorail:1701, fill User with all info necessary for
 // creating a user profile page.

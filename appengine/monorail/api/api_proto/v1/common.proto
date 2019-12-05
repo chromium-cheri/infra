@@ -12,7 +12,7 @@
 
 syntax = "proto3";
 
-package monorail;
+package monorail.v1;
 
 
 // Next available tag: 3

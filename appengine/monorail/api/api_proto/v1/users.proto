@@ -5,10 +5,10 @@
 
 syntax = "proto3";
 
-package monorail;
+package monorail.v1;
 
-import "api/api_proto/user_objects.proto";
-import "api/api_proto/common.proto";
+import "api/api_proto/v1/user_objects.proto";
+import "api/api_proto/v1/common.proto";
 
 service Users {
   rpc GetUser (GetUserRequest) returns (User) {}

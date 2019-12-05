@@ -5,12 +5,12 @@
 
 syntax = "proto3";
 
-package monorail;
+package monorail.v1;
 
 import "google/protobuf/empty.proto";
-import "api/api_proto/common.proto";
-import "api/api_proto/issue_objects.proto";
-import "api/api_proto/project_objects.proto";
+import "api/api_proto/v1/common.proto";
+import "api/api_proto/v1/issue_objects.proto";
+import "api/api_proto/v1/project_objects.proto";
 
 
 service Issues {

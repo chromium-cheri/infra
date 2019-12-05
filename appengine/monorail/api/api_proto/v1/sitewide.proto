@@ -5,7 +5,7 @@
 
 syntax = "proto3";
 
-package monorail;
+package monorail.v1;
 
 service Sitewide {
   rpc RefreshToken (RefreshTokenRequest) returns (RefreshTokenResponse) {}
