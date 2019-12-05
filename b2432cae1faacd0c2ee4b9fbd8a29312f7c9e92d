@@ -16,6 +16,24 @@
       "revId": "b2432cae1faacd0c2ee4b9fbd8a29312f7c9e92d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c5bb695_92eb3971",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-05T19:20:10Z",
+      "side": 1,
+      "message": "scratch that. I think we should do...\n\nmessage BatchUpdateDutsRequest {\n  repeated string hostnames \u003d 1;\n  string pool \u003d 2;\n\n  message DutProperties {\n    string pool \u003d 1;\n    string powerunit_hostname \u003d 2;\n    string powerunit_outlet \u003d 3;\n  }\n\n  message DutPropertiesOverride {\n    string hostname \u003d 1;\n    DutProperties props \u003d 2;\n  }\n\n   DutProperties default \u003d 3;\n   repeated DutPropertiesOverride overrides \u003d 4;\n};",
+      "parentUuid": "c119d416_4240e004",
+      "revId": "b2432cae1faacd0c2ee4b9fbd8a29312f7c9e92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
