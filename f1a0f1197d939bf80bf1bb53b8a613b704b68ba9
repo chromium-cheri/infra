@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59e1144b_6977ce30",
+        "filename": "infra/services/service_manager/test/cloudtail_factory_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-05T21:30:14Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nDone.",
+      "parentUuid": "2c5974a3_e040c873",
+      "revId": "f1a0f1197d939bf80bf1bb53b8a613b704b68ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f80e440d_ff754797",
+        "filename": "infra/services/service_manager/test/cloudtail_factory_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-05T21:30:14Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nDone.",
+      "parentUuid": "01396a18_2e2c272a",
+      "revId": "f1a0f1197d939bf80bf1bb53b8a613b704b68ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
