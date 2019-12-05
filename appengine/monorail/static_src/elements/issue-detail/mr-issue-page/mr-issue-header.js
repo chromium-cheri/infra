@@ -267,7 +267,7 @@ export class MrIssueHeader extends connectStore(LitElement) {
   }
 
   _markIssue() {
-    prpcClient.call('monorail.Issues', 'FlagIssues', {
+    prpcClient.call('monorail_v1.Issues', 'FlagIssues', {
       issueRefs: [{
         projectName: this.issue.projectName,
         localId: this.issue.localId,
@@ -287,7 +287,7 @@ export class MrIssueHeader extends connectStore(LitElement) {
   _deleteIssue() {
     const ok = confirm(DELETE_ISSUE_CONFIRMATION_NOTICE);
     if (ok) {
-      prpcClient.call('monorail.Issues', 'DeleteIssue', {
+      prpcClient.call('monorail_v1.Issues', 'DeleteIssue', {
         issueRef: {
           projectName: this.issue.projectName,
           localId: this.issue.localId,

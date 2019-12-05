@@ -386,7 +386,7 @@ export class MrIssuePage extends connectStore(LitElement) {
   }
 
   _undeleteIssue() {
-    prpcClient.call('monorail.Issues', 'DeleteIssue', {
+    prpcClient.call('monorail_v1.Issues', 'DeleteIssue', {
       issueRef: this.issueRef,
       delete: false,
     }).then(() => {

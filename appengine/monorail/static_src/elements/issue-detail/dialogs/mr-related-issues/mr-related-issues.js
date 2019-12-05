@@ -272,7 +272,7 @@ export class MrRelatedIssues extends connectStore(LitElement) {
     const target = targetArg.cells[0].issue;
 
     const reorderRequest = prpcClient.call(
-        'monorail.Issues', 'RerankBlockedOnIssues', {
+        'monorail_v1.Issues', 'RerankBlockedOnIssues', {
           issueRef: this.issueRef,
           movedRef: {
             projectName: src.projectName,
