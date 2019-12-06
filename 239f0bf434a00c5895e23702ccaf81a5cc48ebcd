@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6288e3cf_279e4324",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-06T00:08:23Z",
+      "side": 1,
+      "message": "Could we come up with a different name for this function? It\u0027s a bit confusing because \"Prop\" could refer to either an Object property or a Lit-Element property in this case, which I think makes this name a bit hard to understand.",
+      "range": {
+        "startLine": 86,
+        "startChar": 31,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "239f0bf434a00c5895e23702ccaf81a5cc48ebcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebfc70db_47644c68",
+        "filename": "appengine/monorail/static_src/shared/helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-06T00:08:23Z",
+      "side": 1,
+      "message": "Could we add a test for this function?",
+      "revId": "239f0bf434a00c5895e23702ccaf81a5cc48ebcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
