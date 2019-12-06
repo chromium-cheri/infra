@@ -121,6 +121,24 @@
     },
     {
       "key": {
+        "uuid": "1e3f8c45_aae8f58f",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:27:56Z",
+      "side": 1,
+      "message": "sorry. I meant:\n\n\"skylab add-dut -m uses the format \\\"key1,key2,key\\\"\"",
+      "parentUuid": "7f2f3899_3f5eaf09",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27fecc37_ac79eec1",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
         "patchSetId": 5
