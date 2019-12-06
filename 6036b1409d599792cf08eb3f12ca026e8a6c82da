@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e3f7488_14bf4374",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "Can we change the first part of the message to something like this?\n\n```\n\"hostnames\" field in BatchUpdateRequest is deprecated\n```\n\nProviding hostnames is still fine, but the format of the request has changed.",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ee5427_898b4e66",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "Can we change the first part of the message to something like\n\n```\n\"pool\" field in BatchUpdateRequest is deprecated...\n```",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "527927af_53100836",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "Also, should we check whether the hostnames are unique?\n\nMaybe it\u0027s overkill.",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c6b6254_d3c0aae0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "can we skip if d.GetCommon().GetHostname() is empty. We might have weird stuff in the inventory.",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b622cd3b_11146f4a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "I think d.GetCommon().GetHostname() and dp.GetHostname() always refer to the same thing. Can we use a temporary variable hostname instead?",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966e80c1_849a1b77",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "Is it still an error if you don\u0027t specify a pool on the command line?\n\nIs it possible to provide pools only in the input file and not on the command line?",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f2f3899_3f5eaf09",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "skylab add-dut -m doesn\u0027t uses the format \"key1,key2,key3\"",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27fecc37_ac79eec1",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "I don\u0027t want to bikeshed the format too much, but why not use either\n\na) CSV with positional fields\nb) key1\u003dvalue1 key2\u003dvalue2 key3\u003dvalue3\nc) key1\u003dvalue1,key2\u003dvalue2,key3\u003dvalue3\n\nI think using `:` and `;` for this is uncommon.",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3088da_6166a8ad",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "I think it makes more sense to call this function \u0027parseField\u0027",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69cd1afc_7be88414",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T07:25:53Z",
+      "side": 1,
+      "message": "should we reject repeated fields?",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
