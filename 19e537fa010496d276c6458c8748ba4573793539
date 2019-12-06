@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e85a44cf_bdbd7992",
+        "filename": "appengine/monorail/static_src/shared/helpers.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-06T20:10:35Z",
+      "side": 0,
+      "message": "I\u0027ve almost accidentally commited .only() calls as well before - I wonder if there\u0027s a Karma flag or a presubmit check we could add to prevent this.",
+      "revId": "19e537fa010496d276c6458c8748ba4573793539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
