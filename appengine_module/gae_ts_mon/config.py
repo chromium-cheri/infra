@@ -67,9 +67,7 @@ def initialize(app=None, is_enabled_fn=None, cron_module='default',
     is_enabled_fn (function or None): a function returning bool if ts_mon should
       send the actual metrics. None (default) is equivalent to lambda: True.
       This allows apps to turn monitoring on or off dynamically, per app.
-    cron_module (str): the name of the module handling the
-      /internal/cron/ts_mon/send endpoint. This allows moving the cron job
-      to any module the user wants.
+    cron_module (str): (DEPRECATED)
     is_local_unittest (bool or None): whether we are running in a unittest.
   """
   if is_local_unittest is None:  # pragma: no cover
@@ -84,7 +82,7 @@ def initialize(app=None, is_enabled_fn=None, cron_module='default',
 
   if app is not None:
     instrument_wsgi_application(app)
-    if is_local_unittest or modules.get_current_module_name() == cron_module:
+    if is_local_unittest:
       instrument_wsgi_application(handlers.app)
 
   # Use the application ID as the service name and the module name as the job
