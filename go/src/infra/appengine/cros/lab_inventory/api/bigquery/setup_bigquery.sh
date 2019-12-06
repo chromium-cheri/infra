@@ -78,3 +78,16 @@ if ! (bqschemaupdater -force \
   echo "and run this script again."
   exit 1
 fi
+
+if ! (bqschemaupdater -force \
+    -message apibq.HWIDInventory  \
+    -table ${APPID}.inventory.hwid_server); then
+  echo ""
+  echo ""
+  echo "Oh no! You may need to restart from scratch. You can do so with:"
+  echo ""
+  echo "  bq rm ${APPID}:inventory.hwid_server"
+  echo ""
+  echo "and run this script again."
+  exit 1
+fi
