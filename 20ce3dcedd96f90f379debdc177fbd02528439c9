@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e9cf14f_8a5f8a3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-06T00:15:26Z",
+      "side": 1,
+      "message": "Include some context here, I don\u0027t know why this change is needed.",
+      "revId": "20ce3dcedd96f90f379debdc177fbd02528439c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3bb46f1_56892e5c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-06T00:15:26Z",
+      "side": 1,
+      "message": "Capitalize and punctuate sentences.",
+      "revId": "20ce3dcedd96f90f379debdc177fbd02528439c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05244961_72b8b005",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-12-06T00:15:26Z",
+      "side": 1,
+      "message": "Is this a TODO or just informational?\n\nCapitalize and punctuate.",
+      "revId": "20ce3dcedd96f90f379debdc177fbd02528439c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
