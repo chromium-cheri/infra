@@ -24,9 +24,12 @@ import endpoint_api
 from findit_v2.model.messages import findit_result
 from gae_libs import appengine_util
 from libs import analysis_status
+from libs import time_util
 from model import analysis_approach_type
 from model.base_build_model import BaseBuildModel
 from model.base_suspected_cl import RevertCL
+from model.flake.detection.flake_occurrence import FlakeOccurrence
+from model.flake.flake_type import FlakeType
 from model.test_inventory import LuciTest
 from model.wf_analysis import WfAnalysis
 from model.wf_suspected_cl import WfSuspectedCL
@@ -1809,3 +1812,81 @@ class FinditApiTest(testing.EndpointsTestCase):
 
     self.assertEqual(cases['expected_test_count'],
                      response.json_body.get('test_count'))
+
+  def testGetCQFlakesInvalidRequests(self):
+    request = {
+        'project': 'chromium',
+        'bucket': 'try',
+        'tests': [],
+    }
+
+    response = self.call_api('GetCQFlakes', body=request, status=400)
+
+  def testGetCQFlakesNoFlakes(self):
+    request = {
+        'project': 'chromium',
+        'bucket': 'try',
+        'builder': 'linux-rel',
+        'tests': [],
+    }
+
+    response = self.call_api('GetCQFlakes', body=request)
+    self.assertEqual(200, response.status_int)
+    self.assertEqual({}, response.json_body)
+
+  def testGetCQFlakes(self):
+
+    def _CreateOccurrence(build_id, time_happened):
+      return FlakeOccurrence.Create(
+          flake_type=FlakeType.RETRY_WITH_PATCH,
+          step_ui_name='browser_tests (with patch)',
+          test_name='foo.bar',
+          luci_project='chromium',
+          luci_bucket='try',
+          luci_builder='linux-rel',
+          legacy_master_name='b',
+          legacy_build_number=1,
+          time_happened=time_happened,
+          gerrit_cl_id=12345,
+          parent_flake_key=None)
+
+    _CreateOccurrence(987, time_util.GetDatetimeBeforeNow(hours=1))
+    _CreateOccurrence(986, time_util.GetDatetimeBeforeNow(hours=14))
+    _CreateOccurrence(986, time_util.GetDatetimeBeforeNow(hours=15))
+
+    request = {
+        'project':
+            'chromium',
+        'bucket':
+            'try',
+        'builder':
+            'linux-rel',
+        'tests': [{
+            'step_ui_name': 'browser_tests (with patch)',
+            'test_name': 'foo.bar',
+        }],
+    }
+
+    response = self.call_api('GetCQFlakes', body=request)
+    self.assertEqual(200, response.status_int)
+    self.assertEqual({}, response.json_body)
+
+  """
+  def testGetCQFlakesNotEnoughOccurrences(self):
+
+    request = {
+        'project': 'chromium',
+        'bucket': 'try',
+        'builder': 'linux-rel',
+        'tests': [{
+            'step_ui_name': 'a',
+            'test_name': 'b',
+        }],
+    }
+
+
+
+    response = self.call_api('GetCQFlakes', body=request)
+    self.assertEqual(200, response.status_int)
+    self.assertEqual({}, response.json_body)
+  """
