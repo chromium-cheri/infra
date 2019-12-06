@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59ba4bbf_09bb1b9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T01:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9cf14f_8a5f8a3f",
+      "revId": "20ce3dcedd96f90f379debdc177fbd02528439c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3bb46f1_56892e5c",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3e113741_a364ea21",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T01:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3bb46f1_56892e5c",
+      "revId": "20ce3dcedd96f90f379debdc177fbd02528439c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05244961_72b8b005",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "20ce3dcedd96f90f379debdc177fbd02528439c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb6b4856_bc473fb0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-06T01:34:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05244961_72b8b005",
+      "revId": "20ce3dcedd96f90f379debdc177fbd02528439c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
