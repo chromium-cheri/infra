@@ -39,6 +39,24 @@
       "revId": "ee185d59d9892bf235d574c88e3782c42d2873d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b68febcd_5a19c6c3",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-12-06T03:54:13Z",
+      "side": 0,
+      "message": "straight from pypi; also jcgregorio doesn\u0027t maintain httplib2 at all for a couple years now :)",
+      "parentUuid": "43857517_04e51801",
+      "revId": "ee185d59d9892bf235d574c88e3782c42d2873d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
