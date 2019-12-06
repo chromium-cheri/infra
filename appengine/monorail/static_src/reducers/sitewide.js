@@ -18,6 +18,11 @@ const GET_SERVER_STATUS_FAILURE = 'GET_SERVER_STATUS_FAILURE';
 const GET_SERVER_STATUS_START = 'GET_SERVER_STATUS_START';
 const GET_SERVER_STATUS_SUCCESS = 'GET_SERVER_STATUS_SUCCESS';
 
+const SOMETHIGN = 'SOMETHING';
+const ELSE = 'something else';
+const THIRD = '3rd';
+const FOURTH = '4th';
+
 /* State Shape
 {
   bannerMessage: String,
