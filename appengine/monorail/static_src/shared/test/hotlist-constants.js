@@ -6,6 +6,8 @@ export const hotlistExample = {
   ownerRef: {
     userId: 12345678,
     displayName: 'example@example.com',
+    defaultColSpec: 'Rank ID Summary',
+    isPrivate: false,
   },
   name: 'Hotlist-Name',
 };

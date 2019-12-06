@@ -30,4 +30,11 @@ describe('mr-hotlist-details-page', () => {
     element.hotlist = hotlistExample;
     await element.updateComplete;
   });
+
+  it('renders private hotlist', async () => {
+    element.hotlist = hotlistExample;
+    element.hotlist.isPrivate = true;
+    await element.updateComplete;
+    assert.include(element.shadowRoot.innerHTML, 'Members only');
+  });
 });
