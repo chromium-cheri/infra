@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2b5872a_2bb90006",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-06T01:23:05Z",
+      "side": 0,
+      "message": "FYI: Event.path is a deprecated property that was only ever implemented in Chrome. When more browsers implemented this feature, Event.composedPath() was used instead. So there\u0027s no reason to use Event.path || Event.composedPath() since Chrome has both. \n\nI believe this change ends up removing all instances of Event.path in the SPA.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 17,
+        "endLine": 1130,
+        "endChar": 31
+      },
+      "revId": "eda66c528b4dfeb1236aad20b1467a61642d5ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

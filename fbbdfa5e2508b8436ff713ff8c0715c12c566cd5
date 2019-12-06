@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5926086_fa175c78",
+        "filename": "appengine/monorail/static_src/shared/dom-helpers.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-06T01:23:05Z",
+      "side": 1,
+      "message": "In the past, I\u0027ve recommending avoiding this pattern where a test ends once an Event listener fires because it can cause tests to hang in the case when the Event listener never fires. \n\nBut this was the simplest way I could find to create a real native Event to use for testing. Hesitant to mock Events for this since one of the points of this function is to abstract out browser compatibility requirements for this feature, so we\u0027d want this function to break if native Events changed. \n\nOpen to suggestions if others know of better ways to handle this sort of thing, though!",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "fbbdfa5e2508b8436ff713ff8c0715c12c566cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
