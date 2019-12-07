@@ -168,7 +168,13 @@ func mainInner(a *args) error {
 			"Error: %s", luciferErr)
 	}
 
-	if a.isolatedOutdir != "" {
+	if isAdminTask(a) {
+		// Show Stainless links here for admin tasks.
+		// For test tasks they are bundled with results.json.
+		annotations.BuildStep(annotWriter, "Epilog")
+		annotations.StepLink(annotWriter, "Task results (Stainless)", i.Info.Task.StainlessURL())
+		annotations.StepClosed(annotWriter)
+	} else {
 		pa := i.ParserArgs()
 		pa.Failed = luciferErr != nil
 
@@ -186,12 +192,6 @@ func mainInner(a *args) error {
 		if err != nil {
 			return errors.Wrap(err, "writing results to isolated output file")
 		}
-	} else {
-		// Show Stainless links here for admin tasks.
-		// For test tasks they are bundled with results.json.
-		annotations.BuildStep(annotWriter, "Epilog")
-		annotations.StepLink(annotWriter, "Task results (Stainless)", i.Info.Task.StainlessURL())
-		annotations.StepClosed(annotWriter)
 	}
 	if err := i.Close(); err != nil {
 		return err
@@ -242,6 +242,12 @@ func getAdminTask(name string) (task string, ok bool) {
 		return strings.TrimPrefix(name, "admin_"), true
 	}
 	return "", false
+}
+
+// isAdminTask determines whether the args specify an admin task
+func isAdminTask(a *args) bool {
+	_, isTest := getAdminTask(a.taskName)
+	return !isTest
 }
 
 // isDeployTask determines if the given task name corresponds to a deploy task.
