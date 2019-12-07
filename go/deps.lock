@@ -1,5 +1,5 @@
-hash: e63ff2b8bd22bbeddd70e1f4583e8906af62216f4f4091491e383ff1d93c3c1a
-updated: 2019-12-05T08:17:33.653373871-05:00
+hash: 9189843fe1f1bd0f8169f9358c89555f6c9cbb7885bf9cc10504f1003653eccb
+updated: 2019-12-06T16:48:43.903444104-08:00
 imports:
 - name: cloud.google.com/go
   version: 0fd5feb1e2a15ca337bd028006006f20368ff83e
@@ -215,6 +215,7 @@ imports:
   repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
   subpackages:
   - zlib
+  - zstd
 - name: github.com/klauspost/cpuid
   version: 5a626f7029c910cc8329dae5405ee4f65034bce5
   repo: https://chromium.googlesource.com/external/github.com/klauspost/cpuid.git
@@ -262,7 +263,7 @@ imports:
   version: c8fe2194d5253b1470c4531845086fa3bc154761
   repo: https://chromium.googlesource.com/external/github.com/maruel/ut.git
 - name: github.com/Masterminds/squirrel
-  version: b924fed91bf30ef4ae18d07b7bf9d7f66ebf27bb
+  version: f867448f8b0d5bbd0903fd63f542c1d6af7c26d8
   repo: https://chromium.googlesource.com/external/github.com/Masterminds/squirrel.git
 - name: github.com/mattes/migrate
   version: 4768a648fbd9e04389a73a21139d14a4ccb1a61a
@@ -349,7 +350,7 @@ imports:
   version: e0a55b97c70558c92ce14085e41b35a894e93d3d
   repo: https://chromium.googlesource.com/external/github.com/StackExchange/wmi.git
 - name: github.com/stretchr/testify
-  version: 85f2b59c4459e5bf57488796be8c3667cb8246d6
+  version: 7009337cb5726e58a8444528a492b85d111bc1a5
   repo: https://chromium.googlesource.com/external/github.com/stretchr/testify.git
 - name: github.com/texttheater/golang-levenshtein
   version: b7aaf30637d6c51cd6f476c051e3215a73359ae8
@@ -400,17 +401,17 @@ imports:
   version: 1e82a9dd93ba874bc6e431c144dbac467dc4192c
   repo: https://chromium.googlesource.com/external/github.com/google/starlark-go.git
 - name: golang.org/x/build
-  version: a24f9651ec1bbf8f5406f26eb94fbd07e8498d6f
+  version: c1d9249edb070e0c7b2d1fc3e16ad3c30b31eef3
   repo: https://go.googlesource.com/build.git
   subpackages:
   - gerrit
 - name: golang.org/x/crypto
-  version: 86a70503ff7e82ffc18c7b0de83db35da4791e6a
+  version: e9b2fee46413994441b28dfca259d911d963dfed
   repo: https://go.googlesource.com/crypto.git
   subpackages:
   - ssh/terminal
 - name: golang.org/x/image
-  version: e7c1f5e7dbb87d8921928a6d9fc52fb31ce73b24
+  version: da761ea9ff43b0defcf66e8784f2aa4faa517dde
   repo: https://chromium.googlesource.com/external/github.com/golang/image.git
   subpackages:
   - bmp
@@ -424,7 +425,7 @@ imports:
   subpackages:
   - cmd/gomobile
 - name: golang.org/x/net
-  version: 5ee1b9f4859acd2e99987ef94ec7a58427c53bef
+  version: e7e4b65ae66375ec1e85afc8e6b9b4933ae4da81
   repo: https://go.googlesource.com/net.git
   subpackages:
   - context
@@ -441,7 +442,7 @@ imports:
   subpackages:
   - errgroup
 - name: golang.org/x/sys
-  version: ce4227a45e2eb77e5c847278dcc6a626742e2945
+  version: eeba5f6aabab6d6594a9191d6bfeaca5fa6a8248
   repo: https://go.googlesource.com/sys.git
   subpackages:
   - unix
@@ -453,7 +454,7 @@ imports:
   version: 555d28b269f0569763d25dbe1a237ae74c6bcc82
   repo: https://go.googlesource.com/time.git
 - name: golang.org/x/tools
-  version: 73c7173a9f7dc30db1bb8ac66d4dc5ba652bc44e
+  version: 259af5ff87bdcd4abf2ecda8edc3f13f04f26a42
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -466,7 +467,7 @@ imports:
   - cmd/oracle
   - cmd/stringer
 - name: google.golang.org/api
-  version: 6bc53ef05b353968203f8579a0f5a7017dc7d352
+  version: 6a767e53343f2c8d8384fd186d5fb5021133d5ac
   repo: https://code.googlesource.com/google-api-go-client.git
   subpackages:
   - bigquery/v2
@@ -501,7 +502,7 @@ imports:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: 895b36ddf2f9cad65b1ee8514e430c9fa493eda8
+  version: 86c8a0cb87c78383ee062a935ccb178130d56213
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes

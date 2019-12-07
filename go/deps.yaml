@@ -127,7 +127,6 @@ import:
   - user
   - cmd/aedeploy
 - package: cloud.google.com/go
-  # TODO(vadimsh): Unpin once google.golang.org/genproto is unpinned.
   version: 0fd5feb1e2a15ca337bd028006006f20368ff83e
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
@@ -138,9 +137,6 @@ import:
   - spanner
   - profiler
 - package: google.golang.org/genproto
-  # Pin until https://github.com/googleapis/go-genproto/issues/269 is resolved.
-  # If it's not resolved, ping vadimsh@, there are workarounds we can do on our
-  # side.
   version: 6bbd007550de91f00332b51032ea2cd88b87e799
   repo: https://chromium.googlesource.com/external/github.com/googleapis/go-genproto.git
   subpackages:
@@ -269,6 +265,7 @@ import:
   repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
   subpackages:
   - zlib
+  - zstd
 - package: github.com/klauspost/cpuid
   version: master
   repo: https://chromium.googlesource.com/external/github.com/klauspost/cpuid.git
@@ -477,9 +474,6 @@ import:
 - package: github.com/hashicorp/errwrap
   version: master
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/errwrap.git
-
-# Freeze all prometheus packages since future versions are incompatible with
-# Glide-based vendoring and will require switching to go modules.
 - package: github.com/prometheus/client_golang
   version: 9a37535b1ba53f6216e9c8557559a714e0dbb84a
   repo: https://chromium.googlesource.com/external/github.com/prometheus/client_golang.git
@@ -492,7 +486,6 @@ import:
 - package: github.com/prometheus/procfs
   version: de25ac347ef9305868b04dc42425c973b863b18c
   repo: https://chromium.googlesource.com/external/github.com/prometheus/procfs.git
-
 - package: github.com/beorn7/perks
   version: master
   repo: https://chromium.googlesource.com/external/github.com/beorn7/perks.git
