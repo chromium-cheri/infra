@@ -33,6 +33,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/freeduts"
 	dsinventory "infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory"
@@ -429,27 +430,17 @@ func getDUT(ctx context.Context, hostname string) (*inventory.DeviceUnderTest, e
 // hostname : hostname of the servo host (e.g. labstation)
 func getCrosVersionFromServoHost(ctx context.Context, hostname string) (string, error) {
 	if strings.Contains(hostname, "labstation") {
+		// TODO(gregorynisbet): check datastore not config
 		logging.Infof(ctx, "getCrosVersionFromServoHost: identified labstation servohost hostname (%s)", hostname)
-		dut, err := getDUT(ctx, hostname)
-		if err != nil {
-			return "", errors.Annotate(err, "get labstation dut info").Err()
-		}
-		buildTarget := dut.GetCommon().GetLabels().GetBoard()
-		if buildTarget == "" {
-			return "", fmt.Errorf("no buildTarget for hostname (%s)", hostname)
-		}
-		out, err := dssv.GetCrosStableVersion(ctx, buildTarget)
-		if err != nil {
-			return "", errors.Annotate(err, "getting labstation stable version").Err()
-		}
+		out := config.Get(ctx).GetStableVersionConfig().GetLabstationServoVersionOverride()
+		logging.Infof(ctx, "getCrosVersionFromServoHost: use override stable version (%s)", out)
 		return out, nil
 	}
 	if strings.Contains(hostname, "servo") {
+		// TODO(gregorynisbet): check datastore not config
 		logging.Infof(ctx, "getCrosVersionFromServoHost: identified beaglebone servohost hostname (%s)", hostname)
-		out, err := dssv.GetCrosStableVersion(ctx, beagleboneServo)
-		if err != nil {
-			return "", errors.Annotate(err, "getting beaglebone servo stable version").Err()
-		}
+		out := config.Get(ctx).GetStableVersionConfig().GetBeagleboneServoVersionOverride()
+		logging.Infof(ctx, "getCrosVersionFromServoHost: identified beaglebone servohost hostname (%s)", hostname)
 		return out, nil
 	}
 	logging.Infof(ctx, "getCrosVersionFromServoHost: unrecognized hostname (%s)", hostname)

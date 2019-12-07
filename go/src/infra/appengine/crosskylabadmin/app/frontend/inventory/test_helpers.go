@@ -140,11 +140,13 @@ func testingContext() context.Context {
 			LuciProjectTag:    "fake-project",
 		},
 		StableVersionConfig: &config.StableVersionConfig{
-			GerritHost:            "xxx-fake-gerrit-review.googlesource.com",
-			GitilesHost:           "xxx-gitiles.googlesource.com",
-			Project:               "xxx-project",
-			Branch:                "xxx-branch",
-			StableVersionDataPath: "xxx-stable_version_data_path",
+			GerritHost:                     "xxx-fake-gerrit-review.googlesource.com",
+			GitilesHost:                    "xxx-gitiles.googlesource.com",
+			Project:                        "xxx-project",
+			Branch:                         "xxx-branch",
+			StableVersionDataPath:          "xxx-stable_version_data_path",
+			LabstationServoVersionOverride: "xxx-labstation-cros-version",
+			BeagleboneServoVersionOverride: "xxx-beaglebone-cros-version",
 		},
 	})
 	datastore.GetTestable(c).Consistent(true)
