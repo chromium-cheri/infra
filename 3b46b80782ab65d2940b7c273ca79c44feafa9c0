@@ -117,6 +117,30 @@
       "revId": "3b46b80782ab65d2940b7c273ca79c44feafa9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d79340c_b69f4d18",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-12-07T01:07:21Z",
+      "side": 1,
+      "message": "Still lgtm.",
+      "parentUuid": "7a31fab4_54830bd1",
+      "range": {
+        "startLine": 387,
+        "startChar": 16,
+        "endLine": 387,
+        "endChar": 33
+      },
+      "revId": "3b46b80782ab65d2940b7c273ca79c44feafa9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
