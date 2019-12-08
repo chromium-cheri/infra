@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c668a4ab_0ee6523e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-12-08T23:34:21Z",
+      "side": 1,
+      "message": "I think you want (isAdminTask(a) || isDeployTask(a)),\nsee https://cs.chromium.org/chromium/infra/go/src/infra/cmd/skylab_swarming_worker/main.go?l\u003d221\u0026rcl\u003d0b64e64f74a09f3e097bde7561fb90fe0155ed37",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "f133b4c9a4b263312913c52abe0fe02ddef44438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
