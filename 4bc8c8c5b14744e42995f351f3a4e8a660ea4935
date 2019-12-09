@@ -22,6 +22,30 @@
       "revId": "4bc8c8c5b14744e42995f351f3a4e8a660ea4935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5211feba_bdd65093",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-09T19:51:32Z",
+      "side": 1,
+      "message": "you are right!\n`ps aux` on cq2.golo says /opt/infra-python/go/bin/cloudtail",
+      "parentUuid": "8eb87c2d_eab7dc10",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4bc8c8c5b14744e42995f351f3a4e8a660ea4935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
