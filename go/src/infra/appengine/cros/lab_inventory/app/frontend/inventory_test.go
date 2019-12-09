@@ -5,12 +5,14 @@
 package frontend
 
 import (
+	"net/url"
 	"testing"
 
 	"golang.org/x/net/context"
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
@@ -90,6 +92,9 @@ func TestACL(t *testing.T) {
 	})
 }
 
+// Only for unittest
+const labConfigQueue = "flush-labconfig-to-bq"
+
 func TestAddCrosDevices(t *testing.T) {
 	t.Parallel()
 	dut1 := lab.ChromeOSDevice{
@@ -110,8 +115,11 @@ func TestAddCrosDevices(t *testing.T) {
 	}
 	Convey("Add Chrome OS devices", t, func() {
 		ctx := testingContext()
+		tqt := taskqueue.GetTestable(ctx)
+		tqt.CreateQueue(labConfigQueue)
 		tf, validate := newTestFixtureWithContext(ctx, t)
 		defer validate()
+
 		Convey("Add new devices", func() {
 			req := &api.AddCrosDevicesRequest{
 				Devices: []*lab.ChromeOSDevice{&dut1, &labstation1},
@@ -119,7 +127,20 @@ func TestAddCrosDevices(t *testing.T) {
 			resp, err := tf.Inventory.AddCrosDevices(tf.C, req)
 			So(err, ShouldBeNil)
 			So(resp.PassedDevices, ShouldHaveLength, 2)
+
+			t, ok := tqt.GetScheduledTasks()[labConfigQueue]
+			So(ok, ShouldBeTrue)
+			parameters := make([]url.Values, 0, len(t))
+			for _, v := range t {
+				p, err := url.ParseQuery(string(v.Payload))
+				So(err, ShouldBeNil)
+				So(v.Path, ShouldContainSubstring, "/internal/task/bq/labconfig/")
+				parameters = append(parameters, p)
+			}
+			So(len(parameters), ShouldEqual, 1)
+			So(parameters[0]["hostnames"], ShouldResemble, []string{dut1.GetDut().GetHostname(), labstation1.GetLabstation().GetHostname()})
 		})
+
 		Convey("Fail the input validation check", func() {
 			req := &api.AddCrosDevicesRequest{
 				Devices: []*lab.ChromeOSDevice{&dut1, &dut1},
@@ -128,6 +149,7 @@ func TestAddCrosDevices(t *testing.T) {
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 		})
+
 		Convey("Add existing devices", func() {
 			req1 := &api.AddCrosDevicesRequest{
 				Devices: []*lab.ChromeOSDevice{&dut1},
@@ -148,6 +170,18 @@ func TestAddCrosDevices(t *testing.T) {
 
 			So(resp.FailedDevices[0].Hostname, ShouldEqual, "dut1")
 			So(resp.PassedDevices[0].Hostname, ShouldEqual, "labstation1")
+
+			t, ok := tqt.GetScheduledTasks()[labConfigQueue]
+			So(ok, ShouldBeTrue)
+			parameters := make([]url.Values, 0, len(t))
+			for _, v := range t {
+				p, err := url.ParseQuery(string(v.Payload))
+				So(err, ShouldBeNil)
+				parameters = append(parameters, p)
+			}
+			So(len(parameters), ShouldEqual, 2)
+			So(parameters[0]["hostnames"], ShouldResemble, []string{dut1.GetDut().GetHostname()})
+			So(parameters[1]["hostnames"], ShouldResemble, []string{labstation1.GetLabstation().GetHostname()})
 		})
 	})
 }
@@ -181,10 +215,14 @@ func TestDeleteCrosDevices(t *testing.T) {
 			Hostname: "dut1",
 		},
 	}
+
 	Convey("Delete Chrome OS devices", t, func() {
 		ctx := testingContext()
 		tf, validate := newTestFixtureWithContext(ctx, t)
+		tqt := taskqueue.GetTestable(ctx)
+		tqt.CreateQueue(labConfigQueue)
 		defer validate()
+
 		Convey("Happy path", func() {
 			req := &api.AddCrosDevicesRequest{
 				Devices: []*lab.ChromeOSDevice{&dut1, &labstation1},
