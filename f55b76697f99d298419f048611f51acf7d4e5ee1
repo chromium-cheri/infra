@@ -16,6 +16,24 @@
       "revId": "f55b76697f99d298419f048611f51acf7d4e5ee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5458f25e_7e2d2cd8",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-09T22:51:58Z",
+      "side": 1,
+      "message": "Yeah, me too. HTML is surprisingly forgiving. o_O",
+      "parentUuid": "afcbd4dd_3401836f",
+      "revId": "f55b76697f99d298419f048611f51acf7d4e5ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
