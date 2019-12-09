@@ -23,6 +23,30 @@
       "revId": "de477a29a9daf68bc42aa8c5cab2fb6d6bbc3e06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b687d1_608d808d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:44:33Z",
+      "side": 1,
+      "message": "done with all APPID in this file.",
+      "parentUuid": "c8a3e5c2_d7a696c8",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "de477a29a9daf68bc42aa8c5cab2fb6d6bbc3e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
