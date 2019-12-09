@@ -8,10 +8,12 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
+	"infra/appengine/cros/lab_inventory/app/clients"
 	"infra/libs/cros/lab_inventory/datastore"
 )
 
@@ -57,6 +59,11 @@ func (is *InventoryServerImpl) AddCrosDevices(ctx context.Context, req *api.AddC
 	if len(failedDevices) > 0 {
 		err = errors.Reason("failed to add some (or all) devices").Tag(grpcutil.UnknownTag).Err()
 	}
+
+	if err2 := clients.EnqueueFlushDeviceJobs(ctx, addingResults.Passed()); err2 != nil {
+		logging.Warningf(ctx, "fail to enqueue device flush job to taskqueue: %s", err2)
+	}
+
 	return resp, err
 }
 
