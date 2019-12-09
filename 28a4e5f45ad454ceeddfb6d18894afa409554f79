@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f78aa5fe_212474a1",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-12-09T18:58:58Z",
+      "side": 1,
+      "message": "I would specifically mention that this is attempting to detect the \"dev_appserver\" environment.",
+      "range": {
+        "startLine": 259,
+        "startChar": 6,
+        "endLine": 259,
+        "endChar": 15
+      },
+      "revId": "28a4e5f45ad454ceeddfb6d18894afa409554f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7655e0d_d591ad33",
+        "filename": "appengine_module/gae_ts_mon/instrument_flask.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-12-09T18:58:58Z",
+      "side": 1,
+      "message": "imo I would raise an exception if max_depth is hit; Otherwise we\u0027ll silently add a second instrumenter to the chain.  Having max_depth is still probably a good idea, though, in case there\u0027s an infinite loop or something.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "28a4e5f45ad454ceeddfb6d18894afa409554f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3878c6_3ba62cdc",
+        "filename": "appengine_module/gae_ts_mon/test/handlers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-12-09T18:58:58Z",
+      "side": 1,
+      "message": "is there documentation for this envvar? It would be good to link to, so it\u0027s clear that this envvar and it\u0027s values are a public API",
+      "range": {
+        "startLine": 432,
+        "startChar": 9,
+        "endLine": 432,
+        "endChar": 24
+      },
+      "revId": "28a4e5f45ad454ceeddfb6d18894afa409554f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
