@@ -22,6 +22,30 @@
       "revId": "f133b4c9a4b263312913c52abe0fe02ddef44438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0269c9d0_553b7aa9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-12-09T20:04:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c668a4ab_0ee6523e",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "f133b4c9a4b263312913c52abe0fe02ddef44438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
