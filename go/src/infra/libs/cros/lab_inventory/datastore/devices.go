@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/libs/cros/lab_inventory/utils"
 )
@@ -179,4 +180,27 @@ func DeleteDevicesByHostnames(ctx context.Context, hostnames []string) *DeviceOp
 		}
 	}
 	return &removingResults
+}
+
+var (
+	// ErrDuplicatedEntity is
+	ErrDuplicatedEntity = errors.New("datastore: more than 1 matched entity")
+)
+
+// GetDevicesByHostname returns devices by looking up their hostnames.
+func GetDevicesByHostname(ctx context.Context, hostname string) (*DeviceEntity, error) {
+	q := datastore.NewQuery(DeviceKind).Ancestor(fakeAcestorKey(ctx))
+	var d []*DeviceEntity
+	if err := datastore.GetAll(ctx, q.Eq("Hostname", hostname), &d); err != nil {
+		return nil, errors.Annotate(err, "failed to get devices by hostname %s", hostname).Err()
+	}
+	switch len(d) {
+	case 0:
+		return nil, datastore.ErrNoSuchEntity
+	case 1:
+		return d[0], nil
+	default:
+		logging.Warningf(ctx, "duplicated entities exist for host: %s", hostname)
+		return nil, ErrDuplicatedEntity
+	}
 }

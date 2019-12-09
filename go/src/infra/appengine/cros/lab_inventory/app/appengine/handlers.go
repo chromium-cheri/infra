@@ -12,9 +12,10 @@ import (
 	"go.chromium.org/luci/server/router"
 	"google.golang.org/appengine"
 
+	"infra/appengine/cros/lab_inventory/app/bq"
 	"infra/appengine/cros/lab_inventory/app/config"
-	"infra/appengine/cros/lab_inventory/app/cron"
 	"infra/appengine/cros/lab_inventory/app/frontend"
+	"infra/appengine/cros/lab_inventory/app/queue"
 )
 
 func main() {
@@ -24,10 +25,11 @@ func main() {
 	mathrand.SeedRandomly()
 	r := router.New()
 	mwBase := standard.Base().Extend(config.Middleware)
+	mwBase = mwBase.Extend(bq.Middleware)
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)
 	frontend.InstallHandlers(r, mwBase)
-	cron.InstallHandlers(r, mwBase)
+	queue.InstallHandlers(r, mwBase)
 
 	config.SetupValidation()
 

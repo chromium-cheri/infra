@@ -26,10 +26,16 @@ message Config {
   LuciAuthGroup status_writers = 4;
   LuciAuthGroup setup_writers = 5;
   LuciAuthGroup privileged_writers = 6;
+
+  Inventory inventory = 7;
 }
 
 message AdminService {
   // The skylab admin GAE server hosting the admin services.
   string host = 1;
+}
+
+message Inventory {
+  int32 max_batch_size = 1;
 }
 

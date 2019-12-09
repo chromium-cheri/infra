@@ -14,4 +14,10 @@ message LabInventory {
     string hostname = 2;
     lab.ChromeOSDevice device = 3;
     google.protobuf.Timestamp updated_time = 4;
+    bool removed = 5;
+    bool duplicated = 6;
+}
+
+message ChromeOSDevices {
+    repeated lab.ChromeOSDevice devices = 1;
 }

@@ -14,6 +14,9 @@ import (
 // DeviceEntityID represents the ID of a device. We prefer use asset id as the id.
 type DeviceEntityID string
 
+// HardwareID represents the ID of a HWIDLabel.
+type HardwareID string
+
 // DeviceKind is the datastore entity kind for Device entities.
 const DeviceKind string = "Device"
 
@@ -25,6 +28,15 @@ type DeviceEntity struct {
 	LabConfig []byte `gae:",noindex"`
 	Updated   time.Time
 	Parent    *datastore.Key `gae:"$parent"`
+}
+
+// HWIDEntity is a datastore entity that tracks hwid labels.
+type HWIDEntity struct {
+	_kind   string     `gae:"$kind,HWIDLabels"`
+	ID      HardwareID `gae:"$id"`
+	Labels  []byte     `gae:",noindex"`
+	Updated time.Time
+	Parent  *datastore.Key `gae:"$parent"`
 }
 
 func (e DeviceEntity) String() string {
