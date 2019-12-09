@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20a49d81_b53c358b",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-12-09T05:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b2d932_4095f2fe",
+      "range": {
+        "startLine": 493,
+        "startChar": 1,
+        "endLine": 493,
+        "endChar": 12
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6c04758_6e74fc11",
         "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c19b75_cba9671c",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-12-09T05:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c04758_6e74fc11",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fb596f77_a48d7d76",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-12-09T05:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b11d860_f5753e47",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 62
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b0459db_2bee7dfd",
         "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1026589d_71996c49",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-12-09T05:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0459db_2bee7dfd",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 18
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cb0152c1_2ad4b8c9",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-12-09T05:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd0d7a6_4e71a97c",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f811f00c_dd38fda6",
         "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
         "patchSetId": 7
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "751691b1_fc8712be",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-12-09T05:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f811f00c_dd38fda6",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee3f76c4_5afa2714",
         "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
         "patchSetId": 7
@@ -160,6 +304,30 @@
       "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd492923_7bc4eb3c",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-12-09T05:23:26Z",
+      "side": 1,
+      "message": "Not really timezone, changed it to business group.",
+      "parentUuid": "ee3f76c4_5afa2714",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
