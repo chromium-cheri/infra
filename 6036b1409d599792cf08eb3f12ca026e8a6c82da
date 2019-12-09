@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ddf807e_07d0d264",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3f7488_14bf4374",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ee5427_898b4e66",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "293433ce_1ff341af",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ee5427_898b4e66",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "527927af_53100836",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2019-12-06T07:25:53Z",
       "side": 1,
       "message": "Also, should we check whether the hostnames are unique?\n\nMaybe it\u0027s overkill.",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ece59b8_d6582d74",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "it cannot be duplicated, we can only have one file for one host in multi-file inventories.",
+      "parentUuid": "527927af_53100836",
       "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "1b1496ef_ef0a5441",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "if it\u0027s empty, ok will be false as hostnameToProperty won\u0027t contain any empty hostname.",
+      "parentUuid": "3c6b6254_d3c0aae0",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b622cd3b_11146f4a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 5
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9830c119_2264f33f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b622cd3b_11146f4a",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966e80c1_849a1b77",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2019-12-06T07:25:53Z",
       "side": 1,
       "message": "Is it still an error if you don\u0027t specify a pool on the command line?\n\nIs it possible to provide pools only in the input file and not on the command line?",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af02d126_e0fb2364",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "1) it will only be error if hostname is passed in.\n2) it\u0027s possible. then len(hostnames) should be 0. I don\u0027t allow users to use input file \u0026 hostnames at the same time.",
+      "parentUuid": "966e80c1_849a1b77",
       "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -139,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "47cc73e2_0bc5dd68",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "I don\u0027t use any format/field as header here. They\u0027re just used for logging.",
+      "parentUuid": "1e3f8c45_aae8f58f",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27fecc37_ac79eec1",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
         "patchSetId": 5
@@ -150,6 +276,24 @@
       "writtenOn": "2019-12-06T07:25:53Z",
       "side": 1,
       "message": "I don\u0027t want to bikeshed the format too much, but why not use either\n\na) CSV with positional fields\nb) key1\u003dvalue1 key2\u003dvalue2 key3\u003dvalue3\nc) key1\u003dvalue1,key2\u003dvalue2,key3\u003dvalue3\n\nI think using `:` and `;` for this is uncommon.",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6fffa0_8491b307",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "sure,  Done with c)",
+      "parentUuid": "27fecc37_ac79eec1",
       "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -173,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "866c4aae_6a88bf54",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3088da_6166a8ad",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69cd1afc_7be88414",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
         "patchSetId": 5
@@ -184,6 +346,24 @@
       "writtenOn": "2019-12-06T07:25:53Z",
       "side": 1,
       "message": "should we reject repeated fields?",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870a7052_b5b949ef",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-09T06:33:08Z",
+      "side": 1,
+      "message": "nice catch! Done",
+      "parentUuid": "69cd1afc_7be88414",
       "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
