@@ -8,6 +8,7 @@ import os
 import sys
 import time
 
+import flask
 import webapp2
 
 from google.appengine.api import modules
@@ -17,6 +18,7 @@ from google.appengine.ext import ndb
 
 from infra_libs.ts_mon import exporter
 from infra_libs.ts_mon import handlers
+from infra_libs.ts_mon import instrument_flask
 from infra_libs.ts_mon import instrument_webapp2
 from infra_libs.ts_mon import shared
 from infra_libs.ts_mon.common import interface
@@ -128,6 +130,9 @@ def instrument_wsgi_application(app, time_fn=time.time):
   """Instrument a given WSGI app."""
   if isinstance(app, webapp2.WSGIApplication):
     return instrument_webapp2.instrument(app, time_fn)
+
+  if isinstance(app, flask.Flask):
+    return instrument_flask.instrument(app, time_fn)
 
   raise NotImplementedError("Unsupported middleware")
 
