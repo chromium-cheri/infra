@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a579f3c_867e9216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-09T21:40:26Z",
+      "side": 1,
+      "message": "Just want to understand the background of this work. Do we have strong requirements to have these data available in bigquery in realtime? Is that not ok to wait until next dump of all inventory? (BTW, can I know how often do you plan to dump inventory to bigquery?)",
+      "revId": "f5333be0d33821fa8224bbb76d87fd9de9e308ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6457e751_bd9e46ed",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/clients/taskqueue.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-09T21:40:26Z",
+      "side": 1,
+      "message": "nit:\n\nhostnames :\u003d make([]string, len(passed))\nfor i, p :\u003d range passed{\n    hostnames[i] \u003d p.Entity.Hostname\n}",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "f5333be0d33821fa8224bbb76d87fd9de9e308ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
