@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b2d932_4095f2fe",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-12-09T04:05:41Z",
+      "side": 1,
+      "message": "some odd mixing of spaces and tabs in here too",
+      "range": {
+        "startLine": 493,
+        "startChar": 1,
+        "endLine": 493,
+        "endChar": 12
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c04758_6e74fc11",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-12-09T04:05:41Z",
+      "side": 1,
+      "message": "Looks like some bad formatting in this file (tabs instead of spaces)?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b11d860_f5753e47",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-12-09T04:05:41Z",
+      "side": 1,
+      "message": "Nit: remove this sentence since it mentions internal stuff and is confusing with no context.",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 62
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0459db_2bee7dfd",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-12-09T04:05:41Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 18
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd0d7a6_4e71a97c",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-12-09T04:05:41Z",
+      "side": 1,
+      "message": "This is sort of confusing, maybe something like:\n\"TZGroup represents a group of members in a particular timezone.\"?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f811f00c_dd38fda6",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-12-09T04:05:41Z",
+      "side": 1,
+      "message": "This part of the comment seems like it belongs on the \"members\" field rather than on the \"TZGroup\" type",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3f76c4_5afa2714",
+        "filename": "go/src/infra/appengine/rotang/proto/rotangapi/rotangapi.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-12-09T04:05:41Z",
+      "side": 1,
+      "message": "should this be called \"timezone\"?",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 12
+      },
+      "revId": "f4d1a4a4055793a835d574850bb399916e10bb2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
