@@ -12,6 +12,7 @@ import (
 	"golang.org/x/net/context"
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
+	"infra/appengine/cros/lab_inventory/app/clients"
 	"infra/libs/cros/lab_inventory/datastore"
 )
 
@@ -57,7 +58,16 @@ func (is *InventoryServerImpl) AddCrosDevices(ctx context.Context, req *api.AddC
 	if len(failedDevices) > 0 {
 		err = errors.Reason("failed to add some (or all) devices").Tag(grpcutil.UnknownTag).Err()
 	}
-	return resp, err
+
+	var merr errors.MultiError
+	if err != nil {
+		merr = append(merr, err)
+	}
+	if err = clients.EnqueueFlushDeviceJobs(ctx, addingResults.Passed()); err != nil {
+		merr = append(merr, errors.Annotate(err, "fail to enqueue device flush job to taskqueue").Err())
+	}
+
+	return resp, merr.First()
 }
 
 // GetCrosDevices retrieves requested Chrome OS devices from the inventory.
