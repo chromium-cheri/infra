@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb87c2d_eab7dc10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-09T18:58:45Z",
+      "side": 1,
+      "message": "based on https://chromium.googlesource.com/infra/infra/+/refs/heads/master/build/packages/infra_python.yaml#53 I\u0027m 70% sure infra_python carries its own copy of cloudtail, so you\u0027ll need to release infra_python only (but please double check service manager actually picks up THAT copy of cloudtail, and not a global one).",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4bc8c8c5b14744e42995f351f3a4e8a660ea4935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
