@@ -128,6 +128,10 @@ export class MrIssueList extends connectStore(LitElement) {
         --mr-dropdown-anchor-font-weight: bold;
         --mr-dropdown-menu-min-width: 150px;
       }
+      th > mr-show-columns-dropdown {
+        --mr-dropdown-menu-max-height: 80vh;
+        --mr-dropdown-menu-overflow: auto;
+      }
       tr {
         padding: 0 8px;
       }
@@ -612,7 +616,8 @@ export class MrIssueList extends connectStore(LitElement) {
     this._starringIssues = issue.starringIssues(state);
 
     this._phaseNames = (issue.issueListPhaseNames(state) || []);
-    this._extractFieldValuesFromIssue = project.extractFieldValuesFromIssue(state);
+    this._extractFieldValuesFromIssue = project.extractFieldValuesFromIssue(
+        state);
   }
 
   /** @override */
