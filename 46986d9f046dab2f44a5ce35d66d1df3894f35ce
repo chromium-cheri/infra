@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d209e46_024d6534",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-09T17:08:49Z",
+      "side": 1,
+      "message": "nit: subject\nas in \"subject to change\"",
+      "range": {
+        "startLine": 216,
+        "startChar": 54,
+        "endLine": 216,
+        "endChar": 60
+      },
+      "revId": "46986d9f046dab2f44a5ce35d66d1df3894f35ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2cd6a4_cce2f612",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-09T17:08:49Z",
+      "side": 1,
+      "message": "please compute this once. Here \"now\" moves each time this is called\n\nnit: we continue to call it even if we already determined that the test is active. Overall i feel like it would be more efficient and less code if we wrote\n\n  unique_cls \u003d {o.gerrit_cl_id for o in occurrences}\n  active_start \u003d time_util.GetDatetimeBeforeNow(hours\u003d12)\n  is_active \u003d any(o.time_happened \u003e active_start for o in occurrences)",
+      "range": {
+        "startLine": 238,
+        "startChar": 26,
+        "endLine": 238,
+        "endChar": 66
+      },
+      "revId": "46986d9f046dab2f44a5ce35d66d1df3894f35ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4ec00c_59b8e746",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-09T17:08:49Z",
+      "side": 1,
+      "message": "can we call this concurrently?\n\notherwise the time is, very roughly, O(N) instead of O(1)",
+      "range": {
+        "startLine": 1054,
+        "startChar": 31,
+        "endLine": 1054,
+        "endChar": 47
+      },
+      "revId": "46986d9f046dab2f44a5ce35d66d1df3894f35ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
