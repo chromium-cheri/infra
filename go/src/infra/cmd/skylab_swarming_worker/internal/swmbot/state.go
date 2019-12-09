@@ -32,6 +32,7 @@ const (
 	HostNeedsCleanup HostState = "needs_cleanup"
 	HostNeedsReset   HostState = "needs_reset"
 	HostRepairFailed HostState = "repair_failed"
+	HostNeedsDeploy  HostState = "needs_deploy"
 
 	// Deprecated
 	HostRunning HostState = "running"
