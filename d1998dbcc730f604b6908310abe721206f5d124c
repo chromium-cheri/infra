@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63e3986f_a81ce262",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-10T20:50:31Z",
+      "side": 1,
+      "message": "for every cmd, dryrun means to kick off dryrun. No one should run this command in prod.",
+      "parentUuid": "1bdcfe3a_46e89fe7",
+      "revId": "d1998dbcc730f604b6908310abe721206f5d124c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8641fd3_7c11634e",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-12-10T20:41:36Z",
       "side": 1,
       "message": "can we show before and after?",
+      "revId": "d1998dbcc730f604b6908310abe721206f5d124c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bf5dbd0_68169e4e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-10T20:50:31Z",
+      "side": 1,
+      "message": "probably, we can check to see if anybody cares for debugging purpose. This change is only to unblock the gerrit failure for commit no changes.\n\nUpdated the commit message.",
+      "parentUuid": "c8641fd3_7c11634e",
       "revId": "d1998dbcc730f604b6908310abe721206f5d124c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
