@@ -111,18 +111,32 @@ func TestSearchAndUpdateIssues(t *testing.T) {
 				assigner.CCsRaw = createRawUserSources(
 					emailUserSource("bar@example.net"),
 				)
-				mockGetAndListIssues(
-					c, &monorail.Issue{
-						ProjectName: "test", LocalId: 123,
-						OwnerRef: monorailUser("foo@example.org"),
-						CcRefs: []*monorail.UserRef{
-							monorailUser("bar@example.net"),
-						},
-					},
-				)
-				nUpdated, err := searchAndUpdateIssues(c, assigner, task)
-				So(err, ShouldBeNil)
-				So(nUpdated, ShouldEqual, 0)
+				issue := &monorail.Issue{
+					ProjectName: "test", LocalId: 123,
+					OwnerRef: monorailUser("foo@example.org"),
+					CcRefs:   []*monorail.UserRef{},
+				}
+
+				Convey("with a CcRef without UserId", func() {
+					// This is the case where a CcRefs has no UserID associated
+					// with. Arquebus should be able to check the duplicate
+					// based on the email address.
+					issue.CcRefs = append(issue.CcRefs, monorailUser("bar@example.net"))
+					mockGetAndListIssues(c, issue)
+
+					nUpdated, err := searchAndUpdateIssues(c, assigner, task)
+					So(err, ShouldBeNil)
+					So(nUpdated, ShouldEqual, 0)
+				})
+
+				Convey("with a CcRef with UserId", func() {
+					issue.CcRefs = append(issue.CcRefs, monorailUserWithID("bar@example.net", 1))
+					mockGetAndListIssues(c, issue)
+
+					nUpdated, err := searchAndUpdateIssues(c, assigner, task)
+					So(err, ShouldBeNil)
+					So(nUpdated, ShouldEqual, 0)
+				})
 			})
 
 			Convey("if dry-run is set", func() {

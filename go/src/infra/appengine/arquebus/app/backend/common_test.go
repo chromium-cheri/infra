@@ -141,6 +141,10 @@ func monorailUser(email string) *monorail.UserRef {
 	return &monorail.UserRef{DisplayName: email}
 }
 
+func monorailUserWithID(email string, uid uint64) *monorail.UserRef {
+	return &monorail.UserRef{DisplayName: email, UserId: uid}
+}
+
 func emailUserSource(email string) *config.UserSource {
 	return &config.UserSource{From: &config.UserSource_Email{Email: email}}
 }
