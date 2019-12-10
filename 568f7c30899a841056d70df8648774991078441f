@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1225b2b_1bc3e499",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-12-10T01:50:32Z",
+      "side": 1,
+      "message": "local variable name is now misleading. please rename to isAdminTask, or just \"ok\" which is go vernacular",
+      "revId": "568f7c30899a841056d70df8648774991078441f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
