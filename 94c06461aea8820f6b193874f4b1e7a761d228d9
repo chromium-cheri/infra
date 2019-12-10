@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de0ea40f_fcca2a98",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-10T22:32:48Z",
+      "side": 1,
+      "message": "Should we set hotlist (and project, and everything else) to null in preRouteHandler?\nRight now it seems that if we navigate from a hotlist to a hotlist, the new hotlist page will first render the old hotlist before the new hotlist data shows up?",
+      "revId": "94c06461aea8820f6b193874f4b1e7a761d228d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
