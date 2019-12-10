@@ -154,19 +154,19 @@ def RunSteps(api):
   # package containing a reference to the Python that was used to create it. In
   # order to control for this, we ensure that the Python is a system Python,
   # which resides at a fixed path.
-  with api.infra_system.system_env():
+  is_packager = 'packager' in buildername
+  with api.infra_system.system_env(enabled=is_packager):
     co.gclient_runhooks()
 
     # Whatever is checked out by bot_update. It is usually equal to
     # api.buildbucket.gitiles_commit.id except when the build was triggered
     # manually (commit id is empty in that case).
     rev = co.bot_update_step.presentation.properties['got_revision']
-    build_main(api, co, buildername, project_name, repo_url, rev)
+    build_main(api, co, buildername, is_packager, project_name, repo_url, rev)
 
 
-def build_main(api, checkout, buildername, project_name, repo_url, rev):
-  is_packager = 'packager' in buildername
-
+def build_main(api, checkout, buildername, is_packager, project_name, repo_url,
+               rev):
   # Do not run python tests on packager builders, since most of them are
   # irrelevant to the produced packages. Relevant portion of tests will be run
   # from api.infra_cipd.test() below, when testing packages that pack python

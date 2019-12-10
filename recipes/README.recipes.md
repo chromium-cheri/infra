@@ -258,9 +258,11 @@ API for interacting with a provisioned infrastructure system.
 
 &emsp; **@property**<br>&mdash; **def [sys\_bin\_path](/recipes/recipe_modules/infra_system/api.py#17)(self):**
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [system\_env](/recipes/recipe_modules/infra_system/api.py#23)(self):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [system\_env](/recipes/recipe_modules/infra_system/api.py#23)(self, enabled=True):**
 
 Yields a context modified to operate on system paths.
+
+If `enabled` is False, this is a noop.
 ### *recipe_modules* / [omahaproxy](/recipes/recipe_modules/omahaproxy)
 
 [DEPS](/recipes/recipe_modules/omahaproxy/__init__.py#1): [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/url][recipe_engine/recipe_modules/url]
@@ -940,7 +942,7 @@ Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
 
 &mdash; **def [RunSteps](/recipes/recipes/infra_continuous.py#127)(api):**
 
-&mdash; **def [build\_main](/recipes/recipes/infra_continuous.py#167)(api, checkout, buildername, project_name, repo_url, rev):**
+&mdash; **def [build\_main](/recipes/recipes/infra_continuous.py#168)(api, checkout, buildername, is_packager, project_name, repo_url, rev):**
 
 &mdash; **def [run\_python\_tests](/recipes/recipes/infra_continuous.py#227)(api, project_name):**
 ### *recipes* / [infra\_frontend\_tester](/recipes/recipes/infra_frontend_tester.py)

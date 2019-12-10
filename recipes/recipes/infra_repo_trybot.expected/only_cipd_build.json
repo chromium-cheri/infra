@@ -244,11 +244,6 @@
       "-u",
       "[CACHE]/infra_gclient_with_go/infra/build/build.py"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "cipd - build packages"
   },
   {
@@ -257,11 +252,6 @@
       "-u",
       "[CACHE]/infra_gclient_with_go/infra/build/test_packages.py"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "cipd - test packages integrity"
   },
   {
