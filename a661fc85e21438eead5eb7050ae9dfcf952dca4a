@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50a79e53_e819e0a2",
+        "filename": "appengine/monorail/static_src/shared/ga-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-10T00:34:55Z",
+      "side": 1,
+      "message": "This is a direct copy of the existing EZT functionality.\nI think our GA stats can be better, though it\u0027s a likely a separate conversation. However along those thoughts, there exists a better pageTitle function already in sitewide.pageTitle.",
+      "revId": "a661fc85e21438eead5eb7050ae9dfcf952dca4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
