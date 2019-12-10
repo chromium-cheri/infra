@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4840b161_3f7991f4",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-10T00:14:36Z",
+      "side": 1,
+      "message": "this is inconsistent with L1044. Why not return an error?",
+      "range": {
+        "startLine": 1051,
+        "startChar": 8,
+        "endLine": 1051,
+        "endChar": 16
+      },
+      "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8070fb78_b8a37734",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-10T00:14:36Z",
+      "side": 1,
+      "message": "this is incorrect because of L1051",
+      "range": {
+        "startLine": 1058,
+        "startChar": 16,
+        "endLine": 1058,
+        "endChar": 19
+      },
+      "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
