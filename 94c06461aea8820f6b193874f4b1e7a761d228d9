@@ -34,6 +34,24 @@
       "revId": "94c06461aea8820f6b193874f4b1e7a761d228d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf09c46_67a07a5d",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-10T22:50:24Z",
+      "side": 1,
+      "message": "Oh, I see. The `next()` call triggers the property update synchronously (and the dispatchers are also synchronous), so the component load is now synchronous with the property update.",
+      "parentUuid": "3c564287_eb1a5d21",
+      "revId": "94c06461aea8820f6b193874f4b1e7a761d228d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
