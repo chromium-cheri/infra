@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19e9c8b5_dca88f7e",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-10T00:55:13Z",
+      "side": 1,
+      "message": "Would you mind moving this to the same place as trackPageChange? This is related in that it\u0027s used for analytics of page navigations.",
+      "revId": "abc7d5f30a78ebe4b77aef9119accb346aac44ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
