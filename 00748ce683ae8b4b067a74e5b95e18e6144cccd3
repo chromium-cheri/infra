@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1874a11e_5e7e6a7e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-12-10T00:56:45Z",
+      "side": 1,
+      "message": "I think this is inverted. getAdminTask\u0027s 2nd return is really isAdminTask",
+      "revId": "00748ce683ae8b4b067a74e5b95e18e6144cccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
