@@ -16,6 +16,24 @@
       "revId": "94c06461aea8820f6b193874f4b1e7a761d228d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c564287_eb1a5d21",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-10T22:37:35Z",
+      "side": 1,
+      "message": "Lit-Element batches renders for multiple property changes, so IIUC there shouldn\u0027t be an extra update between when this.page is set to the hotlist page and when the hotlist is set. Setting hotlist and project to null in preRouteHandler would trigger an update, though. \n\nThe thing is that in the past with our async bundle loading happening between property sets, updates would go to the wrong components. But as long as there\u0027s no async actions that happen between property settings, they should be properly batched. \n\nIt does feel a bit more fragile than I\u0027d like, though.",
+      "parentUuid": "de0ea40f_fcca2a98",
+      "revId": "94c06461aea8820f6b193874f4b1e7a761d228d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
