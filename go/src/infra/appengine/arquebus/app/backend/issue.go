@@ -306,14 +306,14 @@ func findCcsToAdd(task *model.Task, existingCCs, proposedCCs []*monorail.UserRef
 	if len(proposedCCs) == 0 {
 		return []*monorail.UserRef{}
 	}
-	ccmap := make(map[uint64]*monorail.UserRef, len(existingCCs))
+	ccmap := make(map[string]*monorail.UserRef, len(existingCCs))
 	for _, cc := range existingCCs {
-		ccmap[cc.UserId] = cc
+		ccmap[cc.DisplayName] = cc
 	}
 
 	var ccsToAdd []*monorail.UserRef
 	for _, cc := range proposedCCs {
-		if _, exist := ccmap[cc.UserId]; !exist {
+		if _, exist := ccmap[cc.DisplayName]; !exist {
 			ccsToAdd = append(ccsToAdd, cc)
 		}
 	}
