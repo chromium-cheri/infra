@@ -4,7 +4,11 @@
 import sinon from 'sinon';
 import {assert} from 'chai';
 import {prpcClient} from 'prpc-client-instance.js';
-import {MrListPage, DEFAULT_ISSUES_PER_PAGE} from './mr-list-page.js';
+import {
+  MrListPage,
+  DEFAULT_ISSUES_PER_PAGE,
+  issuesHaveChanged,
+} from './mr-list-page.js';
 import {store, resetState} from 'reducers/base.js';
 
 let element;
@@ -52,7 +56,6 @@ describe('mr-list-page', () => {
     const loading = element.shadowRoot.querySelector('.container-loading');
     const noIssues = element.shadowRoot.querySelector('.container-no-issues');
     const issueList = element.shadowRoot.querySelector('mr-issue-list');
-    const snackbar = element.shadowRoot.querySelector('chops-snackbar');
 
     assert.isNull(loading);
     assert.isNull(noIssues);
@@ -188,6 +191,12 @@ describe('mr-list-page', () => {
 
     assert.deepEqual(element.groups,
         ['Priority', 'Custom-Status']);
+  });
+
+  it('depends on issuesHaveChanged for \'issues\' changes', () => {
+    assert.equal(
+        MrListPage.properties.issues.hasChanged,
+        issuesHaveChanged);
   });
 
   describe('pagination', () => {
@@ -503,6 +512,41 @@ describe('mr-list-page', () => {
       const snackbar = element.shadowRoot.querySelector(
           'chops-snackbar');
       assert.isFalse(snackbar.hidden);
+    });
+  });
+
+  describe('issuesHaveChanged', () => {
+    it('defaults to false', () => {
+      assert.isFalse(issuesHaveChanged());
+    });
+
+    it('compares JSON stringified inputs', () => {
+      const stringifySpy = sinon.spy(global.JSON, 'stringify');
+      issuesHaveChanged();
+
+      assert.equal(stringifySpy.callCount, 2);
+      global.JSON.stringify.restore();
+    });
+
+    it('returns false for equal arrays', () => {
+      const newVal = [{a: 1, b: 2, c: {d: 3}}];
+      const oldVal = [{a: 1, b: 2, c: {d: 3}}];
+      const result = issuesHaveChanged(newVal, oldVal);
+      assert.isFalse(result);
+    });
+
+    it('returns true for any difference', () => {
+      const newVal = [{a: 1, b: 2}];
+      const oldVal = [{a: 1}];
+      const result = issuesHaveChanged(newVal, oldVal);
+      assert.isTrue(result);
+    });
+
+    it('returns true for differences in nested properties in element', () => {
+      const newVal = [{a: 1, b: 2}];
+      const oldVal = [{a: 1, b: 'two'}];
+      const result = issuesHaveChanged(newVal, oldVal);
+      assert.isTrue(result);
     });
   });
 });

@@ -25,6 +25,23 @@ const PARAMS_THAT_TRIGGER_REFRESH = ['sort', 'groupby', 'num',
   'start'];
 const SNACKBAR_LOADING = 'Loading issues...';
 
+/**
+ * Evaluate whether issues have changed.
+ * Overrides hasChanged method of this.issues
+ *
+ * @param {Array<Issue>} newVal
+ * @param {Array<Issue>} oldVal
+ * @return {boolean}
+ */
+export const issuesHaveChanged = (newVal = [], oldVal = []) => {
+  return JSON.stringify(newVal) !== JSON.stringify(oldVal);
+};
+
+/**
+ * `<mr-list-page>`
+ *
+ * Container page for the list view
+ */
 export class MrListPage extends connectStore(LitElement) {
   /** @override */
   static get styles() {
@@ -273,7 +290,10 @@ export class MrListPage extends connectStore(LitElement) {
   /** @override */
   static get properties() {
     return {
-      issues: {type: Array},
+      issues: {
+        type: Array,
+        hasChanged: issuesHaveChanged,
+      },
       totalIssues: {type: Number},
       queryParams: {type: Object},
       projectName: {type: String},
