@@ -16,6 +16,24 @@
       "revId": "abc7d5f30a78ebe4b77aef9119accb346aac44ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed27b36_d3c88dcf",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-10T18:13:25Z",
+      "side": 1,
+      "message": "Discussed offline, will keep this here, as this serves a different purpose.",
+      "parentUuid": "19e9c8b5_dca88f7e",
+      "revId": "abc7d5f30a78ebe4b77aef9119accb346aac44ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
