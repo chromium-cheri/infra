@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d42ee77e_74bcb845",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-10T20:53:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e3986f_a81ce262",
+      "revId": "d1998dbcc730f604b6908310abe721206f5d124c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8641fd3_7c11634e",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "d1998dbcc730f604b6908310abe721206f5d124c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af74ebd_0d134be0",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update-with-omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-10T20:53:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf5dbd0_68169e4e",
+      "revId": "d1998dbcc730f604b6908310abe721206f5d124c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
