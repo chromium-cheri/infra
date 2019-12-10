@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "9a8afca1_2f335620",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-10T04:26:34Z",
+      "side": 1,
+      "message": "Set these fields required?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 35
+      },
+      "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd972a63_3baf0ef6",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-10T04:26:34Z",
+      "side": 1,
+      "message": "Add the thresholds to config if expecting tuning them later.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 16
+      },
+      "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b09c00d_1b7f2eb8",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-10T04:26:34Z",
+      "side": 1,
+      "message": "Just realized we didn\u0027t talk about false rejections. The data volume should be relatively small, but should still be helpful?",
+      "range": {
+        "startLine": 227,
+        "startChar": 36,
+        "endLine": 227,
+        "endChar": 62
+      },
+      "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99937b55_8a6b2b83",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-10T04:26:34Z",
+      "side": 1,
+      "message": "Should the slicing happen here instead of at callsite?",
+      "range": {
+        "startLine": 241,
+        "startChar": 28,
+        "endLine": 241,
+        "endChar": 44
+      },
+      "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4840b161_3f7991f4",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 9
@@ -42,6 +134,23 @@
         "endLine": 1058,
         "endChar": 19
       },
+      "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7bd99af_4d87581a",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-10T04:26:34Z",
+      "side": 1,
+      "message": "Add a log for tracking?",
       "revId": "0eda4f0edb2fd2727f4355f14a0325ef3477cc1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
