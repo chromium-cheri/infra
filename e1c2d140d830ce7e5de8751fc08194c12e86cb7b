@@ -34,6 +34,24 @@
       "revId": "e1c2d140d830ce7e5de8751fc08194c12e86cb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47fbf33_085b1947",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-10T18:13:59Z",
+      "side": 1,
+      "message": "after some thought, I will make an RPC call to save this dut_state, and when the file is restored, the tool returns the dut_state also in addition to host info.",
+      "parentUuid": "555bf16e_d955ca90",
+      "revId": "e1c2d140d830ce7e5de8751fc08194c12e86cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
