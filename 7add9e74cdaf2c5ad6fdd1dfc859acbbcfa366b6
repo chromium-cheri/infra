@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fa20ec4_661d90fa",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-10T21:31:27Z",
+      "side": 1,
+      "message": "Rather than overriding hasChanged() for issues, what if we fixed this by making \u003cmr-issue-list\u003e refresh on currentQuery changes rather than issues changes? \n\nie, here: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js?sq\u003dpackage:chromium\u0026q\u003dmr-issue-list+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d634 \n\nThat has a few advantages: \n\n- No need to worry about Object processing since currentQuery is a string\n- Would still trigger whenever users loaded a new list. \n- If we wanted to eventually add a feature where selecting issues could be preserved across pagination, that would work better for that.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "7add9e74cdaf2c5ad6fdd1dfc859acbbcfa366b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9242496f_d8c7f7a8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-10T21:31:27Z",
+      "side": 1,
+      "message": "If we did this fix, it might make more sense to override hasChanged for issues in \u003cmr-issue-list\u003e rather than \u003cmr-list-page\u003e, since \u003cmr-issue-list\u003e is where the update() callback that does an issue comparison happens: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js?sq\u003dpackage:chromium\u0026q\u003dmr-issue-list+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d634\n\nIt seems to me that what\u0027s happening here right now is that adding this hasChanged prevents \u003cmr-list-page\u003e from re-rendering \u003cmr-issue-list\u003e with the updated issues Array, which prevents this.issue from being passed in from here to there. But, if another property change caused \u003cmr-list-page\u003e to re-render, IIUC, then \u003cmr-issue-list\u003e would still re-render with the updated this.issues property.",
+      "revId": "7add9e74cdaf2c5ad6fdd1dfc859acbbcfa366b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
