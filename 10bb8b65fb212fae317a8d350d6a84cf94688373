@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c37cd1f_c4fc879b",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-10T19:26:13Z",
+      "side": 1,
+      "message": "Note that this only works if the user ID is in the URL. The final code here is pending on what we do about Hotlist IDs.",
+      "revId": "10bb8b65fb212fae317a8d350d6a84cf94688373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
