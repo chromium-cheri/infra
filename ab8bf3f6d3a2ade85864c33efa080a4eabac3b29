@@ -16,6 +16,24 @@
       "revId": "ab8bf3f6d3a2ade85864c33efa080a4eabac3b29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e0509d_78ce1791",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-12-10T01:49:44Z",
+      "side": 1,
+      "message": "I agree, it would be better to simply omit the milestone from the message when we fail to fetch it, rather than introducing a hard dependency here.",
+      "parentUuid": "53e31789_bd8424d9",
+      "revId": "ab8bf3f6d3a2ade85864c33efa080a4eabac3b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
