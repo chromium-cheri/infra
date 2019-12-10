@@ -16,6 +16,24 @@
       "revId": "568f7c30899a841056d70df8648774991078441f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5cfed4a_ea74b9f6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-12-10T01:57:17Z",
+      "side": 1,
+      "message": "\u0027ok\u0027 is the primary culprit for me being able to make this mistake in the first place. It\u0027s a terrible variable name in basically all cases.",
+      "parentUuid": "e1225b2b_1bc3e499",
+      "revId": "568f7c30899a841056d70df8648774991078441f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
