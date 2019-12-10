@@ -16,6 +16,24 @@
       "revId": "00748ce683ae8b4b067a74e5b95e18e6144cccd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "369e7ec7_f74e70d3",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-12-10T01:44:59Z",
+      "side": 1,
+      "message": "Huh, I swear I double-checked that. Fixed.",
+      "parentUuid": "1874a11e_5e7e6a7e",
+      "revId": "00748ce683ae8b4b067a74e5b95e18e6144cccd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
