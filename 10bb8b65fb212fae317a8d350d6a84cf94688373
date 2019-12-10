@@ -16,6 +16,47 @@
       "revId": "10bb8b65fb212fae317a8d350d6a84cf94688373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21ea32b9_06fe9f91",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-10T19:34:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c37cd1f_c4fc879b",
+      "revId": "10bb8b65fb212fae317a8d350d6a84cf94688373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfe9d533_bf82450e",
+        "filename": "appengine/monorail/static_src/shared/test/hotlist-constants.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-10T19:34:35Z",
+      "side": 1,
+      "message": "Nit: File an issue to tie to this TODO? Could use with TODO below as well.",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "10bb8b65fb212fae317a8d350d6a84cf94688373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
