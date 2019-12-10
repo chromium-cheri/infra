@@ -88,11 +88,6 @@
       "runhooks"
     ],
     "cwd": "[CACHE]/infra_internal_gclient_with_go",
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -108,11 +103,6 @@
       "test"
     ],
     "cwd": "[CACHE]/infra_internal_gclient_with_go/infra_internal",
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "infra python tests"
   },
   {
@@ -123,11 +113,6 @@
       "test"
     ],
     "cwd": "[CACHE]/infra_internal_gclient_with_go/infra_internal",
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "ccompute config test"
   },
   {
@@ -138,11 +123,6 @@
       "/path/to/tmp/json"
     ],
     "cwd": "[CACHE]/infra_internal_gclient_with_go",
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "infra_step": true,
     "name": "init infra go env",
     "~followup_annotations": [
@@ -171,11 +151,6 @@
       "python",
       "[CACHE]/infra_internal_gclient_with_go/infra_internal/go/test.py"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "infra go tests"
   },
   {
@@ -186,11 +161,6 @@
       "--builder",
       "infra-internal-continuous-trusty-64"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "cipd - build packages"
   },
   {
@@ -199,11 +169,6 @@
       "-u",
       "[CACHE]/infra_internal_gclient_with_go/infra_internal/build/test_packages.py"
     ],
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "cipd - test packages integrity"
   },
   {
@@ -218,11 +183,6 @@
       "GOARCH": "arm",
       "GOOS": "linux"
     },
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
-    },
     "name": "[GOOS:linux GOARCH:arm]cipd - build packages"
   },
   {
@@ -236,11 +196,6 @@
     "env": {
       "GOARCH": "arm64",
       "GOOS": "linux"
-    },
-    "env_prefixes": {
-      "PATH": [
-        "/opt/infra-system/bin"
-      ]
     },
     "name": "[GOOS:linux GOARCH:arm64]cipd - build packages"
   },
