@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c792a06_d0a747db",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-10T20:08:41Z",
+      "side": 1,
+      "message": "_CQFlake is part of the return message, so no need for the required here?",
+      "range": {
+        "startLine": 201,
+        "startChar": 50,
+        "endLine": 201,
+        "endChar": 65
+      },
+      "revId": "17057e01502c43c3ce2e7f0d5a699954cce963e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2643b847_fafcd5a2",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-10T20:08:41Z",
+      "side": 1,
+      "message": "Also log request message?",
+      "range": {
+        "startLine": 1060,
+        "startChar": 4,
+        "endLine": 1060,
+        "endChar": 42
+      },
+      "revId": "17057e01502c43c3ce2e7f0d5a699954cce963e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
