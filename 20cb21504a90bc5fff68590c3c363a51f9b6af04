@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49be7a18_f13178f8",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-10T04:17:35Z",
+      "side": 1,
+      "message": "nit: tbh, i don\u0027t see value in these. As you wish.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 1
+      },
+      "revId": "20cb21504a90bc5fff68590c3c363a51f9b6af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4255a97_379e4354",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-10T04:17:35Z",
+      "side": 1,
+      "message": "ccRefs",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 24
+      },
+      "revId": "20cb21504a90bc5fff68590c3c363a51f9b6af04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
