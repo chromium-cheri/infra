@@ -16,6 +16,24 @@
       "revId": "e1c2d140d830ce7e5de8751fc08194c12e86cb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "555bf16e_d955ca90",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-10T17:21:10Z",
+      "side": 1,
+      "message": "all state are cached on drones, why it\u0027s a problem for this state particularly? it can at least mitigate this problem before it\u0027s wiped.",
+      "parentUuid": "d4425405_530309b5",
+      "revId": "e1c2d140d830ce7e5de8751fc08194c12e86cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
