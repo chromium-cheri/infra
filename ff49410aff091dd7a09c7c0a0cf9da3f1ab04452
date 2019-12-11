@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5cb2dd5_3b0f9fcd",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-11T20:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e36a319_f7272c47",
+      "range": {
+        "startLine": 1124,
+        "startChar": 4,
+        "endLine": 1124,
+        "endChar": 23
+      },
+      "revId": "ff49410aff091dd7a09c7c0a0cf9da3f1ab04452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25b55099_488a4d7c",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ff49410aff091dd7a09c7c0a0cf9da3f1ab04452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04022540_23533e5b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-11T20:17:50Z",
+      "side": 1,
+      "message": "You\u0027re right.\n\n\"Additionally, you may need to avoid opening a system context menu after a right click. Due to timing differences between operating systems, this too is not a preventable default behavior of auxclick. Instead, this can be done by preventing the default behavior of the contextmenu event.\"\nhttps://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event\n\nThat suggests that on some operating systems, it may be possible to suppress the context menu on preventingDefault of a auxclick. So... I\u0027ve removed preventDefault() here.",
+      "parentUuid": "25b55099_488a4d7c",
+      "range": {
+        "startLine": 1125,
+        "startChar": 6,
+        "endLine": 1125,
+        "endChar": 25
+      },
+      "revId": "ff49410aff091dd7a09c7c0a0cf9da3f1ab04452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
