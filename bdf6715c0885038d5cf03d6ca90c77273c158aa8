@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c58abf79_b505984c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-12-11T21:26:31Z",
+      "side": 1,
+      "message": "I appreciate that your comment explains this but I\u0027d love it if the code was self documenting even more. I.e. what we if had an enum for button and could do something like e.button \u003d\u003d RIGHT or e.button !\u003d LEFT \u0026\u0026 e.button !\u003d MIDDLE ... if there are mice with more than 3 buttons maybe we do need a greater than symbol which would make such a thing harder \"\u003e MIDDLE\" isn\u0027t exactly super intuitive either :P. Just a thought.",
+      "revId": "bdf6715c0885038d5cf03d6ca90c77273c158aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
