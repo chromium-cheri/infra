@@ -22,6 +22,30 @@
       "revId": "031f7380f47b4a0a831580ca37ca1fed63179058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056c7d6f_d77895de",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-12-11T00:08:30Z",
+      "side": 1,
+      "message": "It\u0027s actually 0.12 in https://cloud.google.com/appengine/docs/standard/python/tools/built-in-libraries-27.\n\nhmmmm. I am not sure if the builtin flask is really that old. AFAIK, a number of major changes have been made in 0.6 and after, and, I am afraid that gae_ts_mon.instrument_flask() may not work properly with flask-0.12. Probably, it won\u0027t cause any issue to Monorail, until Monorail passes a Flask app object to gae_ts_mon.initialize(). \n\nI will do some researches",
+      "parentUuid": "ad1645bd_1f67d697",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "031f7380f47b4a0a831580ca37ca1fed63179058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
