@@ -93,6 +93,30 @@
       "revId": "ff49410aff091dd7a09c7c0a0cf9da3f1ab04452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62f36bdd_6e012c27",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-11T20:19:06Z",
+      "side": 1,
+      "message": "SGTM - thanks for checking that!",
+      "parentUuid": "04022540_23533e5b",
+      "range": {
+        "startLine": 1125,
+        "startChar": 6,
+        "endLine": 1125,
+        "endChar": 25
+      },
+      "revId": "ff49410aff091dd7a09c7c0a0cf9da3f1ab04452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
