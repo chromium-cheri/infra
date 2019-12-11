@@ -1121,6 +1121,10 @@ export class MrIssueList extends connectStore(LitElement) {
    * @param {MouseEvent} e
    */
   _clickIssueRow(e) {
+    if (e.button > 1) {
+      // Not a left or middle click, likely right click. Do not navigate.
+      return;
+    }
     this._maybeOpenIssueRow(e, e.button === 1);
   }
 
