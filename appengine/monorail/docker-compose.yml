@@ -1,0 +1,36 @@
+version: "3"
+
+# Expects an existing depot checkout of the //infra or //infra_internal
+#
+# Modify references to /usr/local/google/home/pawalls/ to the root of your chrome repo.
+# This should be where infra/ and depot_tools/ are installed.
+#
+# chmod -R a+rX schema/
+# docker-compose build
+# docker-compose run --rm app make config_local
+# docker-compose run --rm app npm install
+# docker-compose run --rm app ./node_modules/webpack-cli/bin/cli.js
+# docker-compose up -d
+#
+# MySQL database data will be stored in /usr/local/google/mysql_data/
+
+services:
+        mysql:
+                image: "mysql:5.6"
+                ports: ["3306:3306"]
+                environment:
+                        - "MYSQL_ALLOW_EMPTY_PASSWORD=true"
+                        - "MYSQL_DATABASE=monorail"
+                volumes:
+                        - "/usr/local/google/monorail_mysql_data/:/var/lib/mysql/"
+                        - "./schema/:/docker-entrypoint-initdb.d/:ro"  # this directory must be chmod -R a+rX
+
+        app:
+                build:
+                        context: .
+                        dockerfile: Dockerfile.monorail  # gae.py chokes when ./Dockerfile present
+                depends_on: ["mysql"]
+                links: ["mysql"]
+                ports: ["8000:8000", "8080:8080", "8081:8081"]
+                volumes:
+                        - "/usr/local/google/home/pawalls/chrome_internal/:/app/"
