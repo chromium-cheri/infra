@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e36a319_f7272c47",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-11T18:56:31Z",
+      "side": 1,
+      "message": "Could we add a comment on why this check is here/why \u003e 1 works as a check? I could see myself in the future wondering why we do this.",
+      "range": {
+        "startLine": 1124,
+        "startChar": 4,
+        "endLine": 1124,
+        "endChar": 23
+      },
+      "revId": "ff49410aff091dd7a09c7c0a0cf9da3f1ab04452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b55099_488a4d7c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-11T18:56:31Z",
+      "side": 1,
+      "message": "Do we need to preventDefault() on auxiliary clicks that don\u0027t open issue rows? ie: on right click, would preventDefault() stop the right click menu from showing?",
+      "range": {
+        "startLine": 1125,
+        "startChar": 6,
+        "endLine": 1125,
+        "endChar": 25
+      },
+      "revId": "ff49410aff091dd7a09c7c0a0cf9da3f1ab04452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
