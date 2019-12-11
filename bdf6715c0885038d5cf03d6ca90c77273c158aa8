@@ -16,6 +16,24 @@
       "revId": "bdf6715c0885038d5cf03d6ca90c77273c158aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac30d321_3e3aa9d4",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-11T22:50:49Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. Fixed to be more readable!",
+      "parentUuid": "c58abf79_b505984c",
+      "revId": "bdf6715c0885038d5cf03d6ca90c77273c158aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
