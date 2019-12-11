@@ -1121,6 +1121,10 @@ export class MrIssueList extends connectStore(LitElement) {
    * @param {MouseEvent} e
    */
   _clickIssueRow(e) {
+    if (e.button > 1) {
+      e.preventDefault();
+      return;
+    }
     this._maybeOpenIssueRow(e, e.button === 1);
   }
 
