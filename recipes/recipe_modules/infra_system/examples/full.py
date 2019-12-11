@@ -23,3 +23,8 @@ def GenTests(api):
     yield (
         api.test(plat) +
         api.platform(plat, 64))
+
+  yield api.test(
+      'no gcc',
+      api.step_data('check for gcc', retcode=1),
+      api.step_data('check for gcc (2)', retcode=1))

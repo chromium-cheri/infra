@@ -141,12 +141,23 @@
   },
   {
     "cmd": [
+      "bash",
+      "-c",
+      "command -v gcc"
+    ],
+    "name": "check for gcc"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "RECIPE_REPO[depot_tools]/gclient.py",
       "runhooks"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go",
+    "env": {
+      "CGO_ENABLED": "0"
+    },
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -163,6 +174,9 @@
       "HEAD~"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra",
+    "env": {
+      "CGO_ENABLED": "0"
+    },
     "infra_step": true,
     "name": "get change list",
     "~followup_annotations": [
@@ -179,6 +193,9 @@
       "test",
       "run"
     ],
+    "env": {
+      "CGO_ENABLED": "0"
+    },
     "name": "recipe test"
   },
   {
@@ -188,6 +205,9 @@
       "[CACHE]/infra_gclient_with_go/infra/recipes/recipes.py",
       "lint"
     ],
+    "env": {
+      "CGO_ENABLED": "0"
+    },
     "name": "recipe lint"
   },
   {
@@ -198,6 +218,9 @@
       "/path/to/tmp/json"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go",
+    "env": {
+      "CGO_ENABLED": "0"
+    },
     "infra_step": true,
     "name": "init infra go env",
     "~followup_annotations": [
@@ -227,6 +250,9 @@
       "[CACHE]/infra_gclient_with_go/infra/go/test.py"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go",
+    "env": {
+      "CGO_ENABLED": "0"
+    },
     "name": "go tests"
   },
   {

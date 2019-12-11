@@ -141,6 +141,14 @@
   },
   {
     "cmd": [
+      "bash",
+      "-c",
+      "command -v gcc"
+    ],
+    "name": "check for gcc"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "RECIPE_REPO[depot_tools]/gclient.py",

@@ -26,14 +26,20 @@ class InfraSystemApi(recipe_api.RecipeApi):
 
     If `enabled` is False, this is a noop.
     """
-    if not enabled:
-      yield
-      return
+    env = {}
+    has_gcc = self.m.step(
+        'check for gcc', ['bash', '-c', 'command -v gcc'], ok_ret='any'
+    ).exc_result.retcode == 0
+    if not has_gcc:
+      env['CGO_ENABLED'] = "0"
 
-    sys_bin_path = self.sys_bin_path
-    self.m.path.mock_add_paths(sys_bin_path)
-    assert self.m.path.exists(sys_bin_path), (
-        'System binary path does not exist: %r' % (sys_bin_path,))
+    env_prefixes = {}
+    if enabled:
+      sys_bin_path = self.sys_bin_path
+      self.m.path.mock_add_paths(sys_bin_path)
+      assert self.m.path.exists(sys_bin_path), (
+          'System binary path does not exist: %r' % (sys_bin_path,))
+      env_prefixes['PATH'] = [sys_bin_path]
 
-    with self.m.context(env_prefixes={'PATH': [sys_bin_path]}):
+    with self.m.context(env=env, env_prefixes=env_prefixes):
       yield
