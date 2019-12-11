@@ -1,6 +1,14 @@
 [
   {
     "cmd": [
+      "bash",
+      "-c",
+      "command -v gcc"
+    ],
+    "name": "check for gcc"
+  },
+  {
+    "cmd": [
       "echo"
     ],
     "env_prefixes": {
@@ -9,6 +17,14 @@
       ]
     },
     "name": "dump env"
+  },
+  {
+    "cmd": [
+      "bash",
+      "-c",
+      "command -v gcc"
+    ],
+    "name": "check for gcc (2)"
   },
   {
     "cmd": [

@@ -123,7 +123,8 @@ def GenTests(api):
   yield (
     test('basic_arm64') +
     api.platform.arch('arm') +
-    diff('infra/stuff.py', 'go/src/infra/stuff.go')
+    diff('infra/stuff.py', 'go/src/infra/stuff.go') +
+    api.step_data('check for gcc', retcode=1)
   )
 
   yield (

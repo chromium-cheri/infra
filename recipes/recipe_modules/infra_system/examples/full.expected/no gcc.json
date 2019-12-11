@@ -1,0 +1,44 @@
+[
+  {
+    "cmd": [
+      "bash",
+      "-c",
+      "command -v gcc"
+    ],
+    "name": "check for gcc"
+  },
+  {
+    "cmd": [
+      "echo"
+    ],
+    "env": {
+      "CGO_ENABLED": "0"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "name": "dump env"
+  },
+  {
+    "cmd": [
+      "bash",
+      "-c",
+      "command -v gcc"
+    ],
+    "name": "check for gcc (2)"
+  },
+  {
+    "cmd": [
+      "echo"
+    ],
+    "env": {
+      "CGO_ENABLED": "0"
+    },
+    "name": "dump env (sane)"
+  },
+  {
+    "name": "$result"
+  }
+]

@@ -243,6 +243,7 @@ def GenTests(api):
 
   def test(name, builder, repo, project, bucket, plat, is_experimental=False,
            arch='intel'):
+
     return (
         api.test(name) +
         api.platform(plat, 64, arch) +
@@ -254,8 +255,11 @@ def GenTests(api):
 
   yield test('public-ci-linux', 'infra-continuous-trusty-64',
              PUBLIC_REPO, 'infra', 'ci', 'linux')
-  yield test('public-ci-linux-arm64', 'infra-continuous-trusty-64',
-             PUBLIC_REPO, 'infra', 'ci', 'linux', arch='arm')
+  yield (
+    test('public-ci-linux-arm64', 'infra-continuous-trusty-64',
+         PUBLIC_REPO, 'infra', 'ci', 'linux', arch='arm') +
+    api.step_data('check for gcc', retcode=1)
+  )
   yield test('public-ci-win', 'infra-continuous-win10-64',
              PUBLIC_REPO, 'infra', 'ci', 'win')
 
