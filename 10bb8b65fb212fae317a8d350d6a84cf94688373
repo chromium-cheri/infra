@@ -57,6 +57,30 @@
       "revId": "10bb8b65fb212fae317a8d350d6a84cf94688373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2612794_366d9804",
+        "filename": "appengine/monorail/static_src/shared/test/hotlist-constants.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-11T01:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfe9d533_bf82450e",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "10bb8b65fb212fae317a8d350d6a84cf94688373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
