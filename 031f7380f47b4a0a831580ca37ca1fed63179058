@@ -46,6 +46,30 @@
       "revId": "031f7380f47b4a0a831580ca37ca1fed63179058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ec785ee_1962f172",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-11T00:22:25Z",
+      "side": 1,
+      "message": "Yes, looks like it\u0027s very old.\n\"Note that although the App Engine Python 2.7 runtime environment has a bundled Flask library, that bundled library is an older version\"\n\nhttps://cloud.google.com/appengine/docs/standard/python/getting-started/python-standard-env#setting_up_libraries_to_enable_development\n\nSo we will have to install Flask through third_party or our vpython environment.",
+      "parentUuid": "056c7d6f_d77895de",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "031f7380f47b4a0a831580ca37ca1fed63179058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
