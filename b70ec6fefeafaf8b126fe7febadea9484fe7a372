@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86a0436b_42d3d1f1",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-12T19:33:13Z",
+      "side": 1,
+      "message": "nit: \\n",
+      "revId": "b70ec6fefeafaf8b126fe7febadea9484fe7a372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1583e08_3b49a561",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-12T19:33:13Z",
+      "side": 1,
+      "message": "consider reusing call_bare_go or even check_hello_world",
+      "range": {
+        "startLine": 466,
+        "startChar": 4,
+        "endLine": 466,
+        "endChar": 27
+      },
+      "revId": "b70ec6fefeafaf8b126fe7febadea9484fe7a372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad0f5b8_2331ceb7",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-12T19:33:13Z",
+      "side": 1,
+      "message": "nit: return \u003c....\u003e",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 472,
+        "endChar": 15
+      },
+      "revId": "b70ec6fefeafaf8b126fe7febadea9484fe7a372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
