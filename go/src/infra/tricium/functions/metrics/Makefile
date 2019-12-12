@@ -4,7 +4,10 @@
 # found in the LICENSE file.
 .PHONY: test clean
 
-metrics-analyzer:
+deploy:
+	GOOS=linux GOARCH=amd64 go build -o metrics_analyzer
+
+metrics-analyzer: 
 	go build -o metrics_analyzer
 
 test: metrics-analyzer
