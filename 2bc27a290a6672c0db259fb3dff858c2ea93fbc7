@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0093b5bd_4c120f52",
+        "filename": "go/src/infra/tricium/functions/metrics/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-12-12T03:57:24Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment for why this is a separate target. Something like\n\n\"# Make sure that the deployed binary is runnable on Linux, even if deploying from a different platform.\"",
+      "revId": "2bc27a290a6672c0db259fb3dff858c2ea93fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7d1ba2_c079f1fe",
+        "filename": "go/src/infra/tricium/functions/metrics/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2019-12-12T03:57:24Z",
+      "side": 1,
+      "message": "nit: While updating this file, let\u0027s add a trailing newline as well.",
+      "revId": "2bc27a290a6672c0db259fb3dff858c2ea93fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
