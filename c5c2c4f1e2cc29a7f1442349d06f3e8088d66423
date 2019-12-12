@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98449214_b993dbfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1379860
+      },
+      "writtenOn": "2019-12-12T18:04:08Z",
+      "side": 1,
+      "message": "\u003e \"unneccessary\" is a possible misspelling of \"unnecessary\".\n\nPlease Fix",
+      "parentUuid": "90c15d4b_d42fb8d3",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "c5c2c4f1e2cc29a7f1442349d06f3e8088d66423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
