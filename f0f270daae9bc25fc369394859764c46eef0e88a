@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4da4961_7fa9c770",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-12T23:50:31Z",
+      "side": 1,
+      "message": "what is the exact line between \"CQFlake\" and \"CQFlakeInfo\"? i.e. why these 2 fields aren\u0027t in _CQFlake?\n\nif this is because it is more convenient to return data in _IsTestFlakyOnCQAsync, then it is not a good reason. Simplicity of public API is way more important than simplicity of API impl. Could we return incomplete _CQFlake there instead? or pass test as param?",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 18
+      },
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6084876_d91d3b6d",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-12T23:50:31Z",
+      "side": 1,
+      "message": "how can this be false?",
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32644d47_d0f77174",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-12T23:50:31Z",
+      "side": 1,
+      "message": "we return True iff we return a non-nil second element of the tuple.\ntherefore the first element of the tuple is redundant",
+      "range": {
+        "startLine": 261,
+        "startChar": 20,
+        "endLine": 261,
+        "endChar": 24
+      },
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
