@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0cc8e9a_fb99bcb3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/pb.discovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-12T23:02:13Z",
+      "side": 1,
+      "message": "come from \"make gen\", seems some previous change doesn\u0027t sync.",
+      "revId": "3e4f5f9cce7ac248533298bb7ad158351a9edb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
