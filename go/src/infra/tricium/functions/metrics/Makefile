@@ -4,6 +4,10 @@
 # found in the LICENSE file.
 .PHONY: test clean
 
+# Make sure that the deployed binary is runnable on Linux, even if deploying from a different platform.
+deploy:
+	GOOS=linux GOARCH=amd64 go build -o metrics_analyzer
+
 metrics-analyzer:
 	go build -o metrics_analyzer
 
