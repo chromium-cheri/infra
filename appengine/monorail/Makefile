@@ -56,7 +56,7 @@ test:
 test_no_coverage:
 	../../test.py test appengine/monorail --no-coverage
 
-coverage:
+code_coverage:
 	@echo "Running tests + HTML coverage report in ~/monorail-coverage:"
 	../../test.py test appengine/monorail --html-report ~/monorail-coverage
 
