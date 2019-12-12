@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cbb45153_b44a7516",
+        "filename": "go/src/infra/tricium/functions/metrics/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-12-12T04:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0093b5bd_4c120f52",
+      "revId": "2bc27a290a6672c0db259fb3dff858c2ea93fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd7d1ba2_c079f1fe",
         "filename": "go/src/infra/tricium/functions/metrics/Makefile",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "2bc27a290a6672c0db259fb3dff858c2ea93fbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73cc45f5_c58468f1",
+        "filename": "go/src/infra/tricium/functions/metrics/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1369574
+      },
+      "writtenOn": "2019-12-12T04:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7d1ba2_c079f1fe",
+      "revId": "2bc27a290a6672c0db259fb3dff858c2ea93fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
