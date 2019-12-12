@@ -197,9 +197,14 @@ class _CQFlakesRequest(messages.Message):
   tests = messages.MessageField(_StepAndTestName, 4, repeated=True)
 
 
+class _CQFlakeInfo(messages.Message):
+  affected_gerrit_changes = messages.IntegerField(1, repeated=True)
+  monorail_issue = messages.IntegerField(2, required=True)
+
+
 class _CQFlake(messages.Message):
   test = messages.MessageField(_StepAndTestName, 1, required=True)
-  affected_gerrit_changes = messages.IntegerField(2, repeated=True)
+  info = messages.MessageField(_CQFlakeInfo, 2, required=True)
 
 
 class _CQFlakeResponse(messages.Message):
@@ -214,6 +219,7 @@ def _IsTestFlakyOnCQAsync(project, bucket, builder, step_ui_name, test_name):
   CQ is as following:
   1. >= 3 different CLs have a failed step due to this test within the past 24h.
   2. >= 1 CL have a failed step due to this test within the past 12h.
+  3. A bug has been filed for this flaky test.
 
   These rules are designed to be conservative and are subject to change based on
   user feedback.
@@ -221,7 +227,7 @@ def _IsTestFlakyOnCQAsync(project, bucket, builder, step_ui_name, test_name):
   Returns:
     A future object that wraps a tuple of two elements: the first one is a
     boolean value indicating whether the test is flaky, and the second one is a
-    list of uniquely affected CLs that explains why the test is flaky.
+    _CQFlakeInfo.
   """
   query = FlakeOccurrence.query(
       FlakeOccurrence.flake_type == FlakeType.RETRY_WITH_PATCH,
@@ -237,10 +243,25 @@ def _IsTestFlakyOnCQAsync(project, bucket, builder, step_ui_name, test_name):
   active_start = time_util.GetDatetimeBeforeNow(hours=12)
   is_active = any(o.time_happened > active_start for o in occurrences)
 
-  if len(unique_cls) >= 3 and is_active:
-    raise ndb.Return((True, list(unique_cls)))
+  if len(unique_cls) < 3 or not is_active:
+    raise ndb.Return((False, None))
 
-  raise ndb.Return((False, None))
+  if not occurrences[0].key.parent():
+    raise ndb.Return((False, None))
+
+  parent_flake = yield occurrences[0].key.parent().get_async()
+
+  if not parent_flake:
+    raise ndb.Return((False, None))
+
+  issue = yield parent_flake.flake_issue_key.get_async()
+  if not issue:
+    raise ndb.Return((False, None))
+
+  raise ndb.Return((True,
+                    _CQFlakeInfo(
+                        affected_gerrit_changes=list(unique_cls),
+                        monorail_issue=issue.issue_id)))
 
 
 @Cached(
@@ -1049,12 +1070,14 @@ class FindItApi(remote.Service):
     ]
     flakes = []
     for t, f in zip(request.tests, futures):
-      is_flaky, affected_cls = f.get_result()
+      is_flaky, flake_info = f.get_result()
       if not is_flaky:
         continue
 
       # A list of CLs are used for communication and debugging, so 5 is enough.
-      flakes.append(_CQFlake(test=t, affected_gerrit_changes=affected_cls[:5]))
+      flake_info.affected_gerrit_changes = (
+          flake_info.affected_gerrit_changes[:5])
+      flakes.append(_CQFlake(test=t, info=flake_info))
 
     response = _CQFlakeResponse(flakes=flakes)
     logging.info('Response: %s', response)
