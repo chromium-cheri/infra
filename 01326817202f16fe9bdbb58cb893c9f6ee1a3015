@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d53405fa_5321829f",
+        "filename": "appengine/monorail/doc/design/how-search-works.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-13T22:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07cd2ce8_5860861f",
+      "range": {
+        "startLine": 111,
+        "startChar": 41,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "01326817202f16fe9bdbb58cb893c9f6ee1a3015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f1150af_7064e3e8",
         "filename": "appengine/monorail/doc/design/how-search-works.md",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-13T19:04:32Z",
       "side": 1,
       "message": "\"project query\"? if i\u0027m understanding this sentence correctly",
+      "range": {
+        "startLine": 205,
+        "startChar": 38,
+        "endLine": 205,
+        "endChar": 51
+      },
+      "revId": "01326817202f16fe9bdbb58cb893c9f6ee1a3015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe64c49_4b7d8ccb",
+        "filename": "appengine/monorail/doc/design/how-search-works.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-13T22:18:53Z",
+      "side": 1,
+      "message": "Thanks for pointing out that that was unclear.  I reworded this part of the paragraph.",
+      "parentUuid": "4f1150af_7064e3e8",
       "range": {
         "startLine": 205,
         "startChar": 38,
