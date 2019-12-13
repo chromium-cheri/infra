@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de622f1b_1439083f",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-13T21:40:15Z",
+      "side": 1,
+      "message": "Naming nit: please update this function name since it doesn\u0027t return a bool now.",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 25
+      },
+      "revId": "6bb9523e948c01ad90950b34a97e5c63540d300c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eba2554_118abfac",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-13T21:40:15Z",
+      "side": 1,
+      "message": "Optional: If you use key_only here, you can easily parse the issue_id from the key and save a ndb get.",
+      "range": {
+        "startLine": 254,
+        "startChar": 59,
+        "endLine": 254,
+        "endChar": 60
+      },
+      "revId": "6bb9523e948c01ad90950b34a97e5c63540d300c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
