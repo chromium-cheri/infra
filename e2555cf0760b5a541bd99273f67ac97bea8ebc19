@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec6c3a8a_838cd37e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:46:38Z",
+      "side": 1,
+      "message": "general comment:\n\nprobably this should be add-labstations \u0026 AddLabstations as batch addition is supported.\n\nThe shortdesc/longdesc is not that consistent with the context of batch deployment.",
+      "revId": "e2555cf0760b5a541bd99273f67ac97bea8ebc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
