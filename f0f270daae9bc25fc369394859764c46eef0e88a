@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6b341ca_b35eda25",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-13T21:06:53Z",
+      "side": 1,
+      "message": "Convenience is a side-effect, but not the motivation. I was trying to follow [1], but it seems that my understanding was wrong, fixed.\n\n[1]: https://engdoc.corp.google.com/eng/doc/devguide/proto/api.md?cl\u003dhead##11-group-related-fields-into-a-new-message-rarely-make-that-a-nested-message",
+      "parentUuid": "c4da4961_7fa9c770",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 18
+      },
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6084876_d91d3b6d",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f575c015_1c89d83a",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-13T21:06:53Z",
+      "side": 1,
+      "message": "It shouldn\u0027t, unless there is a bug, so it was more of defensive programming. After thinking more about it, it seems that it\u0027s better to rather have it result in 500 so that these bugs can be surfaced. Removed.",
+      "parentUuid": "e6084876_d91d3b6d",
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "2a8da86a_3690a487",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-13T21:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32644d47_d0f77174",
+      "range": {
+        "startLine": 261,
+        "startChar": 20,
+        "endLine": 261,
+        "endChar": 24
+      },
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "403400a0_693a80af",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b43e151_264be2e8",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-13T21:06:53Z",
+      "side": 1,
+      "message": "Good point! We do want the final issue, but I thought the issue will be automatically updated, but turns out I\u0027m wrong, and the merge is tracked in a different property. Done.",
+      "parentUuid": "403400a0_693a80af",
+      "range": {
+        "startLine": 264,
+        "startChar": 45,
+        "endLine": 264,
+        "endChar": 53
+      },
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

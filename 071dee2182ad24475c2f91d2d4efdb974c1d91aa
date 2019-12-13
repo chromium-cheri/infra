@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a898432a_8efefcb1",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-13T21:06:53Z",
+      "side": 0,
+      "message": "Unless I missed something, but this function is not used outside of this file, and its functionality is pretty much a duplicate of GetMostUpdatedIssue, so I\u0027ve consolidated them into one.",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 25
+      },
+      "revId": "071dee2182ad24475c2f91d2d4efdb974c1d91aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
