@@ -248,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "12cc4a3b_93b3538c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/batch-update-duts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-13T17:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af02d126_e0fb2364",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f2f3899_3f5eaf09",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
         "patchSetId": 5
