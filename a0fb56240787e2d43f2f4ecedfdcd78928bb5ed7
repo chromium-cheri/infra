@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "647f5ba7_77377b40",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-13T06:17:10Z",
+      "side": 1,
+      "message": "this codebase sometimes uses \"bp\" for build proto. Consider it here, since it is use a lot below",
+      "range": {
+        "startLine": 246,
+        "startChar": 14,
+        "endLine": 246,
+        "endChar": 25
+      },
+      "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "533f2e89_80e4b2ff",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 1
@@ -13,6 +36,47 @@
       "writtenOn": "2019-12-13T06:07:37Z",
       "side": 1,
       "message": "I don\u0027t understand what dimension is.",
+      "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f7e6634_838bc303",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-13T06:17:10Z",
+      "side": 1,
+      "message": "yes, we should, because they are also overridable. see below",
+      "parentUuid": "533f2e89_80e4b2ff",
+      "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b31715_b326a4fa",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-13T06:17:10Z",
+      "side": 1,
+      "message": "should be copied because the priority of the orig build might have been specified via ScheduleBuildRequest.priority",
+      "range": {
+        "startLine": 254,
+        "startChar": 19,
+        "endLine": 254,
+        "endChar": 27
+      },
       "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
