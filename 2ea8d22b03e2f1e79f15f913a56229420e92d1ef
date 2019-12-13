@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abe19228_88f534a6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/hwid_server.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-13T02:19:40Z",
+      "side": 1,
+      "message": "Just wondering: is this \"SKU\" or \"HWID_SKU\"?",
+      "revId": "2ea8d22b03e2f1e79f15f913a56229420e92d1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
