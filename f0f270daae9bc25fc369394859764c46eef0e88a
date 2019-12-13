@@ -62,6 +62,29 @@
       "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403400a0_693a80af",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-12-13T17:30:58Z",
+      "side": 1,
+      "message": "If this issue has been merged into another one, which issue do you want to show?",
+      "range": {
+        "startLine": 264,
+        "startChar": 45,
+        "endLine": 264,
+        "endChar": 53
+      },
+      "revId": "f0f270daae9bc25fc369394859764c46eef0e88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
