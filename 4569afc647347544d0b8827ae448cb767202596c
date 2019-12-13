@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "947b57cf_c0340401",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-13T07:48:27Z",
+      "side": 1,
+      "message": "ok, will split that into another cl.",
+      "parentUuid": "b3e4c02c_8240efe2",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 57
+      },
+      "revId": "4569afc647347544d0b8827ae448cb767202596c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f8893eb_e37243a4",
         "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-12T22:28:03Z",
       "side": 1,
       "message": "Does this secret keep not changed? my understanding is yes, so let\u0027s move it to where the project is setup, and use gaesecret.Get(ctx) everytime to get the secret?",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "4569afc647347544d0b8827ae448cb767202596c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880ee8ef_608a4a6f",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-13T07:48:27Z",
+      "side": 1,
+      "message": "ok, will split that into another cl.",
+      "parentUuid": "0f8893eb_e37243a4",
       "range": {
         "startLine": 43,
         "startChar": 1,
@@ -62,6 +110,24 @@
       "revId": "4569afc647347544d0b8827ae448cb767202596c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710799b5_45fb11c9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-13T07:48:27Z",
+      "side": 1,
+      "message": "OK, my understanding was not correct.",
+      "parentUuid": "7af38770_8776abc3",
+      "revId": "4569afc647347544d0b8827ae448cb767202596c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
