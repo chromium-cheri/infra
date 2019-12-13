@@ -80,6 +80,23 @@
       "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58940e15_9ff36c12",
+        "filename": "infra/libs/buildbucket/proto/rpc_prpc_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-13T19:48:48Z",
+      "side": 1,
+      "message": "this shouldn\u0027t change, at least not as part of this CL.",
+      "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
