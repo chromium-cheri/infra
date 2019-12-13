@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "982c5650_02ec3df5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:20:29Z",
+      "side": 1,
+      "message": "always",
+      "range": {
+        "startLine": 30,
+        "startChar": 51,
+        "endLine": 30,
+        "endChar": 58
+      },
+      "revId": "ceab652f1f065716a5c2d2c7c2b754555d55748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e535ac3b_3402faf5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:20:29Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "ceab652f1f065716a5c2d2c7c2b754555d55748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5660ab_08aeeb64",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:20:29Z",
+      "side": 1,
+      "message": "not sure why we need to check it first, seems it equals to\n\nlab.Common.Labels.OsType \u003d \u0026SchedulableLabels_OS_TYPE_LABSTATION ?",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 2
+      },
+      "revId": "ceab652f1f065716a5c2d2c7c2b754555d55748a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
