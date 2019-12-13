@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "5bb2bac3_cc8034ce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-13T17:50:22Z",
+      "side": 1,
+      "message": "sure, if it\u0027s duplicated we have a data problem.\n\nI\u0027m wondering if we should detect it here.",
+      "parentUuid": "1ece59b8_d6582d74",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c6b6254_d3c0aae0",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 5
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "if it\u0027s empty, ok will be false as hostnameToProperty won\u0027t contain any empty hostname.",
       "parentUuid": "3c6b6254_d3c0aae0",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf43060e_63c079de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-13T17:50:22Z",
+      "side": 1,
+      "message": "Can we log it if the hostname is empty?\n\nI think being defensive is beneficial if the way the inventory is stored changes.",
+      "parentUuid": "1b1496ef_ef0a5441",
       "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -265,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "9a4a7455_032c1740",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-13T17:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47cc73e2_0bc5dd68",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27fecc37_ac79eec1",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
         "patchSetId": 5
@@ -297,6 +351,24 @@
       "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7231bae_aa88010c",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-13T17:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6fffa0_8491b307",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -367,6 +439,24 @@
       "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf1c3b3_0ab559fa",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/update_specs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-13T17:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870a7052_b5b949ef",
+      "revId": "6036b1409d599792cf08eb3f12ca026e8a6c82da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
