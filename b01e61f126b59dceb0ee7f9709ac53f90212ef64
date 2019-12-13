@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a78f16ea_619525b6",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:30:42Z",
+      "side": 1,
+      "message": "should be sku",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f945d3_2c3aee7d",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:30:42Z",
+      "side": 1,
+      "message": "I think everything can come from dutlabel:\n\n1) HWID_INFO_SKU \u0026 HWID_INFO_BOM are not actually used\n2) no need to call hwidserver twice to get the info.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b4831b_ea756c20",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:30:42Z",
+      "side": 1,
+      "message": "variant \u0026 sku are not the same?\n\nvariant:nautiluslte\nsku:nautilus_IntelR_CeleronR_CPU_3965Y_1_50GHz_4GB",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dee2150_25922ee6",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-13T17:30:42Z",
+      "side": 1,
+      "message": "phase comes from manufacturing_config. you want to get variant \u0026 sku?",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
