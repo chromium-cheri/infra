@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36f15b5a_cb1d8a83",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-13T18:14:49Z",
+      "side": 1,
+      "message": "Nit: It would be good to add a docstring or comment to clarify that hotlist_items could be sorted by any columns, not always by rank already.",
+      "revId": "d8966886b7c3a515ad405b63b6c6e96da9014abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
