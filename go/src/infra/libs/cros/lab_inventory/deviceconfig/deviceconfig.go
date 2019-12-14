@@ -124,7 +124,7 @@ func updateDatastoreCache(ctx context.Context, allCfgs *device.AllConfigs) error
 // UpdateDeviceConfigCache updates the datastore cache for all device config
 // data.
 func UpdateDeviceConfigCache(ctx context.Context, client gitiles.GitilesClient, project, committish, path string) error {
-	logging.Debugf(ctx, "Downloading the device config file %s/%s from gitiles repo", project, path)
+	logging.Debugf(ctx, "Downloading the device config file %s:%s:%s from gitiles repo", project, committish, path)
 	req := &gitiles.DownloadFileRequest{
 		Project:    project,
 		Committish: committish,
