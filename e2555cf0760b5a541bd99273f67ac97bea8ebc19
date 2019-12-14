@@ -16,6 +16,24 @@
       "revId": "e2555cf0760b5a541bd99273f67ac97bea8ebc19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fba5d5d5_dc42e5da",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2019-12-14T04:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6c3a8a_838cd37e",
+      "revId": "e2555cf0760b5a541bd99273f67ac97bea8ebc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
