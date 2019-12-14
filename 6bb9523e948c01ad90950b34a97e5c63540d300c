@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fc08d682_a345908e",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-14T00:18:04Z",
+      "side": 1,
+      "message": "I was always assuming it\u0027s better not to parse keys, but it seems that I\u0027m wrong, so uploading a new patch for this.",
+      "parentUuid": "28caf1e3_ea151ca4",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 25
+      },
+      "revId": "6bb9523e948c01ad90950b34a97e5c63540d300c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3eba2554_118abfac",
         "filename": "appengine/findit/endpoint_api.py",
         "patchSetId": 4
