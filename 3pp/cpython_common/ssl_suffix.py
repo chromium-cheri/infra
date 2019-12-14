@@ -128,6 +128,21 @@ def _darwin_synthesize_cert_pem():
       CF.CFRelease(itm)
 
 
+def _win_synthesize_cert_pem():
+  import io
+  import wincertstore  # installed on windows copies of 3pp cpython
+
+  cert_pem = io.StringIO()
+  for storename in ("CA", "ROOT"):
+    store = wincertstore.CertSystemStore(storename)
+    try:
+      for cert in store.itercerts():
+        cert_pem.write(cert.get_pem())
+    finally:
+      store.close()
+  return cert_pem.getvalue()
+
+
 def _linux_find_load_verify_locations_kwargs():
   kwargs = {}
 
@@ -176,6 +191,16 @@ def _override_set_default_verify_paths():
     # If you install new certs in the various keychains, you'll need to restart
     # the python process... but that seems like a fair tradeoff to make.
     kwargs = {'cadata': _darwin_synthesize_cert_pem()}
+
+  elif _ssl_suffix_sys.platform.startswith('win'):
+    # On Windows, we can use the handy wincertstore lib (installed in all copies
+    # of 3pp/cpython*) to pull the system certs directly from Windows via th
+    # CertEnumCertificatesInStore family of functions. We calculate them once
+    # and cache them.
+    #
+    # If you install new certs in the various keychains, you'll need to restart
+    # the python process... but that seems like a fair tradeoff to make.
+    kwargs = {'cadata': _win_synthesize_cert_pem()}
 
   elif _ssl_suffix_sys.platform.startswith('linux'):
     # On linux we have an easier job; we search well-known locations for
