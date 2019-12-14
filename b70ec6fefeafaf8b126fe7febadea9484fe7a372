@@ -61,6 +61,30 @@
     },
     {
       "key": {
+        "uuid": "88f5fedd_4dc0b2ea",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-12-14T00:27:24Z",
+      "side": 1,
+      "message": "Added not for why not",
+      "parentUuid": "b1583e08_3b49a561",
+      "range": {
+        "startLine": 466,
+        "startChar": 4,
+        "endLine": 466,
+        "endChar": 27
+      },
+      "revId": "b70ec6fefeafaf8b126fe7febadea9484fe7a372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bad0f5b8_2331ceb7",
         "filename": "go/bootstrap.py",
         "patchSetId": 3
@@ -81,6 +105,30 @@
       "revId": "b70ec6fefeafaf8b126fe7febadea9484fe7a372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83fa0ac9_0dbf26a8",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-12-14T00:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad0f5b8_2331ceb7",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 472,
+        "endChar": 15
+      },
+      "revId": "b70ec6fefeafaf8b126fe7febadea9484fe7a372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
