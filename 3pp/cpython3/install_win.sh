@@ -25,6 +25,13 @@ mv SourceDir/* "$PREFIX/bin"
 # Install pip_bootstrap things.
 "$PREFIX/bin/python.exe" "$(where pip_bootstrap.py)" "$PREFIX/bin"
 
+# Install wincertstore and patch up the ssl module.
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
+WINCERTSTORE_WHL_FILE="wincertstore-0.2-py2.py3-none-any.whl"
+WINCERTSTORE_PATH="$SCRIPT_DIR/../cpython_common/$WINCERTSTORE_WHL_FILE"
+"$PREFIX/bin/python.exe" -m pip install "$WINCERTSTORE_PATH"
+cat < "$SCRIPT_DIR/../cpython_common/ssl_suffix.py" >> "$PREFIX/bin/lib/ssl.py"
+
 # This is full of .exe shims which don't work correctly unless you put
 # python.exe on %PATH% (via a hack in pip_bootstrap.py). Currently (2018/11/12)
 # we don't put python.exe on %PATH% for devs, and we don't use these shims on
