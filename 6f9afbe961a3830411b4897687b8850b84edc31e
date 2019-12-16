@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "3a57733b_3777925b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-16T23:31:07Z",
+      "side": 1,
+      "message": "requestUpdate() generates a separate update from the update created by setting this._csvDataHref - Lit-Element probably batches these, but I wonder how those updates end up reacting - ie: would the old value of _csvDataHref in this update always be undefined because the requestUpdate() update overrides the implicit update? \n\nI don\u0027t think it makes a difference here, but for this reason, I\u0027d be hesitant to spread await this.requestUpdate(); as a replacement for await element.updateComplete; as a recommended practice.",
+      "parentUuid": "1d982578_4745e209",
+      "range": {
+        "startLine": 1252,
+        "startChar": 4,
+        "endLine": 1252,
+        "endChar": 45
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760a1e33_81970053",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 8
@@ -282,6 +306,30 @@
       "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c1235ff_c24e3d5f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-16T23:31:07Z",
+      "side": 1,
+      "message": "Per in-person discussion I\u0027m okay with leaving this as is. It\u0027s not a big difference either way and having one less document.createElement in the codebase probably helps with encouraging best practices. \n\nI do want to record some points from our discussion/add a bit, for posterity: \n\n- One way to see this is that functionality to download a file need not be coupled to a specific component or lit-element rendering at all. ie: I could see a world in which we made a \"downloadDataURI()\" helper function or similar that was packaged separately from any elements and whether that function used an \u003ca\u003e tag or not to cause the download to happen was an implementation detail. In this case it\u0027s not a huge deal since we don\u0027t anticipate sharing this function, but that\u0027s kind of the spirit of the \"it\u0027s okay to use document.createElement() here\" suggestion.\n- Lines of code is similar either way. Using lit-element for this adds a few extra property declarations + CSS + template code, but it\u0027s not much.\n- document.createElement() is generally discouraged because it can be used to render DOM outside of the core render cycle of an element. It\u0027s probably good regardless to avoid this pattern even  if it\u0027s \"okay in this case\".",
+      "parentUuid": "de35c2ed_9a04f606",
+      "range": {
+        "startLine": 1254,
+        "startChar": 4,
+        "endLine": 1255,
+        "endChar": 27
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
