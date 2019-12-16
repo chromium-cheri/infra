@@ -52,6 +52,24 @@
       "revId": "e1c2d140d830ce7e5de8751fc08194c12e86cb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87331821_e869daf2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T23:25:48Z",
+      "side": 1,
+      "message": "It will be a change that takes a while. In short-term, discussed with lab ops and they\u0027re aware of the crashed issues and can tolerate it a little bit.",
+      "parentUuid": "e47fbf33_085b1947",
+      "revId": "e1c2d140d830ce7e5de8751fc08194c12e86cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
