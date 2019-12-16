@@ -156,7 +156,7 @@ export class MrSearchBar extends LitElement {
         @keypress=${this._submitSearchWithKeypress}
       >
         <div class="select-container">
-          <i class="material-icons">arrow_drop_down</i>
+          <i class="material-icons" role="presentation">arrow_drop_down</i>
           <select id="can" name="can" @change=${this._redirectOnSelect} aria-label="Search scope">
             <optgroup label="Search within">
               <option
