@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18c5bd77_6390e7f4",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-16T20:09:06Z",
+      "side": 1,
+      "message": "Naming is the hardest problem in software engineering. I\u0027d like to make this a static name rather than dynamically generated. I\u0027m thinking \"monorail-issues.csv\"",
+      "range": {
+        "startLine": 259,
+        "startChar": 45,
+        "endLine": 259,
+        "endChar": 57
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
