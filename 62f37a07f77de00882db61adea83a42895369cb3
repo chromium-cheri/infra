@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee1a2d5e_4ba452bf",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-16T16:36:48Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 49
+      },
+      "revId": "62f37a07f77de00882db61adea83a42895369cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
