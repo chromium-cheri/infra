@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f77678d6_9c67228f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-16T21:50:34Z",
+      "side": 1,
+      "message": "We could still design this in a way where it could be re-used with hotlists if it was split out, but I\u0027m okay with keeping this in the issue list as long as we can update the HTML to be more semantic.",
+      "parentUuid": "0aa8b3fb_f88bb28e",
+      "range": {
+        "startLine": 256,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 42
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18c5bd77_6390e7f4",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 8
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Implemented it this way to avoid directly manipulating the DOM, ie document.createElement or document.append.",
       "parentUuid": "760a1e33_81970053",
+      "range": {
+        "startLine": 1254,
+        "startChar": 4,
+        "endLine": 1255,
+        "endChar": 27
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de35c2ed_9a04f606",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-16T21:50:34Z",
+      "side": 1,
+      "message": "I understand and to be clear on the suggestion: document.createElement wouldn\u0027t render the link as long as it wasn\u0027t added to document.body or any of its children. \n\nEven though createElement would be directly creating an element, in this case I think direct DOM creation is OK since the point of the component isn\u0027t really to be rendered but rather to be created in order to use a particular feature available in native elements. In general, I\u0027d say that we should avoid doing direct DOM manipulation, but I think this sort of use is an edge case.\n\nI\u0027m sort of leaning towards this approach here because it would allow this function not to be async, not to cause extra element re-renders, and wouldn\u0027t need to be hidden since it\u0027s not rendered to begin with.",
+      "parentUuid": "d88740d6_0bb6ba47",
       "range": {
         "startLine": 1254,
         "startChar": 4,
