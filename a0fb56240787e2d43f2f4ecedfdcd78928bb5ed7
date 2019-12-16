@@ -181,6 +181,24 @@
       "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e7dd610_c9c5e6bc",
+        "filename": "infra/libs/buildbucket/proto/rpc_prpc_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-16T03:23:32Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/1968782",
+      "parentUuid": "20d66204_702b6a7f",
+      "revId": "a0fb56240787e2d43f2f4ecedfdcd78928bb5ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
