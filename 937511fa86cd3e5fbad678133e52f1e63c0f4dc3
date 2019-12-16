@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74226aa0_028188de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T18:19:01Z",
+      "side": 1,
+      "message": "I don\u0027t get this change properly. why only call getStableVersionImplNoHostname for beaglebone? You\u0027re implying that labstation has servo also?\n\nseems to me it should be:\n\nif looksLikeServo(hostname) || lookslikelabstation(hostname) {\n    return getStableVersionImplNoHostname(ctx, buildTarget, model)\n}\n\nand in getStableVersionImplNoHostname, return after getting cros version.",
+      "revId": "937511fa86cd3e5fbad678133e52f1e63c0f4dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd2fbec_201c80e9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T18:19:01Z",
+      "side": 1,
+      "message": "if it\u0027s beaglebone, just return here.",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "revId": "937511fa86cd3e5fbad678133e52f1e63c0f4dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
