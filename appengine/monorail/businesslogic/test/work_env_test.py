@@ -1566,12 +1566,21 @@ class WorkEnvTest(unittest.TestCase):
         comment_id=mock.ANY)
 
   def testConvertIssueApprovalsTemplate_NoSuchTemplate(self):
+    self.SignIn()
     issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111, issue_id=78901)
     self.services.template.GetTemplateByName.return_value = None
     config = self.services.config.GetProjectConfig(self.cnxn, 789)
     with self.assertRaises(exceptions.NoSuchTemplateException):
       self.work_env.ConvertIssueApprovalsTemplate(
           config, issue, 'template_name', 'comment')
+
+  def testConvertIssueApprovalsTemplate_MissingEditPermissions(self):
+    self.SignIn(222)
+    issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111, issue_id=78901)
+    config = self.services.config.GetProjectConfig(self.cnxn, 789)
+    with self.assertRaises(permissions.PermissionException):
+      self.work_env.ConvertIssueApprovalsTemplate(config, issue,
+                                                  'template_name', 'comment')
 
   @mock.patch(
       'features.send_notifications.PrepareAndSendIssueBlockingNotification')
