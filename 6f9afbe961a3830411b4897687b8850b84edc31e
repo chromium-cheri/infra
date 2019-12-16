@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "490afd86_394989de",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-16T21:34:07Z",
+      "side": 1,
+      "message": "Yeah this is not great. Ideally, I can make a \u003ctr\u003e\u003ctd\u003e\u003ca /\u003e\u003c/td\u003e\u003c/tr\u003e where the td can be spanning the entire row. I\u0027ll find something better",
+      "parentUuid": "fc7a7f18_a9b27001",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 17
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "43f4c29a_8a4747f8",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-16T21:10:11Z",
       "side": 1,
       "message": "Technically the main :host element in \u003cmr-issue-list\u003e is functioning as a \u003ctable\u003e tag (ie: it has \"display: table;\" and role\u003d\"table\" set to make this possible. \n\nSo having a \u003cdiv\u003e in the middle of the table is technically invalid markup - Would it make sense to move this function outside of \u003cmr-issue-list\u003e and into either its own component, rendered on \u003cmr-list-page\u003e?",
+      "range": {
+        "startLine": 256,
+        "startChar": 6,
+        "endLine": 256,
+        "endChar": 42
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa8b3fb_f88bb28e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-16T21:34:07Z",
+      "side": 1,
+      "message": "Oh good catch. Definitely want this to stay in mr-issue-list rather than being extracted to a parent. Hotlist also should have the CSV download functionality.",
+      "parentUuid": "43f4c29a_8a4747f8",
       "range": {
         "startLine": 256,
         "startChar": 6,
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1d982578_4745e209",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-16T21:34:07Z",
+      "side": 1,
+      "message": "I agree that updating this._csvDataHref should already request an update, I think await this.requestUpdate(\u0027_csvDataHref\u0027) just reads better.",
+      "parentUuid": "d4451d9a_58b2a19e",
+      "range": {
+        "startLine": 1252,
+        "startChar": 4,
+        "endLine": 1252,
+        "endChar": 45
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "760a1e33_81970053",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 8
@@ -129,6 +201,30 @@
       "writtenOn": "2019-12-16T21:10:11Z",
       "side": 1,
       "message": "Since this._dataLink is a hidden element that\u0027s only constructed for the purpose of being clicked on for a download, could we get away with adding the data link to an element that we never actually render in our DOM tree? ie: \n\nconst dataLink \u003d document.createElement(\u0027a\u0027);\ndataLink.href \u003d constructHref(csvDataString);\ndataLink.click();",
+      "range": {
+        "startLine": 1254,
+        "startChar": 4,
+        "endLine": 1255,
+        "endChar": 27
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88740d6_0bb6ba47",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-16T21:34:07Z",
+      "side": 1,
+      "message": "Implemented it this way to avoid directly manipulating the DOM, ie document.createElement or document.append.",
+      "parentUuid": "760a1e33_81970053",
       "range": {
         "startLine": 1254,
         "startChar": 4,
