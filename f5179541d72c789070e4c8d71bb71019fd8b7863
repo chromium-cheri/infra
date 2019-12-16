@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13601880_4fe1a4d0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "please remove, the previous logging for buildTarget \u0026 model already show clearly it\u0027s beaglebone.",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 0
+      },
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f0d1a2_52974b30",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "insert here:\n\nif buildTarget \u003d\u003d beagleboneServo {\n    return out, nil\n}",
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61978e7_b68b0bfe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 37
+      },
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ecf4cc3_6ab43e85",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 46
+      },
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95c0f695_85a3632d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "looksLikeServo(hostname)",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 11
+      },
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1307d080_b60ac34f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "looksLikeLabstation(hostname)",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 16
+      },
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c16b1e_ee87b355",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "if looksLikeLabstation(hostname) {\n    return out, nil\n}",
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d67989_a0d890d8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 2
+      },
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741c5364_73d91f65",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-16T19:48:21Z",
+      "side": 1,
+      "message": "add logging",
+      "range": {
+        "startLine": 470,
+        "startChar": 2,
+        "endLine": 470,
+        "endChar": 16
+      },
+      "revId": "f5179541d72c789070e4c8d71bb71019fd8b7863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
