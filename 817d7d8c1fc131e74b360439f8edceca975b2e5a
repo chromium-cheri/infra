@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60175729_e0457fd2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-16T18:07:56Z",
+      "side": 1,
+      "message": "This attribute to property binding difference is the only functional change in this CL.",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 11
+      },
+      "revId": "817d7d8c1fc131e74b360439f8edceca975b2e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
