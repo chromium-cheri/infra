@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7fdb36da_2598036e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-12-16T20:14:59Z",
+      "side": 1,
+      "message": "Could this be changed to self.user_2.user_id\n\nI\u0027ve been doing this for new tests. e.g. if we have some self.admin_user\nto test permissions for admins\nwe can do self.SignIn(self.admin_user.user_id)\n\nwhich would be more clear than self.SignIn(444)",
+      "range": {
+        "startLine": 1578,
+        "startChar": 16,
+        "endLine": 1578,
+        "endChar": 19
+      },
+      "revId": "17ea9f0eea159e3df9c804834d74f62be2e9b0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b6c4c215_8674bf40",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 1
