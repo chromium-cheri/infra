@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "965b7d60_092fd789",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-17T00:27:59Z",
+      "side": 1,
+      "message": "Yes, requestUpdate()\u0027s update and this._csvDataHref \u003d\u0027s update are batched together.\nThe old value behaves exactly the same as if you had simply set this._csvDataHref",
+      "parentUuid": "3a57733b_3777925b",
+      "range": {
+        "startLine": 1252,
+        "startChar": 4,
+        "endLine": 1252,
+        "endChar": 45
+      },
+      "revId": "6f9afbe961a3830411b4897687b8850b84edc31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760a1e33_81970053",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 8
