@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a79910e_09471c60",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-17T22:08:07Z",
+      "side": 1,
+      "message": "By using opacity to hide the shortlink, we can hide it in a way where it\u0027s still focusable (ie: can be accessed by tabbing to it). With this extra focus style, we make it so that the shortlink is shown when a user tabs to it. \n\nThis function can be tested without a screenreader by tabbing through the list view.",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 43
+      },
+      "revId": "89118de96c78adf0213e45ae50967715bbed567e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05957061_36504ca9",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-17T22:08:07Z",
+      "side": 0,
+      "message": "These labels were reversed. They should say what action checking the checkbox, in the current list state, will cause.",
+      "range": {
+        "startLine": 232,
+        "startChar": 18,
+        "endLine": 232,
+        "endChar": 74
+      },
+      "revId": "ca2059f75366089d3bd2f8395eba39ac1a808d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b10bc1c_a9ebc85f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star-button/mr-star-button.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-17T22:08:07Z",
+      "side": 0,
+      "message": "In the past, this tooltip seemed to not get read when you focused the star button because it was  in a child of the focused \u003cbutton\u003e compnent.",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 78
+      },
+      "revId": "ca2059f75366089d3bd2f8395eba39ac1a808d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
