@@ -22,6 +22,30 @@
       "revId": "6f3ef8c164a03b02e946595111bf93d7b7faf607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b561696d_c842f425",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2019-12-17T23:59:39Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "2c52c4ee_dc5fdd4f",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "6f3ef8c164a03b02e946595111bf93d7b7faf607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
