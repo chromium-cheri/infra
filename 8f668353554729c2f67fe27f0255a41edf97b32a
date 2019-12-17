@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e84fcce8_ac5765b4",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-17T01:56:27Z",
+      "side": 0,
+      "message": "I think moving this logic to routing middleware might actually cause extra project fetches to happen. \n\nIn the past, in the case when you navigated from a route with one project name to another route with the same project name, Lit-Element would notice that the projectNames were the same and avoid an extra fetch. \n\nI think this change is still worth it for overall code health and long-term, we\u0027ll want to control these fetches beyond using lit-element\u0027s property diffing but noting that that is a change in behavior.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 5
+      },
+      "revId": "8f668353554729c2f67fe27f0255a41edf97b32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
