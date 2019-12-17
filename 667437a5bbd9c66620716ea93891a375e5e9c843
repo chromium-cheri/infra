@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd0b55e4_7bfa92a6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-17T21:09:57Z",
+      "side": 1,
+      "message": "it\u0027s a very temporary check, let\u0027s not introduce too many constants here.",
+      "range": {
+        "startLine": 469,
+        "startChar": 5,
+        "endLine": 469,
+        "endChar": 23
+      },
+      "revId": "667437a5bbd9c66620716ea93891a375e5e9c843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7e6de9_5060d49a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-12-17T21:09:57Z",
+      "side": 1,
+      "message": "h :\u003d strings.ToLower(hostname)\nreturn h \u003d\u003d \"\" || strings.Contains(h, \"dummy\") || strings.Contains(h, \"fake\")",
+      "range": {
+        "startLine": 470,
+        "startChar": 1,
+        "endLine": 480,
+        "endChar": 13
+      },
+      "revId": "667437a5bbd9c66620716ea93891a375e5e9c843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
