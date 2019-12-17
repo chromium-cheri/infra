@@ -37,6 +37,81 @@ const MIDDLE_BUTTON = 1;
  */
 const UNGROUPABLE_COLUMNS = new Set(['id', 'summary']);
 
+/** @type {String} CSV download prefix. Copied from EZT.*/
+const CSV_PREFIX = '"This file contains the same information as ' +
+'the issue list web page, but in CSV format."\nYou can adjust the columns ' +
+'of the CSV file by adjusting the columns shown on the web page\n' +
+'before clicking the CSV link.\n';
+
+/**
+ * Format array into plaintext csv
+ * @param {Array<Array>} data
+ * @return {string}
+ */
+const csvifyData = (data) => {
+  return data.reduce((acc, row) => {
+    return `${acc}\n${row.map(preventCSVInjectionAndStringify).join(',')}`;
+  }, '');
+};
+
+/**
+ * Prevent CSV injection and wrap with quotes
+ * Prepends ' to start of string for csv injection prevention
+ * See owasp.org/index.php/CSV_Injection
+ * @param {string} cell
+ * @return {string}
+ */
+const preventCSVInjectionAndStringify = (cell) => {
+  // prevent CSV injection: owasp.org/index.php/CSV_Injection
+  if (cell[0] === '=' ||
+      cell[0] === '+' ||
+      cell[0] === '-' ||
+      cell[0] === '@') {
+    return `"'${cell}"`;
+  }
+  return `"${cell}"`;
+};
+
+/**
+ * Converts input data array into csv formatted string
+ * using already implemented data extractor
+ * @param {Array<Issue>} data
+ * @param {Array<string>} columns
+ * @param {function(Issue, string): Array<string>} dataExtractor
+ * @param {string} projectName
+ * @return {string}
+ */
+export const convertListToCsv = (data, columns, dataExtractor, projectName) => {
+  const bodyContent = data.map((issue) => {
+    return columns.map((column) => {
+      switch (column.toLowerCase()) {
+        case 'id':
+          return issueRefToString(issue, projectName);
+        case 'summary':
+          return issue.summary;
+        default:
+          return dataExtractor(issue, column).join(', ');
+      }
+    });
+  });
+
+  const tableContent = [columns, ...bodyContent];
+
+  return `${CSV_PREFIX}${csvifyData(tableContent)}`;
+};
+
+/** @type {String} CSV download link's data href prefix */
+const CSV_DATA_HREF_PREFIX = 'data:attachment/csv;charset=utf-8,';
+
+/**
+ * Constructs download link url from csv string data.
+ * @param {string} data CSV data
+ * @return {string}
+ */
+export const constructHref = (data = '') => {
+  return `${CSV_DATA_HREF_PREFIX}${encodeURIComponent(data)}`;
+};
+
 /**
  * `<mr-issue-list>`
  *
@@ -168,6 +243,18 @@ export class MrIssueList extends connectStore(LitElement) {
         text-decoration: underline;
       }
 
+      .csv-download-container {
+        border-bottom: none;
+        text-align: end;
+        cursor: default;
+        /* Hiding until the function is ready */
+        /* display: none; */
+      }
+
+      #hidden-data-link {
+        display: none;
+      }
+
       @media (min-width: 1024px) {
         .first-row th {
           position: sticky;
@@ -211,6 +298,11 @@ export class MrIssueList extends connectStore(LitElement) {
         </tr>
         ${this._renderIssues()}
       </tbody>
+      <tfoot><tr><td colspan=999 class="csv-download-container">
+        <a id="download-link" @click=${this._downloadCsv} href>CSV</a>
+        <a id="hidden-data-link" download="monorail-issues.csv"
+          href=${this._csvDataHref}></a>
+      </td></tr></tfoot>
     `;
   }
 
@@ -547,6 +639,10 @@ export class MrIssueList extends connectStore(LitElement) {
        * List of unique phase names for all phases in issues.
        */
       _phaseNames: {type: Array},
+      /**
+       * CSV data in data HREF format, used to download csv
+       */
+      _csvDataHref: {type: String},
     };
   };
 
@@ -607,6 +703,8 @@ export class MrIssueList extends connectStore(LitElement) {
 
     // Expose page.js for stubbing.
     this._page = page;
+    /** @type {string} page data in csv format as data href */
+    this._csvDataHref = '';
   };
 
   /** @override */
@@ -625,6 +723,7 @@ export class MrIssueList extends connectStore(LitElement) {
   firstUpdated() {
     // Only attach an event listener once the DOM has rendered.
     window.addEventListener('keydown', this._boundRunListHotKeys);
+    this._dataLink = this.shadowRoot.querySelector('#hidden-data-link');
   }
 
   /** @override */
@@ -1172,6 +1271,35 @@ export class MrIssueList extends connectStore(LitElement) {
     } else {
       this._page(link);
     }
+  }
+
+  /**
+   * Download content as csv. Conversion to CSV only on button click
+   * instead of on data change because CSV download is not often used.
+   * @param {MouseEvent} event
+   */
+  async _downloadCsv(event) {
+    event.preventDefault();
+
+    // convert the data, this.issues, into csv formatted string.
+    const csvDataString = convertListToCsv(
+        this.issues,
+        this.columns,
+        this._extractFieldValuesFromIssue,
+        this.projectName);
+
+    // construct data href
+    const href = constructHref(csvDataString);
+
+    // modify a tag's href
+    this._csvDataHref = href;
+    await this.requestUpdate('_csvDataHref');
+
+    // click to trigger download
+    this._dataLink.click();
+
+    // reset dataHref
+    this._csvDataHref = '';
   }
 };
 
