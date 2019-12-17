@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0b14c9_a1ff8262",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-12-17T03:53:23Z",
+      "side": 1,
+      "message": "can destination_issue.merge_destination_key be not None?\n\nif so, we need a loop",
+      "range": {
+        "startLine": 111,
+        "startChar": 38,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "3e5eda108a62cfeded6426f39d45bc6ac5066e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
