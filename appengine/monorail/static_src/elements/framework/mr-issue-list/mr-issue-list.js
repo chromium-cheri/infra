@@ -37,17 +37,67 @@ const MIDDLE_BUTTON = 1;
  */
 const UNGROUPABLE_COLUMNS = new Set(['id', 'summary']);
 
+/** @type {String} CSV download prefix. Copied from EZT.*/
+const CSV_PREFIX = '"This file contains the same information as ' +
+'the issue list web page, but in CSV format."\nYou can adjust the columns ' +
+'of the CSV file by adjusting the columns shown on the web page\n' +
+'before clicking the CSV link.\n';
+
+/**
+ * Format array into plaintext csv
+ * @param {Array<Array>} data
+ * @return {string}
+ */
+const csvifyData = (data) => {
+  return data.reduce((acc, row) => {
+    return `${acc}\n${row.map(preventCSVInjectionAndStringify).join(',')}`;
+  }, '');
+};
+
+/**
+ * Prevent CSV injection and wrap with quotes
+ * Prepends ' to start of string for csv injection prevention
+ * See owasp.org/index.php/CSV_Injection
+ * @param {string} cell
+ * @return {string}
+ */
+const preventCSVInjectionAndStringify = (cell) => {
+  // prevent CSV injection: owasp.org/index.php/CSV_Injection
+  if (cell[0] === '=' ||
+      cell[0] === '+' ||
+      cell[0] === '-' ||
+      cell[0] === '@') {
+    return `"'${cell}"`;
+  }
+  return `"${cell}"`;
+};
+
 /**
  * Converts input data array into csv formatted string
  * using already implemented data extractor
  * @param {Array<Issue>} data
  * @param {Array<string>} columns
  * @param {function(Issue, string): Array<string>} dataExtractor
+ * @param {string} projectName
  * @return {string}
  */
-export const convertListToCsv = (data, columns, dataExtractor) => {
-  // Returning sample data for now. To be replaced in follow up CL.
-  return 'Feature,development\nin,progress.\nPlease,ignore.';
+export const convertListToCsv = (data, columns, dataExtractor, projectName) => {
+  const bodyContent = data.map((issue) => {
+    return columns.map((column) => {
+      switch (column.toLowerCase()) {
+        case 'id':
+          return issueRefToString(issue, projectName);
+        case 'summary':
+          return issue.summary;
+        default:
+          return dataExtractor(issue, column).join(', ');
+      }
+    });
+  });
+
+  const tableContent = [columns, ...bodyContent];
+
+  return `${CSV_PREFIX}${csvifyData(tableContent)}`;
 };
 
 /** @type {String} CSV download link's data href prefix */
@@ -198,7 +248,7 @@ export class MrIssueList extends connectStore(LitElement) {
         text-align: end;
         cursor: default;
         /* Hiding until the function is ready */
-        display: none;
+        /* display: none; */
       }
 
       #hidden-data-link {
@@ -1235,7 +1285,8 @@ export class MrIssueList extends connectStore(LitElement) {
     const csvDataString = convertListToCsv(
         this.issues,
         this.columns,
-        this._extractFieldValuesFromIssue);
+        this._extractFieldValuesFromIssue,
+        this.projectName);
 
     // construct data href
     const href = constructHref(csvDataString);
