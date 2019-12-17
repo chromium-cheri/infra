@@ -22,6 +22,30 @@
       "revId": "3e5eda108a62cfeded6426f39d45bc6ac5066e20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69962c3c_8d987a79",
+        "filename": "appengine/findit/model/flake/flake_issue.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-12-17T06:02:16Z",
+      "side": 1,
+      "message": "It\u0027s supposed to be the final destination based on the comment: https://cs.chromium.org/chromium/infra/appengine/findit/model/flake/flake_issue.py?q\u003dFlakeIssue\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d35.\n\nI also thought about it, but I didn\u0027t dig into it or try to verify it because it\u0027s not too big of a deal: if someone tries to visit this issue, but found out that it\u0027s merged, it\u0027s pretty natural that their next step is to click into the merged issue, it\u0027s not ideal, but I\u0027m not too concerned.",
+      "parentUuid": "5e0b14c9_a1ff8262",
+      "range": {
+        "startLine": 111,
+        "startChar": 38,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "3e5eda108a62cfeded6426f39d45bc6ac5066e20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
