@@ -164,6 +164,30 @@
       "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9161c30b_6d541bbf",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2019-12-18T20:08:00Z",
+      "side": 1,
+      "message": "Yeah, you can do:\n\nyield api.test(\n    \u0027basic_test\u0027,\n    api.platform(\u0027linux\u0027, 64),\n    ...\n    api.post_process(post_process.DropExpectation),\n)\n\nyapf will format it niely.",
+      "parentUuid": "2d651827_14f00e07",
+      "range": {
+        "startLine": 117,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
