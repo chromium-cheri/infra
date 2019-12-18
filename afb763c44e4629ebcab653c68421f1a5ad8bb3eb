@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4db30bb1_b00aad27",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-18T00:47:09Z",
+      "side": 1,
+      "message": "Should we use an existing CSV library from NPM for this?",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cd8314c_2537066f",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
@@ -13,6 +30,24 @@
       "writtenOn": "2019-12-18T00:18:14Z",
       "side": 1,
       "message": "@jessan, for future readers, I would strongly prefer to use destructured arguments instead of positional arguments. But for the purpose of getting things done and sticking to current conventions, will use positional arguments for now.",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d1958b2_c5862bcc",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-18T00:47:09Z",
+      "side": 1,
+      "message": "Looks like style guide says: \"Prefer destructuring (as in 5.3.7 Destructuring) to create readable APIs when there are more than a small handful of optional parameters that do not have a natural order.\"\n\nThis is probably fine either way since there are only 3 parameters.",
+      "parentUuid": "6cd8314c_2537066f",
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -64,6 +99,23 @@
       "writtenOn": "2019-12-18T00:16:11Z",
       "side": 1,
       "message": "_convertIssueToPlaintextArray() and _convertIssuesToPlaintextArrays() are both coded as instance methods instead of static helper methods because these functions really convert any data into Array\u003cArray\u003cstring\u003e\u003e. So it\u0027s up to each litElement that might need CSV downloader to implement the conversion.\n\nI actually came to this conclusion as I was writing the JSdoc description: \"extracting data like _renderCell\"",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbcbe86_721b01b1",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-18T00:47:09Z",
+      "side": 1,
+      "message": "Are these 2 fields not handled by _extractFieldValuesFromIssue? Should we add them if not?",
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
