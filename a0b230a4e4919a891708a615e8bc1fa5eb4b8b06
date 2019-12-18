@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b82c39a7_0f798bb3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T22:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "384d05e6_a1b0409e",
+      "range": {
+        "startLine": 182,
+        "startChar": 22,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aef9e9c_3f5b321f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 2
@@ -266,6 +290,24 @@
     },
     {
       "key": {
+        "uuid": "7d47d348_dc762a7b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T22:06:47Z",
+      "side": 1,
+      "message": "Done - No worries!",
+      "parentUuid": "af83af67_2ea75538",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d632d11f_c1ecb4e0",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 2
@@ -316,6 +358,24 @@
       "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3124f80_0ca3ea20",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T22:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce2af4cb_2b16c285",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
