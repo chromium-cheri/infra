@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da3ccd87_e7a42b67",
+        "filename": "appengine_module/gae_ts_mon/instrument_webapp2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-12-18T19:04:06Z",
+      "side": 1,
+      "message": "nit, you could directly return this\n\n   return webapp2...",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 12
+      },
+      "revId": "12122b44881f1980ce57c3862550176a27c57370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
