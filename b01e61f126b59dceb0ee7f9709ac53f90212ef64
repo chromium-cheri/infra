@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd8bc59a_e61c1209",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-18T03:06:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a78f16ea_619525b6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14f945d3_2c3aee7d",
         "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b84eb1_99cb3924",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-18T03:06:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14f945d3_2c3aee7d",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 49
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7dca044e_20325ab8",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-18T03:06:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28b4831b_ea756c20",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dee2150_25922ee6",
         "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8329d2d_0b88c0d7",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-18T03:06:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dee2150_25922ee6",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "revId": "b01e61f126b59dceb0ee7f9709ac53f90212ef64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
