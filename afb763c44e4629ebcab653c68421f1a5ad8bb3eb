@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80433faf_6650a563",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:04:58Z",
+      "side": 1,
+      "message": "Would rather handroll something this small than depend on some npm module. https://github.com/eligrey/FileSaver.js is overkill",
+      "parentUuid": "4db30bb1_b00aad27",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad021c11_b1c034fe",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e9a08b6b_d8f7714d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:04:58Z",
+      "side": 1,
+      "message": "Oh that\u0027s a good point. Will extend the series of -\u003d to make it 1024",
+      "parentUuid": "ad021c11_b1c034fe",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb564c63_b1c1649e",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
@@ -53,6 +95,30 @@
       "writtenOn": "2019-12-18T00:53:17Z",
       "side": 1,
       "message": "Nit: Maybe csvData or another name that\u0027s more descriptive than acc?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d35bbfc_4a50e990",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:04:58Z",
+      "side": 1,
+      "message": "It\u0027s common to name the accumulator parameter in a reduce function \"acc\"\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+      "parentUuid": "fb564c63_b1c1649e",
       "range": {
         "startLine": 21,
         "startChar": 22,
@@ -100,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "f9495d54_3b8c3efe",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:04:58Z",
+      "side": 1,
+      "message": "That is certainly how I feel. However we\u0027re not following that convention in Monorail, which I disagree with.\nAdditionally, the JSDoc style guide for destructuring is rather ugly. Much prefer something like this:\n/**\n * @param {string} ordinary\n * @param {Object\u003d} options\n * @param {number|undefined} options.num\n * @param {string\u003d} options.str\n */\nfunction destructured(ordinary, { num, str \u003d \u0027defaultValue\u0027 } \u003d {})\n\nOur style guide prefers this instead:\n/**\n * @param {string} ordinary\n * @param {{num: (number|undefined), str: (string|undefined)}\u003d} param1\n *     num: The number of times to do something.\n *     str: A string to do stuff to.\n */\nfunction destructured(ordinary, {num, str \u003d \u0027some default\u0027} \u003d {})",
+      "parentUuid": "5d1958b2_c5862bcc",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9db59730_553c2a46",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
@@ -114,6 +198,24 @@
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac07a70_e8ea427f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9db59730_553c2a46",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +239,30 @@
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7fc3f6_de48c5c9",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996931fb_bf196e8d",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +355,30 @@
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b4cae32_15dea38f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da58a5e8_d4c974bf",
+      "range": {
+        "startLine": 1216,
+        "startChar": 0,
+        "endLine": 1219,
+        "endChar": 37
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
