@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de3c1392_9bfbb7a6",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2019-12-18T23:11:56Z",
+      "side": 1,
+      "message": "minor nit, no reason to hold up this cl, but you don\u0027t need parentheses around the api.test, the parentheses that are part of the call keep everything good syntax-wise and formatted nicely.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "8cf51d904af85b3e23e1082d1e47e28f20e1a5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
