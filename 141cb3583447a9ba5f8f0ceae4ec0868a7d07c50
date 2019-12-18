@@ -140,6 +140,30 @@
       "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d651827_14f00e07",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-12-18T19:11:36Z",
+      "side": 1,
+      "message": "I believe you can pass the different test data objects as arguments to the initial call. So\n\napi.test(\u0027basic test\u0027, api.platform(\u0027linux\u0027, 64), api.properties(...))\n\nWhich then gets nicely indented by pylint.\n\ngbeaty@ would know more here, I couldn\u0027t find any existing use of this.",
+      "parentUuid": "76f01c26_b358d40d",
+      "range": {
+        "startLine": 117,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
