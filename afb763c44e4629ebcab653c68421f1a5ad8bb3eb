@@ -155,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "dd885796_b8531c17",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T02:31:44Z",
+      "side": 1,
+      "message": "SGTM. I\u0027m okay with keeping this acc here, especially since this function is small and easy to understand. I used acc a lot in the past and got one complaint that the vagueness of acc made some of our frontend JS hard to read, but that\u0027s probably more of a problem in more of a readability problem with overcomplex reduce functions.",
+      "parentUuid": "5d35bbfc_4a50e990",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cd8314c_2537066f",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
@@ -202,6 +226,24 @@
       "side": 1,
       "message": "That is certainly how I feel. However we\u0027re not following that convention in Monorail, which I disagree with.\nAdditionally, the JSDoc style guide for destructuring is rather ugly. Much prefer something like this:\n/**\n * @param {string} ordinary\n * @param {Object\u003d} options\n * @param {number|undefined} options.num\n * @param {string\u003d} options.str\n */\nfunction destructured(ordinary, { num, str \u003d \u0027defaultValue\u0027 } \u003d {})\n\nOur style guide prefers this instead:\n/**\n * @param {string} ordinary\n * @param {{num: (number|undefined), str: (string|undefined)}\u003d} param1\n *     num: The number of times to do something.\n *     str: A string to do stuff to.\n */\nfunction destructured(ordinary, {num, str \u003d \u0027some default\u0027} \u003d {})",
       "parentUuid": "5d1958b2_c5862bcc",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4cfe836_f839d8eb",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T02:31:44Z",
+      "side": 1,
+      "message": "FWIW I don\u0027t have a problem with using destructuring for params. We do use it in a few places, like issue.fetchIssueList but haven\u0027t pushed for consistency one way or another. Feel free to use it where it makes code more readable. If we can use the first style of JS doc without es lint complaining, I\u0027d probably prefer that too for function arguments.",
+      "parentUuid": "f9495d54_3b8c3efe",
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
