@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fca25e88_5a5e3216",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-12-18T18:34:16Z",
+      "side": 1,
+      "message": "Changed to proto.",
+      "parentUuid": "2850c4fc_2b9548f2",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c89364e3_322e8c31",
         "filename": "recipes/recipes/cros_flash.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "95082ddd_19f2faa0",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-12-18T18:34:16Z",
+      "side": 1,
+      "message": "As opposed to not passing it? It\u0027s a positional arg, so something needs to be there.",
+      "parentUuid": "c89364e3_322e8c31",
+      "range": {
+        "startLine": 87,
+        "startChar": 40,
+        "endLine": 87,
+        "endChar": 42
+      },
+      "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8c561df_c304278b",
         "filename": "recipes/recipes/cros_flash.py",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-17T20:16:50Z",
       "side": 1,
       "message": "I don\u0027t think this is how we format these tests.",
+      "range": {
+        "startLine": 117,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76f01c26_b358d40d",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-12-18T18:34:16Z",
+      "side": 1,
+      "message": "Maybe not, but it\u0027s how `git cl format` likes it.",
+      "parentUuid": "e8c561df_c304278b",
       "range": {
         "startLine": 117,
         "startChar": 18,
