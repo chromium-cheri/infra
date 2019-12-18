@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "e728e3ec_cc676f9e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a08b6b_d8f7714d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb564c63_b1c1649e",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
@@ -283,6 +307,24 @@
     },
     {
       "key": {
+        "uuid": "c5bed215_a2f2add7",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ea34a5_d0835f47",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b12db558_37d2bd5b",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 5
@@ -376,6 +418,24 @@
         "endLine": 1219,
         "endChar": 37
       },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2d40110_5e7212ad",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T02:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fbcbe86_721b01b1",
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
