@@ -188,6 +188,30 @@
       "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22de942a_7467ea7e",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-12-18T20:53:41Z",
+      "side": 1,
+      "message": "Oh nice! Thnx for clearing that up stephen \u0026 garrett. Changed it to the cleaner format.",
+      "parentUuid": "9161c30b_6d541bbf",
+      "range": {
+        "startLine": 117,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 44
+      },
+      "revId": "141cb3583447a9ba5f8f0ceae4ec0868a7d07c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
