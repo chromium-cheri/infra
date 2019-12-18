@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "ad021c11_b1c034fe",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T00:53:17Z",
+      "side": 1,
+      "message": "I maybe be missing something, but is this string only 413 bytes? \n\nI notice that in the original EZT implementaiton of this approach, this string is duplicated twice, and I think the content of the header message itself is also included in 1024 bytes. \n\nie: https://cs.chromium.org/chromium/infra/appengine/monorail/templates/tracker/issue-list-csv.ezt?q\u003dissue-list\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb564c63_b1c1649e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T00:53:17Z",
+      "side": 1,
+      "message": "Nit: Maybe csvData or another name that\u0027s more descriptive than acc?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cd8314c_2537066f",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
@@ -71,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "996931fb_bf196e8d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T00:53:17Z",
+      "side": 1,
+      "message": "Could it make sense to test this with a trivial case with a data parameter that should be URI encoded instead? \n\nAlthough it seems like a relatively unlikely concern, checking whether the encode function was called feels a bit implementation specific and seems like it could miss a bug where encodeURIComponent() was called but in the wrong case.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a5ea34a5_d0835f47",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 5
@@ -105,6 +174,24 @@
     },
     {
       "key": {
+        "uuid": "991e58e0_7d9476df",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T00:53:17Z",
+      "side": 1,
+      "message": "SGTM - I like the idea of keeping the CSV functions more general.",
+      "parentUuid": "b12db558_37d2bd5b",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fbcbe86_721b01b1",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 5
@@ -116,6 +203,29 @@
       "writtenOn": "2019-12-18T00:47:09Z",
       "side": 1,
       "message": "Are these 2 fields not handled by _extractFieldValuesFromIssue? Should we add them if not?",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da58a5e8_d4c974bf",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T00:53:17Z",
+      "side": 1,
+      "message": "Nit: Without the need for special templating, I think this._extractFieldValuesFromIssue() should handle these cases for id and summary. In _renderCell(), these cases are specifically added because there\u0027s extra HTML needed to render these items (ie: the issue link for id and labels HTML for summary + labels), but this._extractFieldValuesFromIssue() does have code to handle extracting summary and IDs.",
+      "range": {
+        "startLine": 1216,
+        "startChar": 0,
+        "endLine": 1219,
+        "endChar": 37
+      },
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -136,6 +246,24 @@
       "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d6054c_978c97e7",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T00:53:17Z",
+      "side": 1,
+      "message": "Thanks! I just noticed this was happening as well a bit earlier.",
+      "parentUuid": "23eab93a_88c2387c",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
