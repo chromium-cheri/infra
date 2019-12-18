@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "384d05e6_a1b0409e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T20:18:47Z",
+      "side": 1,
+      "message": "Use \u003d to denote optional param",
+      "parentUuid": "6d987b02_7c77cc9b",
+      "range": {
+        "startLine": 182,
+        "startChar": 22,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4aef9e9c_3f5b321f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 2
@@ -224,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "af83af67_2ea75538",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T20:18:47Z",
+      "side": 1,
+      "message": "Sorry!\nExclamation mark means not-nullable, which {function} types are not-nullable by default.",
+      "parentUuid": "fd434430_03edbe3a",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d632d11f_c1ecb4e0",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 2
@@ -256,6 +298,24 @@
       "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2af4cb_2b16c285",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T20:18:47Z",
+      "side": 1,
+      "message": "Sorry again, non-nullable does not mean can\u0027t be undefined. In non-double-negative speak:\n1) non-nullables can be undefined\n2) {function} types are non-nullable by default, no need to add !",
+      "parentUuid": "89ede1fe_85a4bdae",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

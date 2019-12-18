@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3af110c9_67a7acca",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T20:18:47Z",
+      "side": 1,
+      "message": "To mark a parameter as optional add \u003d before the closing }.\n\nAlso if you want to make it optional then you must include default in the function param declaration ie: function sortheadings(headingSet, fieldName, extractTypeForFieldName \u003d input\u003d\u003einput, statusDefs \u003d [])\n\nHowever, I don\u0027t see many examples in g3 of optional function parameters that provide defaults. Rather in contrast to the styleguide, I see most not having a default for optional function parameter.\nExamples:\nhttps://cs.corp.google.com/piper///depot/google3/javascript/ads/studio/rendering/renderers/HtmlComponent.js?type\u003dcs\u0026q\u003d%22%7Bfunction%22+%22)%3D%7D%22\u0026sq\u003dpackage:piper+file://depot/google3+-file:google3/experimental\u0026g\u003d0\u0026l\u003d1415\nhttps://cs.corp.google.com/piper///depot/google3/geo/gestalt/client/javascript/apifunction.js?q\u003d%22%7Bfunction%22+%22)%3D%7D%22\u0026sq\u003dpackage:piper+file://depot/google3+-file:google3/experimental\u0026l\u003d182\u0026dr\u003dC\nhttps://cs.corp.google.com/piper///depot/google3/javascript/externs/es3.js?q\u003d%22%7Bfunction%22+%22%3D%7D%22\u0026sq\u003dpackage:piper+file://depot/google3+-file:google3/experimental\u0026dr\u003dC\u0026l\u003d2282\nhttps://cs.corp.google.com/piper///depot/google3/javascript/apps/jspb/message.js?q\u003d%22%7Bfunction%22+%22)%3D%7D%22\u0026sq\u003dpackage:piper+file://depot/google3+-file:google3/experimental\u0026l\u003d89\u0026dr\u003dC\n\nIt seems silly to default an optional parameter to undefined. It\u0027s already going to be undefined anyway!\n\nSee 5.5.5.1 Default parameters of the JS styleguide:\nOptional parameters are permitted using the equals operator in the parameter list. Optional parameters must include spaces on both sides of the equals operator, be named exactly like required parameters (i.e., not prefixed with opt_), use the \u003d suffix in their JSDoc type, come after required parameters, and not use initializers that produce observable side effects. All optional parameters for concrete functions must have default values, even if that value is undefined. In contrast to concrete functions, abstract and interface methods must omit default parameter values.\n\nTLDR: use \u003d before } to mark parameter as optional instead of using []",
+      "revId": "2fc782200dbfc6af22fb8598e687e62de795c454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247a276a_3762c94f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T20:18:47Z",
+      "side": 1,
+      "message": "While you\u0027re at it, do you mind updating statusDefs to use \u003d to mark optional?",
+      "revId": "2fc782200dbfc6af22fb8598e687e62de795c454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36104b1_a5f52ddf",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T20:18:47Z",
+      "side": 1,
+      "message": "The in operator returns true for properties in the prototype chain. (If you want to check for only non-inherited properties, use Object.prototype.hasOwnProperty() instead.)",
+      "revId": "2fc782200dbfc6af22fb8598e687e62de795c454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33d4e1b5_53610e8a",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T20:18:47Z",
+      "side": 1,
+      "message": "Same comment:\nThe in operator returns true for properties in the prototype chain. (If you want to check for only non-inherited properties, use Object.prototype.hasOwnProperty() instead.)",
+      "revId": "2fc782200dbfc6af22fb8598e687e62de795c454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
