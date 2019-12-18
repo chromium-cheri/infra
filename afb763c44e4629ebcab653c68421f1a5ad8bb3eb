@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6cd8314c_2537066f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T00:18:14Z",
+      "side": 1,
+      "message": "@jessan, for future readers, I would strongly prefer to use destructured arguments instead of positional arguments. But for the purpose of getting things done and sticking to current conventions, will use positional arguments for now.",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9db59730_553c2a46",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
         "patchSetId": 5
