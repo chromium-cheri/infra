@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a81d7cf_3628e120",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Please add function type expression of extractTypeForField. See our JS style guide section 7.10.4\n\nSuggestion: @param {function(string): string}",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7de5a0f_6382cb78",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "The JSDoc for @param {function} extractTypeForFieldName means that it\u0027s required, so why check for if it exists? Either update the JSDoc to reflect optional param or remove this check.",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba8c624_00ecb42f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Same comment as above: please add function type expression of extractTypeForField.",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752c3a33_fd8465c0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Same comment as above: our styleguide\u0027s 7.10.1 Nullability section says: @param {function} is non-nullable by default. SO no need to check that it does not exist.",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27ba7f4_d22455de",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Why are these two surrounded by []?",
+      "range": {
+        "startLine": 182,
+        "startChar": 22,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aef9e9c_3f5b321f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Same comment about function nullability of JSDoc",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d632d11f_c1ecb4e0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Nit again: @type {function} are by default non-nullable, which I assume means it also can\u0027t be undefined.",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72698cd2_0e82a44e",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "It looks like defaultIssueFieldMap is made from an immutable object (frozen defaultIssueFields).\nThis suggests that defaultIssueFieldMap is also supposed to be immutable. But typeof defaultIssueFieldMap is \u0027object\u0027 and is mutable.\n\nTwo ways to go about this:\n1) Since there is no way to freeze a Map, convert it to an object and freeze it. Should be simple since the keys of the map are strings anyway.\n2) Do nothing and hope that future coders don\u0027t write \"defaultissueFieldMap.set\"",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d565ec9_aa0017f0",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a Map?",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9002d4_c6c2c46e",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Looks like both params are non-nullable right? If so add ! in between \"{\" and \"Array\"",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec07b525_eb6634a5",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T18:45:28Z",
+      "side": 1,
+      "message": "Remove this comment?",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
