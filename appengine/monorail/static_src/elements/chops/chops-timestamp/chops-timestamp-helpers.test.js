@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
-import {FORMATTER, SHORT_FORMATTER, standardTime, standardTimeShort,
+import {FORMATTER, standardTime,
   relativeTime} from './chops-timestamp-helpers.js';
 import sinon from 'sinon';
 
@@ -30,15 +30,9 @@ describe('chops-timestamp-helpers', () => {
     let date = new Date();
     assert.equal(standardTime(date), `${FORMATTER.format(date)} (just now)`);
 
+    // Jan 29, 2019, 4:31 PM PST
     date = new Date(1548808276 * 1000);
     assert.equal(standardTime(date), FORMATTER.format(date));
-  });
-
-  it('standardTimeShort', () => {
-    assert.equal(standardTimeShort(new Date()), `just now`);
-
-    const date = new Date(1548808276 * 1000);
-    assert.equal(standardTimeShort(date), SHORT_FORMATTER.format(date));
   });
 
   it('relativeTime future', () => {
@@ -65,7 +59,8 @@ describe('chops-timestamp-helpers', () => {
     assert.equal(relativeTime(new Date(29 * 24 * 60 * 60 * 1000)),
         `29 days from now`);
 
-    assert.equal(relativeTime(new Date(30 * 24 * 60 * 60 * 1000)), '');
+    assert.equal(relativeTime(new Date(30 * 24 * 60 * 60 * 1000)),
+        'Jan 30, 1970');
   });
 
   it('relativeTime past', () => {
@@ -100,6 +95,6 @@ describe('chops-timestamp-helpers', () => {
         baseTime - 29 * 24 * 60 * 60 * 1000)), `29 days ago`);
 
     assert.equal(relativeTime(new Date(
-        baseTime - 30 * 24 * 60 * 60 * 1000)), '');
+        baseTime - 30 * 24 * 60 * 60 * 1000)), 'Dec 4, 1969');
   });
 });
