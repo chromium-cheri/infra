@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "724e2302_993732b1",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-12-18T18:37:30Z",
+      "side": 1,
+      "message": "\u003e Unused Property imported from recipe_engine.recipe_api.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nTy based tricium. Done.",
+      "parentUuid": "e1f8653f_6103b5a9",
+      "revId": "2da592322199cbd835689fd63a0fd2c0b7314d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
