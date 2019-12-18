@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5ba584b_0f8c71ec",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a81d7cf_3628e120",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7de5a0f_6382cb78",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7360eb3_91f64cac",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "Marked extractTypeForFieldName and statusDefs as optional.",
+      "parentUuid": "a7de5a0f_6382cb78",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8c2538da_5ad95bc9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba8c624_00ecb42f",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "752c3a33_fd8465c0",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54883c4c_0c428c16",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "752c3a33_fd8465c0",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "6d987b02_7c77cc9b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "I imagined that extractTypeForFieldName could be optional since if no function is provided, treating all fields as strings is a reasonable default (ie: it would sort them alphabetically). \n\nMade extractFieldValuesFromIssue not optional though - this function doesn\u0027t really make sense without a provided extractor.",
+      "parentUuid": "d27ba7f4_d22455de",
+      "range": {
+        "startLine": 182,
+        "startChar": 22,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aef9e9c_3f5b321f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 2
@@ -107,6 +203,24 @@
       "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd434430_03edbe3a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aef9e9c_3f5b321f",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "89ede1fe_85a4bdae",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "I made these two functions both nullable and changed update() to only try to recompute grid data if this._extractFieldValuesFromIssue is defined. That made a bit more sense to me than trying to create a default placeholder function.",
+      "parentUuid": "d632d11f_c1ecb4e0",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72698cd2_0e82a44e",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 2
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "a57d1267_2e725711",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "I did 1 and converted defaultIssueFieldMap to an Object and froze it. Thanks!",
+      "parentUuid": "72698cd2_0e82a44e",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d565ec9_aa0017f0",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 2
@@ -155,6 +305,24 @@
       "writtenOn": "2019-12-18T18:45:28Z",
       "side": 1,
       "message": "Shouldn\u0027t this be a Map?",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ad5afa_42df9ad1",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "This is where I\u0027ve been unsure of the best way to approach JS Doc\u0027ing selectors: I\u0027ve been choosing to write docs for the selector that\u0027s generated by createSelector because that\u0027s the API that\u0027s used by code that uses the selector. \n\nie: the extractTypeForFieldName variable is a function that takes in state \n\nIt does make things confusing because the function that\u0027s used to construct the selector is different, and it\u0027s what you read when you look at the code. But documenting the selector creation function doesn\u0027t feel quite right either since it\u0027s really an input that\u0027s used to create the selector, not the function itself. \n\nThoughts?",
+      "parentUuid": "9d565ec9_aa0017f0",
       "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -178,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "488c8380_883bcd57",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9002d4_c6c2c46e",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec07b525_eb6634a5",
         "filename": "appengine/monorail/static_src/shared/issue-fields.js",
         "patchSetId": 2
@@ -192,6 +378,24 @@
       "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4991cd9a_03ede7dc",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-18T19:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec07b525_eb6634a5",
+      "revId": "a0b230a4e4919a891708a615e8bc1fa5eb4b8b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
