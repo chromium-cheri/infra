@@ -131,7 +131,7 @@ export class ChopsDialog extends LitElement {
       const hasDialog = evt.composedPath().find(
           (node) => {
             return node.classList && node.classList.contains('dialog-content');
-          }
+          },
       );
       if (hasDialog) return;
 
