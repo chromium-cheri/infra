@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9db59730_553c2a46",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/list-to-csv-helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T00:16:11Z",
+      "side": 1,
+      "message": "Decided to make this the helper function, since it\u0027s a little bit more generic. Headers and prefix are optional. Perhaps someone else might use it.",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5ea34a5_d0835f47",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T00:16:11Z",
+      "side": 1,
+      "message": "Decided to add the instructions to mr-issue-list since the instructions are specific the list rather than any generic CSV download.",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12db558_37d2bd5b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T00:16:11Z",
+      "side": 1,
+      "message": "_convertIssueToPlaintextArray() and _convertIssuesToPlaintextArrays() are both coded as instance methods instead of static helper methods because these functions really convert any data into Array\u003cArray\u003cstring\u003e\u003e. So it\u0027s up to each litElement that might need CSV downloader to implement the conversion.\n\nI actually came to this conclusion as I was writing the JSdoc description: \"extracting data like _renderCell\"",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23eab93a_88c2387c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2019-12-18T00:16:11Z",
+      "side": 1,
+      "message": "Added this line to prevent your karma chromium browser from actually downloading files",
+      "revId": "afb763c44e4629ebcab653c68421f1a5ad8bb3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
