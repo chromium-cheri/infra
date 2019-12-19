@@ -7,17 +7,30 @@ package frontend
 import (
 	"strings"
 
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
+	"infra/appengine/cros/lab_inventory/app/config"
 	"infra/libs/cros/lab_inventory/datastore"
+	"infra/libs/cros/lab_inventory/deviceconfig"
+	"infra/libs/cros/lab_inventory/hwid"
+	"infra/libs/cros/lab_inventory/utils"
 )
 
 // InventoryServerImpl implements service interfaces.
 type InventoryServerImpl struct {
 }
+
+var (
+	getHwidDataFunc     = hwid.GetHwidData
+	getDeviceConfigFunc = deviceconfig.GetCachedDeviceConfig
+)
 
 // AddCrosDevices adds new Chrome OS devices to the inventory.
 func (is *InventoryServerImpl) AddCrosDevices(ctx context.Context, req *api.AddCrosDevicesRequest) (resp *api.AddCrosDevicesResponse, err error) {
@@ -60,12 +73,118 @@ func (is *InventoryServerImpl) AddCrosDevices(ctx context.Context, req *api.AddC
 	return resp, err
 }
 
+func getDeviceConfigData(ctx context.Context, extendedData []*api.ExtendedDeviceData) ([]*api.ExtendedDeviceData, []*api.DeviceOpResult) {
+	// Start to retrieve device config data.
+	devCfgIds := make([]*device.ConfigId, len(extendedData))
+	for i, d := range extendedData {
+		devCfgIds[i] = d.LabConfig.DeviceConfigId
+	}
+	devCfgs, err := getDeviceConfigFunc(ctx, devCfgIds)
+	newExtendedData := make([]*api.ExtendedDeviceData, 0, len(extendedData))
+	failedDevices := make([]*api.DeviceOpResult, 0, len(extendedData))
+	for i := range devCfgs {
+		if err == nil || err.(errors.MultiError)[i] == nil {
+			extendedData[i].DeviceConfig = devCfgs[i]
+			newExtendedData = append(newExtendedData, extendedData[i])
+		} else {
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Id:       extendedData[i].LabConfig.GetId().GetValue(),
+				Hostname: utils.GetHostname(extendedData[i].LabConfig),
+				ErrorMsg: err.(errors.MultiError)[i].Error(),
+			})
+		}
+	}
+	return newExtendedData, failedDevices
+}
+
+func getExtendedDeviceData(ctx context.Context, devices []datastore.DeviceOpResult) ([]*api.ExtendedDeviceData, []*api.DeviceOpResult) {
+	logging.Debugf(ctx, "Get exteneded data for %d devcies", len(devices))
+	secret := config.Get(ctx).HwidSecret
+	extendedData := make([]*api.ExtendedDeviceData, 0, len(devices))
+	failedDevices := make([]*api.DeviceOpResult, 0, len(devices))
+	for _, r := range devices {
+		var labData lab.ChromeOSDevice
+		if err := proto.Unmarshal(r.Entity.LabConfig, &labData); err != nil {
+			logging.Errorf(ctx, "Wrong lab config data of device entity %s", r.Entity)
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Id:       string(r.Entity.ID),
+				Hostname: r.Entity.Hostname,
+				ErrorMsg: err.Error(),
+			})
+			continue
+		}
+		hwidData, err := getHwidDataFunc(ctx, labData.GetManufacturingId().GetValue(), secret)
+		if err != nil {
+			failedDevices = append(failedDevices, &api.DeviceOpResult{
+				Id:       string(r.Entity.ID),
+				Hostname: r.Entity.Hostname,
+				ErrorMsg: err.Error(),
+			})
+			continue
+		}
+		extendedData = append(extendedData, &api.ExtendedDeviceData{
+			LabConfig: &labData,
+			HwidData: &api.HwidData{
+				Sku:     hwidData.Sku,
+				Variant: hwidData.Variant,
+			},
+			// TODO (guocb)Add manufactoring data.
+			// TODO (guocb) Get dut state data.
+		})
+	}
+	extendedData, moreFailedDevices := getDeviceConfigData(ctx, extendedData)
+	failedDevices = append(failedDevices, moreFailedDevices...)
+	return extendedData, failedDevices
+}
+
 // GetCrosDevices retrieves requested Chrome OS devices from the inventory.
 func (is *InventoryServerImpl) GetCrosDevices(ctx context.Context, req *api.GetCrosDevicesRequest) (resp *api.GetCrosDevicesResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return &api.GetCrosDevicesResponse{}, nil
+
+	var result []datastore.DeviceOpResult
+	if req.GetIds() == nil {
+		logging.Infof(ctx, "Get data of all devices")
+		r, err := datastore.GetAllDevices(ctx)
+		if err != nil {
+			return &api.GetCrosDevicesResponse{}, err
+		}
+
+		result = ([]datastore.DeviceOpResult)(r)
+	} else {
+		reqIds := req.GetIds()
+		hostnames := make([]string, 0, len(reqIds))
+		devIds := make([]string, 0, len(reqIds))
+		for _, id := range req.GetIds() {
+			if _, ok := id.GetId().(*api.DeviceID_Hostname); ok {
+				hostnames = append(hostnames, id.GetHostname())
+			} else {
+				devIds = append(devIds, id.GetChromeosDeviceId())
+			}
+		}
+		logging.Infof(ctx, "Get %d devices data by hostnames and %d devices data by Chrome OS Device IDs", len(hostnames), len(devIds))
+		r := ([]datastore.DeviceOpResult)(datastore.GetDevicesByIds(ctx, devIds))
+		result = append(r, datastore.GetDevicesByHostnames(ctx, hostnames)...)
+	}
+
+	var failedDevices []*api.DeviceOpResult
+	// Start to fill all other failed devices information.
+	for _, res := range datastore.DeviceOpResults(result).Failed() {
+		failedDevices = append(failedDevices, &api.DeviceOpResult{
+			Id:       string(res.Entity.ID),
+			Hostname: res.Entity.Hostname,
+			ErrorMsg: res.Err.Error(),
+		})
+	}
+	extendedData, moreFailedDevices := getExtendedDeviceData(ctx, datastore.DeviceOpResults(result).Passed())
+	failedDevices = append(failedDevices, moreFailedDevices...)
+
+	resp = &api.GetCrosDevicesResponse{
+		Data:          extendedData,
+		FailedDevices: failedDevices,
+	}
+	return resp, nil
 }
 
 // UpdateDutsStatus updates selected Duts' status labels related to testing.
