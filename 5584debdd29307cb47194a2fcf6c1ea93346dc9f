@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "182d0554_db880019",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-12-19T17:47:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765958e6_60f00fe9",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "5584debdd29307cb47194a2fcf6c1ea93346dc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9fa19bb_6130214b",
         "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
         "patchSetId": 1
