@@ -3,8 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
-import {hotlistExample, hotlistItemExample, hotlistItemDifferentProjectExample}
-  from 'shared/test/hotlist-constants.js';
+import * as ex from 'shared/test/constants-hotlist.js';
 import {MrHotlistIssuesPage} from './mr-hotlist-issues-page.js';
 
 let element;
@@ -24,10 +23,8 @@ describe('mr-hotlist-issues-page', () => {
   });
 
   it('renders hotlist items with one project', async () => {
-    element.hotlist = hotlistExample;
-    element.hotlistItems = [
-      hotlistItemExample,
-    ];
+    element.hotlist = ex.HOTLIST;
+    element.hotlistItems = [ex.HOTLIST_ITEM];
     await element.updateComplete;
 
     const issueList = element.shadowRoot.querySelector('mr-issue-list');
@@ -35,11 +32,8 @@ describe('mr-hotlist-issues-page', () => {
   });
 
   it('renders hotlist items with multiple projects', async () => {
-    element.hotlist = hotlistExample;
-    element.hotlistItems = [
-      hotlistItemExample,
-      hotlistItemDifferentProjectExample,
-    ];
+    element.hotlist = ex.HOTLIST;
+    element.hotlistItems = [ex.HOTLIST_ITEM, ex.HOTLIST_ITEM_DIFFERENT_PROJECT];
     await element.updateComplete;
 
     const issueList = element.shadowRoot.querySelector('mr-issue-list');
