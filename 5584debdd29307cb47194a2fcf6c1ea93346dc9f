@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "63078a9c_deb7b527",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-12-19T17:46:55Z",
+      "side": 1,
+      "message": "Replaced the comment to be inclusive instead of exclusive.",
+      "parentUuid": "f9fa19bb_6130214b",
+      "range": {
+        "startLine": 419,
+        "startChar": 3,
+        "endLine": 419,
+        "endChar": 13
+      },
+      "revId": "5584debdd29307cb47194a2fcf6c1ea93346dc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cca79e9_bfd681cb",
         "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2019-12-18T23:28:18Z",
       "side": 1,
       "message": "Although fuzz is a nice short variable name and hopefully may be clear enough given the context, I think it may be clearer to call this numNearbyLines or something like that.\n\nStill, I\u0027m okay with `fuzz` given the comment below and the fact that it\u0027s a shorter name.",
+      "range": {
+        "startLine": 420,
+        "startChar": 107,
+        "endLine": 420,
+        "endChar": 115
+      },
+      "revId": "5584debdd29307cb47194a2fcf6c1ea93346dc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f584dad9_08517ade",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-12-19T17:46:55Z",
+      "side": 1,
+      "message": "Replaced with numNearbyLines everywhere.",
+      "parentUuid": "9cca79e9_bfd681cb",
       "range": {
         "startLine": 420,
         "startChar": 107,
