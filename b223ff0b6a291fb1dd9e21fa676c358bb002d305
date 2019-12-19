@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71b12487_06503a00",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-19T22:04:01Z",
+      "side": 1,
+      "message": "please also log this error",
+      "revId": "b223ff0b6a291fb1dd9e21fa676c358bb002d305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7fa3d5_8d0a92fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-12-19T22:04:01Z",
+      "side": 1,
+      "message": "log the error",
+      "revId": "b223ff0b6a291fb1dd9e21fa676c358bb002d305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
