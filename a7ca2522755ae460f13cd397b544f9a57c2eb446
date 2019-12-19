@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4a5fe4d2_535eb47e",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-details-page/mr-hotlist-details-page.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-19T01:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfc8b6d_33697644",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 14
+      },
+      "revId": "a7ca2522755ae460f13cd397b544f9a57c2eb446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04e03be8_e3940cae",
         "filename": "appengine/monorail/static_src/shared/test/constants-issue.js",
         "patchSetId": 1
@@ -66,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "1cfd35bb_b35ddb5e",
+        "filename": "appengine/monorail/static_src/shared/test/constants-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-19T01:56:27Z",
+      "side": 1,
+      "message": "Done. Frozen all the objects.",
+      "parentUuid": "04e03be8_e3940cae",
+      "revId": "a7ca2522755ae460f13cd397b544f9a57c2eb446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb03c288_e4c964dd",
         "filename": "appengine/monorail/static_src/shared/test/constants-user.js",
         "patchSetId": 1
@@ -80,6 +122,24 @@
       "revId": "a7ca2522755ae460f13cd397b544f9a57c2eb446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4522290_55389daa",
+        "filename": "appengine/monorail/static_src/shared/test/constants-user.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-19T01:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb03c288_e4c964dd",
+      "revId": "a7ca2522755ae460f13cd397b544f9a57c2eb446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
