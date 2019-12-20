@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a3b2cb9_7d189eb4",
+        "filename": "appengine/monorail/static_src/reducers/project.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-20T23:10:51Z",
+      "side": 1,
+      "message": "I think these 5 tests aren\u0027t right. The input data is defined in example.STATE, but the expected data is defined in the test itself. They really should be defined in the same place.\n\nOn one hand, I sort of think the test data is custom enough that we should define it in the test. But on the other hand, I think that all selectors should have example return values in the standard constants so that those values can be used in component tests.",
+      "revId": "3a4920b2c4bc49fb2b42396f88a2593d928705b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
