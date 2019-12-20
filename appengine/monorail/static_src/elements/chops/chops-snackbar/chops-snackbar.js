@@ -4,7 +4,6 @@
 
 import {LitElement, html, css} from 'lit-element';
 
-const DEFAULT_TIMEOUT = 10;
 
 /**
  * `<chops-snackbar>`
@@ -21,16 +20,17 @@ export class ChopsSnackbar extends LitElement {
         background-color: #333;
         border-radius: 6px;
         bottom: 1em;
+        left: 1em;
         color: hsla(0, 0%, 100%, .87);
         display: flex;
         font-size: var(--chops-large-font-size);
-        left: 1em;
         padding: 16px;
         position: fixed;
         z-index: 1000;
+        visibility: none;
       }
-      :host([hidden]) {
-        visibility: hidden;
+      :host([opened]) {
+        visibility: visible;
       }
       button {
         background: none;
@@ -47,10 +47,7 @@ export class ChopsSnackbar extends LitElement {
   /** @override */
   static get properties() {
     return {
-      timeout: {
-        type: Number,
-      },
-      hidden: {
+      opened: {
         type: Boolean,
         reflect: true,
       },
@@ -60,14 +57,10 @@ export class ChopsSnackbar extends LitElement {
   /** @override */
   constructor() {
     super();
-    this.timeout = DEFAULT_TIMEOUT;
-  }
-
-  /** @override */
-  updated(changedProperties) {
-    if (changedProperties.has('hidden') && !this.hidden) {
-      setTimeout(this.close.bind(this), this.timeout * 1000);
-    }
+    /**
+     * @type {boolean}
+     */
+    this.opened = false;
   }
 
   /** @override */
@@ -81,8 +74,11 @@ export class ChopsSnackbar extends LitElement {
     `;
   }
 
+  /**
+   * Closes the snackbar.
+   */
   close() {
-    this.hidden = true;
+    this.dispatchEvent(new CustomEvent('close'));
   }
 }
 
