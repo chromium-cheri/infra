@@ -28,6 +28,8 @@ message Config {
   LuciAuthGroup privileged_writers = 6;
 
   string hwid_secret = 7;
+
+  Gitiles device_config_source = 8;
 }
 
 message AdminService {
@@ -35,3 +37,9 @@ message AdminService {
   string host = 1;
 }
 
+message Gitiles{
+  string host = 1;
+  string project = 2;
+  string committish = 3;
+  string path = 4;
+}
