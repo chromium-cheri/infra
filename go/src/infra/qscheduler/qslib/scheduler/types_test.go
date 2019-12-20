@@ -21,9 +21,11 @@ package scheduler
 
 import (
 	"context"
+	"infra/qscheduler/qslib/protos/metrics"
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/kylelemons/godebug/pretty"
 	. "github.com/smartystreets/goconvey/convey"
 
@@ -41,6 +43,61 @@ func TestClone(t *testing.T) {
 		s.MarkIdle(ctx, "worker 1", stringset.NewFromSlice("base 1", "base 2"), tm, NullEventSink)
 		s.MarkIdle(ctx, "worker 2", stringset.NewFromSlice("base foo", "base bar"), tm, NullEventSink)
 		s.RunOnce(ctx, NullEventSink)
+
+		Convey("test the state is transformed to metrics.SchedulerState.", func() {
+			accounts := []*metrics.SchedulerState_Account{
+				{
+					Id:      "aid",
+					Balance: []float32{0, 0, 0, 0, 0},
+				},
+			}
+
+			queuedTasks := []*metrics.SchedulerState_Task{
+				{
+					Id:                  "req2",
+					AccountId:           "a1",
+					BaseLabels:          []string{"base 3", "base 4"},
+					ProvisionableLabels: []string{"provision 3", "provision 4"},
+				},
+			}
+
+			runningTasks := []*metrics.SchedulerState_Task{
+				{
+					Id:                  "req1",
+					AccountId:           "a1",
+					BaseLabels:          []string{"base 1", "base 2"},
+					ProvisionableLabels: []string{"provision 1", "provision 2"},
+				},
+			}
+
+			idleWorkers := []*metrics.SchedulerState_Worker{
+				{
+					Id:     "worker 2",
+					TaskId: "",
+					Labels: []string{"base foo", "base bar"},
+				},
+			}
+
+			runningWorkers := []*metrics.SchedulerState_Worker{
+				{
+					Id:     "worker 1",
+					TaskId: "req1",
+					Labels: []string{"base 1", "base 2"},
+				},
+			}
+
+			want := &metrics.SchedulerState{
+				QueuedTasks:    queuedTasks,
+				RunningTasks:   runningTasks,
+				IdleWorkers:    idleWorkers,
+				RunningWorkers: runningWorkers,
+				Accounts:       accounts,
+			}
+
+			diff := cmp.Diff(s.state.ToMetricsSchedulerState(), want)
+			So(diff, ShouldBeBlank)
+		})
+
 		Convey("when state is Cloned via proto roundtrip, it should resemble itself.", func() {
 			sClone := s.state.Clone()
 
@@ -61,3 +118,20 @@ func TestClone(t *testing.T) {
 		})
 	})
 }
+
+// func fromMetricsSchedulerState(m *metrics.SchedulerState) *Scheduler.state {
+// 	s = newState()
+// 	s.balances = make(map[AccountID]Balance, len(m.Accounts))
+// 	for account := range m.Accounts {
+// 		newBal := Balance{}
+// 		copy(newBal[:], account.Balance)
+// 		s.balances[AccountID(aid)] = newBal
+// 	}
+// 	s.queuedRequests = make(map[RequestID]*TaskRequest, len(m.QueuedTasks))
+// 	for _, req := range sp.QueueTasks {
+// 		s.queuedRequests[RequestID(req.Id)] = &TaskRequest(
+// 			RequestID(rid), req, req.BaseLabels, req.ProvisionLabels)
+// 	}
+// 	s.
+
+// }
