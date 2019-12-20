@@ -51,6 +51,7 @@ var NullEventSink EventSink = &nullEventSink{}
 // eventCommon returns a metrics.TaskEvent with fields populated that are common
 // to all event types.
 func eventCommon(request *TaskRequest, w *Worker, s *state, t time.Time) *metrics.TaskEvent {
+	//type baselabels []string
 	var baseLabels sort.StringSlice = request.BaseLabels
 	var provLabels sort.StringSlice = request.ProvisionableLabels
 	var botID string

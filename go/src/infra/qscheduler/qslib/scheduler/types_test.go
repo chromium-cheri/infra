@@ -36,11 +36,12 @@ func TestClone(t *testing.T) {
 		tm := time.Unix(100, 0).UTC()
 		s := New(tm)
 		s.AddAccount(ctx, "aid", NewAccountConfig(1, 1, []float32{2, 3, 4}, false, ""), nil)
-		s.AddRequest(ctx, NewTaskRequest("req1", "a1", stringset.NewFromSlice("provision 1", "provision 2"), stringset.NewFromSlice("base 1", "base 2"), tm), tm, nil, NullEventSink)
-		s.AddRequest(ctx, NewTaskRequest("req2", "a1", stringset.NewFromSlice("provision 3", "provision 4"), stringset.NewFromSlice("base 3", "base 4"), tm), tm, nil, NullEventSink)
+		s.AddRequest(ctx, NewTaskRequest("req1", "a1", stringset.NewFromSlice("provision 1", "provision 2"), stringset.NewFromSlice("base 2", "base 1"), tm), tm, nil, NullEventSink)
+		s.AddRequest(ctx, NewTaskRequest("req2", "a1", stringset.NewFromSlice("provision 3", "provision 4"), stringset.NewFromSlice("base 4", "base 3"), tm), tm, nil, NullEventSink)
 		s.MarkIdle(ctx, "worker 1", stringset.NewFromSlice("base 1", "base 2"), tm, NullEventSink)
 		s.MarkIdle(ctx, "worker 2", stringset.NewFromSlice("base foo", "base bar"), tm, NullEventSink)
 		s.RunOnce(ctx, NullEventSink)
+
 		Convey("when state is Cloned via proto roundtrip, it should resemble itself.", func() {
 			sClone := s.state.Clone()
 

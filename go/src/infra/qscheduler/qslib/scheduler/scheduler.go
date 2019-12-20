@@ -115,6 +115,11 @@ func (s *Scheduler) ToProto() *protos.Scheduler {
 	}
 }
 
+// ToSnapshot ...
+func (s *Scheduler) ToSnapshot() *metrics.SchedulerState {
+	return s.state.toMetricsSchedulerState()
+}
+
 // AddAccount creates a new account with the given id, config, and initialBalance
 // (or zero balance if nil).
 //
