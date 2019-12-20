@@ -11,6 +11,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/golang/protobuf/jsonpb"
+	"github.com/golang/protobuf/ptypes"
+	structpb "github.com/golang/protobuf/ptypes/struct"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
@@ -45,7 +50,9 @@ type Args struct {
 	Priority          int64
 	ParentTaskID      string
 	//Pubsub Topic for status updates on the tests run for the request
-	StatusTopic string
+	StatusTopic       string
+	BuilderID         *buildbucket_pb.BuilderID
+	TestRunnerRequest *skylab_test_runner.Request
 }
 
 // SwarmingNewTaskRequest returns the Swarming request to create the Skylab
@@ -69,6 +76,126 @@ func (a *Args) SwarmingNewTaskRequest() (*swarming.SwarmingRpcsNewTaskRequest, e
 		PubsubTopic:  a.StatusTopic,
 	}
 	return req, nil
+}
+
+// BuildbucketNewBuildRequest returns the Buildbucket request to create the
+// test_runner build with these arguments.
+func (a *Args) BuildbucketNewBuildRequest() (*buildbucket_pb.ScheduleBuildRequest, error) {
+	dims, err := a.getBBDimensions()
+	if err != nil {
+		return nil, errors.Annotate(err, "create bb request").Err()
+	}
+
+	req, err := requestToStructPB(a.TestRunnerRequest)
+	if err != nil {
+		return nil, errors.Annotate(err, "create bb request").Err()
+	}
+
+	tags, err := splitTagPairs(a.SwarmingTags)
+	if err != nil {
+		return nil, errors.Annotate(err, "create bb request").Err()
+	}
+
+	props := &structpb.Struct{
+		Fields: map[string]*structpb.Value{
+			"request": req,
+		},
+	}
+
+	return &buildbucket_pb.ScheduleBuildRequest{
+		Builder:    a.BuilderID,
+		Properties: props,
+		Tags:       tags,
+		Dimensions: dims,
+		Priority:   int32(a.Priority),
+		Swarming: &buildbucket_pb.ScheduleBuildRequest_Swarming{
+			ParentRunId: a.ParentTaskID,
+		},
+		Notify: a.getNotificationConfig(),
+	}, nil
+}
+
+func (a *Args) getNotificationConfig() *buildbucket_pb.NotificationConfig {
+	if a.StatusTopic == "" {
+		return nil
+	}
+	return &buildbucket_pb.NotificationConfig{
+		PubsubTopic: a.StatusTopic,
+	}
+}
+
+func (a *Args) getBBDimensions() ([]*buildbucket_pb.RequestedDimension, error) {
+	dims := schedulableLabelsToRequestedDimensions(&a.SchedulableLabels)
+	pd, err := a.getProvisionableDimensions()
+	if err != nil {
+		return nil, errors.Annotate(err, "get BB dimensions").Err()
+	}
+	dims = append(dims, pd...)
+	dims = append(dims, &buildbucket_pb.RequestedDimension{
+		Key:   "dut_state",
+		Value: "ready",
+	})
+	return dims, nil
+}
+
+func schedulableLabelsToRequestedDimensions(inv *inventory.SchedulableLabels) []*buildbucket_pb.RequestedDimension {
+	var rd []*buildbucket_pb.RequestedDimension
+	id := swarming_inventory.Convert(inv)
+	for key, values := range id {
+		for _, value := range values {
+			rd = append(rd, &buildbucket_pb.RequestedDimension{
+				Key:   key,
+				Value: value,
+			})
+		}
+	}
+	return rd
+}
+
+func (a *Args) getProvisionableDimensions() ([]*buildbucket_pb.RequestedDimension, error) {
+	ret := make([]*buildbucket_pb.RequestedDimension, len(a.ProvisionableDimensions))
+	for i, d := range a.ProvisionableDimensions {
+		k, v := strpair.Parse(d)
+		if v == "" {
+			return nil, fmt.Errorf("malformed dimension with key '%s' has no value", k)
+		}
+		ret[i] = &buildbucket_pb.RequestedDimension{
+			Key:        k,
+			Value:      v,
+			Expiration: ptypes.DurationProto(30 * time.Second),
+		}
+	}
+	return ret, nil
+}
+
+func splitTagPairs(tags []string) ([]*buildbucket_pb.StringPair, error) {
+	ret := make([]*buildbucket_pb.StringPair, len(tags))
+	for i, t := range tags {
+		k, v := strpair.Parse(t)
+		if v == "" {
+			return nil, fmt.Errorf("malformed tag with key '%s' has no value", k)
+		}
+		ret[i] = &buildbucket_pb.StringPair{
+			Key:   k,
+			Value: v,
+		}
+	}
+	return ret, nil
+}
+
+func requestToStructPB(from *skylab_test_runner.Request) (*structpb.Value, error) {
+	m := jsonpb.Marshaler{}
+	jsonStr, err := m.MarshalToString(from)
+	if err != nil {
+		return nil, err
+	}
+	reqStruct := &structpb.Struct{}
+	if err := jsonpb.UnmarshalString(jsonStr, reqStruct); err != nil {
+		return nil, err
+	}
+	return &structpb.Value{
+		Kind: &structpb.Value_StructValue{StructValue: reqStruct},
+	}, nil
 }
 
 // StaticDimensions returns the dimensions required on a Swarming bot that can
