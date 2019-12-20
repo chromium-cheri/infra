@@ -16,6 +16,24 @@
       "revId": "38139077efc48667c0ec5a9c7542a6ef8577069c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ce92d24_0fab6917",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-12-20T23:46:33Z",
+      "side": 1,
+      "message": "I mean, a date for the change.",
+      "parentUuid": "caef5a5c_9e90b839",
+      "revId": "38139077efc48667c0ec5a9c7542a6ef8577069c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
