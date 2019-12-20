@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"infra/qscheduler/qslib/protos"
+	"infra/qscheduler/qslib/protos/metrics"
 	"infra/qscheduler/qslib/tutils"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -171,6 +172,49 @@ func (mb *mapBuilder) ForSlice(set []string) []uint64 {
 // Map returns the ID -> string map for this mapBuilder.
 func (mb *mapBuilder) Map() map[uint64]string {
 	return mb.m
+}
+
+// Transfer the state struct to metrics.SchedulerState message.
+func (s *state) toAnalytics() *metrics.SchedulerState {
+	accounts := make(metrics.SchedulerState_Account, len(s.balances))
+	for aid, bal := range s.balances {
+		bCopy := bal
+		accounts = append(acctouns, metrics.SchedulerState_Account{id: aid, balance: bCopy[:]})
+	}
+
+	queuedTasks := make(*metrics.SchedulerState_Task, len(s.queuedRequests))
+	for rid, rq := range s.queuedRequests {
+		task = &metrics.SchedulerState_Task{
+			id:                   rid,
+			account_id:           rq.AccountID,
+			base_labels:          rq.BaseLabels,
+			provisionable_labels: rq.ProvisionableLabels,
+		}
+		queuedTasks = append(queuedTasks, task)
+	}
+
+	runningTasks := make(*metrics.SchedulerState_Task, len(s.workers))
+	runningWorkers := make(*metrics.SchedulerState_Worker, len(s.workers))
+	idleWorkers := make(*metrics.SchedulerState_Worker, len(s.workers))
+	for wid, worker := range s.workers {
+		ssw := &metrics.SchedulerState_Worker{
+			id:     wid,
+			labels: worker.Labels.ToSlice(),
+		}
+		if worker.runningTask != nil {
+			runningWorkers = append(runningWorkers, ssw)
+			runningTasks = append(runningTasks, toTask(worker.runningTask))
+			continue
+		}
+		idleWorkers = append(idleWorkers, ssw)
+	}
+	return &metrics.SchedulerState{
+		QueuedTasks:    queuedTasks,
+		RunningTasks:   runningTasks,
+		IdleWorkers:    idleWorkers,
+		RunningWorkers: runningWorkers,
+		Accounts:       accounts,
+	}
 }
 
 func (s *state) toProto() *protos.SchedulerState {
