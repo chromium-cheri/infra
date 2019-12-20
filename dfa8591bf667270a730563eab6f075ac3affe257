@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cac2b4f4_226e24b3",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-20T23:51:13Z",
+      "side": 1,
+      "message": "hidden?",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1097772_e3323422",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-20T23:51:13Z",
+      "side": 1,
+      "message": "It looks like snackbars are created and destroyed when you want it to show/hide, so maybe you don\u0027t need `opened` at all?",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5641f4_64ae81bb",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-20T23:51:13Z",
+      "side": 1,
+      "message": "nit: would you mind adding a comment describing this block of code, like \"When the issue finishes updating, show a snackbar and record the issue update time.\"",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ca4de6_535df95c",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-12-20T23:51:13Z",
+      "side": 1,
+      "message": "nit: the lit-element repeat directive would reduce the costs of adding/removing snackbars.",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
