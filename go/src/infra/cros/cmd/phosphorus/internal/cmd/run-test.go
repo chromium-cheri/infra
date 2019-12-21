@@ -19,6 +19,8 @@ import (
 	"infra/cros/cmd/phosphorus/internal/autotest/atutil"
 )
 
+const offloadPath = "LOGDATA_DIR"
+
 // RunTest subcommand: Run a test against one or multiple DUTs.
 var RunTest = &subcommands.Command{
 	UsageLine: "run-test -input_json /path/to/input.json",
@@ -61,6 +63,10 @@ func (c *runTestRun) innerRun(a subcommands.Application, args []string, env subc
 		return err
 	}
 
+	if err := createOutputDir(r); err != nil {
+		return err
+	}
+
 	ctx := cli.GetContext(a, c, env)
 
 	return runTestStep(ctx, r)
@@ -81,6 +87,19 @@ func validateRunTestRequest(r phosphorus.RunTestRequest) error {
 		return fmt.Errorf("no %s provided", strings.Join(missingArgs, ", "))
 	}
 
+	return nil
+}
+
+// Create client-usable dir for file offloading to Isolate
+func createOutputDir(r phosphorus.RunTestRequest) error {
+	parent := r.Environment.IsolatedOutputDir
+	dir := filepath.Join(parent, "log_data")
+	if err := os.MkdirAll(dir, 0666); err != nil {
+		return err
+	}
+	if err := os.Setenv(offloadPath, dir); err != nil {
+		return err
+	}
 	return nil
 }
 
