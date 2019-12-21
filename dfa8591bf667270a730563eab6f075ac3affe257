@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ef0e952c_0905e56f",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-21T00:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac2b4f4_226e24b3",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1097772_e3323422",
         "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90e66052_48dfe568",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-21T00:00:33Z",
+      "side": 1,
+      "message": "Great catch - Removed opened.",
+      "parentUuid": "c1097772_e3323422",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "155f3b13_f43622d7",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-21T00:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb5641f4_64ae81bb",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8ca4de6_535df95c",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f460635f_29050deb",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-21T00:00:33Z",
+      "side": 1,
+      "message": "Done - Good call out - We should probably be using repeat in more places.",
+      "parentUuid": "f8ca4de6_535df95c",
+      "revId": "dfa8591bf667270a730563eab6f075ac3affe257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
