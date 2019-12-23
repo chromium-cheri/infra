@@ -13,6 +13,7 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/ptypes"
+	"github.com/golang/protobuf/ptypes/duration"
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
@@ -50,32 +51,11 @@ type Args struct {
 	Priority          int64
 	ParentTaskID      string
 	//Pubsub Topic for status updates on the tests run for the request
-	StatusTopic       string
-	BuilderID         *buildbucket_pb.BuilderID
-	TestRunnerRequest *skylab_test_runner.Request
-}
-
-// SwarmingNewTaskRequest returns the Swarming request to create the Skylab
-// task with these arguments.
-func (a *Args) SwarmingNewTaskRequest() (*swarming.SwarmingRpcsNewTaskRequest, error) {
-	dims, err := a.StaticDimensions()
-	if err != nil {
-		return nil, errors.Annotate(err, "create request").Err()
-	}
-	slices, err := getSlices(a.Cmd, dims, a.ProvisionableDimensions, a.Timeout)
-	if err != nil {
-		return nil, errors.Annotate(err, "create request").Err()
-	}
-
-	req := &swarming.SwarmingRpcsNewTaskRequest{
-		Name:         a.Cmd.TaskName,
-		Tags:         a.SwarmingTags,
-		TaskSlices:   slices,
-		Priority:     a.Priority,
-		ParentTaskId: a.ParentTaskID,
-		PubsubTopic:  a.StatusTopic,
-	}
-	return req, nil
+	StatusTopic string
+	// BuilderID identifies the builder that will run the test task.
+	BuilderID *buildbucket_pb.BuilderID
+	// Test describes the test to be run.
+	Test *skylab_test_runner.Request_Test
 }
 
 // BuildbucketNewBuildRequest returns the Buildbucket request to create the
@@ -86,12 +66,18 @@ func (a *Args) BuildbucketNewBuildRequest() (*buildbucket_pb.ScheduleBuildReques
 		return nil, errors.Annotate(err, "create bb request").Err()
 	}
 
-	req, err := requestToStructPB(a.TestRunnerRequest)
+	provisionableLabels, err := provisionDimensionsToLabelDict(a.ProvisionableDimensions)
 	if err != nil {
 		return nil, errors.Annotate(err, "create bb request").Err()
 	}
 
-	tags, err := splitTagPairs(a.SwarmingTags)
+	// TODO(crbug.com/1036559#c1): Add timeouts.
+	req, err := requestToStructPB(&skylab_test_runner.Request{
+		Prejob: &skylab_test_runner.Request_Prejob{
+			ProvisionableLabels: provisionableLabels,
+		},
+		Test: a.Test,
+	})
 	if err != nil {
 		return nil, errors.Annotate(err, "create bb request").Err()
 	}
@@ -100,6 +86,11 @@ func (a *Args) BuildbucketNewBuildRequest() (*buildbucket_pb.ScheduleBuildReques
 		Fields: map[string]*structpb.Value{
 			"request": req,
 		},
+	}
+
+	tags, err := splitTagPairs(a.SwarmingTags)
+	if err != nil {
+		return nil, errors.Annotate(err, "create bb request").Err()
 	}
 
 	return &buildbucket_pb.ScheduleBuildRequest{
@@ -111,30 +102,31 @@ func (a *Args) BuildbucketNewBuildRequest() (*buildbucket_pb.ScheduleBuildReques
 		Swarming: &buildbucket_pb.ScheduleBuildRequest_Swarming{
 			ParentRunId: a.ParentTaskID,
 		},
-		Notify: a.getNotificationConfig(),
+		Notify: getNotificationConfig(a.StatusTopic),
 	}, nil
-}
-
-func (a *Args) getNotificationConfig() *buildbucket_pb.NotificationConfig {
-	if a.StatusTopic == "" {
-		return nil
-	}
-	return &buildbucket_pb.NotificationConfig{
-		PubsubTopic: a.StatusTopic,
-	}
 }
 
 func (a *Args) getBBDimensions() ([]*buildbucket_pb.RequestedDimension, error) {
 	dims := schedulableLabelsToRequestedDimensions(&a.SchedulableLabels)
-	pd, err := a.getProvisionableDimensions()
+
+	optionalDimExpiration := 30 * time.Second
+	pd, err := stringsToRequestedDimensions(a.ProvisionableDimensions, &optionalDimExpiration)
 	if err != nil {
 		return nil, errors.Annotate(err, "get BB dimensions").Err()
 	}
 	dims = append(dims, pd...)
+
+	// TODO(zamorzaev): move the dut_state dimension to the builder config.
 	dims = append(dims, &buildbucket_pb.RequestedDimension{
 		Key:   "dut_state",
 		Value: "ready",
 	})
+
+	extraDims, err := stringsToRequestedDimensions(a.Dimensions, nil)
+	if err != nil {
+		return nil, errors.Annotate(err, "get BB dimensions").Err()
+	}
+	dims = append(dims, extraDims...)
 	return dims, nil
 }
 
@@ -152,9 +144,14 @@ func schedulableLabelsToRequestedDimensions(inv *inventory.SchedulableLabels) []
 	return rd
 }
 
-func (a *Args) getProvisionableDimensions() ([]*buildbucket_pb.RequestedDimension, error) {
-	ret := make([]*buildbucket_pb.RequestedDimension, len(a.ProvisionableDimensions))
-	for i, d := range a.ProvisionableDimensions {
+func stringsToRequestedDimensions(dims []string, expiration *time.Duration) ([]*buildbucket_pb.RequestedDimension, error) {
+	var expirationPb *duration.Duration
+	if expiration != nil {
+		expirationPb = ptypes.DurationProto(*expiration)
+	}
+
+	ret := make([]*buildbucket_pb.RequestedDimension, len(dims))
+	for i, d := range dims {
 		k, v := strpair.Parse(d)
 		if v == "" {
 			return nil, fmt.Errorf("malformed dimension with key '%s' has no value", k)
@@ -162,10 +159,23 @@ func (a *Args) getProvisionableDimensions() ([]*buildbucket_pb.RequestedDimensio
 		ret[i] = &buildbucket_pb.RequestedDimension{
 			Key:        k,
 			Value:      v,
-			Expiration: ptypes.DurationProto(30 * time.Second),
+			Expiration: expirationPb,
 		}
 	}
 	return ret, nil
+}
+
+func provisionDimensionsToLabelDict(dims []string) (map[string]string, error) {
+	labels := make(map[string]string)
+	for _, d := range dims {
+		k, v := strpair.Parse(d)
+		if v == "" {
+			return nil, fmt.Errorf("malformed provisionable dimension with key '%s' has no value", k)
+		}
+		k = strings.TrimPrefix(k, "provisionable-")
+		labels[k] = v
+	}
+	return labels, nil
 }
 
 func splitTagPairs(tags []string) ([]*buildbucket_pb.StringPair, error) {
@@ -196,6 +206,40 @@ func requestToStructPB(from *skylab_test_runner.Request) (*structpb.Value, error
 	return &structpb.Value{
 		Kind: &structpb.Value_StructValue{StructValue: reqStruct},
 	}, nil
+}
+
+func getNotificationConfig(topic string) *buildbucket_pb.NotificationConfig {
+	if topic == "" {
+		// BB will crash if it encounters a non-nil NotificationConfig with an
+		// empty PubsubTopic.
+		return nil
+	}
+	return &buildbucket_pb.NotificationConfig{
+		PubsubTopic: topic,
+	}
+}
+
+// SwarmingNewTaskRequest returns the Swarming request to create the Skylab
+// task with these arguments.
+func (a *Args) SwarmingNewTaskRequest() (*swarming.SwarmingRpcsNewTaskRequest, error) {
+	dims, err := a.StaticDimensions()
+	if err != nil {
+		return nil, errors.Annotate(err, "create request").Err()
+	}
+	slices, err := getSlices(a.Cmd, dims, a.ProvisionableDimensions, a.Timeout)
+	if err != nil {
+		return nil, errors.Annotate(err, "create request").Err()
+	}
+
+	req := &swarming.SwarmingRpcsNewTaskRequest{
+		Name:         a.Cmd.TaskName,
+		Tags:         a.SwarmingTags,
+		TaskSlices:   slices,
+		Priority:     a.Priority,
+		ParentTaskId: a.ParentTaskID,
+		PubsubTopic:  a.StatusTopic,
+	}
+	return req, nil
 }
 
 // StaticDimensions returns the dimensions required on a Swarming bot that can
