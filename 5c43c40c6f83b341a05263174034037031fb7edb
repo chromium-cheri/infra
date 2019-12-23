@@ -16,6 +16,24 @@
       "revId": "5c43c40c6f83b341a05263174034037031fb7edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf27adf7_a72b2525",
+        "filename": "packages/infra_libs/infra_libs/bqh.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-12-23T19:19:24Z",
+      "side": 1,
+      "message": "\u003e  the docstring could explicitly say that rows will not be modified.\n\nThis is a sane default to assume.\n\n\u003e it could be any iterable\nDone.\n\n\n\u003e A test could be added in infra_libs/test/bqh_test.py to assert.\n\nDone.",
+      "parentUuid": "fe93186f_d2adbcf7",
+      "revId": "5c43c40c6f83b341a05263174034037031fb7edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
