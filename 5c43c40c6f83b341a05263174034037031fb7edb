@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe93186f_d2adbcf7",
+        "filename": "packages/infra_libs/infra_libs/bqh.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-12-23T18:05:12Z",
+      "side": 1,
+      "message": "Excellent -- This is definitely more correct.\n\nPossible changes in addition to this:\n\n 1. Optional, if you don\u0027t think it\u0027s too verbose: the docstring\n    could explicitly say that rows will not be modified.\n    In fact, after this change, it doesn\u0027t have to be a list, it could\n    be any iterable, e.g. a tuple or generator.\n\n 2. A test could be added in infra_libs/test/bqh_test.py to assert\n    that the input rows is not mutated.",
+      "revId": "5c43c40c6f83b341a05263174034037031fb7edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
