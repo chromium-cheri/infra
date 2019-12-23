@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a6b3fc8_5d634f36",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-23T23:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfcb05c0_184569a1",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "d32f6535207209872f37b3ac682d416e65bcff9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cf07f12_719cad8a",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "d32f6535207209872f37b3ac682d416e65bcff9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f75fce_023b3467",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-12-23T23:17:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cf07f12_719cad8a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 2
+      },
+      "revId": "d32f6535207209872f37b3ac682d416e65bcff9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
