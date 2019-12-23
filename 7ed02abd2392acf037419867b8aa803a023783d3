@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e784e67e_c3582c69",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/run-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-12-23T18:53:53Z",
+      "side": 1,
+      "message": "It may be hard for people unfamiliar with the code to find where the envvar is set.\n\nIMO it\u0027s clearer if the envvar is set explicitly via cmd.Env here: https://cs.chromium.org/chromium/infra/go/src/infra/cros/cmd/phosphorus/internal/autotest/autotest.go?l\u003d58\u0026rcl\u003d49ad120115c0b7ef613e79853b05ac88de1e74bb\nThis will involve adding it to AutoservArgs (https://cs.chromium.org/chromium/infra/go/src/infra/cros/cmd/phosphorus/internal/autotest/autotest.go?l\u003d24\u0026rcl\u003d49ad120115c0b7ef613e79853b05ac88de1e74bb)\nand HostTest (https://cs.chromium.org/chromium/infra/go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/types.go?l\u003d152\u0026rcl\u003d9acdf8e5800d049cf84cc499f2a51a4cea1c75e4)\nwhich is also good since that way both structs explicitly contain all inputs into autoserv.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 52
+      },
+      "revId": "7ed02abd2392acf037419867b8aa803a023783d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
