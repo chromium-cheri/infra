@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a38e3f5e_80ea5b7a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-12-23T20:15:45Z",
+      "side": 1,
+      "message": "// ToMetricsSchedulerState translates a state to the exported snapshot format.\n\nAlso, why is ToMetricsSchedulerState an exported (public) method? Seems unnecessary given that *state is an unexported method.\n\nI think you want a public method on Scheduler instead, which possibly calls this method (turned to a private one) on state.",
+      "revId": "fb34cdf5208b1be6439dec659a2ab5c412b37c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99aaca67_1ebf47da",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-12-23T20:15:45Z",
+      "side": 1,
+      "message": "These map-to-list conversions will not preserve order. That could be irritating for consumers of the proto, since every single proto will have huge diffs between consecutive snapshots even if nothing really changed, due to reordering of all the accounts and tasks.\n\nI think you should sort accounts by accountID, sort queued tasks by task ID, and sort workers by workerID, so that the representation is stable.",
+      "revId": "fb34cdf5208b1be6439dec659a2ab5c412b37c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676c66ee_b17f59f4",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-12-23T20:15:45Z",
+      "side": 1,
+      "message": "please move all the new code to a new file (e.g. snapshots.go) to help make it clear that all of this code relates only to the metrics snapshot generation, and has nothing to do with actual logic of scheduler.",
+      "revId": "fb34cdf5208b1be6439dec659a2ab5c412b37c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
