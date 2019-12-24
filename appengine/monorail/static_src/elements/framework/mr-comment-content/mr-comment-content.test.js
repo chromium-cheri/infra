@@ -22,6 +22,20 @@ describe('mr-comment-content', () => {
     assert.instanceOf(element, MrCommentContent);
   });
 
+  it('changes rendered font based on --mr-toggled-font-family', async () => {
+    document.body.style.setProperty('--mr-toggled-font-family', 'Some-font');
+    element.content = 'A comment';
+
+    await element.updateComplete;
+
+    const fontFamily = window.getComputedStyle(element).getPropertyValue(
+        'font-family');
+
+    assert.equal(fontFamily, 'Some-font');
+
+    document.body.style.removeProperty('--mr-toggled-font-family');
+  });
+
   it('does not render spurious spaces', async () => {
     element.content =
       'Some text before a go/link and more text before <b>some bold text</b>.';
