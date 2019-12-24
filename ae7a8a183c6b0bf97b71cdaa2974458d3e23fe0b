@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c71685d_0006a42c",
+        "filename": "python_pb2/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-24T00:52:42Z",
+      "side": 1,
+      "message": "is two * meaningful? Does it depend on some specific shell extension being enabled?",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "ae7a8a183c6b0bf97b71cdaa2974458d3e23fe0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc751156_d5bac38a",
+        "filename": "python_pb2/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-24T00:52:42Z",
+      "side": 1,
+      "message": "er... this is somewhat misleading",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "ae7a8a183c6b0bf97b71cdaa2974458d3e23fe0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73186509_23785c14",
+        "filename": "python_pb2/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-24T00:52:42Z",
+      "side": 1,
+      "message": "nit: please cleanup unnecessary trailing \\n",
+      "revId": "ae7a8a183c6b0bf97b71cdaa2974458d3e23fe0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54672f90_fea94424",
+        "filename": "python_pb2/fill_init_py.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-12-24T00:52:42Z",
+      "side": 1,
+      "message": "if this meant to be executable, please add `#!/usr/bin/env python3`",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ae7a8a183c6b0bf97b71cdaa2974458d3e23fe0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
