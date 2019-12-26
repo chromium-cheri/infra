@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a681d3a_df5a3e32",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-26T15:38:21Z",
+      "side": 1,
+      "message": "Just checking - in chai does the test continue past the assert if it fails?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "68ec69b1187cdb79e1593ae283ed7a20672518ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
