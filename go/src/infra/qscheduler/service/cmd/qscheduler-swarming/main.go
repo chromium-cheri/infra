@@ -24,6 +24,7 @@ import (
 	"infra/qscheduler/service/app/config"
 	"infra/qscheduler/service/app/eventlog"
 	"infra/qscheduler/service/app/frontend"
+	"infra/qscheduler/service/app/snapshot"
 	"infra/qscheduler/service/app/state/nodestore"
 
 	"go.chromium.org/luci/common/clock"
@@ -56,9 +57,18 @@ func main() {
 		}
 		srv.RegisterCleanup(func() { bi.CloseAndDrain(srv.Context) })
 
+		// Reuse the BQInserter in eventlog to insert snapshot to BigQuery.
+		biSnapshot, err := eventlog.NewRAMBufferedBQInserter(srv.Context,
+			srv.Options.CloudProject, snapshot.DatasetID, snapshot.TableID)
+		if err != nil {
+			return err
+		}
+		srv.RegisterCleanup(func() { biSnapshot.CloseAndDrain(srv.Context) })
+
 		// Make config and eventlog implementations available to all handlers.
 		srv.Context = config.Use(srv.Context, cfgLoader.Config)
 		srv.Context = eventlog.Use(srv.Context, bi)
+		srv.Context = snapshot.Use(srv.Context, biSnapshot)
 
 		// Install main API services.
 		frontend.InstallServices(srv.PRPC)
@@ -84,6 +94,16 @@ func cleanupNodestore(ctx context.Context) {
 
 		for _, ID := range IDs {
 			s := nodestore.For(ID)
+
+			if qscheduler, err := s.Get(ctx); err == nil {
+				if biErr := snapshot.SchedulerStates(ctx, qscheduler.Scheduler.ToSnapshot()); biErr == nil {
+					logging.Infof(ctx, "upload snapshot: pool %s: uploaded", ID)
+				} else {
+					logging.Errorf(ctx, "failed to upload the scheduler state: pool %s: %s", ID, biErr.Error())
+				}
+			} else {
+				logging.Errorf(ctx, "failed to get the scheduler state: pool %s: %s", ID, err.Error())
+			}
 
 			cctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 			cleaned, err := s.Clean(cctx)
