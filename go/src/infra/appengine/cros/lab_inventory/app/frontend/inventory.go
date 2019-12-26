@@ -201,7 +201,39 @@ func (is *InventoryServerImpl) UpdateCrosDevicesSetup(ctx context.Context, req *
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return &api.UpdateCrosDevicesSetupResponse{}, nil
+
+	if err = req.Validate(); err != nil {
+		return nil, err
+	}
+	updatingResults, err := datastore.UpdateDeviceSetup(ctx, req.Devices)
+	if err != nil {
+		return nil, err
+	}
+
+	maxLen := len(req.Devices)
+	updatedDevices := make([]*api.DeviceOpResult, 0, maxLen)
+	failedDevices := make([]*api.DeviceOpResult, 0, maxLen)
+	for _, res := range updatingResults.Passed() {
+		r := new(api.DeviceOpResult)
+		r.Id = string(res.Entity.ID)
+		r.Hostname = res.Entity.Hostname
+		updatedDevices = append(updatedDevices, r)
+	}
+	for _, res := range updatingResults.Failed() {
+		r := new(api.DeviceOpResult)
+		r.Hostname = res.Entity.Hostname
+		r.ErrorMsg = res.Err.Error()
+		r.Id = string(res.Entity.ID)
+		failedDevices = append(failedDevices, r)
+	}
+	resp = &api.UpdateCrosDevicesSetupResponse{
+		UpdatedDevices: updatedDevices,
+		FailedDevices:  failedDevices,
+	}
+	if len(failedDevices) > 0 {
+		err = errors.Reason("failed to update some (or all) devices").Tag(grpcutil.UnknownTag).Err()
+	}
+	return resp, err
 }
 
 // DeleteCrosDevices delete the selelcted devices from the inventory.
