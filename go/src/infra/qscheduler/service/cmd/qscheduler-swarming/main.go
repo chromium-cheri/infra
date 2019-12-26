@@ -24,6 +24,7 @@ import (
 	"infra/qscheduler/service/app/config"
 	"infra/qscheduler/service/app/eventlog"
 	"infra/qscheduler/service/app/frontend"
+	"infra/qscheduler/service/app/snapshotlog"
 	"infra/qscheduler/service/app/state/nodestore"
 
 	"go.chromium.org/luci/common/clock"
@@ -46,19 +47,30 @@ func main() {
 		}
 		srv.RunInBackground("qscheduler.config", cfgLoader.ReloadLoop)
 
-		// Periodically cleanup old nodestore entities.
-		srv.RunInBackground("qscheduler.cleanup", cleanupNodestore)
+		// housekeeping peridicallly does below jobs:
+		// 1 cleanup old nodestore
+		// 2 upload the snapshot of the schduler state to Bigquery
+		srv.RunInBackground("qscheduler.housekeeping", houseKeeping)
 
-		bi, err := eventlog.NewRAMBufferedBQInserter(srv.Context,
+		eventlogInserter, err := eventlog.NewRAMBufferedBQInserter(srv.Context,
 			srv.Options.CloudProject, eventlog.DatasetID, eventlog.TableID)
 		if err != nil {
 			return err
 		}
-		srv.RegisterCleanup(func() { bi.CloseAndDrain(srv.Context) })
+		srv.RegisterCleanup(func() { eventlogInserter.CloseAndDrain(srv.Context) })
+
+		// snapshotlogInserter streams snapshotlog entities to Bigquery.
+		snapshotlogInserter, err := eventlog.NewRAMBufferedBQInserter(srv.Context,
+			srv.Options.CloudProject, snapshotlog.DatasetID, snapshotlog.TableID)
+		if err != nil {
+			return err
+		}
+		srv.RegisterCleanup(func() { snapshotlogInserter.CloseAndDrain(srv.Context) })
 
 		// Make config and eventlog implementations available to all handlers.
 		srv.Context = config.Use(srv.Context, cfgLoader.Config)
 		srv.Context = eventlog.Use(srv.Context, bi)
+		srv.Context = snapshot.Use(srv.Context, biSnapshot)
 
 		// Install main API services.
 		frontend.InstallServices(srv.PRPC)
@@ -66,8 +78,8 @@ func main() {
 	})
 }
 
-// cleanupNodestore runs as a background goroutine to cleanup old entities.
-func cleanupNodestore(ctx context.Context) {
+// houseKeeping runs as a background goroutine to cleanup old entities and upload snapshots.
+func houseKeeping(ctx context.Context) {
 	for {
 		clockResult := <-clock.After(ctx, 1*time.Minute)
 		if clockResult.Err != nil {
@@ -83,17 +95,38 @@ func cleanupNodestore(ctx context.Context) {
 		}
 
 		for _, ID := range IDs {
-			s := nodestore.For(ID)
-
-			cctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
-			cleaned, err := s.Clean(cctx)
-			cancel()
-
-			if err == nil {
-				logging.Infof(ctx, "cleanup loop: pool %s: cleaned %d entities", ID, cleaned)
-			} else {
+			if err = logSnapshot(ctx, ID); err != nil {
+				logging.Errorf(ctx, "failed to upload the scheduler state: pool %s: %s", ID, err.Error())
+			}
+			if err = cleanupNodeStore(ctx, ID); err != nil {
 				logging.Errorf(ctx, "cleanup loop: pool %s: %s", ID, err.Error())
 			}
 		}
 	}
+}
+
+func logSnapshot(ctx context.Context, poolID string) error {
+	s := nodestore.For(poolID)
+	qscheduler, err := s.Get(ctx)
+	if err != nil {
+		return err
+	}
+	err = snapshot.SchedulerStates(ctx, qscheduler.Scheduler.ToSnapshot(poolID))
+	if err != nil {
+		return err
+	}
+	logging.Infof(ctx, "uploaded snapshot: pool %s: uploaded", poolID)
+	return nil
+}
+
+func cleanupNodeStore(ctx context.Context, poolID string) error {
+	cctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
+	cleaned, err := s.Clean(cctx)
+	cancel()
+
+	if err != nil {
+		return err
+	}
+	logging.Infof(ctx, "cleanup loop: pool %s: cleaned %d entities", ID, cleaned)
+	return nil
 }
