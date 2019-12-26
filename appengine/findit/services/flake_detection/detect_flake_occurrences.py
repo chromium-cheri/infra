@@ -88,12 +88,22 @@ _FLAKE_TYPE_TO_FLAKINESS_METADATA_CATEGORY = {
         'Step Layer Flakiness',
 }
 
+# Name of the category that identifies the failed tests in a CQ build that were
+# skipped retrying because they're already known to be flaky.
+#
+# Flake Portal needs this information to differentiate a skipped known failed
+# flaky failure from a one that succeeded when retried.
+_SKIPPED_FLAKINESS_METADATA_CATEGORY = 'Step Layer Skipped Known Flakiness'
+
 _DETECT_FLAKES_IN_BUILD_TASK_URL = (
     '/flake/detection/task/detect-flakes-from-build')
 
 _FLAKE_TASK_CACHED_SECONDS = 24 * 60 * 60
 
 _FLAKINESS_METADATA_STEP = 'FindIt Flakiness'
+
+# A http client that can be reused.
+_HTTP_CLIENT = FinditHttpClient()
 
 
 def _CreateFlakeFromRow(row):
@@ -643,6 +653,18 @@ def StoreDetectedCIFlakes(master_name, builder_name, build_number, flaky_tests):
       flake_type=flake_type_desc, num_occurrences=len(new_occurrences))
 
 
+def _GetFlakinessMetadata(build_id, build_pb):
+  """A helper method to get flakiness metadata from a CQ build."""
+  flakiness_metadata = step_util.GetStepLogFromBuildObject(
+      build_pb,
+      _FLAKINESS_METADATA_STEP,
+      _HTTP_CLIENT,
+      log_name='step_metadata')
+  assert flakiness_metadata, (
+      'Failed to get flakiness_metadata for build {}'.format(build_id))
+  return flakiness_metadata
+
+
 def GetFlakesFromFlakyCQBuild(build_id, build_pb, flake_type_enum):
   """Looks for a specific type of flakes from a CQ build.
 
@@ -673,13 +695,21 @@ def GetFlakesFromFlakyCQBuild(build_id, build_pb, flake_type_enum):
   assert flake_category, '{} is not covered by flakiness metadata.'.format(
       FLAKE_TYPE_DESCRIPTIONS.get(flake_type_enum))
 
-  http_client = FinditHttpClient()
-  flakiness_metadata = step_util.GetStepLogFromBuildObject(
-      build_pb, _FLAKINESS_METADATA_STEP, http_client, log_name='step_metadata')
-  assert flakiness_metadata, (
-      'Failed to get flakiness_metadata for build {}'.format(build_id))
+  return _GetFlakinessMetadata(build_id, build_pb).get(flake_category, {})
 
-  return flakiness_metadata.get(flake_category) or {}
+
+def GetSkippedKnownFlakesFromFlakyCQBuild(build_id, build_pb):
+  """Gets skipped known flakes from a CQ build.
+
+  Args:
+    build_id (int): Id of the build.
+    build_pb (buildbucket build.proto): Information of the build.
+
+  Returns:
+    A dict that maps from step ui name to a list of test names.
+  """
+  return _GetFlakinessMetadata(build_id, build_pb).get(
+      _SKIPPED_FLAKINESS_METADATA_CATEGORY, {})
 
 
 def ProcessBuildForFlakes(task_param):
