@@ -19,6 +19,7 @@ package main
 import (
 	"context"
 	"flag"
+	"infra/qscheduler/service/app/snapshot"
 	"time"
 
 	"infra/qscheduler/service/app/config"
@@ -49,6 +50,13 @@ func main() {
 		// Periodically cleanup old nodestore entities.
 		srv.RunInBackground("qscheduler.cleanup", cleanupNodestore)
 
+		biSnapshot, err := eventlog.NewRAMBufferedBQInserter(srv.Context,
+			srv.Options.CloudProject, snapshot.DatasetID, snapshot.TableID)
+		if err != nil {
+			return err
+		}
+		srv.RegisterCleanup(func() { biSnapshot.CloseAndDrain(srv.Context) })
+
 		bi, err := eventlog.NewRAMBufferedBQInserter(srv.Context,
 			srv.Options.CloudProject, eventlog.DatasetID, eventlog.TableID)
 		if err != nil {
@@ -59,6 +67,7 @@ func main() {
 		// Make config and eventlog implementations available to all handlers.
 		srv.Context = config.Use(srv.Context, cfgLoader.Config)
 		srv.Context = eventlog.Use(srv.Context, bi)
+		srv.Context = snapshot.Use(srv.Context, biSnapshot)
 
 		// Install main API services.
 		frontend.InstallServices(srv.PRPC)
@@ -82,8 +91,18 @@ func cleanupNodestore(ctx context.Context) {
 			continue
 		}
 
-		for _, ID := range IDs {
+		for i, ID := range IDs {
 			s := nodestore.For(ID)
+
+			if qscheduler, err := s.Get(ctx); err == nil {
+				if biErr := snapshot.SchedulerStates(ctx, qscheduler.Scheduler.ToSnapshot()); biErr == nil {
+					logging.Infof(ctx, "upload snapshot: pool %s: uploaded", ID)
+				} else {
+					logging.Errorf(ctx, "failed to upload the scheduler state: pool %s: %s", ID, biErr.Error())
+				}
+			} else {
+				logging.Errorf(ctx, "failed to get the scheduler state: pool %s: %s", ID, err.Error())
+			}
 
 			cctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 			cleaned, err := s.Clean(cctx)
@@ -95,5 +114,6 @@ func cleanupNodestore(ctx context.Context) {
 				logging.Errorf(ctx, "cleanup loop: pool %s: %s", ID, err.Error())
 			}
 		}
+
 	}
 }
