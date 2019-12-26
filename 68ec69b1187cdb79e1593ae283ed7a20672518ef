@@ -22,6 +22,30 @@
       "revId": "68ec69b1187cdb79e1593ae283ed7a20672518ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd4d9d0_a43ce464",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-26T17:41:49Z",
+      "side": 1,
+      "message": "Good catch - This won\u0027t run if the assert fails. I moved these statements to beforeEach and afterEach where they will run regardless of whether the test passes or fails.",
+      "parentUuid": "5a681d3a_df5a3e32",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "68ec69b1187cdb79e1593ae283ed7a20672518ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
