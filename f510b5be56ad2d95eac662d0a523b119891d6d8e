@@ -16,6 +16,24 @@
       "revId": "f510b5be56ad2d95eac662d0a523b119891d6d8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe6cb6e4_939c625d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-attachment.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-26T17:35:39Z",
+      "side": 1,
+      "message": "Good question! I had trouble fixing the chai dom test in \u003cmr-attachment\u003e because I couldn\u0027t find a way to get the test to register the CSS for the hidden property as \"not visible\". \n\nAfter about an hour of fiddling, I figured it\u0027d be easier to hide/show the element by conditionally rendering its template rather than changing its attributes. \n\nSo the main change here was to fix the tests, but while I was here, I also wanted to simplify the HTML a bit - I removed some wrapper \u003cdiv\u003es because they were unnecessary.",
+      "parentUuid": "18d30d68_8b634f7e",
+      "revId": "f510b5be56ad2d95eac662d0a523b119891d6d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
