@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4379b604_3da887ae",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-26T20:00:23Z",
+      "side": 0,
+      "message": "FYI this naming changes represents a best practice I want to champion - Something like \"Prefer naming event handlers after the actions they cause rather than generic names like keyHandler\". I like it because it tends to make code a bit more self-documenting but it does lead to long function names at times.",
+      "range": {
+        "startLine": 472,
+        "startChar": 1,
+        "endLine": 472,
+        "endChar": 23
+      },
+      "revId": "b6c381b3a19b1e1504040a10280874238af9f0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1aa1489_9446e2fc",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-26T20:00:23Z",
+      "side": 0,
+      "message": "This custom focus state handling was unnecessary because browsers only fire keyboard events attached to en element if the element is focused.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 8
+      },
+      "revId": "b6c381b3a19b1e1504040a10280874238af9f0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
