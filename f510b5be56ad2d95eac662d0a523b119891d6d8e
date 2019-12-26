@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18d30d68_8b634f7e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-attachment.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-26T15:45:56Z",
+      "side": 1,
+      "message": "Just clarifying for my code review - are the changes in this file required for fixing the tests or are they fixing another issue you found?\n\nThanks!",
+      "revId": "f510b5be56ad2d95eac662d0a523b119891d6d8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
