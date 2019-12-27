@@ -102,6 +102,18 @@
  */
 
 /**
+ * A User Object returned by the pRPC API common.proto.
+ *
+ * @typedef {Object} User
+ * @property {string=} displayName
+ * @property {number=} userId
+ * @property {boolean=} isSiteAdmin
+ * @property {string=} availability
+ * @property {UserRef=} linkedParentRef
+ * @property {Array<UserRef>=} linkedChildRefs
+ */
+
+/**
  * A HotlistRef Object returned by the pRPC API common.proto.
  *
  * @typedef {Object} HotlistRef

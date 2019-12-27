@@ -54,12 +54,13 @@ export const FETCH_ITEMS_FAILURE = 'hotlist/FETCH_ITEMS_FAILURE';
  * All Hotlist data indexed by HotlistRefString.
  * @param {Object<string, Hotlist>} state The mapping of existing Hotlist data.
  * @param {import('redux').AnyAction} action A Redux action.
+ * @param {Hotlist} action.hotlist The hotlist that was fetched.
  * @return {Object.<string, Hotlist>}
  */
 export const hotlistsReducer = createReducer({}, {
-  [FETCH_SUCCESS]: (state, action) => {
+  [FETCH_SUCCESS]: (state, {hotlist}) => {
     const newState = {...state};
-    newState[hotlistToRefString(action.hotlist)] = action.hotlist;
+    newState[hotlistToRefString(hotlist)] = hotlist;
     return newState;
   },
 });
@@ -68,12 +69,15 @@ export const hotlistsReducer = createReducer({}, {
  * All Hotlist items indexed by HotlistRefString.
  * @param {Object<string, Array<HotlistItem>>} state
  * @param {import('redux').AnyAction} action A Redux action.
+ * @param {HotlistRef} action.hotlistRef A reference to the hotlist that items
+ *   were fetched from.
+ * @param {Array<HotlistItem>} action.items The hotlist items fetched.
  * @return {Object.<string, Array<HotlistItem>>}
  */
 export const hotlistItemsReducer = createReducer({}, {
-  [FETCH_ITEMS_SUCCESS]: (state, action) => {
+  [FETCH_ITEMS_SUCCESS]: (state, {hotlistRef, items}) => {
     const newState = {...state};
-    newState[hotlistRefToString(action.hotlistRef)] = action.items;
+    newState[hotlistRefToString(hotlistRef)] = items;
     return newState;
   },
 });
@@ -85,15 +89,15 @@ export const hotlistItemsReducer = createReducer({}, {
  * @return {?Hotlist}
  */
 export const hotlistRefReducer = createReducer(null, {
-  [SELECT]: (_state, action) => action.hotlistRef,
-  [FETCH_SUCCESS]: (state, action) => {
+  [SELECT]: (_state, {hotlistRef}) => hotlistRef,
+  [FETCH_SUCCESS]: (state, {hotlist}) => {
     // The original HotlistRef may be missing the displayName or userId.
     // If we just fetched the referenced Hotlist, update the missing info.
     if (!state) {
       return state;
     }
 
-    const newRef = hotlistToRef(action.hotlist);
+    const newRef = hotlistToRef(hotlist);
     const sameName = state.name === newRef.name;
     const sameOwner = state.owner.userId === newRef.owner.userId ||
       state.owner.displayName === newRef.owner.displayName;

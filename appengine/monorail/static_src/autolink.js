@@ -332,10 +332,22 @@ function createIssueRefRun(projectName, localId, summary, isClosed, content,
   };
 }
 
+/**
+ * @typedef {Object} CommentReferenceObject
+ */
+
+/**
+ * Iterates through a list of comments, requests data for referenced objects
+ * in those comments, and returns all fetched data.
+ * @param {Array<IssueComment>} comments Array of comments to check.
+ * @param {string} currentProjectName Project these comments exist in the
+ *   context of.
+ * @return {CommentReferenceObject}
+ */
 function getReferencedArtifacts(comments, currentProjectName) {
   return new Promise((resolve, reject) => {
     const fetchPromises = [];
-    Components.forEach(({lookup, extractRefs, refRegs, replacer}, componentName) => {
+    Components.forEach(({lookup, extractRefs, refRegs}, componentName) => {
       if (lookup !== null) {
         const refs = [];
         refRegs.forEach((re) => {
