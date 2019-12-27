@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a04c5cc_e56b3ee0",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-27T21:01:45Z",
+      "side": 1,
+      "message": "FYI, this is unrelated code clean up, but I changed it because it was bothering me that this reducer was inconsistent with other places where we normalized data. ie: In most places, we take in ref Objects in the action than convert them to strings in the reducer rather than doing the conversion in the action creator.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 3
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
