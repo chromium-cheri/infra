@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7dc5f00_ab9b58a6",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-12-27T00:59:26Z",
+      "side": 1,
+      "message": "should this be removed?",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "329b62c298b025363579767f5ba348270abc3d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
