@@ -14,6 +14,7 @@ const CircularDependencyPlugin = require('circular-dependency-plugin');
 const config = {
   entry: {
     'mr-app': './static_src/elements/mr-app/mr-app.js',
+    'state-changed-repro': './static_src/elements/state-changed-repro.js',
     'mr-profile-page': './static_src/elements/chdir/mr-profile-page/mr-profile-page.js',
     'ezt-element-package': './static_src/elements/ezt/ezt-element-package.js',
     'ezt-footer-scripts-package': './static_src/elements/ezt/ezt-footer-scripts-package.js',
@@ -32,6 +33,11 @@ const config = {
       chunks: ['mr-app'],
       template: 'static_src/webpacked-scripts-template.html',
       filename: '../../templates/webpack-out/mr-app.ezt',
+    }),
+    new HtmlWebpackPlugin({
+      chunks: ['state-changed-repro'],
+      template: 'static_src/webpacked-scripts-template.html',
+      filename: '../../templates/webpack-out/state-changed-repro.ezt',
     }),
     new HtmlWebpackPlugin({
       chunks: ['mr-profile-page'],
@@ -86,7 +92,7 @@ module.exports = (env, argv) => {
 
     config.plugins = config.plugins.concat([
       new webpack.DefinePlugin(
-        {'process.env.NODE_ENV': '"production"'}
+          {'process.env.NODE_ENV': '"production"'},
       ),
     ]);
   }
