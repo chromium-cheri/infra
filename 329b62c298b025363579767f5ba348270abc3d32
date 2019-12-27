@@ -22,6 +22,30 @@
       "revId": "329b62c298b025363579767f5ba348270abc3d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e750c25_b9642ba5",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-12-27T01:19:41Z",
+      "side": 1,
+      "message": "Yup, removed this. Great catch. 😊",
+      "parentUuid": "d7dc5f00_ab9b58a6",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "329b62c298b025363579767f5ba348270abc3d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
