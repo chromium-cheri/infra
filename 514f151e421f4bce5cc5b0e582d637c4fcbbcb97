@@ -2,6 +2,215 @@
   "comments": [
     {
       "key": {
+        "uuid": "c74e6cd2_07d1ef4f",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "A couple of nits:\n- Are there fields that can be expected on it?\n- I\u0027m not sure what would be most appropriate for the codebase, but if possible I\u0027d be inclined to leave off \u0027object\u0027 in the name",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 43
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d9b711_dae31578",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "I might be misreading this or misunderstanding, but it looks like this returns a promise rather than data?",
+      "range": {
+        "startLine": 345,
+        "startChar": 12,
+        "endLine": 345,
+        "endChar": 34
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5bee00_34c1ac9f",
+        "filename": "appengine/monorail/static_src/reducers/base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "Note that I see this error from Tricium. I can\u0027t quite see where the problem is though\n\n\u003e JSDoc syntax error.\n\u003e To disable, add: // eslint-disable-line valid-jsdoc",
+      "parentUuid": "bb607f62_d48f7b31",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d77e66f2_60cccd89",
+        "filename": "appengine/monorail/static_src/reducers/base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "Might be worth adding a link describing the pattern (e.g. to this doc? https://pwa-starter-kit.polymer-project.org/redux-and-state-management#connecting-an-element-to-the-store)",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e776eb0b_e6cf235d",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "Reading the comment I\u0027m not quite sure - are we mutating the issue approval state or are we getting an up to date version of the data?",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61c63f0_48fd64e2",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "override",
+      "range": {
+        "startLine": 152,
+        "startChar": 54,
+        "endLine": 152,
+        "endChar": 61
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a73693b2_6d97d528",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "Nit - possibly more concise\n\n\"The percentage of issues loaded.\"",
+      "range": {
+        "startLine": 261,
+        "startChar": 31,
+        "endLine": 261,
+        "endChar": 73
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d7e9c9_479ea4cd",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "\u003e \"inthe\" is a possible misspelling of \"in the\".\n\nPlease fix.",
+      "parentUuid": "c4253a9d_68692774",
+      "range": {
+        "startLine": 262,
+        "startChar": 44,
+        "endLine": 262,
+        "endChar": 49
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24e610c_8e1c2029",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "Nit: \nSome reducers you add a comment on the return and others you don\u0027t. \n\nI think I\u0027m preferring the style where you don\u0027t (unless there\u0027s something exceptional about it).\n\nI\u0027d recommend making it consistent so that any exceptional cases stand out, and normal cases require less reading.",
+      "range": {
+        "startLine": 276,
+        "startChar": 28,
+        "endLine": 276,
+        "endChar": 42
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a04c5cc_e56b3ee0",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 1
@@ -22,6 +231,29 @@
       "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38233a47_b1f1991d",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2019-12-28T02:44:19Z",
+      "side": 1,
+      "message": "Just checking - is this the correct type?",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 72
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
