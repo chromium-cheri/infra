@@ -11,12 +11,13 @@ import "api/api_proto/common.proto";
 import "api/api_proto/issue_objects.proto";
 
 
-// Next available tag: 9
+// Next available tag: 10
 message Hotlist {
+  // Resource name of the hotlist. Format: `hotlists/{hotlist_id}`
+  string name = 2;
+  string hotlist_name = 9;
   UserRef owner_ref = 1;
   repeated UserRef editor_refs = 5;
-  repeated UserRef follower_refs = 6;
-  string name = 2;
   string summary = 3;
   string description = 4;
   string default_col_spec = 7;
