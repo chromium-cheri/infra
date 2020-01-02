@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e43bb62f_74325a24",
+        "filename": "appengine/monorail/static_src/reducers/base.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-02T21:09:42Z",
+      "side": 1,
+      "message": "nit: could you move this to the top of the file to be with the other imports?",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c527eec_77a0f72e",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-02T21:09:42Z",
+      "side": 1,
+      "message": "nice typechecking catch 😊",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db907bdb_905f6a0f",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-02T21:09:42Z",
+      "side": 1,
+      "message": "These are very nice.",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274d52da_c87bdc2d",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-02T21:09:42Z",
+      "side": 1,
+      "message": "Should we be declaring the types for all the actions\u0027 fields like this?",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5928e3_0697b6f8",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-02T21:09:42Z",
+      "side": 1,
+      "message": "nit: this is declared in user_objects.proto. Would you mind moving it to the end so that this file is sorted by: 1. alphabetical by proto file; 2. the same order as declared within the proto file?",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
