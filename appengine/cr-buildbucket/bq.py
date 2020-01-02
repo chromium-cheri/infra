@@ -10,6 +10,7 @@ import logging
 
 from google.appengine.api import app_identity
 from google.appengine.api import taskqueue
+from google.appengine.ext import deferred
 from google.appengine.ext import ndb
 import webapp2
 
@@ -22,6 +23,7 @@ from proto import build_pb2
 import model
 import tq
 
+_WORKERS = 10
 
 def enqueue_bq_export_async(build):
   """Enqueues a pull task to export a completed build to BigQuery."""
@@ -41,17 +43,22 @@ class CronExportBuilds(webapp2.RequestHandler):  # pragma: no cover
 
   @decorators.require_cronjob
   def get(self):
-    deadline = utils.utcnow() + datetime.timedelta(minutes=9)
-    while utils.utcnow() < deadline:
-      inserted, total = _process_pull_task_batch(
-          'bq-export', 'raw', 'completed_builds'
-      )
-      if total > 0 and inserted == 0:
-        logging.error('Failed to insert a single row out of %d', total)
-        self.abort(500)
-      if total < 100:
-        # Too few for a tight loop.
-        return
+    for _ in xrange(_WORKERS):
+      deferred.defer(_process_loop, datetime.timedelta(minutes=9))
+
+
+def _process_loop(timeout_duration):  # pragma: no cover
+  deadline = utils.utcnow() + timeout_duration
+  while utils.utcnow() < deadline:
+    inserted, total = _process_pull_task_batch(
+        'bq-export', 'raw', 'completed_builds'
+    )
+    if total > 0 and inserted == 0:
+      logging.error('Failed to insert a single row out of %d', total)
+      return
+    if total < 100:
+      # Too few for a tight loop.
+      return
 
 
 def _process_pull_task_batch(queue_name, dataset, table_name):
