@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a14e992a_0b5d0d72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "I did a double take here. \"builder\" has a very specific meaning in LUCI-lexicon and this ain\u0027t it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6e011c_b38cff10",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "In a follow up CL, please rename this to LegacyCmd or RawCmd and add a note that this will be deleted once raw Swarming skylab tasks are gone.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99db630b_f6fd1773",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "In a follow up CL, please rename this to SkylabTags to better reflect its use now.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ab2420_d444065e",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "nit: golang prefers shorter names. Does the current name really have ore information than, say, request.Args.NewBBRequest() ?",
+      "range": {
+        "startLine": 63,
+        "startChar": 15,
+        "endLine": 63,
+        "endChar": 41
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5783fcc_a8eb81c2",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "Magic string warning. The fact that provisionable labels expire after 30 seconds is buried deep in the code. Make this more obvious by (in increasing order of visibility):\n  - introducing a package-private aptly-named constant\n  - introducing a field in Arg to set this, populated via config data / a package-private constant at the relevant callsite(s).\n\n\nAlso, I\u0027m a bit confused by the semantics here. If we have2 provisionable dimensions, will this generate 3 swarming slices (one for each provisionable dimension to expire separately and then last one for the non-expiring dimensions)?",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 42
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f25336b9_1545ee7a",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "time.Duration is a lightweight type that should be passed by value.\nThe method receivers for time.Duration are also defined on the value rather than pointer (so they themselves take the type by value)\nhttps://golang.org/pkg/time/#Duration",
+      "range": {
+        "startLine": 115,
+        "startChar": 68,
+        "endLine": 115,
+        "endChar": 91
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6802e303_fa9c7467",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "copy-pasta stale comment.",
+      "range": {
+        "startLine": 135,
+        "startChar": 53,
+        "endLine": 135,
+        "endChar": 80
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e9c00e8_4f77e30f",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "naming nit: parseRequestedDimensions (to encode fewer of the argument / return types in the function name).\n\nIdeal way to do this would be \n\n  type Dims []string\n\n  func (d *Dims) BBRequestedDimensions() ([]*buildbucet_pb.RequestedDimension, error) {\n  }\n\nBut this approach would be most useful if Args itself used Dims for input. That may require broader client side changes... so won\u0027t push for that change. I\u0027d still introduce the new helper types internally in this package instead of the large number of similarly named free functions.",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 33
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a305b0ed_3a69ad13",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "This argument is unexpected given the function name. This function should do just one thing -\u003e the conversion. Add in the expiration to the returned object later.\n\nAt the callsite:\n\n  rds, err :\u003d parseRequestedDimensions(dims)\n  if err !\u003d nil {\n    ..\n  }\n  if expiration !\u003d nil {\n    setExpirationInRequestedDimensions(rds, expiration)\n  }",
+      "range": {
+        "startLine": 153,
+        "startChar": 48,
+        "endLine": 153,
+        "endChar": 74
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "595a5715_a7dce0de",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "Soft recommendation. It\u0027s a code smell that you need long function names that encode type names.\n\nA more natural way to do this conversion:\n\n  type provisionDims []string\n\n  // StrippedDims returns a list of dimensions but with the \"provisionable-\" prefix stripped.\n  (p *provisionDims) StrippedDims() []string {\n  }\n  \n  (p *provisionDims) StrippedDict() map[string]string {\n  }",
+      "range": {
+        "startLine": 175,
+        "startChar": 26,
+        "endLine": 175,
+        "endChar": 35
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2dc423_f5723e25",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "Update provisionDimensionsToLabels to use this / remove provisionDimensionsToLabels.",
+      "range": {
+        "startLine": 175,
+        "startChar": 5,
+        "endLine": 175,
+        "endChar": 35
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5746e47e_add75ba2",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "This function name suggests what the function is used for, not what it does. This limits reusability. (For instance same function should be usable to split _any_ k:v pair sto buildbucet_pb.StringPair). How about parseBBStringPairs() ?",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 18
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c09243f_737161e5",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-02T19:54:03Z",
+      "side": 1,
+      "message": "Convetion is to use new* for functions that mostly create new type instances.",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 26
+      },
+      "revId": "5dba98c258a8feaba7a0e5bef575087d9fa04fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
