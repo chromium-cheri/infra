@@ -30,6 +30,7 @@
   --chops-gray-600: #757575;
   --chops-gray-700: #616161;
   --chops-gray-800: #424242;
+  --chops-gray-900: #212121;
   --chops-blue-gray-25: #f1f3f4;
   --chops-blue-gray-50: #eceff1;  /* Similar to grimoire. */
 
@@ -47,6 +48,7 @@
   --chops-radius: 6px;
   --chops-shadow: none;
 
+  --chops-primary-font-color: var(--chops-gray-800);
   --chops-font-family: 'Roboto', 'Noto', sans-serif;
   --chops-link-color: var(--chops-primary-accent-color);
   --chops-link-font-weight: 500;
