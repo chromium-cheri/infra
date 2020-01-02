@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac0ab19d_7083b006",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-01-02T22:20:59Z",
+      "side": 1,
+      "message": "Don\u0027t do this.  All other files have a consistent format.  Also, it\u0027s more convenient if each sentence starts on its own line.",
+      "revId": "a7dfb7979cf4fa64d258669411c6b12fa838a9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
