@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "20194fe8_67d00948",
+        "filename": "appengine/monorail/static_src/reducers/base.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T23:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e43bb62f_74325a24",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c527eec_77a0f72e",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5ca9f1_f6d89f7e",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T23:59:24Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "3c527eec_77a0f72e",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c5667b1a_131731d3",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T23:59:24Z",
+      "side": 1,
+      "message": ":D I\u0027m glad. Being able to specify default arguments is nice.",
+      "parentUuid": "db907bdb_905f6a0f",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "274d52da_c87bdc2d",
         "filename": "appengine/monorail/static_src/reducers/ui.js",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-01-02T21:09:42Z",
       "side": 1,
       "message": "Should we be declaring the types for all the actions\u0027 fields like this?",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f9353fc_c172941e",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T23:59:24Z",
+      "side": 1,
+      "message": "Good question - I do like having types explicitly declared for actions. \n\nAnother alternative I considered was that we could create @typedef declarations for every kind of action Object we might use then have reducers take specific actions. I mostly avoided that for now because it seemed like it\u0027d be a lot of boilerplate, but it might be a better way to do things in the long-run? Not 100% sure.",
+      "parentUuid": "274d52da_c87bdc2d",
       "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -84,6 +156,24 @@
       "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5772eb00_d403385a",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T23:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5928e3_0697b6f8",
+      "revId": "5fafbe5728beb3423bc048324160efa8aa0af99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
