@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "896cab06_368a9afd",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Great feedback. I made this typedef a lot more detailed and changed it to \"CommentReference\" with the function returning an Array\u003cCommentReference\u003e.",
+      "parentUuid": "c74e6cd2_07d1ef4f",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 43
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79d9b711_dae31578",
         "filename": "appengine/monorail/static_src/autolink.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3adbefe_59d80605",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d9b711_dae31578",
+      "range": {
+        "startLine": 345,
+        "startChar": 12,
+        "endLine": 345,
+        "endChar": 34
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -72,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "45f799bc_a7decca7",
+        "filename": "appengine/monorail/static_src/reducers/base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "I see it too in VS Code. I\u0027m not sure why it happened here and not in other files, but getting rid of import(\u0027redux\u0027) does remove this syntax error. \n\nI was also able to re-add the import using: \n\n/** @typedef {import(\u0027redux\u0027).AnyAction} AnyAction */\n\nI kind of like that style a bit better anyways, so I went ahead and added that typedef to several Reducer files and changed {import(\u0027redux\u0027).AnyAction} \u003d\u003e {AnyAction}.",
+      "parentUuid": "db5bee00_34c1ac9f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d77e66f2_60cccd89",
         "filename": "appengine/monorail/static_src/reducers/base.js",
         "patchSetId": 1
@@ -92,6 +164,30 @@
       "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49ae3db8_7fcf2c46",
+        "filename": "appengine/monorail/static_src/reducers/base.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d77e66f2_60cccd89",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "57eebe53_263df998",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Good call. Changed this to: \n\n\"* Overrides local data for single approval on an Issue object with fresh data.\n * Note that while an Issue can have multiple approvals, this function only\n * refreshes data for a single approval.\"",
+      "parentUuid": "e776eb0b_e6cf235d",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c61c63f0_48fd64e2",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 1
@@ -141,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "79c5fada_77e38d81",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c61c63f0_48fd64e2",
+      "range": {
+        "startLine": 152,
+        "startChar": 54,
+        "endLine": 152,
+        "endChar": 61
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a73693b2_6d97d528",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 1
@@ -161,6 +305,30 @@
       "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a7455a9_5ec52774",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a73693b2_6d97d528",
+      "range": {
+        "startLine": 261,
+        "startChar": 31,
+        "endLine": 261,
+        "endChar": 73
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -188,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "c869fb9b_2c424503",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d7e9c9_479ea4cd",
+      "range": {
+        "startLine": 262,
+        "startChar": 44,
+        "endLine": 262,
+        "endChar": 49
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a24e610c_8e1c2029",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 1
@@ -208,6 +400,30 @@
       "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6e75fba_e6aa3f8b",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Good point - Removed all state return comments. Also removed all \"A Redux action\" comments for a similar reason. Yay for less reading. :)",
+      "parentUuid": "a24e610c_8e1c2029",
+      "range": {
+        "startLine": 276,
+        "startChar": 28,
+        "endLine": 276,
+        "endChar": 42
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -254,6 +470,30 @@
       "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb30503f_a5b0e1b7",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-02T20:30:57Z",
+      "side": 1,
+      "message": "Great catch. Changed this to \"Object\".",
+      "parentUuid": "38233a47_b1f1991d",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 72
+      },
+      "revId": "514f151e421f4bce5cc5b0e582d637c4fcbbcb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
