@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package cmd
+package common
 
 import (
 	"context"
@@ -26,15 +26,15 @@ import (
 	"infra/libs/skylab/common/errctx"
 )
 
-const progName = "skylab"
+const ProgName = "skylab"
 
-var defaultTaskPriority = 140
+var DefaultTaskPriority = 140
 
-var jsonPBMarshaller = &jsonpb.Marshaler{
+var JSONPBMarshaller = &jsonpb.Marshaler{
 	EmitDefaults: true,
 }
 
-var jsonPBUnmarshaller = jsonpb.Unmarshaler{
+var JSONPBUnmarshaller = jsonpb.Unmarshaler{
 	AllowUnknownFields: true,
 }
 
@@ -51,38 +51,38 @@ func (f commonFlags) DebugLogger(a subcommands.Application) *log.Logger {
 	if f.debug {
 		out = a.GetErr()
 	}
-	return log.New(out, progName, log.LstdFlags|log.Lshortfile)
+	return log.New(out, ProgName, log.LstdFlags|log.Lshortfile)
 }
 
-type envFlags struct {
+type EnvFlags struct {
 	dev bool
 }
 
-func (f *envFlags) Register(fl *flag.FlagSet) {
+func (f *EnvFlags) Register(fl *flag.FlagSet) {
 	fl.BoolVar(&f.dev, "dev", false, "Run in dev environment.")
 }
 
-func (f envFlags) Env() site.Environment {
+func (f EnvFlags) Env() site.Environment {
 	if f.dev {
 		return site.Dev
 	}
 	return site.Prod
 }
 
-type removalReason struct {
-	bug     string
-	comment string
-	expire  time.Time
+type RemovalReason struct {
+	Bug     string
+	Comment string
+	Expire  time.Time
 }
 
-func (rr *removalReason) Register(f *flag.FlagSet) {
-	f.StringVar(&rr.bug, "bug", "", "Bug link for why DUT is being removed.  Required.")
-	f.StringVar(&rr.comment, "comment", "", "Short comment about why DUT is being removed.")
-	f.Var(lflag.RelativeTime{T: &rr.expire}, "expires-in", "Expire removal reason in `days`.")
+func (rr *RemovalReason) Register(f *flag.FlagSet) {
+	f.StringVar(&rr.Bug, "bug", "", "Bug link for why DUT is being removed.  Required.")
+	f.StringVar(&rr.Comment, "comment", "", "Short comment about why DUT is being removed.")
+	f.Var(lflag.RelativeTime{T: &rr.Expire}, "expires-in", "Expire removal reason in `days`.")
 }
 
-// newHTTPClient returns an HTTP client with authentication set up.
-func newHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
+// NewHTTPClient returns an HTTP client with authentication set up.
+func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
 	o, err := f.Options()
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get auth options").Err()
@@ -111,7 +111,7 @@ func PrintError(w io.Writer, err error) {
 	if u, ok := err.(UserErrorReporter); ok {
 		u.ReportUserError(w)
 	} else {
-		fmt.Fprintf(w, "%s: %s\n", progName, err)
+		fmt.Fprintf(w, "%s: %s\n", ProgName, err)
 	}
 }
 
@@ -134,7 +134,7 @@ func (e *usageError) ReportUserError(w io.Writer) {
 	e.flags.Usage()
 }
 
-func maybeWithTimeout(ctx context.Context, timeoutMins int) (context.Context, func(error)) {
+func MaybeWithTimeout(ctx context.Context, timeoutMins int) (context.Context, func(error)) {
 	if timeoutMins >= 0 {
 		return errctx.WithTimeout(ctx, time.Duration(timeoutMins)*time.Minute,
 			fmt.Errorf("timed out after %d minutes while waiting for task(s) to complete", timeoutMins))

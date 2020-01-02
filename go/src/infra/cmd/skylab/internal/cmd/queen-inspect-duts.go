@@ -17,6 +17,7 @@ import (
 
 	"infra/appengine/drone-queen/api"
 	"infra/cmd/skylab/internal/site"
+	"infra/cmd/skylab/internal/cmd/common"
 )
 
 // QueenInspectDuts subcommand: Inspect drone queen DUT info.
@@ -41,12 +42,12 @@ You must be in the respective inspectors group to use this.`,
 type queenInspectDutsRun struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
-	envFlags  envFlags
+	envFlags  common.EnvFlags
 }
 
 func (c *queenInspectDutsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		PrintError(a.GetErr(), errors.Annotate(err, "queen-inspect-duts").Err())
+		common.PrintError(a.GetErr(), errors.Annotate(err, "queen-inspect-duts").Err())
 		return 1
 	}
 	return 0
@@ -54,7 +55,7 @@ func (c *queenInspectDutsRun) Run(a subcommands.Application, args []string, env 
 
 func (c *queenInspectDutsRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
-	hc, err := newHTTPClient(ctx, &c.authFlags)
+	hc, err := common.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
 		return err
 	}
