@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6819e4eb_b471b18d",
+        "filename": "go/src/infra/cmd/skylab/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-01-03T19:49:20Z",
+      "side": 1,
+      "message": "might be useful to add a register function\n\n a :\u003d \u0026cli.Application{...}\n internalcmds.Register(a)",
+      "revId": "fc7daea51f300a8b8befc288483a212a6f6adac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
