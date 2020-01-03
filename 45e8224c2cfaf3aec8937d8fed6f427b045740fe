@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6881aad0_23ce60b6",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-03T18:42:43Z",
+      "side": 1,
+      "message": "Nit: Probably a bit of a micro-optimization, but if we moved this hotlist issue processing into a selector rather than this render function, then we would get memoization through Reselect, which would cache this data so that we don\u0027t have to redo these computations on every render.",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9595f0bd_def5eb81",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-03T18:42:43Z",
+      "side": 1,
+      "message": "It\u0027s definitely a bit of a nit, but I worry a bit that creating a new kind of Issue object with merged hotlist specific fields on the frontend could get confusing. \n\nI definitely do like that it makes it easy to use the same functions for extracting data in the issue list vs. the hotlist though and acknowledge that trying to use HotlistItem objects directly here is almost certainly more pain than it\u0027s worth, though. \n\nWould it make sense to document this new kind of object by @typedefing a new HotlistIssue Object type on the frontend that is an Issue + some extra fields? Then, extractFieldValuesFromIssue\u0027s returned function would accept an Issue|HotlistIssue: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/reducers/project.js;l\u003d277?q\u003dextractFieldValuesFromIssue",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7309024a_fd1d4d12",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-03T18:42:43Z",
+      "side": 1,
+      "message": "This sorting seems like new functionality - Should there be a test for this?",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88bc303d_a4a619b9",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-03T18:42:43Z",
+      "side": 1,
+      "message": "Adding these fields directly here causes them to show up in the normal issue list view, but they don\u0027t do anything in that view - Could we find some way to make these fields only show up for hotlists?",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
