@@ -9,10 +9,12 @@ import (
 	"context"
 	"os"
 
+	"cloud.google.com/go/storage"
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging/gologger"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 
 	"infra/cros/cmd/phosphorus/internal/cmd"
 )
@@ -30,10 +32,16 @@ func getApplication() *cli.Application {
 			cmd.Prejob,
 			cmd.RunTest,
 			cmd.UploadToTKO,
+			cmd.UploadToGS,
 		},
 	}
 }
 
 func main() {
+
+	// Needed only for GS upload subcommand
+	authDefaults := chromeinfra.DefaultAuthOptions()
+	authDefaults.Scopes = append(authDefaults.Scopes, storage.ScopeReadWrite)
+
 	os.Exit(subcommands.Run(getApplication(), nil))
 }

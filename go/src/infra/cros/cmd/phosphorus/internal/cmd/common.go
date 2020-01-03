@@ -61,6 +61,10 @@ func getCommonMissingArgs(c *phosphorus.Config) []string {
 		missingArgs = append(missingArgs, "results dir")
 	}
 
+	if c.GetTask().GetSynchronousOffloadDir() == "" {
+		missingArgs = append(missingArgs, "offload dir")
+	}
+
 	return missingArgs
 }
 
