@@ -186,6 +186,14 @@ const defaultIssueFields = Object.freeze([
     type: fieldTypes.PROJECT_TYPE,
     extractor: (issue) => [issue.projectName],
   }, {
+    fieldName: 'Added',
+    type: fieldTypes.TIME_TYPE,
+    extractor: (issue) => [issue.addedTimestamp],
+  }, {
+    fieldName: 'Adder',
+    type: fieldTypes.STR_TYPE,
+    extractor: (issue) => [issue.adderRef.displayName],
+  }, {
     fieldName: 'Attachments',
     type: fieldTypes.INT_TYPE,
     extractor: (issue) => [issue.attachmentCount || 0],
@@ -234,6 +242,14 @@ const defaultIssueFields = Object.freeze([
     fieldName: 'Modified',
     type: fieldTypes.TIME_TYPE,
     extractor: (issue) => wrapValueIfExists(issue.modifiedTimestamp),
+  }, {
+    fieldName: 'Note',
+    type: fieldTypes.STR_TYPE,
+    extractor: (issue) => [issue.note],
+  }, {
+    fieldName: 'Rank',
+    type: fieldTypes.INT_TYPE,
+    extractor: (issue) => [issue.rank],
   }, {
     fieldName: 'Reporter',
     type: fieldTypes.USER_TYPE,
