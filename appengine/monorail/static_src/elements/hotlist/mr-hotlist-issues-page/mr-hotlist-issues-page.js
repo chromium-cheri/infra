@@ -27,7 +27,16 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
 
   /** @override */
   render() {
-    const issues = this.hotlistItems.map((hotlistItem) => hotlistItem.issue);
+    const issues = this.hotlistItems.map((hotlistItem) => {
+      return {
+        ...hotlistItem.issue,
+        addedTimestamp: hotlistItem.addedTimestamp,
+        adderRef: hotlistItem.adderRef,
+        note: hotlistItem.note,
+        rank: hotlistItem.rank,
+      };
+    });
+    issues.sort((a, b) => a.rank - b.rank);
 
     const allProjectNamesEqual = issues.length && issues.every(
         (issue) => issue.projectName === issues[0].projectName);

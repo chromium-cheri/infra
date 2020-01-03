@@ -75,6 +75,13 @@ describe('stringValuesForIssueField', () => {
         ownerModifiedTimestamp: initialTime - 60, // a minute ago
         statusRef: {status: 'Duplicate'},
         mergedIntoIssueRef: {localId: 31, projectName: 'chromium'},
+
+        adderRef: {
+          displayName: 'example@example.com',
+        },
+        addedTimestamp: initialTime - 60,
+        note: 'Note',
+        rank: 42,
       };
     });
 
@@ -242,6 +249,34 @@ describe('stringValuesForIssueField', () => {
 
       assert.deepEqual(stringValuesForIssueField(issue, fieldName),
           ['a day ago']);
+    });
+
+    it('computes strings for Added', () => {
+      const fieldName = 'Added';
+
+      assert.deepEqual(stringValuesForIssueField(issue, fieldName),
+          ['a minute ago']);
+    });
+
+    it('computes strings for Adder', () => {
+      const fieldName = 'Adder';
+
+      assert.deepEqual(stringValuesForIssueField(issue, fieldName),
+          ['example@example.com']);
+    });
+
+    it('computes strings for Note', () => {
+      const fieldName = 'Note';
+
+      assert.deepEqual(stringValuesForIssueField(issue, fieldName),
+          ['Note']);
+    });
+
+    it('computes strings for Rank', () => {
+      const fieldName = 'Rank';
+
+      assert.deepEqual(stringValuesForIssueField(issue, fieldName),
+          ['42']);
     });
   });
 
