@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ef3cc3b_49a22c90",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "|worker| should never be nil, so neither should mw; so just remove this if check, to simplify code and reduce nesting.",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7014487a_a6c95c05",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "casting back and forth to proto.String seems unnecessary. Just use poolID.",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112f271d_1c26aaf1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "similar to on line 80, I prefer not to have this kind of defensive programming. I don\u0027t see any circumstance where we will need to call toMetricsTask qith a nil rq",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf146cd_ecd68acc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "I think making a deep copy like this is not necessary, and adds unnecessary overhead. Both TaskRequest and SchedulerState_Task are treated as immutable throughout qslib anyway.",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69267cc5_c1ac067e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "Defensive programming is risky. Why do we ever expect to have nil workers here? I think it\u0027s better for this to just panic under those circumstances.",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3514212d_e8621065",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "instead of this, I\u0027d prefer\n\nvar taskID string\nif !w.IsIdle() {\n   taskID \u003d string(w.runningTask.ID)\n}\n\nreturn \u0026metrics.SchedulerState_Worker{\n\t\tId:     string(w.ID),\n\t\tLabels: w.Labels.ToSlice(),\n\t\tTaskId: taskID,\n}",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d60c3f_c0aa7dda",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "if you drop the deep copies in toMetricsTask, then this function is no longer referenced and can be deleted.",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e352f375_de114ec2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "this function doesn\u0027t add any value, it\u0027s equivalent to w.runningTask. Delete it.",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "772416a4_7054f53c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-03T21:02:45Z",
+      "side": 1,
+      "message": "I don\u0027t see why this is needed. In fact, I think it is papering over a real issue, which is that the snapshot creation has undefined order in which worker/task labels are stored.\n\nThat should be solved by making it always store them in sorted order (similar to what you\u0027ve already done when storing accounts, tasks, and workers in their ID order).",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
