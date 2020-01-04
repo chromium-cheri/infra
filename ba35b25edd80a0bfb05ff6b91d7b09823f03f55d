@@ -16,6 +16,24 @@
       "revId": "ba35b25edd80a0bfb05ff6b91d7b09823f03f55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf6b9ef1_51a2d547",
+        "filename": "appengine/cr-buildbucket/go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-04T01:31:31Z",
+      "side": 1,
+      "message": "Why?\nMy thinking:\n1. These proto files aren\u0027t automatically imported by Python, so they don\u0027t slow down Python execution.\n2. They do slightly slow down \"gae.py upload\", but this is relatively low cost to pay for now.\n3. Maintaining deep parallel go/{__init__.py, chromium/{...}} structure is work. Buildbucket already depends on some swarming protos (IIUC).",
+      "parentUuid": "4e299a6b_959321fd",
+      "revId": "ba35b25edd80a0bfb05ff6b91d7b09823f03f55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
