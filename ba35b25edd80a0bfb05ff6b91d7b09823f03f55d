@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e299a6b_959321fd",
+        "filename": "appengine/cr-buildbucket/go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-04T00:08:41Z",
+      "side": 1,
+      "message": "this uploads all luci-go protos to appengine app, and anything that we will add to go dir.\ncould you make this symlink deeper / buildbucket-specific?",
+      "revId": "ba35b25edd80a0bfb05ff6b91d7b09823f03f55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
