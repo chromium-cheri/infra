@@ -116,7 +116,7 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
       mc.LookupLoggedInUserPerms(None)
       hotlists = we.ListStarredHotlists()
 
-    with mc.profiler.Phase('maknig user views'):
+    with mc.profiler.Phase('making user views'):
       users_involved = features_bizobj.UsersInvolvedInHotlists(hotlists)
       users_by_id = framework_views.MakeAllUserViews(
           mc.cnxn, self.services.user, users_involved)
@@ -420,3 +420,53 @@ class FeaturesServicer(monorail_servicer.MonorailServicer):
 
     result = features_pb2.PredictComponentResponse(component_ref=component_ref)
     return result
+
+
+  # New resource-oriented API methods.
+
+  @monorail_servicer.PRPCMethod
+  def UpdateHotlist(self, mc, request):
+    """Update a hotlist."""
+    if not request.update_mask or not request.update_mask.paths:
+      raise exceptions.InputException('`update_mask` parameter missing.')
+
+    if not request.update_mask.IsValidForDescriptor(
+        features_objects_pb2.Hotlist.DESCRIPTOR):
+      raise exceptions.InputException('Invalid `update_mask` for `hotlist`')
+
+    hotlist_id = converters.IngestHotlistName(request.hotlist.name)
+
+    # TODO(monorail:6957): Update Hotlist members.
+
+    (hotlist_name, summary, description, is_private, default_col_spec,
+     owner_id, editor_ids) = (None, None, None, None, None, None, None)
+
+    for path in request.update_mask.paths:
+      if path == 'hotlist_name':
+        hotlist_name = request.hotlist.hotlist_name
+      elif path == 'summary':
+        summary = request.hotlist.summary
+      elif path == 'description':
+        description = request.hotlist.description
+      elif path == 'is_private':
+        is_private = request.hotlist.is_private
+      elif path == 'default_col_spec':
+        default_col_spec = request.hotlist.default_col_spec
+      elif path == 'owner_name':
+        owner_id = converters.IngestUserName(request.hotlist.owner_name)
+      elif path == 'editor_names':
+        editor_ids = converters.IngestUserNames(request.hotlist.editor_names)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      we.UpdateHotlist(
+          hotlist_id, hotlist_name=hotlist_name, summary=summary,
+          description=description, is_private=is_private,
+          default_col_spec=default_col_spec, new_owner_id=owner_id,
+          editor_ids=editor_ids)
+      hotlist = we.GetHotlist(hotlist_id, use_cache=False)
+
+    users_involved_in_hotlist = features_bizobj.UseresInvolvedInHotlists(
+        [hotlist])
+    users_by_id = framework_views.MakeAllUserViews(
+        mc.cnxn, self.services.user, users_involved_in_hotlist)
+    return converters.ConvertHotlist(hotlist, users_by_id)

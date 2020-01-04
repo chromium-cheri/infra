@@ -1941,9 +1941,10 @@ class WorkEnv(object):
 
     return hotlist
 
-  def UpdateHotlistSettings(
-      self, hotlist_id, name=None, summary=None,
-      description=None, is_private=None, default_col_spec=None):
+  def UpdateHotlist(
+      self, hotlist_id, hotlist_name=None, summary=None,
+      description=None, is_private=None, default_col_spec=None,
+      new_owner_id=None, add_editor_ids=None):
     # type: (int, str, str, str, bool, str) -> None
     """Update the given hotlist's settings.
 
@@ -1952,7 +1953,7 @@ class WorkEnv(object):
 
     Args:
       hotlist_id: int hotlist_id of the hotlist to update.
-      name: str proposed new name for the hotlist.
+      hotlist_name: str proposed new name for the hotlist.
       summary: str new summary for the hotlist.
       description: str new description for the hotlist.
       is_private: bool true if hotlist should be updated to private.
@@ -1974,30 +1975,50 @@ class WorkEnv(object):
       raise permissions.PermissionException(
           'User is not allowed to update hotlist settings.')
 
-    if name is not None:
-      if hotlist.name == name:
-        name = None
-      else:
-        name = name.strip()
-        if not framework_bizobj.IsValidHotlistName(name):
-          raise exceptions.InputException(
-              '"%s" is not a valid hotlist name' % name)
-        if self.services.features.LookupHotlistIDs(
-            self.mc.cnxn, [name], hotlist.owner_ids):
-          raise features_svc.HotlistAlreadyExists(
-              'Hotlist already owns a hotlist with name %s' % name)
+    # If new owner is also in new editors, raise exceptions.
+    if new_owner_id in add_editor_ids:
+      raise exceptions.InputException(
+          'User cannot have multiple roles in hotlist.')
+    # Otherwise, remove owner from existing editors.
+    new_owner_ids = [new_owner_id] if new_owner_id else hotlist.owner_ids
+    new_editor_ids = set(hotlist.editor_ids)
+    new_editor_ids -= set(new_owner_ids)
+    if add_editor_ids is not None:
+      new_editor_ids.update(set(add_editor_ids))
 
-    if ([name, summary, description, is_private, default_col_spec] ==
-        [None, None, None, None, None]):
+    if hotlist_name is not None:
+      hotlist_name = hotlist_name.strip()
+      if not framework_bizobj.IsValidHotlistName(hotlist_name):
+        raise exceptions.InputException(
+            '"%s" is not a valid hotlist_name' % hotlist_name)
+      if self.services.features.LookupHotlistIDs(
+          self.mc.cnxn, [hotlist_name], new_owner_ids):
+        raise features_svc.HotlistAlreadyExists(
+            'User already owns a hotlist with name %s' % hotlist_name)
+
+    if not description and description is not None:
+      raise exceptions.InputException('Hotlist must have a description')
+    if not summary and summary is not None:
+      raise exceptions.InputException('Hotlist must have a summary')
+
+    any_changes = False
+    if ([hotlist_name, summary, description, is_private, default_col_spec] != [
+        None, None, None, None, None]):
+      self.services.features.UpdateHotlist(
+          self.mc.cnxn, hotlist_id, name=hotlist_name, summary=summary,
+          description=description, is_private=is_private,
+          default_col_spec=default_col_spec, commit=False)
+      any_changes = True
+    if ([new_owner_id, add_editor_ids] != [None, None]):
+      self.services.features.UpdateHotlistRoles(
+          self.mc.cnxn, hotlist_id, [new_owner_id], list(new_editor_ids),
+          [], commit=False)
+      any_changes = True
+    if any_changes:
+      self.mc.cnxn.Commit()
+    else:
       logging.info('No updates given')
-      return
-
-    # TODO(jojwang): monorail:6564, should check description and summary are
-    # not empty strings before calling UpdateHotlist.
-    self.services.features.UpdateHotlist(
-        self.mc.cnxn, hotlist_id, name=name, summary=summary,
-        description=description, is_private=is_private,
-        default_col_spec=default_col_spec)
+    return
 
   def GetHotlist(self, hotlist_id, use_cache=True):
     """Return the specified hotlist.
