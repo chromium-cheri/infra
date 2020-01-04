@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af523611_d1d9ec19",
+        "filename": "appengine/findit/first_party/go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-04T00:10:26Z",
+      "side": 1,
+      "message": "same problem here as https://chromium-review.googlesource.com/c/infra/infra/+/1980924/7/appengine/cr-buildbucket/go#1",
+      "revId": "12c7e1c4f8b749f84dc00d89e51fa801b1c990e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
