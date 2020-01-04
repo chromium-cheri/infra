@@ -8,6 +8,7 @@ syntax = "proto3";
 package monorail;
 
 import "google/protobuf/wrappers.proto";
+import "google/protobuf/field_mask.proto";
 import "api/api_proto/common.proto";
 import "api/api_proto/features_objects.proto";
 
@@ -33,6 +34,7 @@ service Features {
   rpc DeleteHotlist (DeleteHotlistRequest) returns (DeleteHotlistResponse) {}
   rpc ListHotlistPermissions (ListHotlistPermissionsRequest) returns (ListHotlistPermissionsResponse) {}
   rpc PredictComponent (PredictComponentRequest) returns (PredictComponentResponse) {}
+  rpc UpdateHotlist (UpdateHotlistRequest) returns (features_objects.Hotlist) {}
 }
 
 
@@ -281,4 +283,19 @@ message PredictComponentRequest {
 // Next available tag: 2
 message PredictComponentResponse {
   ComponentRef component_ref = 1;
+}
+
+
+// New resource-oriented API methods.
+
+// Next available tag: 3
+message UpdateHotlistRequest {
+  // The hotlist to update.
+  //
+  // The hotlist's `name` field is used to identify the hotlist to be updated.
+  // Format: hotlists/{hotlist_id}
+  features_objects.Hotlist hotlist = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // The list of fields in `hotlist` to be updated.
+  google.protobuf.FieldMask update_mask = 2 [(google.api.field_behavior) = REQUIRED];
 }

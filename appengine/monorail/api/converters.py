@@ -25,6 +25,7 @@ from api.api_proto import features_objects_pb2
 from api.api_proto import issue_objects_pb2
 from api.api_proto import project_objects_pb2
 from api.api_proto import user_objects_pb2
+from api import resource_names_re
 from features import federated
 from framework import exceptions
 from framework import filecontent
@@ -1145,3 +1146,33 @@ def _RedistributeEnumFieldsIntoLabels(
       if fv.field_ref.field_id in field_val_strs_remove]
 
   return updated_field_vals_add, updated_field_vals_remove
+
+
+# Converters for resource names
+
+def IngestHotlistName(cnxn, name, features_service):
+  match = resource_names_re.HOTLIST_NAME_RE.match(name)
+  if not match:
+    raise exceptions.InputException(
+        'Invalid hotlist resource name: %s.' % name)
+  hotlist_id = match.group('hotlist_id')
+  # Check that hotlist exists.
+  features_service.GetHotlist(cnxn, hotlist_id, use_cache=False)
+  return hotlist_id
+
+
+def IngestUserNames(cnxn, names, user_service):
+  user_ids = []
+  for name in names:
+    match = resource_names_re.USER_NAME_RE.match(name)
+    if not match:
+      raise exceptions.InputException(
+          'Invalid User resource name: %s.' % name)
+    user_ids.append(match.group('user_id'))
+  user_service.LookupUserEmails(cnxn, user_ids)
+  return user_ids
+
+
+def IngestUserName(cnxn, name, user_service):
+  user_ids = IngestUserName(cnxn, [name], user_service)
+  return user_ids[0]
