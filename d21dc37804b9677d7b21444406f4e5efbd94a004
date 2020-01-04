@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d72f27c_42a3114e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "Do this check inside validateUploadToGSRequest (see comment).",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5459192f_513dde3b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "I would just say \"Upload files to Google Storage.\" since the recipe behavior may change over time and the cmd may be used in places outside of the test_runner recipe.",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25cee78a_7c8362ed",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "You mean \"input_json\"?\nThat\u0027s what\u0027s currently in the usage line string and in the other subcommands.",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79392082_1e474f52",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "upload-to-gs doesn\u0027t actually need results_dir and autotest_dir, so I don\u0027t think the concept of \"common missing args\" makes sense after this CL.\n\nI propose to\n- remove the getCommonMissingArgs call here,\n- replace it with synchronous_offload_dir check that\u0027s currently inside getCommonMissingArgs,\n- add a TODO in getCommonMissingArgs to get rid of it entirely and distribute the checks inside respective functions.",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e0253df_f7f77efe",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "IMO it\u0027s a better user experience if all missing arguments are aggregated into a single error as is done in run-test and prejob. In the current behavior, if a user is missing multiple arguments, then they will have to do multiple runs to discover everything they\u0027re missing.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7cb5c95_2a465f1a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "nit: consider assigning TODOs to bugs rather than people. That way they\u0027re less likely to be forgotten.",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d3738e_d1ed81ba",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "You actually want just \"%s/\".\n\nDoing either \"%s/*\" or \"%s/**\" will destroy part of the nested directory structure. If you want to convince yourself, feel free to mess with gs://staging.stainless-dev.google.com.a.appspot.com.",
+      "range": {
+        "startLine": 83,
+        "startChar": 67,
+        "endLine": 83,
+        "endChar": 68
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f85e0fed_3f338996",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "This GS URL will be reported as part of the task (and CTP) results, right? If so, it should be eventually propagated back to the parent recipe, e.g via an output_json like in https://cs.chromium.org/chromium/infra/go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go?l\u003d89\u0026rcl\u003d41f133a34a4843cd5e3312f6be3063ac17fe8451\n\nYou can do it in a follow up CL (but then file a TODO in this CL).",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3205153a_99f21d49",
+        "filename": "go/src/infra/cros/cmd/phosphorus/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-04T03:02:31Z",
+      "side": 1,
+      "message": "authDefaults is currently not used. Either remove it for now, or pipe it to wherever it is to be used.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
