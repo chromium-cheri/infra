@@ -52,6 +52,24 @@
       "revId": "ba35b25edd80a0bfb05ff6b91d7b09823f03f55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e826eefc_ed2453ea",
+        "filename": "appengine/cr-buildbucket/go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-04T02:53:05Z",
+      "side": 1,
+      "message": "well, this will change next week :P \n\nBut when I tried doing this ~2 months ago, I didn\u0027t notice a slow down (ie it is already slow enough that I get a cup of coffee)",
+      "parentUuid": "c506152e_9440530f",
+      "revId": "ba35b25edd80a0bfb05ff6b91d7b09823f03f55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
