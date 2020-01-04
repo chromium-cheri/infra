@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d2f75ac_95605a34",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-04T00:26:48Z",
+      "side": 1,
+      "message": "FYI I wanted to change more instances of \"message\" as a parameter, but didn\u0027t want to add more unrelated changes to this CL. There\u0027s an issue on file for following up on that: https://crbug.com/monorail/6103",
+      "range": {
+        "startLine": 952,
+        "startChar": 35,
+        "endLine": 952,
+        "endChar": 43
+      },
+      "revId": "e8faa3f2ea21d51b6caddbc7a4a59ae5323bf5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22ae27de_c8217448",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-04T00:26:48Z",
+      "side": 1,
+      "message": "This param order change was to allow us to parse IssueRefStrings in the Redux store without having to specify a project. IssueRefStrings in Redux should always have both a projectName and localId specified, so having a defaultProjectName is not useful in that case.",
+      "range": {
+        "startLine": 279,
+        "startChar": 33,
+        "endLine": 279,
+        "endChar": 58
+      },
+      "revId": "e8faa3f2ea21d51b6caddbc7a4a59ae5323bf5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
