@@ -34,6 +34,24 @@
       "revId": "ba35b25edd80a0bfb05ff6b91d7b09823f03f55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c506152e_9440530f",
+        "filename": "appengine/cr-buildbucket/go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-04T02:31:07Z",
+      "side": 1,
+      "message": "fine. we don\u0027t deploy bb as often as before",
+      "parentUuid": "bf6b9ef1_51a2d547",
+      "revId": "ba35b25edd80a0bfb05ff6b91d7b09823f03f55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
