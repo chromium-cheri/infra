@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "70b70bd1_a6faf856",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef3cc3b_49a22c90",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7014487a_a6c95c05",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92063ef6_5ade00cc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7014487a_a6c95c05",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "36700139_7178b223",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112f271d_1c26aaf1",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcf146cd_ecd68acc",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
         "patchSetId": 12
@@ -67,6 +121,24 @@
       "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e42d801_f599fad5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "I see, so it is ok to sort the labels on the fly.",
+      "parentUuid": "dcf146cd_ecd68acc",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "0fa2fda8_53e6f439",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69267cc5_c1ac067e",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3514212d_e8621065",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
         "patchSetId": 12
@@ -101,6 +191,24 @@
       "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "523a0cb2_bbdf6ba5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3514212d_e8621065",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e377c6b1_26e72959",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d60c3f_c0aa7dda",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e352f375_de114ec2",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
         "patchSetId": 12
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "cf5da6b5_3b3e0c25",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e352f375_de114ec2",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "772416a4_7054f53c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots_test.go",
         "patchSetId": 12
@@ -152,6 +296,24 @@
       "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02bf517d_31b724dc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-04T01:21:24Z",
+      "side": 1,
+      "message": "Ack. Created a similar func in snapshots.go to sort labels there.",
+      "parentUuid": "772416a4_7054f53c",
+      "revId": "389bf31dbbc5eca1485bb5c3405c2a4b83e97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
