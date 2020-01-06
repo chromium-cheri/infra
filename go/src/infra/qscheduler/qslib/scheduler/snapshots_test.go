@@ -20,8 +20,10 @@ import (
 	"time"
 
 	"infra/qscheduler/qslib/protos/metrics"
+	"infra/qscheduler/qslib/tutils"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -127,9 +129,10 @@ func TestToMetricsSchedulerState(t *testing.T) {
 				RunningWorkers: runningWorkers,
 				Accounts:       accounts,
 				PoolId:         pool,
+				Time:           tutils.TimestampProto(tm),
 			}
 			got := s.state.toMetricsSchedulerState(pool)
-			diff := cmp.Diff(got, want)
+			diff := cmp.Diff(got, want, cmpopts.IgnoreFields(metrics.SchedulerState{}, "Time"))
 			So(diff, ShouldBeBlank)
 		})
 	})
