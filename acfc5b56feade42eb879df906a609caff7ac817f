@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82ee2b78_a157146e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T23:52:11Z",
+      "side": 1,
+      "message": "use s.lastUpdateTime, not time.Now()",
+      "revId": "acfc5b56feade42eb879df906a609caff7ac817f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a82640a2_208c7d15",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T23:52:11Z",
+      "side": 1,
+      "message": "don\u0027t ignore the Time field; once you follow my other suggestion, it will be reproducible within this test.",
+      "revId": "acfc5b56feade42eb879df906a609caff7ac817f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
