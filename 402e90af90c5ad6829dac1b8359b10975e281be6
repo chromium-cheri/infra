@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c2006c5_f3a7f2a8",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-06T20:18:06Z",
+      "side": 1,
+      "message": "Since you\u0027ve moved the issue loading logic into mr-app, what are your thoughts on either moving this or keeping this here?",
+      "revId": "402e90af90c5ad6829dac1b8359b10975e281be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94036cf2_1a3cb26f",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-06T20:18:06Z",
+      "side": 1,
+      "message": "nit: issue is of type Issue, issueRefToString() method name implies that it takes one input of type IssueRef, not Issue.",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 21
+      },
+      "revId": "402e90af90c5ad6829dac1b8359b10975e281be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4baa9e89_b8d6892f",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-06T20:18:06Z",
+      "side": 1,
+      "message": "JSDoc?",
+      "range": {
+        "startLine": 952,
+        "startChar": 35,
+        "endLine": 952,
+        "endChar": 43
+      },
+      "revId": "402e90af90c5ad6829dac1b8359b10975e281be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df6d164b_173e0d46",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-06T20:18:06Z",
+      "side": 1,
+      "message": "Please add default for defaultProjectName\nJS styleguide 5.5.5.1:\n\"All optional parameters for concrete functions must have default values, even if that value is undefined\"",
+      "revId": "402e90af90c5ad6829dac1b8359b10975e281be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d89c235_731463d5",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-06T20:18:06Z",
+      "side": 1,
+      "message": "Update the JSDoc description to include what this is doing.\n\nIt appears that this function converts an idStr (last input) to IssueRef, and makes sure it\u0027s not the same IssueRef as the first input.\n\nCurrently the description in JSDoc nor the function name reveals that information",
+      "revId": "402e90af90c5ad6829dac1b8359b10975e281be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
