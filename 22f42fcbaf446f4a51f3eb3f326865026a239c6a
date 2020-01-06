@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62e76730_6e221a78",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:52:03Z",
+      "side": 1,
+      "message": "I don\u0027t see this file?",
+      "range": {
+        "startLine": 21,
+        "startChar": 32,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "22f42fcbaf446f4a51f3eb3f326865026a239c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e93831e_b5bcf4a2",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:52:03Z",
+      "side": 1,
+      "message": "not sure it\u0027s needed, as the client can filter the opResults before calling updateEntities().",
+      "range": {
+        "startLine": 239,
+        "startChar": 68,
+        "endLine": 239,
+        "endChar": 113
+      },
+      "revId": "22f42fcbaf446f4a51f3eb3f326865026a239c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe1724f_c7bfdc6c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:52:03Z",
+      "side": 1,
+      "message": "this additional filter is not needed to be passed to updateEntities. just filter it here is enough.",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 2
+      },
+      "revId": "22f42fcbaf446f4a51f3eb3f326865026a239c6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
