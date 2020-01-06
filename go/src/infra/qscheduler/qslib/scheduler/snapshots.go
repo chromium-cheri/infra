@@ -16,7 +16,9 @@ package scheduler
 
 import (
 	"infra/qscheduler/qslib/protos/metrics"
+	"infra/qscheduler/qslib/tutils"
 	"sort"
+	"time"
 )
 
 // Transfer the state struct to metrics.SchedulerState proto.
@@ -50,6 +52,7 @@ func (s *state) toMetricsSchedulerState(poolID string) *metrics.SchedulerState {
 		RunningWorkers: sortWorkerByID(runningWorkers),
 		Accounts:       sortAccountByID(accounts),
 		PoolId:         poolID,
+		Time:           tutils.TimestampProto(time.Now()),
 	}
 }
 
