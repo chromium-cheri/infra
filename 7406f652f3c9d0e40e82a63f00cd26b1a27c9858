@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b62a0a76_e01ccbd2",
+        "filename": "appengine/monorail/api/api_proto/features_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-06T18:50:24Z",
+      "side": 1,
+      "message": "owner_name?",
+      "range": {
+        "startLine": 19,
+        "startChar": 62,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15f0bf2_9b63f70d",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-06T18:50:24Z",
+      "side": 1,
+      "message": "This may have already been considered, but if not... this pattern may simplify things for us a bit\n\n----\nupdate_args \u003d {}\n\nfor path in request.update_mask.paths\n  ...\n  if path \u003d\u003d \u0027hotlist_name\u0027:\n     update_params[\u0027hotlist_name\u0027] \u003d request.hotlist_name\n  ...\n...\n  we.UpdateHotlist(hotlist_id, **update_args)",
+      "range": {
+        "startLine": 441,
+        "startChar": 4,
+        "endLine": 441,
+        "endChar": 5
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1eaf212_bcd10cfc",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-06T18:50:24Z",
+      "side": 1,
+      "message": "I think we\u0027ll also need to handle the case where a path is comma separated",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 42
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e0d575_ef3adc92",
+        "filename": "appengine/monorail/api/resource_names_re.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-06T18:50:24Z",
+      "side": 1,
+      "message": "We could consider making this responsible for name\u003c-\u003eid conversion (i.e. move the ingest methods here and update the module name to resource_names rather than just resource_names_re)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 44
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4bc516_9d6f0ad5",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-06T18:50:24Z",
+      "side": 1,
+      "message": "Given that the work_env checks this, it should probably also be responsible for checking the user ids (rather than the converter)",
+      "range": {
+        "startLine": 1965,
+        "startChar": 0,
+        "endLine": 1965,
+        "endChar": 68
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "410dcdb3_964083c5",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-06T18:50:24Z",
+      "side": 1,
+      "message": "I believe this will always be true given the code above",
+      "range": {
+        "startLine": 2012,
+        "startChar": 0,
+        "endLine": 2012,
+        "endChar": 56
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
