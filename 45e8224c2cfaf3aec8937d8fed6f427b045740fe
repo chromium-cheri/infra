@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "facd1cc7_5c3d8dd7",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-06T23:15:19Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "6881aad0_23ce60b6",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9595f0bd_def5eb81",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
         "patchSetId": 2
@@ -70,6 +88,24 @@
       "writtenOn": "2020-01-03T18:42:43Z",
       "side": 1,
       "message": "Adding these fields directly here causes them to show up in the normal issue list view, but they don\u0027t do anything in that view - Could we find some way to make these fields only show up for hotlists?",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91eaa1bd_4bd31bdf",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-06T23:15:19Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "88bc303d_a4a619b9",
       "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
