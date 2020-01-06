@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "dfc87bf0_9d6c6130",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-06T23:39:57Z",
+      "side": 1,
+      "message": "crbug.com/1039484",
+      "parentUuid": "85493919_65f4ae7d",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e0253df_f7f77efe",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 1
