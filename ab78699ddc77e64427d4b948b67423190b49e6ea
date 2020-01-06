@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a056bfa_2f8fd2a4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T21:59:55Z",
+      "side": 0,
+      "message": "is it still needed or mistakenly removed?",
+      "range": {
+        "startLine": 141,
+        "startChar": 3,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "ab78699ddc77e64427d4b948b67423190b49e6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
