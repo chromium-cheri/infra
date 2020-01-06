@@ -53,6 +53,40 @@
     },
     {
       "key": {
+        "uuid": "ec4ba4a9_22dd5bf3",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:18:13Z",
+      "side": 1,
+      "message": "fix/update comment",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243223a2_96fc5c98",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:18:13Z",
+      "side": 1,
+      "message": "rename qscheduler.cleanup -\u003e qscheduler.housekeeping",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d86217d6_563b1abc",
         "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
         "patchSetId": 6
@@ -98,6 +132,40 @@
       "writtenOn": "2020-01-06T22:07:26Z",
       "side": 1,
       "message": "rename to snapshotInserter",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa86e33_2509d5bd",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:18:13Z",
+      "side": 1,
+      "message": "rename to housekeeping",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44eed8ed_ebbcefc1",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:18:13Z",
+      "side": 1,
+      "message": "Move this entire attempt-to-log-snapshot-for-an-ID into a separate function.\n\nThen restructure the error handling ifs to be more go-ish (where the error being non nil is the \"unusual\" condition, not the usual one).\n\nfunc logSnapshot(ctx context.Context, poolID string) error {\n  s :\u003d nodestore.For(poolID)\n\n  qscheduler, err :\u003d s.Get(ctx)\n  if err !\u003d nil {\n    return err\n  }\n\n  err \u003d snapshot.SchedulerStates(...)\n  if err !\u003d nil {\n    return err\n  }\n  \n  // log success\n}\n\n\nWhile you\u0027re at it, I also suggest moving the node-cleanup-for-a-single-ID into its own separate function too. That will make the loop much easier to read.",
       "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
