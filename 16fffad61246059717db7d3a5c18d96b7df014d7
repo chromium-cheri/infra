@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bfa5e26_52cc41f0",
+        "filename": "go/src/infra/qscheduler/service/app/snapshot/snapshot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:07:26Z",
+      "side": 1,
+      "message": "Add a package-level comment/docstring describing the purpose of the package.\n\nRename package to snapshotlog or statelog, to be consistent with the eventlog package name.",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae57fd0_66b58fb9",
+        "filename": "go/src/infra/qscheduler/service/app/snapshot/snapshot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:07:26Z",
+      "side": 1,
+      "message": "in eventlog, the tableID is task_events\n\nIt would be more consistent if this table ID here was scheduler_states. Is it too late to change?",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440af32f_dcc5305d",
+        "filename": "go/src/infra/qscheduler/service/app/snapshot/snapshot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:07:26Z",
+      "side": 1,
+      "message": "It\u0027s strange to me that this package is important from eventlog. As it stands today the eventlog package has a bit of a mixed up purpose.\n\nI suggest:\n\n1) Split off a new package from eventlog, containing the RAMBufferedBQInserter implementation (which is generic to any kind of bq row, not just TaskEvent). Leave the small amount of TaskEvent specific logic in place in eventlog.\n\n2) Then, move the definition of the AsyncBqInserter interface to somewhere that can be conveniently shared by the packages that need to.\n\nAlso, +tandrii who wrote all of this ram buffered bq insertion code.",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86217d6_563b1abc",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:07:26Z",
+      "side": 1,
+      "message": "rename bi -\u003e eventInserter",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64240f1_211a09a6",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:07:26Z",
+      "side": 1,
+      "message": "In what way is this reusing a bqinserter? This seems like a separate inserter to the one above.",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b5e3efb_94b0302f",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-06T22:07:26Z",
+      "side": 1,
+      "message": "rename to snapshotInserter",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
