@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4462c7b6_361c4f3a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:14:17Z",
+      "side": 1,
+      "message": "The late get for device config is for batch-get purpose? add comment here please.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 74
+      },
+      "revId": "e4b25d3720a9197469a15b8b96534f13ab620e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ada24c_e9d7ef35",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:14:17Z",
+      "side": 1,
+      "message": "I think we should deny the request with empty IDs as it costs lots of burdens e.g. fetching hwids and uncertainty but I don\u0027t see a use case.",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "e4b25d3720a9197469a15b8b96534f13ab620e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50cfb14_207032ca",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:14:17Z",
+      "side": 1,
+      "message": "should be a separate helper func",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 3
+      },
+      "revId": "e4b25d3720a9197469a15b8b96534f13ab620e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9cc0912_a0207e80",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:14:17Z",
+      "side": 1,
+      "message": "I see this snippet occurs multiple times in this file. Could we merge this to a helper func like getFailedReults?",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "e4b25d3720a9197469a15b8b96534f13ab620e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5627cf_938ada27",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:14:17Z",
+      "side": 1,
+      "message": "move this before line 171",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 180,
+        "endChar": 106
+      },
+      "revId": "e4b25d3720a9197469a15b8b96534f13ab620e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
