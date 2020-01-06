@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aae11a75_ef58d534",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d72f27c_42a3114e",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5459192f_513dde3b",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed071df_57f994c0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5459192f_513dde3b",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "327f4e00_9c9ac3b6",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Fixed. I changed things while WIP and didn\u0027t revert this part.",
+      "parentUuid": "25cee78a_7c8362ed",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79392082_1e474f52",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2020-01-04T03:02:31Z",
       "side": 1,
       "message": "upload-to-gs doesn\u0027t actually need results_dir and autotest_dir, so I don\u0027t think the concept of \"common missing args\" makes sense after this CL.\n\nI propose to\n- remove the getCommonMissingArgs call here,\n- replace it with synchronous_offload_dir check that\u0027s currently inside getCommonMissingArgs,\n- add a TODO in getCommonMissingArgs to get rid of it entirely and distribute the checks inside respective functions.",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85493919_65f4ae7d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Done, but where should I assign the TODO?",
+      "parentUuid": "79392082_1e474f52",
       "range": {
         "startLine": 61,
         "startChar": 16,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fa9d281a_0376402f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0253df_f7f77efe",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 53
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7cb5c95_2a465f1a",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc63c58_fac1dc84",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "I expect to get to this within the next month at the latest, so I didn\u0027t do that here. Agree that\u0027s a better policy in general.",
+      "parentUuid": "e7cb5c95_2a465f1a",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "6e7c3a18_dbc74fdd",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d3738e_d1ed81ba",
+      "range": {
+        "startLine": 83,
+        "startChar": 67,
+        "endLine": 83,
+        "endChar": 68
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f85e0fed_3f338996",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "4765c230_b187b301",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f85e0fed_3f338996",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3205153a_99f21d49",
         "filename": "go/src/infra/cros/cmd/phosphorus/main.go",
         "patchSetId": 1
@@ -206,6 +398,30 @@
       "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9151d58a_d8ad1e2c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-06T23:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3205153a_99f21d49",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "d21dc37804b9677d7b21444406f4e5efbd94a004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
