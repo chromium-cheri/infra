@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c79e6a3c_8f9f1947",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:32:40Z",
+      "side": 1,
+      "message": "even if you set d.Err \u003d err when err \u003d\u003d nil, it doesn\u0027t hurt?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "8f6677bbaf7a6844006388d701d3db98d5613d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa929afd_0eb35365",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:32:40Z",
+      "side": 1,
+      "message": "does this still work? curious about how unittest passes...",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 40
+      },
+      "revId": "8f6677bbaf7a6844006388d701d3db98d5613d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f23f858a_f5ac5b8c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-06T19:32:40Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 5
+      },
+      "revId": "8f6677bbaf7a6844006388d701d3db98d5613d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
