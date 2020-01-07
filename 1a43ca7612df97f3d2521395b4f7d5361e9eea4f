@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2947e630_6aa5dd91",
+        "filename": "go/src/infra/qscheduler/service/app/snapshotlog/snapshotlog.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-07T18:01:26Z",
+      "side": 1,
+      "message": "\"current\" isn\u0027t really correct; it inserts the provided states, but has no idea if they are current.\n\nAlso, I think the only caller to this function always passes exactly 1 state. I think there\u0027s no need for this function to accept variadic |states| argument, would be simpler to just have it accept 1 state.",
+      "revId": "1a43ca7612df97f3d2521395b4f7d5361e9eea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12dd4c17_e0401ba7",
+        "filename": "go/src/infra/qscheduler/service/app/snapshotlog/snapshotlog.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-07T18:01:26Z",
+      "side": 1,
+      "message": "Please file a TODO bug against yourself and reference it here, about the future cleanup to move the AsyncBqInserter interface to a separate package; as it is this is otherwise quite confusing.",
+      "revId": "1a43ca7612df97f3d2521395b4f7d5361e9eea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de743716_6a11aac5",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2020-01-07T18:01:26Z",
+      "side": 1,
+      "message": "\"failed to write the scheduler state snapshot to BQ\"",
+      "revId": "1a43ca7612df97f3d2521395b4f7d5361e9eea4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
