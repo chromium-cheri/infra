@@ -783,7 +783,7 @@ export const fetch = (message) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Issues', 'GetIssue', message,
+        'monorail.v1.Issues', 'GetIssue', {name:'projects/chicken/issues/1234'},
     );
     const movedToRef = resp.movedToRef;
     const issue = {...resp.issue};
