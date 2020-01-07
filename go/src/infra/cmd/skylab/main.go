@@ -22,7 +22,7 @@ import (
 	"infra/cmd/skylab/internal/cmd/pool"
 	"infra/cmd/skylab/internal/cmd/queen"
 	"infra/cmd/skylab/internal/cmd/tasks"
-	"infra/cmd/skylab/internal/site"
+	"infra/sites/skylabenv"
 )
 
 func getApplication() *cli.Application {
@@ -37,9 +37,9 @@ func getApplication() *cli.Application {
 			meta.Update,
 			meta.Version,
 			subcommands.Section("Authentication"),
-			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
-			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
-			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
+			authcli.SubcommandLogin(skylabenv.DefaultAuthOptions, "login", false),
+			authcli.SubcommandLogout(skylabenv.DefaultAuthOptions, "logout", false),
+			authcli.SubcommandInfo(skylabenv.DefaultAuthOptions, "whoami", false),
 			subcommands.Section("Inventory Queries"),
 			inventory.DutInfo,
 			inventory.DutList,

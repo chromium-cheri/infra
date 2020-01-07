@@ -23,10 +23,10 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/inventory"
+	"infra/sites/skylabenv"
 )
 
 // UpdateDut subcommand: update and redeploy an existing DUT.
@@ -42,7 +42,7 @@ By default, this subcommand opens up your favourite text editor to enter the
 new specs for the DUT requested. Use -new-specs-file to run non-interactively.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &updateDutRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.newSpecsFile, "new-specs-file", "",
 			`Path to a file containing updated DUT inventory specification.
@@ -80,7 +80,7 @@ type updateDutRun struct {
 // Run implements the subcommands.CommandRun interface.
 func (c *updateDutRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), err)
+		cmdlib.PrintError(a, err)
 		return 1
 	}
 	return 0
@@ -101,7 +101,7 @@ func (c *updateDutRun) innerRun(a subcommands.Application, args []string, env su
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	oldSpecs, err := getOldDeviceSpecs(ctx, ic, hostname)

@@ -14,9 +14,9 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/swarming"
+	"infra/sites/skylabenv"
 )
 
 // DutList subcommand: Get DUT information
@@ -28,7 +28,7 @@ var DutList = &subcommands.Command{
 	Search criteria includes pool, model, board, servo_type`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &dutListRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 
 		c.Flags.StringVar(&c.board, "board", "", "board name")
@@ -65,7 +65,7 @@ func (c *dutListRun) getUseInventory() bool {
 
 func (c *dutListRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), errors.Annotate(err, "dut-list").Err())
+		cmdlib.PrintError(a, errors.Annotate(err, "dut-list").Err())
 		return 1
 	}
 	return 0

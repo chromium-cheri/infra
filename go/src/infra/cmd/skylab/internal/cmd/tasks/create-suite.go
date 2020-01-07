@@ -15,9 +15,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/bb"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
 	"infra/cmd/skylab/internal/cmd/recipe"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // CreateSuite subcommand: create a suite task.
@@ -27,7 +27,7 @@ var CreateSuite = &subcommands.Command{
 	LongDesc:  "Create a suite task, with the given suite name.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &createSuiteRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.createRunCommon.Register(&c.Flags)
 		c.Flags.BoolVar(&c.orphan, "orphan", false, "Deprecated, do not use.")
@@ -49,7 +49,7 @@ type createSuiteRun struct {
 
 func (c *createSuiteRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), err)
+		cmdlib.PrintError(a, err)
 		return 1
 	}
 	return 0

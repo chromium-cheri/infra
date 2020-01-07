@@ -14,9 +14,9 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/swarming"
+	"infra/sites/skylabenv"
 )
 
 // ReleaseDuts subcommand: Release a DUT previously leased via LeaseDuts.
@@ -29,7 +29,7 @@ This subcommand's behavior is subject to change without notice.
 Do not build automation around this subcommand.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &releaseDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		return c
 	},
@@ -43,7 +43,7 @@ type releaseDutsRun struct {
 
 func (c *releaseDutsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), err)
+		cmdlib.PrintError(a, err)
 		return 1
 	}
 	return 0

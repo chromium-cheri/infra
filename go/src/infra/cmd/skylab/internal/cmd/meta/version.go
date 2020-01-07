@@ -13,9 +13,9 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/cros/cipd"
+	"infra/sites/skylabenv"
 )
 
 // Version subcommand: Version skylab tool.
@@ -25,7 +25,7 @@ var Version = &subcommands.Command{
 	LongDesc:  "Print skylab tool version.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &versionRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		return c
 	},
 }
@@ -37,7 +37,7 @@ type versionRun struct {
 
 func (c *versionRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.ProgName, err)
+		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.SkylabProgName, err)
 		return 1
 	}
 	return 0

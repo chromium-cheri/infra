@@ -14,7 +14,7 @@ import (
 	"text/tabwriter"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/site"
+	"infra/sites/skylabenv"
 
 	"github.com/maruel/subcommands"
 
@@ -22,7 +22,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
+	"infra/cmdsupport/cmdlib"
 )
 
 // EnsurePoolHealthy subcommand: Balance DUT pools
@@ -40,7 +40,7 @@ a cron job.
 To change the number of DUTs in a pool, use resize-pool.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &ensurePoolHealthyRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 
 		c.Flags.BoolVar(&c.dryrun, "dryrun", false, "Dry run.  Inventory changes are not committed.")
@@ -60,7 +60,7 @@ type ensurePoolHealthyRun struct {
 
 func (c *ensurePoolHealthyRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), err)
+		cmdlib.PrintError(a, err)
 		return 1
 	}
 	return 0
@@ -86,7 +86,7 @@ func (c *ensurePoolHealthyRun) innerRun(a subcommands.Application, args []string
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	if c.dryrun {

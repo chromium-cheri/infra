@@ -17,8 +17,8 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // ListRemovedDuts subcommand: ListRemovedDuts a DUT from a drone.
@@ -39,7 +39,7 @@ results.
 `,
 	CommandRun: func() subcommands.CommandRun {
 		c := &listRemovedDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		return c
 	},
@@ -53,7 +53,7 @@ type listRemovedDutsRun struct {
 
 func (c *listRemovedDutsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), err)
+		cmdlib.PrintError(a, err)
 		return 1
 	}
 	return 0
@@ -69,7 +69,7 @@ func (c *listRemovedDutsRun) innerRun(a subcommands.Application, args []string, 
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 	resp, err := ic.ListRemovedDuts(ctx, &fleet.ListRemovedDutsRequest{})
 	if err != nil {

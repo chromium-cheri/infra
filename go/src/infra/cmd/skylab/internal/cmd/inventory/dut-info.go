@@ -22,9 +22,9 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/inventory"
+	"infra/sites/skylabenv"
 )
 
 // DutInfo subcommand: Get DUT inventory information
@@ -47,7 +47,7 @@ https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/
     libs/skylab/inventory/device.proto`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &dutInfoRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 
 		c.Flags.BoolVar(&c.asJSON, "json", false, "Print inventory as JSON-encoded protobuf. Implies -full.")
@@ -67,7 +67,7 @@ type dutInfoRun struct {
 
 func (c *dutInfoRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), errors.Annotate(err, "dut-info").Err())
+		cmdlib.PrintError(a, errors.Annotate(err, "dut-info").Err())
 		return 1
 	}
 	return 0
@@ -87,7 +87,7 @@ func (c *dutInfoRun) innerRun(a subcommands.Application, args []string, env subc
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	dut, err := getDutInfo(ctx, ic, args[0])

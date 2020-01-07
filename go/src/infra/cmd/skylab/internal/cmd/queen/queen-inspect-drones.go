@@ -17,8 +17,8 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	"infra/appengine/drone-queen/api"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // InspectDrones subcommand: Inspect drone queen DUT info.
@@ -34,7 +34,7 @@ This command is unstable.
 You must be in the respective inspectors group to use this.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &inspectDronesRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		return c
 	},
@@ -48,7 +48,7 @@ type inspectDronesRun struct {
 
 func (c *inspectDronesRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), errors.Annotate(err, "queen-inspect-drones").Err())
+		cmdlib.PrintError(a, errors.Annotate(err, "queen-inspect-drones").Err())
 		return 1
 	}
 	return 0
@@ -64,7 +64,7 @@ func (c *inspectDronesRun) innerRun(a subcommands.Application, args []string, en
 	ic := api.NewInspectPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.QueenService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	res, err := ic.ListDrones(ctx, &api.ListDronesRequest{})

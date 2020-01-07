@@ -13,8 +13,8 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/drone-queen/api"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // PushDuts subcommand: Inspect drone queen DUT info.
@@ -32,7 +32,7 @@ This command is unstable.
 You must be in the inventory providers group to use this.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &pushDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		return c
 	},
@@ -46,7 +46,7 @@ type pushDutsRun struct {
 
 func (c *pushDutsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a.GetErr(), errors.Annotate(err, "queen-push-duts").Err())
+		cmdlib.PrintError(a, errors.Annotate(err, "queen-push-duts").Err())
 		return 1
 	}
 	return 0
@@ -63,7 +63,7 @@ func (c *pushDutsRun) innerRun(a subcommands.Application, args []string, env sub
 	ac := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 	req := &fleet.GetDroneConfigRequest{Hostname: e.QueenDroneHostname}
 	res, err := ac.GetDroneConfig(ctx, req)
@@ -78,7 +78,7 @@ func (c *pushDutsRun) innerRun(a subcommands.Application, args []string, env sub
 	qc := api.NewInventoryProviderPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.QueenService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 	_, err = qc.DeclareDuts(ctx, &api.DeclareDutsRequest{Duts: duts})
 	if err != nil {
