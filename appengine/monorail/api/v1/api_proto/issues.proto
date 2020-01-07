@@ -1,0 +1,23 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+syntax = "proto3";
+
+package monorail_v1;
+
+import "google/protobuf/empty.proto";
+import "api/api_proto/common.proto";
+import "api/api_proto/issue_objects.proto";
+import "api/api_proto/project_objects.proto";
+
+service Issues {
+  rpc GetIssue (GetIssueRequest) returns (Issue) {}
+}
+
+// Next avaiable tag: 2
+message GetIssueRequest {
+  // The name of the issue to request, see Issue.name.
+  string name = 1;
+}
