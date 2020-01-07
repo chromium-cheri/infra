@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5aaa3ca4_912bd3f4",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T00:28:03Z",
+      "side": 1,
+      "message": "My bad. It should reflect the scheduler state\u0027s updated time.",
+      "parentUuid": "82ee2b78_a157146e",
+      "revId": "acfc5b56feade42eb879df906a609caff7ac817f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a82640a2_208c7d15",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots_test.go",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "acfc5b56feade42eb879df906a609caff7ac817f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b75d1d_febe130f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T00:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82640a2_208c7d15",
+      "revId": "acfc5b56feade42eb879df906a609caff7ac817f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
