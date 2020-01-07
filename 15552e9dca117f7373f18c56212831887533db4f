@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a358742_6510413e",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-01-07T17:36:45Z",
+      "side": 1,
+      "message": "Not directly related to this change: This flag will not be filterable unless it\u0027s added to SUPPORTED_TAGS at L57.\n\nThough if we want to make this flag filterable, I\u0027m wondering if \"filterable\" means anything to users.",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "15552e9dca117f7373f18c56212831887533db4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a827ae1c_f6c688f7",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-01-07T17:36:45Z",
+      "side": 1,
+      "message": "Naming nit: since this is a nested function, no need for the underscore?",
+      "range": {
+        "startLine": 772,
+        "startChar": 6,
+        "endLine": 772,
+        "endChar": 19
+      },
+      "revId": "15552e9dca117f7373f18c56212831887533db4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
