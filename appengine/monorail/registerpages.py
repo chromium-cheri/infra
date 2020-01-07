@@ -173,6 +173,7 @@ class ServletRegistry(object):
     self._RegisterRedirects()
     self._RegisterInboundMail()
     api_service.RegisterApiHandlers(self, services)
+    # TODO(monorail:6988): Register v1 Api Handlers
     autolink.RegisterAutolink(services)
     # Error pages should be the last to register.
     self._RegisterErrorPages()
