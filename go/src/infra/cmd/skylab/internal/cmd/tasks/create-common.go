@@ -14,8 +14,8 @@ import (
 	"go.chromium.org/luci/common/data/strpair"
 	flagx "go.chromium.org/luci/common/flag"
 
-	"infra/cmd/skylab/internal/cmd/cmdlib"
 	"infra/cmd/skylab/internal/cmd/recipe"
+	"infra/cmdsupport/cmdlib"
 )
 
 // createRunCommon encapsulates parameters that are common to
