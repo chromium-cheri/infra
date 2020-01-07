@@ -32,6 +32,7 @@ from api import issues_servicer
 from api import projects_servicer
 from api import sitewide_servicer
 from api import users_servicer
+from api.v1 import issues_servicer as issues_servicer_v1
 from components import prpc
 
 
@@ -39,6 +40,7 @@ def RegisterApiHandlers(registry, services):
   server = prpc.Server()
   server.add_service(features_servicer.FeaturesServicer(services))
   server.add_service(issues_servicer.IssuesServicer(services))
+  server.add_service(issues_servicer_v1.IssuesServicer(services))
   server.add_service(projects_servicer.ProjectsServicer(services))
   server.add_service(sitewide_servicer.SitewideServicer(services))
   server.add_service(users_servicer.UsersServicer(services))
