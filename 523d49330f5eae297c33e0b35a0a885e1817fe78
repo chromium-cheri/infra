@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f55f947_ca64e6cd",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-07T17:48:13Z",
+      "side": 1,
+      "message": "Program name is not always \"skylab\"",
+      "revId": "523d49330f5eae297c33e0b35a0a885e1817fe78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
