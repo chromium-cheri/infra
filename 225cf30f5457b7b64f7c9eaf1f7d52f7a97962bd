@@ -22,6 +22,30 @@
       "revId": "225cf30f5457b7b64f7c9eaf1f7d52f7a97962bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9cc6e6_8304daf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-07T21:28:54Z",
+      "side": 1,
+      "message": "I always check whether skylab builds before submitting anything.\n\nIt is not listed as a test because it isn\u0027t a new, dedicated test.",
+      "parentUuid": "bcdb07d7_4b3c9ccd",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "225cf30f5457b7b64f7c9eaf1f7d52f7a97962bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
