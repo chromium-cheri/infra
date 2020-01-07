@@ -16,6 +16,24 @@
       "revId": "23b656b155e711cc06a8008893a450913585614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293ce0e3_f788c96d",
+        "filename": "go/src/infra/tricium/functions/pylint/pylintrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2020-01-07T22:13:03Z",
+      "side": 1,
+      "message": "Yep. It\u0027s in pylint\u0027s \"standard lib\", just not loaded by default.",
+      "parentUuid": "af622655_e4d3b643",
+      "revId": "23b656b155e711cc06a8008893a450913585614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
