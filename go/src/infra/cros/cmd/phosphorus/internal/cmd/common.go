@@ -13,6 +13,7 @@ import (
 	"github.com/maruel/subcommands"
 	"github.com/pkg/errors"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/phosphorus"
+	"go.chromium.org/luci/auth/client/authcli"
 
 	"infra/cros/cmd/phosphorus/internal/autotest"
 	"infra/cros/cmd/phosphorus/internal/autotest/atutil"
@@ -21,7 +22,9 @@ import (
 type commonRun struct {
 	subcommands.CommandRunBase
 
-	inputPath string
+	authFlags  authcli.Flags
+	inputPath  string
+	outputPath string
 }
 
 func (c *commonRun) validateArgs() error {
@@ -51,6 +54,7 @@ func readJSONPb(inFile string, payload proto.Message) error {
 // getCommonMissingArgs returns the list of missing required config
 // arguments.
 func getCommonMissingArgs(c *phosphorus.Config) []string {
+	// TODO(1039484): Split this into subcommand-specific functions
 	var missingArgs []string
 
 	if c.GetBot().GetAutotestDir() == "" {
