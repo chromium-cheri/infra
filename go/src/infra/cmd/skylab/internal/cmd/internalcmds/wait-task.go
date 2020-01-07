@@ -8,14 +8,14 @@ import (
 	"context"
 	"fmt"
 	"infra/cmd/skylab/internal/bb"
-	"infra/cmd/skylab/internal/site"
+	"infra/sites/skylabenv"
 	"io"
 	"strconv"
 	"time"
 
 	"github.com/maruel/subcommands"
 
-	"infra/cmd/skylab/internal/cmd/cmdlib"
+	"infra/cmdsupport/cmdlib"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_tool"
@@ -32,7 +32,7 @@ var WaitTask = &subcommands.Command{
 	LongDesc:  `Wait for the task with the given swarming task id to complete, and summarize its results.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &waitTaskRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 
 		c.Flags.IntVar(&c.timeoutMins, "timeout-mins", -1, "The maxinum number of minutes to wait for the task to finish. Default: no timeout.")

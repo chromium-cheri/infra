@@ -15,8 +15,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/bb"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // CreateTestPlan subcommand: create a testplan task.
@@ -34,7 +34,7 @@ You must supply -pool, -image, and one of -board or -model.
 This command does not wait for the task to start running.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &createTestPlanRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.createRunCommon.Register(&c.Flags)
 		c.Flags.StringVar(&c.testplanPath, "plan-file", "", "Path to jsonpb-encoded test plan.")

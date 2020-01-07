@@ -13,9 +13,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/bb"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
 	"infra/cmd/skylab/internal/cmd/recipe"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // CreateTest subcommand: create a test task.
@@ -29,7 +29,7 @@ You must supply -pool, -image, and one of -board or -model.
 This command does not wait for the task to start running.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &createTestRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.createRunCommon.Register(&c.Flags)
 		c.Flags.BoolVar(&c.client, "client-test", false, "(Deprecated).")

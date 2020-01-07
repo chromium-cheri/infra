@@ -18,8 +18,8 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // ResizePool subcommand: Resize DUT pools
@@ -33,7 +33,7 @@ Any DUTs that need to be added or removed from the TARGET pool will be
 taken from or returned to the SPARE pool.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &resizePoolRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 
 		c.Flags.StringVar(&c.spare, "spare", "DUT_POOL_QUOTA", "Spare pool to use.")
@@ -78,7 +78,7 @@ func (c *resizePoolRun) innerRun(a subcommands.Application, args []string, env s
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	return c.resizePool(ctx, ic, model, target, size)

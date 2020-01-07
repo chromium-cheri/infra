@@ -15,10 +15,10 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/inventory"
 	"infra/libs/skylab/inventory/swarming"
+	"infra/sites/skylabenv"
 )
 
 // PrintBotInfo subcommand: Print Swarming dimensions for a DUT.
@@ -30,7 +30,7 @@ var PrintBotInfo = &subcommands.Command{
 For internal use only.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &printBotInfoRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.BoolVar(&c.byHostname, "by-hostname", false, "Lookup by hostname instead of ID.")
 		return c
@@ -47,7 +47,7 @@ type printBotInfoRun struct {
 
 func (c *printBotInfoRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.ProgName, err)
+		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.SkylabProgName, err)
 		return 1
 	}
 	return 0
@@ -67,7 +67,7 @@ func (c *printBotInfoRun) innerRun(a subcommands.Application, args []string, env
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    siteEnv.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 	var req fleet.GetDutInfoRequest
 	if c.byHostname {

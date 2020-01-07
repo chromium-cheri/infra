@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package site contains site local constants for the skylab tool.
-package site
+// Package skylabenv contains site local constants for the skylab and stable_version2 tools.
+package skylabenv
 
 import (
 	"os"

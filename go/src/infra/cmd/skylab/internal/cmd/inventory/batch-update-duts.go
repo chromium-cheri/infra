@@ -17,9 +17,9 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // BatchUpdateDuts subcommand: batch update duts with some common labels.
@@ -51,7 +51,7 @@ hostname2,powerunit_hostname=fake_host,powerunit_outlet=fake_outlet
 	`, userinput.SupportedLabels),
 	CommandRun: func() subcommands.CommandRun {
 		c := &batchUpdateDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.pool, "pool", "DUT_POOL_QUOTA", "The pool to update for the given hostnames")
 		c.Flags.StringVar(&c.inputFile, "input_file", "", "A file which contains a list of hostnames, and required info to update at each line. It's mutually exclusive with all other parameters")
@@ -114,7 +114,7 @@ func (c *batchUpdateDutsRun) innerRun(a subcommands.Application, args []string, 
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 	ds, err := ic.BatchUpdateDuts(ctx, req)
 	if err != nil {
