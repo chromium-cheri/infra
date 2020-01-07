@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf7568ff_84f0c528",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-07T19:25:56Z",
+      "side": 1,
+      "message": "Ack, thanks for mentioning this!\n\nYeah, at this moment, I also think it\u0027s unclear what behavior is most friendly to the users, so I\u0027m thinking that we can make the UI stay the same for now? Later, once we launch the \"skip retrying flaky failure\" change, we\u0027ll be able to have feedback from the developers, and then along with the policy change, we can work with estaab to figure out how to best present the flake information to the users and then change UIs accordingly if necessary, wdyt?",
+      "parentUuid": "0a358742_6510413e",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "15552e9dca117f7373f18c56212831887533db4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a827ae1c_f6c688f7",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "15552e9dca117f7373f18c56212831887533db4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6074b8_83c4ab9e",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-07T19:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a827ae1c_f6c688f7",
+      "range": {
+        "startLine": 772,
+        "startChar": 6,
+        "endLine": 772,
+        "endChar": 19
+      },
+      "revId": "15552e9dca117f7373f18c56212831887533db4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
