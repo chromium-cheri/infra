@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a1ddda8d_b767215d",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-07T01:37:55Z",
+      "side": 1,
+      "message": "This is a mistake when splitting a big change into multiple CLs. Thank you for the catch.",
+      "parentUuid": "fa929afd_0eb35365",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 40
+      },
+      "revId": "8f6677bbaf7a6844006388d701d3db98d5613d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f23f858a_f5ac5b8c",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "8f6677bbaf7a6844006388d701d3db98d5613d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e843bf04_e8837095",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-07T01:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f23f858a_f5ac5b8c",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 5
+      },
+      "revId": "8f6677bbaf7a6844006388d701d3db98d5613d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
