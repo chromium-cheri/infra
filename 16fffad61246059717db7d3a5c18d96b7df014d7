@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c38b210d_4b9aa729",
+        "filename": "go/src/infra/qscheduler/service/app/snapshot/snapshot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bfa5e26_52cc41f0",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ae57fd0_66b58fb9",
         "filename": "go/src/infra/qscheduler/service/app/snapshot/snapshot.go",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddab7bf_2e79ec5b",
+        "filename": "go/src/infra/qscheduler/service/app/snapshot/snapshot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Not too late. We can recreate that table.",
+      "parentUuid": "8ae57fd0_66b58fb9",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9eeb805c_528d4a7c",
+        "filename": "go/src/infra/qscheduler/service/app/snapshot/snapshot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Agree but due to the limited time, I think we\u0027d better implement the snapshot first. Once everything is settled down, I could reorg the packages and iron out these issues.",
+      "parentUuid": "440af32f_dcc5305d",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec4ba4a9_22dd5bf3",
         "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d0bfbd_63c81198",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4ba4a9_22dd5bf3",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "e3c85acc_ec22d244",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "243223a2_96fc5c98",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d86217d6_563b1abc",
         "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
         "patchSetId": 6
@@ -101,6 +191,24 @@
       "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e764cc3c_8a59402a",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86217d6_563b1abc",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "88ea31da_9a53997c",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64240f1_211a09a6",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b5e3efb_94b0302f",
         "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
         "patchSetId": 6
@@ -135,6 +261,24 @@
       "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57669aa4_1d87f53a",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b5e3efb_94b0302f",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "03fe4176_323c8126",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa86e33_2509d5bd",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44eed8ed_ebbcefc1",
         "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
         "patchSetId": 6
@@ -169,6 +331,24 @@
       "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac6f4094_eaef8b1a",
+        "filename": "go/src/infra/qscheduler/service/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-07T08:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44eed8ed_ebbcefc1",
+      "revId": "16fffad61246059717db7d3a5c18d96b7df014d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
