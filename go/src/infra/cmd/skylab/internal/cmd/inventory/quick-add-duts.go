@@ -15,9 +15,9 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/inventory"
+	"infra/sites/skylabenv"
 )
 
 // QuickAddDuts subcommand: add several new DUTs to the inventory and skip
@@ -31,7 +31,7 @@ var QuickAddDuts = &subcommands.Command{
 if the DUTs were successfully deployed to autotest prior to adding them to skylab.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &quickAddDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.BoolVar(&c.tail, "tail", false, "wait for the deployment task to complete.")
 		return c
@@ -64,7 +64,7 @@ func (c *quickAddDutsRun) innerRun(app subcommands.Application, args []string, e
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    envFlags.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	specs, err := getSpecs(args)

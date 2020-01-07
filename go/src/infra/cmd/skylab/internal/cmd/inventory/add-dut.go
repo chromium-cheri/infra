@@ -19,10 +19,10 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/inventory"
+	"infra/sites/skylabenv"
 )
 
 // AddDut subcommand: add a new DUT to inventory and prepare it for tasks.
@@ -40,7 +40,7 @@ By default, this subcommand opens up your favourite text editor to enter the
 specs for the new DUT. Use -new-specs-file to run non-interactively.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &addDutRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.newSpecsFile, "specs-file", "",
 			`Path to a file containing DUT inventory specification.
@@ -108,7 +108,7 @@ func (c *addDutRun) innerRun(a subcommands.Application, args []string, env subco
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	if c.mcsv {

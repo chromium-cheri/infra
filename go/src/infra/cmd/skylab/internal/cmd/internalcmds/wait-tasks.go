@@ -18,8 +18,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/bb"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // WaitTasks subcommand: wait for tasks to finish.
@@ -29,7 +29,7 @@ var WaitTasks = &subcommands.Command{
 	LongDesc:  `Wait for tasks with the given ids to complete, and summarize their results.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &waitTasksRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 
 		c.Flags.IntVar(&c.timeoutMins, "timeout-mins", -1, "The maxinum number of minutes to wait for the task to finish. Default: no timeout.")
@@ -153,7 +153,7 @@ type waitItem struct {
 	err    error
 }
 
-func waitMultiBuildbucket(ctx context.Context, IDs stringset.Set, authFlags authcli.Flags, env site.Environment) (<-chan waitItem, error) {
+func waitMultiBuildbucket(ctx context.Context, IDs stringset.Set, authFlags authcli.Flags, env skylabenv.Environment) (<-chan waitItem, error) {
 	parsedIDs, err := parseBBTaskIDs(IDs.ToSlice())
 	if err != nil {
 		return nil, err

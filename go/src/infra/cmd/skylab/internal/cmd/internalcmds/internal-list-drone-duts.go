@@ -14,8 +14,8 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // ListDroneDuts subcommand: List DUTs for a drone.
@@ -27,7 +27,7 @@ var ListDroneDuts = &subcommands.Command{
 For internal use only.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &listDroneDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		return c
 	},
@@ -41,7 +41,7 @@ type listDroneDutsRun struct {
 
 func (c *listDroneDutsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.ProgName, err)
+		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.SkylabProgName, err)
 		return 1
 	}
 	return 0
@@ -61,7 +61,7 @@ func (c *listDroneDutsRun) innerRun(a subcommands.Application, args []string, en
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    siteEnv.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 	req := fleet.GetDroneConfigRequest{Hostname: hostname}
 	res, err := ic.GetDroneConfig(ctx, &req)

@@ -15,10 +15,10 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/swarming"
 	"infra/libs/skylab/worker"
+	"infra/sites/skylabenv"
 )
 
 // Repair subcommand: Repair hosts.
@@ -30,7 +30,7 @@ var Repair = &subcommands.Command{
 This command does not wait for the task to start running.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &repairRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		return c
 	},
@@ -44,7 +44,7 @@ type repairRun struct {
 
 func (c *repairRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.ProgName, err)
+		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.SkylabProgName, err)
 		return 1
 	}
 	return 0
@@ -72,7 +72,7 @@ func (c *repairRun) innerRun(a subcommands.Application, args []string, env subco
 	return nil
 }
 
-func createRepairTask(ctx context.Context, t *swarming.Client, e site.Environment, host string) (taskID string, err error) {
+func createRepairTask(ctx context.Context, t *swarming.Client, e skylabenv.Environment, host string) (taskID string, err error) {
 	c := worker.Command{TaskName: "admin_repair"}
 	c.Config(e.Wrapped())
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
