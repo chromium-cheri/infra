@@ -15,9 +15,9 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/swarming"
+	"infra/sites/skylabenv"
 )
 
 // LeaseDut subcommand: Lease a DUT for debugging.
@@ -30,7 +30,7 @@ This subcommand's behavior is subject to change without notice.
 Do not build automation around this subcommand.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &leaseDutRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.IntVar(&c.leaseMinutes, "minutes", 60, "Duration of lease.")
 		return c
@@ -107,7 +107,7 @@ type leaseTask struct {
 	duration time.Duration
 }
 
-func createLeaseTask(ctx context.Context, t *swarming.Client, e site.Environment, lt leaseTask) (taskID string, err error) {
+func createLeaseTask(ctx context.Context, t *swarming.Client, e skylabenv.Environment, lt leaseTask) (taskID string, err error) {
 	c := []string{"/bin/sh", "-c", `while true; do sleep 60; echo Zzz...; done`}
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: 600,

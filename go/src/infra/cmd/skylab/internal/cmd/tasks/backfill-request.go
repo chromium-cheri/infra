@@ -22,9 +22,9 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cmd/skylab/internal/bb"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // BackfillRequest subcommand: Backfill unsuccessful results for a previous
@@ -44,7 +44,7 @@ execution by skipping tasks that have succeeded previously when possible.
 This command does not wait for the build to start running.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &backfillRequestRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.Int64Var(&c.buildID, "id", -1, "Search for original build with this ID. Mutually exclusive with -tag.")
 		c.Flags.Var(flag.StringSlice(&c.buildTags), "tag", "Search for original build matching given tag. May be used multiple times to provide more tags to match. Mutually exclusive with -id")

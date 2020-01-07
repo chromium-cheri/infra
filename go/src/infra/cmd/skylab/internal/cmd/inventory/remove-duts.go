@@ -23,11 +23,11 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
 	iv "infra/cmd/skylab/internal/inventory"
-	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
+	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/inventory"
+	"infra/sites/skylabenv"
 )
 
 // RemoveDuts subcommand: RemoveDuts a DUT from a drone.
@@ -50,7 +50,7 @@ deleting a DUT, it would have to be deployed from scratch to run tasks
 again.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &removeDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.server, "drone", "", "Drone to remove DUTs from.")
 		c.Flags.BoolVar(&c.delete, "delete", false, "Delete DUT from inventory.")
@@ -89,7 +89,7 @@ func (c *removeDutsRun) innerRun(a subcommands.Application, args []string, env s
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	hostnames := c.Flags.Args()

@@ -22,12 +22,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 	lflag "go.chromium.org/luci/common/flag"
 
-	"infra/cmd/skylab/internal/site"
 	"infra/libs/skylab/common/errctx"
+	"infra/sites/skylabenv"
 )
 
-// ProgName is the name of the command executing.
-const ProgName = "skylab"
+// SkylabProgName is the name of the command executing.
+const SkylabProgName = "skylab"
 
 // DefaultTaskPriority is the default priority for a swarming task.
 var DefaultTaskPriority = 140
@@ -59,7 +59,7 @@ func (f commonFlags) DebugLogger(a subcommands.Application) *log.Logger {
 	if f.debug {
 		out = a.GetErr()
 	}
-	return log.New(out, ProgName, log.LstdFlags|log.Lshortfile)
+	return log.New(out, SkylabProgName, log.LstdFlags|log.Lshortfile)
 }
 
 // EnvFlags controls selection of the environment: either prod (default) or dev.
@@ -73,11 +73,11 @@ func (f *EnvFlags) Register(fl *flag.FlagSet) {
 }
 
 // Env returns the environment, either dev or prod.
-func (f EnvFlags) Env() site.Environment {
+func (f EnvFlags) Env() skylabenv.Environment {
 	if f.dev {
-		return site.Dev
+		return skylabenv.Dev
 	}
-	return site.Prod
+	return skylabenv.Prod
 }
 
 // RemovalReason is the reason that a DUT has been removed from the inventory.
@@ -126,7 +126,7 @@ func PrintError(w io.Writer, err error) {
 	if u, ok := err.(UserErrorReporter); ok {
 		u.ReportUserError(w)
 	} else {
-		fmt.Fprintf(w, "%s: %s\n", ProgName, err)
+		fmt.Fprintf(w, "%s: %s\n", SkylabProgName, err)
 	}
 }
 

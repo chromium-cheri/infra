@@ -27,11 +27,11 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	"infra/cmd/skylab/internal/logutils"
-	"infra/cmd/skylab/internal/site"
+	"infra/sites/skylabenv"
 )
 
 // NewClient returns a new client to interact with buildbucket builds.
-func NewClient(ctx context.Context, env site.Environment, authFlags authcli.Flags) (*Client, error) {
+func NewClient(ctx context.Context, env skylabenv.Environment, authFlags authcli.Flags) (*Client, error) {
 	hClient, err := newHTTPClient(ctx, &authFlags)
 	if err != nil {
 		return nil, err
@@ -51,7 +51,7 @@ func NewClient(ctx context.Context, env site.Environment, authFlags authcli.Flag
 // Client provides helper methods to interact with buildbucket builds.
 type Client struct {
 	client buildbucket_pb.BuildsClient
-	env    site.Environment
+	env    skylabenv.Environment
 }
 
 // newHTTPClient returns an HTTP client with authentication set up.

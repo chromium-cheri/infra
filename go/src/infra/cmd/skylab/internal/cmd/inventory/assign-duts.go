@@ -15,8 +15,8 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/cmd/cmdlib"
-	"infra/cmd/skylab/internal/site"
+	"infra/cmdsupport/cmdlib"
+	"infra/sites/skylabenv"
 )
 
 // AssignDuts subcommand: AssignDuts a DUT to a drone.
@@ -28,7 +28,7 @@ var AssignDuts = &subcommands.Command{
 Assigning a DUT to a drone allows the DUT to run tasks.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &assignDutsRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.authFlags.Register(&c.Flags, skylabenv.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.server, "drone", "",
 			`Hostname of drone to assign DUTs to.
@@ -46,7 +46,7 @@ type assignDutsRun struct {
 
 func (c *assignDutsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.ProgName, err)
+		fmt.Fprintf(a.GetErr(), "%s: %s\n", cmdlib.SkylabProgName, err)
 		return 1
 	}
 	return 0
@@ -79,7 +79,7 @@ func (c *assignDutsRun) innerRun(a subcommands.Application, args []string, env s
 	ic := fleet.NewInventoryPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.AdminService,
-		Options: site.DefaultPRPCOptions,
+		Options: skylabenv.DefaultPRPCOptions,
 	})
 
 	resp, err := ic.AssignDutsToDrones(ctx, req)
