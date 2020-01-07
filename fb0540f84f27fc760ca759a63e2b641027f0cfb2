@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a6c38a3_56d3dba5",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-07T01:36:03Z",
+      "side": 1,
+      "message": "nit: I\u0027d discourage use of em in CSS. It\u0027s hard to read because you have to know the current font size, and changing the font size then changes the measurement. Material guidelines state: \"When designing for the web, replace dp with px (for pixel).\". [1]\n\n[1] https://material.io/design/layout/pixel-density.html#pixel-density-on-the-web",
+      "revId": "fb0540f84f27fc760ca759a63e2b641027f0cfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb0d712_22c94d01",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-07T01:36:03Z",
+      "side": 1,
+      "message": "Maybe this should go only on the h3? It\u0027s a little strange for hover on \"Owner\" to cause the project name to change colors.",
+      "revId": "fb0540f84f27fc760ca759a63e2b641027f0cfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a700b5e_7bb117c9",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-07T01:36:03Z",
+      "side": 1,
+      "message": "Whoops",
+      "revId": "fb0540f84f27fc760ca759a63e2b641027f0cfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
