@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cca08068_751e16d3",
+        "filename": "appengine/monorail/api/v1/api_service.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-08T00:42:59Z",
+      "side": 1,
+      "message": "In a future change could we update the comments here?\n\nAlso, unless I\u0027m missing something, perhaps we can rename this file to routes.py, given that providing routes is all it seems to do.\n\n(the method below also doesn\u0027t need to be passed registry, it can just return the routes)",
+      "revId": "661296e4abe8f89a6e142ee1a7722eeb8730a86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ff22616_90c34e8d",
+        "filename": "appengine/monorail/api/v1/test/issues_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-08T00:42:59Z",
+      "side": 1,
+      "message": "Please add spacing between functions in this file",
+      "revId": "661296e4abe8f89a6e142ee1a7722eeb8730a86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
