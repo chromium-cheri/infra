@@ -99,7 +99,7 @@ from tracker import templatecreate
 from tracker import templatedetail
 from tracker import fltconversion
 
-from api import api_service
+from api import api_routes
 
 
 class ServletRegistry(object):
@@ -172,7 +172,7 @@ class ServletRegistry(object):
     self._RegisterWebComponentsHanders()
     self._RegisterRedirects()
     self._RegisterInboundMail()
-    api_service.RegisterApiHandlers(self, services)
+    self.routes.extend(api_routes.RegisterApiHandlers(services))
     autolink.RegisterAutolink(services)
     # Error pages should be the last to register.
     self._RegisterErrorPages()
