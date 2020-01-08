@@ -100,6 +100,7 @@ from tracker import templatedetail
 from tracker import fltconversion
 
 from api import api_service
+from api1 import api_service as api_service_v1
 
 
 class ServletRegistry(object):
