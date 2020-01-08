@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc904f8_136c0035",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-08T23:10:13Z",
+      "side": 1,
+      "message": "space before {\n\n(as an aside, maybe we can use a proto linter\nhttps://github.com/uber/prototool or https://chromium.googlesource.com/external/github.com/google/protobuf/+/HEAD/docs/third_party.md links to https://github.com/ckaznocha/protoc-gen-lint",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2a172ba_df6d8639",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-08T23:10:13Z",
+      "side": 1,
+      "message": "hotlist\n\nhttps://aip.dev/122#fields-representing-another-resource\n\nand I think we should probably use these proto annotations if possible [(google.api.resource_reference) \u003d {\n    type: \"...\"\n  }];",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
