@@ -14,7 +14,9 @@
 # All APIs are served under the /prpc/* path space. Each service gets its own
 # namespace under that, and each method is an individual endpoints. For example,
 #   POST https://bugs.chromium.org/prpc/monorail.Users/GetUser
-# would be a call to the UsersServicer.GetUser method.
+# would be a call to the api.users_servicer.UsersServicer.GetUser method.
+# POST https://bugs.chromium.org/prpc/monorail.v1.Issues/GetIssue
+# would be a call to the api.v1.issues_servicer.IssuesServicer/GetIssue
 #
 # Note that this is not a RESTful API, although it is CRUDy. All requests are
 # POSTs, all methods take exactly one input, and all methods return exactly
@@ -29,17 +31,25 @@ from __future__ import absolute_import
 
 from api import features_servicer
 from api import issues_servicer
+from api.v1 import issues_servicer as issues_servicer_v1
 from api import projects_servicer
 from api import sitewide_servicer
 from api import users_servicer
 from components import prpc
 
 
-def RegisterApiHandlers(registry, services):
+def RegisterApiHandlers(services):
+  """Registers pRPC API services.
+
+  Returns:
+    A list of prpc.Server routes that should be added to the
+    ServletRegistry.
+  """
   server = prpc.Server()
   server.add_service(features_servicer.FeaturesServicer(services))
   server.add_service(issues_servicer.IssuesServicer(services))
+  server.add_service(issues_servicer_v1.IssuesServicer(services))
   server.add_service(projects_servicer.ProjectsServicer(services))
   server.add_service(sitewide_servicer.SitewideServicer(services))
   server.add_service(users_servicer.UsersServicer(services))
-  registry.routes.extend(server.get_routes())
+  return server.get_routes()
