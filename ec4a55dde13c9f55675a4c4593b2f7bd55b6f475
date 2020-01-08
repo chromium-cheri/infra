@@ -16,6 +16,24 @@
       "revId": "ec4a55dde13c9f55675a4c4593b2f7bd55b6f475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9cbdade_f45b56c9",
+        "filename": "go/src/infra/cmd/skylab/GNUmakefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T22:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c387fc4e_caaf4b79",
+      "revId": "ec4a55dde13c9f55675a4c4593b2f7bd55b6f475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
