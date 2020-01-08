@@ -33,6 +33,24 @@
       "revId": "661296e4abe8f89a6e142ee1a7722eeb8730a86e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b43c381_09810f27",
+        "filename": "appengine/monorail/api/v1/test/issues_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-08T02:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff22616_90c34e8d",
+      "revId": "661296e4abe8f89a6e142ee1a7722eeb8730a86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
