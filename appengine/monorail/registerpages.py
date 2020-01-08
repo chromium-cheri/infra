@@ -172,7 +172,7 @@ class ServletRegistry(object):
     self._RegisterWebComponentsHanders()
     self._RegisterRedirects()
     self._RegisterInboundMail()
-    api_service.RegisterApiHandlers(self, services)
+    self.routes.extend(api_service.RegisterApiHandlers(services))
     autolink.RegisterAutolink(services)
     # Error pages should be the last to register.
     self._RegisterErrorPages()
