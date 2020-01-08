@@ -224,34 +224,55 @@ message EventList {
   repeated TaskEvent events = 1;
 }
 
-// SchedulerState represents the scheuler state.
-message SchedulerState {
-  message Task {
-          string id = 1;
-          string account_id = 2;
-          string worker_id = 3;
-          repeated string base_labels = 4;
-          repeated string provisionable_labels = 5;
-  }
-  repeated Task queued_tasks = 1;
-  repeated Task running_tasks = 2;
+// Task represents a single task in the snapshot of a scheduler state.
+message Task {
+  // Id is the ID of this task.
+  string id = 1;
 
-  message Worker {
-          string id = 1;
-          string task_id = 2;
-          repeated string labels = 3;
-  }
-  repeated Worker idle_workers = 3;
-  repeated Worker running_workers = 4;
+  // The quota scheduler pool that contains the account of this task.
+  string pool_id = 2;
+ 
+  // The account that the task attached.
+  string account_id = 3;
 
-  message Account {
-          string id = 1;
-          repeated float balance = 2;
-  }
-  repeated Account accounts = 5;
+  // The worker Id if this task is assigned, or empty if the task is queued.
+  string worker_id = 4;
 
-  string pool_id = 6;
+  repeated string base_labels = 5;
+  repeated string provisionable_labels = 6;
 
-  // Time is the time at which the snapshot was created.
-  google.protobuf.Timestamp time = 7;
+  // The last updated time of the scheduler state where the Task was read.
+  google.protobuf.Timestamp snapshot_time = 7;
+}
+
+// Worker represents a single worker in the snapshot of a scheduler state.
+message Worker {
+  // Id is the ID of this worker.
+  string id = 1;
+
+  // The quota scheduler pool this worker serves.
+  string pool_id = 2;
+
+  // The task that is running on this worker. Empty if this worker is idle.
+  string task_id = 3;
+
+  repeated string labels = 4;
+
+  // The last updated time of the scheduler state where the Worker was read.
+  google.protobuf.Timestamp snapshot_time = 5;
+}
+
+// Account represents a single account in the snapshot of a scheduler state.
+message Account {
+  // Id is the quotascheduler account ID.
+  string id = 1;
+ 
+  // The quota scheduler pool that contains this account.
+  string pool_id = 2;
+
+  // Account's balance at this time.
+  repeated float balance = 3;
+
+  // The last updated time of the scheduler state where the Account was read.
+  google.protobuf.Timestamp snapshot_time = 4;
 }
