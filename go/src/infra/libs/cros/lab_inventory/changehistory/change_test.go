@@ -132,8 +132,8 @@ func TestUpdateDut(t *testing.T) {
 		servo2 := servo1
 
 		chameleon1 := lab.Chameleon{
-			ChameleonType: lab.ChameleonType_CHAMELEON_TYPE_HDMI,
-			AudioBoard:    true,
+			ChameleonPeripherals: []lab.ChameleonType{lab.ChameleonType_CHAMELEON_TYPE_HDMI},
+			AudioBoard:           true,
 		}
 		chameleon2 := chameleon1
 
@@ -218,7 +218,9 @@ func TestUpdateDut(t *testing.T) {
 		})
 
 		Convey("change chameleon", func() {
-			newDut.GetDut().GetPeripherals().GetChameleon().ChameleonType = lab.ChameleonType_CHAMELEON_TYPE_VGA
+			newDut.GetDut().GetPeripherals().GetChameleon().ChameleonPeripherals = []lab.ChameleonType{
+				lab.ChameleonType_CHAMELEON_TYPE_VGA,
+			}
 			changes := LogChromeOSDeviceChanges(&oldDut, &newDut)
 			So(changes, ShouldHaveLength, 1)
 			So(changes[0].Label, ShouldEqual, "chameleon")
