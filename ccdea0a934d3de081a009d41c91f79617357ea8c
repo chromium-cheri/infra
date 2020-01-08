@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc6b5121_2ebc6e1d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T22:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827c2e69_63b318d4",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5d4dbe3_2de35a1b",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a3bccf2_a1568dd2",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T22:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5d4dbe3_2de35a1b",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "80c27ba5_fa04758b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T22:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c970fa_eb6c9707",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02164fa7_d91b29e8",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
         "patchSetId": 2
@@ -85,6 +157,24 @@
       "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ebb4961_933ab49c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T22:41:36Z",
+      "side": 1,
+      "message": "This is an internal package, and this package is very strongly related to how the stable_version2 command interacts with omaha. I think the name is apt.\n\nI\u0027m going to keep the name.",
+      "parentUuid": "02164fa7_d91b29e8",
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
