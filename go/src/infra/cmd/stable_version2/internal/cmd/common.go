@@ -25,7 +25,8 @@ const project = "chromeos/infra/config"
 const branch = "master"
 const stableVersionConfigPath = "lab_platform/stable_version_data/stable_versions.cfg"
 
-func printError(w io.Writer, err error) {
+// PrintError writes an error message to a given writer
+func PrintError(w io.Writer, err error) {
 	fmt.Fprintf(w, "%s: %s\n", programName, err)
 }
 

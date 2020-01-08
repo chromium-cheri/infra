@@ -59,7 +59,7 @@ type updateWithOmahaRun struct {
 // Run implements the subcommands.CommandRun interface.
 func (c *updateWithOmahaRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		printError(a.GetErr(), err)
+		PrintError(a.GetErr(), err)
 		return 1
 	}
 	return 0
