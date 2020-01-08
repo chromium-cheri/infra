@@ -1,0 +1,41 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+// This file defines protobufs for features and related business
+// objects, e.g., hotlists.
+
+syntax = "proto3";
+
+package monorail.v1;
+
+
+// Next available tag: 9
+message Hotlist{
+  // Resource name of the hotlist.
+  // Format: hotlists/{hotlist_id}
+  string name = 1;
+  string hotlist_name = 2;
+  // Resource name of the hotlist owner, see User.name.
+  string owner_name = 3;
+  // Resource names of the hotlist editors, see User.name.
+  repeated string editor_names = 4;
+  string summary = 5;
+  string description = 6;
+  string default_col_spec = 7;
+  bool private = 8;
+}
+
+
+// Next available tag: 6
+message HotlistItem {
+  // Resource name of the HotlistItem.
+  // Format: hotlists/{hotlist_id}/items/{project_name}/{issue_id}
+  string name = 1;
+  uint32 rank = 2;
+  // Resource name of the adder of HotlistItem, see User.name.
+  string adder_name = 3;
+  uint32 added_timestamp = 4;
+  string note = 5;
+}

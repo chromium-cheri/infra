@@ -1,0 +1,24 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+// This file defines protobufs for users and related business
+// objects, e.g., users, user preferences.
+
+syntax = "proto3";
+
+package monorail.v1;
+
+message User {
+  // Resource name of the user.
+  // Format: users/{user_id}
+  string name = 1;
+  string display_name = 2;
+  bool site_admin = 3;
+  string availability = 4;
+  // Resource name of the linked parent user.
+  string linked_parent_name = 5;
+  // Resource names of the linked child users.
+  repeated string linked_child_names = 6;
+}

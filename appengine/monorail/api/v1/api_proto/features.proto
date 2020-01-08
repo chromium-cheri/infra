@@ -1,0 +1,23 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+syntax = "proto3";
+
+package monorail.v1;
+
+import "google/protobuf/field_mask.proto";
+import "api/v1/api_proto/feature_objects.proto";
+
+service Features {
+  rpc UpdateHotlist (UpdateHotlistRequest) returns (Hotlist) {}
+}
+
+
+// Next available tag: 2
+message UpdateHotlistRequest {
+  // The name of the hotlist to update, see Hotlist.name.
+  string name = 1;
+  google.protobuf.FieldMask update_mask = 2;
+}
