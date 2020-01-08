@@ -16,6 +16,24 @@
       "revId": "116560f38877ab95a307da85b7433e542d110175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08cadfec_51f06826",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-08T00:18:55Z",
+      "side": 1,
+      "message": "This was changed from using Event.keyCode to Event.key. We use Event.key instead in most of the codebase since it\u0027s more readable and still supported in all the browsers we need to support.",
+      "parentUuid": "569c450e_6642211e",
+      "revId": "116560f38877ab95a307da85b7433e542d110175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
