@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70ab69e6_ebd7ecde",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T17:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee785750_82b3a0f5",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c33e1220_b23fcf8e",
         "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e80a5cf2_a89f7f38",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T17:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33e1220_b23fcf8e",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d1c36389_ff1d7b07",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T17:59:54Z",
+      "side": 1,
+      "message": "The comment is not wrong; it just gives an example use.\n\nDone.",
+      "parentUuid": "d8bcebcc_93bc9e12",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70e1a1c7_4d7acdbe",
         "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b99349_0bf6bd24",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T17:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e1a1c7_4d7acdbe",
+      "range": {
+        "startLine": 40,
+        "startChar": 70,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
