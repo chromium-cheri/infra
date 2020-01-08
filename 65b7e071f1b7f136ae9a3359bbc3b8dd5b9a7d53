@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a6f233a_077b676c",
+        "filename": "go/src/infra/cmd/skylab/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T00:09:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e9ba80d9_abfe64e0",
+      "revId": "65b7e071f1b7f136ae9a3359bbc3b8dd5b9a7d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33592b69_dc7f43f7",
         "filename": "go/src/infra/cmd/skylab/GNUmakefile",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c6b5c1e0_9736df59",
+        "filename": "go/src/infra/cmd/skylab/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T00:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33592b69_dc7f43f7",
+      "range": {
+        "startLine": 22,
+        "startChar": 48,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "65b7e071f1b7f136ae9a3359bbc3b8dd5b9a7d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd1b3061_cc242e1f",
         "filename": "go/src/infra/cmd/skylab/GNUmakefile",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "65b7e071f1b7f136ae9a3359bbc3b8dd5b9a7d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d3e80c_95c9bd26",
+        "filename": "go/src/infra/cmd/skylab/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-08T00:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1b3061_cc242e1f",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "65b7e071f1b7f136ae9a3359bbc3b8dd5b9a7d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
