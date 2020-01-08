@@ -45,6 +45,30 @@
       "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f41dca_9bfda88b",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-08T23:37:34Z",
+      "side": 1,
+      "message": "google.api. field_behavior.proto and resource_reference.proto need to be copied into some google/api/ dir within Monorail. I\u0027ll add those in this CL\n\n\nagree, we should use proto annotations. For Hotlist, I think it\u0027s appropriate to use them for owner_name and editor_names.\nBut I\u0027m unsure about using it for `hotlist`. aip says \"Fields representing another resource... \"",
+      "parentUuid": "e2a172ba_df6d8639",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
