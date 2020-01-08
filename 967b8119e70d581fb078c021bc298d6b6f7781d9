@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee785750_82b3a0f5",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-08T17:17:31Z",
+      "side": 1,
+      "message": "this shouldn\u0027t in common lib",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33e1220_b23fcf8e",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-08T17:17:31Z",
+      "side": 1,
+      "message": "this is specific to skylab",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bcebcc_93bc9e12",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-08T17:17:31Z",
+      "side": 1,
+      "message": "some comments are very specific, like here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e1a1c7_4d7acdbe",
+        "filename": "go/src/infra/cmdsupport/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-08T17:17:31Z",
+      "side": 1,
+      "message": "specific comments",
+      "range": {
+        "startLine": 40,
+        "startChar": 70,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "967b8119e70d581fb078c021bc298d6b6f7781d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
