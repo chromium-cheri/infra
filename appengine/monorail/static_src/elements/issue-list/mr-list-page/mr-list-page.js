@@ -207,6 +207,7 @@ export class MrListPage extends connectStore(LitElement) {
         .currentCan=${this.currentCan}
         .columns=${this.columns}
         .groups=${this.groups}
+        .userDisplayName=${this.userDisplayName}
         ?selectionEnabled=${this.editingEnabled}
         ?starringEnabled=${this.starringEnabled}
         @selectionChange=${this._setSelectedIssues}
