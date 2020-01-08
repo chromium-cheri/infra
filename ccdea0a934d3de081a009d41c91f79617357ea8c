@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "827c2e69_63b318d4",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-01-08T22:20:41Z",
+      "side": 1,
+      "message": "comment: GS per initialism/acronym style",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d4dbe3_2de35a1b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-01-08T22:20:41Z",
+      "side": 1,
+      "message": "Capitalize",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c970fa_eb6c9707",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-01-08T22:20:41Z",
+      "side": 1,
+      "message": "this is wrong?",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02164fa7_d91b29e8",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/omaha/update-with-omaha.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-01-08T22:20:41Z",
+      "side": 1,
+      "message": "I don\u0027t think omaha is the best package name here.  Omaha is the service that serves Chrome OS updates, and the command here is mostly unrelated to the Omaha service.",
+      "revId": "ccdea0a934d3de081a009d41c91f79617357ea8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
