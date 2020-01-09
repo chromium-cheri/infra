@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d13f123_d1200567",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-09T01:16:18Z",
+      "side": 1,
+      "message": "Is it possible to compare against the calculated href? This would be a step closer to what matters to the end user and would provide coverage for more of the computation that gets us there.",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
