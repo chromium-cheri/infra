@@ -68,6 +68,30 @@
       "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b632566d_33545a0d",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-09T01:07:34Z",
+      "side": 1,
+      "message": "Aviv has pointed that we use the state.lastUpdateTime for this field. So if the snapshot was taken twice, per current design, they will have exactly same snapshot_time. Or maybe we should have two fields here?\n\n...\n// The last updated time for the scheduler state where the account was read.\nupdate_time \u003d 4; // this will be the join key.\n// The generated time for this snapshot.\nsnapshot_time \u003d 5;\n...",
+      "parentUuid": "c7d39b65_75f1849f",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 26
+      },
+      "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
