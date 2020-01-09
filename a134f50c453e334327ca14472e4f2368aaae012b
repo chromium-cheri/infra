@@ -72,6 +72,53 @@
     },
     {
       "key": {
+        "uuid": "597f7349_db90a1c0",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-09T00:05:35Z",
+      "side": 1,
+      "message": "Oh yeah, sorry I wasn\u0027t reading carefully when adding this comment. It indeed doesn\u0027t make sense here. You got the right idea about where it does indeed apply :)\n\nFor this field, however, could we name it display_name perhaps? (If I understand its intent correctly)",
+      "parentUuid": "77f41dca_9bfda88b",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a6ce6c_8addbb8a",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-09T00:05:35Z",
+      "side": 1,
+      "message": "required?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2e27005_e777c2fc",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
@@ -88,6 +135,29 @@
         "startChar": 9,
         "endLine": 24,
         "endChar": 16
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c176d17_843cfd13",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-09T00:05:35Z",
+      "side": 1,
+      "message": "please add a comment describing this field",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 30
       },
       "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
