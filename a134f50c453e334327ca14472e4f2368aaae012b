@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa239ff0_775108df",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-09T01:34:27Z",
+      "side": 1,
+      "message": "Done.\n+1 to linter. We can have follow-up discussion about this.",
+      "parentUuid": "cdc904f8_136c0035",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2a172ba_df6d8639",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
@@ -113,6 +137,48 @@
     },
     {
       "key": {
+        "uuid": "1ceaf57d_1600ceec",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-09T01:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c8c840_6b798e90",
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf676ec1_d218b645",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-09T01:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597f7349_db90a1c0",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61a6ce6c_8addbb8a",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
@@ -133,6 +199,30 @@
       "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb3b4284_5b37fa55",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-09T01:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61a6ce6c_8addbb8a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -183,6 +273,30 @@
     },
     {
       "key": {
+        "uuid": "9ad5fdbc_5f58ba9d",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-09T01:34:27Z",
+      "side": 1,
+      "message": "Both summary and description are considered required by backend methods. To prevent this change from growing I will mark both as required for now. We can work out changes to the Holtist feature in general later.",
+      "parentUuid": "6f465db8_c76104ed",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c176d17_843cfd13",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
@@ -206,6 +320,30 @@
     },
     {
       "key": {
+        "uuid": "d228f1cf_8d0a06fa",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-09T01:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c176d17_843cfd13",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a9849de_413a3eaa",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
@@ -217,6 +355,30 @@
       "writtenOn": "2020-01-08T23:59:00Z",
       "side": 1,
       "message": "Maybe enum? I could go either way\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/api.md?cl\u003dhead##5-never-use-booleans-for-something-that-has-two-states-now-but-might-have-more-later\n\nEspecially because we probably want private to be the default, but the default value for a boolean must be false (https://aip.dev/126#alternatives)",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a29b39_824fb02a",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-09T01:34:27Z",
+      "side": 1,
+      "message": "Yes, I think this should be an enum mostly because of the \"might have more later\". We\u0027d be free to have more levels of privacy somehow in the future.\n\nI also have spent too much time trying to decide if we should change a bool to an enum and I don\u0027t want to keep dealing with this decision every time we hit a boolean field.\n\nSo I think, moving forward, we should just agree to err on the side of using enums. How does that sound? there\u0027s initial cost of actually creating the enum but not much additional cost maintenance or otherwise, I believe.\n\nWhat\u0027s your opinion?",
+      "parentUuid": "7a9849de_413a3eaa",
       "range": {
         "startLine": 27,
         "startChar": 0,
