@@ -96,6 +96,23 @@
     },
     {
       "key": {
+        "uuid": "99c8c840_6b798e90",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-09T00:08:48Z",
+      "side": 1,
+      "message": "Should hotlist_name have the same field name as the user\u0027s display_name?",
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61a6ce6c_8addbb8a",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
@@ -130,6 +147,30 @@
       "writtenOn": "2020-01-08T23:59:00Z",
       "side": 1,
       "message": "might be a good time to comment on the difference between summary and description",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f465db8_c76104ed",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-09T00:08:48Z",
+      "side": 1,
+      "message": "The summary is a short description that appears in a user\u0027s hotlist list. The description is a long-form description.\n\nFrom a user-perspective, I think most people leave the description field blank, or if they do fill it out, it\u0027s just a more wordy version of the summary. Maybe we don\u0027t need it at all.",
+      "parentUuid": "d2e27005_e777c2fc",
       "range": {
         "startLine": 24,
         "startChar": 9,
