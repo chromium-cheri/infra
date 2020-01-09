@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44951d4e_4b1c4d61",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-09T00:24:35Z",
+      "side": 1,
+      "message": "Just realized since the snapshots_test is there, we could not remove this proto now. Or the CL could not pass the unit test.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 24
+      },
+      "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
