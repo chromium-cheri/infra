@@ -54,84 +54,93 @@ func TestToMetricsSchedulerState(t *testing.T) {
 
 		Convey("test the state is transformed to metrics.SchedulerState.", func() {
 			pool := "foo_pool"
-			accounts := []*metrics.SchedulerState_Account{
+			accounts := []*metrics.Account{
 				{
-					Id:      "aid1",
-					Balance: []float32{5, 4, 3, 2, 1},
+					Id:           "aid1",
+					Balance:      []float32{5, 4, 3, 2, 1},
+					PoolId:       pool,
+					SnapshotTime: tutils.TimestampProto(tm),
 				},
 				{
-					Id:      "aid2",
-					Balance: []float32{1, 2, 3, 4, 5},
+					Id:           "aid2",
+					Balance:      []float32{1, 2, 3, 4, 5},
+					PoolId:       pool,
+					SnapshotTime: tutils.TimestampProto(tm),
 				},
 			}
 
-			queuedTasks := []*metrics.SchedulerState_Task{
+			tasks := []*metrics.Task{
+				{
+					Id:                  "req1",
+					AccountId:           "a1",
+					WorkerId:            "worker 1",
+					BaseLabels:          []string{"base 1", "base 2"},
+					ProvisionableLabels: []string{"provision 1", "provision 2"},
+					PoolId:              pool,
+					SnapshotTime:        tutils.TimestampProto(tm),
+				},
+				{
+					Id:                  "req2",
+					AccountId:           "a1",
+					WorkerId:            "worker 2",
+					BaseLabels:          []string{"base 3", "base 4"},
+					ProvisionableLabels: []string{"provision 3", "provision 4"},
+					PoolId:              pool,
+					SnapshotTime:        tutils.TimestampProto(tm),
+				},
 				{
 					Id:                  "req3",
 					AccountId:           "a1",
 					BaseLabels:          []string{"base 5", "base 6"},
 					ProvisionableLabels: []string{"provision 5", "provision 6"},
+					PoolId:              pool,
+					SnapshotTime:        tutils.TimestampProto(tm),
 				},
 				{
 					Id:                  "req4",
 					AccountId:           "a1",
 					BaseLabels:          []string{"base 7", "base 8"},
 					ProvisionableLabels: []string{"provision 7", "provision 8"},
+					PoolId:              pool,
+					SnapshotTime:        tutils.TimestampProto(tm),
 				},
 			}
 
-			runningTasks := []*metrics.SchedulerState_Task{
+			workers := []*metrics.Worker{
 				{
-					Id:                  "req1",
-					AccountId:           "a1",
-					BaseLabels:          []string{"base 1", "base 2"},
-					ProvisionableLabels: []string{"provision 1", "provision 2"},
+					Id:           "worker 1",
+					TaskId:       "req1",
+					Labels:       []string{"base 1", "base 2"},
+					PoolId:       pool,
+					SnapshotTime: tutils.TimestampProto(tm),
 				},
 				{
-					Id:                  "req2",
-					AccountId:           "a1",
-					BaseLabels:          []string{"base 3", "base 4"},
-					ProvisionableLabels: []string{"provision 3", "provision 4"},
-				},
-			}
-
-			idleWorkers := []*metrics.SchedulerState_Worker{
-				{
-					Id:     "worker 3",
-					TaskId: "",
-					Labels: []string{"base bar", "base foo"},
+					Id:           "worker 2",
+					TaskId:       "req2",
+					Labels:       []string{"base 3", "base 4"},
+					PoolId:       pool,
+					SnapshotTime: tutils.TimestampProto(tm),
 				},
 				{
-					Id:     "worker 4",
-					TaskId: "",
-					Labels: []string{"base bar", "base foo"},
-				},
-			}
-
-			runningWorkers := []*metrics.SchedulerState_Worker{
-				{
-					Id:     "worker 1",
-					TaskId: "req1",
-					Labels: []string{"base 1", "base 2"},
+					Id:           "worker 3",
+					Labels:       []string{"base bar", "base foo"},
+					PoolId:       pool,
+					SnapshotTime: tutils.TimestampProto(tm),
 				},
 				{
-					Id:     "worker 2",
-					TaskId: "req2",
-					Labels: []string{"base 3", "base 4"},
+					Id:           "worker 4",
+					Labels:       []string{"base bar", "base foo"},
+					PoolId:       pool,
+					SnapshotTime: tutils.TimestampProto(tm),
 				},
 			}
 
-			want := &metrics.SchedulerState{
-				QueuedTasks:    queuedTasks,
-				RunningTasks:   runningTasks,
-				IdleWorkers:    idleWorkers,
-				RunningWorkers: runningWorkers,
-				Accounts:       accounts,
-				PoolId:         pool,
-				Time:           tutils.TimestampProto(tm),
+			want := &Snapshot{
+				accounts,
+				tasks,
+				workers,
 			}
-			got := s.state.toMetricsSchedulerState(pool)
-			diff := cmp.Diff(got, want)
+			diff := cmp.Diff(s.state.toSnapshot(pool), want)
 			So(diff, ShouldBeBlank)
 		})
 	})
