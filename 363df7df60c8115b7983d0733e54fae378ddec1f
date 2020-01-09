@@ -116,6 +116,30 @@
       "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd54e16_f4efa6db",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-09T22:55:08Z",
+      "side": 1,
+      "message": "Keep one, and make it unique.\n\nIt\u0027s OK to keep update_time as the unique key, but then the snapshot generation should be smart and should not generate a snapshot if there isn\u0027t anything new to report. I like this path, but this means more complexity in the snapshot generation step.",
+      "parentUuid": "b632566d_33545a0d",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 26
+      },
+      "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
