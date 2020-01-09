@@ -18,84 +18,112 @@ import (
 	"infra/qscheduler/qslib/protos/metrics"
 	"infra/qscheduler/qslib/tutils"
 	"sort"
+
+	"github.com/golang/protobuf/ptypes/timestamp"
 )
 
+// Snapshot ...
+type Snapshot struct {
+	Accounts []*metrics.Account
+	Tasks    []*metrics.Task
+	Workers  []*metrics.Worker
+}
+
 // Transfer the state struct to metrics.SchedulerState proto.
-func (s *state) toMetricsSchedulerState(poolID string) *metrics.SchedulerState {
-	accounts := make([]*metrics.SchedulerState_Account, 0, len(s.balances))
+func (s *state) toSnapshot(poolID string) *Snapshot {
+	accounts := make([]*metrics.Account, 0, len(s.balances)+len(s.workers))
 	for aid, bal := range s.balances {
-		accounts = append(accounts, toMetricsAccount(aid, bal))
+		accounts = append(accounts, toMetricsAccount(
+			aid,
+			bal,
+			poolID,
+			tutils.TimestampProto(s.lastUpdateTime)))
 	}
 
-	queuedTasks := make([]*metrics.SchedulerState_Task, 0, len(s.queuedRequests))
+	tasks := make([]*metrics.Task, 0, len(s.queuedRequests))
 	for _, rq := range s.queuedRequests {
-		queuedTasks = append(queuedTasks, toMetricsTask(rq))
+		tasks = append(tasks, toMetricsTask(
+			rq,
+			"",
+			poolID,
+			tutils.TimestampProto(s.lastUpdateTime)))
 	}
 
-	runningTasks := make([]*metrics.SchedulerState_Task, 0, len(s.workers))
-	runningWorkers := make([]*metrics.SchedulerState_Worker, 0, len(s.workers))
-	idleWorkers := make([]*metrics.SchedulerState_Worker, 0, len(s.workers))
-	for _, worker := range s.workers {
-		if worker.IsIdle() {
-			idleWorkers = append(idleWorkers, toMetricsWorker(worker))
-			continue
+	workers := make([]*metrics.Worker, 0, len(s.workers))
+	for _, sw := range s.workers {
+
+		workers = append(workers, toMetricsWorker(
+			sw,
+			poolID,
+			tutils.TimestampProto(s.lastUpdateTime),
+		))
+		if !sw.IsIdle() {
+			tasks = append(tasks, toMetricsTask(
+				sw.runningTask.request,
+				string(sw.ID),
+				poolID,
+				tutils.TimestampProto(s.lastUpdateTime)))
 		}
-		runningWorkers = append(runningWorkers, toMetricsWorker(worker))
-		runningTasks = append(runningTasks, toMetricsTask(worker.runningTask.request))
 	}
 
-	return &metrics.SchedulerState{
-		QueuedTasks:    sortTaskByID(queuedTasks),
-		RunningTasks:   sortTaskByID(runningTasks),
-		IdleWorkers:    sortWorkerByID(idleWorkers),
-		RunningWorkers: sortWorkerByID(runningWorkers),
-		Accounts:       sortAccountByID(accounts),
-		PoolId:         poolID,
-		Time:           tutils.TimestampProto(s.lastUpdateTime),
+	return &Snapshot{
+		sortAccountByID(accounts),
+		sortTaskByID(tasks),
+		sortWorkerByID(workers),
 	}
 }
 
-func toMetricsAccount(id AccountID, balance Balance) *metrics.SchedulerState_Account {
+func toMetricsAccount(id AccountID, balance Balance, PoolID string, t *timestamp.Timestamp) *metrics.Account {
 	bCopy := balance
-	return &metrics.SchedulerState_Account{Id: string(id), Balance: bCopy[:]}
+	return &metrics.Account{
+		Id:           string(id),
+		PoolId:       PoolID,
+		Balance:      bCopy[:],
+		SnapshotTime: t,
+	}
 }
 
-func toMetricsTask(rq *TaskRequest) *metrics.SchedulerState_Task {
-	return &metrics.SchedulerState_Task{
+func toMetricsTask(rq *TaskRequest, w string, PoolID string, t *timestamp.Timestamp) *metrics.Task {
+	return &metrics.Task{
 		Id:                  string(rq.ID),
+		PoolId:              PoolID,
 		AccountId:           string(rq.AccountID),
+		WorkerId:            w,
 		BaseLabels:          sortLabels(rq.BaseLabels),
 		ProvisionableLabels: sortLabels(rq.ProvisionableLabels),
+		SnapshotTime:        t,
 	}
 }
 
-func toMetricsWorker(w *Worker) *metrics.SchedulerState_Worker {
+func toMetricsWorker(w *Worker, PoolID string, t *timestamp.Timestamp) *metrics.Worker {
 	var taskID string
 	if !w.IsIdle() {
 		taskID = string(w.runningTask.request.ID)
 	}
-	return &metrics.SchedulerState_Worker{
-		Id:     string(w.ID),
-		Labels: sortLabels(w.Labels.ToSlice()),
-		TaskId: taskID,
+	return &metrics.Worker{
+		Id:           string(w.ID),
+		PoolId:       PoolID,
+		TaskId:       taskID,
+		Labels:       sortLabels(w.Labels.ToSlice()),
+		SnapshotTime: t,
 	}
 }
 
-func sortAccountByID(accounts []*metrics.SchedulerState_Account) []*metrics.SchedulerState_Account {
+func sortAccountByID(accounts []*metrics.Account) []*metrics.Account {
 	sort.Slice(accounts, func(i, j int) bool {
 		return accounts[i].GetId() < accounts[j].GetId()
 	})
 	return accounts
 }
 
-func sortTaskByID(tasks []*metrics.SchedulerState_Task) []*metrics.SchedulerState_Task {
+func sortTaskByID(tasks []*metrics.Task) []*metrics.Task {
 	sort.Slice(tasks, func(i, j int) bool {
 		return tasks[i].GetId() < tasks[j].GetId()
 	})
 	return tasks
 }
 
-func sortWorkerByID(workers []*metrics.SchedulerState_Worker) []*metrics.SchedulerState_Worker {
+func sortWorkerByID(workers []*metrics.Worker) []*metrics.Worker {
 	sort.Slice(workers, func(i, j int) bool {
 		return workers[i].GetId() < workers[j].GetId()
 	})

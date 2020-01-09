@@ -224,39 +224,6 @@ message EventList {
   repeated TaskEvent events = 1;
 }
 
-// TODO: Remove SchedulerState once the Task/Worker/Account type is implemented.
-// SchedulerState represents the scheuler state.
-message SchedulerState {
-  message Task {
-          string id = 1;
-          string account_id = 2;
-          string worker_id = 3;
-          repeated string base_labels = 4;
-          repeated string provisionable_labels = 5;
-  }
-  repeated Task queued_tasks = 1;
-  repeated Task running_tasks = 2;
-
-  message Worker {
-          string id = 1;
-          string task_id = 2;
-          repeated string labels = 3;
-  }
-  repeated Worker idle_workers = 3;
-  repeated Worker running_workers = 4;
-
-  message Account {
-          string id = 1;
-          repeated float balance = 2;
-  }
-  repeated Account accounts = 5;
-
-  string pool_id = 6;
-
-  // Time is the time at which the snapshot was created.
-  google.protobuf.Timestamp time = 7;
-}
-
 // Task represents a single task in the snapshot of a scheduler state.
 message Task {
   // Id is the ID of this task.
