@@ -3,14 +3,19 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
+import * as project from 'reducers/project.js';
 import * as example from 'shared/test/constants-hotlist.js';
 import {MrHotlistIssuesPage} from './mr-hotlist-issues-page.js';
 
+/** @type {MrHotlistIssuesPage} */
 let element;
 
 describe('mr-hotlist-issues-page', () => {
   beforeEach(() => {
+    // @ts-ignore
     element = document.createElement('mr-hotlist-issues-page');
+    element._extractFieldValuesFromIssue =
+      project.extractFieldValuesFromIssue({});
     document.body.appendChild(element);
   });
 
@@ -41,5 +46,27 @@ describe('mr-hotlist-issues-page', () => {
 
     const issueList = element.shadowRoot.querySelector('mr-issue-list');
     assert.include(issueList.shadowRoot.innerHTML, 'other-project-name');
+  });
+
+  it('computes strings for HotlistIssue fields', async () => {
+    element.hotlist = {
+      ...example.HOTLIST,
+      defaultColSpec: 'Summary Rank Added Adder Note',
+    };
+    element.hotlistItems = [{
+      issue: {projectName: 'project-name', localId: 1234, summary: 'Summary'},
+      rank: 53,
+      adderRef: {displayName: 'example@example.com'},
+      addedTimestamp: Date.now() / 1000 - 24 * 60 * 60, // a day ago
+      note: 'Note',
+    }];
+    await element.updateComplete;
+
+    const issueList = element.shadowRoot.querySelector('mr-issue-list');
+    assert.include(issueList.shadowRoot.innerHTML, 'Summary');
+    assert.include(issueList.shadowRoot.innerHTML, '53');
+    assert.include(issueList.shadowRoot.innerHTML, 'a day ago');
+    assert.include(issueList.shadowRoot.innerHTML, 'example@example.com');
+    assert.include(issueList.shadowRoot.innerHTML, 'Note');
   });
 });
