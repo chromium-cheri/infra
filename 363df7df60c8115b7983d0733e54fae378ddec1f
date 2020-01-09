@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "fa5278ce_f46b2974",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-09T02:26:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e370d4a_51acd3b6",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 269,
+        "endChar": 24
+      },
+      "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7d39b65_75f1849f",
         "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
         "patchSetId": 7
