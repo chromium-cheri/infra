@@ -46,6 +46,30 @@
       "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b1e9ee_3046520f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-09T20:22:24Z",
+      "side": 1,
+      "message": "Thank you for the context, Tiffany!\n\nAs you suggest, covering public interfaces with tests makes a lot of sense. It ensures that we don\u0027t accidentally make backward incompatible changes that affect consumers of the interface. This is especially important for third-party uses.\n\nBeyond public interfaces, it is often beneficial to focus tests on the \"what\" rather than the \"how\". Too much focus on the \"how\" can result in brittle tests which need to be updated when there has been no intended user visible change.\n\nIn this case, I have two concerns:\n\n1) if we change the interface of mr-issue-link (ie. name, parameters, ...), while producing the same user-visible href, we will also need to modify the test. This increases the risk of making a logical flaw in both places, as there was never proper coverage of the behavior before making the change.\n\n2) if we change the internal logic of mr-issue-link for converting \u0027issue\u0027 fields into the user-visible href, resulting in the wrong href presented to the end user, this test as written would provide a false positive.\n\nOf course, there is a gradient of unit test \u003d\u003e integration test. Sometimes fine-grained \"how\" focused unit tests, while they can lose on signal quality, improve test/dev cycle due to their specificity and simplicity. In this case, I think we\u0027re putting a bit too much emphasis on the internal mechanism and missing the important user-visible issue.\n\nI\u0027d feel more confident in a test that follows a similar pattern to the \u0027comment header renders self link to comment\u0027 test above.",
+      "parentUuid": "5bfa1aac_b3e76206",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
