@@ -22,6 +22,30 @@
       "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfa1aac_b3e76206",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-09T01:25:11Z",
+      "side": 1,
+      "message": "It\u0027s possible but requires digging into the shadowRoot for \u003cmr-issue-link\u003e. For most of our DOM testing, I\u0027ve been trying to follow a principle where we treat individual components like black boxes and parent components test properties, events, calls to public methods, and similar. \u003cmr-issue-link\u003e in turn has its own tests for its rendering: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/elements/framework/links/mr-issue-link/mr-issue-link.test.js;l\u003d75?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F",
+      "parentUuid": "1d13f123_d1200567",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
