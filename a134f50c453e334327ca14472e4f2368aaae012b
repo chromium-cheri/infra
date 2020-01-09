@@ -391,6 +391,30 @@
     },
     {
       "key": {
+        "uuid": "f6262f75_a73cada8",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-09T02:04:36Z",
+      "side": 1,
+      "message": "I think this is a good proposal",
+      "parentUuid": "00a29b39_824fb02a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2216fac4_04d6a3c5",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
