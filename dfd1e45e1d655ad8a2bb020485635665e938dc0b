@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79032370_54edf740",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-09T19:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e415af2d_9b3511e9",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a1be08b_7b35ab18",
         "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4bbab7f_d0735b99",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-09T19:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a1be08b_7b35ab18",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "020d9538_66107089",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-09T19:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8688d2f_1d96bb9a",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "439396df_876c4cfa",
         "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "52e723a2_ef8aa7c1",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-09T19:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439396df_876c4cfa",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20baa68c_84fc366d",
         "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig_test.go",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff86fbf0_dd33f198",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-09T19:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20baa68c_84fc366d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
