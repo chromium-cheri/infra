@@ -22,6 +22,52 @@
       "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e370d4a_51acd3b6",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-09T00:35:25Z",
+      "side": 1,
+      "message": "Create wrapper messages to make it obvious via types in generated code what these foreign keys are.\n\nSo \n\n  message Task {\n    message ID {\n      string name \u003d 1;\n    }\n    ID id \u003d 1;\n    ...\n  }\n\n  \n  message Worker {\n    ...\n    Task.ID task_id \u003d 3;\n    ...\n  }\n\nCurrently, this foreign key relationship is encoded via names only.\nSame goes for Account.ID and Worker.ID\n\nI\u0027d go so far as to create a \n\n  message Pool {\n    string id \u003d 1;\n  }\n\ninstead of using raw string for pool_id in the various messages. Currently, it is non-obvious that the various pool_id fields refer to the same thing across your messages. Encode it in type, rather than field names.",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 269,
+        "endChar": 24
+      },
+      "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d39b65_75f1849f",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-09T00:35:25Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right. Isn\u0027t this the time that the snapshot was taken. If the snapshot is taken twice without any intervening state update, we want the rows to have different snapshot times still.",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 26
+      },
+      "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
