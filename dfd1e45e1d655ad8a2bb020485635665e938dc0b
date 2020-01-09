@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e415af2d_9b3511e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-09T06:58:05Z",
+      "side": 1,
+      "message": "means running \"stable_version2 validate-config\"? please put specific test cmd here",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1be08b_7b35ab18",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-09T06:58:05Z",
+      "side": 1,
+      "message": "Based on how you use the Result, these levels should be different error, e.g.\n\nFileNotStableVersionProtoError \u003d errors.New(\"File does not conform to stable_version proto\")\n\nInspectFile just return error or return a Result like\n\ntype Result struct {\n   err error\n}\n\nif err \u003d\u003d nil, the Result is good.\n\nThe mapping here is pretty weird, e.g. isJson \u003d\u003e FileNotStableVersionProto. It\u0027s indirect, user cannot get a clear view of which failure maps to what error message.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8688d2f_1d96bb9a",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-09T06:58:05Z",
+      "side": 1,
+      "message": "it\u0027s where it seems weird: if the check fails at step X, return the check results of step X-1. The straightforward way should be if it fails step X, return error(\"fails at step X\").",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "439396df_876c4cfa",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-09T06:58:05Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 1
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20baa68c_84fc366d",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-09T06:58:05Z",
+      "side": 1,
+      "message": "it\u0027s testing a function that no one uses.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "dfd1e45e1d655ad8a2bb020485635665e938dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
