@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b2d0e75_ed566783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-10T10:57:56Z",
+      "side": 1,
+      "message": "I don\u0027t want to change the behavior of `update-dut` right now as it triggers redeployment on crosskylabadmin which is not ready to use inventory v2 yet.",
+      "parentUuid": "b8df4192_000bdb2b",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "a13cb8700078f8153d03505257936dbcfeb0cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef81b5ef_050fa5e2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "555683ad_590b55cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-10T10:57:56Z",
+      "side": 1,
+      "message": "Added more details about the testing.",
+      "parentUuid": "ef81b5ef_050fa5e2",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "a13cb8700078f8153d03505257936dbcfeb0cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9b0941e_f84dffd4",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter.go",
         "patchSetId": 4
@@ -59,6 +107,24 @@
       "writtenOn": "2020-01-10T08:56:13Z",
       "side": 1,
       "message": "it shouldn\u0027t exist in api/ . could it be in lib/ ? which probably means ExtendedDeviceData should also be in lib.",
+      "revId": "a13cb8700078f8153d03505257936dbcfeb0cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfe37b94_df5e2a1d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-10T10:57:56Z",
+      "side": 1,
+      "message": "I was still prefer to keep it here as the goal of it is allow other clients using the inventory v2 api. It has stronger connection with the inventory v2 frontend. \n\nIt might take a few more seconds for reader to guess what this file does if we put it in libs/.",
+      "parentUuid": "b9b0941e_f84dffd4",
       "revId": "a13cb8700078f8153d03505257936dbcfeb0cbb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
