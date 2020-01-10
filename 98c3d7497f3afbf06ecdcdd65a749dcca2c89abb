@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "162b9880_8c1d0bdf",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-10T22:09:30Z",
+      "side": 1,
+      "message": "This list is getting out of hand.\n\nMight be better to add a single type:\n\n  package runner\n\n  type RemoteClients struct {\n    Swarming *swarming.Client\n    IsolateGetterFactory isolate.GetterFactory\n    BuildBucket bb.Client\n  }\n\n  func (r *Runner) LaunchAndWait(ctx context.Context, clients RemoteClients, timeout time.Duration) error {}\n\nA more golang idiomatic way would be to add a RemoteClientsGetter interface that has factory methods to return the required clients. That setup is more flexible because:\n  - unit-tests can use fake RemoteClientsGetter where only the required methods actually return non-nil clients.\n  - prod uses of RemoteClientsGetter may be optimized to delay Client creation till it\u0027s needed.\n\nIn my opinion, the increased indirection is not worth those benefits here. All users of RemoteClientGetter will always need all the clients, and the unit-tests are also thus likely to need to provide all clients.\nI\u0027d go with the (simpler) struct described above.",
+      "range": {
+        "startLine": 223,
+        "startChar": 117,
+        "endLine": 223,
+        "endChar": 181
+      },
+      "revId": "98c3d7497f3afbf06ecdcdd65a749dcca2c89abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3141b83f_ea399dd7",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-10T22:09:30Z",
+      "side": 1,
+      "message": "Can you reuse https://cs.chromium.org/chromium/infra/go/src/infra/cmd/skylab/internal/bb/bb.go\n\nWhy not?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 10
+      },
+      "revId": "98c3d7497f3afbf06ecdcdd65a749dcca2c89abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3632328_0ac597d7",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/task_set.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-10T22:09:30Z",
+      "side": 1,
+      "message": "The change from swarming -\u003e bb is going to be pretty invasive throughout execution/skylab package.\n\nThink about any preparatory refactoring you could do that will make the change cleaner.\nIf you find that a certain change makes a package dirty, it\u0027s worth creating interfaces within the package _before_ the change that make the change be not dirty.\n\nAfterwards, if we find that the interfaces that we introduced are an overkill (once the change is complete, swarming is gone... so the world is a simpler place again), we can inline those interfaces again...",
+      "range": {
+        "startLine": 66,
+        "startChar": 73,
+        "endLine": 66,
+        "endChar": 92
+      },
+      "revId": "98c3d7497f3afbf06ecdcdd65a749dcca2c89abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
