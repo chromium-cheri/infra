@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d937c25a_d60d908f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-restriction-indicator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-10T00:03:57Z",
+      "side": 1,
+      "message": "I just tested this on dev because I wanted to be sure - It looks like I can still comment on a Restrict-View-Google issue I filed as an external user (tested with my personal Gmail account): https://28237-f6e60c8-tainted-kweng-monorail-6441-dot-monorail-dev.appspot.com/p/monorail/issues/detail?id\u003d1522",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 33
+      },
+      "revId": "0a969a632e6bf9260653f8e38883a4a1377e99d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
