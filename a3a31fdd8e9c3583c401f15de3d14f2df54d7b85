@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4a4f3fa_d206f13e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-10T23:19:38Z",
+      "side": 1,
+      "message": "Holding off on that until it is actually used.",
+      "parentUuid": "f7b8f6bf_1d387bf6",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "a3a31fdd8e9c3583c401f15de3d14f2df54d7b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "337bfe83_80ee18d8",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 4
