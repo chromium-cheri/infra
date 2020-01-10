@@ -41,6 +41,8 @@ func getApplication() *cli.Application {
 			cmd.SchedulerTrafficSplit,
 			cmd.SkylabExecute,
 			cmd.ComputeBackfill,
+
+			cmd.TestBBLib,
 		},
 		EnvVars: map[string]subcommands.EnvVarDefinition{
 			"SWARMING_TASK_ID": {
