@@ -45,6 +45,23 @@
       "revId": "a13cb8700078f8153d03505257936dbcfeb0cbb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b0941e_f84dffd4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-10T08:56:13Z",
+      "side": 1,
+      "message": "it shouldn\u0027t exist in api/ . could it be in lib/ ? which probably means ExtendedDeviceData should also be in lib.",
+      "revId": "a13cb8700078f8153d03505257936dbcfeb0cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
