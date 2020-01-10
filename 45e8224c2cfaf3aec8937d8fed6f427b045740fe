@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "47811bc1_9c615698",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-10T01:26:58Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "76cb59f6_9555a069",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9595f0bd_def5eb81",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
         "patchSetId": 2
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "Done. Though I\u0027m actually wondering if the API should always provide the items in rank-sorted order.",
       "parentUuid": "7309024a_fd1d4d12",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f14044_12f809b2",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-10T01:26:58Z",
+      "side": 1,
+      "message": "That seems reasonable. Especially if ranks end up interacting with column sorting, which is currently entirely handled by the backend.",
+      "parentUuid": "dd875f3e_62b9419b",
       "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
