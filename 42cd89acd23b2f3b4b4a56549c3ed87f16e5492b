@@ -70,6 +70,30 @@
       "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e1fc411_8df9d60d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-10T00:20:22Z",
+      "side": 1,
+      "message": "Thanks for your thoughts!\n\nI added a public href getter to \u003cmr-issue-link\u003e that specifies the URL that the \u003ca\u003e tag \u003cmr-issue-link\u003e links to. \n\nTechnically this is a method that\u0027s used to specify what will render rather than describing what did render, but it limits possible breakages to the case when \u003cmr-issue-link\u003e improperly passes its intended link to its rendering, which seems reasonable to me to keep as concern within \u003cmr-issue-link\u003e\u0027s tests. \n\nThis approach is still \"unit test-y\" in that it never crosses the public boundary for \u003cmr-issue-link\u003e, but I think it would still catch most cases when the API for \u003cmr-issue-link\u003e changed. ie: if issue got renamed to issueRef, the href would compute wrong. \n\nWe could do something more integration test style here, but I\u0027m a bit hesitant for this case since \u003cmr-issue-link\u003e is used in a lot of places - if we can come up with a lightweight pattern for testing that \u003cmr-issue-link\u003e rendered properly, then we can conveniently spread that pattern to test all places where \u003cmr-issue-link\u003e is rendered. \n\nLMK what you think.",
+      "parentUuid": "e9b1e9ee_3046520f",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
