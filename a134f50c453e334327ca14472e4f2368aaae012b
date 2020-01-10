@@ -557,6 +557,30 @@
     },
     {
       "key": {
+        "uuid": "eeb67086_a211d4b2",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-10T02:29:20Z",
+      "side": 1,
+      "message": "If we use \"issues/global_id\", the user gets no feedback that an issue has been moved when trying to fetch or update it. \nFor getting issues, I think at most this would be odd. Since the returned issue is that of another project and the user is not immediately aware of what happened unless they look through the comments.\nFor updating issues, I think this would either result in an incorrect update or an error about how the requested changes are not valid changes for the issue (e.g. the user is trying to add field values for fields that belong in old_project, but don\u0027t exist in new_project).\n\n\nIf we use \u0027project/\u003cproject_name\u003e/issues/\u003clocal_id\u003e\u0027 the first thing the back-end layer does is fetch the global_id of the issue from the project_name and the local_id. If the issue has been moved, then this layer should return a very clear error about how the issue has been moved and provide the new project and local id. go/prpc-1.2 would be perfect for this since we can have structured data in the error that points to the new issue resource name. I don\u0027t think having this error would be unreasonable and I think it\u0027s really useful feedback.",
+      "parentUuid": "78c88677_58ca0afe",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b65183e5_05f4e962",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
@@ -874,6 +898,30 @@
       "side": 1,
       "message": "Yeah, I thought \"see Hotlist.name\" would be enough since we have to define the format there anyways. But no harm in repeating it here so people don\u0027t have to go to a different file.",
       "parentUuid": "76a5e2ff_60e31df9",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd004ccd_5d357517",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-10T02:29:20Z",
+      "side": 1,
+      "message": "Actually, I think only having a resource\u0027s Format (and info in general) stated in one place only is better. There\u0027s only one place for users to look and there\u0027s only one place that we need to update if things ever change. So I think everything should just be commented in the Resource object.",
+      "parentUuid": "cfaeebdc_2f842f6d",
       "range": {
         "startLine": 20,
         "startChar": 0,
