@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6120d840_915090d5",
+        "filename": "go/src/infra/cmd/stable_version2/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-01-10T19:13:26Z",
+      "side": 1,
+      "message": "comment: this doesn\u0027t depend on the environment.",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "b54148ece7e521d94733c1b1cee5914e50995ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
