@@ -94,6 +94,30 @@
       "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad93767f_1423f329",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-10T19:26:56Z",
+      "side": 1,
+      "message": "FYI, I also filed an issue to followup on our lunch conversation: https://crbug.com/monorail/7010\n\nI think \u003cmr-issue-link\u003e might not necessarily be the place for more integration-y tests, but it\u0027s definitely something we should do more in general. \n\nIf we did dig into the shadowRoot for \u003cmr-issue-link\u003e in this test, it\u0027d look something like assert.equal(links[0].shadowRoot.querySelector(\u0027a\u0027).href, \u0027/p/test/issues/detail?id\u003d2\u0027). So I am sort of thinking that having a getter on \u003cmr-issue-link\u003e for what the link is keeps the code looking cleaner. I feel like I could also imagine a world where we change the DOM of \u003cmr-issue-link\u003e while preserving its behavior in ways that make break tests that depend on child component\u0027s shadowDOM in this way. \n\nie: if we started having \u003cmr-issue-link\u003e render multiple \u003ca\u003e tags for different cases and conditionally setting the \"hidden\" attribute on that \u003ca\u003e tags we didn\u0027t expect to have render, then searching for an \u003ca\u003e tag in a parent component\u0027s test might not necessarily find the exact link element expected. With \u003cmr-issue-link\u003e specifically I think this is probably an unlikely problem, but using an example to illustrate why I\u0027ve leaned towards testing more explicitly public boundaries on components. \n\n(Thanks for all the discussion BTW! These are all really good things to think about as we solidify our testing best practices.)",
+      "parentUuid": "8e1fc411_8df9d60d",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "42cd89acd23b2f3b4b4a56549c3ed87f16e5492b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
