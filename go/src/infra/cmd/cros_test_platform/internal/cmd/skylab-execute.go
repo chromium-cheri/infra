@@ -82,10 +82,14 @@ func (c *skylabExecuteRun) innerRun(a subcommands.Application, args []string, en
 	ctx := cli.GetContext(a, c, env)
 	ctx = setupLogging(ctx)
 
-	requests, err := c.readRequests()
+	taggedRequests, err := c.readRequests()
 	if err != nil {
 		return err
 	}
+
+	ts, requests := c.unzipTaggedRequests(taggedRequests)
+	c.orderedTags = ts
+
 	if err := c.validateRequests(requests); err != nil {
 		return err
 	}
@@ -145,14 +149,12 @@ func containsSomeResponse(rs []*steps.ExecuteResponse) bool {
 	return false
 }
 
-func (c *skylabExecuteRun) readRequests() ([]*steps.ExecuteRequest, error) {
+func (c *skylabExecuteRun) readRequests() (map[string]*steps.ExecuteRequest, error) {
 	var rs steps.ExecuteRequests
 	if err := readRequest(c.inputPath, &rs); err != nil {
 		return nil, err
 	}
-	ts, reqs := c.unzipTaggedRequests(rs.TaggedRequests)
-	c.orderedTags = ts
-	return reqs, nil
+	return rs.TaggedRequests, nil
 }
 
 func (c *skylabExecuteRun) unzipTaggedRequests(trs map[string]*steps.ExecuteRequest) ([]string, []*steps.ExecuteRequest) {

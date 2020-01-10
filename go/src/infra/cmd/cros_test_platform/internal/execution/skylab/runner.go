@@ -18,7 +18,8 @@ import (
 
 // Runner is a new Skylab task set runner.
 type Runner struct {
-	taskSets []*TaskSet
+	taskSets       []*TaskSet
+	taggedTaskSets map[string]*TaskSet
 
 	running bool
 }
