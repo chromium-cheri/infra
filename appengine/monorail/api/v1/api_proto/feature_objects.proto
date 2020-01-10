@@ -1,0 +1,66 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+
+// This file defines protobufs for features and related business
+// objects, e.g., hotlists.
+
+syntax = "proto3";
+
+package monorail.v1;
+
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+import "google/protobuf/timestamp.proto";
+
+
+// Next available tag: 2
+enum HotlistPrivacy {
+  // Only members of the hotlist can view the hotlist.
+  PRIVATE = 0;
+  // Anyone on the web can view the hotlist.
+  PUBLIC = 1;
+}
+
+
+// Next available tag: 9
+message Hotlist {
+  // Resource name of the hotlist.
+  // Format: hotlists/{hotlist_id}
+  string name = 1;
+  string display_name = 2 [ (google.api.field_behavior) = REQUIRED ];
+  // Resource name of the hotlist owner, see User.name.
+  string owner_name = 3 [
+      (google.api.resource_reference) = {type: "api.crbug.com/User"},
+      (google.api.field_behavior) = REQUIRED ];
+  // Resource names of the hotlist editors, see User.name.
+  repeated string editor_names = 4 [ (google.api.resource_reference) = {type: "api.crbug.com/User"} ];
+  // Summary of the hotlist.
+  string summary = 5 [ (google.api.field_behavior) = REQUIRED ];
+  // More detailed description of the purpose of the hotlist.
+  string description = 6 [ (google.api.field_behavior) = REQUIRED ];
+  // Comma separated list of default columns to show when viewing the hotlist.
+  string default_col_spec = 7;
+  HotlistPrivacy hotlist_privacy = 8;
+}
+
+
+// A HotlistItem represents the membership of an Issue in a Hotlist.
+// Next available tag: 6
+message HotlistItem {
+  // Resource name of the HotlistItem.
+  // Format: hotlists/{hotlist_id}/items/{project_name}/{issue_id}
+  string name = 1;
+  // The rank of this HotlistItem within its parent hotlist used to indicate
+  // priority or importance. No two HotlistItems within one Hotlist will have
+  // the same rank.
+  // `rank` cannot be updated directly. Any changes to HotlistItem ordering
+  // can only be made in RerankHotlistItems().
+  uint32 rank = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Resource name of the adder of HotlistItem, see User.name.
+  string adder_name = 3 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  // The time this HotlistItem was added to the hotlist.
+  google.protobuf.Timestamp create_time = 4  [ (google.api.field_behavior) = OUTPUT_ONLY ];
+  string note = 5;
+}

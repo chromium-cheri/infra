@@ -23,7 +23,7 @@ const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 // Next available tag: 3
 type Issue struct {
 	// Resource name of the issue.
-	// Format: projects/{project_name}/issues/{local_id}
+	// Format: project/{project_name}/issues/{issue_id}
 	Name                 string   `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	Summary              string   `protobuf:"bytes,2,opt,name=summary,proto3" json:"summary,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
