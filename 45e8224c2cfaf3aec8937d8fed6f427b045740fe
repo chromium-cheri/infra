@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "76cb59f6_9555a069",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-10T00:12:27Z",
+      "side": 1,
+      "message": "I\u0027d advocate adding this as a selector only if we can reuse this functionality in multiple places. Otherwise, it\u0027s easy to clutter the selectors with a lot of one-off functions. The performance impact is very small, so we should decide based on readability/organization rather than performance.",
+      "parentUuid": "facd1cc7_5c3d8dd7",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9595f0bd_def5eb81",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
         "patchSetId": 2
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "5abb74f7_f4099849",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-10T00:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9595f0bd_def5eb81",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7309024a_fd1d4d12",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
         "patchSetId": 2
@@ -71,6 +113,24 @@
       "writtenOn": "2020-01-03T18:42:43Z",
       "side": 1,
       "message": "This sorting seems like new functionality - Should there be a test for this?",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd875f3e_62b9419b",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-10T00:12:27Z",
+      "side": 1,
+      "message": "Done. Though I\u0027m actually wondering if the API should always provide the items in rank-sorted order.",
+      "parentUuid": "7309024a_fd1d4d12",
       "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -109,6 +169,24 @@
       "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f3e58b2_f0826e0f",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-10T00:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91eaa1bd_4bd31bdf",
+      "revId": "45e8224c2cfaf3aec8937d8fed6f427b045740fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
