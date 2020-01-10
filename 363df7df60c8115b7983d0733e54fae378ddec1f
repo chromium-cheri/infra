@@ -140,6 +140,30 @@
       "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9640128_f03d9fb1",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-10T00:33:20Z",
+      "side": 1,
+      "message": "\u003e Keep one, and make it unique.\nThen state.lastUpdateTime aka update_time. As we talked in the chat room, we could not 100% prevent the duplicate rows in BQ. If we use update_time, no matter it was duplicated by BQ or taken/inserted twice by QS, if we found two records with same update_time, we can skip one of them.\nIf we use snapshot_time, we could ensure it is unique at QS side, but still it may get dup-ed by BQ. And then hard for us to say if two records are from same state.",
+      "parentUuid": "bbd54e16_f4efa6db",
+      "range": {
+        "startLine": 277,
+        "startChar": 9,
+        "endLine": 277,
+        "endChar": 26
+      },
+      "revId": "363df7df60c8115b7983d0733e54fae378ddec1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
