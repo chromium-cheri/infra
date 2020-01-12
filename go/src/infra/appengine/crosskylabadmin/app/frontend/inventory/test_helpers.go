@@ -32,7 +32,6 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
-	"infra/appengine/crosskylabadmin/app/clients/mock"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
@@ -50,7 +49,7 @@ type testFixture struct {
 
 	FakeGerrit   *fakes.GerritClient
 	FakeGitiles  *fakes.GitilesClient
-	MockSwarming *mock.MockSwarmingClient
+	MockSwarming *clients.MockSwarmingClient
 	MockTracker  *fleet.MockTrackerServer
 }
 
@@ -90,7 +89,7 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 
 	tf.FakeGerrit = &fakes.GerritClient{}
 	tf.FakeGitiles = fakes.NewGitilesClient()
-	tf.MockSwarming = mock.NewMockSwarmingClient(mc)
+	tf.MockSwarming = clients.NewMockSwarmingClient(mc)
 	tf.MockTracker = fleet.NewMockTrackerServer(mc)
 	tf.Inventory = &ServerImpl{
 		GerritFactory: func(context.Context, string) (gerrit.GerritClient, error) {

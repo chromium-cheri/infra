@@ -29,7 +29,6 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
-	"infra/appengine/crosskylabadmin/app/clients/mock"
 	"infra/appengine/crosskylabadmin/app/config"
 )
 
@@ -39,8 +38,8 @@ type testFixture struct {
 
 	Tracker fleet.TrackerServer
 
-	MockSwarming       *mock.MockSwarmingClient
-	MockBotTasksCursor *mock.MockBotTasksCursor
+	MockSwarming       *clients.MockSwarmingClient
+	MockBotTasksCursor *clients.MockBotTasksCursor
 }
 
 // CloneWithFreshMocks creates a new testFixtures with its own mock setup, but
@@ -65,13 +64,13 @@ func newTestFixtureWithContext(c context.Context, t *testing.T) (testFixture, fu
 
 	mc := gomock.NewController(t)
 
-	tf.MockSwarming = mock.NewMockSwarmingClient(mc)
+	tf.MockSwarming = clients.NewMockSwarmingClient(mc)
 	tf.Tracker = &TrackerServerImpl{
 		SwarmingFactory: func(context.Context, string) (clients.SwarmingClient, error) {
 			return tf.MockSwarming, nil
 		},
 	}
-	tf.MockBotTasksCursor = mock.NewMockBotTasksCursor(mc)
+	tf.MockBotTasksCursor = clients.NewMockBotTasksCursor(mc)
 
 	validate := func() {
 		mc.Finish()
