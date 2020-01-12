@@ -84,3 +84,19 @@ func (client *duoClient) updateDUTSpecs(ctx context.Context, od, nd *inventory.C
 	}
 	return url, err
 }
+
+func (client *duoClient) deleteDUTsFromFleet(ctx context.Context, ids []string) (string, []string, error) {
+	url, deletedIds, err := client.gc.deleteDUTsFromFleet(ctx, ids)
+	logging.Infof(ctx, "[v1] delete dut result: %s, %s, %s", url, deletedIds, err)
+
+	if client.willDupToV2() {
+		ctx2, cancel := context.WithTimeout(ctx, time.Duration(len(ids))*timeoutForEachDUT)
+		defer cancel()
+
+		go func() {
+			url2, deletedIds2, err2 := client.ic.deleteDUTsFromFleet(ctx2, ids)
+			logging.Infof(ctx2, "[v2] delete dut result: %s, %s, %s", url2, deletedIds2, err2)
+		}()
+	}
+	return url, deletedIds, err
+}
