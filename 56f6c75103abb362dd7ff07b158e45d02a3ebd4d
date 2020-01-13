@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeb1b7fd_b09b0674",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star-button/mr-star-button.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-13T23:23:43Z",
+      "side": 0,
+      "message": "When unstarred, mr-star-button didn\u0027t meet the minimum contrast ratio of 4.5:1 previously. It looked a bit too dark when I changed it to \"var(--chops-primary-icon-color)\", so I made the icon colors one shade lighter gray. \n\nThis is closer to icon colors I\u0027ve seen in other Material UIs and follows visual design tips I\u0027ve seen before about balancing icon weight with font weight. ie: https://twitter.com/steveschoger/status/872865304719892480",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "56f6c75103abb362dd7ff07b158e45d02a3ebd4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adc4d5ff_18e8531c",
+        "filename": "appengine/monorail/static/css/chopsui-normal.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-13T23:23:43Z",
+      "side": 1,
+      "message": "FYI, Material Design guidelines recommend representing gray font colors in this style to maintain consistent text contrast across colored backgrounds: https://material.io/design/color/text-legibility.html#text-backgrounds",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "79750ec53de53d27639057f2f39ad3959f25e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27bedd3b_9eca7fa2",
+        "filename": "appengine/monorail/static/css/chopsui-normal.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-13T23:23:43Z",
+      "side": 1,
+      "message": "This adds the font color change for EZT pages well. Before, EZT pages were still using the old black.",
+      "revId": "79750ec53de53d27639057f2f39ad3959f25e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc8997b_ac5cde00",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-13T23:23:43Z",
+      "side": 1,
+      "message": "FYI, I set --chops-primary-font-color to red to quickly find places where the style wasn\u0027t being applied and changed those to use this variable.",
+      "revId": "79750ec53de53d27639057f2f39ad3959f25e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
