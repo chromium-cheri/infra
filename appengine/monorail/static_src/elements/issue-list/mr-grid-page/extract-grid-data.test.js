@@ -79,6 +79,7 @@ describe('extract headings from x and y attributes', () => {
       {'blockedOnIssueRefs': [
         {'localId': 1, 'projectName': 'test-projectA'}]},
     ];
+
     const data = extractGridData(issues, 'BlockedOn', '', fieldExtractor);
 
     const expectedIssues = new Map();
@@ -92,8 +93,8 @@ describe('extract headings from x and y attributes', () => {
       [{'localId': 1, 'projectName': 'test-projectA'}]}]);
     expectedIssues.set('---- + All', [{'otherIssueProperty': 'issueProperty'}]);
 
-    assert.deepEqual(data.xHeadings, ['test-projectA:1',
-      'test-projectA:3', 'test-projectB:3', '----']);
+    assert.deepEqual(data.xHeadings, ['----', 'test-projectA:1',
+      'test-projectA:3', 'test-projectB:3']);
     assert.deepEqual(data.yHeadings, ['All']);
     assert.deepEqual(data.groupedIssues, expectedIssues);
   });
@@ -123,8 +124,8 @@ describe('extract headings from x and y attributes', () => {
       [{'localId': 3, 'projectName': 'test-projectB'}]}]);
     expectedIssues.set('---- + All', [{'otherIssueProperty': 'issueProperty'}]);
 
-    assert.deepEqual(data.xHeadings, ['test-projectA:1',
-      'test-projectA:3', 'test-projectB:3', '----']);
+    assert.deepEqual(data.xHeadings, ['----', 'test-projectA:1',
+      'test-projectA:3', 'test-projectB:3']);
     assert.deepEqual(data.yHeadings, ['All']);
     assert.deepEqual(data.groupedIssues, expectedIssues);
   });
@@ -144,7 +145,7 @@ describe('extract headings from x and y attributes', () => {
     expectedIssues.set('API + All', [{'componentRefs': [{'path': 'API'}]}]);
     expectedIssues.set('---- + All', [{'otherIssueProperty': 'issueProperty'}]);
 
-    assert.deepEqual(data.xHeadings, ['API', 'UI', '----']);
+    assert.deepEqual(data.xHeadings, ['----', 'API', 'UI']);
     assert.deepEqual(data.yHeadings, ['All']);
     assert.deepEqual(data.groupedIssues, expectedIssues);
   });
@@ -234,7 +235,58 @@ describe('extract headings from x and y attributes', () => {
       [{'label': 'Pri-2'}, {'label': 'Milestone-2000Q1'}]}]);
 
     assert.deepEqual(data.xHeadings, ['All']);
-    assert.deepEqual(data.yHeadings, ['Defect', 'Enhancement', '----']);
+    assert.deepEqual(data.yHeadings, ['----', 'Defect', 'Enhancement']);
     assert.deepEqual(data.groupedIssues, expectedIssues);
+  });
+
+  it('puts predefined labels ahead of ad hoc labels', () => {
+    const issues = [
+      {'labelRefs': [{'label': 'Pri-2'}, {'label': 'Type-Defect'}]},
+      {'labelRefs': [{'label': 'Type-Defect'}]},
+      {'labelRefs': [{'label': 'Type-Enhancement'}]},
+      {'labelRefs': [{'label': 'Type-AAA'}]},
+    ];
+    const labelPrefixValueMap = new Map([
+      ['pri', new Set(['2'])],
+      ['type', new Set(['Defect', 'Enhancement'])],
+    ]);
+
+    const data = extractGridData(
+        issues,
+        'Type',
+        'Pri',
+        fieldExtractor,
+        undefined,
+        undefined,
+        labelPrefixValueMap,
+    );
+
+    assert.deepEqual(data.xHeadings, ['Defect', 'Enhancement', 'AAA']);
+    assert.deepEqual(data.yHeadings, ['----', '2']);
+  });
+
+  it('has priority order of predefined, empty, then ad hoc labels', () => {
+    const issues = [
+      {'labelRefs': [{'label': 'Pri-2'}, {'label': 'Milestone-2000Q1'}]},
+      {'labelRefs': [{'label': 'Type-Defect'}]},
+      {'labelRefs': [{'label': 'Type-Enhancement'}]},
+      {'labelRefs': [{'label': 'Type-AAA'}]},
+    ];
+    const labelPrefixValueMap = new Map([
+      ['pri', new Set(['2'])],
+      ['type', new Set(['Defect', 'Enhancement'])],
+    ]);
+
+    const data = extractGridData(
+        issues,
+        'Type',
+        'Pri',
+        fieldExtractor,
+        undefined,
+        undefined,
+        labelPrefixValueMap,
+    );
+
+    assert.deepEqual(data.xHeadings, ['Defect', 'Enhancement', '----', 'AAA']);
   });
 });
