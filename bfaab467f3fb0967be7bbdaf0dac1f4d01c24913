@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c15bc8e_1f06b600",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "1) moved inside Hotlist\n2) \nYes, but there\u0027s the line below\n\"An exception to this rule is if there is a clearly useful zero value\"\nand I think PRIVATE is a useful zero value. \nA hotlist is either private or not private. We can\u0027t have neither. And we want the default to be private.",
+      "parentUuid": "ba5ef0c8_499c9729",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "221ff504_1b93ff8c",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0892575_be208a50",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "221ff504_1b93ff8c",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b35d1d08_a9f58a57",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "I am adding a README file where we explain the resource name formats are found in resource annotations `pattern`.\nI want to refine the README and maybe have a section explaining the general patterns of the API. But i don\u0027t want to do that in this change. I think this should be work we leave until right before we ask users to beta test it.",
+      "parentUuid": "d751582c_5376d222",
+      "range": {
+        "startLine": 33,
+        "startChar": 39,
+        "endLine": 33,
+        "endChar": 54
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cd3e4f6_f200890f",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6585d913_07bfaed0",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Currently, no constraints",
+      "parentUuid": "6cd3e4f6_f200890f",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3048296e_3722f00d",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a0a9db_3c6aa005",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0198ff40_b0a2f5b0",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2020-01-13T19:28:36Z",
       "side": 1,
       "message": "I\u0027m starting to think this should be a repeated message within Hotlist, given that they need to be operated on in a group in order to be reordered\n\nrerank would then become a custom method\n/hotlists/hotlist_id:rerank\n\nI may be missing some problems with this direction though",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf667cd8_792c4f0d",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "yeah I\u0027ve considered if we woudl want hotlist items in the hotlist object itself.\n\nMy reason for deciding to keep it separate, is that updating hotlist item ranks is going to require a custom method and should not be done in UpdateHotlist anyways. having Hotlist.hotlist_items would require more comments/annotations explaining that items should not be updated in the standard UpdateHotlist\n\n\"given that they need to be operated on in a group in order to be reordered\"\nWe expect users\u0027 main way of getting hotlist items is via ListHotlistItems which will get items for one hotlist. Is that much different from if we included items in Hotlist?",
+      "parentUuid": "0198ff40_b0a2f5b0",
       "range": {
         "startLine": 51,
         "startChar": 8,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8e98ca9e_f2c297c4",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "If we have project_name/issue_id given in an issue_ref instead, how will one item\u0027s resource name differ from the others? by `rank`?\nOr do you mean that we should have project_name/issue_id in an issue_ref in addition to having them in the resource name? I prefer to not have the same information in two places as we\u0027d have to decide and explain how we handle discrepancies",
+      "parentUuid": "dc89a9f0_33094c24",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b8fba71_8a55cbe9",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4e757b_84c82664",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8fba71_8a55cbe9",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "199b643f_09b3a38b",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Agree. I won\u0027t be implementing this immediately. Just want to get some protos merged so we all agree on proto details and file organization etc.",
+      "parentUuid": "18730a11_3ae9a9fe",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06319e81_7b12d39f",
         "filename": "appengine/monorail/api/v1/api_proto/features.proto",
         "patchSetId": 6
@@ -229,6 +445,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e734c37f_e908e4ae",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "yup, my mistake.",
+      "parentUuid": "06319e81_7b12d39f",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "ffbdce6e_e25b5b69",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Done and removed format explanation.",
+      "parentUuid": "98a1b1d3_c90da024",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5fbe2b4_5461bdc0",
         "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
         "patchSetId": 6
@@ -275,6 +539,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0fac290_ac86d8c0",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5fbe2b4_5461bdc0",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "509a622d_4c728669",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0da5844_eb47f41e",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf4f5ec_c74a022c",
         "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
         "patchSetId": 6
@@ -321,6 +633,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f332e9a_d55312a8",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf4f5ec_c74a022c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "6c5f2542_90a3d755",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "I don\u0027t think we should use UpdateUser for linking accounts.\nIt should be a multi-step process. \n1) send link accounts invite from account a\n2) log-in to account b and accept the invite from account a\n\nUsing UpdateUser, the user would expect the returned User\u0027s linked_primary_name to be updated. But we can\u0027t do that with the above process.",
+      "parentUuid": "28a42ed3_ab6b393a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2421950_683890cf",
         "filename": "appengine/monorail/google/api/annotations.proto",
         "patchSetId": 6
@@ -358,6 +718,24 @@
       "writtenOn": "2020-01-13T19:28:36Z",
       "side": 1,
       "message": "Should these somehow be shared within chops?\n\nhttps://osscs.corp.google.com/search?q\u003dgoogle.protobuf.FieldOptions\u0026ss\u003dchromium%2Finfra%2Finfra\n\nEven if not, I\u0027d favor putting this as a child of \u0027api\u0027 and/or \u0027proto\u0027 directories as other teams seem to do",
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb9874f_d74d49ec",
+        "filename": "appengine/monorail/google/api/annotations.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "Assuming we want to keep the imports within these copied files the same (e.g. annotations.proto importing google/api/http.proto) and not have to edit those files, which I prefer,\nI think we need to keep them in the monorail/google/ dir.\n\nYeah, I also thought we should put them in a file for all of chops, but I don\u0027t see a good place yet and don\u0027t want to go through that bikeshed right now. \nAlso, once we do share it, I we would be symlinking it into monorail, so our import paths wouldn\u0027t need to change when that time comes.",
+      "parentUuid": "c2421950_683890cf",
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

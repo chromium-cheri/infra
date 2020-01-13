@@ -605,6 +605,30 @@
     },
     {
       "key": {
+        "uuid": "db67210f_b8563019",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-13T23:05:04Z",
+      "side": 1,
+      "message": "The local_id is never reused. CreateIssue calls AllocateNextLocalId (http://shortn/_BVC28jPwwT)\nwhich uses the SQL table LocalIDCounter.\n\nYes, I think that an issue should remain in its hotlists after its moved projects.\nIn the backend, issues are associated with hotlists with the global_id. Changing projects should not affect that association. \nThis does mean that using the old: `hotlists/hotlist_id/items/old_project_name/old_local_id` to search for an item returned from ListHotlistItems would not work. \nSo a user would be expected to try getting the issue with GetIssue, parse the error message that tells them the issue has been moved to `projects/new_project_name/issues/new_local_id` and use that to update the resource name for the hotlist name.\nIF we do implement some GetHotlistItem, for a moved issue, we could return the same error as GetIssue.",
+      "parentUuid": "06be96f2_b0b6cd97",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b65183e5_05f4e962",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
