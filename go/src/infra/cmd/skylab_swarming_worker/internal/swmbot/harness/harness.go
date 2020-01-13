@@ -16,6 +16,7 @@ import (
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
 
+	invV2 "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/libs/skylab/inventory"
 
@@ -192,16 +193,22 @@ type labelUpdater struct {
 
 // update is a dutinfo.UpdateFunc for updating DUT inventory labels.
 // If adminServiceURL is empty, this method does nothing.
-func (u labelUpdater) update(dutID string, old *inventory.SchedulableLabels, new *inventory.SchedulableLabels) error {
+func (u labelUpdater) update(dutID string, old *inventory.SchedulableLabels, new *inventory.SchedulableLabels, newAttr []*inventory.KeyValue) error {
 	if u.botInfo.AdminService == "" || !u.updateLabels {
 		log.Printf("Skipping label update since no admin service was provided")
 		return nil
 	}
-	log.Printf("Calling admin service to update labels")
 	ctx, err := swmbot.WithTaskAccount(u.ctx)
 	if err != nil {
 		return errors.Annotate(err, "update inventory labels").Err()
 	}
+
+	log.Printf("Calling inventory v2 to update")
+	if err := u.updateV2(ctx, dutID, new, newAttr); err != nil {
+		log.Printf("fail to update to inventory V2: %#v", err)
+	}
+
+	log.Printf("Calling admin service to update labels")
 	client, err := swmbot.InventoryClient(ctx, u.botInfo)
 	if err != nil {
 		return errors.Annotate(err, "update inventory labels").Err()
@@ -216,6 +223,20 @@ func (u labelUpdater) update(dutID string, old *inventory.SchedulableLabels, new
 	}
 	if url := resp.GetUrl(); url != "" {
 		log.Printf("Updated DUT labels at %s", url)
+	}
+	return nil
+}
+
+func (u labelUpdater) updateV2(ctx context.Context, dutID string, new *inventory.SchedulableLabels, newAttr []*inventory.KeyValue) error {
+	req := invV2.UpdateDutsStatusRequest{}
+	client, err := swmbot.InventoryV2Client(ctx, u.botInfo)
+	if err != nil {
+		return errors.Annotate(err, "update inventory V2 labels").Err()
+	}
+	resp, err := client.UpdateDutsStatus(ctx, &req)
+	log.Printf("resp for inventory V2 update: %#v", resp)
+	if err != nil {
+		return errors.Annotate(err, "update inventory V2 labels").Err()
 	}
 	return nil
 }
