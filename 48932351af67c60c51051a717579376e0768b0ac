@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "580286f7_b454094e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-13T21:34:44Z",
+      "side": 1,
+      "message": "How much work is it to add a unit test for the lease-dut command?\n\nIf it\u0027s relatively easy to mock out the swarming API and other stuff, I think we should add a unit test.",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a54df1_08c9627b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-13T21:34:44Z",
+      "side": 1,
+      "message": "If swarming will let you use `.` and `/` in a dimension, we should use the format we use in other places.\n\nCan you an example of what the monorial bug format looks like `crbug.com/5555555` and what the buganizer format looks like `b/1234567890`?\n\nI don\u0027t know whether swarming likes `.` and `/`. If it doesn\u0027t let\u0027s make up a format like `crbug-5555555` or `b-123456789`.\n\nIt\u0027s easy to relax the restrictions later if they are too strict.",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6180034e_f4079cfa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-13T21:34:44Z",
+      "side": 1,
+      "message": "Please validate the lease reason against a regex.",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
