@@ -10,6 +10,7 @@ import "google/protobuf/timestamp.proto";
 import "go.chromium.org/chromiumos/infra/proto/src/device/config.proto";
 
 message DeviceConfigInventory {
-    device.Config config = 1;
-    google.protobuf.Timestamp updated_time = 2;
+    string id = 1;
+    device.Config config = 2;
+    google.protobuf.Timestamp updated_time = 3;
 }
