@@ -156,6 +156,18 @@ describe('project selectors', () => {
     assert.deepEqual(project.labelDefMap(example.STATE), expected);
   });
 
+  it('labelPrefixValueMap', () => {
+    assert.deepEqual(project.labelPrefixValueMap({project: {}}), new Map());
+    assert.deepEqual(project.labelPrefixValueMap(
+        {project: {config: {}}}), new Map());
+    const expected = new Map([
+      ['one', new Set(['One'])],
+      ['enum', new Set(['EnUm', 'Options'])],
+      ['hello', new Set(['world', 'me'])],
+    ]);
+    assert.deepEqual(project.labelPrefixValueMap(example.STATE), expected);
+  });
+
   it('labelPrefixOptions', () => {
     assert.deepEqual(project.labelPrefixOptions({project: {}}), new Map());
     assert.deepEqual(project.labelPrefixOptions(
