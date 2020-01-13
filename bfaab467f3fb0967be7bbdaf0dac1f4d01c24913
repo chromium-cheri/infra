@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba5ef0c8_499c9729",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "1. will this only be used in Hotlist? If so, it should be nested within that message\n\n2. 0 should be HOTLIST_PRIVACY_UNSPECIFIED\n(note: I don\u0027t really like this, as it feels like it adds extra complexity. Nevertheless, I don\u0027t have any strong argumetn to go against AIP\n\nhttps://aip.dev/126",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221ff504_1b93ff8c",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "I forget if we discussed this already, but I believe we should be adding the google.api.resource annotation on our resources \n\nhttps://aip.dev/123",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d751582c_5376d222",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "optional: I don\u0027t think these comments are needed, because the type can be referenced directly",
+      "range": {
+        "startLine": 33,
+        "startChar": 39,
+        "endLine": 33,
+        "endChar": 54
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd3e4f6_f200890f",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "Do we have any length constraints on either of these stings or the display name?\n\nNote for how they should be expressed: https://aip.dev/210#length-units",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06a0a9db_3c6aa005",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "this should perhaps be a repeated Message\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/api.md?cl\u003dhead##7-don\u0027t-encode-data-in-a-string-that-you-expect-a-client-to-construct-or-parse",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0198ff40_b0a2f5b0",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "I\u0027m starting to think this should be a repeated message within Hotlist, given that they need to be operated on in a group in order to be reordered\n\nrerank would then become a custom method\n/hotlists/hotlist_id:rerank\n\nI may be missing some problems with this direction though",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc89a9f0_33094c24",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "Although I think this is convenient to embed the project_name/issue_id, I think this is in the direction of https://engdoc.corp.google.com/eng/doc/devguide/proto/api.md?cl\u003dhead##7-don\u0027t-encode-data-in-a-string-that-you-expect-a-client-to-construct-or-parse\n\nAn alternative would be to have the issue reference be a member of the message.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b8fba71_8a55cbe9",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "Perhaps a comment like\n\n// User-provided additional details about this Issue.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18730a11_3ae9a9fe",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "I\u0027d recommend we nail down the design for reranking before implementing this method",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06319e81_7b12d39f",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "I believe this should be the Hotlist\n\nhttps://aip.dev/134#request-message",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a1b1d3_c90da024",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "please also add a resource type annotation",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5fbe2b4_5461bdc0",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "consider moving into User if it won\u0027t be used elsewhere",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0da5844_eb47f41e",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "If I understand the AIP on enums correctly, I believe this should be unused, and we should have a \u0027normal\u0027 type",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf4f5ec_c74a022c",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "please explain why output only",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a42ed3_ab6b393a",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "if we remove this as output_only, then can UpdateUser be used for linking accounts?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2421950_683890cf",
+        "filename": "appengine/monorail/google/api/annotations.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "Should these somehow be shared within chops?\n\nhttps://osscs.corp.google.com/search?q\u003dgoogle.protobuf.FieldOptions\u0026ss\u003dchromium%2Finfra%2Finfra\n\nEven if not, I\u0027d favor putting this as a child of \u0027api\u0027 and/or \u0027proto\u0027 directories as other teams seem to do",
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

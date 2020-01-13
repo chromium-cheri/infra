@@ -581,6 +581,30 @@
     },
     {
       "key": {
+        "uuid": "06be96f2_b0b6cd97",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-13T19:28:36Z",
+      "side": 1,
+      "message": "Great points. I can see how for Monorail moving between projects is such a massive change that we should force users to deal with it. (i.e. it\u0027s almost the equivalent of a delete + create)\n\nSome questions that I haven\u0027t yet been able to investigate\n- the old local_id is never reused?\n- if an issue is on a hotlist, will it remain on the hotlist after being moved? \n  - when, if ever, if the reference updated?",
+      "parentUuid": "eeb67086_a211d4b2",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 66
+      },
+      "revId": "a134f50c453e334327ca14472e4f2368aaae012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b65183e5_05f4e962",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 3
