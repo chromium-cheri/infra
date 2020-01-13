@@ -34,6 +34,7 @@ Do not build automation around this subcommand.`,
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.IntVar(&c.leaseMinutes, "minutes", 60, "Duration of lease.")
+		c.Flags.StringVar(&c.leaseReason, "reason", "", "The reason to perform this lease, e.g. a bug number.")
 		return c
 	},
 }
@@ -43,6 +44,7 @@ type leaseDutRun struct {
 	authFlags    authcli.Flags
 	envFlags     skycmdlib.EnvFlags
 	leaseMinutes int
+	leaseReason  string
 }
 
 func (c *leaseDutRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -73,6 +75,7 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 	lt := leaseTask{
 		host:     host,
 		duration: time.Duration(c.leaseMinutes) * time.Minute,
+		reason:   c.leaseReason,
 	}
 	id, err := createLeaseTask(ctx, client, e, lt)
 	if err != nil {
@@ -106,6 +109,7 @@ poll:
 type leaseTask struct {
 	host     string
 	duration time.Duration
+	reason   string
 }
 
 func createLeaseTask(ctx context.Context, t *swarming.Client, e site.Environment, lt leaseTask) (taskID string, err error) {
@@ -131,6 +135,7 @@ func createLeaseTask(ctx context.Context, t *swarming.Client, e site.Environment
 			// harmless otherwise.
 			"qs_account:leases",
 			fmt.Sprintf("dut-name:%s", lt.host),
+			fmt.Sprintf("lease-reason:%s", lt.reason),
 		},
 		TaskSlices:     slices,
 		Priority:       10,
