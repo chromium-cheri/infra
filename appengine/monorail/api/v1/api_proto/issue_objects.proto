@@ -10,11 +10,16 @@ syntax = "proto3";
 
 package monorail.v1;
 
+import "google/api/resource.proto";
+
 
 // Next available tag: 3
 message Issue {
+  option (google.api.resource) = {
+    type: "api.crbug.com/Issue"
+    pattern: "project/{project_name}/issues/{issue_id}"
+  };
   // Resource name of the issue.
-  // Format: projects/{project_name}/issues/{local_id}
   string name = 1;
   string summary = 2;
 }
