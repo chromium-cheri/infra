@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d976d1b_d14d4988",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-14T01:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a81a5f4_bd019967",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 41
+      },
+      "revId": "f73ae680e88382ec4bac7c419dda41f58fdabdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cfe26d4_38c749d1",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "f73ae680e88382ec4bac7c419dda41f58fdabdf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "688ae605_366219ef",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-14T01:31:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cfe26d4_38c749d1",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 2
+      },
+      "revId": "f73ae680e88382ec4bac7c419dda41f58fdabdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
