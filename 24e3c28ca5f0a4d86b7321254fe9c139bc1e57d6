@@ -824,6 +824,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a20f268_45a73a7d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T02:09:24Z",
+      "side": 1,
+      "message": "This function is intended to be tautologically what we want. We define a valid GS path to be one which is unchanged when it is split and then reassembled by gs.Path\u0027s native operations.",
+      "parentUuid": "cc7ad0a4_c595df56",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
