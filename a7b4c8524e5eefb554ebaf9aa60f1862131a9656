@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f802d68b_448a1a6f",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T03:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8b36b8_96aeaff4",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43c7ef70_639e2042",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31803849_e07b419d",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T03:01:57Z",
+      "side": 1,
+      "message": "I pointed users directly to the regex pattern used to check hotlist names in our codebase.",
+      "parentUuid": "43c7ef70_639e2042",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "807fa31f_e3611c09",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T03:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b075c33_f05dc697",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01be5942_b2cb8bf0",
         "filename": "appengine/monorail/api/v1/api_proto/features.proto",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7299dfa_1caa78f5",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T03:01:57Z",
+      "side": 1,
+      "message": "Yes, I agree it would be NOT_FOUND",
+      "parentUuid": "01be5942_b2cb8bf0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 62
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6b88d599_5b4b9df5",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T03:01:57Z",
+      "side": 1,
+      "message": "\"I\u0027m guessing with prpc it\u0027s not easy to have something closer to resource oriented?\n\ne.g. /prpc/monorail.v1.Features/hotlists/hotlist_id/update\"\n\nI\u0027d prefer having what we have now since I think it\u0027s more useful to users, rather than follow standards here.\n\n\"... rename this file to hotlists.proto\"\nOK, this wouldn\u0027t really mirror our backend where we somewhat consistently split things up by features, issues/tracker, project, users, but I think that\u0027s fine and hotlists.proto is better.\n\nKeeping feature_objects.proto as-is, since hotlists are still in the feature category and we don\u0027t have to have a 1:1 of xs.proto and x_objects.proto. Also down the line, I don\u0027t want us to have to think about if stuff should be in their own .proto or be in features_objects.proto",
+      "parentUuid": "f92fc78a_04ea8c97",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "507a1753_3e6d8a44",
         "filename": "appengine/monorail/api/v1/api_proto/features.proto",
         "patchSetId": 7
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "eb7fc371_1e0d3d7b",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T03:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "507a1753_3e6d8a44",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 75
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ca321f4_623e3781",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 7
@@ -160,6 +304,30 @@
       "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1aff413_e753b0a9",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T03:01:57Z",
+      "side": 1,
+      "message": "I had no idea the UI enforced this. This doesn\u0027t seem to be enforced by the backend. I am adding a TODO for now to resolve this discrepancy.",
+      "parentUuid": "2ca321f4_623e3781",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
