@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a81a5f4_bd019967",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-14T00:08:24Z",
+      "side": 1,
+      "message": "Nit: Perhaps add a reference to an issue here? https://crbug.com/monorail/6921 might be a good candidate",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 41
+      },
+      "revId": "f73ae680e88382ec4bac7c419dda41f58fdabdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cfe26d4_38c749d1",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-14T00:08:24Z",
+      "side": 1,
+      "message": "Can labelPrefixOptions and labelPrefixValueMap be merged into one selector? It feels a bit redundant to have both.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 2
+      },
+      "revId": "f73ae680e88382ec4bac7c419dda41f58fdabdf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
