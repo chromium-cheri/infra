@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "598d322b_9529aeb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-14T00:26:23Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "fbc59fbe_fa493a68",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53a54df1_08c9627b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 3
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "1202fe3d_5c248b66",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-14T00:26:23Z",
+      "side": 1,
+      "message": "Okay, then I think we should insist on formatting it like a normal bug link.",
+      "parentUuid": "ec122422_3f5b8643",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6180034e_f4079cfa",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 3
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "why? I put a length check here just because it\u0027s hard to show long reason.",
       "parentUuid": "6180034e_f4079cfa",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf27163_76188f9f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-14T00:26:23Z",
+      "side": 1,
+      "message": "I think we should restrict the format to crbug.com/12345 and b/12345 so we can track why DUTs are being leased.\n\nIf we don\u0027t insist on this now when the lease reason functionality is being added, we won\u0027t be able to track it later.",
+      "parentUuid": "df64a05c_d7fbefd0",
       "revId": "48932351af67c60c51051a717579376e0768b0ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
