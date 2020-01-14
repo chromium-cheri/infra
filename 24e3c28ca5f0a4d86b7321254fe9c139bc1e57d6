@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "935e0533_e42dda9a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:41:01Z",
+      "side": 1,
+      "message": "Also, we\u0027ll probably want Count() for metrics purposes eventually. For similar reasons to why it\u0027s in the gs.Writer interface.",
+      "parentUuid": "3676ddb6_8650fdba",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9a4c1fd_127a4c94",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -211,6 +235,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9668a1_3a0830af",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c416bdbc_6cfe832f",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -484,6 +532,30 @@
       "side": 1,
       "message": "This won\u0027t error if the filepath.Rel call doesn\u0027t. Will add comment.",
       "parentUuid": "a8f992c4_c3ca4a44",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5868fbef_025d10c0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:41:01Z",
+      "side": 1,
+      "message": "Thought again and I think I was wrong above. Done.",
+      "parentUuid": "c72c7d78_340b47de",
       "range": {
         "startLine": 64,
         "startChar": 0,
