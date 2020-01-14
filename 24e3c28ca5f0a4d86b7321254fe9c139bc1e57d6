@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12184ff6_907df2b2",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "I would just call the module \"gs\" and treat it as a source for all things gs. I think it\u0027s cleaner for \"upload-to-gs\" to only import this module and not \"go.chromium.org/luci/common/gcloud/gs\", similarly to what\u0027s done in https://cs.chromium.org/chromium/infra/go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming.go\n\nThis will involve putting newAuthenticatedGSClient and genFullGsURL as public methods here and defining a new client interface. NewDirWriter can be a method of the new client interface.",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ef443c_31779b38",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "Why does it need to inherit the entire gs.Writer interface (i.e Write, Close and Count)?\n\nSince this is an internal module, it\u0027s best to limit its interface to only methods used in the rest of the binary. In this case it\u0027s only \"DirWrite\".",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a4c1fd_127a4c94",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s value from this in here.\n\nThis can be useful for documenting a reference implementation in cases where the interface and the implementation are in different places, e.g. in\nhttps://cs.chromium.org/chromium/infra/go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming.go?l\u003d33\nwhich is not the case here.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c416bdbc_6cfe832f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this needs to be public.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f620f317_b8a8903a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "Is this going to be used by \"upload-to-gs\"? If not, probably not needed.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a510aca3_b78110a7",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "I think it\u0027s clearer to do a everything in a single statement:\n\nreturn \u0026ProdDirWriter{\n  localRootDir: localPath,\n  ...\n}, nil",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0baa07f6_a7324b59",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "Add documentation for the public methods.",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb53f67_5ae3680b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "This is the error that occurred when visiting this file/dir. If it\u0027s not nil, the file most likely won\u0027t be processed correctly, so the best strategy is to return it immediately.",
+      "range": {
+        "startLine": 48,
+        "startChar": 49,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dca7d90_7823399e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "Not needed, can be defined via :\u003d below.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f992c4_c3ca4a44",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "If this error is non-nil then we\u0027re pretty unlikely to successfully process the file, so we should return it.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a974b7_3920f1c1",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "This is not needed as \"info\" already contains the desired FileInfo.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a2834c9_4d5c29a3",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "Do you plan to ever use it in \"upload-to-gs\"? If not, drop it as this method won\u0027t be used anywhere else.",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a10fcc0_0c9861e9",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "Why do you need this? The internal code calls gs.Writer.Write directly and the external callers only need the directory one.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90886396_a055e481",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s needed, see the comment on the interface.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a78a13a_21db4be6",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:10:21Z",
+      "side": 1,
+      "message": "I would add a simple test involving a reasonable path for this to make sure that it doesn\u0027t do anything unexpected, particularly with regard to trailing \u0027/\u0027.\n\nIn particular, right now it\u0027s comparing a local path (\"path\") with a GS path (the output of \"MakePath\") which I\u0027m guessing is not the desired behavior.",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
