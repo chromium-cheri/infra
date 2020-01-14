@@ -643,6 +643,30 @@
     },
     {
       "key": {
+        "uuid": "fa817cb5_48e657b7",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "1. I believe we can use the standard CreateHotlistItem RPC. In order to avoid side effects, we would by default default add it at the end of the list of items\n\n2. I believe Immutable may be a better fit https://aip.dev/203#immutable\n\nHowever, I might be missing important factors that would require a custom method",
+      "parentUuid": "bd1e7c47_43abec10",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b8fba71_8a55cbe9",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6

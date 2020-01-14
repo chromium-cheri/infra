@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7ed9d00_2c7f9ed5",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "Looks like we also need message-level and enum-level comments\nhttps://aip.dev/192",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a8286b_0c82949a",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "` ` around this code reference?",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 89
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9337bea2_a40e9828",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "If I\u0027m reading correctly, I believe that in all places this should not have the _name suffix\nhttps://aip.dev/122#fields-representing-another-resource",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f13191_41a94159",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "Ordered list\n(I think?)\n\nJust so user knows the order is meaningful",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f12a2128_ca23c66c",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "nit: default_columns?",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f2570a_8fe382b3",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "Based on my understanding of our conversation earlier this should just be \n\n    pattern: \"hotlists/{hotlist_id}/items/{item_id}\n\nIf so, please update. If not, let\u0027s have a quick discussion again to make sure I understand.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 68
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d70eeb8_5606c393",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "please add a comment",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ef3436_b7e89ce9",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "Some optional suggestions to make this more succinct.\n\nRepresents the item\u0027s position in the Hotlist in decreasing priority order.\nValues will be from 1 to N (the size of the hotlist), each item having a unique rank. Changes to rank must be made in `RerankHotlistItems`",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 27
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "756e346b_e4dd6d94",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "It looks like they want some kind of markdown format if you\u0027re going to use a cross-reference in a comment. \n\nhttps://aip.dev/192#cross-references\n\nHowever, with the resource reference, I don\u0027t think this comment is needed at all here.",
+      "range": {
+        "startLine": 76,
+        "startChar": 57,
+        "endLine": 76,
+        "endChar": 61
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a056b666_1ea66d46",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "Please annotate resource reference",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 70
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f184d35_0b09fe9e",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "Looks like Service and RPCs both need comments https://aip.dev/192#guidance",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19162139_b34de701",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "can we delete these two lines?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc7a6a6_bfb18027",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "I guess even this needs a comment according to AIP.\n\nThey just use \n// The list of fields to be updated.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 87
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e18ba9_26add851",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:19:23Z",
+      "side": 1,
+      "message": "comments throughout this file, or add a TODO with an issue assigned to me.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "b929c7ab07329156545a97cb0f926bf43df0f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
