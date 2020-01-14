@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12de45d2_0a64f969",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-14T23:25:21Z",
+      "side": 1,
+      "message": "You can shor thand this:\n\n```\nconst message \u003d {\n  projectNames: [projectName],\n  query: q,\n  cannedQuery,\n  pagination,\n  ...\n}",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 31
+      },
+      "revId": "19e882e3fea4c21e9dd1a7c29ee48de3bfbd80fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
