@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "61671452_f0b64cfe",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:57:19Z",
+      "side": 1,
+      "message": "In that case add a TODO.",
+      "parentUuid": "e4a4f3fa_d206f13e",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "a3a31fdd8e9c3583c401f15de3d14f2df54d7b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "337bfe83_80ee18d8",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 4
@@ -69,6 +93,30 @@
       "revId": "a3a31fdd8e9c3583c401f15de3d14f2df54d7b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a10f70_0734842c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337bfe83_80ee18d8",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "a3a31fdd8e9c3583c401f15de3d14f2df54d7b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
