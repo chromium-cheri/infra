@@ -36,6 +36,8 @@ var chromeTPMs = []string{"cmasso@chromium.org", "cmasso@google.com",
 	"shawnku@chromium.org", "shawnku@google.com",
 	"kariahda@chromium.org", "kariahda@google.com",
 	"djmm@chromium.org", "djmm@google.com",
+	"pbommana@google.com", "pbommana@chromium.org",
+	"bindusuvarna@google.com", "bindusuvarna@chromium.org",
 	"dgagnon@chromium.org", "dgagnon@google.com"}
 
 // OnlyMergeApprovedChange is a Rule that verifies that only approved changes are merged into a release branch.
