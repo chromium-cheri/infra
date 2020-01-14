@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc066e73_62045474",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T05:42:17Z",
+      "side": 1,
+      "message": "We don\u0027t need this check, faft entry doesn\u0027t need to exist.",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "8f9d46991ab2e3054ba5bce36b6d0a47f794ff69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
