@@ -619,6 +619,30 @@
     },
     {
       "key": {
+        "uuid": "bd1e7c47_43abec10",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T19:43:27Z",
+      "side": 1,
+      "message": "Spoke offline. Separator will be \".\"\n`HotlistItem.issue` will be the resource name of the issue for this item. So clients should use HotlistItem.issue to determine the associated issue rather than use HotlistItem\u0027s resource name.\n\nWe will have an Issue.parent for the Issue message only because issues are special. All other resources will only have parent info in the Foo.name.\n\n\nI\u0027ve made HotlistItem.issue OUTPUT_ONLY. It cannot be updated in an UpdateHotlistItem method.\nWe will have some custom AddHotlistItem() for creating HotlistItems.",
+      "parentUuid": "07017602_8acacb36",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b8fba71_8a55cbe9",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6

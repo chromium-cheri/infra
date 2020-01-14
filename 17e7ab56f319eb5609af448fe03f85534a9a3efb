@@ -22,6 +22,30 @@
       "revId": "17e7ab56f319eb5609af448fe03f85534a9a3efb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbbb21a_d120de9e",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T19:43:27Z",
+      "side": 1,
+      "message": "We\u0027d be using this for project\u0027s default_col_spec too.\nCreating an IssueListColumn message in issue_objects.proto.",
+      "parentUuid": "38a0a0cb_72a72259",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "17e7ab56f319eb5609af448fe03f85534a9a3efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
