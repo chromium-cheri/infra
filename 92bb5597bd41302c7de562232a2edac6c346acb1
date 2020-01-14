@@ -22,6 +22,30 @@
       "revId": "92bb5597bd41302c7de562232a2edac6c346acb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c71e78a9_1657c892",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-14T09:10:53Z",
+      "side": 1,
+      "message": "sorry, this should be removed. An error caused by many rebasing/merging :(",
+      "parentUuid": "1bb8b7b0_59b1f01c",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "92bb5597bd41302c7de562232a2edac6c346acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
