@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c9d6515_dcdda0d4",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-01-14T21:40:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this will be enough; you\u0027ll also need to change the instance classes in the infradata repo so that this pool has additional 8-core machines.",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "96e5bbf21a0f082dc553067019908c7299c71eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
