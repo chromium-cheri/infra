@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10698b42_4213a94e",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-14T05:54:08Z",
+      "side": 1,
+      "message": "I am okay with doing that in a cleanup commit, but I want the update functionality in first.",
+      "parentUuid": "a74cce1a_f06ea28d",
+      "revId": "ff40400c2349ce51c21480ff4dd6ba4d8d0b1bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d5d34b1_eb51d457",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update/update.go",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "so why not follow \"meta/update.go\" path in skylab?",
       "parentUuid": "446353f2_fe174b88",
+      "revId": "ff40400c2349ce51c21480ff4dd6ba4d8d0b1bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03611bb1_8dcd26e2",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-14T05:54:08Z",
+      "side": 1,
+      "message": "We already use version/version.go here.\n\nI am okay with moving both to meta in a cleanup commit after this one.",
+      "parentUuid": "1cbfb29d_8341742d",
       "revId": "ff40400c2349ce51c21480ff4dd6ba4d8d0b1bb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
