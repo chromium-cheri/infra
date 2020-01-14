@@ -12,6 +12,7 @@ from google.protobuf import symbol_database as _symbol_database
 _sym_db = _symbol_database.Default()
 
 
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
 from api.v1.api_proto import issue_objects_pb2 as api_dot_v1_dot_api__proto_dot_issue__objects__pb2
 
 
@@ -20,9 +21,9 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='monorail.v1',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=_b('\n\x1d\x61pi/v1/api_proto/issues.proto\x12\x0bmonorail.v1\x1a$api/v1/api_proto/issue_objects.proto\"\x1f\n\x0fGetIssueRequest\x12\x0c\n\x04name\x18\x01 \x01(\t2H\n\x06Issues\x12>\n\x08GetIssue\x12\x1c.monorail.v1.GetIssueRequest\x1a\x12.monorail.v1.Issue\"\x00\x62\x06proto3')
+  serialized_pb=_b('\n\x1d\x61pi/v1/api_proto/issues.proto\x12\x0bmonorail.v1\x1a\x1fgoogle/api/field_behavior.proto\x1a$api/v1/api_proto/issue_objects.proto\"$\n\x0fGetIssueRequest\x12\x11\n\x04name\x18\x01 \x01(\tB\x03\xe0\x41\x02\x32H\n\x06Issues\x12>\n\x08GetIssue\x12\x1c.monorail.v1.GetIssueRequest\x1a\x12.monorail.v1.Issue\"\x00\x62\x06proto3')
   ,
-  dependencies=[api_dot_v1_dot_api__proto_dot_issue__objects__pb2.DESCRIPTOR,])
+  dependencies=[google_dot_api_dot_field__behavior__pb2.DESCRIPTOR,api_dot_v1_dot_api__proto_dot_issue__objects__pb2.DESCRIPTOR,])
 
 
 
@@ -40,7 +41,7 @@ _GETISSUEREQUEST = _descriptor.Descriptor(
       has_default_value=False, default_value=_b("").decode('utf-8'),
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
-      serialized_options=None, file=DESCRIPTOR),
+      serialized_options=_b('\340A\002'), file=DESCRIPTOR),
   ],
   extensions=[
   ],
@@ -53,8 +54,8 @@ _GETISSUEREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=84,
-  serialized_end=115,
+  serialized_start=117,
+  serialized_end=153,
 )
 
 DESCRIPTOR.message_types_by_name['GetIssueRequest'] = _GETISSUEREQUEST
@@ -68,6 +69,7 @@ GetIssueRequest = _reflection.GeneratedProtocolMessageType('GetIssueRequest', (_
 _sym_db.RegisterMessage(GetIssueRequest)
 
 
+_GETISSUEREQUEST.fields_by_name['name']._options = None
 
 _ISSUES = _descriptor.ServiceDescriptor(
   name='Issues',
@@ -75,8 +77,8 @@ _ISSUES = _descriptor.ServiceDescriptor(
   file=DESCRIPTOR,
   index=0,
   serialized_options=None,
-  serialized_start=117,
-  serialized_end=189,
+  serialized_start=155,
+  serialized_end=227,
   methods=[
   _descriptor.MethodDescriptor(
     name='GetIssue',
