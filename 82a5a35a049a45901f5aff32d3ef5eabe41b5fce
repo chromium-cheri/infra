@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0a169c7_a8314a2b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-14T23:41:17Z",
+      "side": 1,
+      "message": "nit: This comment doesn\u0027t add anything to the already quite good function name. Since this is a private method, I\u0027d just drop the comment.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925ea9a7_705eba4a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-14T23:41:17Z",
+      "side": 1,
+      "message": "nit: It is conventional to use snapshot() instead of toSnapshot() \nhttps://golang.org/doc/effective_go.html#Getters",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf9411b_c8018005",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-14T23:41:17Z",
+      "side": 1,
+      "message": "nit: accountSnapshot() is a better name.\nWe already generate different types of metrics that are not snapshots.",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27a64bcf_1e042902",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-14T23:41:17Z",
+      "side": 1,
+      "message": "nit: this is slightly faster and equally readable:\n\n  tasks :\u003d make([]*metrics.Task, len(s.queuedRequests)+len(s.workers))\n  for i :\u003d range s.queuedRequests {\n    tasks[i] \u003d toMetricsTask(s.queuedRequets[i] ...)\n  }",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21313738_9a93dae7",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-14T23:41:17Z",
+      "side": 1,
+      "message": "I think it\u0027s cleaner too move this above -- generate all task snapshots together (bonus point: extract into three helper functions: State.accountsSnapshot() State.workersSnapshot() State.TasksSnapshot() to make this method more readable).\n\nThe readability improvement is worth walking the list twice instead of once.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 3
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9634cb5_827d5156",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-14T23:41:17Z",
+      "side": 1,
+      "message": "Err.. you create a local reference to balance in line 74, then copy the slice here. Isn\u0027t line 74 redundant?",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
