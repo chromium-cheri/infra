@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package version
+package meta
 
 import (
 	"context"
@@ -15,8 +15,8 @@ import (
 	"infra/cmd/stable_version2/internal/cmd"
 )
 
-// Cmd version subcommand: Print version of stable_version2 tool.
-var Cmd = &subcommands.Command{
+// Version is a command that prints version of stable_version2 tool.
+var Version = &subcommands.Command{
 	UsageLine: "version",
 	ShortDesc: "print stable_version2 tool version",
 	LongDesc:  "Print stable_version2 tool version.",

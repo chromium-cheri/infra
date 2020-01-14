@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package update
+package meta
 
 import (
 	"fmt"
@@ -16,8 +16,8 @@ import (
 	"infra/cmd/stable_version2/internal/site"
 )
 
-// Cmd updates the stable_version2 tool.
-var Cmd = &subcommands.Command{
+// Update is the command to update the stable_version2 tool.
+var Update = &subcommands.Command{
 	UsageLine: "update",
 	ShortDesc: "update stable_version2 tool",
 	LongDesc: `Update stable_version2 tool.
