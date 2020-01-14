@@ -22,6 +22,30 @@
       "revId": "00b20bf3364368db4ff6a517c789264c82e37fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d7ebe5_f70aabf4",
+        "filename": "go/src/infra/libs/cros/stableversion/faft_version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-14T20:08:33Z",
+      "side": 1,
+      "message": "I will clean that up in a subsequent CL.",
+      "parentUuid": "843b3e20_ea19e20b",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "00b20bf3364368db4ff6a517c789264c82e37fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
