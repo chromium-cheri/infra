@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7213a0e_7813763a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/client_duo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T05:20:54Z",
+      "side": 1,
+      "message": "I feel we have no need to set traffic ratio or set ratio to 1 for these apis because their callers are skylab tool with low frequency, if we have bad luck, they will never hit invv2...",
+      "revId": "e46bfd8d8d7694631c2ae12e412295c15d2f7bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
