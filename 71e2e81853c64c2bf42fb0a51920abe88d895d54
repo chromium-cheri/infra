@@ -22,6 +22,30 @@
       "revId": "71e2e81853c64c2bf42fb0a51920abe88d895d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b43d633_099ac2e0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T05:28:02Z",
+      "side": 1,
+      "message": "I just realize it\u0027s built-in function..",
+      "parentUuid": "3dd9b0be_439924aa",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "71e2e81853c64c2bf42fb0a51920abe88d895d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
