@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5c12b577_5d3fc5fd",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T01:29:08Z",
+      "side": 1,
+      "message": "I disagree about the ease of use. Right now nothing is using the other methods *and* there\u0027re no tests (and no reasonable way to add unit tests). Even if the methods work right now, there\u0027s nothing preventing them from breaking the moment this file is modified next and nobody will notice them breaking. The moment somebody tries to actually use this API after that they might be in for a unpleasant surprise and learn why the previously unused code is not working. In that instance it would be easier for them to write something from scratch.",
+      "parentUuid": "3676ddb6_8650fdba",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9a4c1fd_127a4c94",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I disagree. I think it is basically never a good idea to implement an interface without an assertion of this type to verify that the type is a valid instance of the interface.",
       "parentUuid": "a9a4c1fd_127a4c94",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "791b867e_e3f4971c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T01:29:08Z",
+      "side": 1,
+      "message": "That\u0027s fair.",
+      "parentUuid": "c3de0d5a_35268385",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -671,6 +719,30 @@
       "side": 1,
       "message": "Not necessary, all that complication is delegated to gs.Path/gs.MakePath. Good catch that I misused it, though, will change name.",
       "parentUuid": "8a78a13a_21db4be6",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc7ad0a4_c595df56",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T01:29:08Z",
+      "side": 1,
+      "message": "That\u0027s exactly what I\u0027m worried about \"all that complication [being] delegated to gs.Path/gs.MakePath\" - it\u0027s hard to convince myself that this function will do what we want it to do.",
+      "parentUuid": "46908e72_ebcbbc53",
       "range": {
         "startLine": 96,
         "startChar": 5,
