@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38a0a0cb_72a72259",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T18:54:52Z",
+      "side": 1,
+      "message": "I\u0027d recommend message rather than scalar\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/api.md?cl\u003dhead##19-make-repeated-fields-messages-not-scalar-types",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "17e7ab56f319eb5609af448fe03f85534a9a3efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

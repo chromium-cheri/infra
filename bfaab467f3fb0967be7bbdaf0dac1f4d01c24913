@@ -595,6 +595,30 @@
     },
     {
       "key": {
+        "uuid": "07017602_8acacb36",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T18:54:52Z",
+      "side": 1,
+      "message": "Separator: \n- my intuition is that something other than : is probably preferred as the separator, since this is also used for a custom method (https://aip.dev/136)\n- I\u0027d also prefer not committing to anything about the format of the id part of the HotlistItem\u0027s resource name. We can use project + local id with some separator, but I\u0027d rather not have clients rely on that.\n\n\nPlans for Issue: [this discussion is outside the scope of what\u0027s needed for this CL]\n\n- A parent field may make sense (https://aip.dev/122#fields-representing-a-resources-parent)\n  - My intuition is that issue.parent is a cleaner way to find the project than regexp_extract on issue.name\n- For similar reasons, I think a local_id makes sense, given that this is a user-facing field and my preference is for string parsing not to be required in order for a client to find it.\n\n- I\u0027m OK with keeping global_id out of the API",
+      "parentUuid": "bff79f2b_0dfea500",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b8fba71_8a55cbe9",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -1016,6 +1040,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b948e38e_f4c7f84c",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T18:54:52Z",
+      "side": 1,
+      "message": "Thank you for explaining. Sounds great.",
+      "parentUuid": "389bd4e4_fd0caf02",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
