@@ -12,6 +12,7 @@ from google.protobuf import symbol_database as _symbol_database
 _sym_db = _symbol_database.Default()
 
 
+from google.api import resource_pb2 as google_dot_api_dot_resource__pb2
 
 
 DESCRIPTOR = _descriptor.FileDescriptor(
@@ -19,8 +20,9 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='monorail.v1',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=_b('\n$api/v1/api_proto/issue_objects.proto\x12\x0bmonorail.v1\"&\n\x05Issue\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0f\n\x07summary\x18\x02 \x01(\tb\x06proto3')
-)
+  serialized_pb=_b('\n$api/v1/api_proto/issue_objects.proto\x12\x0bmonorail.v1\x1a\x19google/api/resource.proto\"j\n\x05Issue\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0f\n\x07summary\x18\x02 \x01(\t:B\xea\x41?\n\x13\x61pi.crbug.com/Issue\x12(project/{project_name}/issues/{issue_id}\"!\n\x0fIssueListColumn\x12\x0e\n\x06\x63olumn\x18\x01 \x01(\tb\x06proto3')
+  ,
+  dependencies=[google_dot_api_dot_resource__pb2.DESCRIPTOR,])
 
 
 
@@ -52,17 +54,49 @@ _ISSUE = _descriptor.Descriptor(
   nested_types=[],
   enum_types=[
   ],
+  serialized_options=_b('\352A?\n\023api.crbug.com/Issue\022(project/{project_name}/issues/{issue_id}'),
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=80,
+  serialized_end=186,
+)
+
+
+_ISSUELISTCOLUMN = _descriptor.Descriptor(
+  name='IssueListColumn',
+  full_name='monorail.v1.IssueListColumn',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='column', full_name='monorail.v1.IssueListColumn.column', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=_b("").decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
   serialized_options=None,
   is_extendable=False,
   syntax='proto3',
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=53,
-  serialized_end=91,
+  serialized_start=188,
+  serialized_end=221,
 )
 
 DESCRIPTOR.message_types_by_name['Issue'] = _ISSUE
+DESCRIPTOR.message_types_by_name['IssueListColumn'] = _ISSUELISTCOLUMN
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
 Issue = _reflection.GeneratedProtocolMessageType('Issue', (_message.Message,), dict(
@@ -72,5 +106,13 @@ Issue = _reflection.GeneratedProtocolMessageType('Issue', (_message.Message,), d
   ))
 _sym_db.RegisterMessage(Issue)
 
+IssueListColumn = _reflection.GeneratedProtocolMessageType('IssueListColumn', (_message.Message,), dict(
+  DESCRIPTOR = _ISSUELISTCOLUMN,
+  __module__ = 'api.v1.api_proto.issue_objects_pb2'
+  # @@protoc_insertion_point(class_scope:monorail.v1.IssueListColumn)
+  ))
+_sym_db.RegisterMessage(IssueListColumn)
 
+
+_ISSUE._options = None
 # @@protoc_insertion_point(module_scope)
