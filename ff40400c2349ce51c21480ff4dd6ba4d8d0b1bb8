@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a74cce1a_f06ea28d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T05:46:13Z",
+      "side": 1,
+      "message": "so seems all the below functions only belong to the checks of stable_version tool itself. why not move all of them to internal/cmd/meta?",
+      "revId": "ff40400c2349ce51c21480ff4dd6ba4d8d0b1bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d5d34b1_eb51d457",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update/update.go",
         "patchSetId": 4
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "This is the new way of organizing subcommands. We\u0027re trying to keep as few things visible as possible.\n\nhttp://crbug.com/950675",
       "parentUuid": "5d5d34b1_eb51d457",
+      "revId": "ff40400c2349ce51c21480ff4dd6ba4d8d0b1bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cbfb29d_8341742d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/update/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T05:46:13Z",
+      "side": 1,
+      "message": "so why not follow \"meta/update.go\" path in skylab?",
+      "parentUuid": "446353f2_fe174b88",
       "revId": "ff40400c2349ce51c21480ff4dd6ba4d8d0b1bb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
