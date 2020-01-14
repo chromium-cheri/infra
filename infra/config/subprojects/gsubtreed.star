@@ -10,6 +10,7 @@ load('//lib/infra.star', 'infra')
 def gsubtreed_cron(
       name,
       target_repo,
+      cores=None,
       execution_timeout=None,
       schedule=None,
   ):
@@ -26,7 +27,7 @@ def gsubtreed_cron(
       dimensions = {
           'os': 'Ubuntu-16.04',
           'cpu': 'x86-64',
-          'cores': '2',
+          'cores': cores or '2',
           'pool': 'luci.infra.cron',
           'builderless': '1',
       },
@@ -44,6 +45,7 @@ def gsubtreed_cron(
 gsubtreed_cron(
     name = 'gsubtreed-chromium',
     target_repo = 'https://chromium.googlesource.com/chromium/src',
+    cores = '8',
     # Re-bootstrapping chromium repo takes 1+ hours.
     execution_timeout = 3 * time.hour,
     # We want to have minimal delay.
