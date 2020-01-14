@@ -301,6 +301,45 @@ func UpdateDeviceSetup(ctx context.Context, devices []*lab.ChromeOSDevice) (Devi
 	return updatingResults, nil
 }
 
+// UpdateDutMeta updates dut serial number and hwid for a given host.
+func UpdateDutMeta(ctx context.Context, meta map[string]map[string]string) (DeviceOpResults, error) {
+	ids := make([]string, 0, len(meta))
+	for i := range meta {
+		ids = append(ids, i)
+	}
+	results := GetDevicesByIds(ctx, ids)
+
+	var updateResults DeviceOpResults
+	for _, r := range results {
+		if r.Err != nil {
+			continue
+		}
+		var labData lab.ChromeOSDevice
+		if err := r.Entity.GetCrosDeviceProto(&labData); err != nil {
+			logging.Debugf(ctx, "fail to parse proto for entity: %#v", r.Entity)
+			continue
+		}
+		hn := r.Entity.Hostname
+		labData.SerialNumber = meta[hn]["serial_number"]
+		labData.ManufacturingId.Value = meta[hn]["hwid"]
+
+		r := DeviceOpResult{
+			Entity: &DeviceEntity{
+				ID:     r.Entity.ID,
+				Parent: fakeAcestorKey(ctx),
+			},
+			Data: &labData,
+		}
+		updateResults = append(updateResults, r)
+	}
+	f := updateEntities(ctx, updateResults, nil)
+
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		return updateResults, err
+	}
+	return updateResults, nil
+}
+
 // UpdateDutsStatus updates dut status of testing related.
 func UpdateDutsStatus(ctx context.Context, states []*lab.DutState) (DeviceOpResults, error) {
 	maxLen := len(states)

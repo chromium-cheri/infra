@@ -239,6 +239,19 @@ func (is *InventoryServerImpl) UpdateDutsStatus(ctx context.Context, req *api.Up
 	if err = req.Validate(); err != nil {
 		return nil, err
 	}
+
+	var meta map[string]map[string]string
+	for _, d := range req.GetDutMetas() {
+		meta[d.GetChromeosDeviceId()] = map[string]string{
+			"serial_number": d.GetSerialNumber(),
+			"hwid":          d.GetHwID(),
+		}
+	}
+	_, err = datastore.UpdateDutMeta(ctx, meta)
+	if err != nil {
+		return nil, err
+	}
+
 	updatingResults, err := datastore.UpdateDutsStatus(changehistory.Use(ctx, req.Reason), req.States)
 	if err != nil {
 		return nil, err
