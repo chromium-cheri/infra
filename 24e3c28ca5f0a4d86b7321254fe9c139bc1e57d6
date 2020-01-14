@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3676ddb6_8650fdba",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "I want the semantics to match as much as is feasible, for ease of use. It wasn\u0027t much extra work to do so.",
+      "parentUuid": "89ef443c_31779b38",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9a4c1fd_127a4c94",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -92,6 +116,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3de0d5a_35268385",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "I disagree. I think it is basically never a good idea to implement an interface without an assertion of this type to verify that the type is a valid instance of the interface.",
+      "parentUuid": "a9a4c1fd_127a4c94",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "37ac87fe_6e1acb7a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "I tried to match the semantics of gs.Writer as closely as possible for ease of use in parallel. It\u0027s more useful here than there, as well, since it is meaningful on a failure to know how much, if anything, was uploaded. (Admittedly, there it\u0027s minimally useful over a boolean \"uploaded something/nothing\".)",
+      "parentUuid": "f620f317_b8a8903a",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 12
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a510aca3_b78110a7",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -161,6 +233,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ee5330_0664c864",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a510aca3_b78110a7",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -187,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "7bd9fff2_481fd826",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0baa07f6_a7324b59",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acb53f67_5ae3680b",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -207,6 +327,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f36d51_c17b4171",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acb53f67_5ae3680b",
+      "range": {
+        "startLine": 48,
+        "startChar": 49,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "05d99b6b_f821cc88",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "This makes the type explicit.",
+      "parentUuid": "1dca7d90_7823399e",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8f992c4_c3ca4a44",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -253,6 +421,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c72c7d78_340b47de",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "This won\u0027t error if the filepath.Rel call doesn\u0027t. Will add comment.",
+      "parentUuid": "a8f992c4_c3ca4a44",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 23
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -279,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "10912236_dfbd565d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a974b7_3920f1c1",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a2834c9_4d5c29a3",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -299,6 +515,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7ff00b_81bfcd1c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Keeping it for gs.Writer semantics.",
+      "parentUuid": "2a2834c9_4d5c29a3",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -325,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "4da82a6d_983f1cbb",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Writer semantics.",
+      "parentUuid": "4a10fcc0_0c9861e9",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90886396_a055e481",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -348,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "c19bfeac_6262e124",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90886396_a055e481",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 1
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a78a13a_21db4be6",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -359,6 +647,30 @@
       "writtenOn": "2020-01-14T00:10:21Z",
       "side": 1,
       "message": "I would add a simple test involving a reasonable path for this to make sure that it doesn\u0027t do anything unexpected, particularly with regard to trailing \u0027/\u0027.\n\nIn particular, right now it\u0027s comparing a local path (\"path\") with a GS path (the output of \"MakePath\") which I\u0027m guessing is not the desired behavior.",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46908e72_ebcbbc53",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-14T01:12:52Z",
+      "side": 1,
+      "message": "Not necessary, all that complication is delegated to gs.Path/gs.MakePath. Good catch that I misused it, though, will change name.",
+      "parentUuid": "8a78a13a_21db4be6",
       "range": {
         "startLine": 96,
         "startChar": 5,
