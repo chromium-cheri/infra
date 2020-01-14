@@ -42,7 +42,7 @@ class DetectFlakesCronJob(BaseHandler):
       # executed at any time to avoid any potential race condition.
       taskqueue.add(
           method='GET',
-          queue_name=constants.FLAKE_DETECTION_QUEUE,
+          queue_name=constants.FLAKE_DETECTION_MULTITASK_QUEUE,
           target=constants.FLAKE_DETECTION_BACKEND,
           url='/flake/detection/task/detect-flakes?flake_type={}'.format(
               urllib2.quote(FLAKE_TYPE_DESCRIPTIONS[flake_type])))
