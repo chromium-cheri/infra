@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fbc59fbe_fa493a68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T00:19:53Z",
+      "side": 1,
+      "message": "it\u0027s beyond the scope of this small bug. (and I don\u0027t want to do this because it\u0027s very low priority and this cmd should be replaced by some other recipes or workflows.",
+      "parentUuid": "580286f7_b454094e",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53a54df1_08c9627b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ec122422_3f5b8643",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T00:19:53Z",
+      "side": 1,
+      "message": "swarming handles such string well: https://chromeos-swarming.appspot.com/task?d\u003dtrue\u0026id\u003d49ba3c00caa5bd10",
+      "parentUuid": "53a54df1_08c9627b",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6180034e_f4079cfa",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2020-01-13T21:34:44Z",
       "side": 1,
       "message": "Please validate the lease reason against a regex.",
+      "revId": "48932351af67c60c51051a717579376e0768b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df64a05c_d7fbefd0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T00:19:53Z",
+      "side": 1,
+      "message": "why? I put a length check here just because it\u0027s hard to show long reason.",
+      "parentUuid": "6180034e_f4079cfa",
       "revId": "48932351af67c60c51051a717579376e0768b0ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
