@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50ca69c2_961bf28e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T23:33:00Z",
+      "side": 1,
+      "message": "it\u0027s missing the part to assign the DUT to PROD or Staging drone.",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "11890de98d2040d35cff11991a9849bad77a4a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c02dfc8_c2993eb5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T23:33:00Z",
+      "side": 1,
+      "message": "why not check this when assigning new ones in inventory v2?",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "11890de98d2040d35cff11991a9849bad77a4a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d933c2f_d66383e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T23:33:00Z",
+      "side": 1,
+      "message": "devicesToAdd? then line 85 is saved",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "11890de98d2040d35cff11991a9849bad77a4a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b192e878_57955243",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-14T23:33:00Z",
+      "side": 1,
+      "message": "should be a helper function",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 4
+      },
+      "revId": "11890de98d2040d35cff11991a9849bad77a4a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
