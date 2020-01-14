@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1d6b0d9_6a1e184a",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-14T21:54:12Z",
+      "side": 1,
+      "message": "This url carries the |flake_type| parameter, which can be used to differentiate different types of flakes, so it\u0027s not strictly necessary to differentiate them in the url itself, but I\u0027m happy to change this according to your comment if you prefer this scheme, please let me know.",
+      "parentUuid": "debaa317_090890a4",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "f2c9eeec2cabc63663fa756c8ebf6e63ef615a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "877a2083_821d93ff",
         "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "f2c9eeec2cabc63663fa756c8ebf6e63ef615a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b17b62_5d56995e",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-14T21:54:12Z",
+      "side": 1,
+      "message": "See discussion in the other comment.",
+      "parentUuid": "877a2083_821d93ff",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "revId": "f2c9eeec2cabc63663fa756c8ebf6e63ef615a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
