@@ -74,7 +74,7 @@ func (e emptyError) Error() string {
 func (g *InventoryStore) commitInfrastructure(ctx context.Context, changed map[string]string, toDelete map[string]bool, path string) error {
 	is, err := inventory.WriteInfrastructureToString(g.Infrastructure)
 	if err != nil {
-		return errors.Annotate(err, "inventory store commit").Err()
+		return errors.Annotate(err, "inventory store commit [634bb5c6-1546-4615-a590-568eb0d22921]").Err()
 	}
 	if is != g.latestFiles[path] {
 		changed[path] = is
@@ -136,12 +136,12 @@ func (g *InventoryStore) commitAll(ctx context.Context, reason string) (string, 
 
 	cn, err := commitFileContents(ctx, g.gerritC, ic.Project, ic.Branch, g.latestSHA1, reason, changed)
 	if err != nil {
-		return "", errors.Annotate(err, "inventory store commit").Err()
+		return "", errors.Annotate(err, "inventory store commit [09758102-c4db-40c0-8471-16ab6d748a8b]").Err()
 	}
 
 	u, err := changeURL(ic.GerritHost, ic.Project, cn)
 	if err != nil {
-		return "", errors.Annotate(err, "inventory store commit").Err()
+		return "", errors.Annotate(err, "inventory store commit [92ef3b2b-ad24-43d8-9153-94ff38877e79]").Err()
 	}
 
 	// Successful commit implies our refreshed data is not longer current, so
@@ -186,14 +186,14 @@ func (g *InventoryStore) Commit(ctx context.Context, reason string) (string, err
 	}
 
 	if g.latestSHA1 == "" {
-		return "", errors.New("can not commit invalid store")
+		return "", errors.New("can not commit invalid store [acb5f565-01e7-4645-ae84-28b752cc41d8]")
 	}
 
 	changed := make(map[string]string)
 
 	ls, err := inventory.WriteLabToString(g.Lab)
 	if err != nil {
-		return "", errors.Annotate(err, "inventory store commit").Err()
+		return "", errors.Annotate(err, "inventory store commit [091f9da9-a257-4006-b001-378ba1eb1a44]").Err()
 	}
 	if ls != g.latestFiles[ic.LabDataPath] {
 		changed[ic.LabDataPath] = ls
@@ -201,24 +201,24 @@ func (g *InventoryStore) Commit(ctx context.Context, reason string) (string, err
 
 	is, err := inventory.WriteInfrastructureToString(g.Infrastructure)
 	if err != nil {
-		return "", errors.Annotate(err, "inventory store commit").Err()
+		return "", errors.Annotate(err, "inventory store commit [73831975-57da-4755-a35e-a9c5e00cb1aa]").Err()
 	}
 	if is != g.latestFiles[ic.InfrastructureDataPath] {
 		changed[ic.InfrastructureDataPath] = is
 	}
 
 	if len(changed) == 0 {
-		return "", emptyError{errors.New("inventory store commit: nothing to commit")}
+		return "", emptyError{errors.New("inventory store commit [cadc8b4b-ad37-495f-b59d-e2b977179ee0]: nothing to commit")}
 	}
 
 	cn, err := commitFileContents(ctx, g.gerritC, ic.Project, ic.Branch, g.latestSHA1, reason, changed)
 	if err != nil {
-		return "", errors.Annotate(err, "inventory store commit").Err()
+		return "", errors.Annotate(err, "inventory store commit [1138bdde-8d8c-48a9-a565-ac1f91771c63]").Err()
 	}
 
 	u, err := changeURL(ic.GerritHost, ic.Project, cn)
 	if err != nil {
-		return "", errors.Annotate(err, "inventory store commit").Err()
+		return "", errors.Annotate(err, "inventory store commit [b8c6d27d-3d9d-44f2-8933-4494fae7f5fa]").Err()
 	}
 
 	// Successful commit implies our refreshed data is not longer current, so
