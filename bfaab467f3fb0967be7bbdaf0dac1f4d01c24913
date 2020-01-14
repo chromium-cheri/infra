@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "53ab7ffd_2b3fa3b3",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-14T07:49:40Z",
+      "side": 1,
+      "message": "Would we ever have a case in the future where we add more privacy options, making PRIVATE no longer the default?",
+      "parentUuid": "c6346722_daf82497",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "221ff504_1b93ff8c",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -392,6 +416,30 @@
       "side": 1,
       "message": "re 5)\nyes, that\u0027s basically how we\u0027d implement it. Also, one of those item fields should be repeated\nMoveRank(moved_itme_names, target_item_name, before/after) so we can move many at once.\n\nIt IS optimized around the \"drag and drop\", and i\u0027ve thought about whether that\u0027s necessary/bad/etc. \nI think even if we don\u0027t care about \"drag and drop\", this is still a good way to do things? \n\nI don\u0027t think we should have users updating the ranks directly themselves. Because in the backend, we store the ranks as ~10 apart from each other (e.g. rank \u003d 10, rank \u003d 20, rank \u003d 30) so that when one item gets re-ranked we\u0027ll probably only have to update the rank of that one item, rather than shifting all the item ranks by one. \nBut for user-friendly purposes, we don\u0027t reveal these exact ranks to users. we turn rank \u003d 10, rank \u003d 15, rank \u003d 20, into rank\u003d1, rank\u003d2, rank\u003d3 before returning.",
       "parentUuid": "0232bc61_f9efb13e",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e54973e0_e85c83aa",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-14T07:49:40Z",
+      "side": 1,
+      "message": "I think I would expect the API to take an index, similar to Python\u0027s insert() or JS\u0027s splice().\nMoveItems(index, hotlist_item_names)\n\nFrom the frontend\u0027s perspective it doesn\u0027t really matter, since we can do the conversion easily, but it seems cleaner to avoid having a before/after enum.",
+      "parentUuid": "1cd7b756_0f7ee2ef",
       "range": {
         "startLine": 51,
         "startChar": 8,

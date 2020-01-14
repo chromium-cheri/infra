@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "65d0911c_65ac8861",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-14T07:49:40Z",
+      "side": 1,
+      "message": "From my understanding of that LUCI domain bikeshed thread, seems like this should be something like bugs.api.cr.dev ?",
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad8b36b8_96aeaff4",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 7
