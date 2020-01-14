@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6b598681_f1cccc30",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T14:59:55Z",
+      "side": 1,
+      "message": "anything is possible. But I don\u0027t think we\u0027d ever want to and I don\u0027t think it\u0027s a good idea to not have the default be PRIVATE. If we ever add more privacy options, it would be at levels less private than PRIVATE.",
+      "parentUuid": "53ab7ffd_2b3fa3b3",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "221ff504_1b93ff8c",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -449,6 +473,30 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80cf8e85_83fe49cc",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-14T14:59:55Z",
+      "side": 1,
+      "message": "OK, sounds good. AFAIK, this doen\u0027t result in any changes in the current CL.",
+      "parentUuid": "e54973e0_e85c83aa",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
