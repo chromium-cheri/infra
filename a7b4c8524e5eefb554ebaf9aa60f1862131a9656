@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9fe1d00b_8aa7ec24",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T21:23:16Z",
+      "side": 1,
+      "message": "I missed this email, so I\u0027m glad you brought it up.\n\nOverall, I also prefer keeping as is.\n\nIf we move to GKE we\u0027ll need lots of changes to the API anyway.\n\nResolving for now, but, Dave, feel free to escalate if you disagree.",
+      "parentUuid": "0b41506f_ccd04ecb",
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad8b36b8_96aeaff4",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 7
