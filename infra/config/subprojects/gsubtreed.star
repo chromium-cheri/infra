@@ -26,7 +26,7 @@ def gsubtreed_cron(
       dimensions = {
           'os': 'Ubuntu-16.04',
           'cpu': 'x86-64',
-          'cores': '2',
+          'cores': '8',
           'pool': 'luci.infra.cron',
           'builderless': '1',
       },
