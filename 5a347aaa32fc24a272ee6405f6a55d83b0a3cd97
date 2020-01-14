@@ -16,6 +16,24 @@
       "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816c1bd4_4383e939",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-14T00:38:07Z",
+      "side": 1,
+      "message": "during manual testing I discovered that we incorrectly wrap large numbers on the command line.\n\nI can use a different bug if it\u0027s important to use a different bug.",
+      "parentUuid": "1f079442_73f0eb56",
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
