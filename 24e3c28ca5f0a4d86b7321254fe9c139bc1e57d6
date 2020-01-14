@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c6731c7_eefb10d5",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-14T00:17:14Z",
+      "side": 1,
+      "message": "I also strongly recommend you test the library using a very simple wrapper binary, smth like crrev.com/c/1978250.",
+      "parentUuid": "12184ff6_907df2b2",
+      "range": {
+        "startLine": 1,
+        "startChar": 8,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89ef443c_31779b38",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
