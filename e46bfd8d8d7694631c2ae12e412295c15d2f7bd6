@@ -16,6 +16,24 @@
       "revId": "e46bfd8d8d7694631c2ae12e412295c15d2f7bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87fc23bb_b00fbd6b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/client_duo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-14T07:39:05Z",
+      "side": 1,
+      "message": "I see. But it does no harm and eventually, we will remove it after migration.\n\nWe can also gain some flexibility for the migration test: either set it to 0 to disable, or 100 to fully enable. Why not keep it?",
+      "parentUuid": "f7213a0e_7813763a",
+      "revId": "e46bfd8d8d7694631c2ae12e412295c15d2f7bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
