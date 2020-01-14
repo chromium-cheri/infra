@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad8b36b8_96aeaff4",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "totally optional nit: I prefer a blank line after the type definition\n\nthis seems to also be what they show in the AIP. https://aip.dev/123",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43c7ef70_639e2042",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "Some guidance might be helpful in a comment here.\n\nAre there any constraints on the display name? \n\nFor example, I see in the UI we have the following\n\n  Invalid hotlist name. Please make sure your hotlist name begins with a letter followed by any number of letters, numbers, -\u0027s, and .\u0027s",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b075c33_f05dc697",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "if we decide to keep it, this will also need a type annotation",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01be5942_b2cb8bf0",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "I assume we return NOT_FOUND if the Hotlist named does not exist.\n\nIf the name is empty do we want to \na) return NOT_FOUND\nb) return INVALID_ARGUMENT\nc) https://aip.dev/134#create-or-update\n\nI have a mild preference for a), but don\u0027t care much",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 62
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f92fc78a_04ea8c97",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "I\u0027m guessing with prpc it\u0027s not easy to have something closer to resource oriented?\n\ne.g. /prpc/monorail.v1.Features/hotlists/hotlist_id/update\n\nIf not, then I\u0027d suggest we make the proto namespace match the main resource wherever possible. In other words, rename this file to hotlists.proto",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507a1753_3e6d8a44",
+        "filename": "appengine/monorail/api/v1/api_proto/features.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "Some cleanup needed on this comment I think.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 75
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca321f4_623e3781",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "Please add a comment. At least in the UI, summary has an enforced max length. \nIt seems to allow any characters.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "a7b4c8524e5eefb554ebaf9aa60f1862131a9656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

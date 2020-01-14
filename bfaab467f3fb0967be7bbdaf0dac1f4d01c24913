@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c6346722_daf82497",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "Great, I agree with the exception.",
+      "parentUuid": "9c15bc8e_1f06b600",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "221ff504_1b93ff8c",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "56235fca_ec1e7ff5",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "I\u0027m not seeing this in the most recent patchset",
+      "parentUuid": "3048296e_3722f00d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0198ff40_b0a2f5b0",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -284,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "0232bc61_f9efb13e",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "TLDR, it seems like leaving it as its own resource is probably the right thing to do based on 2) below.\n\n----\nSome thoughts on whether it is positive or negative to move the items into the Hotlist itself\n\n1. Minor positive: one less API call needed in the common case where the user wants all of the items on the hotlist call.\n\n2. Negative: we would have no way to implement pagination on the list, which could theoretically become a scaling issue.\n\n2. Neutral: in UpdateHotlist, hotlist_items would be append only by default, which seems reasonable.\n\n3. Minor positive: Avoids the naming issue below, and avoids the need for a rank field\n\n4. Minor positive: I can\u0027t think of any cases where a user would want to make a Get method call for HotlistItem\n\n5. Neutral: I\u0027m trying to think about how we\u0027ll implement reranking in these two cases. It seems like it isn\u0027t so different either way\n\nLooking at how BlockedOn reranking is implemented, it seems we optimized the API around the \"drag and drop\" use case.\n\nLet me know if this looks right for how we\u0027d implement them\n\nhotlists/hotlist_id/items:MoveRank(hotlist_item_name_1, hotlist_item_name_2, before/after enum)\n\nhotlists/hotlist_id:MoveIssue(issue_name_1, issue_name_2, enum for before/after)\n\n6. Minor negative: we\u0027d probably need to have a hotlist_items_remove in the UpdateHotlist call",
+      "parentUuid": "bf667cd8_792c4f0d",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc89a9f0_33094c24",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 6
@@ -319,6 +391,30 @@
       "side": 1,
       "message": "If we have project_name/issue_id given in an issue_ref instead, how will one item\u0027s resource name differ from the others? by `rank`?\nOr do you mean that we should have project_name/issue_id in an issue_ref in addition to having them in the resource name? I prefer to not have the same information in two places as we\u0027d have to decide and explain how we handle discrepancies",
       "parentUuid": "dc89a9f0_33094c24",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed88976_0cd3a764",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "The ID would probably be a string that is opaque to the user about how it is generated. (e.g. a hash of the project_name/issue_id, or it could be the global issue id)\n\nIt probably shouldn\u0027t be rank, since that\u0027s not immutable.\n\nMy biggest concerns are\n\n1) for it to not have an extra / in the name.\n\n2) for users to not have to parse the resource name in order to find the referenced issue.",
+      "parentUuid": "8e98ca9e_f2c297c4",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -707,6 +803,30 @@
     },
     {
       "key": {
+        "uuid": "94933fbf_c258f90d",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "Got it. Just checking my understanding\n\nIt sounds like there needs to be an InviteToLinkAccount or something like that custom method\nuser_a either via API or via frontend sends invite to user_b -\u003e email\nuser_b opens email -\u003e lands on our frontend\nfrontend sends RPC -\u003e AcceptLinkedAccountInvite(user_a) ... or something like that",
+      "parentUuid": "6c5f2542_90a3d755",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2421950_683890cf",
         "filename": "appengine/monorail/google/api/annotations.proto",
         "patchSetId": 6
@@ -739,6 +859,24 @@
       "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6714ff4d_c608f3c6",
+        "filename": "appengine/monorail/google/api/annotations.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T00:54:57Z",
+      "side": 1,
+      "message": "ah! great point about the imports. thanks",
+      "parentUuid": "8eb9874f_d74d49ec",
+      "revId": "bfaab467f3fb0967be7bbdaf0dac1f4d01c24913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
