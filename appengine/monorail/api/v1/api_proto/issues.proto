@@ -7,15 +7,23 @@ syntax = "proto3";
 
 package monorail.v1;
 
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
 import "api/v1/api_proto/issue_objects.proto";
 
+// Issues service includes all methods needed for managing Issues.
 service Issues {
+  // Returns the requested Issue.
   rpc GetIssue (GetIssueRequest) returns (Issue) {}
 }
 
 
+// Request used for getting an issue.
 // Next available tag: 2
 message GetIssueRequest {
-  // The name of the issue to request, see Issue.name.
-  string name = 1;
+  // The name of the issue to request.
+  string name = 1 [
+      (google.api.resource_reference) = {type: "api.crbug.com/Issue"},
+      (google.api.field_behavior) = REQUIRED ];
 }
