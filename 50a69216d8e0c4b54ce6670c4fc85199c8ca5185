@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53ad74dd_3036d70e",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "Nit:\nMaybe just \n\n// A user-owned list of Issues.\n\nIf we want to comment on cross-project, we might want to add more context that most things in monorail are only intra-project.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77810821_8f931e6c",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure where we\u0027ll want to comment about what the different roles can do. Perhaps in the top level comment of this message?\n\nOne specific clarification: can a user create a hotlist with someone else as the owner?\n- If not, we may want to make owner OUTPUT_ONLY and offer a separate TransferOwnership method rather than allowing it to be modified in Update",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0b4265_b4e518f9",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "shown on",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 57
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86c0512_84f53fda",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "owners and editors",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7078d09f_18a2d5cf",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "// Represents the position of an Issue in a Hotlist.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "559e050c_7d58134e",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "Perhaps this is a good place to comment on the errors that can be returned.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "581ec0c0_240f4534",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "For my own consistency do we call it \u0027issue list view\u0027 or \u0027issues list view\u0027?\n\nIf plural, should we also make that the message name?",
+      "range": {
+        "startLine": 32,
+        "startChar": 63,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691e6333_a2f5a225",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "Specifies a column in an issues list view.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 57
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54110724_01bad88e",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "This will probably need explanation about what kind of strings to expect here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b64880_5541f952",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "Although AIP isn\u0027t always consistent with what\u0027s in this example,\nhttps://github.com/googleapis/googleapis/blob/master/google/example/library/v1/library.proto\n\nRegardless, this example seems to propose a reasonable pattern of \u0027// The request message for Service.method.\u0027",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8fa786b_9d72e7ad",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-14T23:03:36Z",
+      "side": 1,
+      "message": "AIP seems to request we comment the resource pattern here\n\nhttps://aip.dev/131#request-message",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
