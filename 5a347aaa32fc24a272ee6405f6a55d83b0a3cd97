@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0e074141_6da76a0a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T08:29:18Z",
+      "side": 1,
+      "message": "Overall, we shouldn\u0027t allow user to pass in big number for lease, as we don\u0027t mean to support it. If it\u0027s larger than, let\u0027s say, 1 day, we should reject this request.\n\nSo this change should focus on we set a limit for the upper bound of the lease minutes. If larger than 1 or 2 day, or even larger than an int32... they should remove dut, not lease dut.",
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c6885395_e61f3f0c",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 1
@@ -117,6 +134,30 @@
       "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1040be70_869f1816",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T08:29:18Z",
+      "side": 1,
+      "message": "It makes the code very hard to understand, especially why an int32 * 60 will be larger than int64. I understand probably in a very rare case that golang has sth wrong. But I doubt if we really need to sacrifice the code\u0027s simplicity and readability with that.",
+      "parentUuid": "64767477_f51ad92b",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 2
+      },
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -261,6 +302,30 @@
       "side": 1,
       "message": "I added a check for c.leaseMinutes.\n\nThis check should still be here. The function has a cleaner API if it rounds all floating point numbers instead of wrapping negative numbers only.",
       "parentUuid": "74e8234f_91572323",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dfeb9bd_f442b9bb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T08:29:18Z",
+      "side": 1,
+      "message": "If the function should have a cleaner API to do what you think, it\u0027s a \"bigger\" function than we need for this subcommand. My understanding is that the reason that we have this method is only to limit an int64 number in the scope of int32, that\u0027s what \"smallInt\" means. Negative number should be purely filtered out and never get passed here.\n\nEven an int32 is too big for lease minutes. I would say a hardcode deadline of 7 days are good enough.",
+      "parentUuid": "4cde88db_57f7dc24",
       "range": {
         "startLine": 162,
         "startChar": 0,
