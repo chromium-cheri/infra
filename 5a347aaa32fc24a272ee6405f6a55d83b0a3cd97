@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "87e04c82_1469435b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-15T07:22:33Z",
+      "side": 1,
+      "message": "If it fires, that indicates a program bug. I\u0027m upgrading it to a panic.",
+      "parentUuid": "d447b9e0_b1b15f95",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 2
+      },
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2676f132_17dd5cb9",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 1
@@ -62,6 +86,24 @@
       "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f1e56b_5d1b4170",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-15T07:22:33Z",
+      "side": 1,
+      "message": "That is not what it does. It rounds it to a value that has type int64 but fits in an int32.\n\nI added a comment.",
+      "parentUuid": "2676f132_17dd5cb9",
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "dbc2d8b8_feace84b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-15T07:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e0d85a_36a4ba35",
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74e8234f_91572323",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 1
@@ -138,6 +198,30 @@
       "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cde88db_57f7dc24",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-15T07:22:33Z",
+      "side": 1,
+      "message": "I added a check for c.leaseMinutes.\n\nThis check should still be here. The function has a cleaner API if it rounds all floating point numbers instead of wrapping negative numbers only.",
+      "parentUuid": "74e8234f_91572323",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
