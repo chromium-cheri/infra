@@ -12,6 +12,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/swarming/proto/jsonrpc"
@@ -110,5 +111,13 @@ func (a *attempt) FetchResults(ctx context.Context, client swarming.Client, gf i
 	// Task is still running.
 	default:
 	}
+	return nil
+}
+
+func (a *attempt) TestCases() []*steps.ExecuteResponse_TaskResult_TestCaseResult {
+	return nil
+}
+
+func (a *attempt) PrejobSteps() []*steps.ExecuteResponse_TaskResult_TestCaseResult {
 	return nil
 }
