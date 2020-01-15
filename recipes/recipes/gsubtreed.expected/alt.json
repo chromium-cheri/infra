@@ -134,6 +134,19 @@
   },
   {
     "cmd": [
+      "git_cache.py",
+      "populate",
+      "--reset-fetch-config",
+      "--break-locks",
+      "--cache_dir",
+      "[CACHE]/builder/gsubtreed-work-dir",
+      "--verbose",
+      "https://host.googlesource.com/my/repo"
+    ],
+    "name": "populate"
+  },
+  {
+    "cmd": [
       "python",
       "-u",
       "[CACHE]/builder/solution/infra/run.py",
