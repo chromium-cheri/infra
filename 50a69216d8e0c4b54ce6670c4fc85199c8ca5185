@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "dfa1c3f5_c966e614",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-15T00:14:32Z",
+      "side": 1,
+      "message": "Got it.\n\nCan you file an issue to track the implementation of CreateHotlist, and add the comment that we need to decide our policy on creating hotlists for others?",
+      "parentUuid": "8726ce4a_dbfdc9ae",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b0b4265_b4e518f9",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 11
@@ -516,6 +540,30 @@
       "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48037ab_e389f845",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-15T00:14:32Z",
+      "side": 1,
+      "message": "Sounds good to me.\n\nMy personal preference is the same. Furthermore, we could easily backfill these comments in the future if for some reason we needed.",
+      "parentUuid": "ed9b8450_39c53ee3",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
