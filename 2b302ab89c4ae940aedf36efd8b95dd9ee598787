@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7220ae1_7c85b4a3",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-15T21:24:05Z",
+      "side": 1,
+      "message": "FYI, this logic prevents labels that are used to implement custom enum choices from showing up in the autocomplete. This logic was previously implemented by the GetLabelOptions API endpoint, but if we move this logic to the frontend, GetLabelOptions becomes unnecessary.",
+      "range": {
+        "startLine": 1125,
+        "startChar": 0,
+        "endLine": 1132,
+        "endChar": 5
+      },
+      "revId": "2b302ab89c4ae940aedf36efd8b95dd9ee598787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

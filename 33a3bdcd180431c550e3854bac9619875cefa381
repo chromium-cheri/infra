@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2b133af_51baf8f1",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-15T21:24:05Z",
+      "side": 0,
+      "message": "FYI, I removed this metric because I\u0027m pretty sure it was unused - This metric was added back when autocomplete fetching was one of the only asynchronous things we did on the issue detail page before it got rewritten. Now that everything is asynchronous, I don\u0027t think this is a super meaningful metric anymore.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 0,
+        "endLine": 1226,
+        "endChar": 3
+      },
+      "revId": "33a3bdcd180431c550e3854bac9619875cefa381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbd525f_8d9f0455",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-15T21:24:05Z",
+      "side": 0,
+      "message": "This fetch was redundant with the fetching that was already being done by \u003cmr-app\u003e/Redux.",
+      "revId": "33a3bdcd180431c550e3854bac9619875cefa381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

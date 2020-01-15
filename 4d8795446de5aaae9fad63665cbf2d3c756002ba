@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e67e5150_b0ad5cc7",
+        "filename": "appengine/monorail/templates/tracker/field-value-multi-user.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-15T21:24:05Z",
+      "side": 1,
+      "message": "By coding our custom fields of type user to use the same autocomplete store as the Owner field, I was able to switch from using data from the ListFields API endpoint to directly using the GetConfig response. \n\nThe ListFields API had an option that allowed it to fetch member information as well, for the purpose of populating user custom fields, but this was redundant with the information we already fetched in GetVisibleMembers.",
+      "revId": "4d8795446de5aaae9fad63665cbf2d3c756002ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
