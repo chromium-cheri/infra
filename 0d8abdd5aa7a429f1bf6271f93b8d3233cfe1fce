@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35170f48_7ae41782",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-15T23:55:31Z",
+      "side": 1,
+      "message": "In the future, please split out formatting changes to a separate CL.",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd21a55_8af01b92",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-15T23:55:31Z",
+      "side": 1,
+      "message": "ughh so many globals\nthanks, ES5.",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dbf011a_622638ae",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-15T23:55:31Z",
+      "side": 1,
+      "message": "I think this is fine because it\u0027s temporary, but I\u0027d like some kind of guarantee this will be called on all pages that have autocomplete.",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b8800f_81405250",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-15T23:55:31Z",
+      "side": 1,
+      "message": "Hm, should all fetch dispatches return the response?",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
