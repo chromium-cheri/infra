@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffe0e9f1_0f4a9c37",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-15T01:10:58Z",
+      "side": 1,
+      "message": "There\u0027s a potential bug that the data loaded here may overwrite the change made by anther thread.\n\nFor example, suppose there\u0027s thread to update servo setup data of the device. It loads the data from datastore after line 317 being executed, change the servo, and write back before line 359 being executed. And then the current start to save data, which may erase all servo changes.\n\nI suggest we just operate datastore directly (load, change, write) and protected by a transaction. The change history is nice to have, but not mandatory, I think, as it\u0027s just a temporary solution.",
+      "revId": "c16175495c4da03a431bd58385e5625fd78c892b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
