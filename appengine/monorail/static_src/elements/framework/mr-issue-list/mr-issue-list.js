@@ -151,6 +151,7 @@ export class MrIssueList extends connectStore(LitElement) {
           --mr-dropdown-menu-min-width: 150px;
         }
         tr {
+          background: white;
           padding: 0 8px;
         }
         tr[selected] {
@@ -213,7 +214,7 @@ export class MrIssueList extends connectStore(LitElement) {
 
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-      <tbody>
+      <thead>
         <tr class="first-row">
           <th class="first-column">
             <div class="edit-widget-container">
@@ -241,6 +242,8 @@ export class MrIssueList extends connectStore(LitElement) {
             ></mr-show-columns-dropdown>
           </th>
         </tr>
+      </thead>
+      <tbody>
         ${this._renderIssues()}
       </tbody>
       ${this.userDisplayName && html`
@@ -408,7 +411,6 @@ export class MrIssueList extends connectStore(LitElement) {
    * @return {TemplateResult}
    */
   _renderRow(issue, i, isHidden = false) {
-    const draggable = this.rerankEnabled && this.rerankEnabled(issue);
     const rowSelected = this._selectedIssues.has(issueRefToString(issue));
     const id = issueRefToString(issue);
     const cursorId = issueRefToString(this.cursor);
@@ -420,27 +422,15 @@ export class MrIssueList extends connectStore(LitElement) {
         ?selected=${rowSelected}
         ?cursored=${hasCursor}
         ?hidden=${isHidden}
-        draggable=${draggable}
         data-issue-ref=${id}
         data-index=${i}
-        @dragstart=${this._dragstart}
-        @dragend=${this._dragend}
-        @dragover=${this._dragover}
-        @drop=${this._dragdrop}
+        @mousedown=${this._onMouseDown}
         @focus=${this._setRowAsCursorOnFocus}
-        @click=${this._clickIssueRow}
-        @auxclick=${this._clickIssueRow}
         @keydown=${this._keydownIssueRow}
         tabindex="0"
       >
         <td class="first-column ignore-navigation">
           <div class="edit-widget-container">
-            ${draggable ? html`
-              <i
-                class="material-icons draggable"
-                title="Drag issue"
-              >drag_indicator</i>
-            ` : ''}
             ${this.selectionEnabled ? html`
               <input
                 class="issue-checkbox"
@@ -537,7 +527,7 @@ export class MrIssueList extends connectStore(LitElement) {
        * A function that takes in an issue and computes whether
        * reranking should be enabled for a given issue.
        */
-      rerankEnabled: {type: Object},
+      rerankEnabled: {type: Boolean},
       /**
        * Whether issues should be selectable or not.
        */
@@ -628,6 +618,8 @@ export class MrIssueList extends connectStore(LitElement) {
     this.selectionEnabled = false;
     /** @type {boolean} */
     this.starringEnabled = false;
+    /** @type {boolean} */
+    this.rerankEnabled = false;
     /** @type {Array} */
     this.columns = ['ID', 'Summary'];
     /** @type {Array<string>} */
@@ -661,6 +653,9 @@ export class MrIssueList extends connectStore(LitElement) {
 
     /** @type {number} */
     this._lastSelectedCheckbox = -1;
+
+    this._boundOnMouseMove = this._onMouseMove.bind(this);
+    this._boundOnMouseUp = this._onMouseUp.bind(this);
 
     // Expose page.js for stubbing.
     this._page = page;
@@ -1181,13 +1176,174 @@ export class MrIssueList extends connectStore(LitElement) {
   }
 
   /**
-   * Handle click and auxclick on issue row
    * @param {MouseEvent} event
    */
-  _clickIssueRow(event) {
-    if (event.button === PRIMARY_BUTTON || event.button === MIDDLE_BUTTON) {
-      this._maybeOpenIssueRow(
-          event, /* openNewTab= */ event.button === MIDDLE_BUTTON);
+  _onMouseDown(event) {
+    this._x = event.clientX;
+    this._y = event.clientY;
+    this._target = event.currentTarget;
+
+    window.addEventListener('mousemove', this._boundOnMouseMove);
+    window.addEventListener('mouseup', this._boundOnMouseUp);
+  }
+
+  /**
+   * @param {MouseEvent} event
+   */
+  _onMouseMove(event) {
+    if (!this.rerankEnabled || event.button !== PRIMARY_BUTTON) {
+      return;
+    }
+
+    // If the mouse has moved less than 5 pixels, it's a click.
+    // If more than 5 pixels, it's a drag.
+    const x = event.clientX - this._x;
+    const y = event.clientY - this._y;
+    if (!this._dragging && Math.sqrt(x * x + y * y) >= 5) {
+      this._startDrag();
+    }
+
+    if (this._dragging) {
+      this._continueDrag(x, y);
+    }
+  }
+
+  /**
+   * @param {MouseEvent} event
+   */
+  _onMouseUp(event) {
+    window.removeEventListener('mousemove', this._boundOnMouseMove);
+    window.removeEventListener('mouseup', this._boundOnMouseUp);
+
+    if (this._dragging) {
+      const x = event.clientX - this._x;
+      const y = event.clientY - this._y;
+      this._endDrag(x, y);
+    } else {
+      if (event.button === PRIMARY_BUTTON || event.button === MIDDLE_BUTTON) {
+        this._maybeOpenIssueRow(
+            event, /* openNewTab= */ event.button === MIDDLE_BUTTON);
+      }
+    }
+
+    this._target = null;
+  }
+
+  /**
+   */
+  _startDrag() {
+    this._dragging = true;
+    this._target.style.opacity = '0.74';
+
+    this._selectedIssues = new Set();
+    this._updateSelectedIssues([this._target.dataset.issueRef], true);
+  }
+
+  /**
+   * @param {number} x
+   * @param {number} y
+   */
+  _continueDrag(x, y) {
+    this._translateRows(x, y, false);
+  }
+
+  /**
+   * @param {number} x
+   * @param {number} y
+   */
+  _endDrag(x, y) {
+    // Transition the rows to their new positions.
+    this._translateRows(x, y, true);
+
+    // Reset stuff.
+    this._dragging = false;
+    this._target.style.opacity = '';
+
+    this._selectedIssues = new Set();
+    this.dispatchEvent(new CustomEvent('selectionChange'));
+
+    // Submit the change.
+    const height = this._target.getBoundingClientRect().height;
+    // TODO(dtu): This math isn't right if the rows are differing heights.
+    const delta = Math.floor(y / height);
+
+    if (delta !== 0) {
+      const from = Number.parseInt(this._target.dataset.index);
+      const to = Math.min(Math.max(from + delta, 0), this.issues.length - 1);
+
+      window.setTimeout(
+          this._rerankIssues.bind(this, from, to, this._target), 200);
+    }
+  }
+
+  /**
+   * @param {number} from
+   * @param {number} to
+   * @param {HTMLTableRowElement} target
+   */
+  async _rerankIssues(from, to, target) {
+    // Reset all transitions and transforms.
+    let sibling = target.parentNode.firstChild;
+    do {
+      if (sibling.nodeName === 'TR') {
+        sibling.style.transition = '';
+        sibling.style.transform = '';
+      }
+    } while (sibling = sibling.nextSibling);
+
+    // Fetch new issue list.
+    const newIssues = [...this.issues];
+    newIssues.splice(to, 0, newIssues.splice(from, 1)[0]);
+    this.issues = newIssues;
+
+    //
+    await this.updateComplete;
+
+    // Set the cursor to the new row.
+    this.shadowRoot.querySelector(`.list-row[data-index="${to}"]`).focus();
+  }
+
+  EASE_OUT_TRANSITION = 'transform 0.2s cubic-bezier(0, 0, 0.2, 1)';
+
+  /**
+   * @param {number} x
+   * @param {number} y
+   * @param {boolean} endDrag
+   */
+  _translateRows(x, y, endDrag) {
+    const height = this._target.getBoundingClientRect().height;
+    // TODO(dtu): This math isn't right if the rows are differing heights.
+    const delta = Math.min(Math.floor(y / height), this.issues.length - 1);
+    const index = Number.parseInt(this._target.dataset.index);
+
+    const start = delta <= 0 ? index + delta : index + 1;
+    const end = delta <= 0 ? index : index + delta + 1;
+    const siblingTransform = delta <= 0 ? height : -height;
+
+    let targetTransform = 0;
+    let sibling = this._target.parentNode.firstChild;
+    do {
+      if (sibling === this._target || sibling.nodeName != 'TR') {
+        continue;
+      }
+      const siblingIndex = Number.parseInt(sibling.dataset.index);
+      if (siblingIndex >= start && siblingIndex < end) {
+        sibling.style.transition = this.EASE_OUT_TRANSITION;
+        sibling.style.transform = `translate(0px, ${siblingTransform}px)`;
+        targetTransform += sibling.getBoundingClientRect().height;
+      } else {
+        sibling.style.transition = this.EASE_OUT_TRANSITION;
+        sibling.style.transform = '';
+      }
+    } while (sibling = sibling.nextSibling);
+
+    if (endDrag) {
+      targetTransform = delta <= 0 ? -targetTransform : targetTransform;
+      this._target.style.transition = this.EASE_OUT_TRANSITION;
+      this._target.style.transform = `translate(0px, ${targetTransform}px)`;
+    } else {
+      this._target.style.transition = '';
+      this._target.style.transform = `translate(${x}px, ${y}px`;
     }
   }
 
@@ -1205,7 +1361,8 @@ export class MrIssueList extends connectStore(LitElement) {
         (node.classList && node.classList.contains('ignore-navigation')));
     if (containsIgnoredElement) return;
 
-    const row = /** @type {HTMLTableRowElement} */ (rowEvent.currentTarget);
+    /** @type {HTMLTableRowElement} */
+    const row = this._target || rowEvent.currentTarget;
 
     const i = Number.parseInt(row.dataset.index);
 
