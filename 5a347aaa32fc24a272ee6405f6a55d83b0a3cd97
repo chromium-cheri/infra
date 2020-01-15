@@ -377,6 +377,30 @@
       "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a3ac6a6_8c035c4f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-15T18:29:29Z",
+      "side": 1,
+      "message": "Please mark a resolved issue unresolved to reopen it.\n\nDone.",
+      "parentUuid": "5dfeb9bd_f442b9bb",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
