@@ -35,7 +35,6 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
@@ -108,7 +107,7 @@ func (is *ServerImpl) RedeployDut(ctx context.Context, req *fleet.RedeployDutReq
 			newSpecs.GetId(), oldSpecs.GetId())
 	}
 
-	s, err := is.newStore(ctx)
+	ic, err := is.newInventoryClient(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -121,7 +120,7 @@ func (is *ServerImpl) RedeployDut(ctx context.Context, req *fleet.RedeployDutReq
 	if err != nil {
 		return nil, err
 	}
-	ds := redeployDUT(ctx, s, sc, attemptID, oldSpecs, newSpecs, req.GetActions(), req.GetOptions())
+	ds := redeployDUT(ctx, ic, sc, attemptID, oldSpecs, newSpecs, req.GetActions(), req.GetOptions())
 	updateDeployStatusIgnoringErrors(ctx, attemptID, ds)
 	return &fleet.RedeployDutResponse{DeploymentId: attemptID}, nil
 }
@@ -172,34 +171,12 @@ func (is *ServerImpl) DeleteDuts(ctx context.Context, req *fleet.DeleteDutsReque
 	if err = req.Validate(); err != nil {
 		return nil, err
 	}
-	s, err := is.newStore(ctx)
+	ic, err := is.newInventoryClient(ctx)
 	if err != nil {
 		return nil, err
 	}
-	var changeURL string
-	var removedIDs []string
-	f := func() error {
-		if err2 := s.Refresh(ctx); err2 != nil {
-			return err2
-		}
-		removedDUTs := removeDUTWithHostnames(s, req.Hostnames)
-		url, err2 := s.Commit(ctx, fmt.Sprintf("delete %d duts", len(removedDUTs)))
-		if gitstore.IsEmptyErr(err2) {
-			return nil
-		}
-		if err2 != nil {
-			return err2
-		}
-
-		// Captured variables only on success, hence at most once.
-		changeURL = url
-		removedIDs = make([]string, 0, len(removedDUTs))
-		for _, d := range removedDUTs {
-			removedIDs = append(removedIDs, d.GetCommon().GetId())
-		}
-		return nil
-	}
-	if err = retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "DeleteDut")); err != nil {
+	changeURL, removedIDs, err := ic.deleteDUTsFromFleet(ctx, req.Hostnames)
+	if err != nil {
 		return nil, err
 	}
 
@@ -207,7 +184,6 @@ func (is *ServerImpl) DeleteDuts(ctx context.Context, req *fleet.DeleteDutsReque
 		ChangeUrl: changeURL,
 		Ids:       removedIDs,
 	}, nil
-
 }
 
 // initializeDeployAttempt initializes internal state for a deployment attempt.
@@ -368,12 +344,12 @@ func scheduleDUTPreparationTask(ctx context.Context, sc clients.SwarmingClient, 
 // redeployDUT kicks off a redeployment of an existing DUT.
 //
 // Errors are communicated via returned deploy.Status
-func redeployDUT(ctx context.Context, s *gitstore.InventoryStore, sc clients.SwarmingClient, attemptID string, oldSpecs, newSpecs *inventory.CommonDeviceSpecs, a *fleet.DutDeploymentActions, o *fleet.DutDeploymentOptions) *deploy.Status {
+func redeployDUT(ctx context.Context, ic inventoryClient, sc clients.SwarmingClient, attemptID string, oldSpecs, newSpecs *inventory.CommonDeviceSpecs, a *fleet.DutDeploymentActions, o *fleet.DutDeploymentOptions) *deploy.Status {
 	var err error
 	ds := &deploy.Status{Status: fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_IN_PROGRESS}
 
 	if !proto.Equal(oldSpecs, newSpecs) {
-		ds.ChangeURL, err = updateDUTSpecs(ctx, s, oldSpecs, newSpecs, o.GetAssignServoPortIfMissing())
+		ds.ChangeURL, err = ic.updateDUTSpecs(ctx, oldSpecs, newSpecs, o.GetAssignServoPortIfMissing())
 		if err != nil {
 			failDeployStatus(ctx, ds, fmt.Sprintf("failed to update DUT specs: %s", err))
 			return ds
@@ -387,51 +363,6 @@ func redeployDUT(ctx context.Context, s *gitstore.InventoryStore, sc clients.Swa
 		return ds
 	}
 	return ds
-}
-
-// updateDUTSpecs updates the DUT specs for an existing DUT in the inventory.
-func updateDUTSpecs(ctx context.Context, s *gitstore.InventoryStore, od, nd *inventory.CommonDeviceSpecs, pickServoPort bool) (string, error) {
-	var respURL string
-	f := func() error {
-		// Clone device specs before modifications so that changes don't leak
-		// across retries.
-		d := proto.Clone(nd).(*inventory.CommonDeviceSpecs)
-
-		if err := s.Refresh(ctx); err != nil {
-			return errors.Annotate(err, "add new dut to inventory").Err()
-		}
-
-		if pickServoPort && !hasServoPortAttribute(d) {
-			if err := assignNewServoPort(s.Lab.Duts, d); err != nil {
-				return errors.Annotate(err, "add dut to fleet").Err()
-			}
-		}
-
-		dut, exists := getDUTByID(s.Lab, od.GetId())
-		if !exists {
-			return status.Errorf(codes.NotFound, "no DUT with ID %s", od.GetId())
-		}
-		// TODO(crbug/929776) DUTs under deployment are not marked specially in the
-		// inventory yet. This causes two problems:
-		// - Another admin task (say repair) may get scheduled on the new bot
-		//   before the deploy task we create.
-		// - If the deploy task fails, the DUT will still enter the fleet, but may
-		//   not be ready for use.
-		if !proto.Equal(dut.GetCommon(), od) {
-			return errors.Reason("DUT specs update conflict").Err()
-		}
-		dut.Common = d
-
-		url, err := s.Commit(ctx, fmt.Sprintf("Update DUT %s", od.GetId()))
-		if err != nil {
-			return errors.Annotate(err, "update DUT specs").Err()
-		}
-
-		respURL = url
-		return nil
-	}
-	err := retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "updateDUTSpecs"))
-	return respURL, err
 }
 
 // refreshDeployStatus refreshes the status of given deployment attempt from

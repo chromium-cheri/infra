@@ -53,3 +53,23 @@ func (c *invServiceClient) addManyDUTsToFleet(ctx context.Context, nds []*invent
 	c.logInfo(ctx, "Adapt the result back to old data format")
 	return "No URL provided by inventory v2", nds, nil
 }
+
+func (c *invServiceClient) updateDUTSpecs(ctx context.Context, od, nd *inventory.CommonDeviceSpecs, pickServoPort bool) (string, error) {
+	defer func() {
+		if r := recover(); r != nil {
+			logging.Errorf(ctx, "Recovered in updateDUTSpecs(%s)", r)
+		}
+	}()
+
+	return "fake udpate URL", nil
+}
+
+func (c *invServiceClient) deleteDUTsFromFleet(ctx context.Context, ids []string) (string, []string, error) {
+	defer func() {
+		if r := recover(); r != nil {
+			logging.Errorf(ctx, "Recovered in deleteDUTsFromFleet(%s)", r)
+		}
+	}()
+
+	return "fake delete URL", []string{}, nil
+}
