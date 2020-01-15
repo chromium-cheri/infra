@@ -16,6 +16,24 @@
       "revId": "c16175495c4da03a431bd58385e5625fd78c892b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "637c3439_2fa34f38",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T04:55:40Z",
+      "side": 1,
+      "message": "I wouldn\u0027t think this has a big chance to happen for the following reasons:\n\n1) Only the first time update of a device would backfill the serial number and hwid. (line 334), I imagine no further update after the first deployment task.\n\n2) It\u0027s almost impossible for people to update setup config before a deployment task finishes.",
+      "parentUuid": "ffe0e9f1_0f4a9c37",
+      "revId": "c16175495c4da03a431bd58385e5625fd78c892b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
