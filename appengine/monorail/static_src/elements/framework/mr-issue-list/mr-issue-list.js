@@ -45,6 +45,9 @@ const PRIMARY_BUTTON = 0;
 /** @const {number} Button property value of DOM auxclick event */
 const MIDDLE_BUTTON = 1;
 
+/** @const {string} A short transition to ease movement of list items. */
+const EASE_OUT_TRANSITION = 'transform 0.2s cubic-bezier(0, 0, 0.2, 1)';
+
 /**
  * Really high cardinality attributes like ID and Summary are unlikely to be
  * useful if grouped, so it's better to just hide the option.
@@ -151,6 +154,7 @@ export class MrIssueList extends connectStore(LitElement) {
           --mr-dropdown-menu-min-width: 150px;
         }
         tr {
+          background: white;
           padding: 0 8px;
         }
         tr[selected] {
@@ -213,10 +217,16 @@ export class MrIssueList extends connectStore(LitElement) {
 
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-      <tbody>
+      <thead>
         <tr class="first-row">
           <th class="first-column">
             <div class="edit-widget-container">
+              ${this.rerankEnabled ? html`
+                <i
+                  class="material-icons draggable"
+                  title="Drag issue"
+                >drag_indicator</i>
+              ` : ''}
               ${this.selectionEnabled ? html`
                 <input
                   class="select-all"
@@ -241,6 +251,8 @@ export class MrIssueList extends connectStore(LitElement) {
             ></mr-show-columns-dropdown>
           </th>
         </tr>
+      </thead>
+      <tbody>
         ${this._renderIssues()}
       </tbody>
       ${this.userDisplayName && html`
@@ -408,7 +420,6 @@ export class MrIssueList extends connectStore(LitElement) {
    * @return {TemplateResult}
    */
   _renderRow(issue, i, isHidden = false) {
-    const draggable = this.rerankEnabled && this.rerankEnabled(issue);
     const rowSelected = this._selectedIssues.has(issueRefToString(issue));
     const id = issueRefToString(issue);
     const cursorId = issueRefToString(this.cursor);
@@ -420,27 +431,15 @@ export class MrIssueList extends connectStore(LitElement) {
         ?selected=${rowSelected}
         ?cursored=${hasCursor}
         ?hidden=${isHidden}
-        draggable=${draggable}
         data-issue-ref=${id}
         data-index=${i}
-        @dragstart=${this._dragstart}
-        @dragend=${this._dragend}
-        @dragover=${this._dragover}
-        @drop=${this._dragdrop}
+        @mousedown=${this._onMouseDown}
         @focus=${this._setRowAsCursorOnFocus}
-        @click=${this._clickIssueRow}
-        @auxclick=${this._clickIssueRow}
         @keydown=${this._keydownIssueRow}
         tabindex="0"
       >
         <td class="first-column ignore-navigation">
           <div class="edit-widget-container">
-            ${draggable ? html`
-              <i
-                class="material-icons draggable"
-                title="Drag issue"
-              >drag_indicator</i>
-            ` : ''}
             ${this.selectionEnabled ? html`
               <input
                 class="issue-checkbox"
@@ -537,7 +536,7 @@ export class MrIssueList extends connectStore(LitElement) {
        * A function that takes in an issue and computes whether
        * reranking should be enabled for a given issue.
        */
-      rerankEnabled: {type: Object},
+      rerankEnabled: {type: Boolean},
       /**
        * Whether issues should be selectable or not.
        */
@@ -625,6 +624,8 @@ export class MrIssueList extends connectStore(LitElement) {
     /** @type {string} */
     this.currentQuery = '';
     /** @type {boolean} */
+    this.rerankEnabled = false;
+    /** @type {boolean} */
     this.selectionEnabled = false;
     /** @type {boolean} */
     this.starringEnabled = false;
@@ -641,8 +642,12 @@ export class MrIssueList extends connectStore(LitElement) {
      */
     this.role = 'table';
 
-    /** @type {function} */
+    /** @type {function(KeyboardEvent): void} */
     this._boundRunListHotKeys = this._runListHotKeys.bind(this);
+    /** @type {function(MouseEvent): void} */
+    this._boundOnMouseMove = this._onMouseMove.bind(this);
+    /** @type {function(MouseEvent): void} */
+    this._boundOnMouseUp = this._onMouseUp.bind(this);
 
     /**
      * @param {Issue} _issue
@@ -1181,14 +1186,174 @@ export class MrIssueList extends connectStore(LitElement) {
   }
 
   /**
-   * Handle click and auxclick on issue row
+   * Registers handlers for click and drag events.
    * @param {MouseEvent} event
    */
-  _clickIssueRow(event) {
-    if (event.button === PRIMARY_BUTTON || event.button === MIDDLE_BUTTON) {
-      this._maybeOpenIssueRow(
-          event, /* openNewTab= */ event.button === MIDDLE_BUTTON);
+  _onMouseDown(event) {
+    this._mouseX = event.clientX;
+    this._mouseY = event.clientY;
+    this._target = event.currentTarget;
+
+    // We add the event listeners to window because the mouse can go out of the
+    // bounds of the target element. window.mouseUp still triggers even if the
+    // mouse is outside the browser window.
+    window.addEventListener('mousemove', this._boundOnMouseMove);
+    window.addEventListener('mouseup', this._boundOnMouseUp);
+  }
+
+  /**
+   * Starts drag events.
+   * We use the mouse distance to differentiate between a click and a drag.
+   * @param {MouseEvent} event
+   */
+  _onMouseMove(event) {
+    if (!this.rerankEnabled || event.button !== PRIMARY_BUTTON) {
+      return;
     }
+
+    // If the mouse has moved less than 5 pixels, it's a click.
+    // If more than 5 pixels, it's a drag.
+    const x = event.clientX - this._mouseX;
+    const y = event.clientY - this._mouseY;
+    if (!this._dragging && Math.sqrt(x * x + y * y) >= 5) {
+      this._startDrag();
+    }
+
+    if (this._dragging) {
+      this._continueDrag(x, y);
+    }
+  }
+
+  /**
+   * Triggers the effects of click and drag events.
+   * @param {MouseEvent} event
+   */
+  _onMouseUp(event) {
+    window.removeEventListener('mousemove', this._boundOnMouseMove);
+    window.removeEventListener('mouseup', this._boundOnMouseUp);
+
+    if (this._dragging) {
+      this._endDrag(event.clientY - this._mouseY);
+    } else {
+      if (event.button === PRIMARY_BUTTON || event.button === MIDDLE_BUTTON) {
+        this._maybeOpenIssueRow(
+            event, /* openNewTab= */ event.button === MIDDLE_BUTTON);
+      }
+    }
+
+    this._target = null;
+  }
+
+  /**
+   * Gives a visual indicator that we've started dragging an issue row.
+   */
+  _startDrag() {
+    this._dragging = true;
+    this._target.style.opacity = '0.74';
+
+    this._selectedIssues = new Set();
+    this._updateSelectedIssues([this._target.dataset.issueRef], true);
+  }
+
+  /**
+   * @param {number} x The x-distance the cursor has moved since mouseDown.
+   * @param {number} y The y-distance the cursor has moved since mouseDown.
+   */
+  _continueDrag(x, y) {
+    this._translateRows(y);
+    this._target.style.transform = `translate(${x}px, ${y}px`;
+  }
+
+  /**
+   * @param {number} y The y-distance the cursor has moved since mouseDown.
+   */
+  _endDrag(y) {
+    // Transition the rows to their new positions.
+    const targetTransform = this._translateRows(y);
+    this._target.style.transition = EASE_OUT_TRANSITION;
+    this._target.style.transform = `translate(0px, ${targetTransform}px)`;
+
+    // Reset stuff.
+    this._dragging = false;
+    this._target.style.opacity = '';
+
+    this._selectedIssues = new Set();
+    this.dispatchEvent(new CustomEvent('selectionChange'));
+
+    // Submit the change.
+    const height = this._target.getBoundingClientRect().height;
+    // TODO(dtu): This math isn't right if the rows are differing heights.
+    const delta = Math.floor(y / height);
+
+    if (delta !== 0) {
+      const from = Number.parseInt(this._target.dataset.index);
+      const to = Math.min(Math.max(from + delta, 0), this.issues.length - 1);
+
+      window.setTimeout(
+          this._rerankIssues.bind(this, from, to, this._target), 200);
+    }
+  }
+
+  /**
+   * @param {number} from
+   * @param {number} to
+   * @param {HTMLTableRowElement} target
+   */
+  async _rerankIssues(from, to, target) {
+    // Reset all transitions and transforms.
+    let sibling = target.parentNode.firstChild;
+    do {
+      if (sibling.nodeName === 'TR') {
+        sibling.style.transition = '';
+        sibling.style.transform = '';
+      }
+    } while (sibling = sibling.nextSibling);
+
+    // Fetch new issue list.
+    const newIssues = [...this.issues];
+    newIssues.splice(to, 0, newIssues.splice(from, 1)[0]);
+    this.issues = newIssues;
+
+    //
+    await this.updateComplete;
+
+    // Set the cursor to the new row.
+    this.shadowRoot.querySelector(`.list-row[data-index="${to}"]`).focus();
+  }
+
+  /**
+   * @param {number} y The y-distance the cursor has moved since mouseDown.
+   * @return {number} The final y-position of the target row, expressed as
+   *   a delta relative to its initial position.
+   */
+  _translateRows(y) {
+    const height = this._target.getBoundingClientRect().height;
+    // TODO(dtu): This math isn't right if the rows are differing heights.
+    const delta = Math.min(Math.floor(y / height), this.issues.length - 1);
+    const index = Number.parseInt(this._target.dataset.index);
+
+    const startIndex = delta <= 0 ? index + delta : index + 1;
+    const endIndex = delta <= 0 ? index : index + delta + 1;
+    const siblingY = delta <= 0 ? height : -height;
+
+    let targetY = 0;
+    let sibling = this._target.parentNode.firstChild;
+    do {
+      if (sibling === this._target || sibling.nodeName != 'TR') {
+        continue;
+      }
+      const siblingIndex = Number.parseInt(sibling.dataset.index);
+      if (siblingIndex >= startIndex && siblingIndex < endIndex) {
+        sibling.style.transition = EASE_OUT_TRANSITION;
+        sibling.style.transform = `translate(0px, ${siblingY}px)`;
+        targetY += sibling.getBoundingClientRect().height;
+      } else {
+        sibling.style.transition = EASE_OUT_TRANSITION;
+        sibling.style.transform = '';
+      }
+    } while (sibling = sibling.nextSibling);
+
+    return delta <= 0 ? -targetY : targetY;
   }
 
   /**
@@ -1205,7 +1370,9 @@ export class MrIssueList extends connectStore(LitElement) {
         (node.classList && node.classList.contains('ignore-navigation')));
     if (containsIgnoredElement) return;
 
-    const row = /** @type {HTMLTableRowElement} */ (rowEvent.currentTarget);
+    /** @type {HTMLTableRowElement} */
+    const row = this._target || rowEvent.currentTarget;
+    if (!path.includes(row)) return;
 
     const i = Number.parseInt(row.dataset.index);
 
