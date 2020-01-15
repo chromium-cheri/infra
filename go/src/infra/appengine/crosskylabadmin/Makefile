@@ -4,6 +4,11 @@
 
 mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 projdir := $(patsubst %/,%,$(dir $(mkfile_path)))
+generated_files := \
+	$(wildcard api/fleet/v1/*.pb.go api/fleet/v1/*_dec.go) \
+	api/fleet/v1/pb.discovery.go \
+	$(wildcard app/config/*.pb.go) \
+	$(wildcard app/clients/mock/*.mock.go)
 
 dev:
 	gae.py devserver -A dev --app-dir $(projdir)/app/appengine -- --host 0.0.0.0 --port 8082 --admin_port 7999 --log_level debug
@@ -31,3 +36,6 @@ test:
 
 gen:
 	go generate ./...
+
+clean-generate:
+	$(RM) $(generated_files)
