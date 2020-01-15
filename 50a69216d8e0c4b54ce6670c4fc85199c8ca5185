@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "61c247f7_06e5082b",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-15T01:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa1c3f5_c966e614",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "50a69216d8e0c4b54ce6670c4fc85199c8ca5185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b0b4265_b4e518f9",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 11
