@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e764c746_608fdbb7",
+        "filename": "recipes/recipes/gsubtreed.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-01-15T22:35:25Z",
+      "side": 1,
+      "message": ", api.depot_tools.on_path()",
+      "range": {
+        "startLine": 69,
+        "startChar": 28,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "3132d5b33e8f12aabf3bfbc7b650f10558c58fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
