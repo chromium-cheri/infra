@@ -7,6 +7,7 @@ package tasks
 import (
 	"context"
 	"fmt"
+	"math"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -33,7 +34,8 @@ Do not build automation around this subcommand.`,
 		c := &leaseDutRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
-		c.Flags.IntVar(&c.leaseMinutes, "minutes", 60, "Duration of lease.")
+		// use a float so that large values passed on the command line are NOT wrapped.
+		c.Flags.Float64Var(&c.leaseMinutes, "minutes", 60, "Duration of lease.")
 		return c
 	},
 }
@@ -42,7 +44,7 @@ type leaseDutRun struct {
 	subcommands.CommandRunBase
 	authFlags    authcli.Flags
 	envFlags     skycmdlib.EnvFlags
-	leaseMinutes int
+	leaseMinutes float64
 }
 
 func (c *leaseDutRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -57,6 +59,9 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 	if len(args) != 1 {
 		return cmdlib.NewUsageError(c.Flags, "exactly one host required")
 	}
+	if c.leaseMinutes < 0 {
+		return cmdlib.NewUsageError(c.Flags, "minutes to lease cannot be negative")
+	}
 	host := args[0]
 
 	ctx := cli.GetContext(a, c, env)
@@ -70,9 +75,14 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 		return errors.Annotate(err, "failed to create Swarming client").Err()
 	}
 
+	leaseMinutes, err := roundFloatToSmallInt(c.leaseMinutes)
+	if err != nil {
+		return err
+	}
+
 	lt := leaseTask{
 		host:     host,
-		duration: time.Duration(c.leaseMinutes) * time.Minute,
+		duration: time.Duration(leaseMinutes) * time.Minute,
 	}
 	id, err := createLeaseTask(ctx, client, e, lt)
 	if err != nil {
@@ -110,6 +120,10 @@ type leaseTask struct {
 
 func createLeaseTask(ctx context.Context, t *swarming.Client, e site.Environment, lt leaseTask) (taskID string, err error) {
 	c := []string{"/bin/sh", "-c", `while true; do sleep 60; echo Zzz...; done`}
+	timeoutSecs, err := roundFloatToInt64(lt.duration.Seconds())
+	if err != nil {
+		panic("internal error: timeout out of range.")
+	}
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: 600,
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
@@ -118,7 +132,7 @@ func createLeaseTask(ctx context.Context, t *swarming.Client, e site.Environment
 				{Key: "pool", Value: "ChromeOSSkylab"},
 				{Key: "dut_name", Value: lt.host},
 			},
-			ExecutionTimeoutSecs: int64(lt.duration.Seconds()),
+			ExecutionTimeoutSecs: timeoutSecs,
 		},
 	}}
 	r := &swarming_api.SwarmingRpcsNewTaskRequest{
@@ -143,4 +157,25 @@ func createLeaseTask(ctx context.Context, t *swarming.Client, e site.Environment
 		return "", errors.Annotate(err, "failed to create task").Err()
 	}
 	return resp.TaskId, nil
+}
+
+// roundFloatToSmallInt rounds a float64 to an int64 that is representable as an int32.
+func roundFloatToSmallInt(f float64) (int64, error) {
+	if f > math.MaxInt32 {
+		return 0, fmt.Errorf("positive number (%f) not in range [%d, %d]", f, math.MinInt32, math.MaxInt32)
+	}
+	if f < math.MinInt32 {
+		return 0, fmt.Errorf("negative number (%f) not in range [%d, %d]", f, math.MinInt32, math.MaxInt32)
+	}
+	return int64(f), nil
+}
+
+func roundFloatToInt64(f float64) (int64, error) {
+	if f > math.MaxInt64 {
+		return 0, fmt.Errorf("positive number (%f) not in range [%d, %d]", f, math.MinInt64, math.MaxInt64)
+	}
+	if f < math.MinInt64 {
+		return 0, fmt.Errorf("negative number (%f) not in range [%d, %d]", f, math.MinInt64, math.MaxInt64)
+	}
+	return int64(f), nil
 }
