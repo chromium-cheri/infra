@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "c6885395_e61f3f0c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T06:09:52Z",
+      "side": 1,
+      "message": "comment why you want to use float64",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 74
+      },
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d447b9e0_b1b15f95",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T06:09:52Z",
+      "side": 1,
+      "message": "we should discard this check. Even if the minute\u003dmax.Int32, minute * 60 won\u0027t be larger than max.Int64.",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 2
+      },
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2676f132_17dd5cb9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T06:09:52Z",
+      "side": 1,
+      "message": "roundFloatToInt32",
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f079442_73f0eb56",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 1
@@ -31,6 +94,47 @@
       "side": 1,
       "message": "during manual testing I discovered that we incorrectly wrap large numbers on the command line.\n\nI can use a different bug if it\u0027s important to use a different bug.",
       "parentUuid": "1f079442_73f0eb56",
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1e0d85a_36a4ba35",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T06:09:52Z",
+      "side": 1,
+      "message": "Can you explain what this CL tries to fix in commit message? It\u0027s still not clear to me what\u0027s the incorrect wrap and what\u0027s the results.\n\nIf it\u0027s not for that bug, you can set bug\u003dNone and explain the context in commit msg.",
+      "parentUuid": "816c1bd4_4383e939",
+      "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e8234f_91572323",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-15T06:09:52Z",
+      "side": 1,
+      "message": "no need, just check if c.leaseMinutes are larger than 0.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
       "revId": "5a347aaa32fc24a272ee6405f6a55d83b0a3cd97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
