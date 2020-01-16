@@ -222,7 +222,7 @@ func getGSFirmwareSV(ctx context.Context, gsc gslib.Client, outDir string, updat
 	var res []*sv.StableFirmwareVersion
 	for _, newCros := range updatedCros {
 		lf := filepath.Join(outDir, localMetaFilePath(newCros))
-		remotePath := gslib.MetaFilePath(newCros)
+		remotePath := gslib.MetaFilePath(newCros.GetKey().GetBuildTarget().GetName(), newCros.GetVersion())
 		if err := gsc.Download(remotePath, lf); err != nil {
 			logging.Debugf(ctx, "fail to download %s: %s", remotePath, err)
 			continue

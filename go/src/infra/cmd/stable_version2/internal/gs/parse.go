@@ -71,6 +71,36 @@ func ParseMetadata(data []byte) ([]*sv.StableFirmwareVersion, error) {
 	return res, nil
 }
 
+// ParseMetadataMap parses the build metadata and returns a map from models to firmware versionsmodels to firmware versions.
+func ParseMetadataMap(data []byte) (map[string]string, error) {
+	var bm svdata.BuildMetadata
+	if err := utils.Unmarshaller.Unmarshal(bytes.NewReader(data), &bm); err != nil {
+		return nil, err
+	}
+	res := make(map[string]string)
+	if bm.GetUnibuild() {
+		for buildTarget, bm := range bm.GetBoardMetadata() {
+			for model, mm := range bm.GetModels() {
+				key, err := svlib.JoinBuildTargetModel(buildTarget, model)
+				if err != nil {
+					return nil, fmt.Errorf("ParseMetadataMap: producing combined key in unibuild: %s", err)
+				}
+				res[key] = getFirmwareVersion(mm)
+			}
+		}
+	} else {
+		for buildTarget, bm := range bm.GetBoardMetadata() {
+			key, err := svlib.JoinBuildTargetModel(buildTarget, buildTarget)
+			if err != nil {
+				return nil, fmt.Errorf("ParseMetadataMap: producing combined key in non-unibuild: %s", err)
+			}
+			res[key] = bm.GetMainFirmwareVersion()
+		}
+	}
+	return res, nil
+
+}
+
 func parseOne(od *svdata.OmahaData, m map[string]string) (string, string, error) {
 	if validEntry(od) {
 		b, v := parseEntry(od)
