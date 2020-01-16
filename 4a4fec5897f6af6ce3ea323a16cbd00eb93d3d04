@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f2e8cb5_b8731864",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/attempt.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-16T20:31:19Z",
+      "side": 1,
+      "message": "nit: This name encodes types (bad) and doesn\u0027t tell me what it\u0027s supposed to contain (bad).\nHow about liftTestCaseRunnerVerdict ?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "4a4fec5897f6af6ce3ea323a16cbd00eb93d3d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0737c4c_741283c4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/result_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-16T20:31:19Z",
+      "side": 1,
+      "message": "Delete this unused field.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "4a4fec5897f6af6ce3ea323a16cbd00eb93d3d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18c420b_14041db2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/result_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-16T20:31:19Z",
+      "side": 1,
+      "message": "nitty nit: \"that has a\"",
+      "range": {
+        "startLine": 187,
+        "startChar": 35,
+        "endLine": 187,
+        "endChar": 45
+      },
+      "revId": "4a4fec5897f6af6ce3ea323a16cbd00eb93d3d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3201057_50fe7cd9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/result_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-16T20:31:19Z",
+      "side": 1,
+      "message": "This should be wrapped in a helper function that hides the unnecessary details.\n\n  result :\u003d resultForAttempt(\u0026attempt{\n    ..\n  })\n\n  ...\n  \n  func resultForAttempt(a *attempt) *steps.ExecuteResponse_TaskResult {\n    return toTaskResult(\"\", a, 5, urler)\n  }",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 50
+      },
+      "revId": "4a4fec5897f6af6ce3ea323a16cbd00eb93d3d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
