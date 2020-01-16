@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e88cd365_3ae6312d",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-16T00:08:07Z",
+      "side": 1,
+      "message": "Will do. I forgot that these old JS files were full of linter errors.",
+      "parentUuid": "35170f48_7ae41782",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efd21a55_8af01b92",
         "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c36542_479ffa31",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-16T00:08:07Z",
+      "side": 1,
+      "message": ":\u0027)",
+      "parentUuid": "efd21a55_8af01b92",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "26b1265d_2f5ac4c2",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-16T00:08:07Z",
+      "side": 1,
+      "message": "For now, it should be called on all project pages, because project.fetch() is called by both \u003cezt-app-base\u003e and \u003cmr-app\u003e: \n\n- https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/elements/ezt/ezt-app-base.js;l\u003d53?q\u003dproject.fetch \n- https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/elements/mr-app/mr-app.js;l\u003d368\n\nezt-app-base does have a test to check that project.fetch() was called: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/elements/ezt/ezt-app-base.test.js;l\u003d46?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F \n\nThough beyond that, I think that\u0027s still a lot of possible points of breakage. ie: \u003cezt-app-base\u003e could fail to be included on a page that uses autocomplete or where this call happens could be moved. I think this particular problem might be a difficult one to solve outside of integration tests. Or, more likely, as we finish rewriting autocomplete, we\u0027ll want to make sure the design is such that specific instances of autocomplete can ensure they have the data they need.",
+      "parentUuid": "5dbf011a_622638ae",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9b8800f_81405250",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2020-01-15T23:55:31Z",
       "side": 1,
       "message": "Hm, should all fetch dispatches return the response?",
+      "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88fb392_e3e8b982",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-16T00:08:07Z",
+      "side": 1,
+      "message": "I think that might be a good pattern to spread. It makes it convenient to do something with the response of an async action creator if needed.",
+      "parentUuid": "a9b8800f_81405250",
       "revId": "0d8abdd5aa7a429f1bf6271f93b8d3233cfe1fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
