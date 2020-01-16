@@ -85,6 +85,10 @@ func PrintError(a subcommands.Application, err error) {
 	}
 }
 
+func MaybeTracef(tracing bool, a subcommands.Application, format string) {
+
+}
+
 // NewUsageError creates a new error that also reports flags usage error
 // details.
 func NewUsageError(flags flag.FlagSet, format string, a ...interface{}) error {

@@ -66,6 +66,7 @@ image is already downloaded onto the external drive.`)
 		c.Flags.BoolVar(&c.mcsv, "m", false, `interpret the specs file as a CSV of DUT descriptions.`)
 
 		c.Flags.BoolVar(&c.skipServoPortAssignment, "skip-servo-port-assign", false, "Do not assign servo port.")
+		c.Flags.BoolVar(&c.trace, "trace", false, "Print additional debugging information to stderr.")
 		return c
 	},
 }
@@ -77,6 +78,7 @@ type addDutRun struct {
 	newSpecsFile string
 	tail         bool
 	mcsv         bool
+	trace		 bool
 
 	skipInstallOS           bool
 	skipInstallFirmware     bool
