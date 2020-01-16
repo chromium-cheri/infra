@@ -11,8 +11,6 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/luci/common/gcloud/gs"
-
-	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 )
 
 // Client refers to a google storage client.
@@ -32,8 +30,9 @@ func (gsc *Client) Init(ctx context.Context, t http.RoundTripper, unmarshaler js
 	return nil
 }
 
-// MetaFilePath returns gs path for meta file
-func MetaFilePath(crosSV *sv.StableCrosVersion) gs.Path {
-	p := fmt.Sprintf("gs://chromeos-image-archive/%s-release/%s/metadata.json", crosSV.GetKey().GetBuildTarget().GetName(), crosSV.GetVersion())
+// MetaFilePath returns the gs path for metadata file describing a release build
+func MetaFilePath(buildTarget string, version string) gs.Path {
+	// TODO(gregorynisbet): validate the release as a string
+	p := fmt.Sprintf("gs://chromeos-image-archive/%s-release/%s/metadata.json", buildTarget, version)
 	return gs.Path(p)
 }
