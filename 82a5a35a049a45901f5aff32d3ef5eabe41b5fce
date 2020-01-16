@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "81536f4b_51926aa0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-16T01:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a169c7_a8314a2b",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "925ea9a7_705eba4a",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7468f7_d0a69d68",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-16T01:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "925ea9a7_705eba4a",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a96c1d8d_5ef3cd2a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-16T01:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf9411b_c8018005",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27a64bcf_1e042902",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a27cfad_f42dad30",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-16T01:47:22Z",
+      "side": 1,
+      "message": "Both s.queuedRequests and s.worker are map, while tasks are slice. So I don\u0027t think `tasks[i] \u003d toMetricsTask(..)` could work.",
+      "parentUuid": "27a64bcf_1e042902",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c93ed206_16559a52",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-16T01:47:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21313738_9a93dae7",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 3
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9634cb5_827d5156",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a9f9da_a105c553",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/snapshots.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-16T01:47:22Z",
+      "side": 1,
+      "message": "I just copied the code from types.go, L178 😉\n```\n\tfor aid, bal :\u003d range s.balances {\n\t\tbCopy :\u003d bal\n\t\tbalances[string(aid)] \u003d \u0026protos.SchedulerState_Balance{Value: bCopy[:]}\n\t}\n```\nNote, balance is an Array not Slice. So its values were copied to bCopy. This ensures that we catch the account balance at current timestamp.",
+      "parentUuid": "f9634cb5_827d5156",
+      "range": {
+        "startLine": 78,
+        "startChar": 16,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "82a5a35a049a45901f5aff32d3ef5eabe41b5fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
