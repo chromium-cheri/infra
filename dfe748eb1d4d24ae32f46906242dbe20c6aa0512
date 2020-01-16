@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4e4fd91_d4882d76",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "what does %s mean here? would the file name be \"%s-metadata.json\" or \"%s\" will be replaced by sth?",
+      "range": {
+        "startLine": 55,
+        "startChar": 35,
+        "endLine": 55,
+        "endChar": 51
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca850257_00d96f85",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64fd34b2_2bc140c2",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77931bb6_430473c1",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "bt :\u003d item.GetKey().GetBuildTarget().GetName()",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447de735_9ac701fa",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "version:\u003d item.GetVersion()",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14d2d71a_036dfe0d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "cannot tell what this function does based on name, probably getAllModelsForBuildTarget",
+      "range": {
+        "startLine": 116,
+        "startChar": 17,
+        "endLine": 116,
+        "endChar": 26
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f0eb319_f78f0068",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "what\u0027s the reason of refactoring this part?",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de849e4e_99707468",
+        "filename": "go/src/infra/cmd/stable_version2/internal/gs/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "This function is duplicated. You can directly call ParseMetadata() to get you []*sv.StableFirmwareVersion, which automatically has buildtarget, model, and version, no need to join buildtarget and model then split them at https://chromium-review.googlesource.com/c/infra/infra/+/2005451/2/go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go#163",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 124
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2768da_69882f91",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-16T22:50:59Z",
+      "side": 1,
+      "message": "it\u0027s not called anymore, please remove",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "dfe748eb1d4d24ae32f46906242dbe20c6aa0512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
