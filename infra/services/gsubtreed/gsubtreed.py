@@ -245,8 +245,9 @@ def inner_loop(origin_repo, config, dry_run):
   Returns:
     (success, {path: #commits_synthesized})
   """
-
+  LOGGER.info('fetching repo %r', origin_repo)
   origin_repo.fetch()
+  LOGGER.info('finished fetching repo %r', origin_repo)
   config.evaluate()
 
   threads = []

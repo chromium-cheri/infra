@@ -322,7 +322,8 @@ class Repo(object):
     """
     self._queued_refs = {}
     LOGGER.debug('fetching %r', self)
-    self.run('fetch', stdout=sys.stdout, stderr=sys.stderr, timeout=timeout)
+    self.run('fetch', '-v', stdout=sys.stdout, stderr=sys.stderr,
+             timeout=timeout)
 
   def fast_forward_push(self, refs_and_commits,
                         include_err=False, timeout=None):
