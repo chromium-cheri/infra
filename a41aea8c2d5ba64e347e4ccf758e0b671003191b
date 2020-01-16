@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "29582701_a0e4cd9a",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-16T23:50:34Z",
+      "side": 1,
+      "message": "\u003e Yeah but we can\u0027t batch all builders, or even all builders for a bucket because if there are like 10,000 builders it might exceed memory to hold that many configs in RAM. \n\nWe already hold it in config_map.\n\n\u003e We could do a buffered approach where we batch each time we\u0027ve accumulated N builders in memory. N would have to be found by trial and error based on how much RAM the rest of the app is using and would also depend on how large each builder config is. However, it will be eventually consistent, failing half way through due to OOM is fine because the next run will make more progress.\n\u003e \n\u003e What do you think?\n\nwe don\u0027t actually write all 10,000 builders of a bucket if only one of them changed. If we compared hashes instead of revision in L484, then I\u0027d be OK with the simple sequential approach. It would be incremental too.",
+      "parentUuid": "34016ead_8e5d6045",
+      "revId": "a41aea8c2d5ba64e347e4ccf758e0b671003191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7d34972_306ba6ca",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 1
