@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34016ead_8e5d6045",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-01-16T22:32:19Z",
+      "side": 1,
+      "message": "Yeah but we can\u0027t batch all builders, or even all builders for a bucket because if there are like 10,000 builders it might exceed memory to hold that many configs in RAM. We could do a buffered approach where we batch each time we\u0027ve accumulated N builders in memory. N would have to be found by trial and error based on how much RAM the rest of the app is using and would also depend on how large each builder config is. However, it will be eventually consistent, failing half way through due to OOM is fine because the next run will make more progress.\n\nWhat do you think?",
+      "parentUuid": "e44e08af_b508df45",
+      "revId": "a41aea8c2d5ba64e347e4ccf758e0b671003191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7d34972_306ba6ca",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "a41aea8c2d5ba64e347e4ccf758e0b671003191b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d3a7ba_e4156edb",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-01-16T22:32:19Z",
+      "side": 1,
+      "message": "Seems okay to remove.",
+      "parentUuid": "d7d34972_306ba6ca",
+      "range": {
+        "startLine": 505,
+        "startChar": 23,
+        "endLine": 505,
+        "endChar": 25
+      },
+      "revId": "a41aea8c2d5ba64e347e4ccf758e0b671003191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
