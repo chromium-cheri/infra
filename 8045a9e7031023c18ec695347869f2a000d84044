@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27bc5fa0_eb8ae7d2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-16T18:56:09Z",
+      "side": 1,
+      "message": "Is this method really providing value now? Inline?",
+      "range": {
+        "startLine": 159,
+        "startChar": 27,
+        "endLine": 159,
+        "endChar": 39
+      },
+      "revId": "8045a9e7031023c18ec695347869f2a000d84044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c742c8_21e5e471",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-16T18:56:09Z",
+      "side": 1,
+      "message": "Why are the requests unzipped again? I think it\u0027s more readable to\n- get the config via extractOneConfig and the timeout via smth similar to inferTimeout and\n- iterate through the entire map in a normal fashion. That will involve comparing the first value to itself which it better equal to.",
+      "range": {
+        "startLine": 178,
+        "startChar": 21,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "8045a9e7031023c18ec695347869f2a000d84044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
