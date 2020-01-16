@@ -101,6 +101,18 @@ func JoinBuildTargetModel(buildTarget string, model string) (string, error) {
 	return fmt.Sprintf("%s%s%s", buildTarget, separator, model), nil
 }
 
+// SplitBuildTargetModel splits a combined build target + model string
+func SplitBuildTargetModel(combined string) (string, string, error) {
+	components := strings.SplitN(combined, separator, 2)
+	switch len(components) {
+	case 1:
+		return "", "", fmt.Errorf("string (%s) does not contain separator (%s)", combined, separator)
+	case 2:
+		return components[0], components[1], nil
+	}
+	panic("impossible")
+}
+
 // ValidateJoinBuildTargetModel -- checks that a buildTarget and model are valid
 func ValidateJoinBuildTargetModel(buildTarget string, model string) error {
 	if buildTarget == "" {
