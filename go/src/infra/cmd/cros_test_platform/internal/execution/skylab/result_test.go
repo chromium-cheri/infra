@@ -5,12 +5,15 @@
 package skylab
 
 import (
+	"sort"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/swarming/proto/jsonrpc"
 
 	"infra/cmd/cros_test_platform/internal/execution/swarming"
@@ -28,9 +31,10 @@ var urler swarming.URLer = &fakeURLer{}
 func TestSingleAutotestTaskResults(t *testing.T) {
 	Convey("Given a single task's autotest results", t, func() {
 		cases := []struct {
-			description   string
-			result        *skylab_test_runner.Result_Autotest
-			expectVerdict test_platform.TaskState_Verdict
+			description     string
+			result          *skylab_test_runner.Result_Autotest
+			expectVerdict   test_platform.TaskState_Verdict
+			expectTestCases []*steps.ExecuteResponse_TaskResult_TestCaseResult
 		}{
 			// 0 autotest test cases.
 			{
@@ -128,6 +132,89 @@ func TestSingleAutotestTaskResults(t *testing.T) {
 					So(result.Attempt, ShouldEqual, 5)
 					So(result.LogData.GsUrl, ShouldEqual, "gs://chromeos-autotest-results/swarming-foo-task-ID/")
 					So(result.LogUrl, ShouldEqual, "https://stainless.corp.google.com/browse/chromeos-autotest-results/swarming-foo-task-ID/")
+				})
+			})
+		}
+	})
+}
+
+func TestAutotestTestCases(t *testing.T) {
+	Convey("Given a single task's autotest results", t, func() {
+		cases := []struct {
+			description     string
+			result          *skylab_test_runner.Result_Autotest
+			expectTestCases []*steps.ExecuteResponse_TaskResult_TestCaseResult
+		}{
+			{
+				description: "with no autotest results",
+			},
+			{
+				description: "with no test cases",
+				result:      &skylab_test_runner.Result_Autotest{},
+			},
+			{
+				description: "with multiple test cases",
+				result: &skylab_test_runner.Result_Autotest{
+					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
+						{
+							Name:    "foo-pass",
+							Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS,
+						},
+						{
+							Name:    "foo-fail",
+							Verdict: skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
+						},
+						{
+							Name: "foo-undefined",
+						},
+					},
+				},
+				expectTestCases: []*steps.ExecuteResponse_TaskResult_TestCaseResult{
+					{
+						Name:    "foo-pass",
+						Verdict: test_platform.TaskState_VERDICT_PASSED,
+					},
+					{
+						Name:    "foo-fail",
+						Verdict: test_platform.TaskState_VERDICT_FAILED,
+					},
+					{
+						Name: "foo-undefined",
+					},
+				},
+			},
+			{
+				description: "with a test case having an informational string",
+				result: &skylab_test_runner.Result_Autotest{
+					TestCases: []*skylab_test_runner.Result_Autotest_TestCase{
+						{
+							Name:                 "foo-fail",
+							Verdict:              skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL,
+							HumanReadableSummary: "Something horrible happened.",
+						},
+					},
+				},
+				expectTestCases: []*steps.ExecuteResponse_TaskResult_TestCaseResult{
+					{
+						Name:                 "foo-fail",
+						Verdict:              test_platform.TaskState_VERDICT_FAILED,
+						HumanReadableSummary: "Something horrible happened.",
+					},
+				},
+			},
+		}
+		for _, c := range cases {
+			Convey(c.description, func() {
+				Convey("then test cases are reported correctly.", func() {
+					attempt := &attempt{autotestResult: c.result, state: jsonrpc.TaskState_COMPLETED, taskID: "foo-task-ID"}
+					result := toTaskResult("", attempt, 5, urler)
+					sort.SliceStable(result.TestCases, func(i, j int) bool {
+						return result.TestCases[i].Name < result.TestCases[j].Name
+					})
+					sort.SliceStable(c.expectTestCases, func(i, j int) bool {
+						return c.expectTestCases[i].Name < c.expectTestCases[j].Name
+					})
+					So(result.TestCases, ShouldResembleProto, c.expectTestCases)
 				})
 			})
 		}
