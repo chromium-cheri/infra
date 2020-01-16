@@ -18,6 +18,8 @@ import (
 	"go.chromium.org/luci/server/auth"
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
+	"infra/appengine/crosskylabadmin/app/config"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg"
 	"infra/libs/skylab/inventory"
 )
 
@@ -82,6 +84,10 @@ func (c *invServiceClient) addManyDUTsToFleet(ctx context.Context, nds []*invent
 		return "", nil, err
 	}
 
+	if err := assignDutsToDrone(ctx, rsp.GetPassedDevices()); err != nil {
+		return "", nil, errors.Annotate(err, "add dut to fleet").Err()
+	}
+
 	passedDevSpecs := getPassedDevSpecs(nds, rsp.GetPassedDevices())
 	failedDevices := rsp.GetFailedDevices()
 	msgs := make([]string, 0, len(failedDevices))
@@ -130,4 +136,23 @@ func (c *invServiceClient) deleteDUTsFromFleet(ctx context.Context, ids []string
 	}()
 
 	return "fake delete URL", []string{}, nil
+}
+
+func assignDutsToDrone(ctx context.Context, devices []*api.DeviceOpResult) error {
+	cfg := config.Get(ctx).Inventory
+	droneName := queenDroneName(cfg.Environment)
+	logging.Debugf(ctx, "Assign DUTs to pseudo-drone %s", droneName)
+
+	var duts []dronecfg.DUT
+	for _, d := range devices {
+		duts = append(duts, dronecfg.DUT{
+			ID:       d.Id,
+			Hostname: d.Hostname,
+		})
+	}
+	e := dronecfg.Entity{
+		Hostname: droneName,
+		DUTs:     duts,
+	}
+	return dronecfg.MergeDUTs(ctx, []dronecfg.Entity{e}, nil)
 }
