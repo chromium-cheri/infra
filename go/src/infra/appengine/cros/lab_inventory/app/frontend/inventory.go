@@ -21,6 +21,7 @@ import (
 	"infra/libs/cros/lab_inventory/changehistory"
 	"infra/libs/cros/lab_inventory/datastore"
 	"infra/libs/cros/lab_inventory/deviceconfig"
+	"infra/libs/cros/lab_inventory/dronecfg"
 	"infra/libs/cros/lab_inventory/hwid"
 	"infra/libs/cros/lab_inventory/manufacturingconfig"
 	"infra/libs/cros/lab_inventory/utils"
@@ -75,6 +76,19 @@ func (is *InventoryServerImpl) AddCrosDevices(ctx context.Context, req *api.AddC
 		return nil, errors.Annotate(err, "internal error").Tag(grpcutil.InternalTag).Err()
 	}
 	passedDevices := getPassedResults(*addingResults)
+	// Merge the new DUTs to drones.
+	var duts []dronecfg.DUT
+	for _, d := range passedDevices {
+		duts = append(duts, dronecfg.DUT{Hostname: d.Hostname, ID: d.Id})
+	}
+	toAdd := []dronecfg.Entity{
+		{
+			Hostname: dronecfg.QueenDroneName(config.Get(ctx).Environment),
+			DUTs:     duts,
+		},
+	}
+	dronecfg.MergeDutsToDrones(ctx, toAdd, nil)
+
 	failedDevices := getFailedResults(*addingResults, true)
 	resp = &api.AddCrosDevicesResponse{
 		PassedDevices: passedDevices,
