@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e44e08af_b508df45",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-16T14:48:53Z",
+      "side": 1,
+      "message": "this is a sequential puts, e.g. a thousand of RPCs.\nplease move it to update_bucket and use put multiple (e.g. put_multi)",
+      "revId": "a41aea8c2d5ba64e347e4ccf758e0b671003191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d34972_306ba6ca",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-16T14:48:53Z",
+      "side": 1,
+      "message": "i actually don\u0027t see why this is xg.. i wonder if it had to be xg in the past, but it is no longer true. it seems we only modify project entity group?",
+      "range": {
+        "startLine": 505,
+        "startChar": 23,
+        "endLine": 505,
+        "endChar": 25
+      },
+      "revId": "a41aea8c2d5ba64e347e4ccf758e0b671003191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
