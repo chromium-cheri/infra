@@ -5,11 +5,19 @@
 package querygs
 
 import (
+	"context"
 	"fmt"
+	"io/ioutil"
+	"net/http"
+	"os"
+	"path/filepath"
 
+	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/luci/common/gcloud/gs"
 
+	labPlatform "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	gslib "infra/cmd/stable_version2/internal/gs"
+	svlib "infra/libs/cros/stableversion"
 )
 
 // ValidationResult is a summary of the result of validating a stable version config file.
@@ -29,6 +37,105 @@ type downloader func(gsPath gs.Path) ([]byte, error)
 type Reader struct {
 	dld   downloader
 	cache map[string]map[string]string
+}
+
+// Init creates a new Google Storage Client.
+// TODO(gregorynisbet): make it possible to initialize a test gsClient as well
+func (r *Reader) Init(ctx context.Context, t http.RoundTripper, unmarshaler jsonpb.Unmarshaler, tempPrefix string) error {
+	var gsc gslib.Client
+	if err := gsc.Init(ctx, t, unmarshaler); err != nil {
+		return fmt.Errorf("Reader::Init: %s", err)
+	}
+	r.dld = func(remotePath gs.Path) ([]byte, error) {
+		dir, err := ioutil.TempDir("", tempPrefix)
+		if err != nil {
+			return nil, fmt.Errorf("download adapter: making temporary directory: %s", err)
+		}
+		defer os.RemoveAll(dir)
+		localPath := filepath.Join(dir, "metadata.json")
+		if err := gsc.Download(remotePath, localPath); err != nil {
+			return nil, fmt.Errorf("download adapter: fetching file: %s", err)
+		}
+		contents, err := ioutil.ReadFile(localPath)
+		if err != nil {
+			return nil, fmt.Errorf("download adapter: reading local file: %s", err)
+		}
+		return contents, nil
+	}
+	return nil
+}
+
+// ValidateConfig takes a stable version protobuf and attempts to validate every entry.
+func (r *Reader) ValidateConfig(sv *labPlatform.StableVersions) (*ValidationResult, error) {
+	var cfgCrosVersions = make(map[string]string, len(sv.GetCros()))
+	var out ValidationResult
+	if sv == nil {
+		return nil, fmt.Errorf("Reader::ValidateConfig: config file cannot be nil")
+	}
+	// use the CrOS keys in the sv file to seed the reader.
+	for _, item := range sv.GetCros() {
+		bt := item.GetKey().GetBuildTarget().GetName()
+		version := item.GetVersion()
+		if _, err := r.getAllModelsForBuildTarget(bt, version); err != nil {
+			out.MissingBoards = append(out.MissingBoards, bt)
+			continue
+		}
+		cfgCrosVersions[bt] = version
+	}
+	for _, item := range sv.GetFirmware() {
+		bt := item.GetKey().GetBuildTarget().GetName()
+		model := item.GetKey().GetModelId().GetValue()
+		cfgVersion := item.GetVersion()
+		realVersion, err := r.firmwareVersion(bt, model, cfgCrosVersions[bt])
+		// TODO(gregorynisbet): consider adding logging here
+		if err != nil {
+			combined, err2 := svlib.JoinBuildTargetModel(bt, model)
+			if err2 != nil {
+				panic(err2.Error())
+			}
+			out.FailedToLookup = append(out.FailedToLookup, combined)
+			continue
+		}
+		if cfgVersion != realVersion {
+			combined, err := svlib.JoinBuildTargetModel(bt, model)
+			if err != nil {
+				msg := fmt.Sprintf("invalid buildTarget (%s) and model (%s)", bt, model)
+				panic(msg)
+			}
+			msg := fmt.Sprintf("%s config: (%s) gs: (%s)", combined, cfgVersion, realVersion)
+			out.InvalidVersions = append(out.InvalidVersions, msg)
+			continue
+		}
+	}
+	return &out, nil
+}
+
+// allModels returns a mapping from model names to fimrware versions given a buildTaret and CrOS version.
+func (r *Reader) getAllModelsForBuildTarget(buildTarget string, version string) (map[string]string, error) {
+	if err := r.maybeDownloadFile(buildTarget, version); err != nil {
+		return nil, fmt.Errorf("AllModels: %s", err)
+	}
+	if _, ok := r.cache[buildTarget]; !ok {
+		panic(fmt.Sprintf("AllModels: buildTarget MUST be present (%s)", buildTarget))
+	}
+	return r.cache[buildTarget], nil
+}
+
+// firmwareVersion returns the firmware version for a specific model given the buildTarget and CrOS version.
+func (r *Reader) firmwareVersion(buildTarget string, model string, version string) (string, error) {
+	if err := r.maybeDownloadFile(buildTarget, version); err != nil {
+		return "", fmt.Errorf("FirmwareVersion: %s", err)
+	}
+	if _, ok := r.cache[buildTarget]; !ok {
+		// If control makes it here, then maybeDownloadFile should have returned
+		// a non-nil error.
+		panic(fmt.Sprintf("FirmwareVersion: buildTarget MUST be present (%s)", buildTarget))
+	}
+	version, ok := r.cache[buildTarget][model]
+	if !ok {
+		return "", fmt.Errorf("no info for model (%s)", model)
+	}
+	return version, nil
 }
 
 // maybeDownloadFile fetches a metadata.json corresponding to a buildTarget and version if it doesn't already exist in the cache.
