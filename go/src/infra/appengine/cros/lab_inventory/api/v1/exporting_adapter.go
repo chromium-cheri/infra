@@ -93,6 +93,9 @@ func setDutPools(labels *inventory.SchedulableLabels, inputPools []lab.DeviceUnd
 }
 
 func setManufacturingConfig(l *inventory.SchedulableLabels, m *manufacturing.Config) {
+	if m == nil {
+		return
+	}
 	l.Phase = (*inventory.SchedulableLabels_Phase)(&(m.DevicePhase))
 	l.Cr50Phase = (*inventory.SchedulableLabels_CR50_Phase)(&(m.Cr50Phase))
 	// TODO (guocb) cr50_key_env?
