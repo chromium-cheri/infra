@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd133233_c45f072a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-17T21:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2927fb08_f8848d05",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4550873c_31dffe7c",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0d77c6_69a558ed",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-17T21:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4550873c_31dffe7c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1ecefe00_0b3e99fb",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-17T21:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5f848f_1f64e375",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2552b047_50ab9bf6",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b153222_303f28b5",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-17T21:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2552b047_50ab9bf6",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c714e890_d9f48423",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-17T21:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351617e1_5dc7b6f0",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 1
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a2f32e9_233ea436",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25717416_5b2ddd30",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-17T21:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a2f32e9_233ea436",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 32
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
