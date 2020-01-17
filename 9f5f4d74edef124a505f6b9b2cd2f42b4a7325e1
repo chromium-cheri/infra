@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7996c189_97b7c625",
+        "filename": "go/src/infra/cmd/skylab/internal/inventoryv2/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:29:51Z",
+      "side": 1,
+      "message": "\u003e \"implemenet\" is a possible misspelling of \"implement\".\n\nPlease fix.",
+      "parentUuid": "f6742866_54cabaf7",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "9f5f4d74edef124a505f6b9b2cd2f42b4a7325e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
