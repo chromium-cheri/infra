@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2927fb08_f8848d05",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:19:07Z",
+      "side": 1,
+      "message": "it shouldn\u0027t be a combined string, but some struct. or caller possibly need to split the combined string.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4550873c_31dffe7c",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:19:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure how useful for the caller of this. It only includes some invalid versions, but the caller doesn\u0027t know what\u0027s the real version should be, what\u0027s the related board/model.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5f848f_1f64e375",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:19:07Z",
+      "side": 1,
+      "message": "why it\u0027s panic",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2552b047_50ab9bf6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:19:07Z",
+      "side": 1,
+      "message": "same question, why this is panic, it basically means buildtarget and model are invalid.",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "351617e1_5dc7b6f0",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:19:07Z",
+      "side": 1,
+      "message": "By how you use this function, it\u0027s meaningless.\n\n1) you don\u0027t return error when buildTarget doesn\u0027t exist.\n2) the returned map[string]string is not used anywhere.\n\neither you return failure instead of panic, either remove this function and call \"r.maybeDownloadFile(buildTarget, version)\" directly in line 79",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 1
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a2f32e9_233ea436",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/querygs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:19:07Z",
+      "side": 1,
+      "message": "getFirmwareVersion",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 32
+      },
+      "revId": "0dee3aedc1d282c6524db2e22bda3c8a10a86762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
