@@ -245,7 +245,6 @@ def inner_loop(origin_repo, config, dry_run):
   Returns:
     (success, {path: #commits_synthesized})
   """
-
   origin_repo.fetch()
   config.evaluate()
 
