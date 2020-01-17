@@ -22,6 +22,30 @@
       "revId": "33688ccab4b2da9b24dd2f40079339352e71fcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49d2a98_bcde99bb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-17T18:49:30Z",
+      "side": 1,
+      "message": "will do that in another CL",
+      "parentUuid": "9377b5c1_bf52c3d7",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "33688ccab4b2da9b24dd2f40079339352e71fcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
