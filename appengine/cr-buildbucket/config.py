@@ -254,6 +254,40 @@ class Bucket(ndb.Model):
     return format_bucket_id(self.project_id, self.bucket_name)
 
 
+class Builder(ndb.Model):
+  """Stores builder configuration.
+
+  Updated in cron_update_buckets() along with buckets.
+
+  Entity key:
+    Parent is Bucket. Id is a builder name.
+  """
+
+  @classmethod
+  def _get_kind(cls):
+    # "Builder" conflicts with model.Builder.
+    return 'Bucket.Builder'
+
+  # Binary config content.
+  config = datastore_utils.ProtobufProperty(project_config_pb2.Builder)
+  # Hash used for fast deduplication of configs. Set automatically on put.
+  config_hash = ndb.StringProperty(required=True)
+
+  @staticmethod
+  def compute_hash(cfg):
+    """Computes a hash for a builder config."""
+    return hashlib.sha256(cfg.SerializeToString()).hexdigest()
+
+  def _pre_put_hook(self):
+    assert self.config.name == self.key.id()
+    assert not self.config_hash
+    self.config_hash = self.compute_hash(self.config)
+
+  @staticmethod
+  def make_key(project_id, bucket_id, buildername):
+    return ndb.Key(Project, project_id, Bucket, bucket_id, Builder, buildername)
+
+
 def short_bucket_name(bucket_name):
   """Returns bucket name without "luci.<project_id>." prefix."""
   parts = bucket_name.split('.', 2)
@@ -362,6 +396,13 @@ def put_bucket(project_id, revision, bucket_cfg):
   ).put()
 
 
+def put_builder(project_id, bucket_id, builder_cfg):
+  Builder(
+      key=Builder.make_key(project_id, bucket_id, builder_cfg.name),
+      config=builder_cfg,
+  ).put()
+
+
 def cron_update_buckets():
   """Synchronizes bucket entities with configs fetched from luci-config.
 
@@ -375,15 +416,21 @@ def cron_update_buckets():
       cfg_path(), project_config_pb2.BuildbucketCfg
   )
 
-  to_delete = collections.defaultdict(set)  # project_id -> ndb keys
+  buckets_to_delete = collections.defaultdict(set)  # project_id -> ndb keys
   for key in Bucket.query().fetch(keys_only=True):
-    to_delete[key.parent().id()].add(key)
+    buckets_to_delete[key.parent().id()].add(key)
+  builders_to_delete = collections.defaultdict(
+      set
+  )  # project_id -> builder keys
+  for key in Builder.query().fetch(keys_only=True):
+    builders_to_delete[key.parent().parent().id()].add(key)
 
   for project_id, (revision, project_cfg, _) in config_map.iteritems():
     if project_cfg is None:
       logging.error('config of project %s is broken', project_id)
-      # Do not delete all buckets of a broken project.
-      to_delete.pop(project_id, None)
+      # Do not delete all buckets or builders of a broken project.
+      buckets_to_delete.pop(project_id, None)
+      builders_to_delete.pop(project_id, None)
       continue
 
     # revision is None in file-system mode. Use SHA1 of the config as revision.
@@ -397,12 +444,8 @@ def cron_update_buckets():
       bucket_key = Bucket.make_key(
           project_id, short_bucket_name(bucket_cfg.name)
       )
-      to_delete[project_id].discard(bucket_key)
+      buckets_to_delete[project_id].discard(bucket_key)
       bucket = bucket_key.get()
-      if (bucket and
-          bucket.entity_schema_version == CURRENT_BUCKET_SCHEMA_VERSION and
-          bucket.revision == revision):
-        continue
 
       # Inline ACL sets.
       for name in bucket_cfg.acl_sets:
@@ -443,9 +486,20 @@ def cron_update_buckets():
           flatten_swarmingcfg.flatten_builder(
               b, defaults, builder_mixins_by_name
           )
+          builder_key = Builder.make_key(project_id, bucket_key.id(), b.name)
+          builders_to_delete[project_id].discard(builder_key)
+          builder = builder_key.get()
+          if builder and builder.config_hash == Builder.compute_hash(b):
+            continue
+          # TODO(crbug/917873): Batch if needed (w/ batch size < RAM limit).
+          put_builder(project_id, bucket_key.id(), b)
+
+      # TODO(crbug/917873): Remove builders from the bucket config before put.
+      # Requires updating every location that needs builder info to fetch
+      # builder entities instead of assuming bucket entities will contain them.
 
       # pylint: disable=no-value-for-parameter
-      @ndb.transactional(xg=True)
+      @ndb.transactional()
       def update_bucket():
         bucket = bucket_key.get()
         if (bucket and
@@ -456,10 +510,18 @@ def cron_update_buckets():
         put_bucket(project_id, revision, bucket_cfg)
         logging.info('Updated bucket %s to revision %s', bucket_key, revision)
 
+      if (bucket and
+          bucket.entity_schema_version == CURRENT_BUCKET_SCHEMA_VERSION and
+          bucket.revision == revision):
+        continue
       update_bucket()
 
-  # Delete non-existing buckets.
-  to_delete_flat = sum([list(n) for n in to_delete.itervalues()], [])
+  # Delete non-existing buckets and builders.
+  to_delete_flat = sum([list(n) for n in buckets_to_delete.itervalues()], [])
+  # TODO(crbug/917873): Batch if needed to delete large amounts of builders.
+  to_delete_flat.extend(
+      sum([list(n) for n in builders_to_delete.itervalues()], [])
+  )
   if to_delete_flat:
     logging.warning('Deleting buckets: %s', ', '.join(map(str, to_delete_flat)))
     ndb.delete_multi(to_delete_flat)
