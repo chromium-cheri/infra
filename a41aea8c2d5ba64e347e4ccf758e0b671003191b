@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "b8adcab7_4ee690d0",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-01-17T01:13:06Z",
+      "side": 1,
+      "message": "Ok, I\u0027ve changed to use hashes.",
+      "parentUuid": "29582701_a0e4cd9a",
+      "revId": "a41aea8c2d5ba64e347e4ccf758e0b671003191b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7d34972_306ba6ca",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 1
