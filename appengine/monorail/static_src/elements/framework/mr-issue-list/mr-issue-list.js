@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import {LitElement, html, css} from 'lit-element';
+import {cache} from 'lit-html/directives/cache.js';
 
 import page from 'page';
 import {connectStore, store} from 'reducers/base.js';
@@ -414,12 +415,11 @@ export class MrIssueList extends connectStore(LitElement) {
     const cursorId = issueRefToString(this.cursor);
     const hasCursor = cursorId === id;
 
-    return html`
+    return cache(isHidden ? '' : html`
       <tr
         class="row-${i} list-row ${i === this.srcIndex ? 'dragged' : ''}"
         ?selected=${rowSelected}
         ?cursored=${hasCursor}
-        ?hidden=${isHidden}
         draggable=${draggable}
         data-issue-ref=${id}
         data-index=${i}
@@ -471,7 +471,7 @@ export class MrIssueList extends connectStore(LitElement) {
           <mr-crbug-link .issue=${issue}></mr-crbug-link>
         </td>
       </tr>
-    `;
+    `);
   }
 
   /**
