@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "b9af232d_8a7ec22c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4543,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-17T22:29:10Z",
+      "side": 1,
+      "message": "Jessan, I think we had a short conversation about this but never came to a conclusion.\nI think you considered that we check permissions and valid inputs in the work_env layer.\nI think that\u0027s a good idea. I\u0027ll add more details in a doc.",
+      "parentUuid": "b77d0a25_0e1f0f8a",
+      "range": {
+        "startLine": 4543,
+        "startChar": 0,
+        "endLine": 4543,
+        "endChar": 0
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d0936de_8eba6f22",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 4
