@@ -16,6 +16,24 @@
       "revId": "f418434e6bf5853ad931d115f4354da70c047d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0606e6eb_18cba3aa",
+        "filename": "recipes/recipes/cros_flash.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2020-01-17T21:06:14Z",
+      "side": 1,
+      "message": "It\u0027s a magic chrome os keyword. Compare \nhttps://cros-goldeneye.corp.google.com/chromeos/legoland/builderSummary?builderGroups\u003drelease\nwith\nhttps://cros-goldeneye.corp.google.com/chromeos/legoland/builderSummary?builderGroups\u003dfull",
+      "parentUuid": "3fb2f412_fdc4faa4",
+      "revId": "f418434e6bf5853ad931d115f4354da70c047d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
