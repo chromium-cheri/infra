@@ -18,6 +18,10 @@ rerank_helpers.MAX_RANKING = 10
 
 class Rerank_HelpersTest(unittest.TestCase):
 
+  # Tested in tests for RerankHotlistItems.
+  def testGetHotlistRerankChanges(self):
+    pass
+
   def testGetInsertRankings(self):
     lower = [(1, 0)]
     higher = [(2, 10)]
