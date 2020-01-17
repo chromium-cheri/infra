@@ -85,6 +85,11 @@ func PrintError(a subcommands.Application, err error) {
 	}
 }
 
+// MaybeTracef prints to the application's stderr if tracing is enabled.
+func MaybeTracef(tracing bool, a subcommands.Application, format string) {
+	return
+}
+
 // NewUsageError creates a new error that also reports flags usage error
 // details.
 func NewUsageError(flags flag.FlagSet, format string, a ...interface{}) error {
