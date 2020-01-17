@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1ed1fd7e_d4e656a1",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:05:09Z",
+      "side": 1,
+      "message": "Not necessarily. AFAIU, our contract with the synchronous upload users is\n- we provide the env var with the dir to their tests,\n- the tests write stuff to that dir,\n- we upload that dir into a gs folder associated with the task,\n- the users find the task they\u0027re interested in (most likely using smth like Buildbucket or Stainless BQ table),\n- the users find the gs folder associated with the task from the task metadata (again, probably from the results BQ table),\n- the users download whatever is in that gs folder.\n\nNowhere in this flow we are giving the users control of *where* the results are actually uploaded, only *what* is uploaded. Thus, we can do something similar to what gs_offloader does and upload all tasks results into the root of the bucket with \"task\" being the top-level structure (e.g. gs://chromeos-autotest-results/swarming-4944ee545a77cc10).\n\nOne question to think about here is where this bucket/root dir is coming from. E.g. if we want a particular task to write to \"gs://chromeos/cts/eve/qual\", how does that GS URL get into the upload-to-gs request? Should it be part of the CTP request and piped through to test_runner? If so, who sets it inside the CTP request?",
+      "parentUuid": "97c50bd2_2a9b2d4a",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "f6c4cbb60e52068256d06764d652ec97c48df348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a1a4da9_f79d7830",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 5
