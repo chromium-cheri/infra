@@ -548,7 +548,7 @@ td.rowwidgets { padding: 2px 2px 0 7px; }
   cursor: -moz-grab;
   cursor: -webkit-grab;
   cursor: grab;
-  opacity: 1;
+  opacity: 0.5;
 }
 
 .drag_container th, .drag_container td {
