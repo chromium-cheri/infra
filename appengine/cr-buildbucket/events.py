@@ -14,6 +14,7 @@ import logging
 from google.appengine.ext import ndb
 
 from components import auth
+from components import utils
 
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 import bq
@@ -63,6 +64,9 @@ def on_build_completed(build):  # pragma: no cover
       common_pb2.Status.Name(build.proto.status),
   )
   metrics.inc_completed_builds(build)
+  metrics.gauge_completed_builds_ts(
+      utils.datetime_to_timestamp(build.status_changed_time),
+      build)
   metrics.add_build_cycle_duration(build)
   if build.proto.HasField('start_time'):
     metrics.add_build_run_duration(build)

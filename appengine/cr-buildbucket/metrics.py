@@ -124,6 +124,30 @@ def _incrementer(metric_suffix, description, fields):
   return inc
 
 
+def _gauge(metric_suffix, description, fields):
+  """Returns a function that sets a gauge metric.
+
+  Metric fields must conform _BUILD_FIELDS.
+
+  The returned function accepts a build.
+  """
+
+  def mk_metric(metric_prefix):
+    return gae_ts_mon.GaugeMetric(
+        metric_prefix + metric_suffix, description, fields
+    )
+
+  metric_prod = mk_metric(_METRIC_PREFIX_PROD)
+  metric_exp = mk_metric(_METRIC_PREFIX_EXPERIMENTAL)
+  fields_for = _fields_for_fn(fields)
+
+  def set_value(value, build):  # pragma: no cover
+    metric = metric_exp if build.experimental else metric_prod
+    metric.set(value, fields_for(build))
+
+  return set_value
+
+
 def _adder(metric_suffix, description, fields, bucketer, units, value_fn):
   """Returns a function that adds a build value to a cumulative distribution.
 
@@ -173,6 +197,14 @@ inc_started_builds = _incrementer(
 inc_completed_builds = _incrementer(
     'completed',
     'Build completion, including success, failure and cancellation',
+    _build_fields(
+        'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
+        'canary'
+    )
+)
+gauge_completed_builds_ts = _gauge(
+    _METRIC_PREFIX_PROD + 'completed_time',
+    'Time of build completion in microseconds.',
     _build_fields(
         'bucket', 'builder', 'result', 'failure_reason', 'cancelation_reason',
         'canary'
