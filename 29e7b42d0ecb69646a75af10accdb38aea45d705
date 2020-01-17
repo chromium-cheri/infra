@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e0fb482_c70d9ac1",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-17T23:53:19Z",
+      "side": 0,
+      "message": "This was also being done in the footer, so polymer-header.ezt was redundant.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "29e7b42d0ecb69646a75af10accdb38aea45d705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
