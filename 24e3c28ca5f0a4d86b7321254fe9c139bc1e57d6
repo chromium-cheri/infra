@@ -545,6 +545,30 @@
     },
     {
       "key": {
+        "uuid": "d4aa287e_31d53483",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "To me making the type explicit makes it less rather than more readable as it add more clutter.\n\nThe variable is called \"writer\" and is created by \"NewWriter\", so I already know that it\u0027s some kind of writer. The only thing it does in this method is \"Write\". I don\u0027t think I need to know in detail what kind of writer it is to understand the logic of this method and if I really want to know it, I can look at the definition NewWriter (and tools like vscode will tell me automatically).",
+      "parentUuid": "05d99b6b_f821cc88",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8f992c4_c3ca4a44",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -887,6 +911,30 @@
       "side": 1,
       "message": "This function is intended to be tautologically what we want. We define a valid GS path to be one which is unchanged when it is split and then reassembled by gs.Path\u0027s native operations.",
       "parentUuid": "cc7ad0a4_c595df56",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3de96ed_68dd04b8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "I would call it a tautology if it looked more like\n`return gs.MakePath(gs.Path(path)) \u003d\u003d path`\nIn the current form I had to actually lookup what Path.Split does, so I wouldn\u0027t call what it does obvious at all.",
+      "parentUuid": "3a20f268_45a73a7d",
       "range": {
         "startLine": 96,
         "startChar": 5,

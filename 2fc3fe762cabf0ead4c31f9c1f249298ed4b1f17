@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b536de_a0a35dbf",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "Why do we need these to be public? AFAIR crrev.com/c/1986355 only uses DirWrite and may want GSDir in the future for results, but I don\u0027t see the usefulness of the other two. IMO it makes more sense to just refer to w.client and w.localRootDir within this file.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "2fc3fe762cabf0ead4c31f9c1f249298ed4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c688a9e_54ee7049",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "I could see that from the implementation. What I really want to know in an API what it\u0027s trying to achieve (e.g. constructs a full GS path from directory names and file name) rather than .\n\nThat way the implementation can be swapped (e.g. to using golang\u0027s path) without changing the docstring.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 56
+      },
+      "revId": "2fc3fe762cabf0ead4c31f9c1f249298ed4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d023537_cecbef24",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "Is this currently needed? AFAIU currently we\u0027re never setting this since we\u0027re creating a new writer for each file as an independent variable (which IMO is the right way to go).",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "2fc3fe762cabf0ead4c31f9c1f249298ed4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a20e7bd1_929cad4b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "This is hard to read. Perhaps, separate it out into a meaningful variable (e.g. fullPath) or method (getFullGsPath).",
+      "range": {
+        "startLine": 91,
+        "startChar": 37,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "2fc3fe762cabf0ead4c31f9c1f249298ed4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d9a49c7_e909638c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "The whole point of a wrapper is that it shields its users from the details of the libraries it uses. The existence of \"gs.Path\" is an implementation detail that should be kept hidden from upload-to-gs.\n\nE.g. we should be able to swap the implementation (e.g. to switch to raw \"gsutil\") and keep the same functionality.\n\nAlso, we need to understand what it does in order to be sure that we feed it correct input. E.g. say the gcgs implementation changes slightly and the current implementation of IsValidGSPath changes its behavior. It will break our pipeline and we won\u0027t even know about it. The best way to shield from that is to add a unit test for how *we* expect IsValidGSPath to behave. If changes to gcsg change that behavior, the unit test will break and won\u0027t allow a bad binary to be pushed.\n\nThus, add a unit test and give an example in the doc string.",
+      "range": {
+        "startLine": 113,
+        "startChar": 39,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "2fc3fe762cabf0ead4c31f9c1f249298ed4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2af4acd_06960b8e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "nit: Reusing the variable is confusing. It\u0027s clearer with a new variable.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "2fc3fe762cabf0ead4c31f9c1f249298ed4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3229e1_d72433e5",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-17T01:52:04Z",
+      "side": 1,
+      "message": "Give a realistic example and a unit test. Looking at this out of context I have no idea what \"chunks\" means. The unit test is important to make sure that whenever this function or its dependencies change the behavior stays sane.\n\nAlso, this has similar functionality to gsPath.Concat. I\u0027m guessing upload-to-gs will only use one of them, in which case only keep that one.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "2fc3fe762cabf0ead4c31f9c1f249298ed4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
