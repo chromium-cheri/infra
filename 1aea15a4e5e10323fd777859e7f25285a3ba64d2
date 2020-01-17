@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c8e9abc_6add7f26",
+        "filename": "recipes/recipes/gsubtreed.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-17T00:52:58Z",
+      "side": 1,
+      "message": "repo_path isn\u0027t actually a path to so the git root dir.\nboth git_cache and gsubtreed compute actual on-disk directory based on git repo URL, but I\u0027m not sure whether they do it the same way.\n\nSo, it\u0027s possible that git_cache tool will populate bare git repo at\n\n  $repo_path/x.y.z\n\nand gsubtreed will populate/expect existing repo to be at \n  \n  $repo_path/a.b.c\n\nObviously, we need them to agree s.t. xyz\u003d\u003dabc.\n\n\nHere is code in git cache for x.y.z computation:\n  https://cs.chromium.org/chromium/tools/depot_tools/git_cache.py?q\u003dgit_cache.py+bucket\u0026sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026l\u003d268\n\nI can\u0027t immediately find gsubtreed one, but it should be somewhere in infra/infra repo, possibly in `git2` library.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "1aea15a4e5e10323fd777859e7f25285a3ba64d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
