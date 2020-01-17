@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "007dc91f_f6af170c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4477,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "I\u0027d recommend calling this createHotlist, since setUp has a specific meaning for testing",
+      "range": {
+        "startLine": 4477,
+        "startChar": 6,
+        "endLine": 4477,
+        "endChar": 18
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba9009d1_4414812c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4484,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "consider having at least one of these be created by user_1 (just so that we\u0027re clear that user_2 can rerank user_1\u0027s added items items)",
+      "range": {
+        "startLine": 4484,
+        "startChar": 20,
+        "endLine": 4484,
+        "endChar": 39
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b0191a_02102c38",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "nit: I believe follower_ids, hotlist_id, summary can be omitted",
+      "range": {
+        "startLine": 4487,
+        "startChar": 22,
+        "endLine": 4489,
+        "endChar": 58
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "050ab0ec_099c9243",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4491,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "typo on rerank here and below",
+      "range": {
+        "startLine": 4491,
+        "startChar": 6,
+        "endLine": 4491,
+        "endChar": 34
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e67f5f83_db6a6c2e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4531,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "unnecessary comma (I think?)",
+      "range": {
+        "startLine": 4531,
+        "startChar": 35,
+        "endLine": 4531,
+        "endChar": 36
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821ac62a_4bb5a7c5",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4543,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "Consider adding tests for some or all of these cases\n- target_position \u003c 0 and \u003e len(items)\n- moving the whole list\n- invalid issue id\n- empty moved_ids\n- empty hotlist\n- target position \u003d\u003d current position",
+      "range": {
+        "startLine": 4543,
+        "startChar": 0,
+        "endLine": 4543,
+        "endChar": 0
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0936de_8eba6f22",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2491,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "An",
+      "range": {
+        "startLine": 2491,
+        "startChar": 39,
+        "endLine": 2491,
+        "endChar": 42
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "941ce207_27735432",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-17T20:59:18Z",
+      "side": 1,
+      "message": "consider moving more of this logic into rerank_helpers (i.e. work_env really only needs to know about the rank_changes for the given parameters)",
+      "range": {
+        "startLine": 2488,
+        "startChar": 4,
+        "endLine": 2502,
+        "endChar": 33
+      },
+      "revId": "fd12f7bb02e6edb12f9148ccaac41d253501956f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
