@@ -4474,6 +4474,73 @@ class WorkEnvTest(unittest.TestCase):
       with self.work_env as we:
         we.AddIssuesToHotlists([1, 2, 3], [4, 5, 6], None)
 
+  def setUpHotlist(self):
+    owner_ids = [self.user_1.user_id]
+    editor_ids = [self.user_2.user_id]
+    follower_ids = []
+    hotlist_items = [
+        (78904, 31, self.user_2.user_id, self.PAST_TIME, 'note'),
+        (78903, 21, self.user_2.user_id, self.PAST_TIME, 'note'),
+        (78902, 11, self.user_2.user_id, self.PAST_TIME, 'note'),
+        (78901, 1, self.user_2.user_id, self.PAST_TIME, 'note')]
+    return self.work_env.services.features.TestAddHotlist(
+        'HotlistName', summary='summary', owner_ids=owner_ids,
+        editor_ids=editor_ids, follower_ids=follower_ids,
+        hotlist_id=1235, hotlist_item_fields=hotlist_items)
+
+  def testRearnkHotlistItems_First(self):
+    """We can rerank hotlist items to the beginning."""
+    hotlist = self.setUpHotlist()
+    moved_ids = [78904, 78902]
+    target_position = 0
+    self.SignIn(self.user_2.user_id)
+    with self.work_env as we:
+      updated_hotlist = we.RerankHotlistItems(
+          hotlist.hotlist_id, moved_ids, target_position)
+
+    self.assertEqual(
+        [item.issue_id for item in updated_hotlist.items],
+        [78904, 78902, 78901, 78903])
+
+  def testRearnkHotlistItems_Last(self):
+    """We can rerank hotlist items to the bottom."""
+    hotlist = self.setUpHotlist()
+    moved_ids = [78901, 78903]
+    target_position = 2
+    self.SignIn(self.user_2.user_id)
+    with self.work_env as we:
+      updated_hotlist = we.RerankHotlistItems(
+          hotlist.hotlist_id, moved_ids, target_position)
+
+    self.assertEqual(
+        [item.issue_id for item in updated_hotlist.items],
+        [78902, 78904, 78901, 78903])
+
+  def testRerankHotlistItems_Middle(self):
+    """We can rerank hotlist items to the middle."""
+    hotlist = self.setUpHotlist()
+    moved_ids = [78901, 78903]
+    target_position = 1
+    self.SignIn(self.user_2.user_id)
+    with self.work_env as we:
+      updated_hotlist = we.RerankHotlistItems(
+          hotlist.hotlist_id, moved_ids, target_position)
+
+    self.assertEqual(
+        [item.issue_id for item in updated_hotlist.items],
+        [78902, 78901, 78903, 78904,])
+
+  def testRerankHotlistIssues_NoPerms(self):
+    """We don't let non editors/owners update issue ranks."""
+    hotlist = self.setUpHotlist()
+    moved_ids = [78901]
+    target_position = 0
+    self.SignIn(self.user_3.user_id)
+    with self.assertRaises(permissions.PermissionException):
+      with self.work_env as we:
+        we.RerankHotlistItems(
+            hotlist.hotlist_id, moved_ids, target_position)
+
   def testRerankHotlistIssues_SplitAbove(self):
     """We can rerank issues in a hotlist with split_above = true."""
     owner_ids = [self.user_1.user_id]

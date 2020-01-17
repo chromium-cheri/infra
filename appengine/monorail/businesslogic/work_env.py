@@ -2461,6 +2461,36 @@ class WorkEnv(object):
           self.mc.cnxn, hotlist_ids, added_tuples, self.services.issue,
           self.services.chart)
 
+  def RerankHotlistItems(self, hotlist_id, moved_issue_ids, target_position):
+    hotlist = self.GetHotlist(hotlist_id)
+    self._AssertUserCanEditHotlist(hotlist)
+    # Sort hotlist items by rank.
+    hotlist.items.sort(key=lambda item: item.rank)
+    hotlist_issue_ids = [item.issue_id for item in hotlist.items]
+    if not set(moved_issue_ids).issubset(set(hotlist_issue_ids)):
+      raise exceptions.InputException('The issue to move is not in the hotlist')
+    unmoved_hotlist_items = [
+        item for item in hotlist.items if item.issue_id not in moved_issue_ids]
+
+    target_position = min(target_position, len(unmoved_hotlist_items))
+    lower, higher = [], []
+    for i, item in enumerate(unmoved_hotlist_items):
+      item_tuple = (item.issue_id, item.rank)
+      if i < target_position:
+        lower.append(item_tuple)
+      else:
+        higher.append(item_tuple)
+
+    rank_changes = rerank_helpers.GetInsertRankings(
+        lower, higher, moved_issue_ids)
+    if rank_changes:
+      relations_to_change = {
+          issue_id: rank for issue_id, rank in rank_changes}
+      self.services.features.UpdateHotlistItemsFields(
+          self.mc.cnxn, hotlist_id, new_ranks=relations_to_change)
+
+    return self.GetHotlist(hotlist.hotlist_id)
+
   def RerankHotlistIssues(self, hotlist_id, moved_ids, target_id, split_above):
     """Rerank the moved issues for the hotlist.
 
