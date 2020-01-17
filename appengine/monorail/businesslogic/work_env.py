@@ -2461,6 +2461,57 @@ class WorkEnv(object):
           self.mc.cnxn, hotlist_ids, added_tuples, self.services.issue,
           self.services.chart)
 
+  def RerankHotlistItems(self, hotlist_id, moved_issue_ids, target_position):
+    # type: (int, list(int), int) -> Hotlist
+    """Rerank the moved items for a hotlist.
+        e.g. For a hotlist with items (a, b, c, d, e), if moved_issue_ids were
+        [e.issue_id, c.issue_id] and target_position were 0, the hotlist items
+        would be reranked as (e, c, a, b, d).
+
+    Args:
+      hotlist_id: A hotlist ID of the hotlist to rerank.
+      moved_issue_ids: A list of issue IDs to be moved together, in the order
+        they should have after the reranking.
+      target_position: The index, starting at 0, of the new position the
+        first issue in moved_issue_ids should have.
+
+    Returns:
+      The updated hotlist.
+
+    Raises:
+      PermissionException: If the user lacks permissions to rerank the hotlist.
+      NoSuchHotlistException: If the hotlist is not found.
+    """
+    hotlist = self.GetHotlist(hotlist_id)
+    self._AssertUserCanEditHotlist(hotlist)
+    # Sort hotlist items by rank.
+    hotlist.items.sort(key=lambda item: item.rank)
+    hotlist_issue_ids = [item.issue_id for item in hotlist.items]
+    if not set(moved_issue_ids).issubset(set(hotlist_issue_ids)):
+      raise exceptions.InputException('The issue to move is not in the hotlist')
+    unmoved_hotlist_items = [
+        item for item in hotlist.items if item.issue_id not in moved_issue_ids]
+
+    target_position = min(target_position, len(unmoved_hotlist_items))
+    lower, higher = [], []
+    for i, item in enumerate(unmoved_hotlist_items):
+      item_tuple = (item.issue_id, item.rank)
+      if i < target_position:
+        lower.append(item_tuple)
+      else:
+        higher.append(item_tuple)
+
+    rank_changes = rerank_helpers.GetInsertRankings(
+        lower, higher, moved_issue_ids)
+    if rank_changes:
+      relations_to_change = {
+          issue_id: rank for issue_id, rank in rank_changes}
+      self.services.features.UpdateHotlistItemsFields(
+          self.mc.cnxn, hotlist_id, new_ranks=relations_to_change)
+
+    return self.GetHotlist(hotlist.hotlist_id)
+
+  # TODO(monorail:7031): Remove this method and corresponding v0 prpc method.
   def RerankHotlistIssues(self, hotlist_id, moved_ids, target_id, split_above):
     """Rerank the moved issues for the hotlist.
 
