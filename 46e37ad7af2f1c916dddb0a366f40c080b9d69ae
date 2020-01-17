@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be42e7f2_e5b4324d",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:22:14Z",
+      "side": 1,
+      "message": "why not refactor InspectFile to take contents instead of contents, or return contents after inspection?",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "46e37ad7af2f1c916dddb0a366f40c080b9d69ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f53d2139_40de5f82",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:22:14Z",
+      "side": 1,
+      "message": "it has no meaning to a whole json as people won\u0027t know what failedLookUp means and what\u0027s the meaning of a series of \"invalid versions\". Please make msg print more specific.",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "46e37ad7af2f1c916dddb0a366f40c080b9d69ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff37d0c_10f1aeb6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-17T18:22:14Z",
+      "side": 1,
+      "message": "this seems not proper if res has sth to say.",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 38
+      },
+      "revId": "46e37ad7af2f1c916dddb0a366f40c080b9d69ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
