@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f6b19c7_5edcd0af",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-18T00:46:50Z",
+      "side": 0,
+      "message": "why did this go down? we don\u0027t expect anything to change if the revision is same\n\nif you want to force builder creation, we can change the schema version",
+      "revId": "ff2b22ce4f9c8122a88bdcac2525cfb08cc36090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
