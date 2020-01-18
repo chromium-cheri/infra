@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aef123ee_3af39238",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-18T00:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be42e7f2_e5b4324d",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "46e37ad7af2f1c916dddb0a366f40c080b9d69ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f53d2139_40de5f82",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8c3a4283_0f658399",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-18T00:12:30Z",
+      "side": 1,
+      "message": "I\u0027m going to address this in a later CL. Making the error message more helpful will increase the size of this CL too much, I think.",
+      "parentUuid": "f53d2139_40de5f82",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "46e37ad7af2f1c916dddb0a366f40c080b9d69ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aff37d0c_10f1aeb6",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "46e37ad7af2f1c916dddb0a366f40c080b9d69ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26d6bd9_a2448d57",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/validateconfig.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-18T00:12:30Z",
+      "side": 1,
+      "message": "In order to fix this, I added a hardcoded whitelist and some tests for it.\n\nThere are some \"errors\" in trunk that aren\u0027t really errors, just cases where we can\u0027t verify the information in the config file using the method we\u0027ve implemented so far.",
+      "parentUuid": "aff37d0c_10f1aeb6",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 38
+      },
+      "revId": "46e37ad7af2f1c916dddb0a366f40c080b9d69ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
