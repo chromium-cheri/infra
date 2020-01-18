@@ -70,15 +70,6 @@ func verifyPaths(localPath string, gsPath string) error {
 	return nil
 }
 
-// CreateDirWriter creates a DirWriter for the given paths, first producing an authed client with the given context and flags
-func CreateDirWriter(ctx context.Context, localPath string, gsPath Path, authFlags *authcli.Flags) (DirWriter, error) {
-	cli, err := newAuthedClient(ctx, authFlags)
-	if err != nil {
-		return nil, err
-	}
-	return NewDirWriter(localPath, gsPath, cli)
-}
-
 // Shims for client to not have to import from gcloud.gs in addition to this
 type Path gcgs.Path
 type AuthedClient gcgs.Client
@@ -129,10 +120,20 @@ func newAuthenticatedTransport(ctx context.Context, f *authcli.Flags) (http.Roun
 }
 
 // Create a client with the given auth flags
-func newAuthedClient(ctx context.Context, f *authcli.Flags) (AuthedClient, error) {
+func NewAuthedClient(ctx context.Context, f *authcli.Flags) (AuthedClient, error) {
 	t, err := newAuthenticatedTransport(ctx, f)
 	if err != nil {
 		return nil, err
 	}
 	return gcgs.NewProdClient(ctx, t)
+}
+
+// Extend a GS path with the provided file names
+func Concat(prefix string, parts ...string) Path {
+	if len(parts) == 0 {
+		return Path(prefix)
+	}
+	return Path(
+		gcgs.Path(prefix).Concat(parts[0], (parts[1:])...),
+	)
 }
