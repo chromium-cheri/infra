@@ -210,6 +210,30 @@
       "revId": "a8c46c292fb3c476216ae945870d4a3e993fae79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec16d6b5_506938e3",
+        "filename": "appengine/monorail/tracker/test/rerank_helpers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-18T00:57:30Z",
+      "side": 1,
+      "message": "Forget it, I added tests. Happy to make this the norm moving forward.",
+      "parentUuid": "7e291c61_524d418a",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "a8c46c292fb3c476216ae945870d4a3e993fae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
