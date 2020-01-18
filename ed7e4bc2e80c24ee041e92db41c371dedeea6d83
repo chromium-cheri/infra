@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b89b39c_1ce7d28e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-18T02:39:35Z",
+      "side": 1,
+      "message": "innerWriter can be replaced with AuthedClient which itself is mockable. In this case innerWriter and innerDirWriter types are not needed.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "ed7e4bc2e80c24ee041e92db41c371dedeea6d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892ec788_459d49b4",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-18T02:39:35Z",
+      "side": 1,
+      "message": "This info is already available from the signature. Something like \n\"NewDirWriter creates an object for copying files from localPath to gsPath\"\nis a lot more useful to the reader.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 85
+      },
+      "revId": "ed7e4bc2e80c24ee041e92db41c371dedeea6d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b624bb33_ca834007",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-18T02:39:35Z",
+      "side": 1,
+      "message": "This can be hoisted up to upload-to-gs and inlined (with NewAuthedClient made public).",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "ed7e4bc2e80c24ee041e92db41c371dedeea6d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77bfaa28_dea4300a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-18T02:39:35Z",
+      "side": 1,
+      "message": "Per offline discussion:\n- This can be an interface such that gcgs.Client fits it:\ninterface AuthedClient {\n  NewWriter(p Path) io.Writer\n}\nwhere io.Writer is the standard go interface with a single Write method.\n\nIn the unit test a fake AuthedClient can return a fake io.Writer that could copy its input into an internal buffer.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "ed7e4bc2e80c24ee041e92db41c371dedeea6d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd144dc_a4dfe510",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-18T02:39:35Z",
+      "side": 1,
+      "message": "This method can be inlined back into DirWrite().",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 91
+      },
+      "revId": "ed7e4bc2e80c24ee041e92db41c371dedeea6d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
