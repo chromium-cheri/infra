@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "407b6554_4b7d1ca0",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-18T00:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa574b2_3496c874",
+      "range": {
+        "startLine": 2495,
+        "startChar": 6,
+        "endLine": 2495,
+        "endChar": 25
+      },
+      "revId": "a8c46c292fb3c476216ae945870d4a3e993fae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba6bbe37_a76db6ef",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f8154dc1_fed7857d",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-18T00:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba6bbe37_a76db6ef",
+      "range": {
+        "startLine": 2502,
+        "startChar": 9,
+        "endLine": 2502,
+        "endChar": 17
+      },
+      "revId": "a8c46c292fb3c476216ae945870d4a3e993fae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e96d332_c4730dd6",
         "filename": "appengine/monorail/tracker/rerank_helpers.py",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-17T23:50:35Z",
       "side": 1,
       "message": "Would type:Sequence work in place of the list here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "a8c46c292fb3c476216ae945870d4a3e993fae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e677223_a91c8a3e",
+        "filename": "appengine/monorail/tracker/rerank_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-18T00:11:31Z",
+      "side": 1,
+      "message": "Could you explain? Is this to follow a documentation guideline? I think Sequence is also correct, but \u0027list\u0027 helps the reader the most since it\u0027s specific.",
+      "parentUuid": "3e96d332_c4730dd6",
       "range": {
         "startLine": 24,
         "startChar": 16,
@@ -105,6 +177,30 @@
       "writtenOn": "2020-01-17T23:50:35Z",
       "side": 1,
       "message": "Were you planning to add some tests here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "a8c46c292fb3c476216ae945870d4a3e993fae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e291c61_524d418a",
+        "filename": "appengine/monorail/tracker/test/rerank_helpers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-18T00:11:31Z",
+      "side": 1,
+      "message": "No, the monorail team has skipped tests in the past with a note saying that it\u0027s tested in some other method\u0027s test.\nGetHotlistRerankChanges is really only called in work_env.RerankHotlistItems.\nI specifically added the comment above with \"RerankHotlistItems\" so this test would show up in codesearch. If we ever want to delete RerankHotlistItems, and its tests, this would show up, and we\u0027d know to add a test here before deleting testRerankHotlistItems.\n\nI can understand if someone would not be a fan of this and have no idea how acceptable this is in the world outside Monorail. I\u0027d be happy with a decision to change team habits here.",
+      "parentUuid": "c3cf8ced_1191663e",
       "range": {
         "startLine": 22,
         "startChar": 6,
