@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2d900bb1_f4a99cd1",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-18T20:12:12Z",
+      "side": 1,
+      "message": "oh i see",
+      "parentUuid": "02c957f1_95c44e71",
+      "range": {
+        "startLine": 287,
+        "startChar": 38,
+        "endLine": 287,
+        "endChar": 49
+      },
+      "revId": "4183aac2c9b4773656bbac3a112f307cb6be5b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b268c0c2_1b76b82e",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 2
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "It saves on set.discard calls but we still need ndb.Key.get calls to check Builder.config_hash to see if we need to put_builder or not.",
       "parentUuid": "b268c0c2_1b76b82e",
+      "revId": "4183aac2c9b4773656bbac3a112f307cb6be5b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e270d2e7_11145263",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-18T20:12:12Z",
+      "side": 1,
+      "message": "yes, the number of RPCs is same. The diff is that they are parallel.",
+      "parentUuid": "3afd43af_e65da80c",
       "revId": "4183aac2c9b4773656bbac3a112f307cb6be5b88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

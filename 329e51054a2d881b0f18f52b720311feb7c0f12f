@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66a1acc1_ee62e70e",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-18T20:12:12Z",
+      "side": 1,
+      "message": "FWIU we will be fetching a lot of data here (all builder names in the universe), and most of the time discarding most of  it in 455,\nI think it would be more efficient if fetch builder keys only if bucket has changed, after L456. Then we also don\u0027t need odd L455 (builders, but not buckets). This would also simplify builders_to_delete structure",
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e02ecf_55a00d4a",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-18T20:12:12Z",
+      "side": 1,
+      "message": "the key in builders_to_delete is a project id, not bucket name",
+      "range": {
+        "startLine": 455,
+        "startChar": 31,
+        "endLine": 455,
+        "endChar": 46
+      },
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dc569c2_122cb55d",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-18T20:12:12Z",
+      "side": 1,
+      "message": "i think this is currently racy because it is a blind write (not in txn). This means, if there is another cron job happened to run, they might overwrite each other data if a config changed at the same time. This is pretty easy to fix by making a list of builder_configs to put, and do actual put after L518",
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f889e980_42017645",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-18T20:12:12Z",
+      "side": 1,
+      "message": "incorrect",
+      "range": {
+        "startLine": 532,
+        "startChar": 30,
+        "endLine": 532,
+        "endChar": 37
+      },
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
