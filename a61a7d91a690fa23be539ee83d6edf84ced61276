@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6852cee5_7fbded91",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-01-19T23:30:12Z",
+      "side": 1,
+      "message": "Consider making this \"###\" so that it\u0027s under the \"Deploying a new release\" heading (since it\u0027s part of doing a release)",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 2
+      },
+      "revId": "a61a7d91a690fa23be539ee83d6edf84ced61276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
