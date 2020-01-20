@@ -6,6 +6,7 @@ package inventory
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"fmt"
 	"io"
@@ -95,13 +96,22 @@ func (c *removeDutsRun) innerRun(a subcommands.Application, args []string, env s
 		return nil
 	}
 
-	ic := NewInventoryClient(hc, e, c.v2)
-	modified, err := ic.removeDUTs(ctx, c.server, c.Flags.Args(), c.removalReason, a.GetOut())
+	// Inventory v1 is the by default client.
+	// Only the result from main inventory client will be printed out.
+	icMain := NewInventoryClient(hc, e, false)
+	icBackup := NewInventoryClient(hc, e, true)
+	if c.v2 {
+		icMain, icBackup = icBackup, icMain
+	}
+	fakeWriter := &bytes.Buffer{}
+	icBackup.removeDUTs(ctx, c.server, c.Flags.Args(), c.removalReason, fakeWriter)
+	modified, err := icMain.removeDUTs(ctx, c.server, c.Flags.Args(), c.removalReason, a.GetOut())
 	if err != nil {
 		return err
 	}
 	if c.delete {
-		mod, err := ic.deleteDUTs(ctx, c.Flags.Args(), &c.authFlags, a.GetOut())
+		icBackup.deleteDUTs(ctx, c.Flags.Args(), &c.authFlags, fakeWriter)
+		mod, err := icMain.deleteDUTs(ctx, c.Flags.Args(), &c.authFlags, a.GetOut())
 		if err != nil {
 			return err
 		}
