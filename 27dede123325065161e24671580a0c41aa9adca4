@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "208095eb_c81d65bc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-21T04:31:10Z",
+      "side": 1,
+      "message": "remove \u0026 update-duts should call both v1 and v2?\n\nI see there\u0027s a future CL for remove-duts, but not for update-duts. LGTM for now as you can add it later.",
+      "revId": "27dede123325065161e24671580a0c41aa9adca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
