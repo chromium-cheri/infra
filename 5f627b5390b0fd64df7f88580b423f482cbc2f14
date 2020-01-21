@@ -16,6 +16,24 @@
       "revId": "5f627b5390b0fd64df7f88580b423f482cbc2f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c77b20_77bb1b1b",
+        "filename": "appengine/chromium_status/appengine_module/chromium_status/lkgr.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2020-01-21T20:55:55Z",
+      "side": 0,
+      "message": "This code is unreachable because it is subsumed by the git_lkgr.py functionality, which is still routed to by the /lkgr path. So those links should remain active until/unless the git_lkgr functionality is also removed.",
+      "parentUuid": "92581223_aea837db",
+      "revId": "5f627b5390b0fd64df7f88580b423f482cbc2f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
