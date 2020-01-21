@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4323a2ef_4d98b96a",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/whitelist.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-21T17:58:22Z",
+      "side": 1,
+      "message": "Done.\n\nI am removing the contents of the whitelist, but keeping the whitelist scaffolding in place. I need a whitelist in order to address an earlier comment in validateconfig.go about not exiting successfully if there are errors in the result object.",
+      "parentUuid": "aa7d28a8_e64861c2",
+      "revId": "f67294924f911701bf3732784a37d4577feb90ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1fd2ff4_a50b42c0",
         "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "f67294924f911701bf3732784a37d4577feb90ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe1f7a0_4578cc05",
+        "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-01-21T17:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1fd2ff4_a50b42c0",
+      "range": {
+        "startLine": 134,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "f67294924f911701bf3732784a37d4577feb90ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
