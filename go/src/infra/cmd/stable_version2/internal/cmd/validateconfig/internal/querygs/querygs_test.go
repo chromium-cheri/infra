@@ -221,6 +221,7 @@ func TestValidateConfig(t *testing.T) {
 	}
 }
 
+
 func makeConstantDownloader(content string) downloader {
 	return func(gsPath gs.Path) ([]byte, error) {
 		return []byte(content), nil
@@ -245,4 +246,10 @@ func parseResultsOrPanic(content string) *ValidationResult {
 		panic(err.Error())
 	}
 	return &out
+}
+
+func unmarshalOrPanic(content string, dest interface{}) {
+	if err := json.Unmarshal([]byte(content), dest); err != nil {
+		panic(err.Error())
+	}
 }
