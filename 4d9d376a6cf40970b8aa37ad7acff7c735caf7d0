@@ -22,6 +22,30 @@
       "revId": "4d9d376a6cf40970b8aa37ad7acff7c735caf7d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34627b95_97576e0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-21T20:00:26Z",
+      "side": 1,
+      "message": "Yes, I did a comparison. This CL isn\u0027t the key part. As long as the `getDutInfo` can return correct result, this command `internal-print-bot-info` should be fine as well.",
+      "parentUuid": "9e0faf60_0553425b",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "4d9d376a6cf40970b8aa37ad7acff7c735caf7d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
