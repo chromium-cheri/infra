@@ -22,6 +22,30 @@
       "revId": "39170e261b8b68f07e52240748a8b08eb58a4f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c976b505_e4d66270",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-21T19:54:45Z",
+      "side": 1,
+      "message": "Made changes to print result from the backup.",
+      "parentUuid": "ef465711_72d69016",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 80
+      },
+      "revId": "39170e261b8b68f07e52240748a8b08eb58a4f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
