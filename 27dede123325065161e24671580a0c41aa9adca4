@@ -16,6 +16,24 @@
       "revId": "27dede123325065161e24671580a0c41aa9adca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a80812a_0de7dae7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-21T21:29:33Z",
+      "side": 1,
+      "message": "Updates DUT request routes to crosskylabadmin and are duplicated there to both v1 and v2.",
+      "parentUuid": "208095eb_c81d65bc",
+      "revId": "27dede123325065161e24671580a0c41aa9adca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
