@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ccbebd3_00a467b6",
+        "filename": "appengine/monorail/templates/framework/footer-script.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-21T19:14:00Z",
+      "side": 1,
+      "message": "This file was really annoying to figure out - A lot of these script files depended on totally unrelated other script files, so without having to do a bunch of refactoring, we\u0027re stuck including extra scripts like shapes.js (because the autocomplete code uses a helper in geom.js but geom.js depends on shapes.js and so forth).",
+      "revId": "ddf09d98d90d7ed449f6ccf330254b10a0e22a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
