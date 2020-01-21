@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ce879ad6_19dfb185",
+        "filename": "appengine/monorail/tracker/rerank_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-21T20:28:52Z",
+      "side": 1,
+      "message": "Gotcha, thanks for explaining.\nlist(int) -\u003e Sequence[int]",
+      "parentUuid": "826f75f9_f74b5b34",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "a8c46c292fb3c476216ae945870d4a3e993fae79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "719e4798_5ede7506",
         "filename": "appengine/monorail/tracker/rerank_helpers.py",
         "patchSetId": 7
