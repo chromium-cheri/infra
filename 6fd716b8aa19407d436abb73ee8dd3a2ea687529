@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "110d6591_9b0bf64c",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 10
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-21T20:01:33Z",
+      "side": 1,
+      "message": "Nit: Would it make sense to style this using var(--chops-primary-icon-color) instead?",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 15
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c21e9f_dabc240b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-21T20:01:33Z",
+      "side": 1,
+      "message": "Nit: Can this !important declaration be removed? Usually, I think it\u0027s best to avoid !important if we can. ie: https://uxengineer.com/css-specificity-avoid-important-css/",
+      "range": {
+        "startLine": 198,
+        "startChar": 23,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db184942_7699b0b8",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-21T20:01:33Z",
+      "side": 1,
+      "message": "Usually with lit-html, we try to avoid directly manipulating the DOM if we can because it breaks the principle where the rendered UI is a function of state. ie: with direct DOM manipulation (styles set in this case), we now have to account for the fact that the UI can be manipulated through inputs other than what\u0027s done by the render() function which can make code harder to reason about.\n\nThough in this case, I acknowledge that I don\u0027t know much about how well Lit-element\u0027s update() lifecycle plays with the need for constant rerendering of the element to accommodate drag and drop. Regardless, could there be a way that we could refactor the element\u0027s style to be dependent on state?",
+      "range": {
+        "startLine": 1274,
+        "startChar": 4,
+        "endLine": 1274,
+        "endChar": 48
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a731381_eee1ad1b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-21T20:01:33Z",
+      "side": 1,
+      "message": "To make it easier to read/edit what the styles applied to a row being dragged are, would it make sense to make a CSS class for a row being dragged and apply that class to currently dragged rows? \n\nI could see a world where we start adding more styles to dragged rows. ie: an outlines, drop shadows, etc and using CSS would make things easier.",
+      "range": {
+        "startLine": 1275,
+        "startChar": 6,
+        "endLine": 1275,
+        "endChar": 33
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7080ca27_40ff01ba",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-21T20:01:33Z",
+      "side": 1,
+      "message": "Nit: Perhaps a comment explaining what this function does? It took me a bit to figure it out.",
+      "range": {
+        "startLine": 1340,
+        "startChar": 2,
+        "endLine": 1340,
+        "endChar": 5
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b7ce07_2e8a9cb2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-21T20:01:33Z",
+      "side": 1,
+      "message": "FYI I don\u0027t immediately know of a way to optimize this, but I was thinking of this since you mentioned there being some jank in dragging and dropping when DevTools opened. \n\nCertain JavaScript properties including element.offsetTop and elem.getBoundingClientRect() cause the browser to calculate style and layout. This can cause layout thrashing which can slow things down.\n\nSee: https://gist.github.com/paulirish/5d52fb081b3570c81e3a#element",
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
