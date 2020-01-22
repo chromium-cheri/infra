@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd86405e_9ee66c6f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-22T20:18:16Z",
+      "side": 1,
+      "message": "Not needed anymore.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 83
+      },
+      "revId": "0b26849d3e22682bda7db2ee5c2ffa5c16bc354d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc7e446_8d7c3d89",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-22T20:18:16Z",
+      "side": 1,
+      "message": "I don\u0027t think this warrants a separate function and it\u0027s better to inline it inside runGSUploadStep instead.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 125
+      },
+      "revId": "0b26849d3e22682bda7db2ee5c2ffa5c16bc354d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
