@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0199bf3f_5910c096",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/whitelist.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-22T18:14:44Z",
+      "side": 1,
+      "message": "I still don\u0027t see why it blocks you to put all whitelist related logic into next CL. 1) no one is using this cmd, you can return whatever it is now as an intermediate. 2) split the whitelist logic to two parts make it more confusing.",
+      "parentUuid": "4323a2ef_4d98b96a",
+      "revId": "f67294924f911701bf3732784a37d4577feb90ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1fd2ff4_a50b42c0",
         "filename": "go/src/infra/libs/cros/stableversion/validateconfig/validateconfig.go",
         "patchSetId": 4
