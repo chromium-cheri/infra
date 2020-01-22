@@ -52,6 +52,24 @@
       "revId": "08142f81ca1191058a32fff6f06a54d42a770d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d6622a_5ea9e231",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-22T18:38:37Z",
+      "side": 1,
+      "message": "LGTM.\n\na) yep \u0026\u0026 and we need to parse English text, which is error prone 😞\nb) we worked hard to do it the other way around to ensure lower latency and avoid 404 after upload.. So, not, let\u0027s not do this yet.\n\nI\u0027d much rather engage Gerrit c) support soft label votes, e.g. \"set Auto-Submit\u003d1 if possible, else ignore\". Alas, this is low on the list of my or Gerrit priorities.",
+      "parentUuid": "fedbf41f_3ac3136a",
+      "revId": "08142f81ca1191058a32fff6f06a54d42a770d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
