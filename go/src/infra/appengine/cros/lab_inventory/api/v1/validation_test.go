@@ -99,15 +99,18 @@ func TestAddDevicesValidation(t *testing.T) {
 func TestDeleteDevicesValidation(t *testing.T) {
 	t.Parallel()
 
-	hostname := DeviceID{
-		Id: &DeviceID_Hostname{
+	hostname := DeviceSelector{
+		Id: &DeviceSelector_Hostname{
 			Hostname: "the_hostname",
 		},
 	}
-	id := DeviceID{
-		Id: &DeviceID_ChromeosDeviceId{
+	id := DeviceSelector{
+		Id: &DeviceSelector_ChromeosDeviceId{
 			ChromeosDeviceId: "UUID:123",
 		},
+	}
+	model := DeviceSelector{
+		Id: &DeviceSelector_Model{Model: "foo"},
 	}
 	Convey("Delete devices from storage backend", t, func() {
 		Convey("Empty request", func() {
@@ -118,7 +121,7 @@ func TestDeleteDevicesValidation(t *testing.T) {
 		})
 		Convey("Zero device", func() {
 			req := DeleteCrosDevicesRequest{
-				Ids: []*DeviceID{},
+				Selectors: []*DeviceSelector{},
 			}
 			err := req.Validate()
 			So(err, ShouldNotBeNil)
@@ -126,7 +129,7 @@ func TestDeleteDevicesValidation(t *testing.T) {
 		})
 		Convey("Duplicated hostname", func() {
 			req := DeleteCrosDevicesRequest{
-				Ids: []*DeviceID{&hostname, &hostname},
+				Selectors: []*DeviceSelector{&hostname, &hostname},
 			}
 			err := req.Validate()
 			So(err, ShouldNotBeNil)
@@ -134,15 +137,23 @@ func TestDeleteDevicesValidation(t *testing.T) {
 		})
 		Convey("Duplicated device id", func() {
 			req := DeleteCrosDevicesRequest{
-				Ids: []*DeviceID{&id, &id},
+				Selectors: []*DeviceSelector{&id, &id},
 			}
 			err := req.Validate()
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "Duplicated id found: UUID:123")
 		})
+		Convey("Delete by model", func() {
+			req := DeleteCrosDevicesRequest{
+				Selectors: []*DeviceSelector{&id, &hostname, &model},
+			}
+			err := req.Validate()
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "not supported")
+		})
 		Convey("Happy path", func() {
 			req := DeleteCrosDevicesRequest{
-				Ids: []*DeviceID{&hostname, &id},
+				Selectors: []*DeviceSelector{&hostname, &id},
 			}
 			err := req.Validate()
 			So(err, ShouldBeNil)
@@ -153,13 +164,13 @@ func TestDeleteDevicesValidation(t *testing.T) {
 func TestGetDevicesValidation(t *testing.T) {
 	t.Parallel()
 
-	hostname := DeviceID{
-		Id: &DeviceID_Hostname{
+	hostname := DeviceSelector{
+		Id: &DeviceSelector_Hostname{
 			Hostname: "the_hostname",
 		},
 	}
-	id := DeviceID{
-		Id: &DeviceID_ChromeosDeviceId{
+	id := DeviceSelector{
+		Id: &DeviceSelector_ChromeosDeviceId{
 			ChromeosDeviceId: "UUID:123",
 		},
 	}
@@ -172,7 +183,7 @@ func TestGetDevicesValidation(t *testing.T) {
 		})
 		Convey("Happy path", func() {
 			req := GetCrosDevicesRequest{
-				Ids: []*DeviceID{&hostname, &id},
+				Selectors: []*DeviceSelector{&hostname, &id},
 			}
 			err := req.Validate()
 			So(err, ShouldBeNil)

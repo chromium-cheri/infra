@@ -217,26 +217,30 @@ func getExtendedDeviceData(ctx context.Context, devices []datastore.DeviceOpResu
 	return extendedData, failedDevices
 }
 
-type requestWithIds interface {
-	GetIds() []*api.DeviceID
+type requestWithSelector interface {
+	GetSelectors() []*api.DeviceSelector
 }
 
-// extractHostnamesAndDeviceIDs extracts hostnames and lab.ChromeOSDeviceIDs
+// extractDeviceSelector extracts hostnames and lab.ChromeOSDeviceIDs
 // from the input request.
-func extractHostnamesAndDeviceIDs(ctx context.Context, req requestWithIds) ([]string, []string) {
-	reqIds := req.GetIds()
+func extractDeviceSelector(ctx context.Context, req requestWithSelector) ([]string, []string, []string) {
+	reqIds := req.GetSelectors()
 	maxLen := len(reqIds)
 	hostnames := make([]string, 0, maxLen)
 	devIds := make([]string, 0, maxLen)
+	models := make([]string, 0, maxLen)
 	for _, id := range reqIds {
-		if _, ok := id.GetId().(*api.DeviceID_Hostname); ok {
+		switch id.GetId().(type) {
+		case *api.DeviceSelector_Hostname:
 			hostnames = append(hostnames, id.GetHostname())
-		} else {
+		case *api.DeviceSelector_ChromeosDeviceId:
 			devIds = append(devIds, id.GetChromeosDeviceId())
+		case *api.DeviceSelector_Model:
+			models = append(models, id.GetModel())
 		}
 	}
-	logging.Debugf(ctx, "There are %d hostnames and %d Chrome OS Device IDs in the request", len(hostnames), len(devIds))
-	return hostnames, devIds
+	logging.Debugf(ctx, "There are %d hostnames, %d Chrome OS Device IDs and %d models in the request", len(hostnames), len(devIds), len(models))
+	return hostnames, devIds, models
 }
 
 // GetCrosDevices retrieves requested Chrome OS devices from the inventory.
@@ -249,10 +253,15 @@ func (is *InventoryServerImpl) GetCrosDevices(ctx context.Context, req *api.GetC
 		return nil, err
 	}
 
-	hostnames, devIds := extractHostnamesAndDeviceIDs(ctx, req)
-	var result []datastore.DeviceOpResult
-	r := ([]datastore.DeviceOpResult)(datastore.GetDevicesByIds(ctx, devIds))
-	result = append(r, datastore.GetDevicesByHostnames(ctx, hostnames)...)
+	hostnames, devIds, models := extractDeviceSelector(ctx, req)
+	//var result []datastore.DeviceOpResult
+	result := ([]datastore.DeviceOpResult)(datastore.GetDevicesByIds(ctx, devIds))
+	result = append(result, datastore.GetDevicesByHostnames(ctx, hostnames)...)
+	byModels, err := datastore.GetDevicesByModels(ctx, models)
+	if err != nil {
+		return nil, err
+	}
+	result = append(result, byModels...)
 
 	extendedData, moreFailedDevices := getExtendedDeviceData(ctx, datastore.DeviceOpResults(result).Passed())
 	failedDevices := getFailedResults(result, false)
@@ -354,7 +363,7 @@ func (is *InventoryServerImpl) DeleteCrosDevices(ctx context.Context, req *api.D
 	if err = req.Validate(); err != nil {
 		return nil, err
 	}
-	hostnames, ids := extractHostnamesAndDeviceIDs(ctx, req)
+	hostnames, ids, _ := extractDeviceSelector(ctx, req)
 	deletingResults := datastore.DeleteDevicesByIds(ctx, ids)
 	deletingResultsByHostname := datastore.DeleteDevicesByHostnames(ctx, hostnames)
 	deletingResults = append(deletingResults, deletingResultsByHostname...)

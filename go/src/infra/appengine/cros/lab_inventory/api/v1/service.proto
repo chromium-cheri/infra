@@ -41,10 +41,11 @@ message DeviceOpResult{
   string error_msg = 3;
 }
 
-message DeviceID {
+message DeviceSelector {
   oneof id {
     string hostname = 1;
     string chromeos_device_id = 2;
+    string model = 3;
   }
 }
 
@@ -59,7 +60,7 @@ message AddCrosDevicesResponse {
 }
 
 message GetCrosDevicesRequest {
-  repeated DeviceID ids = 1;
+  repeated DeviceSelector selectors = 1;
 }
 
 message HwidData {
@@ -112,7 +113,7 @@ message UpdateCrosDevicesSetupResponse {
 }
 
 message DeleteCrosDevicesRequest {
-  repeated DeviceID ids = 1;
+  repeated DeviceSelector selectors = 1;
 }
 
 message DeleteCrosDevicesResponse {
