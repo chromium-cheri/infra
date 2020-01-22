@@ -1,0 +1,29 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file or at
+// https://developers.google.com/open-source/licenses/bsd
+//
+// This file defines small protobufs that are included as parts of
+// multiple services or *_objects.proto PBs.
+//
+// "Ref" objects contain enough information for a UI to display
+// something to the user, and identifying info so that the client can
+// request more info from the server.
+
+syntax = "proto3";
+
+package monorail.v1;
+
+import "google_proto/google/api/field_behavior.proto";
+import "google_proto/google/api/resource.proto";
+
+// Next available tag: 3
+message IssueRef {
+  // Resource name of the project the issue belongs to.
+  string parent = 1 [
+      (google.api.resource_reference) = {type: "api.crbug.com/Project"},
+      (google.api.field_behavior) = REQUIRED ];
+  // ID of the issue.
+  uint32 issue_id = 2 [ (google.api.field_behavior) = REQUIRED ];
+  // TODO(crbug/monorail/6988): add external issue identifier.
+}
