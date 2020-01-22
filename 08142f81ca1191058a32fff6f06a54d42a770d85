@@ -34,6 +34,24 @@
       "revId": "08142f81ca1191058a32fff6f06a54d42a770d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fedbf41f_3ac3136a",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2020-01-22T18:33:33Z",
+      "side": 1,
+      "message": "Finally returning to this CL. I like Robbie\u0027s alternative, so I\u0027m doing that here: https://chromium-review.googlesource.com/c/infra/luci/recipes-py/+/2013926\n\nUnfortunately, giving git-cl the ability to not hard-fail either means:\na) giving it smart retries (where it knows which refspec_opts should be dropped, somehow) which would be very slow\nb) overhauling git_cl to use out-of-band communication for all those options, which is out of scope for this",
+      "parentUuid": "93bbc9b7_58387cb0",
+      "revId": "08142f81ca1191058a32fff6f06a54d42a770d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
