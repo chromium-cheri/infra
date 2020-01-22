@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be19dcf2_ea973537",
+        "filename": "appengine/monorail/api/v1/api_proto/common.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-22T18:04:50Z",
+      "side": 1,
+      "message": "You\u0027ve probably already thought this through, but I\u0027m wondering if we still need Ref objects given that we can have a field mask on get/list requests.\n\nI did a brief review of many of the places IssueRef is used, and my initial impression is that we could do without it.",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
