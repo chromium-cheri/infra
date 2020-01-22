@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4371247a_84eda811",
+        "filename": "appengine/monorail/api/v1/api_proto/common.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-22T19:22:01Z",
+      "side": 1,
+      "message": "Had offline conversation. The concern with not using refs and using resource names everywhere, is that SPA would need to make additional calls to fetch more info (e.g. display_name) about the resources (e.g. issue.cc\u0027s where cc\u0027s is just a list of User resource_names).\n\nConclusion is, (1) this is only a concern for our SPA, most other potential API users would be backend (2) our proto messages would look very messy and be difficult to develop if for each field we had to decide if we should use resource names or refs.",
+      "parentUuid": "be19dcf2_ea973537",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cb54271_b7cb0cb7",
         "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5dbad94f_29e43850",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-22T19:22:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb54271_b7cb0cb7",
+      "range": {
+        "startLine": 34,
+        "startChar": 81,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "294dc1d1_eca4df46",
         "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba281aa6_56df0172",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-22T19:22:01Z",
+      "side": 1,
+      "message": "Based on conversation regarding Refs, we want this to be a list of resource names.\nDo you mean \"hotlist_items\" without \"_name\".\n\nI struggled with deciding if this should be a reference to hotlist items or issues. But agree, referencing HotlistItems seems to be the most proper way since this is reranking HotlistItems.",
+      "parentUuid": "294dc1d1_eca4df46",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 84
+      },
+      "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
