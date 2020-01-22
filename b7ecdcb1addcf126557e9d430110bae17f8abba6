@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c1c4903_7141531f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-22T20:16:29Z",
+      "side": 1,
+      "message": "nit:\nSpace before comment.\nAlso, it\u0027s preferred to finish comments that are phrases (rather than single words) with periods to stay consistent with the rest of our codebase.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197e8c69_d8c0f7ba",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-22T20:16:29Z",
+      "side": 1,
+      "message": "I meant getting rid of this function as all it\u0027s doing now is calling two other public functions in sequence and as such doesn\u0027t provide much value.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 119
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb9506e_5d6ab3bb",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-22T20:16:29Z",
+      "side": 1,
+      "message": "nit:\nSimilarly to my earlier comment about NewDirWriter: this comment is mostly tautological with respect to the definition itself. I would say \"Path to a Google Storage file/directory\" instead - that way the comment is describes the functional purpose rather than the implementation of the type.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 86
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36f68f6_849cf84a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-22T20:16:29Z",
+      "side": 1,
+      "message": "Annotating the returned error with smth like (\"write %s to %s\", w.localRootDir, srcPath) will make debugging easier.",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156abb61_1669b657",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-22T20:16:29Z",
+      "side": 1,
+      "message": "Again, it\u0027s helpful to annotate the errors with smth like \"create GS client\".",
+      "range": {
+        "startLine": 136,
+        "startChar": 14,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
