@@ -171,12 +171,12 @@ func (client *inventoryClientV1) removeDUTs(ctx context.Context, drone string, h
 }
 
 func (client *inventoryClientV2) removeDUTs(ctx context.Context, drone string, hostnames []string, rr skycmdlib.RemovalReason, stdout io.Writer) (bool, error) {
-	var devIds []*invV2Api.DeviceID
+	var devIds []*invV2Api.DeviceSelector
 	for _, h := range hostnames {
-		devIds = append(devIds, &invV2Api.DeviceID{Id: &invV2Api.DeviceID_Hostname{Hostname: h}})
+		devIds = append(devIds, &invV2Api.DeviceSelector{Id: &invV2Api.DeviceSelector_Hostname{Hostname: h}})
 	}
 	rsp, err := client.ic.DeleteCrosDevices(ctx, &invV2Api.DeleteCrosDevicesRequest{
-		Ids: devIds,
+		Selectors: devIds,
 	})
 	if err != nil {
 		return false, errors.Annotate(err, "[v2] remove devices for %s ...", hostnames[0]).Err()

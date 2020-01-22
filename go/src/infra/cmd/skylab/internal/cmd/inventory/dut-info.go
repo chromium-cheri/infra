@@ -124,12 +124,12 @@ func (client *inventoryClientV1) GetDutInfo(ctx context.Context, id string, byHo
 
 // GetDutInfo gets the dut information from inventory v2 service.
 func (client *inventoryClientV2) GetDutInfo(ctx context.Context, id string, byHostname bool) (*inventory.DeviceUnderTest, error) {
-	devID := &invV2Api.DeviceID{Id: &invV2Api.DeviceID_ChromeosDeviceId{ChromeosDeviceId: id}}
+	devID := &invV2Api.DeviceSelector{Id: &invV2Api.DeviceSelector_ChromeosDeviceId{ChromeosDeviceId: id}}
 	if byHostname {
-		devID = &invV2Api.DeviceID{Id: &invV2Api.DeviceID_Hostname{Hostname: id}}
+		devID = &invV2Api.DeviceSelector{Id: &invV2Api.DeviceSelector_Hostname{Hostname: id}}
 	}
 	rsp, err := client.ic.GetCrosDevices(ctx, &invV2Api.GetCrosDevicesRequest{
-		Ids: []*invV2Api.DeviceID{devID},
+		Selectors: []*invV2Api.DeviceSelector{devID},
 	})
 	if err != nil {
 		return nil, errors.Annotate(err, "[v2] get dutinfo for %s", id).Err()
