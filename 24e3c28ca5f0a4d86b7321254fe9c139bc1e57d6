@@ -569,6 +569,30 @@
     },
     {
       "key": {
+        "uuid": "988e33e4_82c853ec",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-22T02:07:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4aa287e_31d53483",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8f992c4_c3ca4a44",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
         "patchSetId": 1
@@ -944,6 +968,30 @@
       "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06fb9eec_749c660c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs_multi/gs_multi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-22T02:07:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3de96ed_68dd04b8",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 16
+      },
+      "revId": "24e3c28ca5f0a4d86b7321254fe9c139bc1e57d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
