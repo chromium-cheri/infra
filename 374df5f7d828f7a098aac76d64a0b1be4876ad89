@@ -22,6 +22,29 @@
       "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294dc1d1_eca4df46",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-22T18:08:12Z",
+      "side": 1,
+      "message": "my initial thought is that this should be hotlist_item_names",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 84
+      },
+      "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
