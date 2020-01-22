@@ -78,7 +78,7 @@ func (r *AddCrosDevicesRequest) Validate() error {
 
 // Validate validates input requests and return error if it's not.
 func (r *DeleteCrosDevicesRequest) Validate() error {
-	if r.Ids == nil || len(r.Ids) == 0 {
+	if len(r.GetSelectors()) == 0 {
 		return status.Errorf(codes.InvalidArgument, "no devices to remove")
 	}
 	hostnameChecker, duplicatedHostname := checkDuplicatedString()
@@ -86,17 +86,20 @@ func (r *DeleteCrosDevicesRequest) Validate() error {
 	idChecker, duplicatedID := checkDuplicatedString()
 	defer close(idChecker)
 
-	for _, id := range r.Ids {
-		if _, ok := id.GetId().(*DeviceID_Hostname); ok {
+	for _, id := range r.GetSelectors() {
+		switch id.GetId().(type) {
+		case *DeviceSelector_Hostname:
 			hostname := id.GetHostname()
 			if hostnameChecker <- hostname; <-duplicatedHostname {
 				return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Duplicated hostname found: %s", hostname))
 			}
-		} else {
+		case *DeviceSelector_ChromeosDeviceId:
 			devID := id.GetChromeosDeviceId()
 			if idChecker <- devID; <-duplicatedID {
 				return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Duplicated id found: %s", devID))
 			}
+		case *DeviceSelector_Model:
+			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Delete by model is not supported"))
 		}
 	}
 	return nil
@@ -105,7 +108,7 @@ func (r *DeleteCrosDevicesRequest) Validate() error {
 // Validate validates getting requests must be non-empty and return error if
 // it's not.
 func (r *GetCrosDevicesRequest) Validate() error {
-	if r.Ids == nil || len(r.Ids) == 0 {
+	if len(r.GetSelectors()) == 0 {
 		return status.Errorf(codes.InvalidArgument, "must specify device ID(s) to get")
 	}
 	return nil

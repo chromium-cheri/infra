@@ -184,14 +184,14 @@ func TestDeleteCrosDevices(t *testing.T) {
 			},
 		},
 	}
-	devID1 := api.DeviceID{
-		Id: &api.DeviceID_ChromeosDeviceId{ChromeosDeviceId: "ASSET_ID_123"},
+	devID1 := api.DeviceSelector{
+		Id: &api.DeviceSelector_ChromeosDeviceId{ChromeosDeviceId: "ASSET_ID_123"},
 	}
-	devID2 := api.DeviceID{
-		Id: &api.DeviceID_Hostname{Hostname: "dut1"},
+	devID2 := api.DeviceSelector{
+		Id: &api.DeviceSelector_Hostname{Hostname: "dut1"},
 	}
-	devIDNonExisting := api.DeviceID{
-		Id: &api.DeviceID_Hostname{Hostname: "ghost"},
+	devIDNonExisting := api.DeviceSelector{
+		Id: &api.DeviceSelector_Hostname{Hostname: "ghost"},
 	}
 	Convey("Delete Chrome OS devices", t, func() {
 		ctx := testingContext()
@@ -208,7 +208,7 @@ func TestDeleteCrosDevices(t *testing.T) {
 			}
 
 			reqDelete := &api.DeleteCrosDevicesRequest{
-				Ids: []*api.DeviceID{&devID1, &devID2},
+				Selectors: []*api.DeviceSelector{&devID1, &devID2},
 			}
 			rsp, err := tf.Inventory.DeleteCrosDevices(tf.C, reqDelete)
 			So(err, ShouldBeNil)
@@ -227,7 +227,7 @@ func TestDeleteCrosDevices(t *testing.T) {
 		})
 
 		Convey("Bad request: duplicated ID", func() {
-			req := &api.DeleteCrosDevicesRequest{Ids: []*api.DeviceID{&devID1, &devID1}}
+			req := &api.DeleteCrosDevicesRequest{Selectors: []*api.DeviceSelector{&devID1, &devID1}}
 			rsp, err := tf.Inventory.DeleteCrosDevices(tf.C, req)
 			So(rsp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
@@ -235,7 +235,7 @@ func TestDeleteCrosDevices(t *testing.T) {
 		})
 
 		Convey("Delete non existing device", func() {
-			req := &api.DeleteCrosDevicesRequest{Ids: []*api.DeviceID{&devIDNonExisting}}
+			req := &api.DeleteCrosDevicesRequest{Selectors: []*api.DeviceSelector{&devIDNonExisting}}
 			rsp, err := tf.Inventory.DeleteCrosDevices(tf.C, req)
 			// Remove nonexisting devices is regarded as a good operation.
 			So(rsp.RemovedDevices, ShouldHaveLength, 1)
@@ -258,14 +258,14 @@ func TestGetCrosDevices(t *testing.T) {
 			Labstation: &lab.Labstation{Hostname: "labstation1"},
 		},
 	}
-	devID1 := api.DeviceID{
-		Id: &api.DeviceID_ChromeosDeviceId{ChromeosDeviceId: "ASSET_ID_123"},
+	devID1 := api.DeviceSelector{
+		Id: &api.DeviceSelector_ChromeosDeviceId{ChromeosDeviceId: "ASSET_ID_123"},
 	}
-	devID2 := api.DeviceID{
-		Id: &api.DeviceID_Hostname{Hostname: "dut1"},
+	devID2 := api.DeviceSelector{
+		Id: &api.DeviceSelector_Hostname{Hostname: "dut1"},
 	}
-	devIDNonExisting := api.DeviceID{
-		Id: &api.DeviceID_Hostname{Hostname: "ghost"},
+	devIDNonExisting := api.DeviceSelector{
+		Id: &api.DeviceSelector_Hostname{Hostname: "ghost"},
 	}
 
 	Convey("Get Chrome OS devices", t, func() {
@@ -302,7 +302,7 @@ func TestGetCrosDevices(t *testing.T) {
 
 		Convey("Happy path", func() {
 			reqGet := &api.GetCrosDevicesRequest{
-				Ids: []*api.DeviceID{&devID1, &devID2},
+				Selectors: []*api.DeviceSelector{&devID1, &devID2},
 			}
 			rsp, err := tf.Inventory.GetCrosDevices(tf.C, reqGet)
 			So(err, ShouldBeNil)
@@ -311,11 +311,11 @@ func TestGetCrosDevices(t *testing.T) {
 		})
 
 		Convey("Happy path with real device config", func() {
-			realDutID1 := api.DeviceID{
-				Id: &api.DeviceID_Hostname{Hostname: "real_dut1"},
+			realDutID1 := api.DeviceSelector{
+				Id: &api.DeviceSelector_Hostname{Hostname: "real_dut1"},
 			}
-			realDutID2 := api.DeviceID{
-				Id: &api.DeviceID_Hostname{Hostname: "real_dut2"},
+			realDutID2 := api.DeviceSelector{
+				Id: &api.DeviceSelector_Hostname{Hostname: "real_dut2"},
 			}
 			realDut1 := lab.ChromeOSDevice{
 				Id: &lab.ChromeOSDeviceID{},
@@ -348,7 +348,7 @@ func TestGetCrosDevices(t *testing.T) {
 			_, err := datastore.AddDevices(ctx, []*lab.ChromeOSDevice{&realDut1, &realDut2}, false)
 			So(err, ShouldBeNil)
 			reqGet := &api.GetCrosDevicesRequest{
-				Ids: []*api.DeviceID{&realDutID1, &realDutID2},
+				Selectors: []*api.DeviceSelector{&realDutID1, &realDutID2},
 			}
 
 			getDeviceConfigFunc = func(ctx context.Context, ids []*device.ConfigId) ([]proto.Message, error) {
@@ -381,7 +381,7 @@ func TestGetCrosDevices(t *testing.T) {
 		Convey("Bad hwid server", func() {
 			getHwidDataFunc = hwid.GetHwidData
 			reqGet := &api.GetCrosDevicesRequest{
-				Ids: []*api.DeviceID{&devID1, &devID2},
+				Selectors: []*api.DeviceSelector{&devID1, &devID2},
 			}
 			rsp, err := tf.Inventory.GetCrosDevices(tf.C, reqGet)
 			So(err, ShouldBeNil)
@@ -402,7 +402,7 @@ func TestGetCrosDevices(t *testing.T) {
 				return make([]proto.Message, len(ids)), errors.NewMultiError(errs...)
 			}
 			reqGet := &api.GetCrosDevicesRequest{
-				Ids: []*api.DeviceID{&devID1, &devID2},
+				Selectors: []*api.DeviceSelector{&devID1, &devID2},
 			}
 			rsp, err := tf.Inventory.GetCrosDevices(tf.C, reqGet)
 			So(err, ShouldBeNil)
@@ -413,7 +413,7 @@ func TestGetCrosDevices(t *testing.T) {
 
 		Convey("Get non existing device", func() {
 			reqGet := &api.GetCrosDevicesRequest{
-				Ids: []*api.DeviceID{&devID1, &devID2, &devIDNonExisting},
+				Selectors: []*api.DeviceSelector{&devID1, &devID2, &devIDNonExisting},
 			}
 			rsp, err := tf.Inventory.GetCrosDevices(tf.C, reqGet)
 			So(err, ShouldBeNil)
