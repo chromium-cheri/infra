@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "0cb54271_b7cb0cb7",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-22T18:25:15Z",
+      "side": 1,
+      "message": "is empty or...",
+      "range": {
+        "startLine": 34,
+        "startChar": 81,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "374df5f7d828f7a098aac76d64a0b1be4876ad89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "294dc1d1_eca4df46",
         "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
         "patchSetId": 3
