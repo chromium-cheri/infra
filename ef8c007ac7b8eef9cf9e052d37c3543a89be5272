@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9bbb0425_dc9ccb0f",
+        "filename": "appengine/monorail/tracker/rerank_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-22T00:38:16Z",
+      "side": 1,
+      "message": "thanks for catching,\nBecause ordering of the elements is not meaningful, i went with Collection[Tuple[int, int]]",
+      "parentUuid": "a741842b_389b6920",
+      "range": {
+        "startLine": 24,
+        "startChar": 39,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "ef8c007ac7b8eef9cf9e052d37c3543a89be5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05c829da_49ce7590",
         "filename": "appengine/monorail/tracker/rerank_helpers.py",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "79f83432_1d5ffb0f",
+        "filename": "appengine/monorail/tracker/rerank_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-22T00:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c829da_49ce7590",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "ef8c007ac7b8eef9cf9e052d37c3543a89be5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f629e1c1_d3397d42",
         "filename": "appengine/monorail/tracker/rerank_helpers.py",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "ef8c007ac7b8eef9cf9e052d37c3543a89be5272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0288f254_6b71394c",
+        "filename": "appengine/monorail/tracker/rerank_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-22T00:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f629e1c1_d3397d42",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "ef8c007ac7b8eef9cf9e052d37c3543a89be5272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
