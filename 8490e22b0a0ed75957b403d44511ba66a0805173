@@ -1,0 +1,121 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7656309b_a68be281",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-22T22:21:21Z",
+      "side": 1,
+      "message": "\u003e \"quering\" is a possible misspelling of \"querying\".\n\nPlease fix.",
+      "parentUuid": "37801dd8_5da8a5c6",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 48
+      },
+      "revId": "8490e22b0a0ed75957b403d44511ba66a0805173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95225f24_bbdc0f90",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-22T22:21:21Z",
+      "side": 1,
+      "message": "Ideally, host, project and ref should all be together because ref is not meaningful without a specific host/project, so instead of three different configs, maybe combine them into one? Something like:\n\nallowed_gitiles_config \u003d {\n  \u0027chromium.googlesource.com\u0027: {\n    \u0027chromium/src\u0027: [\n      \u0027refs/heads/master\u0027,\n    ]\n  }\n}\n\nwdyt?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 26
+      },
+      "revId": "8490e22b0a0ed75957b403d44511ba66a0805173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79280e7b_1b522d21",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-22T22:21:21Z",
+      "side": 1,
+      "message": "\u003e \"quering\" is a possible misspelling of \"querying\".\n\nPlease fix.",
+      "parentUuid": "e84d21f6_d5e3162c",
+      "range": {
+        "startLine": 97,
+        "startChar": 41,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "8490e22b0a0ed75957b403d44511ba66a0805173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2b4fa39_0a06914e",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-22T22:21:21Z",
+      "side": 1,
+      "message": "I don\u0027t think any client is consuming this, so let\u0027s remove it until there is a concrete use case.",
+      "range": {
+        "startLine": 1331,
+        "startChar": 0,
+        "endLine": 1331,
+        "endChar": 42
+      },
+      "revId": "8490e22b0a0ed75957b403d44511ba66a0805173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca7893d4_16416848",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-01-22T22:21:21Z",
+      "side": 1,
+      "message": "I think this is only necessary for per-cl coverage, I\u0027m not sure if there is potential use code for postsubmit data, but until there is a concrete one, let\u0027s minimize the access.",
+      "range": {
+        "startLine": 1335,
+        "startChar": 0,
+        "endLine": 1335,
+        "endChar": 29
+      },
+      "revId": "8490e22b0a0ed75957b403d44511ba66a0805173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
