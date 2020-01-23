@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0fc668fd_e76fc9e0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-23T18:55:27Z",
+      "side": 1,
+      "message": "Space added. It\u0027s not a full sentence so period omitted.",
+      "parentUuid": "9c1c4903_7141531f",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "197e8c69_d8c0f7ba",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6783ad84_60ba49c6",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-23T18:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197e8c69_d8c0f7ba",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 119
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9fc13fda_7ba0e301",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-23T18:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cb9506e_5d6ab3bb",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 86
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a36f68f6_849cf84a",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f82e6000_cac450f2",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-23T18:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36f68f6_849cf84a",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156abb61_1669b657",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be10ba05_d3338661",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-23T18:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156abb61_1669b657",
+      "range": {
+        "startLine": 136,
+        "startChar": 14,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "b7ecdcb1addcf126557e9d430110bae17f8abba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
