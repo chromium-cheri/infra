@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4735a69d_ecef1dd7",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-23T20:45:41Z",
+      "side": 1,
+      "message": "ideally I think models are exclusive to deviceIDs, probably add a TODO here.",
+      "revId": "e2abb6aac54fbb790bb93c8611306c0e248cc2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
