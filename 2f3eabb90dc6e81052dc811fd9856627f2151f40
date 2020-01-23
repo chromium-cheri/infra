@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72be9dc8_64f404e2",
+        "filename": "recipes/recipes/recipe_autoroller.expected/basic.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-01-23T21:43:11Z",
+      "side": 0,
+      "message": "we should have seen this :(",
+      "range": {
+        "startLine": 338,
+        "startChar": 43,
+        "endLine": 338,
+        "endChar": 44
+      },
+      "revId": "2f3eabb90dc6e81052dc811fd9856627f2151f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
