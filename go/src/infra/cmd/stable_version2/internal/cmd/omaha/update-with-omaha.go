@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
-	sv "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
+	labPlatform "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"infra/cmd/stable_version2/internal/cmd"
 	gslib "infra/cmd/stable_version2/internal/gs"
 	"infra/cmd/stable_version2/internal/site"
@@ -150,7 +150,7 @@ func (c *updateWithOmahaRun) innerRun(a subcommands.Application, args []string, 
 }
 
 // Get CrOS stable version from omaha status file.
-func getGSCrosSV(ctx context.Context, outDir string, gsc gslib.Client) ([]*sv.StableCrosVersion, error) {
+func getGSCrosSV(ctx context.Context, outDir string, gsc gslib.Client) ([]*labPlatform.StableCrosVersion, error) {
 	localOSFile := filepath.Join(outDir, cmd.OmahaStatusFile)
 	if err := gsc.Download(cmd.OmahaGSPath, localOSFile); err != nil {
 		return nil, err
@@ -166,7 +166,7 @@ func getGSCrosSV(ctx context.Context, outDir string, gsc gslib.Client) ([]*sv.St
 	return cros, nil
 }
 
-func getGitSV(ctx context.Context, gc *gitlib.Client) (*sv.StableVersions, error) {
+func getGitSV(ctx context.Context, gc *gitlib.Client) (*labPlatform.StableVersions, error) {
 	res, err := gc.GetFile(ctx, cmd.StableVersionConfigPath)
 	if err != nil {
 		return nil, err
@@ -176,14 +176,14 @@ func getGitSV(ctx context.Context, gc *gitlib.Client) (*sv.StableVersions, error
 		logging.Warningf(ctx, "empty stable version config file: %s", cmd.StableVersionConfigPath)
 		return nil, err
 	}
-	var allSV sv.StableVersions
+	var allSV labPlatform.StableVersions
 	if err := utils.Unmarshaller.Unmarshal(strings.NewReader(res), &allSV); err != nil {
 		return nil, err
 	}
 	return &allSV, nil
 }
 
-func logInvalidCrosSV(ctx context.Context, crosSV []*sv.StableCrosVersion) {
+func logInvalidCrosSV(ctx context.Context, crosSV []*labPlatform.StableCrosVersion) {
 	for _, csv := range crosSV {
 		if err := svlib.ValidateCrOSVersion(csv.GetVersion()); err != nil {
 			logging.Debugf(ctx, "invalid cros version: %s, %s", csv.GetKey().GetBuildTarget().GetName(), csv.GetVersion())
@@ -191,7 +191,7 @@ func logInvalidCrosSV(ctx context.Context, crosSV []*sv.StableCrosVersion) {
 	}
 }
 
-func compareCrosSV(ctx context.Context, newCrosSV []*sv.StableCrosVersion, oldCrosSV []*sv.StableCrosVersion) []*sv.StableCrosVersion {
+func compareCrosSV(ctx context.Context, newCrosSV []*labPlatform.StableCrosVersion, oldCrosSV []*labPlatform.StableCrosVersion) []*labPlatform.StableCrosVersion {
 	oldMap := make(map[string]string, len(oldCrosSV))
 	for _, csv := range oldCrosSV {
 		if err := svlib.ValidateCrOSVersion(csv.GetVersion()); err != nil {
@@ -199,7 +199,7 @@ func compareCrosSV(ctx context.Context, newCrosSV []*sv.StableCrosVersion, oldCr
 		}
 		oldMap[csv.GetKey().GetBuildTarget().GetName()] = csv.GetVersion()
 	}
-	var updated []*sv.StableCrosVersion
+	var updated []*labPlatform.StableCrosVersion
 	for _, nsv := range newCrosSV {
 		k := nsv.GetKey().GetBuildTarget().GetName()
 		v, ok := oldMap[k]
@@ -218,8 +218,8 @@ func compareCrosSV(ctx context.Context, newCrosSV []*sv.StableCrosVersion, oldCr
 	return updated
 }
 
-func getGSFirmwareSV(ctx context.Context, gsc gslib.Client, outDir string, updatedCros []*sv.StableCrosVersion) ([]*sv.StableFirmwareVersion, error) {
-	var res []*sv.StableFirmwareVersion
+func getGSFirmwareSV(ctx context.Context, gsc gslib.Client, outDir string, updatedCros []*labPlatform.StableCrosVersion) ([]*labPlatform.StableFirmwareVersion, error) {
+	var res []*labPlatform.StableFirmwareVersion
 	for _, newCros := range updatedCros {
 		lf := filepath.Join(outDir, localMetaFilePath(newCros))
 		remotePath := gslib.MetaFilePath(newCros)
@@ -246,7 +246,7 @@ func getGSFirmwareSV(ctx context.Context, gsc gslib.Client, outDir string, updat
 	return res, nil
 }
 
-func commitNew(ctx context.Context, gc *gitlib.Client, updatedCros []*sv.StableCrosVersion, updatedFirmwareSV []*sv.StableFirmwareVersion, old *sv.StableVersions) (string, error) {
+func commitNew(ctx context.Context, gc *gitlib.Client, updatedCros []*labPlatform.StableCrosVersion, updatedFirmwareSV []*labPlatform.StableFirmwareVersion, old *labPlatform.StableVersions) (string, error) {
 	newCros := svlib.AddUpdatedCros(old.Cros, updatedCros)
 	newFirmware := svlib.AddUpdatedFirmware(old.Firmware, updatedFirmwareSV)
 	old.Cros = newCros
@@ -270,6 +270,6 @@ func commitNew(ctx context.Context, gc *gitlib.Client, updatedCros []*sv.StableC
 	return gerritURL, nil
 }
 
-func localMetaFilePath(crosSV *sv.StableCrosVersion) string {
+func localMetaFilePath(crosSV *labPlatform.StableCrosVersion) string {
 	return fmt.Sprintf("%s-%s", crosSV.GetKey().GetBuildTarget().GetName(), crosSV.GetVersion())
 }
