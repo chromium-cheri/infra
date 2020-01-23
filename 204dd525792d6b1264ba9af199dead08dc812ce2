@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f53e715_e4d5b572",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-23T01:51:18Z",
+      "side": 1,
+      "message": "Thought process for this:\n\nBecause we know we want the work_env.py layer checking everything anyways, converters should do as little work as possible.\nFor ingest methods, this means returning just the ID, rather than having to call \"GetFoo(foo_id)\". We know the work_env will definitely be calling GetFoo since it should be checking if Foo exists.\n\nFor convert methods, this means taking in the entire object, rather than just the ID. E.g. ConvertIssue, would not have to make a GetIssue call (but still needs to make GetProject call to get project_name)",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 68
+      },
+      "revId": "204dd525792d6b1264ba9af199dead08dc812ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a3ec407_7cfbe53b",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-23T01:51:18Z",
+      "side": 1,
+      "message": "https://docs.python.org/3/library/typing.html#typing.Match",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "204dd525792d6b1264ba9af199dead08dc812ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
