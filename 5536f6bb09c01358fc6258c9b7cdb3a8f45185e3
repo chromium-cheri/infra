@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8695f5e7_3b15bf15",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-23T06:42:06Z",
+      "side": 1,
+      "message": "let\u0027s keep this proto backward compatible as it\u0027s already in prod. Have a new DeviceSelector \u0026 append selectors in the following Requests.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "5536f6bb09c01358fc6258c9b7cdb3a8f45185e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
