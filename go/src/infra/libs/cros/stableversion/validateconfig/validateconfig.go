@@ -115,7 +115,7 @@ func InspectBuffer(contents []byte) (*labPlatform.StableVersions, error) {
 	if err != nil {
 		return nil, err
 	}
-	return sv, validateStableVersions(sv)
+	return sv, ValidateStableVersions(sv)
 }
 
 // isValidJSON determines whether a byte array contains valid JSON or not.
@@ -139,7 +139,10 @@ func ParseStableVersions(contents []byte) (*labPlatform.StableVersions, error) {
 	return &allSV, nil
 }
 
-func validateStableVersions(sv *labPlatform.StableVersions) error {
+// ValidateStableVersions takes a complete stable versions file and determines
+// what errors it has. The types of errors that ValidateStableVersions checks for
+// does not require reaching out to Google Storage.
+func ValidateStableVersions(sv *labPlatform.StableVersions) error {
 	if sv == nil {
 		return fmt.Errorf(FileJSONNull)
 	}
