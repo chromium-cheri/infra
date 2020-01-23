@@ -128,8 +128,11 @@ func (c *updateWithOmahaRun) innerRun(a subcommands.Application, args []string, 
 		logging.Infof(ctx, "dryrun: skip committing")
 		return nil
 	}
-
-	changeURL, err := commitNew(ctx, gc, updatedCros, updatedFirmwareSV, oldSV)
+	contents, err := produceNewStableVersionContents(updatedCros, updatedFirmwareSV, oldSV)
+	if err != nil {
+		return err
+	}
+	changeURL, err := commitNew(ctx, gc, contents)
 	if err != nil {
 		return err
 	}
@@ -246,7 +249,8 @@ func getGSFirmwareSV(ctx context.Context, gsc gslib.Client, outDir string, updat
 	return res, nil
 }
 
-func commitNew(ctx context.Context, gc *gitlib.Client, updatedCros []*labPlatform.StableCrosVersion, updatedFirmwareSV []*labPlatform.StableFirmwareVersion, old *labPlatform.StableVersions) (string, error) {
+// produceNewStableVersionContents takes the old and new versions and produces the new config file state
+func produceNewStableVersionContents(updatedCros []*labPlatform.StableCrosVersion, updatedFirmwareSV []*labPlatform.StableFirmwareVersion, old *labPlatform.StableVersions) (string, error) {
 	newCros := svlib.AddUpdatedCros(old.Cros, updatedCros)
 	newFirmware := svlib.AddUpdatedFirmware(old.Firmware, updatedFirmwareSV)
 	old.Cros = newCros
@@ -255,9 +259,13 @@ func commitNew(ctx context.Context, gc *gitlib.Client, updatedCros []*labPlatfor
 	if err != nil {
 		return "", errors.Annotate(err, "convert change").Err()
 	}
+	return newContent, nil
+}
 
+// commitNew takes a string and a gitlib client and puts the string in at the stable version config file path.
+func commitNew(ctx context.Context, gc *gitlib.Client, contents string) (string, error) {
 	u := map[string]string{
-		cmd.StableVersionConfigPath: newContent,
+		cmd.StableVersionConfigPath: contents,
 	}
 	changeInfo, err := gc.UpdateFiles(ctx, "Update stable version (automatically)", u)
 	if err != nil {
