@@ -14,9 +14,11 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
+	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
 
+	invV2 "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
 	"infra/libs/skylab/inventory"
@@ -110,11 +112,43 @@ func getStableVersion(ctx context.Context, client fleet.InventoryClient, hostnam
 	return s, nil
 }
 
+func loadFromV2(ctx context.Context, b *swmbot.Info) (*inventory.DeviceUnderTest, error) {
+	client, err := swmbot.InventoryV2Client(ctx, b)
+	if err != nil {
+		return nil, errors.Annotate(err, "load from inventory V2: initialize V2 client").Err()
+	}
+	req := invV2.GetCrosDevicesRequest{
+		Ids: []*invV2.DeviceID{
+			{
+				Id: &invV2.DeviceID_ChromeosDeviceId{
+					ChromeosDeviceId: b.DUTID,
+				},
+			},
+		},
+	}
+	resp, err := client.GetCrosDevices(ctx, &req)
+	if len(resp.GetFailedDevices()) > 0 {
+		f := resp.GetFailedDevices()[0]
+		return nil, errors.New(fmt.Sprintf("fail to load %s from V2: %s", f.GetHostname(), f.GetErrorMsg()))
+	}
+	dut, err := invV2.AdaptToV1DutSpec(resp.GetData()[0])
+	if err != nil {
+		return nil, errors.Annotate(err, "load from inventory V2: fail to convert").Err()
+	}
+	return dut, nil
+}
+
 func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc) (*Store, error) {
 	ctx, err := swmbot.WithSystemAccount(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
+	log.Printf("Loading DUT info from Inventory V2")
+	dutV2, err := loadFromV2(ctx, b)
+	if err != nil {
+		log.Printf("fail to load DUT from inventory V2: %#v", err)
+	}
+
 	c, err := swmbot.InventoryClient(ctx, b)
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
@@ -127,6 +161,8 @@ func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc)
 	if err := proto.Unmarshal(resp.Spec, &d); err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
+
+	log.Printf("Comparison between V1 & V2: \n%s", pretty.Compare(dutV2, &d))
 	// TODO(gregorynisbet): should failure to get the stableversion information
 	// cause the entire request to error out?
 	hostname := d.GetCommon().GetHostname()
