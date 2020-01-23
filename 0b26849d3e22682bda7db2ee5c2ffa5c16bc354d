@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "123ef8ef_1fc04f4f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-23T19:00:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd86405e_9ee66c6f",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 83
+      },
+      "revId": "0b26849d3e22682bda7db2ee5c2ffa5c16bc354d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cc7e446_8d7c3d89",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "0b26849d3e22682bda7db2ee5c2ffa5c16bc354d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d4fe18a_6778f9a0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-01-23T19:00:35Z",
+      "side": 1,
+      "message": "Made it private but kept it. I think it makes sense to have split out from the guts of the operation.",
+      "parentUuid": "7cc7e446_8d7c3d89",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 125
+      },
+      "revId": "0b26849d3e22682bda7db2ee5c2ffa5c16bc354d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
