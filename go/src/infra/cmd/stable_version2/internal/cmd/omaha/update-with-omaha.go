@@ -25,6 +25,7 @@ import (
 	"infra/cmd/stable_version2/internal/utils"
 	svlib "infra/libs/cros/stableversion"
 	gitlib "infra/libs/cros/stableversion/git"
+	vc "infra/libs/cros/stableversion/validateconfig"
 )
 
 // UpdateWithOmaha subcommand: read stable version in omaha json file in GS.
@@ -132,6 +133,15 @@ func (c *updateWithOmahaRun) innerRun(a subcommands.Application, args []string, 
 	if err != nil {
 		return err
 	}
+
+	// TODO(gregorynisbet): return this error instead of just logging it.
+	// TODO(gregorynisbet): move this functionality into produceNewStableVersionContents
+	if err := validateConfig(updatedCros, updatedFirmwareSV); err != nil {
+		logging.Errorf(ctx, "config file is not valid according to local criteria (%s)", err.Error())
+	} else {
+		logging.Infof(ctx, "config file is valid according to local criteria (%s)")
+	}
+
 	changeURL, err := commitNew(ctx, gc, contents)
 	if err != nil {
 		return err
@@ -149,6 +159,18 @@ func (c *updateWithOmahaRun) innerRun(a subcommands.Application, args []string, 
 		logging.Infof(ctx, "Number of updated firmware SV: %d", len(updatedFirmwareSV))
 	}
 	logging.Debugf(ctx, "Update stable version CL: %s", changeURL)
+	return nil
+}
+
+// validateConfig takes the information that is about to be committed and spot checks it.
+func validateConfig(updatedCros []*labPlatform.StableCrosVersion, updatedFirmwareSV []*labPlatform.StableFirmwareVersion) error {
+	newSV := &labPlatform.StableVersions{
+		Cros:     updatedCros,
+		Firmware: updatedFirmwareSV,
+	}
+	if err := vc.ValidateStableVersions(newSV); err != nil {
+		return errors.Annotate(err, "local config validation").Err()
+	}
 	return nil
 }
 
