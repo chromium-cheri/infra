@@ -371,3 +371,42 @@ func (is *InventoryServerImpl) DeleteCrosDevices(ctx context.Context, req *api.D
 	}
 	return resp, nil
 }
+
+func (is *InventoryServerImpl) AddAsset(ctx context.Context, req *api.AssetList) (response *api.AssetOpResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	res, err := datastore.AddAssets(ctx, req.Asset)
+	passed, failed := seperateAssetOpResults(res)
+	response = &api.AssetOpResponse{
+		Passed: passed,
+		Failed: failed,
+	}
+	return response, err
+}
+
+func (is *InventoryServerImpl) GetAsset(ctx context.Context, req *api.AssetIDList) (*api.AssetList, error) {
+	return nil, nil
+}
+
+func (is *InventoryServerImpl) DeleteAsset(ctx context.Context, req *api.AssetIDList) (*api.DeleteAssetResponse, error) {
+	return nil,nil
+}
+
+func seperateAssetOpResults(results []datastore.AssetOpResult) (success, failure []*api.AssetOpResult){
+	successResults := make([]*api.AssetOpResult, 0, len(results))
+	failureResults := make([]*api.AssetOpResult, 0, len(results))
+	for _, res := range results {
+		if res.Err != nil {
+			var failedResult api.AssetOpResult
+			failedResult.Asset = res.ToAsset()
+			failedResult.ErrorMsg = res.Err.Error()
+			failureResults = append(failureResults, &failedResult)
+		} else {
+			var successResult api.AssetOpResult
+			successResult.Asset = res.ToAsset()
+			successResults = append(successResults, &successResult)
+		}
+	}
+	return successResults, failureResults
+}
