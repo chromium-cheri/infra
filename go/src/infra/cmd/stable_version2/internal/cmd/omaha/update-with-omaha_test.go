@@ -46,4 +46,21 @@ func TestCompareCrosSV(t *testing.T) {
 			So(utils.GetCrOSSVByBuildtarget(updated, "newer"), ShouldEqual, "")
 		})
 	})
+
+	Convey("validate config check", t, func() {
+		newCrOS := []*sv.StableCrosVersion{
+			utils.MakeCrOSSV("invalid_version", "XXX"),
+		}
+		newFirmware := []*sv.StableFirmwareVersion{}
+		old := &sv.StableVersions{
+			Cros: []*sv.StableCrosVersion{
+				utils.MakeCrOSSV("invalid_version", "YYY"),
+			},
+		}
+		So(validateConfig(newCrOS, newFirmware), ShouldNotBeNil)
+		contents, err := produceNewStableVersionContents(newCrOS, newFirmware, old)
+		So(contents, ShouldContain, "XXX")
+		So(contents, ShouldContain, "YYY")
+		So(err, ShouldNotBeNil)
+	})
 }
