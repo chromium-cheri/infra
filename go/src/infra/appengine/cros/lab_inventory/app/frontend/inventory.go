@@ -384,3 +384,59 @@ func (is *InventoryServerImpl) DeleteCrosDevices(ctx context.Context, req *api.D
 	}
 	return resp, nil
 }
+
+// AddAsset adds a record of the given asset to datastore
+func (is *InventoryServerImpl) AddAsset(ctx context.Context, req *api.AssetList) (response *api.AssetResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	res, err := datastore.AddAssets(ctx, req.Asset)
+	passed, failed := seperateAssetResults(res)
+	response = &api.AssetResponse{
+		Passed: passed,
+		Failed: failed,
+	}
+	return response, err
+}
+
+// GetAsset retrieves the asset information given its asset ID
+func (is *InventoryServerImpl) GetAsset(ctx context.Context, req *api.AssetIDList) (response *api.AssetResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	res := datastore.GetAssetsByID(ctx, req.Id)
+	passed, failed := seperateAssetResults(res)
+	response = &api.AssetResponse{
+		Passed: passed,
+		Failed: failed,
+	}
+	return response, err
+}
+
+// DeleteAsset deletes the asset information from datastore
+func (is *InventoryServerImpl) DeleteAsset(ctx context.Context, req *api.AssetIDList) (response *api.AssetIDResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	res := datastore.DeleteAsset(ctx, req.Id)
+	_, _ = seperateAssetResults(res)
+	return nil, nil
+}
+
+func seperateAssetResults(results []datastore.AssetOpResult) (success, failure []*api.AssetResult) {
+	successResults := make([]*api.AssetResult, 0, len(results))
+	failureResults := make([]*api.AssetResult, 0, len(results))
+	for _, res := range results {
+		if res.Err != nil {
+			var failedResult api.AssetResult
+			failedResult.Asset = res.ToAsset()
+			failedResult.ErrorMsg = res.Err.Error()
+			failureResults = append(failureResults, &failedResult)
+		} else {
+			var successResult api.AssetResult
+			successResult.Asset = res.ToAsset()
+			successResults = append(successResults, &successResult)
+		}
+	}
+	return successResults, failureResults
+}
