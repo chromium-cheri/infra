@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/infra/proto/go/asset"
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/gae/service/datastore"
 
@@ -102,4 +103,27 @@ func (e *DeviceEntity) UpdatePayload(p proto.Message, t time.Time) (changes chan
 
 func (e *DeviceEntity) String() string {
 	return fmt.Sprintf("<%s:%s>", e.Hostname, e.ID)
+}
+
+// AssetID is the asset tag of an asset.
+type AssetID string
+
+// AssetEntityName is the datastore entity kind for Asset entities.
+const AssetEntityName string = "Asset"
+
+// AssetEntity is a datastore entity that tracks the asset.
+type AssetEntity struct {
+	_kind    string `gae:"$kind,Device"`
+	ID       string `gae:"$id"`
+	Building string
+	Location []byte `gae:",noindex"`
+}
+
+func (e *AssetEntity) String() string {
+	return fmt.Sprintf("<%s>:%s", e.ID, e.Building)
+}
+
+func (e *AssetEntity) toChopsAsset(asset *asset.ChopsAsset) error {
+	asset.Id.Id = e.ID
+	return proto.Unmarshal(e.Location, asset.Location)
 }
