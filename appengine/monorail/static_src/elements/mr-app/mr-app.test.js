@@ -89,77 +89,70 @@ describe('mr-app', () => {
     });
   });
 
-  it('_preRouteHandler calls next()', () => {
+  it('_universalRouteHandler calls next()', () => {
     const ctx = {};
 
-    element._preRouteHandler(ctx, next);
+    element._universalRouteHandler(ctx, next);
 
     sinon.assert.calledOnce(next);
   });
 
-  it('_preRouteHandler does not call next() on same page nav', () => {
+  it('_universalRouteHandler does not call next() on same page nav', () => {
     element._currentContext = {path: '123'};
     const ctx = {path: '123'};
 
-    element._preRouteHandler(ctx, next);
+    element._universalRouteHandler(ctx, next);
 
     assert.isFalse(ctx.handled);
     sinon.assert.notCalled(next);
   });
 
-  it('_preRouteHandler parses queryParams', () => {
+  it('_universalRouteHandler parses queryParams', () => {
     const ctx = {querystring: 'q=owner:me&colspec=Summary'};
-    element._preRouteHandler(ctx, next);
+    element._universalRouteHandler(ctx, next);
 
     assert.deepEqual(ctx.queryParams, {q: 'owner:me', colspec: 'Summary'});
   });
 
-  it('_preRouteHandler ignores case for queryParams keys', () => {
+  it('_universalRouteHandler ignores case for queryParams keys', () => {
     const ctx = {querystring: 'Q=owner:me&ColSpeC=Summary&x=owner'};
-    element._preRouteHandler(ctx, next);
+    element._universalRouteHandler(ctx, next);
 
     assert.deepEqual(ctx.queryParams, {q: 'owner:me', colspec: 'Summary',
       x: 'owner'});
   });
 
-  it('_preRouteHandler ignores case for queryParams keys', () => {
+  it('_universalRouteHandler ignores case for queryParams keys', () => {
     const ctx = {querystring: 'Q=owner:me&ColSpeC=Summary&x=owner'};
-    element._preRouteHandler(ctx, next);
+    element._universalRouteHandler(ctx, next);
 
     assert.deepEqual(ctx.queryParams, {q: 'owner:me', colspec: 'Summary',
       x: 'owner'});
   });
 
-  it('_postRouteHandler saves ctx.queryParams to Redux', () => {
-    const ctx = {queryParams: {q: '1234'}};
-    element._postRouteHandler(ctx, next);
+  it('_universalRouteHandler saves queryParams to Redux', () => {
+    const ctx = {querystring: 'q=1234'};
+    element._universalRouteHandler(ctx, next);
 
     assert.deepEqual(element.queryParams, {q: '1234'});
   });
 
-  it('_postRouteHandler saves ctx to this._currentContext', () => {
+  it('_universalRouteHandler saves ctx to this._currentContext', () => {
     const ctx = {path: '1234'};
-    element._postRouteHandler(ctx, next);
+    element._universalRouteHandler(ctx, next);
 
-    assert.deepEqual(element._currentContext, {path: '1234'});
+    assert.deepEqual(element._currentContext, {path: '1234', queryParams: {}});
   });
 
-  it('_postRouteHandler scrolls page to top', () => {
+  it('_universalRouteHandler scrolls page to top', () => {
     sinon.stub(window, 'scrollTo');
 
     const ctx = {path: '1234'};
-    element._postRouteHandler(ctx, next);
+    element._universalRouteHandler(ctx, next);
 
     sinon.assert.calledWith(window.scrollTo, 0, 0);
 
     window.scrollTo.restore();
-  });
-
-  it('_postRouteHandler does not call next', () => {
-    const ctx = {path: '1234'};
-    element._postRouteHandler(ctx, next);
-
-    sinon.assert.notCalled(next);
   });
 
   it('_loadIssuePage loads issue page', async () => {
