@@ -254,21 +254,16 @@ export class MrApp extends connectStore(LitElement) {
     // Start a cron task to periodically request the status from the server.
     getServerStatusCron.start();
 
-    // NOTE: In most cases, we want more general route handlers like
-    // _initializeViewedProject() and _selectHotlist() to come AFTER more
-    // specific route handlers. This is because the more specific route
-    // handlers usually load the bundle for a given page, and we want the
-    // actions caused by these handlers to happen after a bundle has loaded,
-    // not before.
-    // This may change if we change the granularity of our bundling.
-    page('*', this._preRouteHandler.bind(this));
+    page('*', this._universalRouteHandler.bind(this));
 
     page('/p', '/projects');
     page('/projects', this._loadProjectsPage.bind(this));
+
+    page('/p/:project/*', this._selectProject.bind(this));
     page('/p/:project/issues/list_new', this._loadListPage.bind(this));
     page('/p/:project/issues/detail', this._loadIssuePage.bind(this));
-    page('/p/:project/*', this._selectProject.bind(this));
 
+    page('/users/:user/hotlists/:hotlist/*', this._selectHotlist);
     page(
         '/users/:user/hotlists/:hotlist',
         this._selectHotlist, this._loadHotlistIssuesPage.bind(this));
@@ -278,8 +273,7 @@ export class MrApp extends connectStore(LitElement) {
     page(
         '/users/:user/hotlists/:hotlist/people',
         this._loadHotlistPeoplePage.bind(this));
-    page('/users/:user/hotlists/:hotlist/*', this._selectHotlist);
-    page('*', this._postRouteHandler.bind(this));
+
     page();
   }
 
@@ -290,7 +284,7 @@ export class MrApp extends connectStore(LitElement) {
    * @param {PageJS.Context} ctx A page.js Context containing routing state.
    * @param {function} next Passes execution on to the next registered callback.
    */
-  _preRouteHandler(ctx, next) {
+  _universalRouteHandler(ctx, next) {
     // We're not really navigating anywhere, so don't do anything.
     if (this._currentContext && this._currentContext.path &&
       ctx.path === this._currentContext.path) {
@@ -328,15 +322,7 @@ export class MrApp extends connectStore(LitElement) {
     ctx.queryParams = lowerCaseParams;
 
     next();
-  }
 
-  /**
-   * Handler that runs on every single route change, after the new page has
-   * loaded.
-   * @param {PageJS.Context} ctx A page.js Context containing routing state.
-   * @param {function} next Passes execution on to the next registered callback.
-   */
-  _postRouteHandler(ctx, next) {
     // Scroll to the requested element if a hash is present.
     if (ctx.hash) {
       store.dispatch(ui.setFocusId(ctx.hash));
@@ -381,7 +367,6 @@ export class MrApp extends connectStore(LitElement) {
     await import(/* webpackChunkName: "mr-projects-page" */
         '../projects/mr-projects-page/mr-projects-page.js');
     this.page = 'projects';
-    next();
   }
 
   /**
@@ -403,7 +388,6 @@ export class MrApp extends connectStore(LitElement) {
     store.dispatch(issue.viewIssue(issueRef));
     store.dispatch(issue.fetchIssuePageData(issueRef));
     this.page = 'detail';
-    next();
   }
 
   /**
@@ -429,7 +413,6 @@ export class MrApp extends connectStore(LitElement) {
         this.page = 'list';
         break;
     }
-    next();
   }
 
   /**
@@ -458,7 +441,6 @@ export class MrApp extends connectStore(LitElement) {
     await import(/* webpackChunkName: "mr-hotlist-details-page" */
         `../hotlist/mr-hotlist-details-page/mr-hotlist-details-page.js`);
     this.page = 'hotlist-details';
-    next();
   }
 
   /**
@@ -470,7 +452,6 @@ export class MrApp extends connectStore(LitElement) {
     await import(/* webpackChunkName: "mr-hotlist-issues-page" */
         `../hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js`);
     this.page = 'hotlist-issues';
-    next();
   }
 
   /**
@@ -482,7 +463,6 @@ export class MrApp extends connectStore(LitElement) {
     await import(/* webpackChunkName: "mr-hotlist-people-page" */
         `../hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js`);
     this.page = 'hotlist-people';
-    next();
   }
 
   /**
