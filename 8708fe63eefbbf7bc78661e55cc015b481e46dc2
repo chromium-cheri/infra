@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c605905e_334e4a1d",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-24T00:05:28Z",
+      "side": 1,
+      "message": "Might be out of scope for this quarter, but in the future would we want to use project name as the primary key to skip these lookups?",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feba6afe_e7445c79",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-24T00:05:28Z",
+      "side": 1,
+      "message": "I guess similar question for Issues? What if we always look up issues by project_id/local_id and never use the global id internally to save on the conversion costs?",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c82551_04f04894",
+        "filename": "appengine/monorail/project/project_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-24T00:05:28Z",
+      "side": 1,
+      "message": "nit: managing",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6726b2ef_51a1b80b",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-24T00:05:28Z",
+      "side": 1,
+      "message": "nit: Just do an assignment\n_PROJECT_NAME_REGEX \u003d project_constants.PROJECT_NAME_PATTERN",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
