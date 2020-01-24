@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ee6cd9e_6ebf2975",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-24T22:10:21Z",
+      "side": 1,
+      "message": "nit: iterkeys()",
+      "range": {
+        "startLine": 82,
+        "startChar": 37,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3911fde_396c2742",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-24T22:10:21Z",
+      "side": 1,
+      "message": "nit: iterkeys()",
+      "range": {
+        "startLine": 87,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ff9594_02be164c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-24T22:10:21Z",
+      "side": 1,
+      "message": "could you dedupe this code with L1298-1304?",
+      "range": {
+        "startLine": 1100,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 0
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44baf63_73d86d87",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-24T22:10:21Z",
+      "side": 1,
+      "message": "400\n\nbecause it is not \"not found\" and because code above uses 400",
+      "range": {
+        "startLine": 1300,
+        "startChar": 75,
+        "endLine": 1300,
+        "endChar": 78
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eadff116_373d23fe",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-24T22:10:21Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be less overall code if we did this check just once?\n\n configs \u003d _GetAllowedGitilesConfigs()\n if ref not in configs.get(host, {}).get(project, []):\n    return BaseHandler.CreateError(\u0027\"%s/%s/+/%s\" is not supported.\u0027 % (host, project, ref), 400)",
+      "range": {
+        "startLine": 1298,
+        "startChar": 4,
+        "endLine": 1304,
+        "endChar": 40
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
