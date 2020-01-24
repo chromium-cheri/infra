@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2d1b70e7_7a2b0c38",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-24T22:46:16Z",
+      "side": 1,
+      "message": "I\u0027ll keep it. Just to extract the field inside the top-level request.\n\nMore because other subcommands have it too..",
+      "parentUuid": "27bc5fa0_eb8ae7d2",
+      "range": {
+        "startLine": 159,
+        "startChar": 27,
+        "endLine": 159,
+        "endChar": 39
+      },
+      "revId": "8045a9e7031023c18ec695347869f2a000d84044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2c742c8_21e5e471",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "8045a9e7031023c18ec695347869f2a000d84044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1fc8833_e6cb14af",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-24T22:46:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c742c8_21e5e471",
+      "range": {
+        "startLine": 178,
+        "startChar": 21,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "8045a9e7031023c18ec695347869f2a000d84044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
