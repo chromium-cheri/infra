@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eaa36efe_bb56dd46",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-24T01:38:56Z",
+      "side": 1,
+      "message": "I agree that would make sense given our direction, but definitely out of scope of this quarter. Also making this change does not affect how the API is used, so I think not time sensitive, but definitely something that could help reduce code debt.",
+      "parentUuid": "c605905e_334e4a1d",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "feba6afe_e7445c79",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "283a30f8_37683e67",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-24T01:38:56Z",
+      "side": 1,
+      "message": "This is probably an even bigger change than the one for projects. I agree also makes sense, but out of scope and not time sensitive since we can make the change any time w/out forcing our users to change how they interact with Monorail.",
+      "parentUuid": "feba6afe_e7445c79",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2820f162_9bb75503",
+        "filename": "appengine/monorail/project/project_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-24T01:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c82551_04f04894",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6726b2ef_51a1b80b",
         "filename": "appengine/monorail/registerpages.py",
         "patchSetId": 6
@@ -67,6 +121,24 @@
       "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa86a301_9cc8a3d6",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-24T01:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6726b2ef_51a1b80b",
+      "revId": "8708fe63eefbbf7bc78661e55cc015b481e46dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
