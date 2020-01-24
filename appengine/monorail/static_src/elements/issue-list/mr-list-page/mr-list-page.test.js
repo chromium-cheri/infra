@@ -28,6 +28,7 @@ describe('mr-list-page', () => {
 
   it('shows loading when issues loading', async () => {
     element.fetchingIssueList = true;
+    element.totalIssues = 0;
 
     await element.updateComplete;
 
@@ -37,6 +38,21 @@ describe('mr-list-page', () => {
 
     assert.equal(loading.textContent.trim(), 'Loading...');
     assert.isNull(noIssues);
+    assert.isNull(issueList);
+  });
+
+  it('shows no issue view when 0 issues loaded', async () => {
+    element.fetchingIssueList = false;
+    element.totalIssues = 0;
+
+    await element.updateComplete;
+
+    const loading = element.shadowRoot.querySelector('.container-loading');
+    const noIssues = element.shadowRoot.querySelector('.container-no-issues');
+    const issueList = element.shadowRoot.querySelector('mr-issue-list');
+
+    assert.isNull(loading);
+    assert.isNotNull(noIssues);
     assert.isNull(issueList);
   });
 

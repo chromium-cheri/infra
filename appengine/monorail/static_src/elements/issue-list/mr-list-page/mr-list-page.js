@@ -171,7 +171,7 @@ export class MrListPage extends connectStore(LitElement) {
           Loading...
         </div>
       `;
-    } else if (!this.totalIssues) {
+    } else if (!this.fetchingIssueList && !this.totalIssues) {
       return html`
         <div class="container-no-issues">
           <p>
