@@ -9,8 +9,10 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/infra/proto/go/asset"
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/errors"
 
 	"infra/libs/cros/lab_inventory/changehistory"
 	"infra/libs/cros/lab_inventory/utils"
@@ -103,3 +105,55 @@ func (e *DeviceEntity) UpdatePayload(p proto.Message, t time.Time) (changes chan
 func (e *DeviceEntity) String() string {
 	return fmt.Sprintf("<%s:%s>", e.Hostname, e.ID)
 }
+
+/* Asset Entity and helper functions*/
+
+// AssetID is the asset tag of an asset.
+type AssetID string
+
+// AssetEntityName is the datastore entity kind for Asset entities.
+const AssetEntityName string = "Asset"
+
+// AssetEntity is a datastore entity that tracks the asset.
+type AssetEntity struct {
+	_kind    string `gae:"$kind,Device"`
+	ID       string `gae:"$id"`
+	Building string
+	Location []byte         `gae:",noindex"`
+	Parent   *datastore.Key `gae:"$parent"`
+}
+
+func (e *AssetEntity) String() string {
+	return fmt.Sprintf("<%s>:%s", e.ID, e.Building)
+}
+
+// NewAssetEntity asset creates a AssetEntity object from ChopsAsset object
+func NewAssetEntity(a *asset.ChopsAsset, parent *datastore.Key) (*AssetEntity, error) {
+	if a.GetId().GetId() == "" {
+		return nil, errors.Reason("Missing asset tag").Err()
+	}
+	location, err := proto.Marshal(a.GetLocation())
+	if err != nil {
+		return nil, err
+	}
+	return &AssetEntity{
+		ID:       a.GetId().GetId(),
+		Building: a.GetLocation().GetBuilding(),
+		Location: location,
+		Parent:   parent,
+	}, nil
+}
+
+// ToChopsAsset returns a ChopsAsset object
+func (e *AssetEntity) ToChopsAsset() (*asset.ChopsAsset, error) {
+	var location asset.Location
+	err := proto.Unmarshal(e.Location, &location)
+	return &asset.ChopsAsset{
+		Id: &asset.AssetID{
+			Id: e.ID,
+		},
+		Location: &location,
+	}, err
+}
+
+/* Asset Entity and helper functions end */
