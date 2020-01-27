@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d018c134_42e6726a",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-27T20:03:08Z",
+      "side": 1,
+      "message": "Use constant casing if and only if it\u0027s truly immutable.\nConsider freezing or not using constant case.",
+      "revId": "22b6258729f5dd603efa1ee9cb7d0e8a29ce2a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da6a3a73_2686d1f7",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-27T20:03:08Z",
+      "side": 1,
+      "message": "Don\u0027t we want to custom labels to override default labels?",
+      "range": {
+        "startLine": 252,
+        "startChar": 24,
+        "endLine": 252,
+        "endChar": 48
+      },
+      "revId": "22b6258729f5dd603efa1ee9cb7d0e8a29ce2a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
