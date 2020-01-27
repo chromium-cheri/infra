@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "26eae218_b34c9d3c",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-27T20:08:56Z",
+      "side": 1,
+      "message": "Done. I had removed Object.freeze() earlier since it seems to cause a VS Code IntelliSense error when used on Arrays. I\u0027m not sure why, but the code still works. Will look into it later.",
+      "parentUuid": "d018c134_42e6726a",
+      "revId": "22b6258729f5dd603efa1ee9cb7d0e8a29ce2a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6a3a73_2686d1f7",
         "filename": "appengine/monorail/static_src/shared/converters.js",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2020-01-27T20:03:08Z",
       "side": 1,
       "message": "Don\u0027t we want to custom labels to override default labels?",
+      "range": {
+        "startLine": 252,
+        "startChar": 24,
+        "endLine": 252,
+        "endChar": 48
+      },
+      "revId": "22b6258729f5dd603efa1ee9cb7d0e8a29ce2a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "089de87f_59e869b4",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-27T20:08:56Z",
+      "side": 1,
+      "message": "This is mostly a naive port of how it worked on the backend previously which naively combines the lists: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_helpers.py;l\u003d1165?q\u003dFREQUENT_ISSUE_RESTRICTION \n\nWe can probably find ways to improve on this later.",
+      "parentUuid": "da6a3a73_2686d1f7",
       "range": {
         "startLine": 252,
         "startChar": 24,
