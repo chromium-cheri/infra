@@ -18,6 +18,7 @@ import (
 
 	"cloud.google.com/go/storage"
 	"github.com/GoogleCloudPlatform/google-cloud-go-testing/storage/stiface"
+	"go.chromium.org/luci/server/auth"
 	pubsub "google.golang.org/api/pubsub/v1"
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
@@ -30,12 +31,18 @@ type Req struct {
 	pubsub.PubsubMessage `json:"message"`
 }
 
-func init() {
-	http.Handle("/_ah/push-handlers/pubsub", http.HandlerFunc(pubsubHandler))
-}
-
 func pubsubHandler(w http.ResponseWriter, req *http.Request) {
 	ctx := appengine.NewContext(req)
+	admin, err := auth.IsMember(ctx, "chromium-build-stats-admin")
+	if err != nil {
+		log.Errorf(ctx, "isMember %v", err)
+		http.Error(w, "membercheck failed", http.StatusInternalServerError)
+		return
+	}
+	if !admin {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
 	body, err := ioutil.ReadAll(req.Body)
 	if err != nil {
 		http.Error(w, "failed to read body request", http.StatusBadRequest)
