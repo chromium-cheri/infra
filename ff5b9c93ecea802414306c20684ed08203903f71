@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea9b8a44_b733d565",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/user.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-01-27T07:44:08Z",
+      "side": 1,
+      "message": "return here in this case?",
+      "revId": "ff5b9c93ecea802414306c20684ed08203903f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e0767f_ea669d50",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/user.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-01-27T07:44:08Z",
+      "side": 1,
+      "message": "not necessary now?",
+      "revId": "ff5b9c93ecea802414306c20684ed08203903f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
