@@ -12,6 +12,7 @@ import "go.chromium.org/chromiumos/infra/proto/src/lab/device.proto";
 import "go.chromium.org/chromiumos/infra/proto/src/lab/dut_state.proto";
 import "go.chromium.org/chromiumos/infra/proto/src/device/config.proto";
 import "go.chromium.org/chromiumos/infra/proto/src/manufacturing/config.proto";
+import "go.chromium.org/chromiumos/infra/proto/src/asset/asset.proto";
 
 // The RPCs below to get/add/update/delete devices support batch operation, and
 // the response contains the detail result for each device. The RPCs return OK
@@ -33,6 +34,15 @@ service Inventory {
 
   // DeleteCrosDevices delete the selelcted devices from the inventory.
   rpc DeleteCrosDevices(DeleteCrosDevicesRequest) returns (DeleteCrosDevicesResponse);
+
+  // Add asset information
+  rpc AddAsset(AssetList) returns (AssetResponse);
+
+  // Get asset information
+  rpc GetAsset(AssetIDList) returns (AssetResponse);
+
+  // Delete asset information
+  rpc DeleteAsset(AssetIDList) returns (AssetIDResponse);
 }
 
 message DeviceOpResult{
@@ -121,4 +131,32 @@ message DeleteCrosDevicesResponse {
 
   // Devices cannot be removed for any reason.
   repeated DeviceOpResult failed_devices = 2;
+}
+
+message AssetResult {
+  asset.ChopsAsset asset = 1;
+  string error_msg = 2;
+}
+
+message AssetList {
+  repeated asset.ChopsAsset asset = 1;
+}
+
+message AssetResponse {
+  repeated AssetResult passed = 1;
+  repeated AssetResult failed = 2;
+}
+
+message AssetIDList {
+  repeated asset.AssetID id = 1;
+}
+
+message AssetIDResult {
+  asset.AssetID id = 1;
+  string error_msg = 2;
+}
+
+message AssetIDResponse {
+  repeated AssetIDResult passed = 1;
+  repeated AssetIDResult failed = 2;
 }
