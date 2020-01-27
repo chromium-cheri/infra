@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e494647e_8b6aa21e",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-27T20:38:36Z",
+      "side": 1,
+      "message": "nit: make it private",
+      "revId": "65d1e404b10c0303a20b2ba9016a3108851ac683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d094033_751f378e",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-27T20:38:36Z",
+      "side": 1,
+      "message": "In what other cases do you see us using this? If we don\u0027t anticipate any, we should move it closer to where it\u0027s being used.",
+      "revId": "65d1e404b10c0303a20b2ba9016a3108851ac683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
