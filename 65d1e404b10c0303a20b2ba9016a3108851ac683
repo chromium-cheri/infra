@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d651fa94_5e72cf74",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-27T21:02:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e494647e_8b6aa21e",
+      "revId": "65d1e404b10c0303a20b2ba9016a3108851ac683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d094033_751f378e",
         "filename": "appengine/monorail/static_src/shared/converters.js",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-27T20:38:36Z",
       "side": 1,
       "message": "In what other cases do you see us using this? If we don\u0027t anticipate any, we should move it closer to where it\u0027s being used.",
+      "revId": "65d1e404b10c0303a20b2ba9016a3108851ac683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e7e250_be58a3c6",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-27T21:02:03Z",
+      "side": 1,
+      "message": "I\u0027d expect these labels to get used for validating that proper restriction labels are added and potentially anywhere else where we show label docstrings for restriction labels.\n\nI\u0027d rather not move this close to where it\u0027s used right now because the closest location would be in the legacy code that our test runners are currently set up to ignore and will need to be deleted later.",
+      "parentUuid": "5d094033_751f378e",
       "revId": "65d1e404b10c0303a20b2ba9016a3108851ac683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
