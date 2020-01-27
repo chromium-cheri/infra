@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6aab658e_448ae22e",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-27T20:40:45Z",
+      "side": 1,
+      "message": "I think VS Code likes if you use `@type {readonly LabelDef[]}`, but not sure if we want to use that syntax.\nIf we do use \"readonly\", VS code also enforces const correctness, which can propagate to other places.",
+      "parentUuid": "26eae218_b34c9d3c",
+      "revId": "22b6258729f5dd603efa1ee9cb7d0e8a29ce2a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da6a3a73_2686d1f7",
         "filename": "appengine/monorail/static_src/shared/converters.js",
         "patchSetId": 3
