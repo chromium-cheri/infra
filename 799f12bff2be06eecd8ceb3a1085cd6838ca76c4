@@ -16,6 +16,24 @@
       "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2277f70c_128860e8",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-27T07:28:56Z",
+      "side": 0,
+      "message": "handlers are registered in main function",
+      "parentUuid": "5780c022_1217808e",
+      "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
