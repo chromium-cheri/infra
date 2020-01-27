@@ -37,14 +37,6 @@ See <a href="https://docs.google.com/a/chromium.org/document/d/16TdPTIIZbtAarXZI
 
 var ninjaLogRE = regexp.MustCompile(`gs://chrome-goma-log/.*/ninja_log.*\.gz`)
 
-func init() {
-	// This is handler to check whether ninja log can be uploaded or not from
-	// depot_tools user.
-	http.HandleFunc("/should-upload", shouldUploadHandler)
-
-	http.HandleFunc("/", handler)
-}
-
 // This code is copied from https://chromium.googlesource.com/infra/infra/+/b74c3b27b1fb8f60c969e9f158c86d49b56f3d4b/go/src/infra/appengine/depot_tools_metrics/metrics/app.go#52
 // shouldUploadHandler handles the '/should-upload' endpoint, which is used by
 // depot_tools to check whether it should collect and upload metrics.
@@ -68,6 +60,7 @@ func handler(w http.ResponseWriter, req *http.Request) {
 	if loc != "" {
 		if strings.HasPrefix(loc, "http://build.chromium.org/") {
 			ctx := appengine.NewContext(req)
+			// TODO(ukai): use default http client?
 			client := urlfetch.Client(ctx)
 			resp, err := client.Get(loc)
 			if err != nil {
