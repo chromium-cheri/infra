@@ -107,3 +107,54 @@ func (s *DecoratedInventory) DeleteCrosDevices(ctx context.Context, req *DeleteC
 	}
 	return
 }
+
+func (s *DecoratedInventory) AddAsset(ctx context.Context, req *AssetList) (rsp *AssetResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "AddAsset", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.AddAsset(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "AddAsset", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedInventory) GetAsset(ctx context.Context, req *AssetIDList) (rsp *AssetResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetAsset", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetAsset(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetAsset", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedInventory) DeleteAsset(ctx context.Context, req *AssetIDList) (rsp *AssetIDResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "DeleteAsset", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.DeleteAsset(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "DeleteAsset", rsp, err)
+	}
+	return
+}
