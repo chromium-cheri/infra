@@ -69,6 +69,24 @@
       "revId": "ff5b9c93ecea802414306c20684ed08203903f71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89389876_7dcdfcea",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/user.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-01-27T08:08:54Z",
+      "side": 1,
+      "message": "I think it is better to not have this until this is used.",
+      "parentUuid": "430ceb98_219a8818",
+      "revId": "ff5b9c93ecea802414306c20684ed08203903f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

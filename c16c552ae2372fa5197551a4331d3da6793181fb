@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e117355e_752c41de",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-01-27T08:08:54Z",
+      "side": 1,
+      "message": "does this path still valid?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "c16c552ae2372fa5197551a4331d3da6793181fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
