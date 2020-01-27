@@ -123,6 +123,24 @@
       "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55507c9c_a0c7a50d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-01-27T09:24:23Z",
+      "side": 0,
+      "message": "docs says service-${PROJECT_NUMBER}@gcp-sa-pubsub.iam.gserviceaccount.com",
+      "parentUuid": "27f4b6a5_b94b442f",
+      "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
