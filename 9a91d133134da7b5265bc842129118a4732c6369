@@ -22,6 +22,30 @@
       "revId": "9a91d133134da7b5265bc842129118a4732c6369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f49d80_0a0f26db",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/user.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-27T06:56:49Z",
+      "side": 1,
+      "message": "what do you mean?\n\nit is the way suggeted by context.Context.",
+      "parentUuid": "b2937caf_8581d0c8",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "9a91d133134da7b5265bc842129118a4732c6369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
