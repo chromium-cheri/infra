@@ -6,17 +6,16 @@ import (
 
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/user"
 )
 
-func authPage(w http.ResponseWriter, req *http.Request, status int, tmpl *template.Template, u *user.User, reqpath string) {
+func authPage(w http.ResponseWriter, req *http.Request, status int, tmpl *template.Template, u *User, reqpath string) {
 	ctx := appengine.NewContext(req)
-	login, err := user.LoginURL(ctx, reqpath)
+	login, err := userLoginURL(ctx, reqpath)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	logout, err := user.LogoutURL(ctx, reqpath)
+	logout, err := userLogoutURL(ctx, reqpath)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -24,7 +23,7 @@ func authPage(w http.ResponseWriter, req *http.Request, status int, tmpl *templa
 	w.Header().Set("Content-Type", "text/html")
 	w.WriteHeader(status)
 	data := struct {
-		User   *user.User
+		User   *User
 		Login  string
 		Logout string
 	}{

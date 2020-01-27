@@ -14,19 +14,14 @@ import (
 	"cloud.google.com/go/storage"
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/user"
 
 	"infra/appengine/chromium_build_stats/logstore"
 )
 
-func init() {
-	http.Handle("/file/", http.StripPrefix("/file/", http.HandlerFunc(fileHandler)))
-}
-
 // fileHandler handles /<path> to access gs://chrome-goma-log/<path>.
 func fileHandler(w http.ResponseWriter, req *http.Request) {
 	ctx := appengine.NewContext(req)
-	user := user.Current(ctx)
+	user := userCurrent(ctx)
 	if user == nil {
 		http.Error(w, "Login required", http.StatusUnauthorized)
 		return

@@ -21,7 +21,6 @@ import (
 	"cloud.google.com/go/storage"
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/user"
 
 	"infra/appengine/chromium_build_stats/compilerproxylog"
 	"infra/appengine/chromium_build_stats/logstore"
@@ -114,14 +113,10 @@ You need to <a href="{{.Login}}">login</a> with @google.com account to access co
 </html>`))
 )
 
-func init() {
-	http.Handle("/compiler_proxy_log/", http.StripPrefix("/compiler_proxy_log/", http.HandlerFunc(compilerProxyLogHandler)))
-}
-
 // compilerProxyLogHandler handles /<path> for compiler_proxy.INFO log file in gs://chrome-goma-log/<path>
 func compilerProxyLogHandler(w http.ResponseWriter, req *http.Request) {
 	ctx := appengine.NewContext(req)
-	u := user.Current(ctx)
+	u := userCurrent(ctx)
 	if u == nil {
 		authPage(w, req, http.StatusUnauthorized, compilerProxyAuthTmpl, u, path.Join("/compiler_proxy_log", req.URL.Path))
 		return
