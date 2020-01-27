@@ -22,6 +22,30 @@
       "revId": "847b6fd2b3799048c966f0ce419bd8456338d07e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a38789_ee560645",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-27T23:50:58Z",
+      "side": 1,
+      "message": "Yeah, I wish it worked that way. doing `/:hotlist*` doesn\u0027t work either.",
+      "parentUuid": "f766cc4f_f05dfffd",
+      "range": {
+        "startLine": 270,
+        "startChar": 45,
+        "endLine": 270,
+        "endChar": 64
+      },
+      "revId": "847b6fd2b3799048c966f0ce419bd8456338d07e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
