@@ -34,7 +34,6 @@ handlers:
 
 - url: /file.*
   script: auto
-  login: required
   secure: always
 - url: /ninja_log.*
   script: auto
@@ -44,7 +43,6 @@ handlers:
   secure: always
 - url: /_ah/push-handlers/.*
   script: auto
-  login: admin
   secure: always
 - url: /.*
   script: auto
