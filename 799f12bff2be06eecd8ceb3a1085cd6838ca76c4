@@ -70,6 +70,24 @@
       "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d1bcfe9_23da1c43",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-27T07:32:55Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "26657cb4_d31133c2",
+      "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
