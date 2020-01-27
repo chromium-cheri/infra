@@ -105,6 +105,24 @@
       "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f4b6a5_b94b442f",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-27T08:37:19Z",
+      "side": 0,
+      "message": "Done\n\nwhich service account should we allow?",
+      "parentUuid": "268bac21_e0047ee4",
+      "revId": "799f12bff2be06eecd8ceb3a1085cd6838ca76c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
