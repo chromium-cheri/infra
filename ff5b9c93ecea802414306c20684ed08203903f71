@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34a8d1ff_ce957556",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/user.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-27T07:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea9b8a44_b733d565",
+      "revId": "ff5b9c93ecea802414306c20684ed08203903f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14e0767f_ea669d50",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/user.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-27T07:44:08Z",
       "side": 1,
       "message": "not necessary now?",
+      "revId": "ff5b9c93ecea802414306c20684ed08203903f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430ceb98_219a8818",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/user.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-27T07:56:32Z",
+      "side": 1,
+      "message": "yeah, but might want to use this for alternatives of X-AppEngine-Trusted-IP-Request in future.",
+      "parentUuid": "14e0767f_ea669d50",
       "revId": "ff5b9c93ecea802414306c20684ed08203903f71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
