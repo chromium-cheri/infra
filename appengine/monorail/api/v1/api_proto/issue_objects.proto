@@ -35,3 +35,14 @@ message IssuesListColumn {
   // Column name shown in the column header.
   string column = 1;
 }
+
+
+// Specifies a field to order or group by for a list of issues or hotlist items.
+// Next available tage: 3
+message SortField {
+  // Name of a field that a list can be sorted by.
+  string field = 1;
+  // Used to determine the ordering direction when used in an `order_by` field.
+  // When SortField is used in a `group_by` field, the value of `reverse` is ignored.
+  bool reverse = 2;
+}
