@@ -228,6 +228,24 @@
       "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b08e26e_e9d3ddba",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-28T21:38:28Z",
+      "side": 1,
+      "message": "The negative of our mocks not exactly mirroring the real work_env is pretty huge and has caused issues in the past when I tried to stick to true unit tests. \n\nAlso, I believe your concern may overlap with one that I\u0027ve had in the past. Where I was always undecided on what to test in _servicer_test.py files. I don\u0027t believe the team ever agreed on what to test so it sometimes varied from CL to CL. \n\nTo help make testing more focused, I propose in *_servicer_test.pys we always have a basic test (e.g. testRerankHotlistItems) as a minor integration test to check a successful/\u0027normal\u0027 case. This would make sure the servicer method is interacting with the converters and work_env.py layer correctly. \nAnd the only reason to add other tests is if RerankHotlistItems() does additional stuff, like raise exceptions on bad requests (e.g. REQUIRED field not provided).  \n\nWDYT?",
+      "parentUuid": "6abf14cf_8a414087",
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
