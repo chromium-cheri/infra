@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21efc2a9_6f4faaf3",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-28T18:59:59Z",
+      "side": 1,
+      "message": "Sorry that I didn\u0027t comment this on a prior CL, but I have some concerns that our name converters also do validation of the existence of the underlying components\n\n1. This will make future performance optimizations more difficult (e.g. we could optimistically continue with subsequent RPCs with the assumption that the IDs are valid)\n2. In some cases e.g. with rerank, we don\u0027t really need to care whether the issues exist or not.\n3. It makes expands the scope of unit testing the name conversion itself.\n\nI\u0027m open to continuing as-is if you have strong feelings about keeping this pattern.",
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d14b3a_d3318e23",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-28T18:59:59Z",
+      "side": 1,
+      "message": "Note: If somehow a HotlistItem gets into a bad state, all API calls to list the items of that hotlist will fail.\n \nThis might make it difficult to correct the issue.\n\nOne alternative would be adding a field to HotlistItem indicating if its issue reference has become invalid.\n\nNote: I don\u0027t love that this adds more complexity to the clients of Hotlists for a somewhat unusual case, so I\u0027m open to alternatives (possibly including just leaving this as is).",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 30
+      },
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab6df6a1_7e02407c",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-28T18:59:59Z",
+      "side": 1,
+      "message": "Optional: because we only guarantee a sequence and not a list, we could simplify the code and use yield here.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 12
+      },
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee42214_bf00fd06",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-28T18:59:59Z",
+      "side": 1,
+      "message": "optional:\n. Each method does...",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e33c946_47e3b941",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-28T18:59:59Z",
+      "side": 1,
+      "message": "This might be fine, but just noting that we\u0027re also verifying the behavior of our dependencies. This might make our testing more complicated than essential.",
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
