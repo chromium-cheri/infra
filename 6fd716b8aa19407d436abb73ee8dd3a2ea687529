@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5291efb6_a33fe538",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 10
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-28T00:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "110d6591_9b0bf64c",
+      "range": {
+        "startLine": 551,
+        "startChar": 11,
+        "endLine": 551,
+        "endChar": 15
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5c21e9f_dabc240b",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abac8107_0c6efa3c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-28T00:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c21e9f_dabc240b",
+      "range": {
+        "startLine": 198,
+        "startChar": 23,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "10caeec0_b0943a34",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-28T00:23:26Z",
+      "side": 1,
+      "message": "I\u0027ve done it for the class\u003d\"dragged\" by adding a `this._dragging` property.\n\nIt\u0027s possible to do it for the CSS transforms as well by recording the mouse position as a property, but I think it may be better not to, to avoid the performance penalty of calling render() every frame.\n\nI do think this raises an interesting point: how far should we go in making sure the UI is a function of state? The drawback is that you have to record all of your state in properties, so if the control flow can\u0027t be represented succinctly (i.e. the state diagram has more than a couple states), you can end up complicating the code. E.g., in this case, I had to add a property that wasn\u0027t needed otherwise.",
+      "parentUuid": "db184942_7699b0b8",
+      "range": {
+        "startLine": 1274,
+        "startChar": 4,
+        "endLine": 1274,
+        "endChar": 48
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a731381_eee1ad1b",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "357faca2_7977a78a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-28T00:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a731381_eee1ad1b",
+      "range": {
+        "startLine": 1275,
+        "startChar": 6,
+        "endLine": 1275,
+        "endChar": 33
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c5b79ad0_d98087e1",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-28T00:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7080ca27_40ff01ba",
+      "range": {
+        "startLine": 1340,
+        "startChar": 2,
+        "endLine": 1340,
+        "endChar": 5
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6b7ce07_2e8a9cb2",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 10
@@ -131,6 +251,24 @@
       "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4116243b_65673489",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-28T00:23:26Z",
+      "side": 1,
+      "message": "This computation can never be lower than O(N) because every row might have a different height. So looping through all the heights is inevitable. But it is possible to cache the heights at the beginning of the drag, so we don\u0027t have to get them every frame. I don\u0027t think it\u0027s worth the change at this time because I only saw the performance issue with DevTools open.",
+      "parentUuid": "e6b7ce07_2e8a9cb2",
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
