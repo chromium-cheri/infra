@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "dd065817_61931972",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-28T21:32:15Z",
+      "side": 1,
+      "message": "In the vast majority of cases, I say that we should stick to making UI a function of state. \n\nI don\u0027t think it\u0027s a no exceptions rule though. We\u0027ll probably have to consider exceptions on a case by case basis for the most part. In this particular case, I\u0027m okay with drag and drop being an exception because the management of the drag and drop element is an inherently transient interaction with a decent amount of complexity to manage the various transient states. In particular, I think the need for fine grained state changes in response to the user\u0027s mouse movements could make using the render() life cycle too high overhead. \n\nLong-term, I imagine we\u0027ll want to package drag and drop functionality in some shared format. In that form, one way to think of it is that I think it\u0027s okay to have these transient outside of render()  manipulations to DOM as long as we are careful to ensure that the drag and drop functionality can\u0027t leave an unintended side effects once the transient state is over.",
+      "parentUuid": "10caeec0_b0943a34",
+      "range": {
+        "startLine": 1274,
+        "startChar": 4,
+        "endLine": 1274,
+        "endChar": 48
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a731381_eee1ad1b",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 10
