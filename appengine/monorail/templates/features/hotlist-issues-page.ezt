@@ -76,10 +76,6 @@
   </table>
   </div>
 
-  [if-any grid_mode]
-    [include "../tracker/issue-grid-controls-bottom.ezt"]
-  [end]
-
   [if-any list_mode]
     [include "../tracker/issue-list-controls-bottom.ezt"]
     [for panels]
