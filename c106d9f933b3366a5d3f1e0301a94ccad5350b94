@@ -16,6 +16,24 @@
       "revId": "c106d9f933b3366a5d3f1e0301a94ccad5350b94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7d63cd3_cc846daa",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-28T01:21:55Z",
+      "side": 1,
+      "message": "Done. \n\nLong-term I think we may want an explicit indicator because otherwise I\u0027m not sure if we\u0027d be able to reliably differentiate between empty data and data that\u0027s not yet been fetched yet. At least at the moment, I don\u0027t trust that we handle null data consistently enough to depend on null-ness as an indicator. \n\nBut I agree that this specific reducer here definitely feels overkill for what it does. We may be able to double up our caching metadata (ie: a last fetched timestamp per data type) with an indicator of when data has loaded in a theoretical future caching refactor.",
+      "parentUuid": "3788c331_47f3bde6",
+      "revId": "c106d9f933b3366a5d3f1e0301a94ccad5350b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
