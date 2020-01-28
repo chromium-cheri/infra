@@ -12,26 +12,23 @@ import (
 	"strings"
 
 	"cloud.google.com/go/storage"
+	"go.chromium.org/luci/server/auth"
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/user"
 
 	"infra/appengine/chromium_build_stats/logstore"
 )
 
-func init() {
-	http.Handle("/file/", http.StripPrefix("/file/", http.HandlerFunc(fileHandler)))
-}
-
 // fileHandler handles /<path> to access gs://chrome-goma-log/<path>.
 func fileHandler(w http.ResponseWriter, req *http.Request) {
 	ctx := appengine.NewContext(req)
-	user := user.Current(ctx)
-	if user == nil {
-		http.Error(w, "Login required", http.StatusUnauthorized)
+	googlers, err := auth.IsMember(ctx, "googlers")
+	if err != nil {
+		log.Errorf(ctx, "isMember %v", err)
+		http.Error(w, "membercheck failed", http.StatusInternalServerError)
 		return
 	}
-	if !strings.HasSuffix(user.Email, "@google.com") {
+	if !googlers {
 		http.Error(w, "Unauthorized to access", http.StatusUnauthorized)
 		return
 	}

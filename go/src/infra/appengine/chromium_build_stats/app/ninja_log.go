@@ -21,9 +21,10 @@ import (
 	"time"
 
 	"cloud.google.com/go/storage"
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/server/auth"
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/user"
 
 	"infra/appengine/chromium_build_stats/logstore"
 	"infra/appengine/chromium_build_stats/ninjalog"
@@ -158,11 +159,6 @@ ninja end: {{ .EndTime }} <br />
 	traceViewerTmpl = traceviewer.Must(traceviewer.Parse("tmpl/trace-viewer.html"))
 )
 
-func init() {
-	http.Handle("/ninja_log/", http.StripPrefix("/ninja_log/", http.HandlerFunc(ninjaLogHandler)))
-	http.Handle("/upload_ninja_log/", http.HandlerFunc(uploadNinjaLogHandler))
-}
-
 func uploadNinjaLogHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
@@ -252,14 +248,14 @@ func ninjalogForm(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	ctx := appengine.NewContext(req)
-	u := user.Current(ctx)
+	u := auth.CurrentUser(ctx)
 	authPage(w, req, http.StatusOK, formTmpl, u, "/ninja_log/")
 }
 
 func ninjalogUpload(w http.ResponseWriter, req *http.Request) {
 	ctx := appengine.NewContext(req)
-	u := user.Current(ctx)
-	if u == nil {
+	u := auth.CurrentUser(ctx)
+	if u.Identity == identity.AnonymousIdentity {
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
 		return
 	}

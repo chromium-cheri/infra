@@ -4,27 +4,33 @@ import (
 	"html/template"
 	"net/http"
 
+	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/server/auth"
 	"google.golang.org/appengine"
 	"google.golang.org/appengine/log"
-	"google.golang.org/appengine/user"
 )
 
-func authPage(w http.ResponseWriter, req *http.Request, status int, tmpl *template.Template, u *user.User, reqpath string) {
+func authPage(w http.ResponseWriter, req *http.Request, status int, tmpl *template.Template, u *auth.User, reqpath string) {
 	ctx := appengine.NewContext(req)
-	login, err := user.LoginURL(ctx, reqpath)
+	login, err := userLoginURL(ctx, reqpath)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	logout, err := user.LogoutURL(ctx, reqpath)
+	logout, err := userLogoutURL(ctx, reqpath)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 	w.Header().Set("Content-Type", "text/html")
 	w.WriteHeader(status)
+	// note: auth.CurrentUser doesn't return nil, but
+	// we treat nil as anonuymous in template.
+	if u != nil && u.Identity == identity.AnonymousIdentity {
+		u = nil
+	}
 	data := struct {
-		User   *user.User
+		User   *auth.User
 		Login  string
 		Logout string
 	}{
