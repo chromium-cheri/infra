@@ -257,6 +257,30 @@
       "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240d75ed_b360355e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-01-28T02:39:13Z",
+      "side": 1,
+      "message": "no, prod and staging have its own pubsub setting.",
+      "parentUuid": "51f1733c_c3d9e8b7",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
