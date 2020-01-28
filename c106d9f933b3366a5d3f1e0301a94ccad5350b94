@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3788c331_47f3bde6",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-01-28T01:09:51Z",
+      "side": 1,
+      "message": "This seems a bit overkill. How about only using a selector instead?\n\nconst presentationConfigsLoaded \u003d\u003e createSelector(presentationConfigs, (presentationConfigs) \u003d\u003e {\n  const output \u003d {};\n  Object.entries(presentationConfigs).forEach([key, value] \u003d\u003e output[key] \u003d true);\n  return output\n});",
+      "revId": "c106d9f933b3366a5d3f1e0301a94ccad5350b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
