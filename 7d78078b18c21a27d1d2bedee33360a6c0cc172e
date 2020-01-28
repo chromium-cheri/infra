@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5aa8bf3c_4db252d4",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-28T19:51:10Z",
+      "side": 1,
+      "message": "Spoke offline, methods here may validate as a side-effect and it should be clear that other methods should not depend on/expect any validation here. The current path keeps things as consistent as possible.",
+      "parentUuid": "21efc2a9_6f4faaf3",
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49d14b3a_d3318e23",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2020-01-28T18:59:59Z",
       "side": 1,
       "message": "Note: If somehow a HotlistItem gets into a bad state, all API calls to list the items of that hotlist will fail.\n \nThis might make it difficult to correct the issue.\n\nOne alternative would be adding a field to HotlistItem indicating if its issue reference has become invalid.\n\nNote: I don\u0027t love that this adds more complexity to the clients of Hotlists for a somewhat unusual case, so I\u0027m open to alternatives (possibly including just leaving this as is).",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 30
+      },
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5649e00c_dd681fc2",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-28T19:51:10Z",
+      "side": 1,
+      "message": "Spoke offline, and removing the exception raising altogether makes sense here.\n\nBased on SQL tables, we agree it\u0027s only possible for an issue to be missing if\n  between fetching the hotlist and looking up the refs, an issue was deleted. In this case, we should not raise an exception and we should just return the issues that still exist.",
+      "parentUuid": "49d14b3a_d3318e23",
       "range": {
         "startLine": 141,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "01f74a21_a08cc7c7",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-28T19:51:10Z",
+      "side": 1,
+      "message": "Prefer returning a list here. Updating docs.",
+      "parentUuid": "ab6df6a1_7e02407c",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 12
+      },
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aee42214_bf00fd06",
         "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
         "patchSetId": 3
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "703b83ba_2674accf",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-28T19:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee42214_bf00fd06",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e33c946_47e3b941",
         "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
         "patchSetId": 3
@@ -102,6 +192,24 @@
       "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84bf364f_5a5b0540",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-28T19:51:10Z",
+      "side": 1,
+      "message": "just kept the default test.",
+      "parentUuid": "5e33c946_47e3b941",
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
