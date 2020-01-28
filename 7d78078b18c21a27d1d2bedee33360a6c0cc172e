@@ -210,6 +210,24 @@
       "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6abf14cf_8a414087",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-28T19:58:54Z",
+      "side": 1,
+      "message": "To make this a more true unit test we would probably have a fake work_env. I\u0027m fine if we don\u0027t want to go that route\n\nTradeoffs I can see\n\n- Positive: it might make testing here more focused\n- Negative: it might risk our fake work_env and the actual work_env implementation getting out of sync (if we don\u0027t have other integration testing)",
+      "parentUuid": "84bf364f_5a5b0540",
+      "revId": "7d78078b18c21a27d1d2bedee33360a6c0cc172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
