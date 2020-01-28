@@ -59,6 +59,7 @@ const FETCH_TEMPLATES_FAILURE = 'project/FETCH_TEMPLATES_FAILURE';
   visibleMembers:
       Object.<string, {userRefs: Array<UserRef>, groupRefs: Array<UserRef>}>,
   templates: Object.<string, Array<TemplateDef>>,
+  presentationConfigsLoaded: Object.<string, boolean>,
 
   requests: {
     fetchConfig: ReduxRequestState,
@@ -90,6 +91,20 @@ export const presentationConfigsReducer = createReducer({}, {
     }),
 });
 
+// TODO(crbug.com/monorail/7080): Come up with a more clear and
+// consistent pattern for this.
+/**
+ * Returns whether a given presentation config was loaded.
+ * @param {Object.<string, boolean>} state
+ * @return {Object.<string, boolean>}
+ */
+export const presentationConfigsLoadedReducer = createReducer({}, {
+  [FETCH_PRESENTATION_CONFIG_SUCCESS]:
+    (state, {projectName}) => ({
+      ...state,
+      [projectName]: true,
+    }),
+});
 
 /**
  * Adds custom permissions to Redux in a normalized state.
@@ -143,6 +158,7 @@ export const reducer = combineReducers({
   configs: configsReducer,
   customPermissions: customPermissionsReducer,
   presentationConfigs: presentationConfigsReducer,
+  presentationConfigsLoaded: presentationConfigsLoadedReducer,
   visibleMembers: visibleMembersReducer,
   templates: templatesReducer,
   requests: requestsReducer,
@@ -158,6 +174,8 @@ export const configs =
   createSelector(project, (project) => project.configs || {});
 export const presentationConfigs =
   createSelector(project, (project) => project.presentationConfigs || {});
+export const presentationConfigsLoaded =
+  createSelector(project, (project) => project.presentationConfigsLoaded || {});
 export const visibleMembers =
   createSelector(project, (project) => project.visibleMembers || {});
 export const templates =
@@ -169,6 +187,9 @@ export const viewedConfig = createSelector(
 export const viewedPresentationConfig = createSelector(
     [viewedProjectName, presentationConfigs],
     (projectName, configs) => configs[projectName] || {});
+export const viewedPresentationConfigLoaded = createSelector(
+    [viewedProjectName, presentationConfigsLoaded],
+    (projectName, configsLoaded) => configsLoaded[projectName] || false);
 export const viewedVisibleMembers = createSelector(
     [viewedProjectName, visibleMembers],
     (projectName, visibleMembers) => visibleMembers[projectName] || {});

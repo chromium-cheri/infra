@@ -16,6 +16,7 @@ describe('project reducers', () => {
       name: null,
       configs: {},
       presentationConfigs: {},
+      presentationConfigsLoaded: {},
       customPermissions: {},
       visibleMembers: {},
       templates: {},
@@ -78,6 +79,17 @@ describe('project reducers', () => {
     };
     const expected = {[example.PROJECT_NAME]: example.PRESENTATION_CONFIG};
     assert.deepEqual(project.presentationConfigsReducer({}, action), expected);
+  });
+
+  it('presentationConfigsLoaded', () => {
+    const action = {
+      type: project.FETCH_PRESENTATION_CONFIG_SUCCESS,
+      projectName: example.PROJECT_NAME,
+      presentationConfig: example.PRESENTATION_CONFIG,
+    };
+    const expected = {[example.PROJECT_NAME]: true};
+    assert.deepEqual(project.presentationConfigsLoadedReducer({}, action),
+        expected);
   });
 
   it('visibleMembers', () => {
@@ -196,6 +208,28 @@ describe('project selectors', () => {
       ]],
     ]);
     assert.deepEqual(project.optionsPerEnumField(example.STATE), expected);
+  });
+
+  it('viewedPresentationConfigLoaded', () => {
+    const loadConfigAction = {
+      type: project.FETCH_PRESENTATION_CONFIG_SUCCESS,
+      projectName: example.PROJECT_NAME,
+      presentationConfig: example.PRESENTATION_CONFIG,
+    };
+    const selectProjectAction = {
+      type: project.SELECT,
+      projectName: example.PROJECT_NAME,
+    };
+    let projectState = {};
+
+    assert.equal(false, project.viewedPresentationConfigLoaded(
+        {project: projectState}));
+
+    projectState = project.reducer(projectState, selectProjectAction);
+    projectState = project.reducer(projectState, loadConfigAction);
+
+    assert.equal(true, project.viewedPresentationConfigLoaded(
+        {project: projectState}));
   });
 
   it('fetchingPresentationConfig', () => {
