@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "817e22a6_ce2a109b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-28T23:56:29Z",
+      "side": 1,
+      "message": "Agree. This seems like a special case and we won\u0027t want to do this very often.",
+      "parentUuid": "dd065817_61931972",
+      "range": {
+        "startLine": 1274,
+        "startChar": 4,
+        "endLine": 1274,
+        "endChar": 48
+      },
+      "revId": "6fd716b8aa19407d436abb73ee8dd3a2ea687529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a731381_eee1ad1b",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 10
