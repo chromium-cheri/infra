@@ -20,7 +20,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='monorail.v1',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=_b('\n$api/v1/api_proto/issue_objects.proto\x12\x0bmonorail.v1\x1a&google_proto/google/api/resource.proto\"j\n\x05Issue\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0f\n\x07summary\x18\x02 \x01(\t:B\xea\x41?\n\x13\x61pi.crbug.com/Issue\x12(project/{project_name}/issues/{issue_id}\"\"\n\x10IssuesListColumn\x12\x0e\n\x06\x63olumn\x18\x01 \x01(\tb\x06proto3')
+  serialized_pb=_b('\n$api/v1/api_proto/issue_objects.proto\x12\x0bmonorail.v1\x1a&google_proto/google/api/resource.proto\"j\n\x05Issue\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0f\n\x07summary\x18\x02 \x01(\t:B\xea\x41?\n\x13\x61pi.crbug.com/Issue\x12(project/{project_name}/issues/{issue_id}\"\"\n\x10IssuesListColumn\x12\x0e\n\x06\x63olumn\x18\x01 \x01(\t\"+\n\tSortField\x12\r\n\x05\x66ield\x18\x01 \x01(\t\x12\x0f\n\x07reverse\x18\x02 \x01(\x08\x62\x06proto3')
   ,
   dependencies=[google__proto_dot_google_dot_api_dot_resource__pb2.DESCRIPTOR,])
 
@@ -95,8 +95,47 @@ _ISSUESLISTCOLUMN = _descriptor.Descriptor(
   serialized_end=235,
 )
 
+
+_SORTFIELD = _descriptor.Descriptor(
+  name='SortField',
+  full_name='monorail.v1.SortField',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='field', full_name='monorail.v1.SortField.field', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=_b("").decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='reverse', full_name='monorail.v1.SortField.reverse', index=1,
+      number=2, type=8, cpp_type=7, label=1,
+      has_default_value=False, default_value=False,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=237,
+  serialized_end=280,
+)
+
 DESCRIPTOR.message_types_by_name['Issue'] = _ISSUE
 DESCRIPTOR.message_types_by_name['IssuesListColumn'] = _ISSUESLISTCOLUMN
+DESCRIPTOR.message_types_by_name['SortField'] = _SORTFIELD
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
 Issue = _reflection.GeneratedProtocolMessageType('Issue', (_message.Message,), dict(
@@ -112,6 +151,13 @@ IssuesListColumn = _reflection.GeneratedProtocolMessageType('IssuesListColumn', 
   # @@protoc_insertion_point(class_scope:monorail.v1.IssuesListColumn)
   ))
 _sym_db.RegisterMessage(IssuesListColumn)
+
+SortField = _reflection.GeneratedProtocolMessageType('SortField', (_message.Message,), dict(
+  DESCRIPTOR = _SORTFIELD,
+  __module__ = 'api.v1.api_proto.issue_objects_pb2'
+  # @@protoc_insertion_point(class_scope:monorail.v1.SortField)
+  ))
+_sym_db.RegisterMessage(SortField)
 
 
 _ISSUE._options = None
