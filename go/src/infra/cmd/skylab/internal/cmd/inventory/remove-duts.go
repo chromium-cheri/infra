@@ -31,29 +31,22 @@ import (
 	"infra/libs/skylab/inventory"
 )
 
-// RemoveDuts subcommand: RemoveDuts a DUT from a drone.
+// RemoveDuts subcommand: RemoveDuts a DUT from inventory system.
 var RemoveDuts = &subcommands.Command{
 	UsageLine: "remove-duts -bug BUG [-delete] [FLAGS] DUT...",
-	ShortDesc: "remove DUTs from a drone",
-	LongDesc: `Remove DUTs from a drone
+	ShortDesc: "remove DUTs from the inventory system",
+	LongDesc: `Remove DUTs from the inventory system
 
--bug is required unless -delete is passed.
+Removing DUTs from the inventory system stops the DUTs from being able to run
+tasks. Usually users run this command with "-delete" as we don't actively track
+"removed" DUTs.
 
-If -drone is given, check that the DUTs are currently assigned to that
-drone.  Otherwise, the DUTs are removed from whichever drone they are
-currently assigned to.
-
-Removing DUTs from a drone stops the DUTs from being able to run
-tasks.  The DUT can be assigned with assign-duts to run tasks again.
-
-Setting -delete deletes the DUTs from the inventory entirely.  After
-deleting a DUT, it would have to be deployed from scratch to run tasks
+After deleting a DUT, it would have to be deployed from scratch to run tasks
 again.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &removeDutsRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
-		c.Flags.StringVar(&c.server, "drone", "", "Drone to remove DUTs from.")
 		c.Flags.BoolVar(&c.delete, "delete", false, "Delete DUT from inventory.")
 		c.Flags.BoolVar(&c.v2, "v2", false, "[INTERNAL ONLY] Use ChromeOS Lab inventory v2 service.")
 		c.removalReason.Register(&c.Flags)
@@ -65,7 +58,6 @@ type removeDutsRun struct {
 	subcommands.CommandRunBase
 	authFlags     authcli.Flags
 	envFlags      skycmdlib.EnvFlags
-	server        string
 	delete        bool
 	v2            bool
 	removalReason skycmdlib.RemovalReason
@@ -102,8 +94,8 @@ func (c *removeDutsRun) innerRun(a subcommands.Application, args []string, env s
 	if c.v2 {
 		icMain, icBackup = icBackup, icMain
 	}
-	icBackup.removeDUTs(ctx, c.server, c.Flags.Args(), c.removalReason, a.GetOut())
-	modified, err := icMain.removeDUTs(ctx, c.server, c.Flags.Args(), c.removalReason, a.GetOut())
+	icBackup.removeDUTs(ctx, c.Flags.Args(), c.removalReason, a.GetOut())
+	modified, err := icMain.removeDUTs(ctx, c.Flags.Args(), c.removalReason, a.GetOut())
 	if err != nil {
 		return err
 	}
@@ -127,8 +119,8 @@ func (c *removeDutsRun) validateArgs() error {
 	if c.Flags.NArg() == 0 {
 		errs = append(errs, "must specify at least 1 DUT")
 	}
-	if c.removalReason.Bug == "" && !c.delete {
-		errs = append(errs, "-bug is required when not deleting")
+	if c.removalReason.Bug == "" {
+		errs = append(errs, "-bug is required")
 	}
 	if c.removalReason.Bug != "" && !validBug(c.removalReason.Bug) {
 		errs = append(errs, "-bug must match crbug.com/NNNN or b/NNNN")
@@ -154,8 +146,8 @@ func validBug(bug string) bool {
 	return false
 }
 
-func (client *inventoryClientV1) removeDUTs(ctx context.Context, drone string, hostnames []string, rr skycmdlib.RemovalReason, stdout io.Writer) (modified bool, err error) {
-	req, err := removeRequest(drone, hostnames, rr)
+func (client *inventoryClientV1) removeDUTs(ctx context.Context, hostnames []string, rr skycmdlib.RemovalReason, stdout io.Writer) (modified bool, err error) {
+	req, err := removeRequest(hostnames, rr)
 	if err != nil {
 		return false, err
 	}
@@ -170,7 +162,7 @@ func (client *inventoryClientV1) removeDUTs(ctx context.Context, drone string, h
 	return true, nil
 }
 
-func (client *inventoryClientV2) removeDUTs(ctx context.Context, drone string, hostnames []string, rr skycmdlib.RemovalReason, stdout io.Writer) (bool, error) {
+func (client *inventoryClientV2) removeDUTs(ctx context.Context, hostnames []string, rr skycmdlib.RemovalReason, stdout io.Writer) (bool, error) {
 	var devIds []*invV2Api.DeviceID
 	for _, h := range hostnames {
 		devIds = append(devIds, &invV2Api.DeviceID{Id: &invV2Api.DeviceID_Hostname{Hostname: h}})
@@ -200,7 +192,7 @@ func (client *inventoryClientV2) removeDUTs(ctx context.Context, drone string, h
 }
 
 // removeRequest builds a RPC remove request.
-func removeRequest(server string, hostnames []string, rr skycmdlib.RemovalReason) (fleet.RemoveDutsFromDronesRequest, error) {
+func removeRequest(hostnames []string, rr skycmdlib.RemovalReason) (fleet.RemoveDutsFromDronesRequest, error) {
 	req := fleet.RemoveDutsFromDronesRequest{
 		Removals: make([]*fleet.RemoveDutsFromDronesRequest_Item, len(hostnames)),
 	}
@@ -216,7 +208,6 @@ func removeRequest(server string, hostnames []string, rr skycmdlib.RemovalReason
 	for i, hn := range hostnames {
 		req.Removals[i] = &fleet.RemoveDutsFromDronesRequest_Item{
 			DutHostname:   hn,
-			DroneHostname: server,
 			RemovalReason: enc,
 		}
 	}
@@ -278,7 +269,7 @@ func (client *inventoryClientV2) deleteDUTs(ctx context.Context, hostnames []str
 
 // printRemovals prints a table of DUT removals from drones.
 func printRemovals(w io.Writer, resp *fleet.RemoveDutsFromDronesResponse) error {
-	fmt.Fprintf(w, "DUT removal from drone: %s\n", resp.Url)
+	fmt.Fprintf(w, "DUT removal: %s\n", resp.Url)
 
 	t := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
 	fmt.Fprintln(t, "DUT ID\tRemoved from drone")
