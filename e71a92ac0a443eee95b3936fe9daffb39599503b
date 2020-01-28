@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2ffa53b1_f3460aff",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-28T18:48:42Z",
+      "side": 1,
+      "message": "When I click the search bar from the issue detail page, this currently takes me to the old list view. \n\nSince the new list view is default now, I think it would make sense to only navigate to list_old in the case when you\u0027re already on the old list page.",
+      "revId": "e71a92ac0a443eee95b3936fe9daffb39599503b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9fe05c1_fddf2f46",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 4
