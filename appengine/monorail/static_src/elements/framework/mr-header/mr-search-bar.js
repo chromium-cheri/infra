@@ -433,10 +433,10 @@ export class MrSearchBar extends LitElement {
   _navigateToList(params, newTab = false) {
     // TODO(zhangtiff): Remove this check once list_new is removed
     // when the new list page switches to default.
-    const isNewPage = window.location.pathname.endsWith('list_new');
+    const isNewPage = window.location.pathname.endsWith('list');
 
     const pathname = `/p/${this.projectName}/issues/${isNewPage ?
-      'list_new' : 'list'}`;
+      'list' : 'list_old'}`;
 
     const hasChanges = !window.location.pathname.startsWith(pathname) ||
       this.queryParams.q !== params.q ||
