@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "df72c6c8_9529fe7c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/app.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-28T02:34:29Z",
+      "side": 1,
+      "message": "urlfetch will be deprecated?\nhttps://cloud.google.com/appengine/docs/standard/go111/go-differences?hl\u003den",
+      "parentUuid": "f4e0d0d7_e3b00e48",
+      "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04b043ea_9f952556",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/main.go",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2020-01-27T17:20:35Z",
       "side": 1,
       "message": "i don\u0027t think this handler would be called if context was canceled",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e27f5b_b7f00279",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-28T02:34:29Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "04b043ea_9f952556",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d49cdf13_6abc3a10",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-28T02:34:29Z",
+      "side": 1,
+      "message": "ah, wanted to accept func(http.ResponseWriter, *http.Request) here.",
+      "parentUuid": "7b02d135_3cc1cafd",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "483905aa_dba183cc",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
         "patchSetId": 5
@@ -85,6 +151,30 @@
       "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d3d0576_201d9b8e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-28T02:34:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "483905aa_dba183cc",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 15
+      },
+      "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,48 @@
       "writtenOn": "2020-01-27T17:20:35Z",
       "side": 1,
       "message": "this group does not exist. This should be only pubsub? Does luciAuth work with the authentication method used by pubsub (does pubsub use oauth2.0)?",
+      "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f1733c_c3d9e8b7",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-28T02:34:29Z",
+      "side": 1,
+      "message": "does it use only one pubsub (for both prod and staging)?",
+      "parentUuid": "a3713ece_635a28e1",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8f72521_9038e7fb",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2020-01-28T02:34:29Z",
+      "side": 1,
+      "message": "https://cloud.google.com/pubsub/docs/push#authentication_and_authorization_by_the_push_endpoint ?\ndoes it work with LuciAuth?",
+      "parentUuid": "5351459b_605445ee",
       "revId": "81a47c65b4f6a82282cf889bc51a9383736e9505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
