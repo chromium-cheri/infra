@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9fe05c1_fddf2f46",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-28T01:41:46Z",
+      "side": 1,
+      "message": "Nit: Delete this CSS as well?",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 9
+      },
+      "revId": "e71a92ac0a443eee95b3936fe9daffb39599503b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
