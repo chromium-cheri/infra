@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4277c986_954f46bf",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "Was this causing breakage? Any context bug?",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2835f3c_4073344b",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "Thank you for adding this context!",
+      "range": {
+        "startLine": 106,
+        "startChar": 41,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71a462e6_9d5735cf",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "If you use TODO(crbug/monorail/7086) it will be clickable in code-search.",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257da05d_5239219c",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 112,
+        "startChar": 22,
+        "endLine": 112,
+        "endChar": 26
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a870eb7_51012d89",
+        "filename": "appengine/monorail/framework/profiler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5e0f21_555de8f3",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "TODO(crbug/)",
+      "range": {
+        "startLine": 82,
+        "startChar": 16,
+        "endLine": 82,
+        "endChar": 20
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a244a9_96f65739",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716b0c22_d8db314f",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "Would it make sense to flag control this? I could see the toggle being useful in the future -- for example we could enable tracing on dev and disable on prod using settings.py",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911aa837_8b0802c0",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 196,
+        "startChar": 26,
+        "endLine": 196,
+        "endChar": 27
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94eefa12_c76ae2ac",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "IIUC, this can be left uncommented so long as the block above is not executed.",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 22
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a2664e_48364997",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-28T17:50:02Z",
+      "side": 1,
+      "message": "IIUC, this could also be left uncommented.",
+      "range": {
+        "startLine": 274,
+        "startChar": 11,
+        "endLine": 274,
+        "endChar": 19
+      },
+      "revId": "a34e354d1ac1a26d34c787711bf49be30729e815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
