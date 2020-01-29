@@ -8,6 +8,7 @@ package labels
 
 import "infra/libs/skylab/inventory"
 
+// Test CL.
 // Convert converts DUT inventory labels to Autotest labels.
 func Convert(ls *inventory.SchedulableLabels) []string {
 	var labels []string
