@@ -18,7 +18,6 @@ import (
 	"testing"
 
 	"github.com/golang/protobuf/proto"
-	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 
@@ -220,6 +219,7 @@ func newSchedulableLabels(board, model, variant string) *inventory.SchedulableLa
 			Huddly:              new(bool),
 			Mimo:                new(bool),
 			Servo:               new(bool),
+			ServoState:          new(inventory.Peripherals_ServoState),
 			Stylus:              new(bool),
 			Wificell:            new(bool),
 		},
