@@ -22,6 +22,54 @@
       "revId": "90aa7a93d4fc29d8f3ac00f66ae082ab8f86a049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08dce4dc_9569fa92",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-29T00:11:50Z",
+      "side": 1,
+      "message": "I generally would have leaned towards the repeated message, which you implemented.\n\nHowever, I\u0027m fine with string, given that it is simpler for us and seems to be what they imply as standard. \n\n(It looks like they may even imply recommending a single comma separated rather than repeated string, which would also go against my expectation of not having to do string parsing).",
+      "parentUuid": "ed697e6f_7b1d3b60",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "90aa7a93d4fc29d8f3ac00f66ae082ab8f86a049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c886c1_aa2bf5c8",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-01-29T00:11:50Z",
+      "side": 1,
+      "message": "\u003e \"tage\" is a possible misspelling of \"stage\", \"take\", \"tag\", or \"tagged\".\n\nPlease fix.",
+      "parentUuid": "2b048013_4fcfe083",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "90aa7a93d4fc29d8f3ac00f66ae082ab8f86a049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
