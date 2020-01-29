@@ -9,6 +9,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"github.com/kylelemons/godebug/pretty"
+	"go.chromium.org/chromiumos/infra/proto/go/lab"
 
 	"infra/libs/skylab/inventory"
 )
@@ -37,6 +38,7 @@ peripherals: {
   wificell: true
   stylus: true
   servo: true
+  servo_state: 1
   mimo: true
   huddly: true
   conductive: true
@@ -92,6 +94,22 @@ board: "boardval"
 arc: true
 `
 
+const protoServoCaseTextWhenServoBrocken = `peripherals: {
+servo: false
+servo_state: 3
+}`
+const protoServoCaseTextWhenServoNotConnected = `peripherals: {
+servo: false
+servo_state: 2
+}`
+const protoServoCaseTextWhenServoUnknown = `peripherals: {
+servo: false
+servo_state: 0
+}`
+
+var emptyDimensions = Dimensions{
+	"servo-state": {"NOT_CONNECTED"},
+}
 var fullDimensions = Dimensions{
 	"label-arc":                   {"True"},
 	"label-atrus":                 {"True"},
@@ -139,6 +157,7 @@ var fullDimensions = Dimensions{
 	"label-touchpad":         {"True"},
 	"label-touchscreen":      {"True"},
 	"label-servo":            {"True"},
+	"servo-state":            {"WORKING"},
 	"label-sku":              {"skuval"},
 	"label-brand":            {"HOMH"},
 	"label-router_802_11ax":  {"True"},
@@ -164,13 +183,14 @@ var fullDimensions = Dimensions{
 	"label-cr50_rw_keyid":   {"b"},
 	"label-cr50_rw_version": {"21.22.23"},
 }
+var defaultServoState = inventory.Peripherals_SERVO_NOT_CONNECTED
 
 func TestConvertEmpty(t *testing.T) {
 	t.Parallel()
 	ls := inventory.SchedulableLabels{}
 	got := Convert(&ls)
-	if len(got) > 0 {
-		t.Errorf("Got nonempty dimensions %#v", got)
+	if diff := pretty.Compare(emptyDimensions, got); diff != "" {
+		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
 
@@ -186,9 +206,90 @@ func TestConvertFull(t *testing.T) {
 	}
 }
 
+func TestConvertServoFlagsWhenStateNotSetUp_TrueValue(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+	protoText := `peripherals: {servo: true}`
+	if err := proto.UnmarshalText(protoText, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if v, ok := got["label-servo"]; !ok || len(v) == 0 || v[0] != "True" {
+		t.Error("label-servo was not set up")
+	}
+	if v, ok := got["servo-state"]; !ok || len(v) == 0 || v[0] != lab.PeripheralState_WORKING.String() {
+		t.Error("servo-state was not set up")
+	}
+}
+
+func TestConvertServoFlagsWhenStateNotSetUp_FalseValue(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+	protoText := `peripherals: {servo: false}`
+	if err := proto.UnmarshalText(protoText, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if _, ok := got["label-servo"]; ok {
+		t.Error("label-servo was not set up")
+	}
+	if v, ok := got["servo-state"]; !ok || len(v) == 0 || v[0] != lab.PeripheralState_NOT_CONNECTED.String() {
+		t.Error("servo-state was not set up")
+	}
+}
+
+func TestConvertServoFlagsWhenServoAndServoStateExistReadWithStatePriority_ServoExist(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+
+	if err := proto.UnmarshalText(protoServoCaseTextWhenServoBrocken, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if v, ok := got["label-servo"]; !ok || len(v) == 0 || v[0] != "True" {
+		t.Error("label-servo was not set up. Expected to be True")
+	}
+	if v, ok := got["servo-state"]; !ok || len(v) == 0 || v[0] != lab.PeripheralState_BROKEN.String() {
+		t.Error("servo-state was not set up. Expected to be BROKEN")
+	}
+}
+
+func TestConvertServoFlagsWhenServoAndServoStateExistReadWithStatePriority_ServoNotConnected(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+
+	if err := proto.UnmarshalText(protoServoCaseTextWhenServoNotConnected, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if v, ok := got["label-servo"]; ok {
+		t.Errorf("label-servo was not set up. Expected to be only when device connected. Actually %s", v)
+	}
+	if v, ok := got["servo-state"]; !ok || len(v) == 0 || v[0] != lab.PeripheralState_NOT_CONNECTED.String() {
+		t.Errorf("servo-state was not set up. Expected to be NOT_CONNECTED, fact is %s", v[0])
+	}
+}
+
+func TestConvertServoFlagsWhenServoAndServoStateExistReadWithStatePriority_ServoUnknown(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+
+	if err := proto.UnmarshalText(protoServoCaseTextWhenServoUnknown, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if v, ok := got["label-servo"]; ok {
+		t.Errorf("label-servo was not set up. Expected to be only when device connected. Actually %s", v)
+	}
+	if v, ok := got["servo-state"]; !ok || len(v) == 0 || v[0] != lab.PeripheralState_UNKNOWN.String() {
+		t.Error("servo-state was not set up. Expected to be UNKNOWN")
+	}
+}
+
 func TestRevertEmpty(t *testing.T) {
 	t.Parallel()
 	want := inventory.NewSchedulableLabels()
+	want.GetPeripherals().ServoState = &defaultServoState
 	got := Revert(make(Dimensions))
 	if diff := pretty.Compare(want, *got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
@@ -204,6 +305,50 @@ func TestRevertFull(t *testing.T) {
 	got := Revert(cloneDimensions(fullDimensions))
 	if diff := pretty.Compare(want, *got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
+	}
+}
+
+func TestRevertServoFlagsWhenServoAndServoStateExistReadWithStatePriority_ServoExist(t *testing.T) {
+	t.Parallel()
+	dims := Dimensions{
+		"label-servo": {"False"},
+		"servo-state": {"BROKEN"},
+	}
+	got := Revert(cloneDimensions(dims))
+	if *got.GetPeripherals().Servo != true {
+		t.Error("Expecting Servo has to be True")
+	}
+	if *got.GetPeripherals().ServoState != inventory.Peripherals_SERVO_BROKEN {
+		t.Error("Expecting ServoState equals to BROKEN")
+	}
+}
+
+func TestRevertServoFlagsWhenServoAndServoStateExistReadWithStatePriority_ServoNotConnected(t *testing.T) {
+	t.Parallel()
+	dims := Dimensions{
+		"label-servo": {"True"},
+		"servo-state": {"NOT_CONNECTED"},
+	}
+	got := Revert(cloneDimensions(dims))
+	if *got.GetPeripherals().Servo == true {
+		t.Error("Expecting Servo has to be False")
+	}
+	if *got.GetPeripherals().ServoState != inventory.Peripherals_SERVO_NOT_CONNECTED {
+		t.Error("Expecting ServoState equals to NOT_CONNECTED")
+	}
+}
+
+func TestRevertServoFlagsWhenServoAndServoStateExistReadWithStatePriority_ServoUnknown(t *testing.T) {
+	t.Parallel()
+	dims := Dimensions{
+		"servo-state": {"UNKNOWN"},
+	}
+	got := Revert(cloneDimensions(dims))
+	if *got.GetPeripherals().Servo == true {
+		t.Error("Expecting Servo has to be False")
+	}
+	if *got.GetPeripherals().ServoState != inventory.Peripherals_SERVO_UNKNOWN {
+		t.Error("Expecting ServoState equals to UNKNOWN")
 	}
 }
 
