@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d5e7877b_bfd53edd",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-29T02:17:06Z",
+      "side": 1,
+      "message": "Same for our old ListIssuesRequest (http://shortn/_bRXJWukvZr)\n\nWhen we get to implementing SearchIssues, \u0027group_by\u0027 can be left out.",
+      "parentUuid": "4d5bcc05_b14c119d",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "3c52c50fc21e3427009412094d2bf3ac6e761677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "978235bd_9856102e",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 5
