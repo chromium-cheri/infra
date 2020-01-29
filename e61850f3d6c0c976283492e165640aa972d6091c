@@ -45,6 +45,30 @@
       "revId": "e61850f3d6c0c976283492e165640aa972d6091c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f2948d_fb4b7ea1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-01-29T22:54:22Z",
+      "side": 0,
+      "message": "I\u0027ll add those builders in this CL, including the ios-simulator-noncq",
+      "parentUuid": "f73f0a4a_be72b543",
+      "range": {
+        "startLine": 322,
+        "startChar": 10,
+        "endLine": 322,
+        "endChar": 19
+      },
+      "revId": "e61850f3d6c0c976283492e165640aa972d6091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
