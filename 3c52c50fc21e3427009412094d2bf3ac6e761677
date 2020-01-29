@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d5bcc05_b14c119d",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-29T02:11:44Z",
+      "side": 1,
+      "message": "I\u0027m removing this. After a lot of code digging, I found that our BackendSearchPipeline and sorting helpers never truly supported \"grouping\". And it was never necessary to have some \"group_by_spec\" in our v0 prpc API.\nIn the backend parts of the code the \"group_by\" parameters just got prepended to the \"sort_by\"(aka order_by) field. \n\nFor the old EZT pages, the actual grouping took place in table_view_helpers.py \nand in the new SPA page the grouping takes place in SPA code.\n\nOutside of SPA, grouping is not really something I\u0027m interested in supporting for our other API users.\n\nI looked into what it would look like if we did want to support it and I didn\u0027t like any of the solutions. I\u0027d like to keep our methods as close as possible to the standard methods.\n\nSo w/e was supported by our v0 prpc ListHotlistItems, is still supported. \nOur new ListHotlistItemsRequest.order_by would just be or old request message\u0027s group_by_spec + sort_by_spec.",
+      "parentUuid": "1ac02723_0aa43ec3",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "3c52c50fc21e3427009412094d2bf3ac6e761677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "978235bd_9856102e",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "3c52c50fc21e3427009412094d2bf3ac6e761677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6da82ab8_49324856",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-29T02:11:44Z",
+      "side": 1,
+      "message": "Removing SortField altogether",
+      "parentUuid": "978235bd_9856102e",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 85
+      },
+      "revId": "3c52c50fc21e3427009412094d2bf3ac6e761677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
