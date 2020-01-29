@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f58b201_d167b90d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-01-29T20:09:59Z",
+      "side": 1,
+      "message": "Commit message starts with the primary component you touched, colon, and a one line brief description. Then you can put detail description from newline.\n\nExample:\nskylab inventory: one line description of your change\n\nDetailed description starts........................\n....................................................\n.......... detailed description end.",
+      "revId": "3b086dd5856430ed622950957ba08d1a4d32010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d44231c_b60e7019",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-01-29T20:09:59Z",
+      "side": 1,
+      "message": "You need include what test has been done from you with this CL as well.\nExample:\nBUG\u003dchromium:XXXXXX\nTEST\u003dunittest",
+      "revId": "3b086dd5856430ed622950957ba08d1a4d32010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
