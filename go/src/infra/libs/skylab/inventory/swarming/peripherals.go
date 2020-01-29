@@ -5,6 +5,9 @@
 package swarming
 
 import (
+	"strings"
+
+	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"infra/libs/skylab/inventory"
 )
 
@@ -14,6 +17,11 @@ func init() {
 	converters = append(converters, otherPeripheralsConverter)
 	reverters = append(reverters, otherPeripheralsReverter)
 }
+
+var (
+	trueValue  bool = true
+	falseValue bool = false
+)
 
 func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) {
 	p := ls.GetPeripherals()
@@ -65,7 +73,7 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dime
 	d = assignLastBoolValueAndDropKey(d, p.Conductive, "label-conductive")
 	d = assignLastBoolValueAndDropKey(d, p.Huddly, "label-huddly")
 	d = assignLastBoolValueAndDropKey(d, p.Mimo, "label-mimo")
-	d = assignLastBoolValueAndDropKey(d, p.Servo, "label-servo")
+	d = assignLastBoolValue(d, p.Servo, "label-servo")
 	d = assignLastBoolValueAndDropKey(d, p.Stylus, "label-stylus")
 	d = assignLastBoolValueAndDropKey(d, p.Wificell, "label-wificell")
 	d = assignLastBoolValueAndDropKey(d, p.Router_802_11Ax, "label-router_802_11ax")
@@ -77,6 +85,24 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	for _, v := range p.GetChameleonType() {
 		appendDim(dims, "label-chameleon_type", v.String())
 	}
+
+	servoState := lab.PeripheralState_NOT_CONNECTED.String()
+	if p != nil && p.ServoState != nil {
+		if invServoState, ok := lab.PeripheralState_name[int32(p.GetServoState())]; ok {
+			servoState = invServoState
+		}
+	} else if p.GetServo() {
+		servoState = lab.PeripheralState_WORKING.String()
+	}
+	delete(dims,"label-servo")
+	switch servoState {
+	case lab.PeripheralState_BROKEN.String():
+		fallthrough
+	case lab.PeripheralState_WORKING.String():
+		appendDim(dims,"label-servo", "True")
+	}
+	appendDim(dims, "servo-state", servoState)
+
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -89,5 +115,26 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		}
 	}
 	delete(d, "label-chameleon_type")
+
+	servoState := inventory.Peripherals_SERVO_NOT_CONNECTED
+	if v, ok := getLastStringValue(d, "servo-state"); ok {
+		if ss, ok := lab.PeripheralState_value[strings.ToUpper(v)]; ok {
+			servoState = inventory.Peripherals_ServoState(ss)
+		}
+	} else if p.GetServo() {
+		servoState = inventory.Peripherals_SERVO_WORKING
+	}
+	switch servoState {
+	case inventory.Peripherals_SERVO_BROKEN:
+		fallthrough
+	case inventory.Peripherals_SERVO_WORKING:
+		p.Servo = &trueValue
+	default:
+		p.Servo = &falseValue
+	}
+	p.ServoState = &servoState
+	delete(d, "servo-state")
+	delete(d, "label-servo")
+
 	return d
 }
