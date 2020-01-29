@@ -1109,11 +1109,12 @@ class BizobjTest(unittest.TestCase):
     self.assertIsNone(actual.summary)
 
   def testApplyLabelChanges_RemoveAndAdd(self):
-    issue = tracker_pb2.Issue(labels=['tobe-removed', 'tobe-notremoved'])
+    issue = tracker_pb2.Issue(
+        labels=['tobe-removed', 'tobe-notremoved', 'tobe:removed'])
     amendment = tracker_bizobj.ApplyLabelChanges(
-        issue, self.config, [u'tobe-added'], [u'tobe-removed'])
+        issue, self.config, [u'tobe-added'], [u'tobe-removed', u'tobe:removed'])
     self.assertEqual(amendment, tracker_bizobj.MakeLabelsAmendment(
-        ['tobe-added'], ['tobe-removed']))
+        ['tobe-added'], ['tobe-removed', 'tobe:removed']))
 
   def testApplyLabelChanges_RemoveInvalidLabel(self):
     issue = tracker_pb2.Issue(labels=[])
