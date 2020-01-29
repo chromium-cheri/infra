@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d20bc6f_4c273923",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1165055
+      },
+      "writtenOn": "2020-01-29T20:51:59Z",
+      "side": 0,
+      "message": "All of these should stay. Same noncq question as below.",
+      "range": {
+        "startLine": 130,
+        "startChar": 7,
+        "endLine": 130,
+        "endChar": 16
+      },
+      "revId": "e61850f3d6c0c976283492e165640aa972d6091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73f0a4a_be72b543",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1165055
+      },
+      "writtenOn": "2020-01-29T20:51:59Z",
+      "side": 0,
+      "message": "All of these should stay please. Also my drafted CL I sent you added ios-simulator-noncq. SHould I still do that separately or do you just want to add it here due to the dev server testing requirement?",
+      "range": {
+        "startLine": 322,
+        "startChar": 10,
+        "endLine": 322,
+        "endChar": 19
+      },
+      "revId": "e61850f3d6c0c976283492e165640aa972d6091c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
