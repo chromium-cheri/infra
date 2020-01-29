@@ -22,6 +22,30 @@
       "revId": "3bf89d0d00910d7a664fd2e5d57fb86c65ede857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34da8a6_1ff23629",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-29T18:18:27Z",
+      "side": 1,
+      "message": "Good question! \n\nThis line is to asset that the reset() hasn\u0027t happened yet at this point since this is the point when the edit was sent to the server to be saved but the response hasn\u0027t been returned yet (simulated roughly using the element.updatingIssue variable).",
+      "parentUuid": "1a0ee801_0f593fdd",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "3bf89d0d00910d7a664fd2e5d57fb86c65ede857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
