@@ -99,10 +99,15 @@ func getLastStringValue(d Dimensions, key string) (string, bool) {
 	return "", false
 }
 
-func assignLastBoolValueAndDropKey(d Dimensions, to *bool, key string) Dimensions {
+func assignLastBoolValue(d Dimensions, to *bool, key string) Dimensions {
 	if v, ok := getLastBoolValue(d, key); ok {
 		*to = v
 	}
+	return d
+}
+
+func assignLastBoolValueAndDropKey(d Dimensions, to *bool, key string) Dimensions {
+	d = assignLastBoolValue(d, to, key)
 	delete(d, key)
 	return d
 }

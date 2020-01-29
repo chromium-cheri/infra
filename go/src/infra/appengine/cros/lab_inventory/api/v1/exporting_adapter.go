@@ -17,6 +17,8 @@ import (
 var (
 	trueValue  bool = true
 	falseValue bool = false
+	servoStateWorking inventory.Peripherals_ServoState = inventory.Peripherals_SERVO_WORKING
+	servoStateNotConnected inventory.Peripherals_ServoState = inventory.Peripherals_SERVO_NOT_CONNECTED
 )
 
 var arcBoardMap = map[string]bool{
@@ -299,8 +301,28 @@ func setDutStateHelper(s lab.PeripheralState, target **bool) {
 		*target = &falseValue
 	}
 }
+func setServoState(s lab.PeripheralState, target **inventory.Peripherals_ServoState, servo **bool)  {
+	servoState := inventory.Peripherals_SERVO_NOT_CONNECTED
+	switch s {
+	case lab.PeripheralState_WORKING:
+		servoState = inventory.Peripherals_SERVO_WORKING
+		*servo = &trueValue
+	case lab.PeripheralState_BROKEN:
+		servoState = inventory.Peripherals_SERVO_BROKEN
+		*servo = &trueValue
+	case lab.PeripheralState_UNKNOWN://was not setup in the source
+		if *servo == &trueValue {//set value based on old flag
+			servoState = inventory.Peripherals_SERVO_WORKING
+		}
+	default:
+		*servo = &falseValue
+	}
+	*target = &servoState
+}
+
 func setDutState(p *inventory.Peripherals, s *lab.DutState) {
 	setDutStateHelper(s.GetServo(), &(p.Servo))
+	setServoState(s.GetServo(),&(p.ServoState),&(p.Servo))
 	setDutStateHelper(s.GetChameleon(), &(p.Chameleon))
 	setDutStateHelper(s.GetAudioLoopbackDongle(), &(p.AudioLoopbackDongle))
 }
