@@ -45,6 +45,54 @@
       "revId": "c21ead5eefd6d9a02fc4bb6a65f3daa589a210fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f52cbb45_4c005221",
+        "filename": "go/src/infra/qscheduler/service/app/state/nodestore/nodestore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-30T21:04:07Z",
+      "side": 1,
+      "message": "the existing test covers this already, but I increased its scale.",
+      "parentUuid": "675366ff_45b34023",
+      "range": {
+        "startLine": 481,
+        "startChar": 1,
+        "endLine": 481,
+        "endChar": 25
+      },
+      "revId": "c21ead5eefd6d9a02fc4bb6a65f3daa589a210fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a0fba25_3d562919",
+        "filename": "go/src/infra/qscheduler/service/app/state/nodestore/nodestore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-30T21:04:07Z",
+      "side": 1,
+      "message": "BTH, I counted on datastore client throttling the concurrency, but you\u0027ve convinced me 😊",
+      "parentUuid": "a710efa1_c868d2ce",
+      "range": {
+        "startLine": 481,
+        "startChar": 17,
+        "endLine": 481,
+        "endChar": 25
+      },
+      "revId": "c21ead5eefd6d9a02fc4bb6a65f3daa589a210fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
