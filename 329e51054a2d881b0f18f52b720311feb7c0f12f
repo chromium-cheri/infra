@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ca8a1d54_afcbf4ab",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-01-30T01:19:20Z",
+      "side": 1,
+      "message": "Then we have to delete everything transactionally to ensure the bucket is deleted iff its builders are deleted. Usually I write stuff eventually consistent, so sorry for all these stupid comments. Anyway, done.",
+      "parentUuid": "c2b2c684_dde66dc0",
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2e02ecf_55a00d4a",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 3
@@ -152,6 +170,24 @@
       "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5958dbbd_5c414842",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-01-30T01:19:20Z",
+      "side": 1,
+      "message": "Sorry, you\u0027re right. Done.",
+      "parentUuid": "01fb91d6_f5f5543b",
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
