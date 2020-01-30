@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a710efa1_c868d2ce",
+        "filename": "go/src/infra/qscheduler/service/app/state/nodestore/nodestore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-30T20:56:11Z",
+      "side": 1,
+      "message": "if you want to be really defensive, consider also using WorkPool (here and above), because makes unbounded number of concurrent RPCs",
+      "range": {
+        "startLine": 481,
+        "startChar": 17,
+        "endLine": 481,
+        "endChar": 25
+      },
+      "revId": "c21ead5eefd6d9a02fc4bb6a65f3daa589a210fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
