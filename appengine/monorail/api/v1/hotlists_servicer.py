@@ -39,3 +39,14 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
           hotlist_id, moved_issue_ids, request.target_position)
 
     return empty_pb2.Empty()
+
+  @monorail_servicer.PRPCMethod
+  def GetHotlist(self, mc, request):
+    """Get a Hotlist."""
+
+    hotlist_id = rnc.IngestHotlistName(request.name)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      hotlist = we.GetHotlist(hotlist_id)
+
+    return converters.ConvertHotlist(hotlist)
