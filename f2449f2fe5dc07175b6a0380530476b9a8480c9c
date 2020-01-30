@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c77a5303_5369f7a1",
+        "filename": "go/src/infra/qscheduler/service/app/state/nodestore/nodestore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-30T18:30:39Z",
+      "side": 1,
+      "message": "this will also break at some point. IMO, this extra complexity isn\u0027t justified just run a goroutine per shard.",
+      "revId": "f2449f2fe5dc07175b6a0380530476b9a8480c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
