@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "20aea62e_f7795a9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-30T23:47:44Z",
+      "side": 1,
+      "message": "Eventually, I do think we probably want a more principled approach to how we expose column options to users. Our column computation logic, as a whole, is probably complex enough to warrant its own design sketch at some point with an analysis of what we think our strategy for managing fields should be. \n\nNot something that blocks this CL of course, but if you find you keep running into various problems with column computations, I\u0027d encourage us to try to own the broader problem, so that we don\u0027t keep building ad hoc changes on top of each other.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 44
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f26dbcd8_202f440e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-30T23:47:44Z",
+      "side": 1,
+      "message": "Should we consider an approach where a project config is still used in addition to these issue based fields for the list view? \n\nIt would avoid regressions from users who are currently using the new list view. The main issue list will always have a project config loaded, so it doesn\u0027t suffer the need to load multiple project configs that hotlists does. That code could still be used to populate EZT, so you won\u0027t need the branching code paths.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e841d99d_3ae47b10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-30T23:47:44Z",
+      "side": 1,
+      "message": "FYI, this is probably going to be felt by users for custom fields that users might use often, even when they\u0027re not set, like Pri or Milestone. \n\nDo we have a plan for how we can eventually make those sorts of fields still usable in the UI for this use case? ie: should we recommend that users add Pri to an issue to make the \"Pri\" column available or is our recommendation that they manually type the field name in this case?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbe2efe2_e3d623af",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-show-columns-dropdown.js",
         "patchSetId": 3
