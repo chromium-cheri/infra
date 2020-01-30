@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c2b2c684_dde66dc0",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-30T00:02:37Z",
+      "side": 1,
+      "message": "we can fetch only those, based on buckets_to_delete",
+      "parentUuid": "f675003d_223a3fbf",
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2e02ecf_55a00d4a",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 3
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "I usually don\u0027t care about stuff like this because of eventual consistency. In the long run the most recent config will overwrite. However this doesn\u0027t work if we skip looking at builders because bucket is up to date. I think your suggestion has the same problem, if we move it to after L518 and this function fails after the bucket is put then the builders will never be updated. I think we can\u0027t skip ensuring builders are up to date on the basis that bucket is up to date. Thoughts?",
       "parentUuid": "4dc569c2_122cb55d",
+      "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fb91d6_f5f5543b",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-30T00:02:37Z",
+      "side": 1,
+      "message": "if we move put_builder call(s) after L518, then putting of buckets and builders is done transactionally. They either all commit (with a new revision), or none of them",
+      "parentUuid": "237ef42b_6863c6f0",
       "revId": "329e51054a2d881b0f18f52b720311feb7c0f12f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
