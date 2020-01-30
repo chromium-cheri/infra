@@ -6,6 +6,7 @@ package labels
 
 import "strings"
 
+// This is a test cl
 // RemoveLabel removes a label from the slice without reallocation.
 func removeLabel(labels []string, n int) []string {
 	size := len(labels)
