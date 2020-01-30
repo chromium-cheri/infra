@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"infra/cros/cmd/phosphorus/internal/gs"
+	"os"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -94,6 +95,9 @@ func validateUploadToGSRequest(r phosphorus.UploadToGSRequest) error {
 func runGSUploadStep(ctx context.Context, authFlags authcli.Flags, r phosphorus.UploadToGSRequest) (string, error) {
 	gsPath := gs.Concat(r.GetGsDirectory(), "synchronous_offloads", r.GetTaskId())
 	localPath := r.GetConfig().GetTask().GetSynchronousOffloadDir()
+	defer func() {
+		os.RemoveAll(localPath)
+	}()
 	w, err := createDirWriter(ctx, localPath, gsPath, &authFlags)
 	if err != nil {
 		return "", err
