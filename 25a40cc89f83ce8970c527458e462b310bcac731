@@ -22,6 +22,30 @@
       "revId": "25a40cc89f83ce8970c527458e462b310bcac731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f4c9787_e9cf6ced",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-01-30T08:10:55Z",
+      "side": 1,
+      "message": "For now there are still some test HWID in our inventory are missing from HWID server, e.g. NOCTURNE TEST 3421, BOB TEST 7422, RIALTO TEST A-A 2322. There are ~150 devices with these HWID.\n\nThis change allow us to get dut info of them.\n\nOr should we check if we should use some real HWID to replace them?",
+      "parentUuid": "0e523d75_71565d01",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 20
+      },
+      "revId": "25a40cc89f83ce8970c527458e462b310bcac731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
