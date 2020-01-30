@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e523d75_71565d01",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-01-30T07:26:48Z",
+      "side": 1,
+      "message": "I\u0027m not clear about why to make this change?",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 20
+      },
+      "revId": "25a40cc89f83ce8970c527458e462b310bcac731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
