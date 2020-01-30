@@ -4,13 +4,13 @@
 
 import logging
 
-from go.chromium.org.luci.buildbucket.proto import common_pb2
-from go.chromium.org.luci.buildbucket.proto.build_pb2 import BuilderID
-from google.protobuf.field_mask_pb2 import FieldMask
+#from go.chromium.org.luci.buildbucket.proto import common_pb2
+#from go.chromium.org.luci.buildbucket.proto.build_pb2 import BuilderID
+#from google.protobuf.field_mask_pb2 import FieldMask
 
 from common import constants
 from common.findit_http_client import FinditHttpClient
-from common.waterfall import buildbucket_client
+#from common.waterfall import buildbucket_client
 from common.waterfall import failure_type
 from infra_api_clients import crrev
 from libs import time_util
@@ -18,7 +18,7 @@ from model.isolated_target import IsolatedTarget
 from model.wf_build import WfBuild
 from services import constants as services_constants
 from services import git
-from waterfall import buildbot
+#from waterfall import buildbot
 
 
 def DownloadBuildData(master_name, builder_name, build_number):
