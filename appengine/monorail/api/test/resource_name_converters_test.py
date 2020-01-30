@@ -105,8 +105,8 @@ class ResourceNameConverterTest(unittest.TestCase):
   def testConvertHotlistName(self):
     """We can get a Hotlist's resource name."""
     self.assertEqual(
-        rnc.ConvertHotlistName(
-            self.hotlist_1), 'hotlists/%s' % self.hotlist_1.hotlist_id)
+        rnc.ConvertHotlistName(self.hotlist_1.hotlist_id),
+        'hotlists/%s' % self.hotlist_1.hotlist_id)
 
   def testConvertHotlistItemNames(self):
     """We can get Hotlist items' resource names."""
@@ -120,3 +120,16 @@ class ResourceNameConverterTest(unittest.TestCase):
     self.assertEqual(
         rnc.ConvertHotlistItemNames(self.cnxn, self.hotlist_1, self.services),
         expected_names)
+
+  def testConvertUserNames(self):
+    """We can get User resource names."""
+    expected_names = [
+        'users/%d' % self.user_1.user_id,
+        'users/%d' % self.user_2.user_id,
+        'users/%d' % self.user_3.user_id]
+    users = [self.user_1.user_id, self.user_2.user_id, self.user_3.user_id]
+    self.assertEqual(rnc.ConvertUserNames(users), expected_names)
+
+  def testConvertUserNames_Empty(self):
+    """We can process an empty Users list."""
+    self.assertEqual(rnc.ConvertUserNames([]), [])
