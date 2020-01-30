@@ -443,8 +443,13 @@ func writeNodes(ctx context.Context, bytes []byte, poolID string, generation int
 		}
 		shards = append(shards, bytes[start:end])
 	}
-
-	nodes := make([]interface{}, len(shards))
+	maxNodes := 10
+	bucketCount := len(shards) / maxNodes
+	//nodes := make([]interface{}, len(shards))
+	nodesBucket := make([][]interface{}, bucketCount)
+	for i := range nodesBucket {
+		nodesBucket[i] = make([]interface{}, maxNodes)
+	}
 	IDs := make([]string, len(shards))
 	for i, shard := range shards {
 		ID := uuid.New().String()
@@ -455,13 +460,28 @@ func writeNodes(ctx context.Context, bytes []byte, poolID string, generation int
 			QSchedulerPoolStateDataShard: shard,
 		}
 
-		nodes[i] = node
+		nodesBucket[i/bucketCount][i%bucketCount] = node
+		// nodes[i] = node
 		IDs[i] = ID
 	}
-
-	if err := datastore.Put(ctx, nodes...); err != nil {
-		return nil, errors.Annotate(err, "write nodes").Err()
+	err := make(chan error, bucketCount)
+	for _, bucket := range nodesBucket {
+		go func(bucket []interface{}) {
+			err <- datastore.Put(ctx, bucket)
+		}(bucket)
 	}
+
+	for range nodesBucket {
+		if err != nil {
+			return nil, errors.Annotate(<-err, "write nodes").Err()
+		}
+
+	}
+
+	// if err := datastore.Put(ctx, nodes...); err != nil {
+	// 	return nil, errors.Annotate(err, "write nodes").Err()
+	// }
+	// how to get all errors
 
 	return IDs, nil
 }
@@ -495,4 +515,10 @@ func loadNodes(ctx context.Context, nodeIDs []string) (*blob.QSchedulerPoolState
 	}
 
 	return &state, nil
+}
+
+// Add a helper to restore stateNode.
+func writeEntity(ctx context.Context, bucket []interface{}) ([]string, error) {
+
+	return nil, nil
 }
