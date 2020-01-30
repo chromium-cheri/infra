@@ -443,8 +443,12 @@ func writeNodes(ctx context.Context, bytes []byte, poolID string, generation int
 		}
 		shards = append(shards, bytes[start:end])
 	}
-
-	nodes := make([]interface{}, len(shards))
+	maxNodes := 10
+	bucketCount := len(shards) / maxNodes
+	nodesBucket := make([][]interface{}, bucketCount+1)
+	for i := range nodesBucket {
+		nodesBucket[i] = make([]interface{}, maxNodes)
+	}
 	IDs := make([]string, len(shards))
 	for i, shard := range shards {
 		ID := uuid.New().String()
@@ -455,12 +459,20 @@ func writeNodes(ctx context.Context, bytes []byte, poolID string, generation int
 			QSchedulerPoolStateDataShard: shard,
 		}
 
-		nodes[i] = node
+		nodesBucket[i/bucketCount][i%bucketCount] = node
 		IDs[i] = ID
 	}
+	err := make(chan error, len(nodesBucket))
+	for _, bucket := range nodesBucket {
+		go func(bucket []interface{}) {
+			err <- datastore.Put(ctx, bucket)
+		}(bucket)
+	}
 
-	if err := datastore.Put(ctx, nodes...); err != nil {
-		return nil, errors.Annotate(err, "write nodes").Err()
+	for range nodesBucket {
+		if err != nil {
+			return nil, errors.Annotate(<-err, "write nodes").Err()
+		}
 	}
 
 	return IDs, nil
