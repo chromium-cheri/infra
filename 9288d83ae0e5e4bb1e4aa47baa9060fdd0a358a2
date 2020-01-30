@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aff1bcd1_937d8526",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-show-columns-dropdown.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-30T23:12:37Z",
+      "side": 0,
+      "message": "I\u0027ve consolidated the \"click\", \"add column\", and \"colspec\" tests, because they tested individual methods rather than the public API surface.",
+      "revId": "9288d83ae0e5e4bb1e4aa47baa9060fdd0a358a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

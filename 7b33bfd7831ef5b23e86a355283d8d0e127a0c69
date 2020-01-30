@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbe2efe2_e3d623af",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-show-columns-dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-30T23:12:37Z",
+      "side": 1,
+      "message": "This component is still used in the EZT issue lists (for the main issue list and hotlist issue list). Unfortunately, it\u0027s a pain to pass in the list of issues from EZT. So, I\u0027ve stuck a big `if` statement around the EZT version and a bunch of TODOs to delete it. We can remove it after launching the SPA hotlist pages.",
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
