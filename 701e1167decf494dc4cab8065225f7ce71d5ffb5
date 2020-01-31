@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1596d29_dcef731e",
+        "filename": "go/src/infra/cmd/labtool/utils/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-01-31T22:53:42Z",
+      "side": 1,
+      "message": "\u003e \"sucessfull\" is a possible misspelling of \"successful\".\n\nPlease fix.",
+      "parentUuid": "40599cab_3e58e9bd",
+      "range": {
+        "startLine": 137,
+        "startChar": 27,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "701e1167decf494dc4cab8065225f7ce71d5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc3898d7_c76b91d8",
+        "filename": "go/src/infra/cmd/labtool/utils/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-01-31T22:53:42Z",
+      "side": 1,
+      "message": "\u003e \"sucessfull\" is a possible misspelling of \"successful\".\n\nPlease fix.",
+      "parentUuid": "5bcdb612_0a307ade",
+      "range": {
+        "startLine": 165,
+        "startChar": 27,
+        "endLine": 165,
+        "endChar": 37
+      },
+      "revId": "701e1167decf494dc4cab8065225f7ce71d5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
