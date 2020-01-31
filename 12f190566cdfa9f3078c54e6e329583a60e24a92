@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0566c4da_6d9cf882",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-31T06:39:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2d024f3_0ee00f71",
+      "range": {
+        "startLine": 198,
+        "startChar": 26,
+        "endLine": 198,
+        "endChar": 56
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64e2ba56_7b2eb4c1",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "077fe962_f3652279",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-31T06:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe7f9c5_1094163f",
+      "range": {
+        "startLine": 336,
+        "startChar": 35,
+        "endLine": 336,
+        "endChar": 42
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "7a45592c_f43b5606",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-31T06:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d85ba89_586a11b6",
+      "range": {
+        "startLine": 338,
+        "startChar": 25,
+        "endLine": 338,
+        "endChar": 84
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69e03344_3e7842a1",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
         "patchSetId": 2
@@ -139,6 +211,30 @@
       "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f55131c9_3fdde864",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-31T06:39:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69e03344_3e7842a1",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
