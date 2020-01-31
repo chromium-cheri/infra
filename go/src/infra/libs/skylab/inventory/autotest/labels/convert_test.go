@@ -207,6 +207,9 @@ func TestRevertFull(t *testing.T) {
 	if err := proto.UnmarshalText(fullTextProto, &want); err != nil {
 		t.Fatalf("Error unmarshalling example text: %s", err)
 	}
+	servoStateWorking := inventory.Peripherals_SERVO_WORKING
+	want.Peripherals.ServoState = &servoStateWorking
+
 	labels := make([]string, len(fullLabels))
 	copy(labels, fullLabels)
 	got := Revert(labels)

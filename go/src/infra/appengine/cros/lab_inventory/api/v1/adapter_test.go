@@ -266,6 +266,7 @@ common {
 			huddly: true
 			mimo: true
 			ptzpro2: true
+			servo_state: SERVO_NOT_CONNECTED
 			camerabox: true
 			wificell: true
 		}
@@ -364,6 +365,7 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 		err := proto.UnmarshalText(dutTextProto, &d1)
 		// Set servo state for testing dutState creation.
 		d1.GetCommon().GetLabels().GetPeripherals().Servo = &trueValue
+		d1.GetCommon().GetLabels().GetPeripherals().ServoState = &servoStateWorking
 		So(err, ShouldBeNil)
 		var l1 inventory.DeviceUnderTest
 		err = proto.UnmarshalText(labstationTextProto, &l1)

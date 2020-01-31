@@ -344,7 +344,7 @@ message HardwareCapabilities {
 //
 // Keep sorted by field names.
 //
-// NEXT TAG: 15
+// NEXT TAG: 16
 message Peripherals {
   optional bool audio_board = 6;
   // The DUT is housed in an audio box to record / replay audio for audio
@@ -375,6 +375,13 @@ message Peripherals {
   // Whether a DUT has a special camera (Logitech PTZ Pro 2) connected to it.
   optional bool ptzpro2 = 12;
   optional bool servo = 2;
+  enum ServoState {
+    SERVO_UNKNOWN = 0;
+    SERVO_WORKING = 1;
+    SERVO_NOT_CONNECTED = 2;
+    SERVO_BROKEN = 3;
+  }
+  optional ServoState servo_state = 15;
   optional bool stylus = 3;
   optional bool camerabox = 13;
   // Is this device inside a hermetic wifi cell.
