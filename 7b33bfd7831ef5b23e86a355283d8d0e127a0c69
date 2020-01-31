@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ba9993cb_46cefeec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-31T01:08:46Z",
+      "side": 1,
+      "message": "It\u0027s true they\u0027re super awkward. They follow the 80-20 rule, but we always show them all to everyone. Maybe the right path is towards more personalization.",
+      "parentUuid": "3ef1d80b_4308c799",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbe2efe2_e3d623af",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-show-columns-dropdown.js",
         "patchSetId": 3
