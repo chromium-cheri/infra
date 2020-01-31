@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "fbe7f9c5_1094163f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-31T05:58:52Z",
+      "side": 1,
+      "message": "@Xinan: Suggestions for clarity:\n- Change the name to \"isBeyondMaximalTimeout\", as this function may return false for zombie tasks.\n- Change the comment to \"checks if the task exceeded the maximal possible timeout. If true the task is definitely not pending or running, whereas the converse is not necessarily true.\".\n\n@Andrii: 46h is the hardcoded maximal allowed timeout of CTP tasks which exists due to a hardcoded buildbucket limit of 47h. Any task that has existed for longer than that is definitely not running or pending anymore.",
+      "parentUuid": "64e2ba56_7b2eb4c1",
+      "range": {
+        "startLine": 336,
+        "startChar": 35,
+        "endLine": 336,
+        "endChar": 42
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da43b723_11bb9053",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -64,6 +88,53 @@
         "startChar": 25,
         "endLine": 338,
         "endChar": 84
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d85ba89_586a11b6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-31T05:58:52Z",
+      "side": 1,
+      "message": "@Andrii: This exactly matching the Swarming\u0027s definition of \u0027expired\u0027 from your other comment instead of using a known upper limit.\n\n@Xinan: I don\u0027t think this TODO is worth implementing. Just drop it - the current mechanism of shedding zombie tasks is good enough in the absence of major outages.",
+      "parentUuid": "da43b723_11bb9053",
+      "range": {
+        "startLine": 338,
+        "startChar": 25,
+        "endLine": 338,
+        "endChar": 84
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e03344_3e7842a1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-31T05:58:52Z",
+      "side": 1,
+      "message": "ditto: -10 * time.Hour should work",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 53
       },
       "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
