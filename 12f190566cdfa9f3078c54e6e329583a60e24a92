@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2d024f3_0ee00f71",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-31T04:28:04Z",
+      "side": 1,
+      "message": "-10*time.Hour doesn\u0027t work?\ndoes for me: https://play.golang.com/p/acvk15Spmai",
+      "range": {
+        "startLine": 198,
+        "startChar": 26,
+        "endLine": 198,
+        "endChar": 56
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e2ba56_7b2eb4c1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-31T04:28:04Z",
+      "side": 1,
+      "message": "swarming has its own meaning of \u0027expired\u0027.\n\nSuppose, task triggered on swarming and processesd by qscheduler has only 3 hours (execution + pending timeout combined). How would it be treated by qscheduler?\n\nWhy is the 46h hardcoding necessary here?",
+      "range": {
+        "startLine": 336,
+        "startChar": 35,
+        "endLine": 336,
+        "endChar": 42
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da43b723_11bb9053",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-31T04:28:04Z",
+      "side": 1,
+      "message": "i don\u0027t understand what this means.",
+      "range": {
+        "startLine": 338,
+        "startChar": 25,
+        "endLine": 338,
+        "endChar": 84
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
