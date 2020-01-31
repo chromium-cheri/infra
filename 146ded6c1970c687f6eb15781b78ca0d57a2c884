@@ -22,6 +22,53 @@
       "revId": "146ded6c1970c687f6eb15781b78ca0d57a2c884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1dd6031_19abfa15",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-31T01:56:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "771bb472_1828e478",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "146ded6c1970c687f6eb15781b78ca0d57a2c884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ba0afea_fb68f5a7",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-01-31T01:56:37Z",
+      "side": 1,
+      "message": "Much better, thank you!\n\nNit. since the main benefit of using intermediate var here is to document the meaning of the input, maybe use `ids` or `user_ids` here? Also makes this a bit more consistent with the names above.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 9
+      },
+      "revId": "146ded6c1970c687f6eb15781b78ca0d57a2c884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
