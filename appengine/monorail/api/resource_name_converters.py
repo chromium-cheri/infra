@@ -10,7 +10,7 @@ While some Ingest methods need to check for the existence of resources as
 a side-effect of producing their IDs, other layers that call these methods
 should always do their own validity checking.
 
-ConvertFoo methods takes protorpc objects and returns resource name.
+ConvertFoo methods takes protorpc objects or ids and return resource names.
 """
 
 import re
@@ -27,10 +27,14 @@ HOTLIST_ITEM_NAME_RE = re.compile(
         HOTLIST_PATTERN,
         project_constants.PROJECT_NAME_PATTERN))
 
+USER_NAME_RE = re.compile(r'users\/?P<user_id>\d+')
+
 # Constants that hold the template patterns for creating resource names.
 HOTLIST_NAME_TMPL = 'hotlists/{hotlist_id}'
 HOTLIST_ITEM_NAME_TMPL = '%s/items/{project_name}.{local_id}' % (
     HOTLIST_NAME_TMPL)
+
+USER_NAME_TMPL = 'users/{user_id}'
 
 
 def _GetResourceNameMatch(name, regex):
@@ -50,6 +54,8 @@ def _GetResourceNameMatch(name, regex):
         'Invalid resource name: %s.' % name)
   return match
 
+
+## Hotlists
 
 def IngestHotlistName(name):
   # string -> int
@@ -113,17 +119,17 @@ def IngestHotlistItemNames(cnxn, names, services):
   return issue_ids
 
 
-def ConvertHotlistName(hotlist):
-  # Hotlist -> string
+def ConvertHotlistName(hotlist_id):
+  # int -> str
   """Takes a Hotlist and returns the Hotlist's resource name.
 
   Args:
-    hotlist: Hotlist protorpc object.
+    hotlist_id: ID of the Hotlist.
 
   Returns:
-    The resource name of the Hotlist
+    The resource name of the Hotlist.
   """
-  return HOTLIST_NAME_TMPL.format(hotlist_id=hotlist.hotlist_id)
+  return HOTLIST_NAME_TMPL.format(hotlist_id=hotlist_id)
 
 
 def ConvertHotlistItemNames(cnxn, hotlist, services):
@@ -131,7 +137,7 @@ def ConvertHotlistItemNames(cnxn, hotlist, services):
   """Takes a Hotlist and returns the Hotlist items' resource names.
 
   Args:
-    cnxn: MonorailConnection
+    cnxn: MonorailConnection object.
     hotlist: Hotlist protorpc object.
     services: Services object for connections to backend services.
 
@@ -152,5 +158,23 @@ def ConvertHotlistItemNames(cnxn, hotlist, services):
           HOTLIST_ITEM_NAME_TMPL.format(
               hotlist_id=hotlist.hotlist_id,
               project_name=project_name, local_id=local_id))
+
+  return names
+
+
+# Users
+def ConvertUserNames(user_ids):
+  # Collection[int] -> List[str]
+  """Takes a List of Users and returns the User's resource names.
+
+  Args:
+    user_ids: List of User IDs.
+
+  Returns:
+    List of user resource names.
+  """
+  names = []
+  for user_id in user_ids:
+    names.append(USER_NAME_TMPL.format(user_id=user_id))
 
   return names
