@@ -12,6 +12,7 @@ import (
 	"github.com/golang/mock/gomock"
 	"github.com/golang/protobuf/proto"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/chromiumos/infra/proto/go/asset"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/chromiumos/infra/proto/go/manufacturing"
@@ -577,6 +578,228 @@ func TestUpdateDutsStatus(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(resp.FailedDevices, ShouldHaveLength, 1)
 			So(resp.FailedDevices[0].ErrorMsg, ShouldContainSubstring, "labstation")
+		})
+	})
+}
+func mockAsset(id string) *asset.ChopsAsset {
+	return &asset.ChopsAsset{
+		Id:    id,
+		State: asset.ChopsAsset_DEPLOYED,
+		Location: &asset.Location{
+			Lab:      "MARS-4",
+			Row:      "Phobos-3",
+			Rack:     "Deimos-0",
+			Shelf:    "Olympus-Mons",
+			Position: "Amazonis-Planitia",
+			Zone:     "Korolev-2",
+		},
+	}
+}
+
+func assertLocationEqual(a, b *asset.Location) {
+	So(a.GetLab(), ShouldEqual, b.GetLab())
+	So(a.GetRow(), ShouldEqual, b.GetRow())
+	So(a.GetRack(), ShouldEqual, b.GetRack())
+	So(a.GetShelf(), ShouldEqual, b.GetShelf())
+	So(a.GetPosition(), ShouldEqual, b.GetPosition())
+	So(a.GetZone(), ShouldEqual, b.GetZone())
+}
+
+func TestAddAsset(t *testing.T) {
+	t.Parallel()
+
+	asset1 := mockAsset("4675636B596F76")
+	asset2 := mockAsset("4675636B596F75")
+	asset3 := mockAsset("")
+
+	Convey("AddAsset", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+
+		Convey("Add asset with tag", func() {
+			req := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1},
+			}
+			resp, err := tf.Inventory.AddAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Failed, ShouldHaveLength, 0)
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F76")
+		})
+		Convey("Add asset without tag", func() {
+			req := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset3},
+			}
+			resp, err := tf.Inventory.AddAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Failed, ShouldHaveLength, 1)
+			So(resp.Passed, ShouldHaveLength, 0)
+		})
+		Convey("Add existing asset", func() {
+			req1 := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1},
+			}
+			req2 := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1, asset2},
+			}
+			resp, err := tf.Inventory.AddAsset(tf.C, req1)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Failed, ShouldHaveLength, 0)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F76")
+			resp, err = tf.Inventory.AddAsset(tf.C, req2)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Failed, ShouldHaveLength, 1)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F75")
+			So(resp.Failed[0].Asset.GetId(), ShouldEqual, "4675636B596F76")
+		})
+	})
+}
+
+func TestUpdateAsset(t *testing.T) {
+	t.Parallel()
+
+	asset1 := mockAsset("4675636B596F76")
+	asset2 := mockAsset("4675636B596F75")
+	asset3 := mockAsset("")
+
+	Convey("UpdateAsset", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+
+		Convey("Update non-existing asset", func() {
+			req := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1},
+			}
+			resp, err := tf.Inventory.UpdateAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Passed, ShouldHaveLength, 0)
+			So(resp.Failed, ShouldHaveLength, 1)
+			So(resp.Failed[0].Asset.GetId(), ShouldEqual, "4675636B596F76")
+		})
+		Convey("Update asset without tag", func() {
+			req := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset3},
+			}
+			resp, err := tf.Inventory.UpdateAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Failed, ShouldHaveLength, 1)
+			So(resp.Passed, ShouldHaveLength, 0)
+		})
+		Convey("Update existing asset", func() {
+			req1 := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1},
+			}
+			req2 := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1, asset2},
+			}
+			resp, err := tf.Inventory.AddAsset(tf.C, req1)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Failed, ShouldHaveLength, 0)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F76")
+			resp, err = tf.Inventory.UpdateAsset(tf.C, req2)
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.Failed, ShouldHaveLength, 1)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Failed[0].Asset.GetId(), ShouldEqual, "4675636B596F75")
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F76")
+		})
+	})
+}
+
+func TestGetAsset(t *testing.T) {
+	t.Parallel()
+
+	asset1 := mockAsset("4675636B596F75")
+
+	Convey("GetAsset", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		req := &api.AssetList{
+			Asset: []*asset.ChopsAsset{asset1},
+		}
+		resp, err := tf.Inventory.AddAsset(tf.C, req)
+		So(err, ShouldBeNil)
+		So(resp.Passed, ShouldHaveLength, 1)
+		So(resp.Passed[0].ErrorMsg, ShouldEqual, "")
+		So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F75")
+		assertLocationEqual(resp.Passed[0].Asset.GetLocation(), asset1.Location)
+		Convey("Get Asset from ID", func() {
+			req := &api.AssetIDList{Id: []string{asset1.GetId()}}
+			resp, err = tf.Inventory.GetAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Passed[0].ErrorMsg, ShouldEqual, "")
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F75")
+			assertLocationEqual(resp.Passed[0].Asset.GetLocation(), asset1.Location)
+		})
+		Convey("Get Asset from non existent ID", func() {
+			req := &api.AssetIDList{Id: []string{
+				"4675636B596F76",
+			}}
+			resp, err = tf.Inventory.GetAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.Failed, ShouldHaveLength, 1)
+			So(resp.Failed[0].ErrorMsg, ShouldNotEqual, "")
+			So(resp.Failed[0].Asset.GetId(), ShouldEqual, "4675636B596F76")
+		})
+	})
+}
+
+func TestDeleteAsset(t *testing.T) {
+	t.Parallel()
+
+	asset1 := mockAsset("4675636B596F75")
+	asset2 := mockAsset("4675636B596F76")
+
+	Convey("DeleteAsset", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		Convey("Delete Asset from ID", func() {
+			req := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1},
+			}
+			resp, err := tf.Inventory.AddAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F75")
+			req1 := &api.AssetIDList{Id: []string{asset1.GetId()}}
+			resp1, err := tf.Inventory.DeleteAsset(tf.C, req1)
+			So(err, ShouldBeNil)
+			So(resp1.Passed, ShouldHaveLength, 1)
+			So(resp1.Passed[0].Id, ShouldEqual, "4675636B596F75")
+		})
+		Convey("Delete non-existent Asset", func() {
+			req := &api.AssetList{
+				Asset: []*asset.ChopsAsset{asset1},
+			}
+			resp, err := tf.Inventory.AddAsset(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed, ShouldHaveLength, 1)
+			So(resp.Passed[0].Asset.GetId(), ShouldEqual, "4675636B596F75")
+			req1 := &api.AssetIDList{
+				Id: []string{asset1.GetId(), asset2.GetId()},
+			}
+			resp2, err := tf.Inventory.DeleteAsset(tf.C, req1)
+			So(err, ShouldBeNil)
+			So(resp2.Failed, ShouldHaveLength, 1)
+			So(resp2.Passed, ShouldHaveLength, 1)
+			So(resp2.Failed[0].Id, ShouldEqual, "4675636B596F76")
+			So(resp2.Passed[0].Id, ShouldEqual, "4675636B596F75")
 		})
 	})
 }
