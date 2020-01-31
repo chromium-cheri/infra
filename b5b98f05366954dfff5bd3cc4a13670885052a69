@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "f1f006d3_7844e15d",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-31T17:08:26Z",
+      "side": 1,
+      "message": "this will prevent creation of dupe tasks by retries within this function (which are actually disabled in L582?), but will not help if _create_swarming_task is retried because uuid would be different each time. It can happen because push tasks have \"at least once\" guarantee, not \"exactly once\".\n\nIdeally we use buildbucket id here. Then we\u0027d have a stronger guarantee that there is only one task for a build id.",
+      "range": {
+        "startLine": 557,
+        "startChar": 29,
+        "endLine": 557,
+        "endChar": 37
+      },
+      "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46023c48_cdad06e3",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-31T17:08:26Z",
+      "side": 1,
+      "message": "i wish it was called \"request_id\" which is the standard name. https://aip.dev/155\nbesides, uuid is not always the best choice, see below.\n\nis it too late to change?",
+      "range": {
+        "startLine": 557,
+        "startChar": 20,
+        "endLine": 557,
+        "endChar": 24
+      },
+      "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c449fd7c_a7be19ed",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 3
@@ -16,6 +62,24 @@
       "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c0aaaa_f70a03e4",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-31T17:08:26Z",
+      "side": 1,
+      "message": "this is not the only place where compute_task_def is used. I this this is the right place to add request_uuid because it is more about the request to create the task rather than about the task definition",
+      "parentUuid": "c449fd7c_a7be19ed",
+      "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
