@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "8d9c4d60_4325eb80",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-01-31T07:12:54Z",
+      "side": 1,
+      "message": "hm, I get where 46h is coming from, but I still don\u0027t understand why this special treatment is necessary in qscheduler.\nhence my questions above that you didn\u0027t answer yet. Let me ask a better question:\n\nif there is a task with lifetime of 3 hours,\nand it has been 3 hours since it was created,\nthen how will qscheduler deal with it?",
+      "parentUuid": "077fe962_f3652279",
+      "range": {
+        "startLine": 336,
+        "startChar": 35,
+        "endLine": 336,
+        "endChar": 42
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da43b723_11bb9053",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
