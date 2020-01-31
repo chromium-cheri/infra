@@ -88,6 +88,7 @@ func TestRunCommand(t *testing.T) {
 	f := func(e Event, m string) {
 		calls = append(calls, call{e, m})
 	}
+
 	err := RunCommand(c, f)
 	expected := []call{
 		{"foo", ""},

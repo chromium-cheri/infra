@@ -5,6 +5,7 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net"
 	"os"
@@ -35,14 +36,15 @@ func abort(path string) {
 }
 
 // runLuciferCommand runs a Lucifer exec.Cmd and processes Lucifer events.
-func runLuciferCommand(cmd *exec.Cmd, i *harness.Info, abortSock string) (*luciferResult, error) {
+func runLuciferCommand(ctx context.Context, cmd *exec.Cmd, i *harness.Info, abortSock string) (*luciferResult, error) {
 	log.Printf("Running %s %s", cmd.Path, strings.Join(cmd.Args, " "))
 	cmd.Stderr = os.Stderr
 
-	af := event.CallOnAbort(func() {
+	af := func() {
 		abort(abortSock)
-	})
-	defer af.Close()
+	}
+	ca := event.CallOnAbort(af)
+	defer ca.Close()
 
 	r := &luciferResult{}
 	f := func(e event.Event, m string) {
