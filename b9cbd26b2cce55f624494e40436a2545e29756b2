@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32034018_2ce5889b",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-31T01:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5efe47d8_5a9b15e5",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 7
+      },
+      "revId": "b9cbd26b2cce55f624494e40436a2545e29756b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bacb025_6ac91772",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c36f5f35_ef262151",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-31T01:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bacb025_6ac91772",
+      "range": {
+        "startLine": 180,
+        "startChar": 17,
+        "endLine": 180,
+        "endChar": 20
+      },
+      "revId": "b9cbd26b2cce55f624494e40436a2545e29756b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2963971c_7bb835e1",
         "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-31T00:57:09Z",
       "side": 1,
       "message": "For comprehensibility, it might be preferable to include the precise expected string here rather than composing from other inputs.\n\nThis most closely maps to http://go/unit-test-practices#control-structures-examples though what you\u0027re doing here is a less extreme case.\n\nStepping back a bit -- do we even need to make use of self.hotlist_1? Would this test be as effective if we passed an int and compare that against a preconstructed string as in:\n\n```\nself.assertEqual(\u0027hotlists/10\u0027, rnc.ConvertHotlistName(10))\n```\n\nThis improves signal:noise of this and other tests, as we won\u0027t error when there is an issue with some other part of the hotlist behavior making it easier to root cause.",
+      "range": {
+        "startLine": 109,
+        "startChar": 9,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "b9cbd26b2cce55f624494e40436a2545e29756b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76428b97_82cbcd11",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-31T01:15:03Z",
+      "side": 1,
+      "message": "You\u0027re right, I don\u0027t need to use self.hotlist_1 for the simple convert/ingest tests.\nThanks for the link",
+      "parentUuid": "2963971c_7bb835e1",
       "range": {
         "startLine": 109,
         "startChar": 9,
@@ -91,6 +163,30 @@
       "revId": "b9cbd26b2cce55f624494e40436a2545e29756b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae7a13da_5acaa974",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-31T01:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f305cb_1a305c26",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 19
+      },
+      "revId": "b9cbd26b2cce55f624494e40436a2545e29756b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

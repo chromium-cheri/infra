@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "771bb472_1828e478",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-01-31T01:15:03Z",
+      "side": 1,
+      "message": "Also changed the type docs here.\nI\u0027m trying to communicate that order matters in that the order or names will be the same as the order of returned ids.\nThey used to be \nCollection[str] -\u003e List[int]\nAfter internal debates I think Sequence-\u003e Sequence is better",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 34
+      },
+      "revId": "146ded6c1970c687f6eb15781b78ca0d57a2c884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
