@@ -101,6 +101,7 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) [
 			*p.Mimo = true
 		case "servo":
 			*p.Servo = true
+			*p.ServoState = inventory.Peripherals_SERVO_WORKING
 		case "stylus":
 			*p.Stylus = true
 		case "wificell":
