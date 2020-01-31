@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19867b19_aa5495d0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-01-31T00:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ee6cd9e_6ebf2975",
+      "range": {
+        "startLine": 82,
+        "startChar": 37,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3911fde_396c2742",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "86ca4a87_b39c3f2f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-01-31T00:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3911fde_396c2742",
+      "range": {
+        "startLine": 87,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63ff9594_02be164c",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-24T22:10:21Z",
       "side": 1,
       "message": "could you dedupe this code with L1298-1304?",
+      "range": {
+        "startLine": 1100,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 0
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5beefa4e_65cc0d17",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-01-31T00:02:28Z",
+      "side": 1,
+      "message": "I think the behavior is different enough that deduping doesn\u0027t make sense. This location needs to have the extra parameters in the error response.",
+      "parentUuid": "63ff9594_02be164c",
       "range": {
         "startLine": 1100,
         "startChar": 1,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2e1850c0_4c64d7f2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-01-31T00:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c44baf63_73d86d87",
+      "range": {
+        "startLine": 1300,
+        "startChar": 75,
+        "endLine": 1300,
+        "endChar": 78
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eadff116_373d23fe",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee210088_296bfb85",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-01-31T00:02:28Z",
+      "side": 1,
+      "message": "good idea!",
+      "parentUuid": "eadff116_373d23fe",
+      "range": {
+        "startLine": 1298,
+        "startChar": 4,
+        "endLine": 1304,
+        "endChar": 40
+      },
+      "revId": "5a579c73d85470160b69a3fdfe933977f3298ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
