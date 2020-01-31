@@ -71,6 +71,54 @@
     },
     {
       "key": {
+        "uuid": "937a0be3_41761493",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-31T00:41:13Z",
+      "side": 1,
+      "message": "Either one is a reasonable workaround.\n\nThis is a fairly niche case, and I\u0027d argue that the reduced list size for the common case outweighs it. I would say, ship it and see how many people complain.",
+      "parentUuid": "e841d99d_3ae47b10",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767966a1_ab223dcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-01-31T00:41:13Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to, if we can get away with it. EZT is on track for deletion, so I don\u0027t buy the argument that it\u0027s worth retaining for that.",
+      "parentUuid": "f26dbcd8_202f440e",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbe2efe2_e3d623af",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-show-columns-dropdown.js",
         "patchSetId": 3
