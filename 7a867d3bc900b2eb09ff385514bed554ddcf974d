@@ -22,6 +22,29 @@
       "revId": "7a867d3bc900b2eb09ff385514bed554ddcf974d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbe51f7e_55053ded",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-01-31T17:40:30Z",
+      "side": 1,
+      "message": "At least log the error before dropping it on the floor.\nOtherwise, this will look identical to success from the prod logs.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "7a867d3bc900b2eb09ff385514bed554ddcf974d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
