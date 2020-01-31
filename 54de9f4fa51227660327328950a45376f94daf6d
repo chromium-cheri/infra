@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06763856_ff4ae13f",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-31T00:04:34Z",
+      "side": 1,
+      "message": "in practice, we are fetching all builders here, so it would be simpler to do\n\n  builders \u003d {b.key: b for b in Builder.query(ancestor\u003dbucket_key).fetch()}\n  builders_to_delete \u003d set(b.keys)\n\nthen we don\u0027t need this",
+      "range": {
+        "startLine": 495,
+        "startChar": 8,
+        "endLine": 498,
+        "endChar": 50
+      },
+      "revId": "54de9f4fa51227660327328950a45376f94daf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e659e8_6ecce38a",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-31T00:04:34Z",
+      "side": 1,
+      "message": "nit: it is already a list",
+      "range": {
+        "startLine": 534,
+        "startChar": 32,
+        "endLine": 534,
+        "endChar": 36
+      },
+      "revId": "54de9f4fa51227660327328950a45376f94daf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
