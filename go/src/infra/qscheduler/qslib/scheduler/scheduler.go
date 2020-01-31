@@ -30,6 +30,7 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/qscheduler/qslib/protos"
 	"infra/qscheduler/qslib/protos/metrics"
@@ -255,6 +256,11 @@ func (s *Scheduler) Unassign(ctx context.Context, requestID RequestID, workerID 
 	request := worker.runningTask.request
 	e.AddEvent(eventUnassigned(request, worker, s.state, t, &metrics.TaskEvent_UnassignedDetails{}))
 	s.state.deleteWorker(workerID)
+	// Kill the zombie tasks.
+	if isZombie(request) {
+		logging.Debugf(ctx, "unassign: request %s has expired", request.ID)
+		return nil
+	}
 	s.state.queuedRequests[request.ID] = request
 	return nil
 }
@@ -325,4 +331,12 @@ func (s *Scheduler) expireWorkers() {
 			delete(s.state.workers, wid)
 		}
 	}
+}
+
+// isZombie checks if the task has expired.
+func isZombie(r *TaskRequest) bool {
+	// TODO(crbug/1046602): Make the time limit to the "Execution timeout" in swarming.
+	maxQueueingHours := 46.0
+	now := time.Now()
+	return now.Sub(r.EnqueueTime).Hours() > maxQueueingHours
 }
