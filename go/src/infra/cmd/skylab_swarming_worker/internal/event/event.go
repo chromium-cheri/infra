@@ -72,8 +72,8 @@ const (
 // Handler is the type for valid functions to pass to Handle.
 type Handler func(e Event, m string)
 
-// RunCommand runs an exec.Cmd that uses the event protocol and calls
-// Handle on with the provided handler function to handle events.
+// RunCommand runs an exec.Cmd that uses the event protocol and calls Handle
+// with the provided handler function to handle events.
 func RunCommand(c *exec.Cmd, f Handler) error {
 	r, err := c.StdoutPipe()
 	if err != nil {
