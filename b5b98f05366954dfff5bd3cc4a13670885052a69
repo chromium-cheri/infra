@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c449fd7c_a7be19ed",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-01-31T09:52:10Z",
+      "side": 1,
+      "message": "You could move line 557 into compute_task_def? or even line 549-565 so that you don\u0027t need to modify task_def outside of the function.",
+      "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
