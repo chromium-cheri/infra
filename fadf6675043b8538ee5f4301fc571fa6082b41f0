@@ -22,6 +22,30 @@
       "revId": "fadf6675043b8538ee5f4301fc571fa6082b41f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1e4b378_1ab930f4",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-01-31T03:18:38Z",
+      "side": 1,
+      "message": "liaoyuke@ do you have any insight about how the Gerrit plugin uses the is_project_supported field? Is it safe to do what nodir@ says?",
+      "parentUuid": "d8f54ea9_d873dc1d",
+      "range": {
+        "startLine": 1100,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 0
+      },
+      "revId": "fadf6675043b8538ee5f4301fc571fa6082b41f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
