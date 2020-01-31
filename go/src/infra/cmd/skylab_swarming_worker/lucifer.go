@@ -6,6 +6,7 @@ package main
 
 import (
 	"log"
+	"net"
 	"os"
 	"os/exec"
 	"strings"
@@ -19,12 +20,28 @@ type luciferResult struct {
 	TestsFailed int
 }
 
+// abort sends an abort datagram to the socket at the given path.
+func abort(path string) {
+	c, err := net.Dial("unixgram", path)
+	if err != nil {
+		log.Printf("Error sending abort for signal: %s", err)
+		return
+	}
+	// The value sent does not matter.
+	b := []byte("abort")
+	_, err = c.Write(b)
+	log.Printf("Error sending abort for signal: %s", err)
+	return
+}
+
 // runLuciferCommand runs a Lucifer exec.Cmd and processes Lucifer events.
 func runLuciferCommand(cmd *exec.Cmd, i *harness.Info, abortSock string) (*luciferResult, error) {
 	log.Printf("Running %s %s", cmd.Path, strings.Join(cmd.Args, " "))
 	cmd.Stderr = os.Stderr
 
-	af := event.ForwardAbortSignal(abortSock)
+	af := event.CallOnAbort(func() {
+		abort(abortSock)
+	})
 	defer af.Close()
 
 	r := &luciferResult{}
