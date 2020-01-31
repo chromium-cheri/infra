@@ -119,6 +119,54 @@
     },
     {
       "key": {
+        "uuid": "3ef1d80b_4308c799",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-31T00:52:02Z",
+      "side": 1,
+      "message": "That\u0027s fair. \n\nOutside the scope of this change, but long-term I would like to have a clearer vision of how field options should work. This approach does move us ever so slightly more in a direction where custom fields are second class to built in fields because they behave differently in ways that are not documented or necessarily obvious to those who don\u0027t know what the code is doing.",
+      "parentUuid": "937a0be3_41761493",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "575294ee_af332a8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-01-31T00:52:02Z",
+      "side": 1,
+      "message": "Fair enough. FYI, I do think there\u0027s a likelihood that I\u0027ll want to bring back this logic back at some point for a column option autocomplete that has a more complete list of columns. But it\u0027s easy enough to rewrite this in the future if we do that.",
+      "parentUuid": "767966a1_ab223dcb",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7b33bfd7831ef5b23e86a355283d8d0e127a0c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbe2efe2_e3d623af",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-show-columns-dropdown.js",
         "patchSetId": 3
