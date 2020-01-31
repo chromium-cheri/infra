@@ -285,6 +285,7 @@ func (is *InventoryServerImpl) GetCrosDevices(ctx context.Context, req *api.GetC
 	// Create a fake extended data in case there's nothing returned.
 	// TODO (guocb) remove this.
 	if len(extendedData) == 0 {
+		logging.Warningf(ctx, "no data returned, so returned a fake one.")
 		extendedData = []*api.ExtendedDeviceData{
 			{},
 		}
