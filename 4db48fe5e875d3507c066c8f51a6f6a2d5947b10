@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ada8f714_1251640c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/event/abort_posix.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-01-31T23:38:35Z",
+      "side": 1,
+      "message": "This is the only part of this file that is unix-specific, so everything else should move to abort.go.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "4db48fe5e875d3507c066c8f51a6f6a2d5947b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
