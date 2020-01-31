@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "049771b5_c4cb1042",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-01-31T07:53:32Z",
+      "side": 1,
+      "message": "If the notifyTask arrived to QS, QS will mark it done and remove it from task queue.\nHowever, like this time, some notifications did not reach to QS. Swarming does not repeatedly notify these tasks as they are done, so QS just keep these tasks in the queue and assign them to idle bot endlessly. \nTo recap, QS does not know the attached timeout of a task(maybe I am wrong, but even QS has, clearly it does not help this time). \nExample:\n - Task has died on Jan 28: http://screen/QydMYgt99TX\n - Quota scheduler still assigned it on Jan 31 (UTC): http://screen/WhT3YddDB9D",
+      "parentUuid": "8d9c4d60_4325eb80",
+      "range": {
+        "startLine": 336,
+        "startChar": 35,
+        "endLine": 336,
+        "endChar": 42
+      },
+      "revId": "12f190566cdfa9f3078c54e6e329583a60e24a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da43b723_11bb9053",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
