@@ -8,6 +8,7 @@ import copy
 import datetime
 import json
 import logging
+import uuid
 
 from parameterized import parameterized
 
@@ -658,9 +659,12 @@ class SyncBuildTest(BaseTest):
         'tokens.generate_build_token', autospec=True, return_value='deadbeef'
     )
 
-    self.task_def = {'is_task_def': True, 'task_slices': [{
-        'properties': {},
-    }]}
+    self.task_def = {
+        'is_task_def': True,
+        'task_slices': [{
+            'properties': {},
+        }],
+    }
     self.patch(
         'swarming.compute_task_def', autospec=True, return_value=self.task_def
     )
@@ -668,6 +672,9 @@ class SyncBuildTest(BaseTest):
         'google.appengine.api.app_identity.get_default_version_hostname',
         return_value='cr-buildbucket.appspot.com'
     )
+
+    self.request_uuid = uuid.uuid4()
+    self.patch('uuid.uuid4', return_value=self.request_uuid)
 
     self.build_bundle = test_util.build_bundle(
         id=1, created_by='user:john@example.com'
@@ -696,6 +703,7 @@ class SyncBuildTest(BaseTest):
     expected_task_def[u'task_slices'][0][u'properties'][u'secret_bytes'] = (
         base64.b64encode(expected_secrets.SerializeToString())
     )
+    expected_task_def['request_uuid'] = str(self.request_uuid)
 
     net.json_request_async.return_value = future({'task_id': 'x'})
     swarming._sync_build_and_swarming(1, 0)
