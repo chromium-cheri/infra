@@ -54,37 +54,37 @@ _SOURCE_FILE_GS_BUCKET = 'source-files-for-coverage'
 _LUCI_PROJECT_REGEX = re.compile(r'^/p/(.+)/coverage.*')
 
 
-def _GetAllowedGitilesHosts():
-  """Returns a set of gitiles hosts that the service supports.
+def _GetAllowedGitilesConfigs():
+  """Returns the set of valid gitiles configurations.
 
-  Example config:
-  {
-    'allowed_gitiles_hosts': ['chromium.googlesource.com'],
-  }
-  """
-  return set(waterfall_config.GetCodeCoverageSettings().get(
-      'allowed_gitiles_hosts', []))
-
-
-def _GetAllowedProjectsForPerCL(host):
-  """Returns a set of Gerrit projects that the service supports.
-
-  The main use case is to filter out per-cl coverage data requests whose
-  projects are not supported yet to avoid wasting time and resource quering the
-  datastore.
+  The returned structure contains the tree of valid hosts, projects, and refs.
 
   Please note that the hosts in the config are gitiles hosts instead of gerrit
   hosts, such as: 'chromium.googlesource.com'.
 
   Example config:
   {
-    'allowed_projects_for_per_cl': {
-        'chromium.googlesource.com': ['chromium/src'],
-    },
+    'allowed_gitiles_configs': {
+      'chromium.googlesource.com': {
+        'chromium/src': [
+          'refs/heads/master',
+        ]
+      }
+    }
   }
   """
-  return set(waterfall_config.GetCodeCoverageSettings().get(
-      'allowed_projects_for_per_cl', {}).get(host, []))
+  return waterfall_config.GetCodeCoverageSettings().get(
+      'allowed_gitiles_configs', {})
+
+
+def _GetAllowedGitilesHosts():
+  """Convenience function for getting the set of valid hosts."""
+  return _GetAllowedGitilesConfigs().iterkeys()
+
+
+def _GetAllowedProjects(host):
+  """Convenience function for getting the set of valid projects for a host."""
+  return _GetAllowedGitilesConfigs().get(host, {}).iterkeys()
 
 
 def _GetBlacklistedDeps():
@@ -1103,7 +1103,7 @@ class ServeCodeCoverageData(BaseHandler):
           return_code=400,
           allowed_origin='*')
 
-    if project not in _GetAllowedProjectsForPerCL(host.replace('-review', '')):
+    if project not in _GetAllowedProjects(host.replace('-review', '')):
       kwargs = {'is_project_supported': False}
       return BaseHandler.CreateError(
           error_message='Project "%s" is not supported.' % project,
@@ -1295,14 +1295,16 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('path=%s', path)
     logging.info('platform=%s', platform)
 
-    if not project:
-      return BaseHandler.CreateError('Invalid request', 400)
+    configs = _GetAllowedGitilesConfigs()
+    if ref not in configs.get(host, {}).get(project, []):
+      return BaseHandler.CreateError(
+          '"%s/%s/+/%s" is not supported.' % (host, project, ref), 400)
 
     logging.info('Servicing coverage data for postsubmit')
     platform_info_map = _GetPostsubmitPlatformInfoMap(luci_project)
     if platform not in platform_info_map:
       return BaseHandler.CreateError('Platform: %s is not supported' % platform,
-                                     404)
+                                     400)
     bucket = platform_info_map[platform]['bucket']
     builder = platform_info_map[platform]['builder']
     warning = platform_info_map[platform].get('warning')
