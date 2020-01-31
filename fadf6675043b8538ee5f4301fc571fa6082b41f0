@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8f54ea9_d873dc1d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-01-31T03:04:50Z",
+      "side": 1,
+      "message": "could we shorten this too? Then the code would be more consistent and again, less code\n\n    configs \u003d _GetAllowedGitilesConfigs()\n    if project not in configs.get(host.replace(\u0027-review\u0027, \u0027\u0027), {}):\n      return BaseHandler.CreateError(\n          error_message\u003d\u0027\"%s/%s\" is not supported.\u0027 % (host, project),\n          return_code\u003d400,\n          allowed_origin\u003d\u0027*\u0027,\n          is_project_supported\u003dFalse)\n\nthen no need for _GetAllowedGitilesHosts and _GetAllowedProjects functions\n\ni am not sure why we return NOT(is_project_supported\u003dFalse) if we don\u0027t support the host. Presumably, if we don\u0027t support entire host, we don\u0027t support any of the projects in it",
+      "range": {
+        "startLine": 1100,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 0
+      },
+      "revId": "fadf6675043b8538ee5f4301fc571fa6082b41f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
