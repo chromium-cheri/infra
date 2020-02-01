@@ -22,6 +22,30 @@
       "revId": "d2823f9b6735916749e192ea4ad8be8dc5f3a440",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca94bba4_f6a9a767",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-info.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-01T07:11:41Z",
+      "side": 1,
+      "message": "Theoretically, this check is not necessary as either passed or failed should be non-zero.\n\nFor now we need this to prevent bugs on server side.",
+      "parentUuid": "6fe6e781_7f70e7ef",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "d2823f9b6735916749e192ea4ad8be8dc5f3a440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
