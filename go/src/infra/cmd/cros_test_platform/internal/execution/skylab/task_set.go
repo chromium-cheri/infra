@@ -6,6 +6,7 @@ package skylab
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
@@ -27,10 +28,10 @@ type TaskSet struct {
 }
 
 // NewTaskSet creates a new TaskSet.
-func NewTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (*TaskSet, error) {
+func NewTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string, deadline time.Time) (*TaskSet, error) {
 	testRuns := make([]*testRun, len(tests))
 	for i, test := range tests {
-		t, err := newTestRun(test, params, workerConfig, parentTaskID)
+		t, err := newTestRun(test, params, workerConfig, parentTaskID, deadline)
 		if err != nil {
 			return nil, errors.Annotate(err, "new task set").Err()
 		}
