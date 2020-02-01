@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0541c3f8_e265c728",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-01T13:07:29Z",
+      "side": 0,
+      "message": "this is significant (it hindsight, this needs a comment): it raises an error \"builder not found\" only if the bucket has builders. In particular, it does not raise errors for legacy buckets without builders",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 27
+      },
+      "revId": "3461d5d6de75f8c0d2ef13da061caad97dff3a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

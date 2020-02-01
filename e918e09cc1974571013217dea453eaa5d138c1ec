@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed58345e_af35f125",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-01T13:07:29Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t easy to read\n\n      bucket_id \u003d config.format_bucket_id(\n          b.key.parent().parent().id(),\n          b.key.parent().id()\n      )\n      builder_cfgs[bucket_id][b.config.name] \u003d b.config",
+      "range": {
+        "startLine": 423,
+        "startChar": 19,
+        "endLine": 426,
+        "endChar": 7
+      },
+      "revId": "e918e09cc1974571013217dea453eaa5d138c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
