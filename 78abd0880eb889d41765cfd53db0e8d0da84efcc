@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb4bd276_a438eb46",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-01T00:42:11Z",
+      "side": 1,
+      "message": "should have same prefix as other errors, load from inventory V2\n\nerror message is oddly verbosely, suggest\n\n no results from V2 (neither successful nor failed)",
+      "revId": "78abd0880eb889d41765cfd53db0e8d0da84efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
