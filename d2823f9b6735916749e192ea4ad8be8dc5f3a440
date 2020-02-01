@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fe6e781_7f70e7ef",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-info.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-01T06:15:03Z",
+      "side": 1,
+      "message": "it still confuses me why this \u0026 len(rsp.FailedDevices)\u003d\u003d0 could happen at the same time...",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "d2823f9b6735916749e192ea4ad8be8dc5f3a440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
