@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b2a77_97e36995",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-01T06:52:35Z",
+      "side": 1,
+      "message": "hmm, need a newline between the title and content, or the title on gerrit is too long..",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "7b0d92417cee6caec5a2a4e6253c29a4c1bd6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40522e41_87a69501",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-01T06:52:35Z",
+      "side": 1,
+      "message": "let\u0027s separate this CL to 3 small CLs:\n1. add new servo_state, add its translator between swarming \u0026 autotest.\n2. modify V1-V2 adapter.\n3. build new rule for setting servo.\n\nActually I don\u0027t think 3) is needed. The order should be:\n\nMake 1) happen.\nMake autotest set servo_state instead of re-using existing servo.\nVerify label-servo_state is correctly shown on swarming.\nMake 2) happen, make sure V2 sync every servo_state correctly.\nMake tests depend on servo_state:***, instead of servo.\nRemove all servo-related codes.\n\nWe should treat servo and servo_state as two different labels and avoid any reference between them as it may cause trouble. So 3) is not necessary.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "7b0d92417cee6caec5a2a4e6253c29a4c1bd6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d691db_063dd7b2",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-01T06:52:35Z",
+      "side": 1,
+      "message": "we shouldn\u0027t re-use servo as it\u0027s only a boolean. Let\u0027s make autotest set another label named servo_state:broken or servo_state:ready. Then in the converter/reverter, parse the servo_state to set p.ServoState, instead of reusing servo.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 54
+      },
+      "revId": "7b0d92417cee6caec5a2a4e6253c29a4c1bd6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f495a8a_9c626beb",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-01T06:52:35Z",
+      "side": 1,
+      "message": "It\u0027s relating servo_state to servo, it\u0027s not necessary if we treat them totally different. Also easier for us to remove servo label later.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 0
+      },
+      "revId": "7b0d92417cee6caec5a2a4e6253c29a4c1bd6a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
