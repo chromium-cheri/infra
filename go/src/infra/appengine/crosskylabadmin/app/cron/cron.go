@@ -57,6 +57,11 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	// Update device config asynchronously.
 	r.GET("/internal/cron/update-device-configs", mwCron, logAndSetHTTPErr(updateDeviceConfigCronHandler))
 
+	// Update (part of) manufacturing config asynchronously.
+	r.GET("/internal/cron/update-manufacturing-configs", mwCron, logAndSetHTTPErr(updateManufacturingConfigCronHandler))
+	// Backfill HWID asynchronously.
+	r.GET("/internal/cron/backfill-hwids", mwCron, logAndSetHTTPErr(backfillHWIDsCronHandler))
+
 	// Report Bot metrics.
 	r.GET("/internal/cron/report-bots", mwCron, logAndSetHTTPErr(reportBotsCronHandler))
 	// Report inventory metrics
@@ -78,6 +83,26 @@ func updateDeviceConfigCronHandler(c *router.Context) (err error) {
 		return err
 	}
 	logging.Infof(c.Context, "update device config successfully")
+	return nil
+}
+
+func updateManufacturingConfigCronHandler(c *router.Context) (err error) {
+	inv := createInventoryServer(c)
+	if _, err := inv.UpdateManufacturingConfig(c.Context, &fleet.UpdateManufacturingConfigRequest{}); err != nil {
+		logging.Errorf(c.Context, "fail to update device config: %s", err.Error())
+		return err
+	}
+	logging.Infof(c.Context, "update manufacturing config successfully")
+	return nil
+}
+
+func backfillHWIDsCronHandler(c *router.Context) (err error) {
+	inv := createInventoryServer(c)
+	if _, err := inv.BackfillHWID(c.Context, &fleet.BackfillHWIDRequest{}); err != nil {
+		logging.Errorf(c.Context, "fail to backfill HWID: %s", err.Error())
+		return err
+	}
+	logging.Infof(c.Context, "backfill hwids successfully")
 	return nil
 }
 
