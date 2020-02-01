@@ -56,12 +56,12 @@ func commitFileContents(ctx context.Context, client gerrit.GerritClient, project
 
 	// Limit 1 CL to only upload 200 files as for each file it may cost 1~2s.
 	// This will limit that we can only add/decom 200 DUTs together. But it's ok for now.
-	const maxFileNumsToUpload = 200
+	const maxFileNumsToUpload = 10
 	var uploaded int
 	for path, contents := range fileContents {
 		const limit = 5000
 		if n := len(contents); n <= limit {
-			logging.Debugf(ctx, "changing file %v contents to: %s", path, contents)
+			logging.Debugf(ctx, "changing file %v contents", path)
 		} else {
 			logging.Debugf(ctx, "changing file %v contents to (truncated, total %v): %s", path, n, contents[:limit])
 		}
