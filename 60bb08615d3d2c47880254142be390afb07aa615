@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e41e28f_2ee2dbf1",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-01T01:57:33Z",
+      "side": 1,
+      "message": "Semantic change to fix test_non_existing_builder, because we no longer fetch the bucket config so we don\u0027t know if the bucket has zero builders or not. Though I\u0027m not sure I understand the reason for that check. Why would we not return BuilderNotFound if there are zero builders in a bucket?",
+      "revId": "60bb08615d3d2c47880254142be390afb07aa615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
