@@ -87,23 +87,23 @@ func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, clients Clients
 
 		latestAttempt := testTaskSet.GetLatestAttempt()
 		if err := latestAttempt.FetchResults(ctx, clients); err != nil {
-			return errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
+			return errors.Annotate(err, "tick for task %s", latestAttempt.ID).Err()
 		}
 
 		if !testTaskSet.Completed() {
 			continue
 		}
 
-		logging.Debugf(ctx, "Task %s (%s) completed with verdict %s", latestAttempt.taskID, testTaskSet.Name, latestAttempt.Verdict())
+		logging.Debugf(ctx, "Task %s (%s) completed with verdict %s", latestAttempt.ID, testTaskSet.Name, latestAttempt.Verdict())
 
 		shouldRetry, err := r.shouldRetry(ctx, testTaskSet)
 		if err != nil {
-			return errors.Annotate(err, "tick for task %s", latestAttempt.taskID).Err()
+			return errors.Annotate(err, "tick for task %s", latestAttempt.ID).Err()
 		}
 		if shouldRetry {
 			logging.Debugf(ctx, "Retrying %s", testTaskSet.Name)
 			if err := testTaskSet.LaunchAttempt(ctx, clients); err != nil {
-				return errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
+				return errors.Annotate(err, "tick for task %s: retry test", latestAttempt.ID).Err()
 			}
 			r.retries++
 		}
