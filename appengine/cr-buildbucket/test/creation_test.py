@@ -79,7 +79,8 @@ class CreationTest(testing.AppengineTestCase):
         }
         '''
     )
-    config.put_bucket('chromium', 'a' * 40, self.chromium_try)
+    config.put_bucket('chromium', 'try', self.chromium_try)
+    config.put_builders('chromium', 'try', *self.chromium_try.swarming.builders)
     self.create_sync_task = self.patch(
         'swarming.create_sync_task',
         autospec=True,
@@ -111,8 +112,10 @@ class CreationTest(testing.AppengineTestCase):
 
   @contextlib.contextmanager
   def mutate_builder_cfg(self):
-    yield self.chromium_try.swarming.builders[0]
-    config.put_bucket('chromium', 'a' * 40, self.chromium_try)
+    mutable = self.chromium_try.swarming.builders[0]
+    yield mutable
+    config.put_bucket('chromium', 'try', self.chromium_try)
+    config.put_builders('chromium', 'try', mutable)
 
   def build_request(self, schedule_build_request_fields=None, **kwargs):
     schedule_build_request_fields = schedule_build_request_fields or {}
