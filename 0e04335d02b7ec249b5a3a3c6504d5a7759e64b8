@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68f832a1_5e57236e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/importing_adapter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-01T06:32:37Z",
+      "side": 1,
+      "message": "Unittest should be added to explain this case better.",
+      "range": {
+        "startLine": 316,
+        "startChar": 44,
+        "endLine": 316,
+        "endChar": 81
+      },
+      "revId": "0e04335d02b7ec249b5a3a3c6504d5a7759e64b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
