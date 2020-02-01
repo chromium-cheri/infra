@@ -22,6 +22,30 @@
       "revId": "4db48fe5e875d3507c066c8f51a6f6a2d5947b10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa66f0c_2fd515b9",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/event/abort_posix.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-01T06:13:26Z",
+      "side": 1,
+      "message": "I like your idea, but I think that\u0027s a large change unrelated to the main functional change in this CL.\n\nMade a CL on top instead: https://chromium-review.googlesource.com/c/infra/infra/+/2034184",
+      "parentUuid": "ada8f714_1251640c",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "4db48fe5e875d3507c066c8f51a6f6a2d5947b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
