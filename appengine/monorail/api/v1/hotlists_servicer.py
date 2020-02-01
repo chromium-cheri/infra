@@ -28,6 +28,31 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
   DESCRIPTION = hotlists_prpc_pb2.HotlistsServiceDescription
 
   @monorail_servicer.PRPCMethod
+  def ListHotlistItems(self, mc, request):
+    # MonorailConnection, ListHotlistItemsRequest -> ListHotlistItemsResponse
+    """pRPC API method that implements ListHotlistItems.
+
+      Raises:
+        NoSuchHotlistException if the hotlist is not found.
+        PermissionException if the user is not allowed to view the hotlist.
+        InputException if the request.page_token is invalid or the request does
+          not match the previous request that provided the given page_token.
+    """
+    hotlist_id = rnc.IngestHotlistName(request.parent)
+    start = ''
+    can = ''
+    sort_spec = request.order_by
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      visible_hotlist_items, _harmonized_config = we.ListHotlistItems(
+          hotlist_id, request.page_size, start, can, sort_spec)
+
+    return hotlists_servicer.ListHotlistItemsResponse(
+        items=converters.ConvertHotlistItems(visible_hotlist_items),
+        next_page_token=next_page_token)
+
+
+  @monorail_servicer.PRPCMethod
   def RerankHotlistItems(self, mc, request):
     # MonorailConnection, RerankHotlistItemsRequest ->
     # RerankHotlistItemsResponse

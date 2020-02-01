@@ -2023,6 +2023,8 @@ class WorkEnv(object):
     self._AssertUserCanViewHotlist(hotlist)
     return hotlist
 
+  # TODO(crbug/monorail/7104): Remove group_by_spec argument and pre-pend
+  # values to sort_spec.
   def ListHotlistItems(self, hotlist_id, max_items, start, can, sort_spec,
                        group_by_spec, use_cache=True):
     # (int, int, int, int, str, str, bool) -> (
