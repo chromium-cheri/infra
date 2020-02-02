@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff0488f7_89cac832",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-02T09:13:29Z",
+      "side": 1,
+      "message": "nit: please also update the comments.",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "17ca83761b60d1aab1a2163714de225f84635fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
