@@ -77,6 +77,15 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	for _, v := range p.GetChameleonType() {
 		appendDim(dims, "label-chameleon_type", v.String())
 	}
+
+	//servoState := lab.PeripheralState_BROKEN.String()
+	//switch p.GetServoState() {
+	//case inventory.Peripherals_SERVO_WORKING:
+	//	servoState = lab.PeripheralState_WORKING.String()
+	//case inventory.Peripherals_SERVO_NOT_CONNECTED:
+	//	servoState = lab.PeripheralState_NOT_CONNECTED.String()
+	//}
+	//dims = assignLastStringValueAndDropKey(dims, &servoState, "servo_state")
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
