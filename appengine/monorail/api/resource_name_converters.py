@@ -134,24 +134,24 @@ def ConvertHotlistName(hotlist_id):
   return HOTLIST_NAME_TMPL.format(hotlist_id=hotlist_id)
 
 
-def ConvertHotlistItemNames(cnxn, hotlist_id, services):
+def ConvertHotlistItemNames(cnxn, hotlist_id, items, services):
   # MonorailConnection, Hotlist, Services -> Sequence[str]
   """Takes a Hotlist and returns the Hotlist items' resource names.
 
   Args:
     cnxn: MonorailConnection object.
-    hotlist_id: ID of the Hotlist.
+    hotlist_id: ID of the Hotlist the items belong to.
+    items: HotlistItems to convert to resource names.
     services: Services object for connections to backend services.
 
   Returns:
     List of resource names of the Hotlist's items in the same order
-      that they appear in the Hotlist.
+      that they are given.
 
   Raises:
     NoSuchHotlistException if a Hotlist with the hotlist_id does not exist.
   """
-  hotlist = services.features.GetHotlist(cnxn, hotlist_id)
-  issue_ids = [item.issue_id for item in hotlist.items]
+  issue_ids = [item.issue_id for item in items]
 
   # {issue_id: (project_name, local_id),...}
   issue_refs_dict = services.issue.LookupIssueRefs(cnxn, issue_ids)
@@ -162,7 +162,7 @@ def ConvertHotlistItemNames(cnxn, hotlist_id, services):
     if project_name and local_id:
       names.append(
           HOTLIST_ITEM_NAME_TMPL.format(
-              hotlist_id=hotlist.hotlist_id,
+              hotlist_id=hotlist_id,
               project_name=project_name, local_id=local_id))
 
   return names
