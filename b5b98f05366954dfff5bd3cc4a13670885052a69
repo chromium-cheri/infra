@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "4257d27f_1bde938d",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-02-03T07:09:47Z",
+      "side": 1,
+      "message": "That is very good to know.\nBut I already implemented this on server and client. So don\u0027t want to change this here.\nI\u0027m planning to use prpc for swarming api, and let me replace request_uuid at that time.",
+      "parentUuid": "46023c48_cdad06e3",
+      "range": {
+        "startLine": 557,
+        "startChar": 20,
+        "endLine": 557,
+        "endChar": 24
+      },
+      "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a2611b4_0aad510e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-02-03T07:09:47Z",
+      "side": 1,
+      "message": "Changed to use build_id to generate UUID.",
+      "parentUuid": "f1f006d3_7844e15d",
+      "range": {
+        "startLine": 557,
+        "startChar": 29,
+        "endLine": 557,
+        "endChar": 37
+      },
+      "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c449fd7c_a7be19ed",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 3
@@ -77,6 +125,24 @@
       "side": 1,
       "message": "this is not the only place where compute_task_def is used. I this this is the right place to add request_uuid because it is more about the request to create the task rather than about the task definition",
       "parentUuid": "c449fd7c_a7be19ed",
+      "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41efab89_649e114a",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-02-03T07:09:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15c0aaaa_f70a03e4",
       "revId": "b5b98f05366954dfff5bd3cc4a13670885052a69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
