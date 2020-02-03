@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13e13f09_52afc0a4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/importing_adapter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-03T18:01:34Z",
+      "side": 1,
+      "message": "it\u0027s always empty?",
+      "range": {
+        "startLine": 316,
+        "startChar": 44,
+        "endLine": 316,
+        "endChar": 81
+      },
+      "revId": "fffaca6c51411e486f45e92abf4a61911ed1d156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
