@@ -5,6 +5,7 @@
 package swarming
 
 import (
+	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"infra/libs/skylab/inventory"
 )
 
@@ -77,6 +78,17 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	for _, v := range p.GetChameleonType() {
 		appendDim(dims, "label-chameleon_type", v.String())
 	}
+
+	if p != nil && p.ServoState != nil {
+		servoState := lab.PeripheralState_BROKEN.String()
+		switch p.GetServoState() {
+		case inventory.Peripherals_SERVO_WORKING:
+			servoState = lab.PeripheralState_WORKING.String()
+		case inventory.Peripherals_SERVO_NOT_CONNECTED:
+			servoState = lab.PeripheralState_NOT_CONNECTED.String()
+		}
+		dims["label-servo_state"] = []string{servoState}
+	}
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -89,5 +101,20 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		}
 	}
 	delete(d, "label-chameleon_type")
+
+	if ss, ok := getLastStringValue(d, "label-servo_state"); ok {
+		servoState := inventory.Peripherals_SERVO_BROKEN
+		if ssIndex, ok := lab.PeripheralState_value[ss]; ok {
+			switch lab.PeripheralState(ssIndex) {
+			case lab.PeripheralState_WORKING:
+				servoState = inventory.Peripherals_SERVO_WORKING
+			case lab.PeripheralState_NOT_CONNECTED:
+				servoState = inventory.Peripherals_SERVO_NOT_CONNECTED
+			}
+		}
+		p.ServoState = &servoState
+		delete(d, "label-servo_state")
+	}
+
 	return d
 }
