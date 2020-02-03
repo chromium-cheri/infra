@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a10dd8dc_1f9f1046",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-03T23:34:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d0e8895_004f3f4f",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "6fce2362be0b18dd536c4630fc5dc4e818998825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4afd2da_27b886f6",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8b76bfef_f281c090",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-03T23:34:52Z",
+      "side": 1,
+      "message": "SG, I\u0027ll will make the similar change for hotlist REs below in my next change.",
+      "parentUuid": "e4afd2da_27b886f6",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "6fce2362be0b18dd536c4630fc5dc4e818998825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "935d2409_45ef3f2a",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "6fce2362be0b18dd536c4630fc5dc4e818998825",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251ae0c7_64a1e92d",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-03T23:34:52Z",
+      "side": 1,
+      "message": "thx",
+      "parentUuid": "935d2409_45ef3f2a",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "6fce2362be0b18dd536c4630fc5dc4e818998825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
