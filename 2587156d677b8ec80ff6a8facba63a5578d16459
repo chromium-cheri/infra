@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2f25556_5e55dc52",
+        "filename": "appengine/monorail/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-04T22:57:27Z",
+      "side": 0,
+      "message": "FYI, from App Engine docs: \"If you don\u0027t specify a timezone, the schedule will be in UTC (also known as GMT).\" - https://cloud.google.com/appengine/docs/standard/python/config/cronref#syntax",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "2587156d677b8ec80ff6a8facba63a5578d16459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
