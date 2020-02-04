@@ -109,7 +109,8 @@ class ResourceNameConverterTest(unittest.TestCase):
         'hotlists/7739/items/goose.2']
     self.assertEqual(
         rnc.ConvertHotlistItemNames(
-            self.cnxn, self.hotlist_1.hotlist_id, self.services),
+            self.cnxn, self.hotlist_1.hotlist_id, self.hotlist_1.items,
+            self.services),
         expected_names)
 
   def testIngestIssueName_NotImplemented(self):
@@ -134,7 +135,9 @@ class ResourceNameConverterTest(unittest.TestCase):
 
   def testConvertIssueName(self):
     """We can create an Issue resource name from the project and local ID."""
-    self.assertEqual(rnc.ConvertIssueName('proj', 1), 'projects/proj/issues/1')
+    self.assertEqual(
+        rnc.ConvertIssueName(self.cnxn, 78901, self.services),
+        'projects/proj/issues/1')
 
   def testIngestUserNames(self):
     """We can get User IDs from User resource names."""

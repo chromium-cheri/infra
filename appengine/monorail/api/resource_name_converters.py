@@ -139,24 +139,24 @@ def ConvertHotlistName(hotlist_id):
   return HOTLIST_NAME_TMPL.format(hotlist_id=hotlist_id)
 
 
-def ConvertHotlistItemNames(cnxn, hotlist_id, services):
+def ConvertHotlistItemNames(cnxn, hotlist_id, items, services):
   # MonorailConnection, Hotlist, Services -> Sequence[str]
   """Takes a Hotlist and returns the Hotlist items' resource names.
 
   Args:
     cnxn: MonorailConnection object.
-    hotlist_id: ID of the Hotlist.
+    hotlist_id: ID of the Hotlist the items belong to.
+    items: HotlistItems to convert to resource names.
     services: Services object for connections to backend services.
 
   Returns:
     List of resource names of the Hotlist's items in the same order
-      that they appear in the Hotlist.
+      that they are given.
 
   Raises:
     NoSuchHotlistException if a Hotlist with the hotlist_id does not exist.
   """
-  hotlist = services.features.GetHotlist(cnxn, hotlist_id)
-  issue_ids = [item.issue_id for item in hotlist.items]
+  issue_ids = [item.issue_id for item in items]
 
   # {issue_id: (project_name, local_id),...}
   issue_refs_dict = services.issue.LookupIssueRefs(cnxn, issue_ids)
@@ -167,7 +167,7 @@ def ConvertHotlistItemNames(cnxn, hotlist_id, services):
     if project_name and local_id:
       names.append(
           HOTLIST_ITEM_NAME_TMPL.format(
-              hotlist_id=hotlist.hotlist_id,
+              hotlist_id=hotlist_id,
               project_name=project_name, local_id=local_id))
 
   return names
@@ -192,18 +192,47 @@ def IngestIssueName(name):
   raise Exception('Not implemented')
 
 
-def ConvertIssueName(project, local_id):
-  # str, int -> str
-  """Takes a project and local_id returns the corresponding Issue resource name.
+def ConvertIssueName(cnxn, issue_id, services):
+  # int -> str
+  """Takes an Issue ID and returns the corresponding Issue resource name.
 
   Args:
-    project: The string representing the project of the Issue.
-    local_id: The local_id of the issue.
+    mc: MonorailConnection object.
+    issue_id: The ID of the issue.
+    services: Service object.
 
   Returns:
     The resource name of the Issue.
   """
-  return ISSUE_NAME_TMPL.format(project=project, local_id=local_id)
+  return ConvertIssueNames(cnxn, [issue_id], services)[0]
+
+
+def ConvertIssueNames(cnxn, issue_ids, services):
+  # Sequence[int] -> Sequence[str]
+  """Takes Issue IDs and returns the Issue resource names.
+
+  Args:
+    cnxn: MonorailConnection object.
+    issue_ids: List of Issue IDs
+    services: Service object.
+
+  Returns:
+    List of Issue resource names in the same order as issue_ids
+
+  Raises:
+    NoSuchIssueException if an issue is not found.
+  """
+  names = []
+  issue_refs_dict = services.issue.LookupIssueRefs(cnxn, issue_ids)
+  for issue_id in issue_ids:
+    project, local_id = issue_refs_dict.get(issue_id, (None, None))
+    if project and local_id:
+      names.append(ISSUE_NAME_TMPL.format(project=project, local_id=local_id))
+    else:
+      raise exceptions.NoSuchIssueException
+
+  return names
+
 
 # Users
 

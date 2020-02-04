@@ -18,6 +18,27 @@ from services import service_manager
 
 class ConverterFunctionsTest(unittest.TestCase):
 
+  def setUp(self):
+    self.services = service_manager.Services(
+        issue=fake.IssueService(),
+        project=fake.ProjectService(),
+        user=fake.UserService(),
+        features=fake.FeaturesService())
+    self.cnxn = fake.MonorailConnection()
+    self.PAST_TIME = 12345
+    self.project_1 = self.services.project.TestAddProject(
+        'proj', project_id=789)
+    self.project_2 = self.services.project.TestAddProject(
+        'goose', project_id=788)
+    self.issue_1 = fake.MakeTestIssue(
+        self.project_1.project_id, 1, 'sum', 'New', 111,
+        project_name=self.project_1.project_name)
+    self.issue_2 = fake.MakeTestIssue(
+        self.project_2.project_id, 2, 'sum', 'New', 111,
+        project_name=self.project_2.project_name)
+    self.services.issue.TestAddIssue(self.issue_1)
+    self.services.issue.TestAddIssue(self.issue_2)
+
   def testConvertHotlist(self):
     """We can convert a Hotlist."""
     hotlist = fake.Hotlist(
@@ -51,3 +72,31 @@ class ConverterFunctionsTest(unittest.TestCase):
         summary=hotlist.summary,
         description=hotlist.description)
     self.assertEqual(converters.ConvertHotlist(hotlist), expected_api_hotlist)
+
+  def testConvertHotlistItems(self):
+    """We can convert HotlistItems."""
+    hotlist_item_fields = [
+        (78802, 11, 111, self.PAST_TIME, 'note2'),
+        (78901, 1, 222, self.PAST_TIME, 'note1')]
+    hotlist = fake.Hotlist(
+        'Hotlist-Name', 241, hotlist_item_fields=hotlist_item_fields)
+    api_items = converters.ConvertHotlistItems(
+        self.cnxn, hotlist.hotlist_id, hotlist.items, self.services)
+    self.assertEqual(
+        api_items,
+        [feature_objects_pb2.HotlistItem(
+            name='hotlist/241/items/proj.1',
+            issue='projects/proj/issues/1',
+            rank=2,
+            adder='users/111',
+            create_time=timestamp_pb2.Timestamp().set_seconds(self.PAST_TIME),
+            note='note2'
+        ),
+         feature_objects_pb2.HotlistItem(
+             name='hotlists/241/items/goose.2',
+             issue='projects/goose/issues/2',
+             rank='1',
+             adder='users/222',
+             create_time=timestamp_pb2.Timestamp().set_seconds(self.PAST_TIME),
+             note='note1'
+         )])
