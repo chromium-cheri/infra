@@ -78,7 +78,8 @@ class HotlistsServicerTest(unittest.TestCase):
     request = hotlists_pb2.RerankHotlistItemsRequest(
         name=rnc.ConvertHotlistName(self.hotlist_1.hotlist_id),
         hotlist_items=rnc.ConvertHotlistItemNames(
-            self.cnxn, self.hotlist_1.hotlist_id, self.services)[:2],
+            self.cnxn, self.hotlist_1.hotlist_id, self.hotlist_1.items,
+            self.services)[:2],
         target_position=0)
 
     mc = monorailcontext.MonorailContext(
