@@ -22,6 +22,30 @@
       "revId": "3461d5d6de75f8c0d2ef13da061caad97dff3a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1325bfc_e69edaa1",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-04T22:19:41Z",
+      "side": 0,
+      "message": "Why wouldn\u0027t you raise an error if the builder isn\u0027t found though? For legacy buckets without any builders, it\u0027s ok to schedule arbitrary builds?",
+      "parentUuid": "0541c3f8_e265c728",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 27
+      },
+      "revId": "3461d5d6de75f8c0d2ef13da061caad97dff3a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
