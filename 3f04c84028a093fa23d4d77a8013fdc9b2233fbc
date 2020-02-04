@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1520293f_caefa000",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-02-04T18:25:49Z",
+      "side": 1,
+      "message": "Can this list be a static property of the class or simply a singleton const?",
+      "revId": "3f04c84028a093fa23d4d77a8013fdc9b2233fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f73220a_46fba5b5",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-02-04T18:25:49Z",
+      "side": 1,
+      "message": "In the diff, we simply passed in the issue rather than converting to ref.\n`issue` is of type Issue, whereas issueStringToRef\u0027s first argument is of type IssueRefString",
+      "revId": "3f04c84028a093fa23d4d77a8013fdc9b2233fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
