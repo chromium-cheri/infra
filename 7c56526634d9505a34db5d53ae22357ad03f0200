@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "886ecf22_25785c71",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-04T00:08:05Z",
+      "side": 1,
+      "message": "oh, the server actually requires the value to look like UUID? that\u0027s actually an unfortunate design: some services may use string identifiers which wouldn\u0027t fit in UUID. It is not problem in buildbucket ONLY because buildbucket uses int64 identifiers.\n\nanother problem is that request_uuid design encourages the clients to use UUID, but UUID is rarely the right choice in a distributed application because it is not stable (because it is different for each attempt). As a counter example, build id IS stable because it is same each time we try to create a task for this build.\n\ni wish this as just \n\n  task_def[\u0027request_uuid\u0027] \u003d str(build_id)\n\nbut I understand if swarming would complain, so LGTM",
+      "range": {
+        "startLine": 557,
+        "startChar": 29,
+        "endLine": 557,
+        "endChar": 57
+      },
+      "revId": "7c56526634d9505a34db5d53ae22357ad03f0200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
