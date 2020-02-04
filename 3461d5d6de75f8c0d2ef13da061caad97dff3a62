@@ -46,6 +46,30 @@
       "revId": "3461d5d6de75f8c0d2ef13da061caad97dff3a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7157b961_ff702806",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-04T22:22:48Z",
+      "side": 0,
+      "message": "\u003e  For legacy buckets without any builders, it\u0027s ok to schedule arbitrary builds?\n\nthat\u0027s how it always worked. In the past buildbucket did not allow defining builders. \n\nfor legacy buckets, buildbucket does not have the list of builders, so if this CL is deployed, it will break all non-luci customers (e.g. chromecast)",
+      "parentUuid": "b1325bfc_e69edaa1",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 27
+      },
+      "revId": "3461d5d6de75f8c0d2ef13da061caad97dff3a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
