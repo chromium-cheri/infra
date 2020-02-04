@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3967585_d1a328b7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-04T19:19:17Z",
+      "side": 1,
+      "message": "would be simpler to put the if statement here and \nsimplify the condition by removing `not dependency` part\n\nthen after the loop it is just `return None`\n\nalso we wouldn\u0027t need `dependency` variable to begin with",
+      "range": {
+        "startLine": 336,
+        "startChar": 6,
+        "endLine": 336,
+        "endChar": 11
+      },
+      "revId": "91950e20076f11afa4e3668478c30060285e6de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44badbb4_61121190",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-04T19:19:17Z",
+      "side": 1,
+      "message": "here we get a indexed dict, turn it into an sequence and do a linear search instead of O(1) lookup in a hashtable.\n\nplease remove\n\nalso consider inlining",
+      "range": {
+        "startLine": 338,
+        "startChar": 53,
+        "endLine": 338,
+        "endChar": 64
+      },
+      "revId": "91950e20076f11afa4e3668478c30060285e6de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
