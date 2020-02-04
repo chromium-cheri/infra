@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdbebfca_e64ff82a",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-04T20:49:22Z",
+      "side": 1,
+      "message": "Should we include a method docstring, or, since it\u0027s non-public, just a comment that describes that this method does?\n\nhttps://www.python.org/dev/peps/pep-0008/#documentation-strings",
+      "revId": "d6e81f3801a9915d5fe69c92a6712f7c6671a639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ef7680_bf1e4f17",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-04T20:49:22Z",
+      "side": 1,
+      "message": "docs for method description, Args, and Returns?",
+      "revId": "d6e81f3801a9915d5fe69c92a6712f7c6671a639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
