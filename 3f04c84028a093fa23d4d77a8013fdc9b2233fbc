@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "40ebd96b_6607f730",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-04T23:08:47Z",
+      "side": 1,
+      "message": "Done, made this a const.",
+      "parentUuid": "1520293f_caefa000",
+      "revId": "3f04c84028a093fa23d4d77a8013fdc9b2233fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f73220a_46fba5b5",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3f04c84028a093fa23d4d77a8013fdc9b2233fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4aff84_5d974fb8",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-04T23:08:47Z",
+      "side": 1,
+      "message": "Good point. Passing in the issue only works for the ID column because we don\u0027t have full issue data for any of the other fields. For an issue type field, extractFieldValues() returns a string rather than an issue. \n\nThis comment made me realize my change had a small regression where hovering over the issue ID no longer showed the issue summary. To make this work for all issue fields, not just the viewed one, I added some code to make this use issue data from Redux if it exists. That structure will also make it a lot easier if we ever try to add back the strikethrough for closed issue feature.",
+      "parentUuid": "1f73220a_46fba5b5",
+      "revId": "3f04c84028a093fa23d4d77a8013fdc9b2233fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
