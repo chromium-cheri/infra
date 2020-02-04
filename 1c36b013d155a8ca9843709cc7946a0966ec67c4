@@ -22,6 +22,30 @@
       "revId": "1c36b013d155a8ca9843709cc7946a0966ec67c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94612772_36c38db4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/test_task_set.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-04T17:05:54Z",
+      "side": 1,
+      "message": "That rename\u0027s for another day (it makes sense to do it at the same time across the three CLs I created)",
+      "parentUuid": "de765879_07907ff5",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "1c36b013d155a8ca9843709cc7946a0966ec67c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
