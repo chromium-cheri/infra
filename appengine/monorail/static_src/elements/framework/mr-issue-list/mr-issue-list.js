@@ -478,7 +478,7 @@ export class MrIssueList extends connectStore(LitElement) {
 
         ${this.columns.map((column) => html`
           <td class="col-${column.toLowerCase()}">
-            ${this._renderCell(column, issue) || EMPTY_FIELD_VALUE}
+            ${this._renderCell(column, issue)}
           </td>
         `)}
 
@@ -496,29 +496,37 @@ export class MrIssueList extends connectStore(LitElement) {
    * @private
    */
   _renderCell(column, issue) {
-    // Fields that need to render more than strings happen first.
-    switch (column.toLowerCase()) {
-      case 'id':
-        return html`
-           <mr-issue-link
-            .projectName=${this.projectName}
-            .issue=${issue}
-            .queryParams=${this._queryParams}
-            short
-          ></mr-issue-link>
-        `;
-      case 'summary':
-        return html`
-          ${issue.summary}
-          ${labelRefsToOneWordLabels(issue.labelRefs).map(({label}) => html`
-            <a
-              class="summary-label"
-              href="${this._baseUrl()}?q=label%3A${label}"
-            >${label}</a>
-          `)}
-        `;
+    const columnName = column.toLowerCase();
+    if (columnName === 'summary') {
+      return html`
+        ${issue.summary}
+        ${labelRefsToOneWordLabels(issue.labelRefs).map(({label}) => html`
+          <a
+            class="summary-label"
+            href="${this._baseUrl()}?q=label%3A${label}"
+          >${label}</a>
+        `)}
+      `;
     }
     const values = this.extractFieldValues(issue, column);
+
+    if (!values.length) return EMPTY_FIELD_VALUE;
+
+    // TODO(zhangtiff): Make this based on the "ISSUE" field type rather than a
+    // hardcoded list of issue fields.
+    if (['id', 'mergedinto', 'blockedon', 'blocking'].includes(columnName)) {
+      return values.map((issueRefString, i) => {
+        const ref = issueStringToRef(issueRefString, this.projectName);
+        return html`
+          <mr-issue-link
+            .projectName=${this.projectName}
+            .issue=${ref}
+            .queryParams=${this._queryParams}
+            short
+          ></mr-issue-link>${values.length - 1 > i ? ', ' : ''}
+        `;
+      });
+    }
     return values.join(', ');
   }
 
