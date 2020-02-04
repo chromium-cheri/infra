@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b750192_83043190",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-04T02:35:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef3029d_5894869b",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 51
+      },
+      "revId": "08a6c1f865862ce6dc7fa5ccabeeaa4481ca1c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44d7da5c_99c6123b",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-03T23:29:12Z",
       "side": 1,
       "message": "servoState \u003d Peripherals_ServoState(ssIndex)?",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 4
+      },
+      "revId": "08a6c1f865862ce6dc7fa5ccabeeaa4481ca1c07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd58e785_04c71767",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-04T02:35:13Z",
+      "side": 1,
+      "message": "The indexes are different because the scope is less and it helps to visual show matching of the values",
+      "parentUuid": "44d7da5c_99c6123b",
       "range": {
         "startLine": 108,
         "startChar": 3,
