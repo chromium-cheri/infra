@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ed3f0f2_b73e6851",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-04T22:07:11Z",
+      "side": 1,
+      "message": "the first value is used as the default if the value is unrecognized.  You should have either an INVALID or UNKNOWN default, or some valid fallback default value.  I\u0027m not sure you want BROKEN as the fallback, compared to NOT_CONNECTED or potential future values.\n\nAlso, what does NOT_CONNECTED mean?  The servo is missing?  The servo is not connected to the DUT?  The servo is not connected to the servo host?  The servo host is not connected to the network?  Why distinguish it from BROKEN?",
+      "revId": "e0ec1740d69c31accb116e634c9072299a93b6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c68370b_a68a78db",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-04T22:07:11Z",
+      "side": 1,
+      "message": "What\u0027s the difference between the lab and inventory protos?",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "e0ec1740d69c31accb116e634c9072299a93b6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
