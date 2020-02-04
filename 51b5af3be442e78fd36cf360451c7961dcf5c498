@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46a9599e_52c926b7",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-04T23:43:16Z",
+      "side": 1,
+      "message": "Hmm. I wasn\u0027t able to find Collection, can you point me to the docs we\u0027re using for our type hints so that I can follow the same pattern?\n\nP.S. As I was looking into this it seems Iterable might be the most generic acceptable type here.\n\nSimilarly we could consider returning Mapping rather than dict\n\nThese were the docs I found\n- https://mypy.readthedocs.io/en/stable/cheat_sheet.html\n- https://cpython-test-docs.readthedocs.io/en/latest/library/typing.html",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 39
+      },
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d48d9d7b_f1135da7",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-04T23:43:16Z",
+      "side": 1,
+      "message": "Would it be feasible to add a test for converting an issue that can\u0027t be found?",
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd59069_382d353e",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-04T23:43:16Z",
+      "side": 1,
+      "message": "if this is None, we probably need to error?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f6c1e7_09a1f1ac",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-04T23:43:16Z",
+      "side": 1,
+      "message": "I might be missing something, but if any of these aren\u0027t found, we probably don\u0027t want to include None as an item?",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
