@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0fabc683_4de44763",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-04T23:24:45Z",
+      "side": 1,
+      "message": "Thanks for the pointer on non-public methods! Updated",
+      "parentUuid": "cdbebfca_e64ff82a",
+      "revId": "d6e81f3801a9915d5fe69c92a6712f7c6671a639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15ef7680_bf1e4f17",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-02-04T20:49:22Z",
       "side": 1,
       "message": "docs for method description, Args, and Returns?",
+      "revId": "d6e81f3801a9915d5fe69c92a6712f7c6671a639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348d847b_e9170efc",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-04T23:24:45Z",
+      "side": 1,
+      "message": "Thanks for catching this. I lost it when messing around with the auto formatting :)",
+      "parentUuid": "15ef7680_bf1e4f17",
       "revId": "d6e81f3801a9915d5fe69c92a6712f7c6671a639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
