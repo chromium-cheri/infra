@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea0771b5_b35db5e8",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-tabs/mr-tabs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-05T22:51:02Z",
+      "side": 1,
+      "message": "If we put a plain, li {} style block ahead of li.selected {}, could we get away with dropping the :not selector? It seems to me that we could make use of how styles cacade here to simplify things.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "306c4ec70051679bb1cdc09c4b943d38c59d07ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203ec1f5_9f94f647",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-tabs/mr-tabs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-05T22:51:02Z",
+      "side": 1,
+      "message": "Nit: Consider adding a right margin to these icons so there\u0027s a bit more spacing between the icon and the text. (ie: maybe 4px or 8px might work well in this case)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "306c4ec70051679bb1cdc09c4b943d38c59d07ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff8c89c_fbe73d15",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-tabs/mr-tabs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-05T22:51:02Z",
+      "side": 1,
+      "message": "For this kind of style, I often like to use border-bottom rather than creating an extra element since I tend to think it\u0027s a bit simpler. With that approach, non-selected elements could be given a transparent border-bottom of the same height so that they have the exact same sizing as selected elements. \n\nie, something like: \n\nli {\n  border-bottom: 2px solid transparent;\n}\n\nli.selected {\n  border-bottom: 2px solid var(--chops-primary-accent-color);\n}",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "306c4ec70051679bb1cdc09c4b943d38c59d07ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc28d16_57b02324",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-tabs/mr-tabs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-05T22:51:02Z",
+      "side": 1,
+      "message": "Nit: complete TODO comment?",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "306c4ec70051679bb1cdc09c4b943d38c59d07ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ced3b580_e3516cfe",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-header/mr-hotlist-header.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-05T22:51:02Z",
+      "side": 1,
+      "message": "If we wanted to reduce the need for an extra wrapper element, we could use role\u003d\"navigation\"",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "306c4ec70051679bb1cdc09c4b943d38c59d07ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
