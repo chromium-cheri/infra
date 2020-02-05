@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b264bb9b_99fbe5d4",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-05T19:29:52Z",
+      "side": 1,
+      "message": "note: this will add O(build_requests) sequential RPCs for each put_batch RPC for legacy buckets going forward. Before this CL, it did O(unique_buckets) concurrent RPCs. This will affect all Skia RPCs. \nLogs: https://pantheon.corp.google.com/logs/query;query\u003d%0AprotoPayload.resource:%22%2F_ah%2Fapi%2Fbuildbucket%2Fv1%2Fbuilds%2Fbatch%22%0AprotoPayload.method:%22PUT%22%0ANOT%20%28%22is%20creating%201%20builds%22%29%0A%22is%20creating%22?project\u003dcr-buildbucket\u0026query\u003d%0A\n\nanecdotally, there is a log entry indicating that Skia created 35 builds in a single RPC, so this will 35 sequential RPCs.\n\ncan we restore \n\n  bucket_cfgs \u003d yield config.get_buckets_async(bucket_ids)\n  etc\n\nfrom the original code?",
+      "revId": "6858c8fe672d71f59ba5eee0c9f4f2753aa44c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
