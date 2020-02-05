@@ -6,6 +6,8 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+from google.protobuf import timestamp_pb2
+
 from api import resource_name_converters as rnc
 from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import issue_objects_pb2
@@ -42,3 +44,52 @@ def ConvertHotlist(hotlist):
     api_hotlist.hotlist_privacy = (
         feature_objects_pb2.Hotlist.HotlistPrivacy.Value('PUBLIC'))
   return api_hotlist
+
+
+def ConvertHotlistItems(cnxn, hotlist_id, items, services):
+  # Sequence[proto.features_pb2.HotlistItem] -> Sequence[
+  #    api_proto.feature_objects_pb2.Hotlist]
+  """Convert a List of protorpc HotlistItems into a List of protoc HotlistItems.
+
+  Args:
+    cnxn: MonorailConnection object.
+    hotlist_id: ID of the Hotlist the items belong to.
+    items: List of HotlistItem protorpc objects.
+    services: Services object for connections to backend services.
+
+  Returns:
+    List of protoc HotlistItems in the same order they are given in `items`.
+  """
+  api_items = []
+  issue_ids = [item.issue_id for item in items]
+  resource_names_dict = rnc.ConvertHotlistItemNames(
+      cnxn, hotlist_id, issue_ids, services)
+  issue_names_dict = rnc.ConvertIssueNames(cnxn, issue_ids, services)
+  adder_names_dict = rnc.ConvertUserNames([item.adder_id for item in items])
+
+  # Generate user friendly ranks (0, 1, 2, 3,...) that are exposed to API
+  # clients, instead of using padded ranks (1, 11, 21, 31,...).
+  sorted_ranks = sorted(item.rank for item in items)
+  friendly_ranks_dict = {
+      rank: friendly_rank for friendly_rank, rank in enumerate(sorted_ranks, 1)
+  }
+
+  for item in items:
+    resource_name = resource_names_dict.get(item.issue_id)
+    if not resource_name:
+      logging.info('issue %d not found.' % item.issue_id)
+      continue
+    issue_name = issue_names_dict.get(item.issue_id)
+    if not issue_name:
+      logging.info('issue %d not found.' % item.issue_id)
+      continue
+    api_items.append(
+        feature_objects_pb2.HotlistItem(
+            name=resource_name,
+            issue=issue_name,
+            rank=friendly_ranks_dict[item.rank],
+            adder=adder_names_dict.get(item.adder_id),
+            create_time=timestamp_pb2.Timestamp().set_seconds(item.date_added),
+            note=item.note))
+
+  return api_items
