@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2c4a9c8f_aa723fc5",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-05T00:41:06Z",
+      "side": 1,
+      "message": "Made default as UNKNOWN and sync up the enum. NOT_CONNECTED - device is registered but cannot be validated by ping. BROKEN - after repairing process we find out we cannot fix the device and required that device exist but required manual repairing or verification (future implementation). \nAfter first step by replacing servo to servo_state states will be revisited",
+      "parentUuid": "0ed3f0f2_b73e6851",
+      "revId": "e0ec1740d69c31accb116e634c9072299a93b6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c68370b_a68a78db",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "e0ec1740d69c31accb116e634c9072299a93b6a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e00bc9_99e02361",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-05T00:41:06Z",
+      "side": 1,
+      "message": "Previously I wanted to create separate enums instead sync two enums in different repositories. Now they are sync.",
+      "parentUuid": "7c68370b_a68a78db",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "e0ec1740d69c31accb116e634c9072299a93b6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
