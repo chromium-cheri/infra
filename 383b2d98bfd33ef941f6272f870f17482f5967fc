@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f35ac021_d325e45c",
+        "filename": "appengine/monorail/doc/triage.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-05T21:53:53Z",
+      "side": 1,
+      "message": "FYI, if we fixed https://crbug.com/monorail/7149, we could potentially create a single query view that shows both Sheriff Bot and Monorail triage issues. \n\nUntil then, looking at two separate screens is probably the easiest thing to do, but worth noting that we do have the backend ready to solve the multi-project search problem.",
+      "range": {
+        "startLine": 14,
+        "startChar": 115,
+        "endLine": 14,
+        "endChar": 265
+      },
+      "revId": "383b2d98bfd33ef941f6272f870f17482f5967fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
