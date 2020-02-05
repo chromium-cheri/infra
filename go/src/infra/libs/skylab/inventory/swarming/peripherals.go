@@ -5,6 +5,7 @@
 package swarming
 
 import (
+	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"infra/libs/skylab/inventory"
 )
 
@@ -77,6 +78,12 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	for _, v := range p.GetChameleonType() {
 		appendDim(dims, "label-chameleon_type", v.String())
 	}
+
+	if p != nil && p.ServoState != nil {
+		if ss, ok := lab.PeripheralState_name[int32(p.GetServoState())]; ok {
+			dims["label-servo_state"] = []string{ss}
+		}
+	}
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -89,5 +96,15 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		}
 	}
 	delete(d, "label-chameleon_type")
+
+	if ss, ok := getLastStringValue(d, "label-servo_state"); ok {
+		servoState := inventory.PeripheralState_UNKNOWN
+		if ssIndex, ok := lab.PeripheralState_value[ss]; ok {
+			servoState = inventory.PeripheralState(ssIndex)
+		}
+		p.ServoState = &servoState
+		delete(d, "label-servo_state")
+	}
+
 	return d
 }

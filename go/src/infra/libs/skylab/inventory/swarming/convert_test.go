@@ -38,6 +38,7 @@ peripherals: {
   wificell: true
   stylus: true
   servo: true
+  servo_state: 1
   mimo: true
   huddly: true
   conductive: true
@@ -140,6 +141,7 @@ var fullDimensions = Dimensions{
 	"label-touchpad":         {"True"},
 	"label-touchscreen":      {"True"},
 	"label-servo":            {"True"},
+	"label-servo_state":      {"WORKING"},
 	"label-sku":              {"skuval"},
 	"label-brand":            {"HOMH"},
 	"label-router_802_11ax":  {"True"},
@@ -184,6 +186,64 @@ func TestConvertFull(t *testing.T) {
 	}
 	got := Convert(&ls)
 	if diff := pretty.Compare(fullDimensions, got); diff != "" {
+		t.Errorf("labels differ -want +got, %s", diff)
+	}
+}
+
+func TestConvertServoStateWorking(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+	protoText := `
+peripherals: {
+  servo_state: 1
+}
+`
+	var dims = Dimensions{
+		"label-servo_state": {"WORKING"},
+	}
+	if err := proto.UnmarshalText(protoText, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if diff := pretty.Compare(dims, got); diff != "" {
+		t.Errorf("labels differ -want +got, %s", diff)
+	}
+}
+
+func TestConvertServoStateNotConnected(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+	protoText := `
+peripherals: {
+  servo_state: 2
+}
+`
+	var dims = Dimensions{
+		"label-servo_state": {"NOT_CONNECTED"},
+	}
+	if err := proto.UnmarshalText(protoText, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if diff := pretty.Compare(dims, got); diff != "" {
+		t.Errorf("labels differ -want +got, %s", diff)
+	}
+}
+
+func TestConvertServoStateAnyOtherValueDoNotConvert(t *testing.T) {
+	t.Parallel()
+	var ls inventory.SchedulableLabels
+	protoText := `
+peripherals: {
+  servo_state: 5
+}
+`
+	var dims = Dimensions{}
+	if err := proto.UnmarshalText(protoText, &ls); err != nil {
+		t.Fatalf("Error unmarshalling example text: %s", err)
+	}
+	got := Convert(&ls)
+	if diff := pretty.Compare(dims, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
