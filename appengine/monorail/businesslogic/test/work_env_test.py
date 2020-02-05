@@ -1826,7 +1826,7 @@ class WorkEnvTest(unittest.TestCase):
 
   @mock.patch(
       'features.send_notifications.PrepareAndSendIssueChangeNotification')
-  def testUpdateIssue_MergeInto(self, _fake_pasicn):
+  def testUpdateIssue_MergeInto(self, fake_pasicn):
     """We can merge issue 1 into issue 2, including CCs and starrers."""
     self.SignIn()
     issue = fake.MakeTestIssue(789, 1, 'summary', 'Available', 111)
@@ -1861,6 +1861,28 @@ class WorkEnvTest(unittest.TestCase):
     target_starrers = self.services.issue_star.LookupItemStarrers(
         'cnxn', issue2.issue_id)
     self.assertItemsEqual([111, 222, 333, 555], target_starrers)
+    # Notification emails are sent twice (because merging implies two issues).
+    commentIssue2 = comments[-1]
+    commentsIssue = self.services.issue.GetCommentsForIssue(
+        'cnxn', issue.issue_id)
+    commentIssue = commentsIssue[-1]
+    execute_calls = [
+        mock.call(
+            issue2.issue_id,
+            'testing-app.appspot.com',
+            111,
+            send_email=True,
+            comment_id=commentIssue2.id),
+        mock.call(
+            issue.issue_id,
+            'testing-app.appspot.com',
+            111,
+            send_email=True,
+            old_owner_id=111,
+            comment_id=commentIssue.id)
+    ]
+    fake_pasicn.assert_has_calls(execute_calls)
+    self.assertEqual(2, fake_pasicn.call_count)
 
   def testUpdateIssue_MergeIntoRestrictedIssue(self):
     """We cannot merge into an issue we cannot view and edit."""
