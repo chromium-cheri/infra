@@ -134,21 +134,33 @@ func addFailedDevice(ctx context.Context, failedDevices *[]*api.DeviceOpResult, 
 
 func getDeviceConfigData(ctx context.Context, extendedData []*api.ExtendedDeviceData) ([]*api.ExtendedDeviceData, []*api.DeviceOpResult) {
 	// Start to retrieve device config data.
-	devCfgIds := make([]*device.ConfigId, len(extendedData))
-	for i, d := range extendedData {
+	// Filter out duplicated device ids.
+	devCfgIds := make([]*device.ConfigId, 0, len(extendedData))
+	idToDevCfg := map[string]*device.Config{}
+	for _, d := range extendedData {
+		convertedID := deviceconfig.ConvertValidDeviceConfigID(d.LabConfig.GetDeviceConfigId())
+		if _, found := idToDevCfg[convertedID.String()]; found {
+			continue
+		}
 		logging.Debugf(ctx, "before convert: %s", d.LabConfig.DeviceConfigId.String())
-		devCfgIds[i] = deviceconfig.ConvertValidDeviceConfigID(d.LabConfig.DeviceConfigId)
-		logging.Debugf(ctx, "real device config ID: %s", devCfgIds[i].String())
+		logging.Debugf(ctx, "real device config ID: %s", convertedID.String())
+		devCfgIds = append(devCfgIds, convertedID)
+		idToDevCfg[convertedID.String()] = nil
+
 	}
 	devCfgs, err := getDeviceConfigFunc(ctx, devCfgIds)
-	newExtendedData := make([]*api.ExtendedDeviceData, 0, len(extendedData))
-	failedDevices := make([]*api.DeviceOpResult, 0, len(extendedData))
 	for i := range devCfgs {
 		if err == nil || err.(errors.MultiError)[i] == nil {
-			extendedData[i].DeviceConfig = devCfgs[i].(*device.Config)
+			idToDevCfg[devCfgIds[i].String()] = devCfgs[i].(*device.Config)
 		} else {
-			logging.Warningf(ctx, "Ignored error: cannot get device config for %v", devCfgs[i])
+			logging.Warningf(ctx, "Ignored error: cannot get device config for %v: %v", devCfgs[i], err.(errors.MultiError)[i])
 		}
+	}
+	newExtendedData := make([]*api.ExtendedDeviceData, 0, len(extendedData))
+	failedDevices := make([]*api.DeviceOpResult, 0, len(extendedData))
+	for i := range extendedData {
+		convertedID := deviceconfig.ConvertValidDeviceConfigID(extendedData[i].LabConfig.GetDeviceConfigId())
+		extendedData[i].DeviceConfig = idToDevCfg[convertedID.String()]
 		newExtendedData = append(newExtendedData, extendedData[i])
 	}
 	return newExtendedData, failedDevices
