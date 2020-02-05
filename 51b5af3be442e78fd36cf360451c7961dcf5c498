@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "56e49567_9e8f0335",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-05T00:36:31Z",
+      "side": 1,
+      "message": "Thank you for the proper pointer! I see it was adding in 3.6 which must be why it wasn\u0027t in those other docs I dug up.\n\nI agree with you original choice to use Collection because we don\u0027t care about the order.\n\nFor the return type, I would recommend Mapping so that we don\u0027t commit to returning something mutable.",
+      "parentUuid": "30b37484_2a2901a4",
+      "range": {
+        "startLine": 144,
+        "startChar": 29,
+        "endLine": 144,
+        "endChar": 39
+      },
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d48d9d7b_f1135da7",
         "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
         "patchSetId": 5
@@ -81,6 +105,24 @@
       "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "135b9c79_7ea54305",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-05T00:36:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "17f7e9cd_e87e9239",
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "5a8903c5_2a5fb97a",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-05T00:36:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "71ace9a1_5d8b7e1e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 63
+      },
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77f6c1e7_09a1f1ac",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 5
@@ -175,6 +241,30 @@
       "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4849a5e_26d8ebbd",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-05T00:36:31Z",
+      "side": 1,
+      "message": "Ah! yes, I missed the nuance between the different methods. I agree with you on not polluting the code with unnecessary checks where we can avoid it.",
+      "parentUuid": "5dc912ea_080f9d1e",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "51b5af3be442e78fd36cf360451c7961dcf5c498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
