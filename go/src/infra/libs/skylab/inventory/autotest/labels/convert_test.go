@@ -39,6 +39,7 @@ peripherals: {
   wificell: true
   stylus: true
   servo: true
+  servo_state: 3
   mimo: true
   huddly: true
   conductive: true
@@ -150,6 +151,7 @@ var fullLabels = []string{
 	"reference_design:reef",
 	"router_802_11ax",
 	"servo",
+	"servo_state:broken",
 	"sku:eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB",
 	"storage:storageval",
 	"stylus",
