@@ -16,6 +16,24 @@
       "revId": "6858c8fe672d71f59ba5eee0c9f4f2753aa44c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c6f062_a08cbbce",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-06T00:26:19Z",
+      "side": 1,
+      "message": "I suppose, then we don\u0027t gain any advantage until Builder is removed from Bucket (which is blocked on updating it everywhere). As is we\u0027d gain the advantage now.\n\nWe could also accumulate a list of builders where builder_cfg did not exist, then get_multi all the relevant buckets and check them at once. I\u0027ve done that here, let me know if you still prefer to restore the original.",
+      "parentUuid": "b264bb9b_99fbe5d4",
+      "revId": "6858c8fe672d71f59ba5eee0c9f4f2753aa44c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
