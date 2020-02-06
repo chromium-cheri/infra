@@ -34,6 +34,24 @@
       "revId": "6858c8fe672d71f59ba5eee0c9f4f2753aa44c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c008a1_a8194423",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-06T17:20:09Z",
+      "side": 1,
+      "message": "\u003e I suppose, then we don\u0027t gain any advantage until Builder is removed from Bucket (which is blocked on updating it everywhere). As is we\u0027d gain the advantage now.\n\nSomeone complains about ScheduleBuild RPC latency? FWIU vast majority of builds are created by CQ.\n\nI think you are only way CL away from deleting builder configs from Bucket entity. I think *this* is the only place where Builder entity is read.\n\n\u003e \n\u003e We could also accumulate a list of builders where builder_cfg did not exist, then get_multi all the relevant buckets and check them at once. I\u0027ve done that here, let me know if you still prefer to restore the original.\n\ni don\u0027t see how PS4 is better than original. Both unconditionally make O(buckets) parallel RPCs, e.g. PS4 doesn\u0027t check \"if I have at least one not_found_exception, then I am going to fetch buckets\", but PS4 has more code and the complexity crept into NewBuild (I don\u0027t think not_found_exception is good there because no one else needs it besides this func. If anything, it would be better to have a local dict {new_build: not_found_exception}\n\nso yeah, I think the original version was simpler and AS performant.\nalso note that in the vast majority of cases, all builds in the request are for the same bucket. So unique_buckets:builders ratio 30:1 often.",
+      "parentUuid": "08c6f062_a08cbbce",
+      "revId": "6858c8fe672d71f59ba5eee0c9f4f2753aa44c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
