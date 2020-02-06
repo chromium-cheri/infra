@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "50098134_91c116f8",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-06T01:21:05Z",
+      "side": 1,
+      "message": "These are both great reasons to not use it.\n\nI didn\u0027t know protos didn\u0027t accept generators for repeated fields.\n\n(Outside of Monorail, where I agree we don\u0027t want to mix patterns, the main benefit in my opinion is simpler syntax. \n\nMinor other benefits are performance and encouraging callers by default not to assume they\u0027re getting a list rather than a sequence or iterator)",
+      "parentUuid": "bd1d9a4e_427c36dc",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "69e5f6453e803c080ef87e9b97c019cf2e2255e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "595609fd_f715e0fe",
         "filename": "appengine/monorail/api/v1/test/converters_test.py",
         "patchSetId": 9
