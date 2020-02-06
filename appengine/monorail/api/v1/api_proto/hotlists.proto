@@ -135,3 +135,9 @@ message RerankHotlistItemsRequest {
   // `target_position` must be between 0 and (# hotlist items - # items being moved).
   uint32 target_position = 3 [ (google.api.field_behavior) = REQUIRED ];
 }
+
+
+message HotlistItemsPagination {
+  uint64 start = 1;
+  ListHotlistItemsRequest previous_request = 2;
+}
