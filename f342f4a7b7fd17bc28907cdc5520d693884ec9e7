@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fd44fb7b_d8dd274b",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T18:34:01Z",
+      "side": 1,
+      "message": "Agree. I can\u0027t find standards on this and prefer to keep this in issues.proto.",
+      "parentUuid": "676f342b_e58c3538",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "f342f4a7b7fd17bc28907cdc5520d693884ec9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a7c3891_430ee27f",
         "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-06T04:33:06Z",
       "side": 1,
       "message": "I wasn\u0027t sure how exhaustive to be in describing how query works. The user guide doesn\u0027t go into too much detail about it either.\n\nOne thing I didn\u0027t note was our support for \u0027me\u0027 -- if we want to continue that.\n\nFeedback welcome.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "f342f4a7b7fd17bc28907cdc5520d693884ec9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b151752_c0dfbca0",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T18:34:01Z",
+      "side": 1,
+      "message": "I think we should pull the search tips found here: https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/templates/tracker/issue-search-tips.ezt\n\ninto some md doc (update it with more info) and then link to it here. \n\nAnd other than linking to the doc we should just mention that `query` takes any number of field search expressions followed by free text search key words.\n\nFor now maybe we can just link to the ezt file and add a TODO bug for copying/transferring the ezt page into a md file.",
+      "parentUuid": "4a7c3891_430ee27f",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -68,6 +116,30 @@
       "revId": "f342f4a7b7fd17bc28907cdc5520d693884ec9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1310ca7_c0067b66",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T18:34:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5db8b563_8ab3281f",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "f342f4a7b7fd17bc28907cdc5520d693884ec9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

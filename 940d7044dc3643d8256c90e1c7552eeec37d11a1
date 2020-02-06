@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f7e77b7_9aa100a8",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T18:34:01Z",
+      "side": 1,
+      "message": "nit: rm extra space",
+      "range": {
+        "startLine": 55,
+        "startChar": 56,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "940d7044dc3643d8256c90e1c7552eeec37d11a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
