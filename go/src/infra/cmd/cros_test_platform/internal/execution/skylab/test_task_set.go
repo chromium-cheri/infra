@@ -8,6 +8,7 @@ import (
 	"context"
 	"infra/cmd/cros_test_platform/internal/execution/swarming"
 	"math"
+	"time"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
@@ -25,9 +26,9 @@ type testTaskSet struct {
 	tasks         []*task
 }
 
-func newTestTaskSet(invocation *steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) (*testTaskSet, error) {
+func newTestTaskSet(invocation *steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string, deadline time.Time) (*testTaskSet, error) {
 	t := testTaskSet{runnable: true, Name: invocation.GetTest().GetName()}
-	t.argsGenerator = argsGenerator{invocation: invocation, params: params, workerConfig: workerConfig, parentTaskID: parentTaskID}
+	t.argsGenerator = argsGenerator{invocation: invocation, params: params, workerConfig: workerConfig, parentTaskID: parentTaskID, deadline: deadline}
 	t.maxAttempts = 1 + int(inferTestMaxRetries(invocation))
 	return &t, nil
 }

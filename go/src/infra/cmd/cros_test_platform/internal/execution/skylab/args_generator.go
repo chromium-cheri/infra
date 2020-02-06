@@ -29,6 +29,7 @@ type argsGenerator struct {
 	params       *test_platform.Request_Params
 	workerConfig *config.Config_SkylabWorker
 	parentTaskID string
+	deadline     time.Time
 }
 
 // CheckConsistency checks the internal consistency of the various inputs to the
