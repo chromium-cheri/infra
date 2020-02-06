@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package skylab
+package args
 
 import (
 	"context"
@@ -24,25 +24,30 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
-type argsGenerator struct {
-	invocation   *steps.EnumerationResponse_AutotestInvocation
-	params       *test_platform.Request_Params
-	workerConfig *config.Config_SkylabWorker
-	parentTaskID string
+// Generator defines the set of inputs for creating a request.Args object.
+type Generator struct {
+	// Invocation describes test harness-level data and metadata.
+	Invocation *steps.EnumerationResponse_AutotestInvocation
+	// Params describes scheduling parameters and task-level metadata.
+	Params *test_platform.Request_Params
+	// WorkerConfig describes the skylab_swarming_worker-specific environment.
+	WorkerConfig *config.Config_SkylabWorker
+	// ParentTaskID is the Swarming ID of the CTP task.
+	ParentTaskID string
 }
 
 // CheckConsistency checks the internal consistency of the various inputs to the
 // argument generation logic.
-func (a *argsGenerator) CheckConsistency() error {
+func (a *Generator) CheckConsistency() error {
 	el := a.enumerationInventoryLabels()
 
-	rb := a.params.GetSoftwareAttributes().GetBuildTarget().GetName()
+	rb := a.Params.GetSoftwareAttributes().GetBuildTarget().GetName()
 	eb := el.GetBoard()
 	if nonEmptyAndDifferent(rb, eb) {
 		return errors.Reason("incompatible board dependency: request (%s) vs. enumeration (%s)", rb, eb).Err()
 	}
 
-	rm := a.params.GetHardwareAttributes().GetModel()
+	rm := a.Params.GetHardwareAttributes().GetModel()
 	em := el.GetModel()
 	if nonEmptyAndDifferent(rm, em) {
 		return errors.Reason("incompatible model dependency: request (%s) vs. enumeration (%s)", rm, em).Err()
@@ -60,8 +65,8 @@ func nonEmptyAndDifferent(a, b string) bool {
 	return a != "" && b != "" && a != b
 }
 
-func (a *argsGenerator) enumerationInventoryLabels() *inventory.SchedulableLabels {
-	deps := a.invocation.Test.Dependencies
+func (a *Generator) enumerationInventoryLabels() *inventory.SchedulableLabels {
+	deps := a.Invocation.Test.Dependencies
 	flatDims := make([]string, len(deps))
 	for i, dep := range deps {
 		flatDims[i] = dep.Label
@@ -69,10 +74,10 @@ func (a *argsGenerator) enumerationInventoryLabels() *inventory.SchedulableLabel
 	return labels.Revert(flatDims)
 }
 
-func (a *argsGenerator) getUnsupportedDependencies() []string {
+func (a *Generator) getUnsupportedDependencies() []string {
 	el := a.enumerationInventoryLabels()
-	unsupported := stringset.New(len(a.invocation.Test.Dependencies))
-	for _, dep := range a.invocation.Test.Dependencies {
+	unsupported := stringset.New(len(a.Invocation.Test.Dependencies))
+	for _, dep := range a.Invocation.Test.Dependencies {
 		unsupported.Add(dep.Label)
 	}
 	for _, label := range labels.Convert(el) {
@@ -86,7 +91,7 @@ func (a *argsGenerator) getUnsupportedDependencies() []string {
 
 // GenerateArgs generates request.Args, combining all the inputs to
 // argsGenerator.
-func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) {
+func (a *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
 	isClient, err := a.isClientTest()
 	if err != nil {
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
@@ -107,13 +112,13 @@ func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) 
 	a.addKeyvalsForDisplayName(ctx, kv)
 
 	cmd := &worker.Command{
-		TaskName:        a.invocation.Test.Name,
+		TaskName:        a.Invocation.Test.Name,
 		ClientTest:      isClient,
 		OutputToIsolate: true,
-		TestArgs:        a.invocation.TestArgs,
+		TestArgs:        a.Invocation.TestArgs,
 		Keyvals:         kv,
 	}
-	cmd.Config(wrap(a.workerConfig))
+	cmd.Config(wrap(a.WorkerConfig))
 
 	labels, err := a.inventoryLabels()
 	if err != nil {
@@ -123,38 +128,51 @@ func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) 
 	return request.Args{
 		Cmd:                     *cmd,
 		SchedulableLabels:       *labels,
-		Dimensions:              a.params.GetFreeformAttributes().GetSwarmingDimensions(),
-		ParentTaskID:            a.parentTaskID,
-		Priority:                a.params.GetScheduling().GetPriority(),
+		Dimensions:              a.Params.GetFreeformAttributes().GetSwarmingDimensions(),
+		ParentTaskID:            a.ParentTaskID,
+		Priority:                a.Params.GetScheduling().GetPriority(),
 		ProvisionableDimensions: provisionableDimensions,
-		StatusTopic:             a.params.GetNotification().GetPubsubTopic(),
+		StatusTopic:             a.Params.GetNotification().GetPubsubTopic(),
 		SwarmingTags:            a.swarmingTags(cmd),
 		Timeout:                 timeout,
 	}, nil
 
 }
 
-func (a *argsGenerator) isClientTest() (bool, error) {
-	switch a.invocation.Test.ExecutionEnvironment {
+func (a *Generator) isClientTest() (bool, error) {
+	switch a.Invocation.Test.ExecutionEnvironment {
 	case build_api.AutotestTest_EXECUTION_ENVIRONMENT_CLIENT:
 		return true, nil
 	case build_api.AutotestTest_EXECUTION_ENVIRONMENT_SERVER:
 		return false, nil
 	default:
-		return false, errors.Reason("unknown exec environment %s", a.invocation.Test.ExecutionEnvironment).Err()
+		return false, errors.Reason("unknown exec environment %s", a.Invocation.Test.ExecutionEnvironment).Err()
 	}
 }
 
-func (a *argsGenerator) inventoryLabels() (*inventory.SchedulableLabels, error) {
+var poolMap = map[test_platform.Request_Params_Scheduling_ManagedPool]inventory.SchedulableLabels_DUTPool{
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_ARC_PRESUBMIT: inventory.SchedulableLabels_DUT_POOL_ARC_PRESUBMIT,
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_BVT:           inventory.SchedulableLabels_DUT_POOL_BVT,
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_CONTINUOUS:    inventory.SchedulableLabels_DUT_POOL_CONTINUOUS,
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_CQ:            inventory.SchedulableLabels_DUT_POOL_CQ,
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_CTS_PERBUILD:  inventory.SchedulableLabels_DUT_POOL_CTS_PERBUILD,
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_CTS:           inventory.SchedulableLabels_DUT_POOL_CTS,
+	// TODO(akeshet): This mapping is inexact. Requests that specify a quota account should not
+	// specify a pool, and should go routed to the quota pool automatically.
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_QUOTA:  inventory.SchedulableLabels_DUT_POOL_QUOTA,
+	test_platform.Request_Params_Scheduling_MANAGED_POOL_SUITES: inventory.SchedulableLabels_DUT_POOL_SUITES,
+}
+
+func (a *Generator) inventoryLabels() (*inventory.SchedulableLabels, error) {
 	inv := a.enumerationInventoryLabels()
-	if a.params.GetSoftwareAttributes().GetBuildTarget() != nil {
-		*inv.Board = a.params.SoftwareAttributes.BuildTarget.Name
+	if a.Params.GetSoftwareAttributes().GetBuildTarget() != nil {
+		*inv.Board = a.Params.SoftwareAttributes.BuildTarget.Name
 	}
-	if a.params.GetHardwareAttributes().GetModel() != "" {
-		*inv.Model = a.params.HardwareAttributes.Model
+	if a.Params.GetHardwareAttributes().GetModel() != "" {
+		*inv.Model = a.Params.HardwareAttributes.Model
 	}
 
-	if p := a.params.GetScheduling().GetPool(); p != nil {
+	if p := a.Params.GetScheduling().GetPool(); p != nil {
 		switch v := p.(type) {
 		case *test_platform.Request_Params_Scheduling_ManagedPool_:
 			pool, ok := poolMap[v.ManagedPool]
@@ -181,8 +199,8 @@ const (
 	prefixFirmwareRW = "fwrw-version"
 )
 
-func (a *argsGenerator) provisionableDimensions() ([]string, error) {
-	deps := a.params.SoftwareDependencies
+func (a *Generator) provisionableDimensions() ([]string, error) {
+	deps := a.Params.SoftwareDependencies
 	builds, err := extractBuilds(deps)
 	if err != nil {
 		return nil, errors.Annotate(err, "get provisionable dimensions").Err()
@@ -201,22 +219,22 @@ func (a *argsGenerator) provisionableDimensions() ([]string, error) {
 	return dims, nil
 }
 
-func (a *argsGenerator) timeout() (time.Duration, error) {
-	if a.params.Time == nil {
+func (a *Generator) timeout() (time.Duration, error) {
+	if a.Params.Time == nil {
 		return 0, errors.Reason("get timeout: nil params.time").Err()
 	}
-	duration, err := ptypes.Duration(a.params.Time.MaximumDuration)
+	duration, err := ptypes.Duration(a.Params.Time.MaximumDuration)
 	if err != nil {
 		return 0, errors.Annotate(err, "get timeout").Err()
 	}
 	return duration, nil
 }
 
-func (a *argsGenerator) addKeyvalsForDisplayName(ctx context.Context, kv map[string]string) {
+func (a *Generator) addKeyvalsForDisplayName(ctx context.Context, kv map[string]string) {
 	const displayNameKey = "label"
 
-	if a.invocation.DisplayName != "" {
-		kv[displayNameKey] = a.invocation.DisplayName
+	if a.Invocation.DisplayName != "" {
+		kv[displayNameKey] = a.Invocation.DisplayName
 		return
 	}
 	kv[displayNameKey] = a.constructDisplayNameFromRequestParams(ctx, kv)
@@ -231,9 +249,9 @@ const (
 // (aka "label") keyval to obtain semantic information about the request.
 // TODO(crbug.com/1003490): Drop this once result reporting is updated to stop
 // parsing the "label" keyval.
-func (a *argsGenerator) constructDisplayNameFromRequestParams(ctx context.Context, kv map[string]string) string {
-	testName := a.invocation.GetTest().GetName()
-	builds, err := extractBuilds(a.params.SoftwareDependencies)
+func (a *Generator) constructDisplayNameFromRequestParams(ctx context.Context, kv map[string]string) string {
+	testName := a.Invocation.GetTest().GetName()
+	builds, err := extractBuilds(a.Params.SoftwareDependencies)
 	if err != nil {
 		logging.Warningf(ctx,
 			"Failed to get build due to error %s\n Defaulting to test name as display name: %s",
@@ -255,29 +273,29 @@ func (a *argsGenerator) constructDisplayNameFromRequestParams(ctx context.Contex
 	return build + "/" + suite + "/" + testName
 }
 
-func (a *argsGenerator) updateWithInvocationKeyvals(kv map[string]string) {
-	for k, v := range a.invocation.GetResultKeyvals() {
+func (a *Generator) updateWithInvocationKeyvals(kv map[string]string) {
+	for k, v := range a.Invocation.GetResultKeyvals() {
 		if _, ok := kv[k]; !ok {
 			kv[k] = v
 		}
 	}
 }
 
-func (a *argsGenerator) baseKeyvals() map[string]string {
+func (a *Generator) baseKeyvals() map[string]string {
 	keyvals := make(map[string]string)
-	for k, v := range a.params.GetDecorations().GetAutotestKeyvals() {
+	for k, v := range a.Params.GetDecorations().GetAutotestKeyvals() {
 		keyvals[k] = v
 	}
-	if a.parentTaskID != "" {
+	if a.ParentTaskID != "" {
 		// This keyval is inspected by some downstream results consumers such as
 		// goldeneye and stainless.
 		// TODO(akeshet): Consider whether parameter-specified parent_job_id
 		// should be respected if it was specified.
-		keyvals["parent_job_id"] = a.parentTaskID
+		keyvals["parent_job_id"] = a.ParentTaskID
 	}
 	// These build related keyvals are used by gs_offlaoder's CTS results
 	// offload hook.
-	for _, sd := range a.params.GetSoftwareDependencies() {
+	for _, sd := range a.Params.GetSoftwareDependencies() {
 		if b := sd.GetChromeosBuild(); b != "" {
 			keyvals["build"] = b
 		}
@@ -291,17 +309,17 @@ func (a *argsGenerator) baseKeyvals() map[string]string {
 	return keyvals
 }
 
-func (a *argsGenerator) swarmingTags(cmd *worker.Command) []string {
+func (a *Generator) swarmingTags(cmd *worker.Command) []string {
 	tags := []string{
-		"luci_project:" + a.workerConfig.LuciProject,
+		"luci_project:" + a.WorkerConfig.LuciProject,
 		"log_location:" + cmd.LogDogAnnotationURL,
 	}
-	if qa := a.params.GetScheduling().GetQuotaAccount(); qa != "" {
+	if qa := a.Params.GetScheduling().GetQuotaAccount(); qa != "" {
 		tags = append(tags, "qs_account:"+qa)
 	}
 	// TODO(akeshet): Consider whether to ban qs_account, luci_project, log_location,
 	// and other "special tags" from being client-specified here.
-	tags = append(tags, a.params.GetDecorations().GetTags()...)
+	tags = append(tags, a.Params.GetDecorations().GetTags()...)
 	return tags
 }
 
