@@ -22,6 +22,30 @@
       "revId": "d7ab7a951aa337f3f6dd1da6d70dbfceda0e133f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0d58fd_a02c5003",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1395212
+      },
+      "writtenOn": "2020-02-06T23:52:25Z",
+      "side": 1,
+      "message": "ok. I think i need to change the code here to allow only repair job. Will modify it.",
+      "parentUuid": "4a4a18ef_5c398c61",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 15
+      },
+      "revId": "d7ab7a951aa337f3f6dd1da6d70dbfceda0e133f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
