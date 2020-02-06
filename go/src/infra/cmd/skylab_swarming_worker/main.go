@@ -203,8 +203,8 @@ func mainInner(a *args) error {
 
 func harnessOptions(a *args) []harness.Option {
 	var ho []harness.Option
-	if updatesInventory(a.taskName) {
-		ho = append(ho, harness.UpdateInventory("repair"))
+	if task, ok := updatesInventory(a); ok {
+		ho = append(ho, harness.UpdateInventory(task))
 	}
 	if a.forceFreshInventory {
 		ho = append(ho, harness.WaitForFreshInventory)
@@ -213,9 +213,15 @@ func harnessOptions(a *args) []harness.Option {
 }
 
 // updatesInventory returns true if the task should update the inventory
-func updatesInventory(taskName string) bool {
-	task, _ := getAdminTask(taskName)
-	return task == "repair"
+// and returns the taskname as repair or deploy
+func updatesInventory(a *args) (task string, ok bool) {
+	if isAdminTask(a) {
+		return "repair", true
+	}
+	if isDeployTask(a) {
+		return "deploy", true
+	}
+	return "", false
 }
 
 func runLuciferTask(i *harness.Info, a *args, logdogOutput io.Writer, ta lucifer.TaskArgs) error {
