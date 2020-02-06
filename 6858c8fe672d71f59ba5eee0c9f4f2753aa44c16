@@ -52,6 +52,24 @@
       "revId": "6858c8fe672d71f59ba5eee0c9f4f2753aa44c16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4efcf26d_2731a9a1",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-06T23:26:30Z",
+      "side": 1,
+      "message": "It\u0027s still O(buckets) but in practice it only fetches offending buckets so it\u0027s faster. I don\u0027t know if ScheduleBuild has complaints but clearly it\u0027s unmarshalling the entire thing. Also NewBuild is documented as being internal structure for add_many_async.\n\nAnyways I don\u0027t have strong opinions on it, so I restored original code.",
+      "parentUuid": "c3c008a1_a8194423",
+      "revId": "6858c8fe672d71f59ba5eee0c9f4f2753aa44c16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
