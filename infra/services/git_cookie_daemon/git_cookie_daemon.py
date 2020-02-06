@@ -28,8 +28,8 @@ else:  # pragma: no cover
 HOME_DIR = os.path.expanduser('~')
 GIT_COOKIE_DIR = os.path.join(HOME_DIR, '.git-credential-cache')
 GIT_COOKIE = os.path.join(GIT_COOKIE_DIR, 'cookie')
-ACQUIRE_URL = ('http://169.254.169.254/0.1/meta-data/service-accounts/'
-               'default/acquire')
+ACQUIRE_URL = ('http://metadata.google.internal/computeMetadata/v1/instance'
+               '/service-accounts/default/token')
 
 COOKIE_SPEC = {
     'version': 0,
