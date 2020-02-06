@@ -258,6 +258,30 @@
       "revId": "306c4ec70051679bb1cdc09c4b943d38c59d07ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60a92506_1da5262a",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-header/mr-hotlist-header.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-06T22:47:32Z",
+      "side": 1,
+      "message": "SGTM. FYI, since it came up in our offline discussion, here\u0027s a link to Alex Russell\u0027s talk on simplifying Gmail\u0027s DOM: https://www.youtube.com/watch?v\u003dy-8Lmg5Gobw",
+      "parentUuid": "605e68ad_e339865f",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "306c4ec70051679bb1cdc09c4b943d38c59d07ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
