@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70a42952_a32d4143",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/test_task_set.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-06T21:11:17Z",
+      "side": 1,
+      "message": "Why are all these public? Do you ever need to access them from outside the package?\nIf not, considering making them private and add an args.NewGenerator() function to create an instance.",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "46913840cad78a54556a2881732943478644d44b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
