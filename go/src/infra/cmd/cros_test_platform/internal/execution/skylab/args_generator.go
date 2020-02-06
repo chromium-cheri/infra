@@ -108,11 +108,12 @@ func (a *argsGenerator) GenerateArgs(ctx context.Context) (request.Args, error) 
 	a.addKeyvalsForDisplayName(ctx, kv)
 
 	cmd := &worker.Command{
-		TaskName:        a.invocation.Test.Name,
 		ClientTest:      isClient,
-		OutputToIsolate: true,
-		TestArgs:        a.invocation.TestArgs,
+		Deadline:        a.deadline,
 		Keyvals:         kv,
+		OutputToIsolate: true,
+		TaskName:        a.invocation.Test.Name,
+		TestArgs:        a.invocation.TestArgs,
 	}
 	cmd.Config(wrap(a.workerConfig))
 
