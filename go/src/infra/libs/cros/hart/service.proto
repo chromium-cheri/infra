@@ -1,0 +1,39 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Source: /depot/google3/java/com/google/chrome/crosbuilds/backend/hartapi/proto/hardware/
+
+syntax = "proto3";
+
+package chrome.crosbuilds.backend.hartapi.hardware;
+
+message Hardware {
+  string asset_tag = 1;
+  string serial_number = 2;
+  string cost_center = 3;
+  string google_code_name = 4;
+  string model = 5;
+  string build_target = 6;
+  string reference_board = 7;
+}
+
+service HardwareService {
+  // Get hardware details with the specified asset tags.
+  rpc GetHardwareRecords(GetHardwareRecordRequest)
+      returns (GetHardwareRecordResponse) {}
+}
+
+message GetHardwareRecordRequest {
+  // Required. Asset tag(s) to retrieve from the service.
+  repeated string asset_tags = 1;
+}
+
+message GetHardwareRecordResponse {
+  // A map of the hardware records retrieved, keyed by asset tag.
+  map<string, Hardware> asset_tag_to_hardware = 1;
+  // A list of asset tags not existed in Corporate Asset Management table.
+  repeated string missing_asset_tags = 2;
+  // A list of asset tags whose part number info not found in Hart.
+  repeated string failed_asset_tags = 3;
+}
