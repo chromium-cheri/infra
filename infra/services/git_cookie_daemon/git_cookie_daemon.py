@@ -28,8 +28,7 @@ else:  # pragma: no cover
 HOME_DIR = os.path.expanduser('~')
 GIT_COOKIE_DIR = os.path.join(HOME_DIR, '.git-credential-cache')
 GIT_COOKIE = os.path.join(GIT_COOKIE_DIR, 'cookie')
-ACQUIRE_URL = ('http://169.254.169.254/0.1/meta-data/service-accounts/'
-               'default/acquire')
+METADATA_SERVER = 'https://metadata.google.internal/computeMetadata/v1/instance'
 
 COOKIE_SPEC = {
     'version': 0,
@@ -89,7 +88,7 @@ def call(args, cwd=None):  # pragma: no cover
 
 def ensure_git_cookie_daemon():  # pragma: no cover
   LOGGER.info('Setting up git cookie daemon')
-  daemon = GitCookieDaemon(GIT_COOKIE, ACQUIRE_URL)
+  daemon = GitCookieDaemon(GIT_COOKIE)
   daemon.configure()
   daemon.register_cleanup()
   while True:
@@ -97,9 +96,9 @@ def ensure_git_cookie_daemon():  # pragma: no cover
 
 
 class GitCookieDaemon(object):
-  def __init__(self, cookie_file, acquire_url, sleep=None):
+
+  def __init__(self, cookie_file, sleep=None):
     self.cookie_file = cookie_file
-    self.acquire_url = acquire_url
     self.expires = 0
     self.sleep = sleep or time.sleep
 
@@ -145,9 +144,9 @@ class GitCookieDaemon(object):
   def _get_token(self):
     @self.retry_on_error(5, requests.exceptions.RequestException)
     def _inner():
-      url = self.acquire_url
+      url = '%s/service-accounts/default/token' % METADATA_SERVER
       LOGGER.debug('Acquiring git token from %s', url)
-      r = requests.get(url, timeout=60)
+      r = requests.get(url, headers={'Metadata-Flavor': 'Google'}, timeout=60)
       r.raise_for_status()
       return r.json()
     return _inner()
