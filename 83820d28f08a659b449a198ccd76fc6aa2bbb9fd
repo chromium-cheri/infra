@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79ef058b_52d7dc79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "Please replace this with a description of your change, e.g\n\n\"[Monorail]Add email notifications for merged into issues.\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd6468a_a997b2cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "Add\n\n\"Bug: monorail:7124\"\n\n\nDo this and the above comment in the UI above.",
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cd3efa_a01d37c3",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1832,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "These original issue names are not very helpful.\nConsider renaming to something like \"merged_issue\" to improve readability of the code.",
+      "range": {
+        "startLine": 1832,
+        "startChar": 4,
+        "endLine": 1832,
+        "endChar": 9
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05eebc8_9cda35c9",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1833,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "See above comment, consider renaming this to \"merged_into_issue\"",
+      "range": {
+        "startLine": 1833,
+        "startChar": 4,
+        "endLine": 1833,
+        "endChar": 10
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b42defd5_6679a487",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "merged_into_issue_comments",
+      "range": {
+        "startLine": 1848,
+        "startChar": 4,
+        "endLine": 1848,
+        "endChar": 12
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444f8ee4_b3d1cdce",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "since the code comments[-1] here and below in 1865,\n\nyou should save comments[-1] to a field, e.g. \n\n```\nmerged_into_comment \u003d comments[-1] \n```\nin line 1849",
+      "range": {
+        "startLine": 1857,
+        "startChar": 8,
+        "endLine": 1857,
+        "endChar": 20
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e6f47e_c213cdcc",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "Nit: reword to \"Notifications should be sent for both the merged issue and the merged_into issue.\"",
+      "range": {
+        "startLine": 1864,
+        "startChar": 6,
+        "endLine": 1864,
+        "endChar": 77
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bba8d85_8bebf400",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "merged_into_comment",
+      "range": {
+        "startLine": 1865,
+        "startChar": 4,
+        "endLine": 1865,
+        "endChar": 17
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d83c6d_0d2942a3",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "merged_issue_comments",
+      "range": {
+        "startLine": 1866,
+        "startChar": 4,
+        "endLine": 1866,
+        "endChar": 17
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0a4557_e85f807a",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "merged_comment",
+      "range": {
+        "startLine": 1868,
+        "startChar": 4,
+        "endLine": 1868,
+        "endChar": 16
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87eb533_0450924e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "`project` is the project of `issue`\n\nHere, the project should be the project of `merged_into_issue`, which is fetched above as `merged_into_project`\n\nSo here, replace \u0027project\u0027 with \u0027merged_into_project\u0027",
+      "range": {
+        "startLine": 1280,
+        "startChar": 25,
+        "endLine": 1280,
+        "endChar": 32
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753904da_d2b4ba83",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-06T00:09:25Z",
+      "side": 1,
+      "message": "send_email\u003dsend_email\n\nsee line 1303\n\nand see the \"Send email\" checkbox here: https://screenshot.googleplex.com/3ZpBV6nV0Tf\n\nIf the box is checked `send_email` is True, otherwise False.\n\nThe send_email of PrepareAndSendIssueChangeNotification is passed all the way to here:\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/features/notify.py;l\u003d130?q\u003dnotifyIssueChange\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\n\nWe still want to call PrepareAndSendIssueChangeNotification, even if send_email\u003dFalse, because we want to log information about the emails we would send. It\u0027s helpful for debugging purposes.",
+      "range": {
+        "startLine": 1286,
+        "startChar": 23,
+        "endLine": 1286,
+        "endChar": 27
+      },
+      "revId": "83820d28f08a659b449a198ccd76fc6aa2bbb9fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
