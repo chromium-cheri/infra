@@ -51,6 +51,9 @@ import (
 	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness"
 )
 
+const repairTaskName = "repair"
+const deployTaskName = "deploy"
+
 func main() {
 	log.SetPrefix(fmt.Sprintf("%s: ", filepath.Base(os.Args[0])))
 	log.Printf("Starting with args: %s", os.Args)
@@ -205,8 +208,8 @@ func mainInner(a *args) error {
 
 func harnessOptions(a *args) []harness.Option {
 	var ho []harness.Option
-	if updatesInventory(a.taskName) {
-		ho = append(ho, harness.UpdateInventory("repair"))
+	if task, ok := updatesInventory(a); ok {
+		ho = append(ho, harness.UpdateInventory(task))
 	}
 	if a.forceFreshInventory {
 		ho = append(ho, harness.WaitForFreshInventory)
@@ -215,9 +218,15 @@ func harnessOptions(a *args) []harness.Option {
 }
 
 // updatesInventory returns true if the task should update the inventory
-func updatesInventory(taskName string) bool {
-	task, _ := getAdminTask(taskName)
-	return task == "repair"
+// and returns the taskname as repair or deploy
+func updatesInventory(a *args) (task string, ok bool) {
+	if isRepairTask(a) {
+		return repairTaskName, true
+	}
+	if isDeployTask(a) {
+		return deployTaskName, true
+	}
+	return "", false
 }
 
 func runLuciferTask(ctx context.Context, i *harness.Info, a *args, ta lucifer.TaskArgs) error {
@@ -262,7 +271,13 @@ func isAdminTask(a *args) bool {
 
 // isDeployTask determines if the given task name corresponds to a deploy task.
 func isDeployTask(a *args) bool {
-	return a.taskName == "deploy"
+	return a.taskName == deployTaskName
+}
+
+// isRepairTask determines if the given task name corresponds to a repair task.
+func isRepairTask(a *args) bool {
+	task, _ := getAdminTask(a.taskName)
+	return task == repairTaskName
 }
 
 // runTest runs a test.
