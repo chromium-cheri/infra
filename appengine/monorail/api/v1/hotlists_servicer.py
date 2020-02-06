@@ -52,6 +52,28 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
 
 
   @monorail_servicer.PRPCMethod
+  def ListHotlistItems(self, mc, request):
+    hotlist_items_pagination = hotlists_pb2.HotlistItemsPagination()
+    hotlist_items_pagination.ParseFromString(request.page_token)
+    start = hotlist_items_pagination.start
+    # Confirm `request` fields match `hotlist_items_pagination.previous_request`
+    #
+    # Ingest request and fetch list items
+    #
+    #
+    api_items = converters.ConvertHotlistItems(
+        mc, hotlist_id, [], self.services)
+    next_page_pagination = hotlists_pb2.HotlistItemsPagination(
+        previous_request=request,
+        start=start+len(api_items)
+    )
+
+    return hotlists_pb2.ListHotlistItemsResponse(
+        items=api_items,
+        next_page_token = next_page_pagination.SerializeToString())
+
+
+  @monorail_servicer.PRPCMethod
   def GetHotlist(self, mc, request):
     # MonorailConnection, GetHotlistRequest -> GetHotlistResponse
     """pRPC API method that implements GetHotlist.
