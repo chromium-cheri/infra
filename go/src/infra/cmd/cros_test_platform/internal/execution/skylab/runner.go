@@ -65,7 +65,7 @@ type Clients struct {
 // If the supplied context is cancelled prior to completion, or some other error
 // is encountered, this method returns whatever partial execution response
 // was visible to it prior to that error.
-func (r *Runner) LaunchAndWait(ctx context.Context, clients Clients) error {
+func (r *Runner) LaunchAndWait(ctx context.Context, clients Clients, deadline time.Time) error {
 	defer func() { r.running = false }()
 
 	if err := r.launchTasks(ctx, clients); err != nil {

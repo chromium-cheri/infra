@@ -51,6 +51,8 @@ type fakeSwarming struct {
 	botExists   bool
 }
 
+var noDeadline time.Time
+
 func (f *fakeSwarming) CreateTask(ctx context.Context, req *swarming_api.SwarmingRpcsNewTaskRequest) (*swarming_api.SwarmingRpcsTaskRequestMetadata, error) {
 	defer f.callback()
 	f.nextID++
@@ -256,10 +258,14 @@ func TestLaunchForNonExistentBot(t *testing.T) {
 			ts, err := skylab.NewRequestTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
 			So(err, ShouldBeNil)
 			run := skylab.NewRunnerWithRequestTaskSets(ts)
-			err = run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(newFakeGetter()),
-			})
+			err = run.LaunchAndWait(
+				ctx,
+				skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(newFakeGetter()),
+				},
+				noDeadline,
+			)
 			So(err, ShouldBeNil)
 
 			resp := getSingleResponse(run)
@@ -297,10 +303,13 @@ func TestLaunchAndWaitTest(t *testing.T) {
 			So(err, ShouldBeNil)
 			run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-			err = run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(newFakeGetter()),
-			})
+			err = run.LaunchAndWait(
+				ctx, skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(newFakeGetter()),
+				},
+				noDeadline,
+			)
 			So(err, ShouldBeNil)
 
 			resp := getSingleResponse(run)
@@ -377,10 +386,13 @@ func TestTaskStates(t *testing.T) {
 				swarming.setHasOutputRef(c.hasRef)
 				getter := newFakeGetter()
 				getter.SetAutotestResultGenerator(autotestResultAlwaysEmpty)
-				err = run.LaunchAndWait(ctx, skylab.Clients{
-					Swarming:      swarming,
-					IsolateGetter: fakeGetterFactory(getter),
-				})
+				err = run.LaunchAndWait(
+					ctx, skylab.Clients{
+						Swarming:      swarming,
+						IsolateGetter: fakeGetterFactory(getter),
+					},
+					noDeadline,
+				)
 				So(err, ShouldBeNil)
 
 				Convey("then the task state is correct.", func() {
@@ -405,10 +417,13 @@ func TestServiceError(t *testing.T) {
 
 		Convey("when the swarming service immediately returns errors, that error is surfaced as a launch error.", func() {
 			swarming.setError(fmt.Errorf("foo error"))
-			err = run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(newFakeGetter()),
-			})
+			err = run.LaunchAndWait(
+				ctx, skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(newFakeGetter()),
+				},
+				noDeadline,
+			)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "launch attempt")
 			So(err.Error(), ShouldContainSubstring, "foo error")
@@ -418,10 +433,13 @@ func TestServiceError(t *testing.T) {
 			swarming.setCallback(func() {
 				swarming.setError(fmt.Errorf("foo error"))
 			})
-			err = run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(newFakeGetter()),
-			})
+			err = run.LaunchAndWait(
+				ctx, skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(newFakeGetter()),
+				},
+				noDeadline,
+			)
 			So(err.Error(), ShouldContainSubstring, "tick for task")
 			So(err.Error(), ShouldContainSubstring, "foo error")
 		})
@@ -439,10 +457,13 @@ func TestTaskURL(t *testing.T) {
 		So(err, ShouldBeNil)
 		run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-		err = run.LaunchAndWait(ctx, skylab.Clients{
-			Swarming:      swarming,
-			IsolateGetter: fakeGetterFactory(newFakeGetter()),
-		})
+		err = run.LaunchAndWait(
+			ctx, skylab.Clients{
+				Swarming:      swarming,
+				IsolateGetter: fakeGetterFactory(newFakeGetter()),
+			},
+			noDeadline,
+		)
 		So(err, ShouldBeNil)
 
 		resp := getSingleResponse(run)
@@ -467,10 +488,14 @@ func TestIncompleteWait(t *testing.T) {
 		wg := sync.WaitGroup{}
 		wg.Add(1)
 		go func() {
-			err = run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(newFakeGetter()),
-			})
+			err = run.LaunchAndWait(
+				ctx,
+				skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(newFakeGetter()),
+				},
+				noDeadline,
+			)
 			wg.Done()
 		}()
 
@@ -504,10 +529,14 @@ func TestRequestArguments(t *testing.T) {
 		So(err, ShouldBeNil)
 		run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-		err = run.LaunchAndWait(ctx, skylab.Clients{
-			Swarming:      swarming,
-			IsolateGetter: fakeGetterFactory(newFakeGetter()),
-		})
+		err = run.LaunchAndWait(
+			ctx,
+			skylab.Clients{
+				Swarming:      swarming,
+				IsolateGetter: fakeGetterFactory(newFakeGetter()),
+			},
+			noDeadline,
+		)
 		So(err, ShouldBeNil)
 
 		Convey("the launched task request should have correct parameters.", func() {
@@ -658,10 +687,14 @@ func TestInvocationKeyvals(t *testing.T) {
 			So(err, ShouldBeNil)
 			run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-			err = run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(newFakeGetter()),
-			})
+			err = run.LaunchAndWait(
+				ctx,
+				skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(newFakeGetter()),
+				},
+				noDeadline,
+			)
 			So(err, ShouldBeNil)
 			Convey("created command includes invocation suite keyval", func() {
 				So(swarming.createCalls, ShouldHaveLength, 1)
@@ -687,10 +720,14 @@ func TestInvocationKeyvals(t *testing.T) {
 			So(err, ShouldBeNil)
 			run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-			err = run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(newFakeGetter()),
-			})
+			err = run.LaunchAndWait(
+				ctx,
+				skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(newFakeGetter()),
+				},
+				noDeadline,
+			)
 			So(err, ShouldBeNil)
 			Convey("created command includes request suite keyval", func() {
 				So(swarming.createCalls, ShouldHaveLength, 1)
@@ -757,10 +794,14 @@ func TestKeyvalsAcrossTestRuns(t *testing.T) {
 				ts, err := skylab.NewRequestTaskSet(invs, p, basicConfig(), "foo-parent-task-id")
 				So(err, ShouldBeNil)
 				run := skylab.NewRunnerWithRequestTaskSets(ts)
-				err = run.LaunchAndWait(ctx, skylab.Clients{
-					Swarming:      swarming,
-					IsolateGetter: fakeGetterFactory(newFakeGetter()),
-				})
+				err = run.LaunchAndWait(
+					ctx,
+					skylab.Clients{
+						Swarming:      swarming,
+						IsolateGetter: fakeGetterFactory(newFakeGetter()),
+					},
+					noDeadline,
+				)
 				So(err, ShouldBeNil)
 
 				So(swarming.createCalls, ShouldHaveLength, 2)
@@ -801,10 +842,14 @@ func TestEnumerationResponseWithRetries(t *testing.T) {
 				ts, err := skylab.NewRequestTaskSet(invs, params, basicConfig(), "foo-parent-task-id")
 				So(err, ShouldBeNil)
 				run := skylab.NewRunnerWithRequestTaskSets(ts)
-				err = run.LaunchAndWait(ctx, skylab.Clients{
-					Swarming:      swarming,
-					IsolateGetter: fakeGetterFactory(getter),
-				})
+				err = run.LaunchAndWait(
+					ctx,
+					skylab.Clients{
+						Swarming:      swarming,
+						IsolateGetter: fakeGetterFactory(getter),
+					},
+					noDeadline,
+				)
 				So(err, ShouldBeNil)
 				resp := getSingleResponse(run)
 				Convey("response should contain two enumerated results", func() {
@@ -1047,10 +1092,14 @@ func TestRetries(t *testing.T) {
 				ts, err := skylab.NewRequestTaskSet(c.invocations, params, basicConfig(), "foo-parent-task-id")
 				So(err, ShouldBeNil)
 				run := skylab.NewRunnerWithRequestTaskSets(ts)
-				err = run.LaunchAndWait(ctx, skylab.Clients{
-					Swarming:      swarming,
-					IsolateGetter: fakeGetterFactory(getter),
-				})
+				err = run.LaunchAndWait(
+					ctx,
+					skylab.Clients{
+						Swarming:      swarming,
+						IsolateGetter: fakeGetterFactory(getter),
+					},
+					noDeadline,
+				)
 				So(err, ShouldBeNil)
 				resp := getSingleResponse(run)
 
@@ -1130,10 +1179,14 @@ func TestClientTestArg(t *testing.T) {
 		So(err, ShouldBeNil)
 		run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-		err = run.LaunchAndWait(ctx, skylab.Clients{
-			Swarming:      swarming,
-			IsolateGetter: fakeGetterFactory(newFakeGetter()),
-		})
+		err = run.LaunchAndWait(
+			ctx,
+			skylab.Clients{
+				Swarming:      swarming,
+				IsolateGetter: fakeGetterFactory(newFakeGetter()),
+			},
+			noDeadline,
+		)
 		So(err, ShouldBeNil)
 
 		Convey("the launched task request should have correct parameters.", func() {
@@ -1162,10 +1215,14 @@ func TestQuotaSchedulerAccount(t *testing.T) {
 		So(err, ShouldBeNil)
 		run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-		err = run.LaunchAndWait(ctx, skylab.Clients{
-			Swarming:      swarming,
-			IsolateGetter: fakeGetterFactory(newFakeGetter()),
-		})
+		err = run.LaunchAndWait(
+			ctx,
+			skylab.Clients{
+				Swarming:      swarming,
+				IsolateGetter: fakeGetterFactory(newFakeGetter()),
+			},
+			noDeadline,
+		)
 		So(err, ShouldBeNil)
 
 		Convey("the launched task request should have a tag specifying the correct quota account and run in the quota pool.", func() {
@@ -1197,10 +1254,14 @@ func TestUnmanagedPool(t *testing.T) {
 		So(err, ShouldBeNil)
 		run := skylab.NewRunnerWithRequestTaskSets(ts)
 
-		err = run.LaunchAndWait(ctx, skylab.Clients{
-			Swarming:      swarming,
-			IsolateGetter: fakeGetterFactory(newFakeGetter()),
-		})
+		err = run.LaunchAndWait(
+			ctx,
+			skylab.Clients{
+				Swarming:      swarming,
+				IsolateGetter: fakeGetterFactory(newFakeGetter()),
+			},
+			noDeadline,
+		)
 		So(err, ShouldBeNil)
 
 		Convey("the launched task request run in the unmanaged pool.", func() {
@@ -1252,10 +1313,14 @@ func TestResponseVerdict(t *testing.T) {
 				defer wg.Done()
 				// Can't verify error returned is nil because Convey() doesn't
 				// like assertions in goroutines.
-				_ = run.LaunchAndWait(ctx, skylab.Clients{
-					Swarming:      swarming,
-					IsolateGetter: fakeGetterFactory(newFakeGetter()),
-				})
+				_ = run.LaunchAndWait(
+					ctx,
+					skylab.Clients{
+						Swarming:      swarming,
+						IsolateGetter: fakeGetterFactory(newFakeGetter()),
+					},
+					noDeadline,
+				)
 			}()
 
 			resp := getSingleResponse(run)
@@ -1266,10 +1331,14 @@ func TestResponseVerdict(t *testing.T) {
 		Convey("when the test passed, response verdict is correct.", func() {
 			getter := newFakeGetter()
 			getter.SetAutotestResultGenerator(autotestResultAlwaysPass)
-			run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(getter),
-			})
+			run.LaunchAndWait(
+				ctx,
+				skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(getter),
+				},
+				noDeadline,
+			)
 			resp := getSingleResponse(run)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_PASSED)
@@ -1278,10 +1347,14 @@ func TestResponseVerdict(t *testing.T) {
 		Convey("when the test failed, response verdict is correct.", func() {
 			getter := newFakeGetter()
 			getter.SetAutotestResultGenerator(autotestResultAlwaysFail)
-			run.LaunchAndWait(ctx, skylab.Clients{
-				Swarming:      swarming,
-				IsolateGetter: fakeGetterFactory(getter),
-			})
+			run.LaunchAndWait(
+				ctx,
+				skylab.Clients{
+					Swarming:      swarming,
+					IsolateGetter: fakeGetterFactory(getter),
+				},
+				noDeadline,
+			)
 			resp := getSingleResponse(run)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_FAILED)
@@ -1294,10 +1367,14 @@ func TestResponseVerdict(t *testing.T) {
 			wg.Add(1)
 			var err error
 			go func() {
-				err = run.LaunchAndWait(ctx, skylab.Clients{
-					Swarming:      swarming,
-					IsolateGetter: fakeGetterFactory(newFakeGetter()),
-				})
+				err = run.LaunchAndWait(
+					ctx,
+					skylab.Clients{
+						Swarming:      swarming,
+						IsolateGetter: fakeGetterFactory(newFakeGetter()),
+					},
+					noDeadline,
+				)
 				wg.Done()
 			}()
 
@@ -1364,10 +1441,14 @@ func TestIncompatibleDependencies(t *testing.T) {
 				ts, err := skylab.NewRequestTaskSet(c.Invs, c.Params, basicConfig(), "foo-parent-task-id")
 				So(err, ShouldBeNil)
 				run := skylab.NewRunnerWithRequestTaskSets(ts)
-				err = run.LaunchAndWait(ctx, skylab.Clients{
-					Swarming:      swarming,
-					IsolateGetter: fakeGetterFactory(newFakeGetter()),
-				})
+				err = run.LaunchAndWait(
+					ctx,
+					skylab.Clients{
+						Swarming:      swarming,
+						IsolateGetter: fakeGetterFactory(newFakeGetter()),
+					},
+					noDeadline,
+				)
 				So(err, ShouldBeNil)
 
 				resp := getSingleResponse(run)
