@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "676f342b_e58c3538",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-06T04:33:06Z",
+      "side": 1,
+      "message": "I debated whether this should go in a \u0027project.proto\u0027 but I opted for keeping it here. Lemme know what you think",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "f342f4a7b7fd17bc28907cdc5520d693884ec9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7c3891_430ee27f",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-06T04:33:06Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure how exhaustive to be in describing how query works. The user guide doesn\u0027t go into too much detail about it either.\n\nOne thing I didn\u0027t note was our support for \u0027me\u0027 -- if we want to continue that.\n\nFeedback welcome.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 61
+      },
+      "revId": "f342f4a7b7fd17bc28907cdc5520d693884ec9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db8b563_8ab3281f",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-06T04:33:06Z",
+      "side": 1,
+      "message": "I intentionally didn\u0027t include total result count in this for now. We can add it when the frontend uses it.\n\n(I wanted to leave us some flexibility about how we want it to work, in case we make changes for performance optimizations in the future)",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "f342f4a7b7fd17bc28907cdc5520d693884ec9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
