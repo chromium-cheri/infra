@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86757b08_0a4e3a91",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/test_task_set.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-06T22:38:18Z",
+      "side": 1,
+      "message": "Avoid stutter in name.\nhttps://golang.org/doc/effective_go.html#package-names",
+      "range": {
+        "startLine": 27,
+        "startChar": 18,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "8d0d496018cfb190f6023cc265b7f4d50a728bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62904186_cd13cfe9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/test_task_set.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-06T22:38:18Z",
+      "side": 1,
+      "message": "Avoid stutter: Just task.New() \nOr rename Task to something else.\n\nPossible naming scheme:\n\n- Interfaces should be defined where they\u0027re used. In this file, define the interface\n\n    type Task interface {\n      ...\n    }\n\n- Now, each implementation can call it Task with a meaningful package name: swarming.Task (that implements the skylab.Task interface) and buildbucket.Task (same as before). The constructor functions can now be named swarming.NewTask() and buildbucket.NewTask() without any stutter.",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "8d0d496018cfb190f6023cc265b7f4d50a728bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
