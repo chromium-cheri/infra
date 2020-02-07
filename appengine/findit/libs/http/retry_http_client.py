@@ -112,19 +112,20 @@ class RetryHttpClient(object):
               url, timeout_seconds, headers)
 
         retry = False
-        if self.interceptor:
-          response, retry = self.interceptor.OnResponse(
-              request, {
-                  'status_code': status_code,
-                  'content': content,
-                  'headers': response_headers
-              })
-          status_code, content, response_headers = response.get(
-              'status_code'), response.get('content'), response.get('headers')
+        # if self.interceptor:
+        #   response, retry = self.interceptor.OnResponse(
+        #       request, {
+        #           'status_code': status_code,
+        #           'content': content,
+        #           'headers': response_headers
+        #       })
+        #   status_code, content, response_headers = response.get(
+        #       'status_code'), response.get('content'), response.get('headers')
 
         if not retry:
           break
       except Exception as e:
+        print e
         if self.interceptor:
           e = self.interceptor.OnException(
               request, e, can_retry=tries < max_retries)

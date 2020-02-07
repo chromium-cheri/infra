@@ -10,7 +10,7 @@ from google.appengine.ext.ndb import msgprop
 from libs import test_name_util
 from model.flake.flake_issue import FlakeIssue
 from model.flake.flake_type import FlakeType
-from services import step_util
+# from services import step_util
 
 TAG_DELIMITER = '::'
 
