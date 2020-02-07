@@ -17,9 +17,10 @@ import (
 )
 
 var (
-	trueValue   bool   = true
-	falseValue  bool   = false
-	emptyString string = ""
+	trueValue            bool   = true
+	falseValue           bool   = false
+	emptyString          string = ""
+	invServoStateUnknown        = inventory.PeripheralState_UNKNOWN
 )
 
 var arcBoardMap = map[string]bool{
@@ -310,9 +311,15 @@ func setDutStateHelper(s lab.PeripheralState, target **bool) {
 		*target = &falseValue
 	}
 }
+func setServoState(s lab.PeripheralState, target **inventory.PeripheralState) {
+	if s != lab.PeripheralState_UNKNOWN {
+		value := inventory.PeripheralState(s)
+		*target = &value
+	}
+}
 
 func setDutState(p *inventory.Peripherals, s *lab.DutState) {
-	setDutStateHelper(s.GetServo(), &(p.Servo))
+	setServoState(s.GetServo(), &(p.ServoState))
 	setDutStateHelper(s.GetChameleon(), &(p.Chameleon))
 	setDutStateHelper(s.GetAudioLoopbackDongle(), &(p.AudioLoopbackDongle))
 }
@@ -460,6 +467,7 @@ func adaptV2LabstationToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUn
 		Huddly:              &falseValue,
 		Mimo:                &falseValue,
 		Servo:               &falseValue,
+		ServoState:          &invServoStateUnknown,
 		Stylus:              &falseValue,
 		Camerabox:           &falseValue,
 		Wificell:            &falseValue,

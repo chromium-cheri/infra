@@ -123,7 +123,7 @@ var devInV2State = lab.DutState{
 	Id: &lab.ChromeOSDeviceID{
 		Value: "test_dut",
 	},
-	Servo:               lab.PeripheralState_WORKING,
+	Servo:               lab.PeripheralState_BROKEN,
 	Chameleon:           lab.PeripheralState_WORKING,
 	AudioLoopbackDongle: lab.PeripheralState_NOT_CONNECTED,
 }
@@ -413,6 +413,7 @@ common {
           huddly: false
           mimo: false
           servo: false
+          servo_state: UNKNOWN
           stylus: false
           camerabox: false
           wificell: false
@@ -505,6 +506,18 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(d.GetCommon().GetHostname(), ShouldEqual, "test_host")
 		})
+		Convey("servo_state is empty by default", func() {
+			d, err := AdaptToV1DutSpec(&dataCopy)
+			So(err, ShouldBeNil)
+			So(d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldBeNil)
+		})
+		Convey("servo_state has value", func() {
+			dataCopy.DutState = &lab.DutState{}
+			dataCopy.DutState.Servo = lab.PeripheralState_BROKEN
+			d, err := AdaptToV1DutSpec(&dataCopy)
+			So(err, ShouldBeNil)
+			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldEqual, inventory.PeripheralState_BROKEN)
+		})
 		Convey("happy path", func() {
 			d, err := AdaptToV1DutSpec(&data)
 			So(err, ShouldBeNil)
@@ -547,7 +560,8 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 		var d1 inventory.DeviceUnderTest
 		err := proto.UnmarshalText(dutTextProto, &d1)
 		// Set servo state for testing dutState creation.
-		d1.GetCommon().GetLabels().GetPeripherals().Servo = &trueValue
+		inventoryServoStateBroken := inventory.PeripheralState_BROKEN
+		d1.GetCommon().GetLabels().GetPeripherals().ServoState = &inventoryServoStateBroken
 		So(err, ShouldBeNil)
 		var l1 inventory.DeviceUnderTest
 		err = proto.UnmarshalText(labstationTextProto, &l1)
@@ -557,7 +571,11 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 		err = proto.UnmarshalText(labstation2TextProto, &l2)
 		So(err, ShouldBeNil)
 
-		devices, labstations, states, err := ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{d1.GetCommon(), l1.GetCommon(), l2.GetCommon()})
+		devices, labstations, states, err := ImportFromV1DutSpecs([]*inventory.CommonDeviceSpecs{
+			d1.GetCommon(),
+			l1.GetCommon(),
+			l2.GetCommon(),
+		})
 		// Verify devices
 		So(len(devices), ShouldEqual, 1)
 		So(proto.Equal(devices[0], &devInV2), ShouldBeTrue)
