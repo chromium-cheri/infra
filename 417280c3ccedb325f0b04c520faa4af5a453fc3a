@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f41f6efb_526185a1",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-02-07T21:12:53Z",
+      "side": 1,
+      "message": "I don\u0027t see how does this value be calculated in this CL. Is it len(analysis.found_suspects)? If yes, could you just use len(analysis.found_suspects) instead of adding a new field?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "417280c3ccedb325f0b04c520faa4af5a453fc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
