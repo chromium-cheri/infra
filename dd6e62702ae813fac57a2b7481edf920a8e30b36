@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd863771_f24099b4",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-07T22:35:01Z",
+      "side": 1,
+      "message": "this makes O(all_buckets) sequential RPCs. Please make them parallel.\n\nin general, a \"yield\" or \"fetch\" or \"get\" in a loop is a smell",
+      "range": {
+        "startLine": 333,
+        "startChar": 19,
+        "endLine": 333,
+        "endChar": 24
+      },
+      "revId": "dd6e62702ae813fac57a2b7481edf920a8e30b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaa07667_99fe8a48",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-07T22:35:01Z",
+      "side": 1,
+      "message": "please don\u0027t combine\n\n1. stop using state in the old format\n2. stop writing state in the old format\n\nin one CL. It would be a nightmare to rollback. It should be two separate CLs. The second one would be deployed only after the first one was in production long enough that we are confident that we will not roll it back",
+      "revId": "dd6e62702ae813fac57a2b7481edf920a8e30b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
