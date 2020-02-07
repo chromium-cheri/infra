@@ -2,7 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package skylab
+// Package execution implements the logic for launching, retrying and
+// collecting results from individual test tasks.
+package execution
 
 import (
 	"context"
