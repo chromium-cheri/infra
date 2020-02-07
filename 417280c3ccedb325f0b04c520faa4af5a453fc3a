@@ -22,6 +22,30 @@
       "revId": "417280c3ccedb325f0b04c520faa4af5a453fc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67336973_8becd690",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1172779
+      },
+      "writtenOn": "2020-02-07T21:35:38Z",
+      "side": 1,
+      "message": "It\u0027s calculated in culprit.py as len(suspected_cls). analysis.found_suspects is just a bool indicating whether suspected_cls has any culprits.",
+      "parentUuid": "f41f6efb_526185a1",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "417280c3ccedb325f0b04c520faa4af5a453fc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
