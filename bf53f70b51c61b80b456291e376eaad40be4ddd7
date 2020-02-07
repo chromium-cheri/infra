@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d615086_96ca394c",
+        "filename": ".gitignore",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-07T20:20:49Z",
+      "side": 1,
+      "message": "Missing newline at end",
+      "revId": "bf53f70b51c61b80b456291e376eaad40be4ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4582cf48_dce31b01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-07T20:20:49Z",
+      "side": 1,
+      "message": "Use imperative sentence for the first commit line, e.g.\n\nAdd new servo_state dimension/field to Swarming and inventory",
+      "revId": "bf53f70b51c61b80b456291e376eaad40be4ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ff5496_a838f62d",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-07T20:20:49Z",
+      "side": 1,
+      "message": "You don\u0027t need the first nil check since p.GetServoState() already handles that case (check the method).",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "bf53f70b51c61b80b456291e376eaad40be4ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f29258_3129253d",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-07T20:20:49Z",
+      "side": 1,
+      "message": "should be a const",
+      "revId": "bf53f70b51c61b80b456291e376eaad40be4ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12b4130_12c4cdda",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-07T20:20:49Z",
+      "side": 1,
+      "message": "Use :\u003d not var decl",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 4
+      },
+      "revId": "bf53f70b51c61b80b456291e376eaad40be4ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25e2351_89bd313b",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-07T20:20:49Z",
+      "side": 1,
+      "message": "You should make these a table driven test\n\nhttps://github.com/golang/go/wiki/TableDrivenTests",
+      "revId": "bf53f70b51c61b80b456291e376eaad40be4ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512bee55_723a4d73",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-07T20:20:49Z",
+      "side": 1,
+      "message": "p.GetServoState() should already handle nil",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "bf53f70b51c61b80b456291e376eaad40be4ddd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
