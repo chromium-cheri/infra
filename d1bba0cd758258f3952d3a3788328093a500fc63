@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "33e9ff13_143ebbb5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-07T19:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c68db1_2fff3cd3",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "d1bba0cd758258f3952d3a3788328093a500fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e6c2dfb_e5b68b1a",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-07T18:27:31Z",
       "side": 1,
       "message": "Yep, definitely feels better after this refactor.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "d1bba0cd758258f3952d3a3788328093a500fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7593da0_8ce4173b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/test_task_set.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-07T19:10:17Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "7e6c2dfb_e5b68b1a",
       "range": {
         "startLine": 28,
         "startChar": 15,
