@@ -28,7 +28,7 @@ from go.chromium.org.luci.buildbucket.proto import project_config_pb2
 from go.chromium.org.luci.buildbucket.proto import service_config_pb2
 import errors
 
-CURRENT_BUCKET_SCHEMA_VERSION = 6
+CURRENT_BUCKET_SCHEMA_VERSION = 7
 ACL_SET_NAME_RE = re.compile('^[a-z0-9_]+$')
 
 
@@ -305,26 +305,38 @@ def is_swarming_config(cfg):
 
 @ndb.non_transactional
 @ndb.tasklet
-def get_buckets_async(bucket_ids=None):
+def get_buckets_async(bucket_ids=None, include_builders=False):
   """Returns configured buckets.
 
   If bucket_ids is None, returns all buckets.
   Otherwise returns only specified buckets.
   If a bucket does not exist, returns a None map value.
+  By default, builder configs are omitted.
 
   Returns:
     {bucket_id: project_config_pb2.Bucket} dict.
   """
+  cfgs = {}
   if bucket_ids is not None:
     bucket_ids = list(bucket_ids)
     keys = [Bucket.make_key(*parse_bucket_id(bid)) for bid in bucket_ids]
+    cfgs = {bid: None for bid in bucket_ids}
     buckets = yield ndb.get_multi_async(keys)
-    raise ndb.Return({
-        bid: b.config if b else None for bid, b in zip(bucket_ids, buckets)
-    })
   else:
     buckets = yield Bucket.query().fetch_async()
-    raise ndb.Return({b.bucket_id: b.config for b in buckets})
+  cfgs.update({b.bucket_id: b.config for b in buckets if b})
+
+  if include_builders:
+    for bucket_id, cfg in cfgs.iteritems():
+      if is_swarming_config(cfg):
+        bucket_key = Bucket.make_key(*parse_bucket_id(bucket_id))
+        builders = yield Builder.query(ancestor=bucket_key).fetch_async()
+        del cfg.swarming.builders[:]
+        cfg.swarming.builders.extend(
+            sorted([b.config for b in builders], key=lambda b: b.name)
+        )
+
+  raise ndb.Return(cfgs)
 
 
 @utils.memcache_async(
@@ -390,6 +402,9 @@ def put_bucket(project_id, revision, bucket_cfg):
   # Use short name in both entity key and config contents.
   short_bucket_cfg = copy.deepcopy(bucket_cfg)
   short_bucket_cfg.name = short_bucket_name(short_bucket_cfg.name)
+  # Trim builders. They're stored in separate Builder entities.
+  if is_swarming_config(short_bucket_cfg):
+    del short_bucket_cfg.swarming.builders[:]
   Bucket(
       key=Bucket.make_key(project_id, short_bucket_cfg.name),
       entity_schema_version=CURRENT_BUCKET_SCHEMA_VERSION,
