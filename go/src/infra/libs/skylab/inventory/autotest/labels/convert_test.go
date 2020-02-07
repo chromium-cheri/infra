@@ -39,6 +39,7 @@ peripherals: {
   wificell: true
   stylus: true
   servo: true
+  servo_state: 3
   mimo: true
   huddly: true
   conductive: true
@@ -150,6 +151,7 @@ var fullLabels = []string{
 	"reference_design:reef",
 	"router_802_11ax",
 	"servo",
+	"servo_state:broken",
 	"sku:eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB",
 	"storage:storageval",
 	"stylus",
@@ -196,6 +198,28 @@ func TestRevertEmpty(t *testing.T) {
 	t.Parallel()
 	want := inventory.NewSchedulableLabels()
 	got := Revert(nil)
+	if diff := pretty.Compare(want, *got); diff != "" {
+		t.Errorf("labels differ -want +got, %s", diff)
+	}
+}
+
+func TestRevertServoStateWithWrongCase(t *testing.T) {
+	t.Parallel()
+	want := inventory.NewSchedulableLabels()
+	*want.Peripherals.ServoState = inventory.PeripheralState_NOT_CONNECTED
+	labels := []string{"servo_state:Not_Connected"}
+	got := Revert(labels)
+	if diff := pretty.Compare(want, *got); diff != "" {
+		t.Errorf("labels differ -want +got, %s", diff)
+	}
+}
+
+func TestRevertServoStateWithWrongValue(t *testing.T) {
+	t.Parallel()
+	want := inventory.NewSchedulableLabels()
+	*want.Peripherals.ServoState = inventory.PeripheralState_UNKNOWN
+	labels := []string{"servo_state:Something"}
+	got := Revert(labels)
 	if diff := pretty.Compare(want, *got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
