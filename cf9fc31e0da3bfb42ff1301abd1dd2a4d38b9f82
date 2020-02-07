@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e529808c_85581b86",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-07T18:08:25Z",
+      "side": 1,
+      "message": "Yes, you are right. It return default value which I do not want. So I am checking is value was provided by source. Only if source had value I will populate it.",
+      "parentUuid": "6d7eb774_c7fd7bd7",
+      "revId": "cf9fc31e0da3bfb42ff1301abd1dd2a4d38b9f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe343ac0_01406d20",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "cf9fc31e0da3bfb42ff1301abd1dd2a4d38b9f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f22db42c_01ca997f",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-07T18:08:25Z",
+      "side": 1,
+      "message": "Agree",
+      "parentUuid": "fe343ac0_01406d20",
+      "revId": "cf9fc31e0da3bfb42ff1301abd1dd2a4d38b9f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
