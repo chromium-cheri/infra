@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // Package attempt contains the logic for running individual test tasks.
-package attempt
+package skylab
 
 import (
 	"bytes"
