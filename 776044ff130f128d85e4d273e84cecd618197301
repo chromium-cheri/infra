@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b722748e_674083e4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-08T21:21:40Z",
+      "side": 1,
+      "message": "Fly-by comment: Define interface at the point of use (i.e. in the execution package), not in a separate package.\n\nhttps://blog.chewxy.com/2018/03/18/golang-interfaces/",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "776044ff130f128d85e4d273e84cecd618197301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
