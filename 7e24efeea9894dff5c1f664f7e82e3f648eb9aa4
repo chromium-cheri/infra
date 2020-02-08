@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3cffc6f_73e9921f",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-08T02:16:32Z",
+      "side": 1,
+      "message": "nit: copy/paste error",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 45
+      },
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9c1c0b_a1bd7b19",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-08T02:16:32Z",
+      "side": 1,
+      "message": "if err !\u003d nil{\n  fmt.Println(...)\n}\nreturn a",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "637c854c_3e7a5de3",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-08T02:16:32Z",
+      "side": 1,
+      "message": "Shall we test existence in just one datastore call?",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c4586ca_26976611",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-08T02:16:32Z",
+      "side": 1,
+      "message": "since this will be run inside a transaction, can we ensure there\u0027s minimum code?",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e367795_79b9cb59",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-08T02:16:32Z",
+      "side": 1,
+      "message": "I am not sure how often we call this? Since this is called in a transaction, so performance should matter. We could move this out of the loop and just test once.",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6260cd5_1a809287",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-08T02:16:32Z",
+      "side": 1,
+      "message": "can we save \u0027asset\u0027 and \u0027asset state\u0027 in one entity? This way we don\u0027t need to handle all data consistence issues.",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c34e9f72_4302c1c2",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-08T02:16:32Z",
+      "side": 1,
+      "message": "Not sure if we should keep consistent with other entity definition.\nI understand it\u0027s pain to use \u0027[]byte\u0027 here, but can we use AssetState directly? It\u0027s just a simple struct and datastore should be able to save/load directly.",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
