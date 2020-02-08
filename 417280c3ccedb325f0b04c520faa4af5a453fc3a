@@ -46,6 +46,30 @@
       "revId": "417280c3ccedb325f0b04c520faa4af5a453fc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aee27b11_e4524de1",
+        "filename": "appengine/predator/app/common/model/crash_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-02-08T01:42:49Z",
+      "side": 1,
+      "message": "OK, found it in code search https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/predator/app/common/crash_pipeline.py;l\u003d181?q\u003dculprit.ToDicts\u0026ss\u003dchromium%2Finfra%2Finfra\n\nSo I guess it\u0027s the way how predator store properties...\n\nLGTM then",
+      "parentUuid": "67336973_8becd690",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "417280c3ccedb325f0b04c520faa4af5a453fc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
