@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4aa56b22_10a77922",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-08T00:02:43Z",
+      "side": 1,
+      "message": "Got it. Thank you",
+      "parentUuid": "1143b5fe_a1463b8a",
+      "revId": "cf9fc31e0da3bfb42ff1301abd1dd2a4d38b9f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe343ac0_01406d20",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 8
