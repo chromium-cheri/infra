@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "756e2e71_5d2644a1",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-08T00:10:56Z",
+      "side": 1,
+      "message": "It\u0027s covered by test_get_bucket (config_test.py L157) and test_cron_update_buckets_with_broken_configs (config_test.py L622). Both call get_bucket (below) which calls get_bucket_async. Both tests fail if this code is removed.",
+      "revId": "07fb4ef8bdad39dcf2c78fb729b8e4a0ade18289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
