@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "329f4066_2de85909",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-08T00:19:29Z",
+      "side": 1,
+      "message": "unnecessary (fetching starts when fetch_async is called) and a bit undesired (we do nothing until everything is fetched)",
+      "revId": "07fb4ef8bdad39dcf2c78fb729b8e4a0ade18289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "756e2e71_5d2644a1",
         "filename": "appengine/cr-buildbucket/config.py",
         "patchSetId": 2
@@ -16,6 +33,24 @@
       "revId": "07fb4ef8bdad39dcf2c78fb729b8e4a0ade18289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b0dbe3_ba9d6dcd",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-08T00:19:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "756e2e71_5d2644a1",
+      "revId": "07fb4ef8bdad39dcf2c78fb729b8e4a0ade18289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
