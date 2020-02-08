@@ -14,7 +14,6 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
-	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
 
@@ -114,44 +113,12 @@ func getStableVersion(ctx context.Context, client fleet.InventoryClient, hostnam
 	return s, nil
 }
 
-func loadFromV2(ctx context.Context, b *swmbot.Info, gf getDutInfoFuncV2) (*inventory.DeviceUnderTest, error) {
-	client, err := swmbot.InventoryV2Client(ctx, b)
-	if err != nil {
-		return nil, errors.Annotate(err, "load from inventory V2: initialize V2 client").Err()
-	}
-	req := invV2.GetCrosDevicesRequest{
-		Ids: []*invV2.DeviceID{
-			{
-				Id: &invV2.DeviceID_ChromeosDeviceId{
-					ChromeosDeviceId: b.DUTID,
-				},
-			},
-		},
-	}
-	resp, err := gf(ctx, client, &req)
-	if err != nil {
-		return nil, errors.Annotate(err, "load from inventory V2").Err()
-	}
-	if len(resp.GetData()) == 0 {
-		return nil, errors.New("load from inventory V2: no results from V2 (neither successful nor failed)")
-	}
-	dut, err := invV2.AdaptToV1DutSpec(resp.GetData()[0])
-	if err != nil {
-		return nil, errors.Annotate(err, "load from inventory V2: fail to convert").Err()
-	}
-	return dut, nil
-}
-
 func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc, gfV2 getDutInfoFuncV2) (*Store, error) {
 	ctx, err := swmbot.WithSystemAccount(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
 	log.Printf("Loading DUT info from Inventory V2")
-	dutV2, err := loadFromV2(ctx, b, gfV2)
-	if err != nil {
-		log.Printf("(not fatal) fail to load DUT from inventory V2: %s", err)
-	}
 
 	c, err := swmbot.InventoryClient(ctx, b)
 	if err != nil {
@@ -166,7 +133,6 @@ func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc,
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
 
-	log.Printf("Comparison between V1 & V2: \n%s", pretty.Compare(dutV2, &d))
 	// TODO(gregorynisbet): should failure to get the stableversion information
 	// cause the entire request to error out?
 	hostname := d.GetCommon().GetHostname()
