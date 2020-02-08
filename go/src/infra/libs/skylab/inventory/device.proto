@@ -374,7 +374,7 @@ message Peripherals {
   optional bool mimo = 8;
   // Whether a DUT has a special camera (Logitech PTZ Pro 2) connected to it.
   optional bool ptzpro2 = 12;
-  optional bool servo = 2;
+  optional bool servo = 2 [deprecated = true];
   optional PeripheralState servo_state = 15;
   optional bool stylus = 3;
   optional bool camerabox = 13;
