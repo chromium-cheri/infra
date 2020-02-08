@@ -115,31 +115,7 @@ func getStableVersion(ctx context.Context, client fleet.InventoryClient, hostnam
 }
 
 func loadFromV2(ctx context.Context, b *swmbot.Info, gf getDutInfoFuncV2) (*inventory.DeviceUnderTest, error) {
-	client, err := swmbot.InventoryV2Client(ctx, b)
-	if err != nil {
-		return nil, errors.Annotate(err, "load from inventory V2: initialize V2 client").Err()
-	}
-	req := invV2.GetCrosDevicesRequest{
-		Ids: []*invV2.DeviceID{
-			{
-				Id: &invV2.DeviceID_ChromeosDeviceId{
-					ChromeosDeviceId: b.DUTID,
-				},
-			},
-		},
-	}
-	resp, err := gf(ctx, client, &req)
-	if err != nil {
-		return nil, errors.Annotate(err, "load from inventory V2").Err()
-	}
-	if len(resp.GetData()) == 0 {
-		return nil, errors.New("load from inventory V2: no results from V2 (neither successful nor failed)")
-	}
-	dut, err := invV2.AdaptToV1DutSpec(resp.GetData()[0])
-	if err != nil {
-		return nil, errors.Annotate(err, "load from inventory V2: fail to convert").Err()
-	}
-	return dut, nil
+	return nil, errors.Reason("Just FYI: inventory loading from v2 is disabled temporarily.").Err()
 }
 
 func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc, gfV2 getDutInfoFuncV2) (*Store, error) {
