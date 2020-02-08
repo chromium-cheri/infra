@@ -6,21 +6,17 @@
 package skylab
 
 import (
-	"bytes"
 	"context"
 	"fmt"
 	"infra/cmd/cros_test_platform/internal/execution/isolate"
 	"infra/cmd/cros_test_platform/internal/execution/swarming"
 	"infra/libs/skylab/request"
 
-	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/common"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
-	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/isolated"
 	"go.chromium.org/luci/common/logging"
 )
 
@@ -32,6 +28,7 @@ type Clients struct {
 
 // Task represents an individual test task.
 type Task struct {
+	TaskReference
 	args      request.Args
 	id        string
 	url       string
@@ -53,18 +50,13 @@ func (t *Task) Name() string {
 }
 
 // Launch sends an RPC request to start the task.
-func (t *Task) Launch(ctx context.Context, clients Clients) error {
-	req, err := t.args.SwarmingNewTaskRequest()
+func (t *Task) Launch(ctx context.Context, client Client) error {
+	ref, err := client.LaunchTask(ctx, &t.args)
 	if err != nil {
 		return errors.Annotate(err, "launch attempt for %s", t.Name()).Err()
 	}
-	resp, err := clients.Swarming.CreateTask(ctx, req)
-	if err != nil {
-		return errors.Annotate(err, "launch attempt for %s", t.Name()).Err()
-	}
-	t.id = resp.TaskId
-	t.url = clients.Swarming.GetTaskURL(t.id)
-	logging.Infof(ctx, "Launched attempt for %s as task %s", t.Name(), t.url)
+	t.TaskReference = ref
+	logging.Infof(ctx, "Launched attempt for %s as task %s", t.Name(), t.URL())
 	return nil
 }
 
@@ -114,51 +106,19 @@ var unfinishedLifeCycles = map[test_platform.TaskState_LifeCycle]bool{
 
 // FetchResults fetches the latest swarming and isolate state of the given task,
 // and updates the task accordingly.
-func (t *Task) FetchResults(ctx context.Context, clients Clients) error {
-	results, err := clients.Swarming.GetResults(ctx, []string{t.id})
-	if err != nil {
-		return errors.Annotate(err, "fetch results").Err()
-	}
-	result, err := unpackResult(results, t.id)
-	if err != nil {
-		return errors.Annotate(err, "fetch results").Err()
-	}
-
-	lc, err := swarming.AsLifeCycle(result.State)
-	if err != nil {
-		return errors.Annotate(err, "fetch results").Err()
-	}
-	t.lifeCycle = lc
+func (t *Task) FetchResults(ctx context.Context) error {
+	resp, err := t.GetResults(ctx)
 
 	switch {
-	// Task ran to completion.
-	case completedLifeCycles[lc]:
-		r, err := getAutotestResult(ctx, result, clients.IsolateGetter)
-		if err != nil {
-			logging.Debugf(ctx, "failed to fetch autotest results for task %s due to error '%s', treating its results as incomplete (failure)", t.id, err.Error())
-			r = &skylab_test_runner.Result_Autotest{Incomplete: true}
-		}
-		t.autotestResult = r
-	// Task no longer running, but didn't run to completion.
-	case !unfinishedLifeCycles[lc]:
+	case err != nil:
+		logging.Debugf(ctx, "failed to fetch autotest results for task %s due to error '%s', treating its results as incomplete (failure)", t.id, err.Error())
+		fallthrough
+	case !unfinishedLifeCycles[resp.LifeCycle]:
 		t.autotestResult = &skylab_test_runner.Result_Autotest{Incomplete: true}
-	// Task is still running.
 	default:
+		t.autotestResult = resp.Result.GetAutotestResult()
 	}
 	return nil
-}
-
-func unpackResult(results []*swarming_api.SwarmingRpcsTaskResult, taskID string) (*swarming_api.SwarmingRpcsTaskResult, error) {
-	if len(results) != 1 {
-		return nil, errors.Reason("expected 1 result for task id %s, got %d", taskID, len(results)).Err()
-	}
-
-	result := results[0]
-	if result.TaskId != taskID {
-		return nil, errors.Reason("expected result for task id %s, got %s", taskID, result.TaskId).Err()
-	}
-
-	return result, nil
 }
 
 var liftTestCaseRunnerVerdict = map[skylab_test_runner.Result_Autotest_TestCase_Verdict]test_platform.TaskState_Verdict{
@@ -187,46 +147,6 @@ func (t *Task) TestCases() []*steps.ExecuteResponse_TaskResult_TestCaseResult {
 // URL return the URL of the task page.
 func (t *Task) URL() string {
 	return t.url
-}
-
-const resultsFileName = "results.json"
-
-func getAutotestResult(ctx context.Context, sResult *swarming_api.SwarmingRpcsTaskResult, gf isolate.GetterFactory) (*skylab_test_runner.Result_Autotest, error) {
-	if sResult == nil {
-		return nil, errors.Reason("get result: nil swarming result").Err()
-	}
-
-	taskID := sResult.TaskId
-	outputRef := sResult.OutputsRef
-	if outputRef == nil {
-		logging.Debugf(ctx, "task %s has no output ref, considering it failed due to incompleteness", taskID)
-		return &skylab_test_runner.Result_Autotest{Incomplete: true}, nil
-	}
-
-	getter, err := gf(ctx, outputRef.Isolatedserver)
-	if err != nil {
-		return nil, errors.Annotate(err, "get result").Err()
-	}
-
-	logging.Debugf(ctx, "fetching result for task %s from isolate ref %+v", taskID, outputRef)
-	content, err := getter.GetFile(ctx, isolated.HexDigest(outputRef.Isolated), resultsFileName)
-	if err != nil {
-		return nil, errors.Annotate(err, "get result for task %s", taskID).Err()
-	}
-
-	var result skylab_test_runner.Result
-
-	err = jsonpb.Unmarshal(bytes.NewReader(content), &result)
-	if err != nil {
-		return nil, errors.Annotate(err, "get result for task %s", taskID).Err()
-	}
-
-	a := result.GetAutotestResult()
-	if a == nil {
-		return nil, errors.Reason("get result for task %s: no autotest result; other harnesses not yet supported", taskID).Err()
-	}
-
-	return a, nil
 }
 
 // Result constructs a TaskResults out of the data already contained in the
