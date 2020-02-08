@@ -38,7 +38,7 @@ phase: 8
 peripherals: {
   wificell: true
   stylus: true
-  servo: true
+  servo: false
   servo_state: 1
   mimo: true
   huddly: true
@@ -141,7 +141,6 @@ var fullDimensions = Dimensions{
 	"label-reference_design": {"reef"},
 	"label-touchpad":         {"True"},
 	"label-touchscreen":      {"True"},
-	"label-servo":            {"True"},
 	"label-servo_state":      {"WORKING"},
 	"label-sku":              {"skuval"},
 	"label-brand":            {"HOMH"},
