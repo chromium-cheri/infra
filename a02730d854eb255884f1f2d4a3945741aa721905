@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be01951f_7e02e5df",
+        "filename": "go/src/infra/appengine/chromium_build_stats/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-02-10T07:43:19Z",
+      "side": 1,
+      "message": "better to explain what change is needed for html explicitly?\nOr left patch and say to `patch apply`?",
+      "revId": "a02730d854eb255884f1f2d4a3945741aa721905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
