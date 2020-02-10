@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2bceaf5f_5098f406",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-10T18:28:48Z",
+      "side": 1,
+      "message": "In aip examples this is \"parent\" and I have \"parent\" in ListHotlistItems.\nis there any reason it\u0027s \"name\" here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "940d7044dc3643d8256c90e1c7552eeec37d11a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f7e77b7_9aa100a8",
         "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
         "patchSetId": 2
