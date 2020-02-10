@@ -236,6 +236,24 @@
     },
     {
       "key": {
+        "uuid": "89038613_6e7fe341",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-10T08:45:44Z",
+      "side": 1,
+      "message": "Just want to clarify, what I meant was define the entity like\n\n  type AssetEntity struct {\n    ..\n    Location []byte\n    State    fleet.State\n    ..\n  }\n\nIn this way we just need to call datastore once when create/delete assets. And there will be no data consistence issue. It can ensure they are 1-1 mapping without any extra effort.\n\nI didn\u0027t mean to merge two proto message definitions together.\n\nRegards your concern:\n1. There should be no performance downgrade as long as not both of them are updated very frequently.\n2. ACL shouldn\u0027t a problem, as it is on RPC level, instead of entity level.",
+      "parentUuid": "50fd82fc_ab7912fa",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c34e9f72_4302c1c2",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
         "patchSetId": 2
@@ -265,6 +283,24 @@
       "side": 1,
       "message": "sure, done.",
       "parentUuid": "c34e9f72_4302c1c2",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f0e3b1f_36e3a514",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-10T08:45:44Z",
+      "side": 1,
+      "message": "I didn\u0027t mean we have to use `[]byte`. I personally don\u0027t like it very much. What I meant was:\n\n  type AssetStateEntity struct {\n    ...\n    State fleet.State\n    ...\n  }\n\nJust my minor suggestion. It\u0027s up to you how to define it.",
+      "parentUuid": "b4604841_7298ba5e",
       "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
