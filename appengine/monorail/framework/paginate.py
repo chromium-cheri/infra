@@ -9,11 +9,25 @@ from __future__ import division
 from __future__ import absolute_import
 
 import logging
+import hmac
 
 from third_party import ezt
 
 import settings
 from framework import framework_helpers
+from services import secrets_svc
+from proto import secrets_pb2
+
+
+def GeneratePageToken(pagination):
+  # secrets_pb2.Pagination -> bytes
+  """Generate next page tokens for Monorail's pRPC ListFoo API methods."""
+  digester = hmac.new(secrets_svc.GetPaginationKey())
+  digester.update(pagination.SerializeToString())
+  token_contents = secrets_pb2.PageTokenContents(
+      encrypted_pagination_contents = digester.digest())
+  return token_contents.SerializeToString()
+
 
 # If extracting items_per_page and start values from a MonorailRequest object,
 # keep in mind that mr.num and mr.GetPositiveIntParam may return different
