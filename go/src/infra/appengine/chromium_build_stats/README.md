@@ -14,6 +14,7 @@ See [infra/go/README.md](../../../../README.md) for preparation.
       <CHROMIUM_SRC>/third_party/catapult/tracing/bin/trace2html /dev/null \
          --output=tmpl/trace-viewer.html)
 ```
+Note: need to keep trial origin tokens, or regenerate.
 
  to compile
 
