@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3130b557_9f203425",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-10T23:09:23Z",
+      "side": 1,
+      "message": "You need the t.Run call to register subtests correctly, see carefully https://github.com/golang/go/wiki/TableDrivenTests\n\nThis makes identifying specific failures easier.",
+      "revId": "ec871ed66b4e6a3db03445d6454ad99976a0d8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b2128c_208fb7d3",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-10T23:09:23Z",
+      "side": 1,
+      "message": "You don\u0027t need to declare this ahead of time, they can be declared inside the for loop to highlight that they are scoped to each for loop and not potentially shared across iterations.",
+      "revId": "ec871ed66b4e6a3db03445d6454ad99976a0d8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8f65c7_72a6de36",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-10T23:09:23Z",
+      "side": 1,
+      "message": "Slightly better:\n\n if s :\u003d p.GetServoState(); s !\u003d ... {\n    if ss, ok :\u003d ...[int32(s)]; ok { ...\n\nConsider using invState, labState var names, since all of the different types here might get confusing for a new reader.",
+      "revId": "ec871ed66b4e6a3db03445d6454ad99976a0d8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
