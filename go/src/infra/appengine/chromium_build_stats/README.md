@@ -14,6 +14,13 @@ See [infra/go/README.md](../../../../README.md) for preparation.
       <CHROMIUM_SRC>/third_party/catapult/tracing/bin/trace2html /dev/null \
          --output=tmpl/trace-viewer.html)
 ```
+Note: need to keep trial origin tokens (i.e. preserve
+&gt;meta http-equiv="origin-trial" content=".."&lt; in &gt;head&lt),
+or re-generate trial origin tokens on
+https://developers.chrome.com/origintrials/#/trials/active
+for WebComponents V0 for https://chromium-build-stats.appspot.com
+and https://chromium-build-stats-staging.appspot.com.
+
 
  to compile
 
