@@ -70,7 +70,7 @@ func TestGetHwidData(t *testing.T) {
 			defer mockHwidServerForDutLabel.Close()
 			hwidServerURL = mockHwidServerForDutLabel.URL + "/%s/%s/%s"
 
-			data, err := GetHwidData(ctx, "AMPTON C3B-A2B-D2K-H9I-A2S", "secret")
+			data, err := GetHwidData(ctx, "HWID 1", "secret")
 			So(err, ShouldBeNil)
 			So(data.Sku, ShouldEqual, hwidSku)
 			So(data.Variant, ShouldEqual, hwidVariant)
@@ -83,7 +83,7 @@ func TestGetHwidData(t *testing.T) {
 			defer mockHwidServerForDutLabel.Close()
 			hwidServerURL = mockHwidServerForDutLabel.URL + "/%s/%s/%s"
 
-			_, err := GetHwidData(ctx, "AMPTON C3B-A2B-D2K-H9I-A2S", "secret")
+			_, err := GetHwidData(ctx, "HWID 2", "secret")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "No metadata present for the requested board")
 		})
@@ -96,7 +96,7 @@ func TestGetHwidData(t *testing.T) {
 			defer mockHwidServer.Close()
 			hwidServerURL = mockHwidServer.URL + "/%s/%s/%s"
 
-			_, err := GetHwidData(ctx, "AMPTON C3B-A2B-D2K-H9I-A2S", "secret")
+			_, err := GetHwidData(ctx, "HWID 3", "secret")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "bad key")
 		})
