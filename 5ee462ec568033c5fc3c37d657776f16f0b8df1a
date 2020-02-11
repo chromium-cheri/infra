@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d504dd9_52dd8068",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-11T06:15:44Z",
+      "side": 1,
+      "message": "It\u0027s for the case if first try fails and second try succeeds? probably add comment",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 15
+      },
+      "revId": "5ee462ec568033c5fc3c37d657776f16f0b8df1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a322af_7c3cd7d2",
+        "filename": "go/src/infra/cros/cmd/common-tls/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-11T06:15:44Z",
+      "side": 1,
+      "message": "how does handleFakeSSHConn mock the interaction to the clients?",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "5ee462ec568033c5fc3c37d657776f16f0b8df1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1949596b_17c3a442",
+        "filename": "go/src/infra/cros/cmd/common-tls/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-11T06:15:44Z",
+      "side": 1,
+      "message": "looks weird that the output is hardcoded for any command.",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "5ee462ec568033c5fc3c37d657776f16f0b8df1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
