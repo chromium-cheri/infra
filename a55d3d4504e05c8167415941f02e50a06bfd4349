@@ -69,6 +69,30 @@
       "revId": "a55d3d4504e05c8167415941f02e50a06bfd4349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c4f294_847843da",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/batch-update-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-11T20:54:24Z",
+      "side": 1,
+      "message": "changed after offline discussion.",
+      "parentUuid": "69c063b8_b00aa713",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 61
+      },
+      "revId": "a55d3d4504e05c8167415941f02e50a06bfd4349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
