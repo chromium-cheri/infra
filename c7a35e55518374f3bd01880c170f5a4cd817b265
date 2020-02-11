@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ab4c0bb_3ebfa028",
+        "filename": "go/src/infra/libs/fleet/protos/asset.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1304443
+      },
+      "writtenOn": "2020-02-11T21:54:14Z",
+      "side": 1,
+      "message": "What is Zone for?",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "c7a35e55518374f3bd01880c170f5a4cd817b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8dec2c_f241124b",
+        "filename": "go/src/infra/libs/fleet/protos/state.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1304443
+      },
+      "writtenOn": "2020-02-11T21:54:14Z",
+      "side": 1,
+      "message": "Should we not also have a state \"Decommissioned\"? since we likely will still want to store the data related to recently removed devices and not delete their entries entirely.",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "c7a35e55518374f3bd01880c170f5a4cd817b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
