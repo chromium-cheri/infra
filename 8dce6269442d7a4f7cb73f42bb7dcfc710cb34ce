@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8454ba89_b5556140",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-11T17:56:46Z",
+      "side": 1,
+      "message": "it\u0027s probably too long. Discussed with manufacturing team, they basically want a real-time query. 5 or 10 minutes is better.",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 37
+      },
+      "revId": "8dce6269442d7a4f7cb73f42bb7dcfc710cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4e7c86_58a92107",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hwid/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-11T17:56:46Z",
+      "side": 1,
+      "message": "can we use cache here even if it\u0027s outdated?",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "8dce6269442d7a4f7cb73f42bb7dcfc710cb34ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
