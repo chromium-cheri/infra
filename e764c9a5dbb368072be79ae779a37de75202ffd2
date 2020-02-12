@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e697631e_e1bc9125",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-12T02:42:05Z",
+      "side": 1,
+      "message": "What\u0027s the reason for this? I probably misunderstand, but it looks like either you push to a user-specified topic or you push to the app-global topic. User-specified topic makes sense if user wants to subscribe to notifications, but only sending to the app-global topic if the user doesn\u0027t care about notifications seems odd. I\u0027d expect always send to the app-global topic and only send to the user if they care, otherwise the app-global stream of messages is incomplete.",
+      "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
