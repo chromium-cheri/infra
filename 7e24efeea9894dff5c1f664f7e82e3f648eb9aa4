@@ -254,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "d1485beb_4072e5da",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-12T21:00:12Z",
+      "side": 1,
+      "message": "discussed this offline.",
+      "parentUuid": "89038613_6e7fe341",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c34e9f72_4302c1c2",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
         "patchSetId": 2
@@ -301,6 +319,24 @@
       "side": 1,
       "message": "I didn\u0027t mean we have to use `[]byte`. I personally don\u0027t like it very much. What I meant was:\n\n  type AssetStateEntity struct {\n    ...\n    State fleet.State\n    ...\n  }\n\nJust my minor suggestion. It\u0027s up to you how to define it.",
       "parentUuid": "b4604841_7298ba5e",
+      "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf3fd38_e703f7a2",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-12T21:00:12Z",
+      "side": 1,
+      "message": "hmm, make sense, done",
+      "parentUuid": "9f0e3b1f_36e3a514",
       "revId": "7e24efeea9894dff5c1f664f7e82e3f648eb9aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
