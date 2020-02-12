@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a813503e_db7b06fb",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-12T20:21:21Z",
+      "side": 1,
+      "message": "Since there\u0027s no UpdateComment method and we can only fill the content one time via the custom ChangeIssue method, should this be OUTPUT_ONLY?",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "f85b74a6bbfc88ace24c428e3725429173b9fe6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
