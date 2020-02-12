@@ -135,6 +135,11 @@ func listDutsSwarming(ctx context.Context, sc *swarming.Client, params dutListPa
 	if err != nil {
 		return nil, err
 	}
+	// Without at least one dimension restricting the swarming bots,
+	// we would list every swarming bot.
+	if len(dims) == 0 {
+		return nil, fmt.Errorf("search criteria cannot be empty")
+	}
 	listed, err := sc.GetListedBots(ctx, dims)
 	if err != nil {
 		return nil, err
