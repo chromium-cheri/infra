@@ -271,4 +271,12 @@ message InventoryProvider{
 
   // The device names for migration testing.
   repeated string testing_device_names = 6;
+
+  // The inventory client configuration.
+  enum Client {
+    V1_DEFAULT = 0;
+    V2_DEFAULT = 1;
+    V2_ONLY = 2;
+  };
+  Client client = 7; 
 }
