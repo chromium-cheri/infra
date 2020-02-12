@@ -22,6 +22,30 @@
       "revId": "f85b74a6bbfc88ace24c428e3725429173b9fe6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918d813b_2f71b582",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-12T20:37:12Z",
+      "side": 1,
+      "message": "Thank you for bringing this up. I went back and forth, but ultimately decided the comment at the top of the proto.\n\nI allows us to use OUTPUT_ONLY in a way I think would be more meaningful long term.",
+      "parentUuid": "a813503e_db7b06fb",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "f85b74a6bbfc88ace24c428e3725429173b9fe6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
