@@ -206,6 +206,11 @@ func (c *updateDutRun) triggerRedeploy(ctx context.Context, ic fleet.InventoryCl
 		return "", errors.Annotate(err, "trigger redeploy").Err()
 	}
 
+	clientInfo, err := skycmdlib.GetClientInfo(ctx)
+	if err != nil {
+		return "", errors.Annotate(err, "get client id").Err()
+	}
+
 	resp, err := ic.RedeployDut(ctx, &fleet.RedeployDutRequest{
 		OldSpecs: serializedOld,
 		NewSpecs: serializedUpdated,
@@ -217,6 +222,7 @@ func (c *updateDutRun) triggerRedeploy(ctx context.Context, ic fleet.InventoryCl
 		Options: &fleet.DutDeploymentOptions{
 			AssignServoPortIfMissing: true,
 		},
+		ClientInfo: clientInfo,
 	})
 	if err != nil {
 		return "", errors.Annotate(err, "trigger redeploy").Err()
