@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "afb05df6_077ea7bc",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-12T00:40:38Z",
+      "side": 1,
+      "message": "Note that people would be able to tamper with the token\u0027s `start` and make it a different int than the one that we originally passed to them. I thought this was fine. Since the concern we discussed via email was that we only did not want to expose the query strings in requests.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

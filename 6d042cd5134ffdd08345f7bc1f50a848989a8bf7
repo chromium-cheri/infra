@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e4b0d9a_34f1cbc5",
+        "filename": "appengine/monorail/proto/api_clients_config_pb2.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-12T00:40:38Z",
+      "side": 0,
+      "message": "ignore these changes.\nthese were manually added when they should not have been. so when i executed `make business_proto` this was fixed.",
+      "revId": "6d042cd5134ffdd08345f7bc1f50a848989a8bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
