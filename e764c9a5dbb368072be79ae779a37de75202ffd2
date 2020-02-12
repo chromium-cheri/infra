@@ -34,6 +34,24 @@
       "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "429e7f92_6fb9ce2d",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-12T02:50:17Z",
+      "side": 1,
+      "message": "I see, so another task will always be created for non-callback mode. I wonder if we could dedupe to one task.",
+      "parentUuid": "4d4a3be6_cf81f6b6",
+      "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
