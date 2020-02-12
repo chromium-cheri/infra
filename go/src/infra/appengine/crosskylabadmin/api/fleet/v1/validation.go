@@ -15,10 +15,14 @@
 package fleet
 
 import (
+	"context"
 	"errors"
+	"fmt"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"infra/appengine/crosskylabadmin/app/config"
 )
 
 // Validate returns an error if r is invalid.
@@ -184,6 +188,26 @@ func (r *GetDeploymentStatusRequest) Validate() error {
 func (r *DeleteDutsRequest) Validate() error {
 	if len(r.Hostnames) == 0 {
 		return status.Errorf(codes.InvalidArgument, "must specify at least one hostname")
+	}
+	return nil
+}
+
+// ValidateClient validates the client info, e.g. name, version, built time,
+// etc.
+func ValidateClient(ctx context.Context, client *ClientInfo) error {
+	clientRequirements := config.Get(ctx).GetClientRequirements()
+	if len(clientRequirements) == 0 {
+		return nil
+	}
+	if client == nil {
+		return errors.New("your client is too low. Please update to the latest version")
+	}
+	r, found := clientRequirements[client.GetName()]
+	if !found {
+		return nil
+	}
+	if err := client.BuiltNoEarlierThan(r.GetEarlistBuiltTime()); err != nil {
+		return fmt.Errorf("%s\nUpdate Instruction: %s", err.Error(), r.GetUpdateInstruction())
 	}
 	return nil
 }

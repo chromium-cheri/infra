@@ -87,6 +87,9 @@ func (is *ServerImpl) RedeployDut(ctx context.Context, req *fleet.RedeployDutReq
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err = fleet.ValidateClient(ctx, req.GetClientInfo()); err != nil {
+		return nil, err
+	}
 	if err = req.Validate(); err != nil {
 		return nil, err
 	}

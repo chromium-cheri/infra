@@ -5,12 +5,16 @@
 package cmdlib
 
 import (
+	"context"
 	"flag"
 	"time"
 
+	"infra/cmd/skylab/internal/cmd/meta"
 	"infra/cmd/skylab/internal/site"
 
+	"github.com/golang/protobuf/ptypes"
 	lflag "go.chromium.org/luci/common/flag"
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 )
 
 // DefaultTaskPriority is the default priority for a swarming task.
@@ -52,4 +56,27 @@ func (rr *RemovalReason) Register(f *flag.FlagSet) {
 	f.StringVar(&rr.Bug, "bug", "", "Bug link for why DUT is being removed.  Required.")
 	f.StringVar(&rr.Comment, "comment", "", "Short comment about why DUT is being removed.")
 	f.Var(lflag.RelativeTime{T: &rr.Expire}, "expires-in", "Expire removal reason in `days`.")
+}
+
+// GetClientInfo gets the name, version, etc. of the command.
+func GetClientInfo(ctx context.Context) (*fleet.ClientInfo, error) {
+	p, err := meta.FindSkylabPackage()
+	if err != nil {
+		return nil, err
+	}
+
+	d, err := meta.DescribeCipdInfo(ctx, p.Package, p.Pin.InstanceID)
+	if err != nil {
+		return nil, err
+	}
+	registeredTime, err := ptypes.TimestampProto(time.Time(d.RegisteredTs))
+	if err != nil {
+		return nil, err
+	}
+	return &fleet.ClientInfo{
+		Name:      p.Package,
+		Version:   p.Pin.InstanceID,
+		BuiltTime: registeredTime,
+		Tracking:  p.Tracking,
+	}, nil
 }
