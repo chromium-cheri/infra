@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d68743b_e3471265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-12T19:30:19Z",
+      "side": 1,
+      "message": "Recommended summary line format:\n\n stable_version2: Add cat command",
+      "revId": "d9df98d5237bfade401038e24c63159a10106014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38d259b9_e6ab58aa",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cat/cat.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-12T19:30:19Z",
+      "side": 1,
+      "message": "copy pasted?",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "d9df98d5237bfade401038e24c63159a10106014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4802e429_f813417b",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cat/cat.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-12T19:30:19Z",
+      "side": 1,
+      "message": "I feel ambivalent about cat.  cat means concatenate, not print file, although it\u0027s often abused for that purpose.\n\nI think you can pick a name that is not ambiguous, e.g. show, dump, print",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "d9df98d5237bfade401038e24c63159a10106014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bb09bce_cf327cd3",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/cat/cat.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-12T19:30:19Z",
+      "side": 1,
+      "message": "Should be path?",
+      "range": {
+        "startLine": 69,
+        "startChar": 33,
+        "endLine": 69,
+        "endChar": 56
+      },
+      "revId": "d9df98d5237bfade401038e24c63159a10106014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
