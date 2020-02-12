@@ -144,6 +144,12 @@ func (client *inventoryClientV1) removeDUTs(ctx context.Context, drone string, h
 	if err != nil {
 		return false, err
 	}
+	clientInfo, err := skycmdlib.GetClientInfo(ctx)
+	if err != nil {
+		return false, errors.Annotate(err, "get client id").Err()
+	}
+	req.ClientInfo = clientInfo
+
 	resp, err := client.ic.RemoveDutsFromDrones(ctx, &req)
 	if err != nil {
 		return false, err

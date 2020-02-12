@@ -43,12 +43,12 @@ func (c *versionRun) Run(a subcommands.Application, args []string, env subcomman
 }
 
 func (c *versionRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-	p, err := findSkylabPackage()
+	p, err := FindSkylabPackage()
 	if err != nil {
 		return err
 	}
 	ctx := context.Background()
-	d, err := describe(ctx, p.Package, p.Pin.InstanceID)
+	d, err := DescribeCipdInfo(ctx, p.Package, p.Pin.InstanceID)
 	if err != nil {
 		return err
 	}
@@ -60,7 +60,8 @@ func (c *versionRun) innerRun(a subcommands.Application, args []string, env subc
 	return nil
 }
 
-func findSkylabPackage() (*cipd.Package, error) {
+// FindSkylabPackage gets the CIPD package for the skylab tool.
+func FindSkylabPackage() (*cipd.Package, error) {
 	d, err := executableDir()
 	if err != nil {
 		return nil, errors.Annotate(err, "find skylab package").Err()

@@ -14,8 +14,8 @@ import (
 
 const service = "https://chrome-infra-packages.appspot.com"
 
-// describe returns information about a package instances.
-func describe(ctx context.Context, pkg, version string) (*cipd.InstanceDescription, error) {
+// DescribeCipdInfo returns information about a package instances.
+func DescribeCipdInfo(ctx context.Context, pkg, version string) (*cipd.InstanceDescription, error) {
 	opts := cipd.ClientOptions{
 		ServiceURL:      service,
 		AnonymousClient: http.DefaultClient,

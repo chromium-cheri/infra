@@ -6,6 +6,7 @@ syntax = "proto3";
 
 import "google/protobuf/timestamp.proto";
 import "infra/appengine/crosskylabadmin/api/fleet/v1/common.proto";
+import "infra/appengine/crosskylabadmin/api/fleet/v1/client_info.proto";
 
 package crosskylabadmin.fleet;
 
@@ -217,6 +218,8 @@ message RedeployDutRequest {
   DutDeploymentActions actions = 3;
 
   DutDeploymentOptions options = 4;
+
+  ClientInfo client_info = 5;
 }
 
 message RedeployDutResponse {
@@ -532,6 +535,8 @@ message RemoveDutsFromDronesRequest {
 
   // removals is the set of Duts to remove.
   repeated Item removals = 1;
+
+  ClientInfo client_info = 2;
 }
 
 message RemoveDutsFromDronesResponse {
