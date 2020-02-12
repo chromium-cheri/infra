@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1335ea5b_8d4c1810",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-12T20:16:10Z",
+      "side": 1,
+      "message": "I\u0027m assuming we\u0027re relying on callers to provide a reasonable value for start and a non-None value for request_contents",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 74
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afb05df6_077ea7bc",
         "filename": "appengine/monorail/framework/paginate.py",
         "patchSetId": 7
@@ -22,6 +45,99 @@
       "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c69bba07_3c523657",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-12T20:16:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afb05df6_077ea7bc",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86cd54e3_5c4d16b5",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-12T20:16:10Z",
+      "side": 1,
+      "message": "probably raises something else if we\u0027re passed in invalid bytes",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14737ebe_3fb2996f",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-12T20:16:10Z",
+      "side": 1,
+      "message": "PageTokenException",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856a6383_a46e0cce",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-12T20:16:10Z",
+      "side": 1,
+      "message": "I think we may not be following the verification sequence here (verify before parsing): https://g3doc.corp.google.com/company/teams/ise/docs-for-ise/crypto-faq.md?cl\u003dhead#dealing-with-protocol-buffers\n\nThe linked bug also mentions a cryptable_proto that might be relevant https://b.corp.google.com/issues/70026723 \nI haven\u0027t looked more into whether we can use it",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
