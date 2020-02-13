@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2185ab80_afda0b6b",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T21:43:18Z",
+      "side": 1,
+      "message": "\"name\"? or just \"project\"?",
+      "range": {
+        "startLine": 89,
+        "startChar": 32,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "d1e9e6cbf10d83952dfa5983950094031cf956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de91af24_9ce76d0c",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T21:43:18Z",
+      "side": 1,
+      "message": "In my design doc I have planned for this to be the approval_name (e.g. \"LegalTeam\")\nand in general I\u0027ve been trying to have resource names make use of the actual name, rather than the ID, as much as possible, because I thought that would require fewer API calls from people (because the names are already known to them, while the ids are not).\n\nHowever, this is not possible for all resources, because some resources don\u0027t have names or their names may require url-encoding. So there would be inconsistencies\n\nSo if we want to just use global ids for everything (except for local_ids for issues, and project_name for projects because project name formats are carefully checked) I think I would be fine with that too.",
+      "range": {
+        "startLine": 89,
+        "startChar": 79,
+        "endLine": 89,
+        "endChar": 81
+      },
+      "revId": "d1e9e6cbf10d83952dfa5983950094031cf956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cca767e_4bdbc677",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T21:43:18Z",
+      "side": 1,
+      "message": "please see comments in ApprovalValue, no matter what I think using project name here would be very useful/convenient and not unintuitive",
+      "range": {
+        "startLine": 23,
+        "startChar": 24,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "d1e9e6cbf10d83952dfa5983950094031cf956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21fe0c4f_4ad106a0",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T21:43:18Z",
+      "side": 1,
+      "message": "For this, `Label`, `Field`, `Component`, and `Approval` we have previously named these\n`LabelDef`, `FieldDef`, `ComponentDef` and `ApprovalDef` to separate them as \"definitions\" rather than the values within an issue. \n\nAnd in issues we call the respective values `labels`, `field values`, `components`, and `approval values`.\n\nThere\u0027s definitely some naming inconsistencies for the value names, some with `values` and some w/out and we can take some time to fix that for the API layer, but I think `Def` should always be part of the names for the \"definitions\".",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "d1e9e6cbf10d83952dfa5983950094031cf956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a06fce_df6082a7",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T21:43:18Z",
+      "side": 1,
+      "message": "Thanks for adding these and starting this standard. I really like it",
+      "revId": "d1e9e6cbf10d83952dfa5983950094031cf956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
