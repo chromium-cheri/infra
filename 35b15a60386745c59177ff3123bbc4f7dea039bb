@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45c2fab1_3650de54",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T00:55:30Z",
+      "side": 1,
+      "message": "single quotes for consistency?",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5793bc01_e545e91d",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T00:55:30Z",
+      "side": 1,
+      "message": "I\u0027m assuming any other space trimming or cleanup needed is handled downstream",
+      "range": {
+        "startLine": 51,
+        "startChar": 44,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b958cc92_86b5f084",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T00:55:30Z",
+      "side": 1,
+      "message": "Not sure if it ends up mattering, but should it be set to none or omitted if there isn\u0027t one? (rather than set to empty string)",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145560ef_79ce7608",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T00:55:30Z",
+      "side": 1,
+      "message": "add a TODO to verify that we get a next_page_token once it\u0027s implemented?\n\nrelated question: do you think we should test pagination at the servicer level for every List method?\n\nThere are a bunch of cases, so it might add a lot of code. \n- next_page_token in response\n- next_page_token not in response (no more items)\n- no page token in request\n- page token included in request\n- invalid page_token\n- page_size 0\n- negative page size\n- coercing page size\n- default page_size \n\nI\u0027m wondering if we can come up with something with good coverage but lower effort.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
