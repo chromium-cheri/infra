@@ -191,7 +191,7 @@ export const fetch = (hotlistRef) => async (dispatch) => {
 
   try {
     const resp = await prpcClient.call(
-        'monorail.Features', 'GetHotlist', {hotlistRef});
+	'monorail.Features', 'GetHotlist', {hotlistRef});
 
     dispatch({type: FETCH_SUCCESS, hotlist: resp.hotlist});
   } catch (error) {
