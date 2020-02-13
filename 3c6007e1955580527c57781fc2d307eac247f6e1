@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "874059ae_55fbfbdc",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-13T20:15:34Z",
+      "side": 1,
+      "message": "subtests should be grouped with t.Run.\n\nThese could be rewritten as https://github.com/golang/go/wiki/TableDrivenTests\n\nthe flag variable is redundant\n\nAll of these tests, and their subtests, can be run in parallel.",
+      "revId": "3c6007e1955580527c57781fc2d307eac247f6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
