@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b86a9cf_d292e6a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-13T00:33:59Z",
+      "side": 1,
+      "message": "Capitalize, prefix with component (skylab:)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "0ed668a8f8c81793c1f04a33e90b73ac7a95fc58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0612cef9_3fb7d80b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-13T00:33:59Z",
+      "side": 1,
+      "message": "Clarify \"DUT bots\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 48,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "0ed668a8f8c81793c1f04a33e90b73ac7a95fc58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127f8cbe_6a7de8f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-13T00:33:59Z",
+      "side": 1,
+      "message": "s/swarming/Swarming/",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "0ed668a8f8c81793c1f04a33e90b73ac7a95fc58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff70c929_5bcdfefe",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-13T00:33:59Z",
+      "side": 1,
+      "message": "Please update the built in description, and also the USAGE line so that it reflects how this should be called",
+      "revId": "0ed668a8f8c81793c1f04a33e90b73ac7a95fc58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b526ec8e_76d8f9f7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-13T00:33:59Z",
+      "side": 1,
+      "message": "Is the problem that we\u0027re listing all Swarming bots (including non-DUT bots), or is even listing all DUT bots an issue?",
+      "revId": "0ed668a8f8c81793c1f04a33e90b73ac7a95fc58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
