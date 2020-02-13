@@ -40,7 +40,26 @@ message Issue {
   // TODO(monorail:6988): The UI limits summary length while the backend does not.
   // Resolve this discrepancy.
   string summary = 2;
-  // TODO(monorail:6988): Add remaining fields for Issue.
+  IssueContentState state = 3;
+  string description =  4;
+  user reporter
+  user owner
+  user cc
+  repeated string user
+  issue_status
+  label
+  component
+  repeated string blocked_on // name?
+  repeated string blocking
+  ... dangling
+  string merged_into
+  repeated fieldvalue
+  open_time
+
+  uint32 star_count
+  uint32 attachment_count
+  repeated approval_values
+  repeated phases
 }
 
 
@@ -59,7 +78,7 @@ message IssuesListColumn {
 // Next available tag: 7
 message Comment {
   option (google.api.resource) = {
-    type: "api.crbug.com/Comment" // issuecomment?
+    type: "api.crbug.com/Comment"
     pattern: "projects/{project_id}/issues/{issue_id}/comments/{comment_id}"
   };
 
