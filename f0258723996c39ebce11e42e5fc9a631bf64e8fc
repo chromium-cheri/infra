@@ -155,6 +155,29 @@
       "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d027707_3d46d870",
+        "filename": "appengine/monorail/proto/secrets.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T00:48:07Z",
+      "side": 1,
+      "message": "I just realized that we might not care about page_size being the same\ne.g. if I get 1000 the first time and then 10 the next time, that would be fine.\n\nHowever, I\u0027m fine keeping the requirement that it stay constant just for simplicity.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
