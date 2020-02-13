@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1955975d_a5e9c5ff",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T01:55:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c2fab1_3650de54",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5793bc01_e545e91d",
         "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2f3c1f_00098a1b",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T01:55:49Z",
+      "side": 1,
+      "message": "yup, the split() here handles all of that.\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/framework/sorting.py;l\u003d178?q\u003dComputeSortDirectives\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "parentUuid": "5793bc01_e545e91d",
+      "range": {
+        "startLine": 51,
+        "startChar": 44,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bf367a34_ce84f0c9",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T01:55:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters and it would require an extra few lines to set this separately.\n\nThe tests for this pass, even though I\u0027m comparing the response here to an expected response where the `next_page_token` is not set at all.",
+      "parentUuid": "b958cc92_86b5f084",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "145560ef_79ce7608",
         "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-13T00:55:30Z",
       "side": 1,
       "message": "add a TODO to verify that we get a next_page_token once it\u0027s implemented?\n\nrelated question: do you think we should test pagination at the servicer level for every List method?\n\nThere are a bunch of cases, so it might add a lot of code. \n- next_page_token in response\n- next_page_token not in response (no more items)\n- no page token in request\n- page token included in request\n- invalid page_token\n- page_size 0\n- negative page size\n- coercing page size\n- default page_size \n\nI\u0027m wondering if we can come up with something with good coverage but lower effort.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9c52ff_2f04cac9",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T01:55:49Z",
+      "side": 1,
+      "message": "When page tokens are implemented, I think we can test the following\n\ntestListHotlistItems_MiddlePage(self):\n  tests getting a middle page, so tests validating a \u0027page_token\u0027 and tests creating a \u0027next_page_token\u0027\n\ntestListHotlistItems_AllItems(self):\n  tests no page_token and no next_page_token because we\u0027re getting all items\n  will also test default page_size\n\ntestListHotlistItems_InvalidToken(self):\n  tests invalid incoming page_token\n\nnegative page_size or 0 page_size is handled in work_env.py and as previous discussions about tests, this means it\u0027s not something we should test here\n\nI think max_items coercion should also happen in work_env so i\u0027ll add a TODO\nand in general, servicer methods should only be responsible to checking that a request satisfies our field annotations. e.g. REQUIRED fields are always provided in the request.",
+      "parentUuid": "145560ef_79ce7608",
       "range": {
         "startLine": 88,
         "startChar": 0,
