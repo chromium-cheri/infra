@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "835580d0_542fe76f",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T03:25:48Z",
+      "side": 1,
+      "message": "When reviewing your ListHotlistItems CL, I realized we may want to provide a higher level API to the servicers in order to keep their code as simple as possible (e.g. not worrying about the details of using secrets protos)\n\nSomething like the following\n\napi/v1/paginator\n \nclass Paginator:\n\ndef__init__(self, parent\u003dNone, page_size\u003dNone, order_by\u003dNone, query\u003dNone):\n  ...\n\ndef GetStart(page_token):\n  \"\"\"...\n   raises: \n     InputError...\n  \"\"\"\n  ...\n\ndef GenerateNextPageToken(next_start):\n  ...",
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1335ea5b_8d4c1810",
         "filename": "appengine/monorail/framework/paginate.py",
         "patchSetId": 7
