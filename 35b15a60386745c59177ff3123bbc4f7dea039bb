@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "55a59e28_da50575d",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T17:29:10Z",
+      "side": 1,
+      "message": "I was thinking of having this return an additional \u0027next_start\u0027 which will be needed to create the next_page_token\n and `if not next_start` we don\u0027t create a page token.",
+      "parentUuid": "0392e3bb_d147e755",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 70
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5793bc01_e545e91d",
         "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
         "patchSetId": 6
@@ -234,6 +258,30 @@
       "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9f695f_774bfdac",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T17:29:10Z",
+      "side": 1,
+      "message": "I have considered and it brings me great joy to say that this will work quite nicely 😊. Thank you for the suggestion.",
+      "parentUuid": "3b225971_b4e0d228",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
