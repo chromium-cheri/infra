@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0df700c8_6d4eeb42",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/migration/compare.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-13T22:45:38Z",
+      "side": 1,
+      "message": "LogDiffBetweenDutList?",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "8d6d395bca82f32e03ee467fef0359de159539aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
