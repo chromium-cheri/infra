@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82d9f0f7_ea7807b6",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T00:34:57Z",
+      "side": 1,
+      "message": "I thought about how we could test this, so this doesn\u0027t happen again.\n\nI think, beyond mocking, we need to check in our fake services layer that the cnxn passed in is an instance of a fake.MonorailConnection. \n\nBut this would require a much larger change because I don\u0027t think all our tests actually set self.cnxn \u003d fake.Monorailconnection\nI think sometimes in tests we just sent cnxn \u003d \u0027fake cnxn\u0027 string\n\ntracking in crbug/monorail/7189",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "8d676914249847f08d66c8534820ea80f7af1e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
