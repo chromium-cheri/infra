@@ -22,6 +22,30 @@
       "revId": "8dfc5ed873cf147837876163f1a8a873b6de938d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6f4338c_e6e18853",
+        "filename": "build/images/deterministic/luci/resultdb/global-metrics.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-13T19:27:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7248bad0_cf21167d",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "8dfc5ed873cf147837876163f1a8a873b6de938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
