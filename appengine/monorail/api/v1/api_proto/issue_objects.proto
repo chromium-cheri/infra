@@ -59,7 +59,7 @@ message IssuesListColumn {
 // Next available tag: 7
 message Comment {
   option (google.api.resource) = {
-    type: "api.crbug.com/Comment" // issuecomment?
+    type: "api.crbug.com/Comment"
     pattern: "projects/{project_id}/issues/{issue_id}/comments/{comment_id}"
   };
 
@@ -79,4 +79,18 @@ message Comment {
   string inbound_message = 6 [ (google.api.field_behavior) = OUTPUT_ONLY ];
 
   // TODO(monorail:7186): add remaining fields for comment.
+}
+
+// The value of an approval for an issue.
+// Next available tag: 2
+message ApprovalValue {
+  option (google.api.resource) = {
+    type: "api.crbug.com/ApprovalValue"
+    pattern: "projects/{project_id}/issues/{issue_id}/approvalValues/{approval_id}"
+  };
+
+  // The resource name of the approval value.
+  string name = 1;
+
+  // TODO(monorail:7194): Add fields from v0 approval.
 }
