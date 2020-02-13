@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c9506793_21e8d04a",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T23:03:12Z",
+      "side": 1,
+      "message": "I agree, we\u0027ll want to do this. Doing in next CL",
+      "parentUuid": "835580d0_542fe76f",
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1335ea5b_8d4c1810",
         "filename": "appengine/monorail/framework/paginate.py",
         "patchSetId": 7
@@ -39,6 +57,30 @@
       "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c1cc4c_962cfb80",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T23:03:12Z",
+      "side": 1,
+      "message": "Yes, I don\u0027t think GeneratePageToken should be responsible for validating this. \nI think it should just create a token based on w/e info it\u0027s passed.",
+      "parentUuid": "1335ea5b_8d4c1810",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 74
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "2ad8bb6c_0db33e5c",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T23:03:12Z",
+      "side": 1,
+      "message": "coerced the possible DecodeError from ParseFromString into a PageTokenException",
+      "parentUuid": "86cd54e3_5c4d16b5",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14737ebe_3fb2996f",
         "filename": "appengine/monorail/framework/paginate.py",
         "patchSetId": 7
@@ -135,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "ec1d9e24_f4b47198",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T23:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14737ebe_3fb2996f",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "856a6383_a46e0cce",
         "filename": "appengine/monorail/framework/paginate.py",
         "patchSetId": 7
@@ -146,6 +236,30 @@
       "writtenOn": "2020-02-12T20:16:10Z",
       "side": 1,
       "message": "I think we may not be following the verification sequence here (verify before parsing): https://g3doc.corp.google.com/company/teams/ise/docs-for-ise/crypto-faq.md?cl\u003dhead#dealing-with-protocol-buffers\n\nThe linked bug also mentions a cryptable_proto that might be relevant https://b.corp.google.com/issues/70026723 \nI haven\u0027t looked more into whether we can use it",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc5a6db_10f4c203",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T23:03:12Z",
+      "side": 1,
+      "message": "thanks for pointing this out, I didn\u0027t know about this.\n\nCurrently, I\u0027m not sure how we\u0027re going to do this, but also I\u0027m not sure how we apply this recommendation to what we\u0027re doing. \n\nWe\u0027re working with ListRequestContents and PageTokenContents() but I think we\u0027re technically only encrypting ListRequestContents.\n\nIf we want to interpret this guideline as saying we should validate the PageTokenContents serialized string before deserializing it, I don\u0027t know how we would do that because of the `start` param. We can\u0027t know the `start` param unless we deserialize the page_token first. And if we tried to solve this by including `start` in ListFooRequest, then\n1) that means we\u0027re letting users give us the `start` index and we\u0027d have to say all subsequent request\u0027s parameters much match previous calls EXCEPT for the `start` call\n2) `start` would not be part of the token at all, since even if we pass the next start index, the user might give a different one in the subsequent call and we\u0027d have to respect that.\n\nHowever, if we want to interpret the guideline as saying only encrypted protos need to be decrypted in this order, then I think we\u0027re already following the guideline.\nI don\u0027t believe what we\u0027re doing to PageTokenContents is considered encrypting.\nSo we\u0027re only encrypting ListRequestContents and when we verify it we\u0027re only doing \n(1) authenticating\nand we\u0027re not even deserializing it after.",
+      "parentUuid": "856a6383_a46e0cce",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -175,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "64599f35_377dddda",
+        "filename": "appengine/monorail/proto/secrets.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T23:03:12Z",
+      "side": 1,
+      "message": "Added docs and currently working on adding a pagination section to the doc, but I don\u0027t think we should link the internal doc in the code.",
+      "parentUuid": "ec9e7e96_380d7d25",
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d027707_3d46d870",
         "filename": "appengine/monorail/proto/secrets.proto",
         "patchSetId": 7
@@ -195,6 +327,30 @@
       "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5ee36d_24257062",
+        "filename": "appengine/monorail/proto/secrets.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-13T23:03:12Z",
+      "side": 1,
+      "message": "yes, I also considered if we should care about consistency in page_size.\naip.dev implies we should\n\nbut i know I\u0027ve read somewhere in another guide that if the page_size changes in a subsequent request, we must respect the new value. \nBut I can\u0027t find the doc that said that and it\u0027s easier for us to expect the page_size does not change.",
+      "parentUuid": "3d027707_3d46d870",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
