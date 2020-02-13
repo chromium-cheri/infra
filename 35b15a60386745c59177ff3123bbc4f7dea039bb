@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "0392e3bb_d147e755",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T03:40:51Z",
+      "side": 1,
+      "message": "I realized this will now need to also return some indication of whether there are more items.\n\nIt doesn\u0027t need to happen in this CL, but I\u0027ll also need to modify ListIssueComments to handle pagination, so I\u0027d welcome your guidance on the pattern you\u0027d like. (I see ListIssues already has its own way of handling this already via returning the pipeline, but we won\u0027t be able to replicate that.)",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 70
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5793bc01_e545e91d",
         "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
         "patchSetId": 6
@@ -178,6 +201,30 @@
       "side": 1,
       "message": "When page tokens are implemented, I think we can test the following\n\ntestListHotlistItems_MiddlePage(self):\n  tests getting a middle page, so tests validating a \u0027page_token\u0027 and tests creating a \u0027next_page_token\u0027\n\ntestListHotlistItems_AllItems(self):\n  tests no page_token and no next_page_token because we\u0027re getting all items\n  will also test default page_size\n\ntestListHotlistItems_InvalidToken(self):\n  tests invalid incoming page_token\n\nnegative page_size or 0 page_size is handled in work_env.py and as previous discussions about tests, this means it\u0027s not something we should test here\n\nI think max_items coercion should also happen in work_env so i\u0027ll add a TODO\nand in general, servicer methods should only be responsible to checking that a request satisfies our field annotations. e.g. REQUIRED fields are always provided in the request.",
       "parentUuid": "145560ef_79ce7608",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "35b15a60386745c59177ff3123bbc4f7dea039bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b225971_b4e0d228",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-13T03:40:51Z",
+      "side": 1,
+      "message": "LGTM. Thanks for proposing a good balance here.\n\nAlso consider whether the testing the empty case (as you do here) would be sufficient for covering the AllItems case",
+      "parentUuid": "2f9c52ff_2f04cac9",
       "range": {
         "startLine": 88,
         "startChar": 0,
