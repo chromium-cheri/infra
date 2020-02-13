@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1f24ee4_43b674da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-13T00:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5843bf87_2eb28a43",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "84cdf3b576721196d4f66b13c5b25adaff257ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3af24d83_e8458766",
         "filename": "go/src/infra/cmd/stable_version2/internal/cmd/dump/dump.go",
         "patchSetId": 3
