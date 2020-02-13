@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10dfb14_0472ff00",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/dump/dump.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-13T00:12:36Z",
+      "side": 1,
+      "message": "eh, I\u0027d prefer the letters expanded to improve readability.  I don\u0027t want to bikeshed it though.",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "82f3606188f2f2d3403465994c878a9549700a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
