@@ -16,7 +16,7 @@ import 'elements/hotlist/mr-hotlist-header/mr-hotlist-header.js';
  * A HotlistItem with the Issue flattened into the top-level,
  * containing the intersection of the fields of HotlistItem and Issue.
  *
- * @typedef {Issue & HotlistItem} HotlistIssue
+ * @typedef {Issue & HotlistItemV1} HotlistIssue
  */
 
 const DEFAULT_HOTLIST_FIELDS = Object.freeze([
@@ -60,7 +60,7 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
     const projectName = allProjectNamesEqual ? issues[0].projectName : null;
 
     return html`
-      <mr-hotlist-header .name=${this._hotlist.name} selected=0>
+      <mr-hotlist-header .name=${this._hotlist.displayName} selected=0>
       </mr-hotlist-header>
 
       <dl>
@@ -73,7 +73,7 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
       <mr-issue-list
         .issues=${issues}
         .projectName=${projectName}
-        .columns=${this._hotlist.defaultColSpec.split(' ')}
+        .columns=${this._hotlist.defaultColumns.map((col) => col.column)}
         .defaultFields=${DEFAULT_HOTLIST_FIELDS}
         .extractFieldValues=${this._extractFieldValues.bind(this)}
         ?rerankEnabled=${true}
@@ -94,9 +94,9 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
   /** @override */
   constructor() {
     super();
-    /** @type {Hotlist=} */
+    /** @type {?HotlistV1} */
     this._hotlist = null;
-    /** @type {Array<HotlistItem>} */
+    /** @type {Array<HotlistItemV1>} */
     this._hotlistItems = [];
     /**
      * @param {Issue} _issue
@@ -128,7 +128,7 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
       case 'Note':
         return [hotlistIssue.note];
       case 'Rank':
-        return [String(hotlistIssue.rank)];
+        return [String(hotlistIssue.rank + 1)];
       default:
         return this._extractFieldValuesFromIssue(hotlistIssue, fieldName);
     }
@@ -136,7 +136,7 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
 };
 
 /**
- * @param {Array<HotlistItem>} hotlistItems
+ * @param {Array<HotlistItemV1>} hotlistItems
  * @return {Array<HotlistIssue>}
  */
 export function prepareIssues(hotlistItems) {
