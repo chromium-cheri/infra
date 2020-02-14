@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75ef8971_d79def3a",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-14T01:33:26Z",
+      "side": 0,
+      "message": "this was setting create_time to None. my bad.",
+      "range": {
+        "startLine": 102,
+        "startChar": 24,
+        "endLine": 102,
+        "endChar": 79
+      },
+      "revId": "1ab4441ada62e0390d1f5481548319fb0c531ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
