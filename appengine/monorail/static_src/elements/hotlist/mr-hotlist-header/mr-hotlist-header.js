@@ -10,7 +10,7 @@ const _MENU_ITEMS = [
   {
     icon: 'list',
     text: 'Issues',
-    url: '.',
+    url: 'issues',
   },
   {
     icon: 'people',
@@ -20,7 +20,7 @@ const _MENU_ITEMS = [
   {
     icon: 'settings',
     text: 'Settings',
-    url: 'details',
+    url: 'settings',
   },
 ];
 

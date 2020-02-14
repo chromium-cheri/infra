@@ -6,24 +6,24 @@ import {ISSUE, ISSUE_OTHER_PROJECT} from './constants-issue.js';
 import {USER_REF} from './constants-user.js';
 import 'shared/typedef.js';
 
-/** @type {HotlistRef} */
-export const HOTLIST_REF = Object.freeze({
-  owner: USER_REF,
-  name: 'Hotlist-Name',
-});
+/** @type {string} */
+export const NAME = 'hotlists/1234';
 
-/** @type {Hotlist} */
+/** @type {HotlistV1} */
 export const HOTLIST = Object.freeze({
-  ownerRef: USER_REF,
-  name: 'Hotlist-Name',
+  name: NAME,
+  displayName: 'Hotlist-Name',
+  owner: 'users/1',
+  editors: ['users/2', 'users/3'],
   summary: 'Summary',
   description: 'Description',
-  defaultColSpec: 'Rank ID Summary',
-  isPrivate: false,
+  defaultColumns: [{column: 'Rank'}, {column: 'ID'}, {column: 'Summary'}],
+  hotlistPrivacy: 1,
 });
 
-/** @type {HotlistItem} */
+/** @type {HotlistItemV1} */
 export const HOTLIST_ITEM = Object.freeze({
+  name: NAME + '/items/56',
   issue: ISSUE,
   rank: 1,
   adderRef: USER_REF,
@@ -31,8 +31,9 @@ export const HOTLIST_ITEM = Object.freeze({
   note: 'Note',
 });
 
-/** @type {HotlistItem} */
+/** @type {HotlistItemV1} */
 export const HOTLIST_ITEM_OTHER_PROJECT = Object.freeze({
+  name: NAME + '/items/78',
   issue: ISSUE_OTHER_PROJECT,
   rank: 2,
   adderRef: USER_REF,
@@ -40,13 +41,10 @@ export const HOTLIST_ITEM_OTHER_PROJECT = Object.freeze({
   note: 'Note',
 });
 
-/** @type {string} */
-export const HOTLIST_REF_STRING = '12345678:Hotlist-Name';
+/** @type {Object.<string, HotlistV1>} */
+export const HOTLISTS = Object.freeze({[NAME]: HOTLIST});
 
-/** @type {Object.<string, Hotlist>} */
-export const HOTLISTS = Object.freeze({[HOTLIST_REF_STRING]: HOTLIST});
-
-/** @type {Object.<string, Array<HotlistItem>>} */
+/** @type {Object.<string, Array<HotlistItemV1>>} */
 export const HOTLIST_ITEMS = Object.freeze({
-  [HOTLIST_REF_STRING]: [HOTLIST_ITEM],
+  [NAME]: [HOTLIST_ITEM],
 });
