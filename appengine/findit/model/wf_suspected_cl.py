@@ -8,7 +8,6 @@ from google.appengine.ext import ndb
 
 from model.base_build_model import BaseBuildModel
 from model.base_suspected_cl import BaseSuspectedCL
-from waterfall import buildbot
 
 
 class WfSuspectedCL(BaseSuspectedCL):

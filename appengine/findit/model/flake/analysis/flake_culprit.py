@@ -7,7 +7,7 @@ import textwrap
 from google.appengine.ext import ndb
 
 from model.base_suspected_cl import BaseSuspectedCL
-from waterfall import buildbot
+# from waterfall import buildbot
 
 
 class FlakeCulprit(BaseSuspectedCL):

@@ -7,7 +7,7 @@ import logging
 
 from google.appengine.ext import ndb
 
-from common.waterfall import buildbucket_client
+# from common.waterfall import buildbucket_client
 from dto.commit_id_range import CommitID
 from dto.commit_id_range import CommitIDRange
 from dto.flake_analysis_error import FlakeAnalysisError
