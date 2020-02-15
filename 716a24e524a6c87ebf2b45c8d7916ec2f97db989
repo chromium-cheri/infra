@@ -16,6 +16,24 @@
       "revId": "716a24e524a6c87ebf2b45c8d7916ec2f97db989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c42eab_a8360b4d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-15T02:22:10Z",
+      "side": 1,
+      "message": "We have some things like labstations and some weird hostnames like\n\nchromeos15-row14a-rack4-labstation1.textpb\nchromeos15-rack1-camerabox-labstation.textpb\n\nI think we should just try to detect common mistakes right now.",
+      "parentUuid": "f32a6c88_6d0408e8",
+      "revId": "716a24e524a6c87ebf2b45c8d7916ec2f97db989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
