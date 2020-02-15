@@ -81,3 +81,18 @@ func findSkylabPackage() (*cipd.Package, error) {
 	}
 	return nil, errors.Reason("find skylab package: not found").Err()
 }
+
+// GetUserAgent returns the string for HTTP request header User-Agent.
+func GetUserAgent() (string, error) {
+	p, err := findSkylabPackage()
+	if err != nil {
+		return "", err
+	}
+	ctx := context.Background()
+	d, err := describe(ctx, p.Package, p.Pin.InstanceID)
+	if err != nil {
+		return "", err
+	}
+
+	return fmt.Sprintf("skylab/%s@%s@%s", p.Pin.InstanceID, d.RegisteredTs, p.Tracking), nil
+}
