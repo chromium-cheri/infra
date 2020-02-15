@@ -6,6 +6,8 @@ package cmdlib
 
 import (
 	"flag"
+	"fmt"
+	"strings"
 	"time"
 
 	"infra/cmd/skylab/internal/site"
@@ -52,4 +54,16 @@ func (rr *RemovalReason) Register(f *flag.FlagSet) {
 	f.StringVar(&rr.Bug, "bug", "", "Bug link for why DUT is being removed.  Required.")
 	f.StringVar(&rr.Comment, "comment", "", "Short comment about why DUT is being removed.")
 	f.Var(lflag.RelativeTime{T: &rr.Expire}, "expires-in", "Expire removal reason in `days`.")
+}
+
+// ValidateSuspiciousHostname checks whether a hostname is suspicious and potentially indicates a bug of some kind.
+// The prefix "crossk" is suspicious. The suffix ".cros" is also suspicious.
+func ValidateSuspiciousHostname(hostname string) error {
+	if strings.HasPrefix(hostname, "crossk") {
+		return fmt.Errorf("hostname (%s) begins with suspicious prefix \"crossk\"", hostname)
+	}
+	if strings.HasSuffix(hostname, ".cros") {
+		return fmt.Errorf("hostname (%s) ends with suspicious suffix \".cros\"", hostname)
+	}
+	return nil
 }
