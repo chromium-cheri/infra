@@ -52,6 +52,24 @@
       "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c14345_19410e3e",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-15T00:09:04Z",
+      "side": 1,
+      "message": "then what do you do if successfully publish to one topic, but not second one? publishing to different topics isn\u0027t atomic",
+      "parentUuid": "429e7f92_6fb9ce2d",
+      "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
