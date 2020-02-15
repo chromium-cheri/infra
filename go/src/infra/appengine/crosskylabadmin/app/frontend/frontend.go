@@ -51,7 +51,8 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	})
 
 	discovery.Enable(&api)
-	api.InstallHandlers(r, mwBase)
+	mwFrontend := mwBase.Extend(inventory.InjectHTTPHeaders)
+	api.InstallHandlers(r, mwFrontend)
 }
 
 // checkAccess verifies that the request is from an authorized user.

@@ -43,6 +43,11 @@ message Config {
   // InventoryProvider contains configuration of inventory provider, e.g.
   // inventory v2 service.
   InventoryProvider inventory_provider = 9;
+
+  // ClientRequirements includes all requirements (e.g. version, etc.) of
+  // clients.
+  map<string, ClientRequirement> client_requirements = 11;
+
 }
 
 // Swarming contains information about the Swarming instance that hosts the bots
@@ -271,4 +276,18 @@ message InventoryProvider{
 
   // The device names for migration testing.
   repeated string testing_device_names = 6;
+}
+
+message ClientRequirement {
+  // The min version required.
+  string min_version = 1;
+
+  // The earlist built time required, e.g.
+  // '2006-01-02 03:04:05.000000 +0000 UTC'.
+  // Don't use google.protobuf.Timestamp here as it hard to read and write for
+  // human.
+  string earlist_built_time = 2;
+
+  // The brief instruction shown to user about how to update the client.
+  string update_instruction = 3;
 }

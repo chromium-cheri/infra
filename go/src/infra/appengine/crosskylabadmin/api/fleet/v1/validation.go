@@ -1,4 +1,3 @@
-// Copyright 2018 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,10 +14,16 @@
 package fleet
 
 import (
+	"context"
 	"errors"
+	"fmt"
+	"strings"
+	"time"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	"infra/appengine/crosskylabadmin/app/config"
 )
 
 // Validate returns an error if r is invalid.
@@ -184,6 +189,68 @@ func (r *GetDeploymentStatusRequest) Validate() error {
 func (r *DeleteDutsRequest) Validate() error {
 	if len(r.Hostnames) == 0 {
 		return status.Errorf(codes.InvalidArgument, "must specify at least one hostname")
+	}
+	return nil
+}
+
+// UserAgent is a wrapper of user-agent checking.
+type UserAgent struct {
+	userAgent string
+}
+
+// NewUserAgent creates a new user agent.
+func NewUserAgent(userAgent string) *UserAgent {
+	return &UserAgent{userAgent: userAgent}
+}
+
+// Validate validates the user agent against pre-defined requirements.
+func (u *UserAgent) Validate(ctx context.Context) error {
+	clientRequirements := config.Get(ctx).GetClientRequirements()
+	if len(clientRequirements) == 0 {
+		return nil
+	}
+	r, found := clientRequirements[u.getName()]
+	if !found {
+		return nil
+	}
+	if err := u.builtNoEarlierThan(r.GetEarlistBuiltTime()); err != nil {
+		return fmt.Errorf("%s\nUpdate Instruction: %s", err.Error(), r.GetUpdateInstruction())
+	}
+	return nil
+}
+
+func (u *UserAgent) getName() string {
+	return strings.SplitN(u.userAgent, "/", 2)[0]
+}
+
+func (u *UserAgent) getUpdatedTime() (time.Time, error) {
+	slice := strings.SplitN(u.userAgent, "@", 3)
+	if len(slice) < 2 {
+		return time.Time{}, fmt.Errorf("wrong fromat of User-Agent: %s", u.userAgent)
+	}
+	timeStr := slice[1]
+	bt, err := time.Parse("2006-01-02 15:04:05 +0000 UTC", timeStr)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("cannot parse built time: %s: %s", timeStr, err.Error())
+	}
+	return bt, nil
+}
+
+func (u *UserAgent) builtNoEarlierThan(requiredTime string) error {
+	if requiredTime == "" {
+		return nil
+	}
+	rt, err := time.Parse("2006-01-02 15:04:05 +0000 UTC", requiredTime)
+	if err != nil {
+		return err
+	}
+
+	bt, err := u.getUpdatedTime()
+	if err != nil {
+		return err
+	}
+	if bt.Before(rt) {
+		return fmt.Errorf("The client was built on '%s', older than required '%s'", bt, rt)
 	}
 	return nil
 }
