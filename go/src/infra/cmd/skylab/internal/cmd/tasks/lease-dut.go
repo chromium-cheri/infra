@@ -63,6 +63,9 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 	if len(args) != 1 {
 		return cmdlib.NewUsageError(c.Flags, "exactly one host required")
 	}
+	if err := skycmdlib.ValidateSuspiciousHostname(args[0]); err != nil {
+		return err
+	}
 	if c.leaseMinutes < 0 {
 		return cmdlib.NewUsageError(c.Flags, fmt.Sprintf("minutes to lease (%d) cannot be negative", int64(c.leaseMinutes)))
 	}
