@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "466d2f05_390c7251",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-15T00:29:05Z",
+      "side": 1,
+      "message": "Should this be Issue rather than user?",
+      "range": {
+        "startLine": 7,
+        "startChar": 52,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "ce481bdde4217ef22b523982cb060efdd068d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b125810_c9a3817f",
+        "filename": "appengine/monorail/static_src/shared/converters.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-15T00:29:05Z",
+      "side": 1,
+      "message": "Nit: Could we document the format of the resource name somewhere? It\u0027s not clear from reading the code what nameParts[1] is, for example.",
+      "range": {
+        "startLine": 508,
+        "startChar": 3,
+        "endLine": 508,
+        "endChar": 49
+      },
+      "revId": "ce481bdde4217ef22b523982cb060efdd068d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
