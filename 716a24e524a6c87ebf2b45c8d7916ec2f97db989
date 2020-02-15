@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32a6c88_6d0408e8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-02-15T02:17:37Z",
+      "side": 1,
+      "message": "Instead of catch some special cases, can we just try to check if hostname follow our regular standard(e.g. chromeos*row*rack*), and give a clear warning to user instead of reject the request, as some user may put their DUT(with non-standard hostname) in our infra in the future.",
+      "revId": "716a24e524a6c87ebf2b45c8d7916ec2f97db989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
