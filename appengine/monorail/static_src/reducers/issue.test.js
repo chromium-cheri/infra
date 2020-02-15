@@ -11,6 +11,7 @@ import {fieldTypes} from 'shared/issue-fields.js';
 import {issueToIssueRef, issueRefToString} from 'shared/converters.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import {getSigninInstance} from 'shared/gapi-loader.js';
+import {NAME, ISSUE} from 'shared/test/constants-issue.js';
 
 let prpcCall;
 let dispatch;
@@ -1060,6 +1061,10 @@ describe('issue', () => {
     });
 
     describe('selectors', () => {
+      describe('issue', () => {
+        assert.deepEqual(issue.issue(wrapIssue(ISSUE))(NAME), ISSUE);
+      });
+
       describe('issueForRefString', () => {
         const noIssues = issue.issueForRefString(wrapIssue({}));
         const withIssue = issue.issueForRefString(wrapIssue({
