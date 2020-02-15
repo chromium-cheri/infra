@@ -70,6 +70,24 @@
       "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cabea800_d8ce0811",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-02-15T01:19:54Z",
+      "side": 1,
+      "message": "Is it guaranteed one message per topic now? There\u0027s no way to detect \"publish succeeded but network timeout occurred\". Pub/Sub doesn\u0027t seem to have request IDs or any mechanism to dedupe publish. I guess in such cases you\u0027ll publish a dupe, so even now subscribers must expect duplicates. If we dedupe the tasks then you\u0027ll publish a dupe to the first topic if transmission to the second topic fails.",
+      "parentUuid": "b5c14345_19410e3e",
+      "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
