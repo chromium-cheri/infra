@@ -88,6 +88,24 @@
       "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abcc8bbe_75d05638",
+        "filename": "appengine/cr-buildbucket/events.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-16T00:16:17Z",
+      "side": 1,
+      "message": "you are right. moreover, pubsub can deliver same message multiple times, so it does not matter much. it could have been just one task",
+      "parentUuid": "cabea800_d8ce0811",
+      "revId": "e764c9a5dbb368072be79ae779a37de75202ffd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
