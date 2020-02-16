@@ -22,11 +22,13 @@ import (
 
 // DutList subcommand: Get DUT information
 var DutList = &subcommands.Command{
-	UsageLine: "dut-list [-pool] [-model] [-board] HOSTNAME",
+	UsageLine: "dut-list [-pool] [-model] [-board]",
 	ShortDesc: "List hostnames of devices matching search criteria",
 	LongDesc: `List hostnames of devices matching search criteria.
 
-	Search criteria includes pool, model, board, servo_type`,
+	At least one criterion is required.
+
+	Search criteria include pool, model, board`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &dutListRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
@@ -134,6 +136,11 @@ func listDutsSwarming(ctx context.Context, sc *swarming.Client, params dutListPa
 	dims, err := dimsOfDutListParams(params)
 	if err != nil {
 		return nil, err
+	}
+	// Without at least one dimension restricting the swarming bots,
+	// we would list every swarming bot.
+	if len(dims) == 0 {
+		return nil, fmt.Errorf("search criteria cannot be empty")
 	}
 	listed, err := sc.GetListedBots(ctx, dims)
 	if err != nil {
