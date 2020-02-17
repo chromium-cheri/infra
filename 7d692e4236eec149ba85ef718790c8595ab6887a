@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddd17d87_b4e02d11",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-17T21:00:18Z",
+      "side": 1,
+      "message": "this will break all in-flight tasks. I think we need multiple CLs and deployments to avoid outages:\n1) generate token only with build id. When checking token (here), try both with and without task key. Accept either.\n2) wait 48h \n3) check only without task key. Remove task key from the data model.",
+      "revId": "7d692e4236eec149ba85ef718790c8595ab6887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
