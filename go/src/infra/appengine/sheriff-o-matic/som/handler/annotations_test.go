@@ -70,7 +70,7 @@ func TestFilterAnnotations(t *testing.T) {
 
 func TestFilterDuplicateBugs(t *testing.T) {
 	Convey("Test filter annotation", t, func() {
-		bugs := []*model.MonorailBug{
+		bugs := []model.MonorailBug{
 			{
 				BugID:     "bug_1",
 				ProjectID: "project_1",
@@ -99,7 +99,7 @@ func TestFilterDuplicateBugs(t *testing.T) {
 
 func TestConstructQueryFromBugList(t *testing.T) {
 	Convey("Test construct query from bug list", t, func() {
-		bugs := []*model.MonorailBug{
+		bugs := []model.MonorailBug{
 			{
 				BugID:     "bug_1",
 				ProjectID: "project_1",
