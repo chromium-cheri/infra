@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c8da39a_2312989b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-02-17T03:05:01Z",
+      "side": 1,
+      "message": "For a clearer explanation: In the iteration, b is the iteration variable pointing to each element during the loop. So after the loop, instead of the pointers of all elements get added to allBugs, only the the pointer of the last element get added n times (where n is the loop size).\n\nThis article describes exactly the problem https://www.ardanlabs.com/blog/2013/09/iterating-over-slices-in-go.html",
+      "revId": "fd6c9c5725f498545380ee32a103cf194551a6d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
