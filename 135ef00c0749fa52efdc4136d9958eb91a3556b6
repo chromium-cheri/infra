@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "750a27e7_1ea89808",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-02-17T06:23:48Z",
+      "side": 1,
+      "message": "Suggest using ShouldResemble here instead of converting to a string.",
+      "range": {
+        "startLine": 427,
+        "startChar": 18,
+        "endLine": 427,
+        "endChar": 29
+      },
+      "revId": "135ef00c0749fa52efdc4136d9958eb91a3556b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
