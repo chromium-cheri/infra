@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1ab27b_1fe6207b",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-17T00:38:47Z",
+      "side": 1,
+      "message": "Looks like here and below the clang proto autoformatter made some updates",
+      "revId": "ff8bb81cd48b254baff46b6368ed48003ba95f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
