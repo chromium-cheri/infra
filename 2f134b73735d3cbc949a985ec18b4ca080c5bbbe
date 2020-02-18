@@ -554,6 +554,30 @@
       "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70a11be_c833cc34",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T23:48:29Z",
+      "side": 1,
+      "message": "w/e we decided here, it would make sense to do the same with FieldValue",
+      "parentUuid": "a951ee5e_950c6635",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
