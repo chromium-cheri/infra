@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8bdc10ec_0ab49aa9",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-18T22:33:34Z",
+      "side": 1,
+      "message": "SGTM - those reasons make sense to me.",
+      "parentUuid": "a5a9a491_8383a1fc",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 977,
+        "endChar": 60
+      },
+      "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d27349d4_37d2de61",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 2
@@ -81,6 +105,24 @@
       "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90d8c5f0_1b6ab59b",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-18T22:33:34Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d like to write a design doc later this quarter so we have some space to discuss what normalization of the frontend will look like with the new API. \n\nGood point on the error codes - This seems like something that might be worth raising with the folks working on the API.",
+      "parentUuid": "fe90ab90_a12fea0c",
+      "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
