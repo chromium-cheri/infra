@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "499c9c99_a15190dc",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "Do we want to have any particular ordering for the protos in our file? alphabetical, or some kind of logical grouping?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05688c36_d1ce8a22",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "see questions here and below\n\n- could we eliminate field ref and use approvaldef and fielddef resource names in their appropriate places instead?",
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fd4588e_17e7f9c0",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "I\u0027m thinking that if our goal is reducing fetches, then we can consider adding an option on searchissues and/or have a \u0027get\u0027 special method to also return all relevant \"Defs\"\n\nThat method could also have masks for which fields we care about on the Defs, if we want to limit the size of data returned.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 79
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85808671_a42c3247",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "Feedback on the proposed implementation welcome.\n\nAs far as I could tell we only really needed is_derived within issue itself. But I might have missed some things.\n\nI believe the few places where ComponentRef, etc were used could instead use either \nA) the def\u0027s resource name\nB) Issue.DerivedX... (if info on the derivation is needed in that usage)",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157fc730_35df3b08",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "I had to infer from looking at the data, so feedback on the comments welcome",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 72
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2bee082_49354cdb",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "feedback welcome",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 70
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59f3ed1_b4c1817e",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "will also clear this comment left in",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fe352e_03bddb15",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T02:29:43Z",
+      "side": 1,
+      "message": "I plan to merge the Project placeholders CL first, but including this here for now too.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
