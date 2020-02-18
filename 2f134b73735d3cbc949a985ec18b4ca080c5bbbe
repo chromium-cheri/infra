@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "4a12e5a9_73f62102",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T18:59:28Z",
+      "side": 1,
+      "message": "This definitely seems like the proper way to do things. \nBut my first impression is also that it feels like too much overhead with the Derivation enum and a Derived message for every field that can be derived.\n\nIf we feel confident that we don\u0027t want any other type of value beyond (explicit and derived), (which I think we are and, actually actively don\u0027t want any other value type)\nwhat if we just split the derived and explicit into different fields.\n\ne.g. Issue.cc and Issue.derived_cc\nand in our issue_delta we only include delta.cc_add delta.cc_remove and no delta.derived_cc_add etc.",
+      "parentUuid": "85808671_a42c3247",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "157fc730_35df3b08",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -105,6 +129,23 @@
         "endLine": 124,
         "endChar": 72
       },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1fef22_72adef1b",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T18:59:28Z",
+      "side": 1,
+      "message": "I think this needs to be outside of Issue.\nPhases can be a part of Templates as well.",
       "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
