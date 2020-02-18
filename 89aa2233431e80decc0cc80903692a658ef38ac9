@@ -16,6 +16,24 @@
       "revId": "89aa2233431e80decc0cc80903692a658ef38ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7786089c_4b78131f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-18T21:56:22Z",
+      "side": 1,
+      "message": "I disagree. That kind of magical behavior will cause problems if users become dependent on it and we ever decide to change it.",
+      "parentUuid": "f4e87007_2fdaa7e4",
+      "revId": "89aa2233431e80decc0cc80903692a658ef38ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
