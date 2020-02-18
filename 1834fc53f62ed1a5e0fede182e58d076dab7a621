@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5a9a491_8383a1fc",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-02-18T22:29:37Z",
+      "side": 1,
+      "message": "I tried it, and decided that it would actually increase the technical debt here. The API changes are large enough that we\u0027d have to almost rewrite the entire file anyway. In the particular case of fetchRelatedIssues():\n* We don\u0027t have a separate resource planned for it, so the list of issues would be included as part of the Issue object. I think it\u0027d be the caller\u0027s responsibility to decide whether they want to fetch the actual related issue data.\n* The way it\u0027s stored in the state is not fully normalized. We shouldn\u0027t store the issue data in a separate relatedIssues object. This might be something we can/should do before the API migration, but is large enough for its own CL.\n* ListReferencedIssues and fetchRelatedIssues() treat open and closed issues separately, which is logic that we would probably not carry over into the new API, so we should not include that behavior in the new fetchIssues() function.",
+      "parentUuid": "3dc5bf63_ddd5cdc0",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 977,
+        "endChar": 60
+      },
+      "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d27349d4_37d2de61",
         "filename": "appengine/monorail/static_src/reducers/issue.js",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-02-18T18:28:50Z",
       "side": 1,
       "message": "Outside the scope of this CL, but long-term, with how I imagine a general fetchIssues function will be used, I\u0027m not sure a generic set of request state variables for any issue fetch will be  super useful. Eventually we might want to consider having request state stored per resource rather than API endpoint.",
+      "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe90ab90_a12fea0c",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-02-18T22:29:37Z",
+      "side": 1,
+      "message": "Hm, you\u0027re right. I haven\u0027t really given thought to how we want to use the request state. Having it stored per resource makes sense to me.\n\nI think that also means we want the bulk fetches to give error codes per resource? Which makes sense, e.g. if you have permission to view some issues but not all.",
+      "parentUuid": "d27349d4_37d2de61",
       "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
