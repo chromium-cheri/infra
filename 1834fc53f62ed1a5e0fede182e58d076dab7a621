@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dc5bf63_ddd5cdc0",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-18T18:28:50Z",
+      "side": 1,
+      "message": "Rather than have duplicate request logic, could we embed a call to fetchIssues() here? Even if we\u0027re migrating the frontend code to use the new API, we\u0027re still going to have to migrate bot this action creator and the other one if they\u0027re duplicated.",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 977,
+        "endChar": 60
+      },
+      "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27349d4_37d2de61",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-18T18:28:50Z",
+      "side": 1,
+      "message": "Outside the scope of this CL, but long-term, with how I imagine a general fetchIssues function will be used, I\u0027m not sure a generic set of request state variables for any issue fetch will be  super useful. Eventually we might want to consider having request state stored per resource rather than API endpoint.",
+      "revId": "1834fc53f62ed1a5e0fede182e58d076dab7a621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
