@@ -58,7 +58,7 @@ func inferGlobalMaxRetries(params *test_platform.Request_Params) int32 {
 }
 
 // LaunchTasks launches initial tasks for all the tests in this request.
-func (r *RequestTaskSet) LaunchTasks(ctx context.Context, clients skylab.Clients) error {
+func (r *RequestTaskSet) LaunchTasks(ctx context.Context, clients skylab.Client) error {
 	for _, testTaskSet := range r.testTaskSets {
 		runnable, err := testTaskSet.ValidateDependencies(ctx, clients.Swarming)
 		if err != nil {
@@ -77,7 +77,7 @@ func (r *RequestTaskSet) LaunchTasks(ctx context.Context, clients skylab.Clients
 
 // CheckTasksAndRetry checks the status of currently running tasks for this
 // request and retries failed tasks when allowed.
-func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, clients skylab.Clients) error {
+func (r *RequestTaskSet) CheckTasksAndRetry(ctx context.Context, clients skylab.Client) error {
 	for _, testTaskSet := range r.testTaskSets {
 		if testTaskSet.Completed() {
 			continue

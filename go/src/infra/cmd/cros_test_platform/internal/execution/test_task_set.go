@@ -87,7 +87,7 @@ func (t *testTaskSet) ValidateDependencies(ctx context.Context, client swarming.
 	return exists, nil
 }
 
-func (t *testTaskSet) LaunchTask(ctx context.Context, clients skylab.Clients) error {
+func (t *testTaskSet) LaunchTask(ctx context.Context, clients skylab.Client) error {
 	args, err := t.argsGenerator.GenerateArgs(ctx)
 	if err != nil {
 		return err
