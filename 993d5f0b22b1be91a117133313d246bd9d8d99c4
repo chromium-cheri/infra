@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3c0c16_886c9fec",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T23:08:00Z",
+      "side": 1,
+      "message": "accidentally left this in. will address in next patchset.",
+      "range": {
+        "startLine": 165,
+        "startChar": 11,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "993d5f0b22b1be91a117133313d246bd9d8d99c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
