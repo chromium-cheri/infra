@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "666b9f4f_29d99894",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-18T18:52:40Z",
+      "side": 1,
+      "message": "no such file uploaded?",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 70
+      },
+      "revId": "afcfc6c8a25897d812f4cb6d439b7c3dc7ef9c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f36efb6_e6176dd7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-18T18:52:40Z",
+      "side": 1,
+      "message": "why nil means version is too low?",
+      "range": {
+        "startLine": 203,
+        "startChar": 21,
+        "endLine": 203,
+        "endChar": 44
+      },
+      "revId": "afcfc6c8a25897d812f4cb6d439b7c3dc7ef9c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4822f13_c37e19fe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-18T18:52:40Z",
+      "side": 1,
+      "message": "not sure I see this function...",
+      "range": {
+        "startLine": 209,
+        "startChar": 18,
+        "endLine": 209,
+        "endChar": 36
+      },
+      "revId": "afcfc6c8a25897d812f4cb6d439b7c3dc7ef9c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308dd7cb_4555c4fa",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/validation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-18T18:52:40Z",
+      "side": 1,
+      "message": "just link to the g3doc",
+      "range": {
+        "startLine": 210,
+        "startChar": 62,
+        "endLine": 210,
+        "endChar": 88
+      },
+      "revId": "afcfc6c8a25897d812f4cb6d439b7c3dc7ef9c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf4e5fd_fd2786dd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-18T18:52:40Z",
+      "side": 1,
+      "message": "this is not config I think...",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "afcfc6c8a25897d812f4cb6d439b7c3dc7ef9c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
