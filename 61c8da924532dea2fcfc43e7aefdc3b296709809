@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13bfecd9_22c3916f",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-18T16:45:40Z",
+      "side": 1,
+      "message": "all invocations pass None. Simplify to\n\n  non_empty_or_none(msg):\n\n?",
+      "range": {
+        "startLine": 244,
+        "startChar": 40,
+        "endLine": 244,
+        "endChar": 53
+      },
+      "revId": "61c8da924532dea2fcfc43e7aefdc3b296709809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe1abcb_333586cb",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-18T16:45:40Z",
+      "side": 1,
+      "message": "this is slightly confusing: \n1) properties means something else in buildbucket context, e.g. build.input.properties\n2) protobuf messages have fields, not properties. Besides, this does not have to be a field: it can be any message\n\nHow about \"msg\"?",
+      "range": {
+        "startLine": 244,
+        "startChar": 30,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "61c8da924532dea2fcfc43e7aefdc3b296709809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fdbae01_7febfa03",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-18T16:45:40Z",
+      "side": 1,
+      "message": "ByteSize() is Ω(message tree) and proved to be very expensive, especially with google.protobuf.Struct.\n\nplease use ListFields() which does not recurse into the message",
+      "range": {
+        "startLine": 245,
+        "startChar": 38,
+        "endLine": 245,
+        "endChar": 46
+      },
+      "revId": "61c8da924532dea2fcfc43e7aefdc3b296709809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
