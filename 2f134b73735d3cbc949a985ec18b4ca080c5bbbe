@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "df162ece_fc5cf9cd",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e14d67c8_3a681957",
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fd4588e_17e7f9c0",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -131,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "b4e34fcd_3bf55796",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b7b59cf_e84ce7b5",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 79
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85808671_a42c3247",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -166,6 +208,30 @@
       "side": 1,
       "message": "This definitely seems like the proper way to do things. \nBut my first impression is also that it feels like too much overhead with the Derivation enum and a Derived message for every field that can be derived.\n\nIf we feel confident that we don\u0027t want any other type of value beyond (explicit and derived), (which I think we are and, actually actively don\u0027t want any other value type)\nwhat if we just split the derived and explicit into different fields.\n\ne.g. Issue.cc and Issue.derived_cc\nand in our issue_delta we only include delta.cc_add delta.cc_remove and no delta.derived_cc_add etc.",
       "parentUuid": "85808671_a42c3247",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26472fb8_4c8581bc",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "I\u0027ve moved this to *Value from Derived*\nlet me know what you think",
+      "parentUuid": "4a12e5a9_73f62102",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -225,6 +291,30 @@
     },
     {
       "key": {
+        "uuid": "7c4ab0a9_a8bbc9ff",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "Got it!\n\nWill phase be a child resource of Template?",
+      "parentUuid": "cefeffa2_466b3f9d",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 72
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e1fef22_72adef1b",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -257,6 +347,24 @@
       "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41de217_00cb01d3",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c2d4e75_2e690239",
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -307,6 +415,30 @@
     },
     {
       "key": {
+        "uuid": "d0444b0f_39f3f82b",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3770a68a_1717d3e6",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 70
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b59f3ed1_b4c1817e",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -354,6 +486,30 @@
     },
     {
       "key": {
+        "uuid": "329f927f_080e309d",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1fefb7_0fe4b3c3",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99fe352e_03bddb15",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -365,6 +521,30 @@
       "writtenOn": "2020-02-18T02:29:43Z",
       "side": 1,
       "message": "I plan to merge the Project placeholders CL first, but including this here for now too.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a951ee5e_950c6635",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-02-18T22:51:39Z",
+      "side": 1,
+      "message": "Actually, looking at moving this in to Issue, if possible.",
+      "parentUuid": "99fe352e_03bddb15",
       "range": {
         "startLine": 221,
         "startChar": 0,
