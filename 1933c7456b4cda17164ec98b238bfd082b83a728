@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "541221be_0c61f4f3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-18T18:57:24Z",
+      "side": 1,
+      "message": "Together with the next CL, why we don\u0027t just send instanceID, registered time, tracking as options to crosskylabadmin separately, but inject it to a string with separator \"@\" and later split by \"@\"? It\u0027s a hidden assumption and can be easily broken.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "1933c7456b4cda17164ec98b238bfd082b83a728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
