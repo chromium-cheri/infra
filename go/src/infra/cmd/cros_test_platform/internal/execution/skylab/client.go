@@ -5,12 +5,30 @@
 package skylab
 
 import (
-	"infra/cmd/cros_test_platform/internal/execution/isolate"
-	"infra/cmd/cros_test_platform/internal/execution/swarming"
+	"context"
+
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+
+	"infra/libs/skylab/request"
 )
 
-// Client bundles local interfaces to various remote services used by Runner.
-type Client struct {
-	Swarming      swarming.Client
-	IsolateGetter isolate.GetterFactory
+// TaskReference is an implementation-independent way to identify Skylab tasks.
+type TaskReference interface {
+	FetchResults(context.Context) (*FetchResultsResponse, error)
+	URL() string
+}
+
+// FetchResultsResponse is an implementation-independent container for
+// information about running and finished tasks.
+type FetchResultsResponse struct {
+	Result    *skylab_test_runner.Result
+	LifeCycle test_platform.TaskState_LifeCycle
+}
+
+// Client defines an interface used to interact with the Skylab
+// infrastructure.
+type Client interface {
+	ValidateArgs(context.Context, *request.Args) (bool, error)
+	LaunchTask(context.Context, *request.Args) (TaskReference, error)
 }
