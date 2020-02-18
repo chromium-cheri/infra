@@ -166,9 +166,9 @@ class TestNameUtilTest(wf_testcase.WaterfallTestCase):
     self.assertEqual(
         'a/b/c',
         test_name_util.GetTestSuiteName('a/b/c/page.html',
-                                        'webkit_layout_tests'))
+                                        'blink_web_tests'))
     self.assertIsNone(
-        test_name_util.GetTestSuiteName('page.html', 'webkit_layout_tests'))
+        test_name_util.GetTestSuiteName('page.html', 'blink_web_tests'))
     self.assertEqual(
         'suite', test_name_util.GetTestSuiteName('suite.test', 'browser_tests'))
     self.assertEqual(

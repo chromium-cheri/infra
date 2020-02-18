@@ -18,7 +18,7 @@ _VALUE_PARAMETERIZED_GTESTS_REGEX = re.compile(
 _TYPE_PARAMETERIZED_GTESTS_REGEX = re.compile(
     r'^([\w\*]+/)?(\w+)/[\w\*]+\.(\w+)$')
 
-# Regular expression for a webkit_layout_test name.
+# Regular expression for a blink_web_test name.
 _LAYOUT_TEST_NAME_PATTERN = re.compile(r'^(([^/]+/)+[^/]+\.[a-zA-Z]+).*$')
 _VIRTUAL_LAYOUT_TEST_NAME_PATTERN = re.compile(r'^virtual/[^/]+/(.*)$')
 
@@ -131,7 +131,7 @@ def ReplaceAllPrefixesFromGtestNameWithMask(test_name):
 
 
 def RemoveSuffixFromWebkitLayoutTestName(test_name):
-  """Removes suffix part from webkit_layout_test names if applicable.
+  """Removes suffix part from blink_web_test names if applicable.
 
   For example, 'external/wpt/editing/run/delete.html?1001-2000' should become
   'external/wpt/editing/run/delete.html' after removing the queries.
@@ -150,7 +150,7 @@ def RemoveSuffixFromWebkitLayoutTestName(test_name):
 
 
 def ReplaceSuffixFromWebkitLayoutTestNameWithMask(test_name):
-  """Replaces the suffix parts of webkit_layout_test names with mask: '*'.
+  """Replaces the suffix parts of blink_web_test names with mask: '*'.
 
   This method works the same way as |RemoveSuffixFromWebkitLayoutTestName|
   except that the suffix parts are replaced with '*' instead of being removed.
@@ -170,7 +170,7 @@ def ReplaceSuffixFromWebkitLayoutTestNameWithMask(test_name):
 
 
 def RemoveVirtualLayersFromWebkitLayoutTestName(test_name):
-  """Removes virtual layers from webkit_layout_test names if applicable.
+  """Removes virtual layers from blink_web_test names if applicable.
 
   For example, 'virtual/abc/def/g.html' should become 'def/g.html' after
   removing the layers.
@@ -204,8 +204,10 @@ def GetTestSuiteName(normalized_test_name, step_ui_name):
   Returns:
     The test suite name if it's gtest/layout test/java test, otherwise None.
   """
-  # For Webkit layout tests, the suite name is the immediate directory.
-  if 'webkit_layout_tests' in step_ui_name:
+  # TODO(crbug.com/1050188): remove 'webkit_layout_tests' after 2 weeks from the
+  # step rename is completed.
+  # For blink_web_tests, the suite name is the immediate directory.
+  if 'webkit_layout_tests' in step_ui_name or 'blink_web_tests' in step_ui_name:
     index = normalized_test_name.rfind('/')
     if index > 0:
       return normalized_test_name[:index]

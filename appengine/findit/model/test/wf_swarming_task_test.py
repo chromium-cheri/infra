@@ -148,7 +148,7 @@ class WfSwarmingTaskTest(unittest.TestCase):
                      task.reproducible_flaky_tests)
 
   def testClassifiedTestsWebkitLayoutTest(self):
-    task = WfSwarmingTask.Create('m', 'b', 122, 'webkit_layout_test')
+    task = WfSwarmingTask.Create('m', 'b', 122, 'blink_web_tests')
     classified_results_dict = {
         'bluetooth/requestDevice/chooser/new-scan-device-changed.html': {
             'total_run': 1,
