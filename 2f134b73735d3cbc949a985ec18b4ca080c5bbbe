@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a3b2ff3_d657f4d7",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T20:41:31Z",
+      "side": 1,
+      "message": "Logical may require more decisions making. So maybe we should do alphabetical which may also result in some logical grouping, i.e `Issue` followed by `IssueRef`",
+      "parentUuid": "499c9c99_a15190dc",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05688c36_d1ce8a22",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e14d67c8_3a681957",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T20:41:31Z",
+      "side": 1,
+      "message": "Yes, definitely. I think we should avoid Ref fields as much as possible.",
+      "parentUuid": "05688c36_d1ce8a22",
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9fd4588e_17e7f9c0",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2020-02-18T02:29:43Z",
       "side": 1,
       "message": "I\u0027m thinking that if our goal is reducing fetches, then we can consider adding an option on searchissues and/or have a \u0027get\u0027 special method to also return all relevant \"Defs\"\n\nThat method could also have masks for which fields we care about on the Defs, if we want to limit the size of data returned.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 79
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b7b59cf_e84ce7b5",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T20:41:31Z",
+      "side": 1,
+      "message": "yes, this seems like a BatchGet method? https://aip.dev/231\nIt\u0027s written in the API design doc that we would implement such methods whenever necessary/helpful.",
+      "parentUuid": "9fd4588e_17e7f9c0",
       "range": {
         "startLine": 51,
         "startChar": 0,
@@ -135,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "cefeffa2_466b3f9d",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T20:41:31Z",
+      "side": 1,
+      "message": "Yes, https://screenshot.googleplex.com/Tp9vmMtUKh9\nApprovals that are part of an Issue is determined by the template that was used to create the Issue, and the set of approvals cannot be changed after the issue has been created.\n\nPhases are created when creating a Template and copied when creating an issue so that changes to a Template\u0027s phases don\u0027t affect the existing Issues.\n\nFor these reasons, I think I prefer Phase to be outside of Issue",
+      "parentUuid": "157fc730_35df3b08",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 72
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e1fef22_72adef1b",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -146,6 +236,24 @@
       "writtenOn": "2020-02-18T18:59:28Z",
       "side": 1,
       "message": "I think this needs to be outside of Issue.\nPhases can be a part of Templates as well.",
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2d4e75_2e690239",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T20:41:31Z",
+      "side": 1,
+      "message": "was resolved in an outside comment that Templates can just use Issue.Phase\n\nBut now that I think about it, please see comment above.",
+      "parentUuid": "0e1fef22_72adef1b",
       "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -175,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "3770a68a_1717d3e6",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T20:41:31Z",
+      "side": 1,
+      "message": "My knowledge on external refs is not thorough, but it seems like for now, having all of them in blocked_on/blocking will be fine.",
+      "parentUuid": "f2bee082_49354cdb",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 70
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b59f3ed1_b4c1817e",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
@@ -186,6 +318,30 @@
       "writtenOn": "2020-02-18T02:29:43Z",
       "side": 1,
       "message": "will also clear this comment left in",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be1fefb7_0fe4b3c3",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-18T20:41:31Z",
+      "side": 1,
+      "message": "Yeah, I prefer IssueComment even though there\u0027s very little chance we will have comments for other things.",
+      "parentUuid": "b59f3ed1_b4c1817e",
       "range": {
         "startLine": 195,
         "startChar": 0,
