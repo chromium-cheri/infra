@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0a415ad_8e23c2ab",
+        "filename": "go/src/infra/cros/cmd/common-tls/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-18T21:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d504dd9_52dd8068",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 15
+      },
+      "revId": "5ee462ec568033c5fc3c37d657776f16f0b8df1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a322af_7c3cd7d2",
         "filename": "go/src/infra/cros/cmd/common-tls/server_test.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-11T06:15:44Z",
       "side": 1,
       "message": "how does handleFakeSSHConn mock the interaction to the clients?",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "5ee462ec568033c5fc3c37d657776f16f0b8df1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39c9b274_ed3c6795",
+        "filename": "go/src/infra/cros/cmd/common-tls/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-18T21:40:37Z",
+      "side": 1,
+      "message": "By returning the output?  Not sure what you mean.",
+      "parentUuid": "07a322af_7c3cd7d2",
       "range": {
         "startLine": 33,
         "startChar": 12,
@@ -68,6 +116,30 @@
       "revId": "5ee462ec568033c5fc3c37d657776f16f0b8df1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fedf90a5_a2262f45",
+        "filename": "go/src/infra/cros/cmd/common-tls/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-18T21:40:37Z",
+      "side": 1,
+      "message": "This a unit test, we don\u0027t want to start a real SSH server and run commands.",
+      "parentUuid": "1949596b_17c3a442",
+      "range": {
+        "startLine": 76,
+        "startChar": 12,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "5ee462ec568033c5fc3c37d657776f16f0b8df1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
