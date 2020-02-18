@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7213332_f11f0746",
+        "filename": "appengine/findit/common/constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-18T19:50:25Z",
+      "side": 1,
+      "message": "optional: maybe add a TODO here to remove this?",
+      "range": {
+        "startLine": 78,
+        "startChar": 36,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "3982eae066dc5a254c51dab8cad0e966c54db3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f4baf93_05c0c1a4",
+        "filename": "appengine/findit/libs/test_name_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-18T19:50:25Z",
+      "side": 1,
+      "message": "Do we want to change these function names for consistency?",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "3982eae066dc5a254c51dab8cad0e966c54db3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93551e3a_8435858c",
+        "filename": "appengine/findit/libs/test_name_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-18T19:50:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 152,
+        "startChar": 21,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "3982eae066dc5a254c51dab8cad0e966c54db3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd07619_a3115877",
+        "filename": "appengine/findit/libs/test_name_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-18T19:50:25Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 172,
+        "startChar": 27,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "3982eae066dc5a254c51dab8cad0e966c54db3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
