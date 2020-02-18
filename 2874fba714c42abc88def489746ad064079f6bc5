@@ -22,6 +22,30 @@
       "revId": "2874fba714c42abc88def489746ad064079f6bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb20d397_e357b4d8",
+        "filename": "go/src/infra/cros/cmd/common-tls/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-18T21:43:21Z",
+      "side": 1,
+      "message": "I will keep it the same as the flag name for now, can easily change later if confusing.",
+      "parentUuid": "26bc1e62_32c500fe",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "2874fba714c42abc88def489746ad064079f6bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
