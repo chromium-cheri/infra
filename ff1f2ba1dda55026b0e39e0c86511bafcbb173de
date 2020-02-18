@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2fd90b0_78edeb66",
+        "filename": "appengine/cr-buildbucket/tokens.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-18T16:51:00Z",
+      "side": 1,
+      "message": "swap the order of checks (check with None first) because going forward most of tokens will be without task key",
+      "revId": "ff1f2ba1dda55026b0e39e0c86511bafcbb173de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
