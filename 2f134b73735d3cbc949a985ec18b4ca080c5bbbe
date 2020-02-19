@@ -387,6 +387,30 @@
     },
     {
       "key": {
+        "uuid": "bbe06d5f_876dc4ee",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-19T01:51:50Z",
+      "side": 1,
+      "message": "sorry i missed this one.\nno, I don\u0027t think it\u0027s necessary to make Phase a resource.\nWe don\u0027t let people do much with phases.\nI think code here is fine as is.",
+      "parentUuid": "31e1bc5b_b347709b",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 72
+      },
+      "revId": "2f134b73735d3cbc949a985ec18b4ca080c5bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e1fef22_72adef1b",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 1
