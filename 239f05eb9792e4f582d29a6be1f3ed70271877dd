@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9b48a3f_b592e0d9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/task_set.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1284883
+      },
+      "writtenOn": "2020-02-19T21:39:36Z",
+      "side": 1,
+      "message": "Afaict this makes for a confusing log message, e.g.,:\n\nTask (tast.critical-system) completed with verdict VERDICT_PASSED\nNot retrying tast.critical-system. Hit the test retry limit.\n\nThe 2nd line by itself makes it seem like the test run failed its last chance to pass (and this the test run as a whole is destined to fail once all the other tests have completed), when in fact the lack of a retry is irrelevant since the prior line shows it passed. It seems like these lines shouldn\u0027t be logged if/when the verdict is a passing result.",
+      "revId": "239f05eb9792e4f582d29a6be1f3ed70271877dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
