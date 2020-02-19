@@ -6,11 +6,17 @@ package skylab
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
+	"github.com/golang/protobuf/jsonpb"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/isolated"
 
+	"infra/cmd/cros_test_platform/internal/execution/isolate"
 	"infra/libs/skylab/request"
 	"infra/libs/skylab/worker"
 )
@@ -19,6 +25,8 @@ import (
 type fakeSwarming struct {
 	botExists   bool
 	createCalls []*swarming_api.SwarmingRpcsNewTaskRequest
+	hex         string
+	taskState   string
 }
 
 func newFakeSwarming() *fakeSwarming {
@@ -35,7 +43,19 @@ func (f *fakeSwarming) CreateTask(ctx context.Context, req *swarming_api.Swarmin
 }
 
 func (f *fakeSwarming) GetResults(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
-	return nil, nil
+	var outputsRef *swarming_api.SwarmingRpcsFilesRef
+	if f.hex != "" {
+		outputsRef = &swarming_api.SwarmingRpcsFilesRef{
+			Isolated: f.hex,
+		}
+	}
+	return []*swarming_api.SwarmingRpcsTaskResult{
+		{
+			TaskId:     "foo-id",
+			State:      f.taskState,
+			OutputsRef: outputsRef,
+		},
+	}, nil
 }
 
 func (f *fakeSwarming) BotExists(ctx context.Context, dims []*swarming_api.SwarmingRpcsStringPair) (bool, error) {
@@ -48,6 +68,49 @@ func (f *fakeSwarming) GetTaskURL(taskID string) string {
 
 func (f *fakeSwarming) setCannedBotExistsResponse(b bool) {
 	f.botExists = b
+}
+
+func (f *fakeSwarming) setTaskState(s string) {
+	f.taskState = s
+}
+
+func (f *fakeSwarming) setIsolatedHex(hex string) {
+	f.hex = hex
+}
+
+type getCall struct {
+	hex      isolated.HexDigest
+	filePath string
+}
+
+type fakeGetter struct {
+	result   *skylab_test_runner.Result
+	getCalls []*getCall
+}
+
+func (g *fakeGetter) GetFile(_ context.Context, hex isolated.HexDigest, filePath string) ([]byte, error) {
+	g.getCalls = append(g.getCalls, &getCall{
+		filePath: filePath,
+		hex:      hex,
+	})
+	m := &jsonpb.Marshaler{}
+	s, err := m.MarshalToString(g.result)
+	if err != nil {
+		panic(fmt.Sprintf("error when marshalling %#v: %s", g.result, err))
+	}
+	return []byte(s), nil
+}
+
+func newFakeGetter() *fakeGetter {
+	return &fakeGetter{
+		result: &skylab_test_runner.Result{},
+	}
+}
+
+func fakeGetterFactory(getter isolate.Getter) isolate.GetterFactory {
+	return func(_ context.Context, _ string) (isolate.Getter, error) {
+		return getter, nil
+	}
 }
 
 func TestNonExistentBot(t *testing.T) {
@@ -83,6 +146,85 @@ func TestLaunch(t *testing.T) {
 			So(task, ShouldNotBeNil)
 			So(swarming.createCalls, ShouldHaveLength, 1)
 			So(swarming.createCalls[0].Name, ShouldEqual, "foo-name")
+		})
+	})
+}
+
+func TestCompletedTask(t *testing.T) {
+	Convey("When a task is launched and completes", t, func() {
+		ctx := context.Background()
+		swarming := newFakeSwarming()
+		getter := newFakeGetter()
+		skylab := &Client{
+			Swarming:      swarming,
+			IsolateGetter: fakeGetterFactory(getter),
+		}
+		task, err := skylab.LaunchTask(ctx, &request.Args{})
+		So(err, ShouldBeNil)
+		swarming.setTaskState("COMPLETED")
+		swarming.setIsolatedHex("foo-isolated")
+
+		Convey("the task results are reported correctly.", func() {
+			res, err := task.FetchResults(ctx)
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(res.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
+			So(res.Result, ShouldNotBeNil)
+
+			So(getter.getCalls, ShouldHaveLength, 1)
+			So(getter.getCalls[0].filePath, ShouldEqual, "results.json")
+			So(getter.getCalls[0].hex, ShouldEqual, "foo-isolated")
+		})
+	})
+}
+
+func TestUnfinishedTask(t *testing.T) {
+	Convey("When a task is launched and is killed", t, func() {
+		ctx := context.Background()
+		swarming := newFakeSwarming()
+		getter := newFakeGetter()
+		skylab := &Client{
+			Swarming:      swarming,
+			IsolateGetter: fakeGetterFactory(getter),
+		}
+		task, err := skylab.LaunchTask(ctx, &request.Args{})
+		So(err, ShouldBeNil)
+		swarming.setTaskState("KILLED")
+
+		Convey("no results are reported.", func() {
+			res, err := task.FetchResults(ctx)
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(res.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_ABORTED)
+			So(res.Result, ShouldBeNil)
+
+			So(getter.getCalls, ShouldHaveLength, 0)
+		})
+	})
+}
+
+func TestMissingIsolate(t *testing.T) {
+	Convey("When a task is launched, completes and is missing an isolated output", t, func() {
+		ctx := context.Background()
+		swarming := newFakeSwarming()
+		getter := newFakeGetter()
+		skylab := &Client{
+			Swarming:      swarming,
+			IsolateGetter: fakeGetterFactory(getter),
+		}
+		task, err := skylab.LaunchTask(ctx, &request.Args{})
+		So(err, ShouldBeNil)
+		swarming.setTaskState("COMPLETED")
+		swarming.setIsolatedHex("")
+
+		Convey("no results are reported.", func() {
+			res, err := task.FetchResults(ctx)
+			So(err, ShouldBeNil)
+			So(res, ShouldNotBeNil)
+			So(res.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
+			So(res.Result, ShouldBeNil)
+
+			So(getter.getCalls, ShouldHaveLength, 0)
 		})
 	})
 }
