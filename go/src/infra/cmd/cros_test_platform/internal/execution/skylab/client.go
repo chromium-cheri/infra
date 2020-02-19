@@ -14,6 +14,21 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
+type TaskReference struct {
+	isolateGetter  isolate.GetterFactory
+	swarmingClient swarming.Client
+	swarmingTaskID string
+	url            string
+}
+
+func (t *TaskReference) URL() string {
+	return t.url
+}
+
+func (t *TaskReference) SwarmingTaskID() string {
+	return t.swarmingTaskID
+}
+
 // Client bundles local interfaces to various remote services used by Runner.
 type Client struct {
 	Swarming      swarming.Client
@@ -35,4 +50,21 @@ func (c *Client) ValidateArgs(ctx context.Context, args *request.Args) (bool, er
 		logging.Warningf(ctx, "Dependency validation failed for %s: no bot exists with dimensions %+v.", args.Cmd.TaskName, dims)
 	}
 	return exists, nil
+}
+
+func (c *Client) LaunchTask(ctx context.Context, args *request.Args) (*TaskReference, error) {
+	req, err := args.SwarmingNewTaskRequest()
+	if err != nil {
+		return nil, errors.Annotate(err, "launch attempt for %s", args.Cmd.TaskName).Err()
+	}
+	resp, err := c.Swarming.CreateTask(ctx, req)
+	if err != nil {
+		return nil, errors.Annotate(err, "launch attempt for %s", args.Cmd.TaskName).Err()
+	}
+	return &TaskReference{
+		isolateGetter:  c.IsolateGetter,
+		swarmingClient: c.Swarming,
+		swarmingTaskID: resp.TaskId,
+		url:            c.Swarming.GetTaskURL(resp.TaskId),
+	}, nil
 }
