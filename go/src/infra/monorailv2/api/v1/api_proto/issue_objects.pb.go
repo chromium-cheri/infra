@@ -59,98 +59,84 @@ func (IssueContentState) EnumDescriptor() ([]byte, []int) {
 	return fileDescriptor_3be6850bd655a92b, []int{0}
 }
 
-// Documents and tracks a bug, task, or feature request within a Project.
+// Potential states for an approval.
+// TODO(monorail:7193): comments below along with user guide for approvals.
+// Next available tag: 8
+type Issue_ApprovalStatus int32
+
+const (
+	Issue_NOT_SET          Issue_ApprovalStatus = 0
+	Issue_NEEDS_REVIEW     Issue_ApprovalStatus = 1
+	Issue_NA               Issue_ApprovalStatus = 2
+	Issue_REVIEW_REQUESTED Issue_ApprovalStatus = 3
+	Issue_REVIEW_STARTED   Issue_ApprovalStatus = 4
+	Issue_NEED_INFO        Issue_ApprovalStatus = 5
+	Issue_APPROVED         Issue_ApprovalStatus = 6
+	Issue_NOT_APPROVED     Issue_ApprovalStatus = 7
+)
+
+var Issue_ApprovalStatus_name = map[int32]string{
+	0: "NOT_SET",
+	1: "NEEDS_REVIEW",
+	2: "NA",
+	3: "REVIEW_REQUESTED",
+	4: "REVIEW_STARTED",
+	5: "NEED_INFO",
+	6: "APPROVED",
+	7: "NOT_APPROVED",
+}
+
+var Issue_ApprovalStatus_value = map[string]int32{
+	"NOT_SET":          0,
+	"NEEDS_REVIEW":     1,
+	"NA":               2,
+	"REVIEW_REQUESTED": 3,
+	"REVIEW_STARTED":   4,
+	"NEED_INFO":        5,
+	"APPROVED":         6,
+	"NOT_APPROVED":     7,
+}
+
+func (x Issue_ApprovalStatus) String() string {
+	return proto.EnumName(Issue_ApprovalStatus_name, int32(x))
+}
+
+func (Issue_ApprovalStatus) EnumDescriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 0}
+}
+
+// Many values on an issue can be set either explicitly or by a rule.
 // Next available tag: 3
-type Issue struct {
-	// Resource name of the issue.
-	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	// TODO(monorail:6988): The UI limits summary length while the backend does not.
-	// Resolve this discrepancy.
-	Summary              string   `protobuf:"bytes,2,opt,name=summary,proto3" json:"summary,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
+type Issue_Derivation int32
+
+const (
+	// The default derivation. This value is used if the derivation is omitted.
+	Issue_DERIVATION_UNSPECIFIED Issue_Derivation = 0
+	// The value was explicitly set on the issue.
+	Issue_EXPLICT Issue_Derivation = 1
+	// Value was auto-applied to the issue based on a project's rule. See
+	// monorail/doc/userguide/project-owners.md#how-to-configure-filter-rules
+	Issue_RULE Issue_Derivation = 2
+)
+
+var Issue_Derivation_name = map[int32]string{
+	0: "DERIVATION_UNSPECIFIED",
+	1: "EXPLICT",
+	2: "RULE",
 }
 
-func (m *Issue) Reset()         { *m = Issue{} }
-func (m *Issue) String() string { return proto.CompactTextString(m) }
-func (*Issue) ProtoMessage()    {}
-func (*Issue) Descriptor() ([]byte, []int) {
-	return fileDescriptor_3be6850bd655a92b, []int{0}
+var Issue_Derivation_value = map[string]int32{
+	"DERIVATION_UNSPECIFIED": 0,
+	"EXPLICT":                1,
+	"RULE":                   2,
 }
 
-func (m *Issue) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Issue.Unmarshal(m, b)
-}
-func (m *Issue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Issue.Marshal(b, m, deterministic)
-}
-func (m *Issue) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Issue.Merge(m, src)
-}
-func (m *Issue) XXX_Size() int {
-	return xxx_messageInfo_Issue.Size(m)
-}
-func (m *Issue) XXX_DiscardUnknown() {
-	xxx_messageInfo_Issue.DiscardUnknown(m)
+func (x Issue_Derivation) String() string {
+	return proto.EnumName(Issue_Derivation_name, int32(x))
 }
 
-var xxx_messageInfo_Issue proto.InternalMessageInfo
-
-func (m *Issue) GetName() string {
-	if m != nil {
-		return m.Name
-	}
-	return ""
-}
-
-func (m *Issue) GetSummary() string {
-	if m != nil {
-		return m.Summary
-	}
-	return ""
-}
-
-// Specifies a column in an issues list view.
-// Next available tag: 2
-type IssuesListColumn struct {
-	// Column name shown in the column header.
-	Column               string   `protobuf:"bytes,1,opt,name=column,proto3" json:"column,omitempty"`
-	XXX_NoUnkeyedLiteral struct{} `json:"-"`
-	XXX_unrecognized     []byte   `json:"-"`
-	XXX_sizecache        int32    `json:"-"`
-}
-
-func (m *IssuesListColumn) Reset()         { *m = IssuesListColumn{} }
-func (m *IssuesListColumn) String() string { return proto.CompactTextString(m) }
-func (*IssuesListColumn) ProtoMessage()    {}
-func (*IssuesListColumn) Descriptor() ([]byte, []int) {
-	return fileDescriptor_3be6850bd655a92b, []int{1}
-}
-
-func (m *IssuesListColumn) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_IssuesListColumn.Unmarshal(m, b)
-}
-func (m *IssuesListColumn) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_IssuesListColumn.Marshal(b, m, deterministic)
-}
-func (m *IssuesListColumn) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_IssuesListColumn.Merge(m, src)
-}
-func (m *IssuesListColumn) XXX_Size() int {
-	return xxx_messageInfo_IssuesListColumn.Size(m)
-}
-func (m *IssuesListColumn) XXX_DiscardUnknown() {
-	xxx_messageInfo_IssuesListColumn.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_IssuesListColumn proto.InternalMessageInfo
-
-func (m *IssuesListColumn) GetColumn() string {
-	if m != nil {
-		return m.Column
-	}
-	return ""
+func (Issue_Derivation) EnumDescriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 1}
 }
 
 // Represents a comment and any associated changes to an Issue.
@@ -158,7 +144,7 @@ func (m *IssuesListColumn) GetColumn() string {
 // Comments cannot be Created or Updated through standard methods. The
 // OUTPUT_ONLY annotations here indicate fields that would never be provided
 // by the user even if these methods were made available.
-// Next available tag: 7
+// Next available tag: 8.
 type Comment struct {
 	// Resource name of the comment.
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -171,7 +157,9 @@ type Comment struct {
 	// The time this comment was added to the Issue.
 	CreateTime *timestamp.Timestamp `protobuf:"bytes,5,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// Optional string full text of an email that caused this comment to be added.
-	InboundMessage       string   `protobuf:"bytes,6,opt,name=inbound_message,json=inboundMessage,proto3" json:"inbound_message,omitempty"`
+	InboundMessage string `protobuf:"bytes,6,opt,name=inbound_message,json=inboundMessage,proto3" json:"inbound_message,omitempty"`
+	// The approval this comment is associated with, if applicable.
+	Approval             string   `protobuf:"bytes,7,opt,name=approval,proto3" json:"approval,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -181,7 +169,7 @@ func (m *Comment) Reset()         { *m = Comment{} }
 func (m *Comment) String() string { return proto.CompactTextString(m) }
 func (*Comment) ProtoMessage()    {}
 func (*Comment) Descriptor() ([]byte, []int) {
-	return fileDescriptor_3be6850bd655a92b, []int{2}
+	return fileDescriptor_3be6850bd655a92b, []int{0}
 }
 
 func (m *Comment) XXX_Unmarshal(b []byte) error {
@@ -244,11 +232,737 @@ func (m *Comment) GetInboundMessage() string {
 	return ""
 }
 
+func (m *Comment) GetApproval() string {
+	if m != nil {
+		return m.Approval
+	}
+	return ""
+}
+
+// Documents and tracks a bug, task, or feature request within a Project.
+// Next available tag: 25
+type Issue struct {
+	// Resource name of the issue.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// A brief summary of the issue. Generally displayed as a user-facing title.
+	// TODO(monorail:6988): The UI limits summary length while the backend does
+	// not. Resolve this discrepancy.
+	Summary string `protobuf:"bytes,2,opt,name=summary,proto3" json:"summary,omitempty"`
+	// The state of the issue.
+	State IssueContentState `protobuf:"varint,3,opt,name=state,proto3,enum=monorail.v1.IssueContentState" json:"state,omitempty"`
+	// The current status of the issue.
+	Status *Issue_StatusValue `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	// Longer text describing the issue.
+	Description string `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
+	// The user who created the issue.
+	Reporter string `protobuf:"bytes,6,opt,name=reporter,proto3" json:"reporter,omitempty"`
+	// The user currently responsible for the issue.
+	Owner *Issue_UserValue `protobuf:"bytes,7,opt,name=owner,proto3" json:"owner,omitempty"`
+	// Additional users receiving notifications on the issue.
+	CcUsers []*Issue_UserValue `protobuf:"bytes,8,rep,name=cc_users,json=ccUsers,proto3" json:"cc_users,omitempty"`
+	// Labels applied to the issue
+	Labels []*Issue_LabelValue `protobuf:"bytes,9,rep,name=labels,proto3" json:"labels,omitempty"`
+	// Components the issue is associated with.
+	Components []*Issue_ComponentValue `protobuf:"bytes,10,rep,name=components,proto3" json:"components,omitempty"`
+	// Values for custom fields on the issue.
+	FieldValues []*Issue_FieldValue `protobuf:"bytes,11,rep,name=field_values,json=fieldValues,proto3" json:"field_values,omitempty"`
+	// An issue can be merged into another. If this value is set, the issue
+	// to referred should be considered the primary source for further updates.
+	MergedIntoIssueRef *IssueRef `protobuf:"bytes,12,opt,name=merged_into_issue_ref,json=mergedIntoIssueRef,proto3" json:"merged_into_issue_ref,omitempty"`
+	// Issues preventing the completion of this issue.
+	BlockedOnIssueRefs []*IssueRef `protobuf:"bytes,13,rep,name=blocked_on_issue_refs,json=blockedOnIssueRefs,proto3" json:"blocked_on_issue_refs,omitempty"`
+	// Issues for which this issue is blocking completion.
+	BlockingIssueRefs []*IssueRef `protobuf:"bytes,14,rep,name=blocking_issue_refs,json=blockingIssueRefs,proto3" json:"blocking_issue_refs,omitempty"`
+	// The time the issue was reported.
+	CreateTime *timestamp.Timestamp `protobuf:"bytes,15,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// The most recent time the issue was closed.
+	CloseTime *timestamp.Timestamp `protobuf:"bytes,16,opt,name=close_time,json=closeTime,proto3" json:"close_time,omitempty"`
+	// The most recent time the issue was modified.
+	ModifyTime *timestamp.Timestamp `protobuf:"bytes,17,opt,name=modify_time,json=modifyTime,proto3" json:"modify_time,omitempty"`
+	// The most recent time a component value was modified.
+	ComponentModifyTime *timestamp.Timestamp `protobuf:"bytes,18,opt,name=component_modify_time,json=componentModifyTime,proto3" json:"component_modify_time,omitempty"`
+	// The most recent time the status value was modified.
+	StatusModifyTime *timestamp.Timestamp `protobuf:"bytes,19,opt,name=status_modify_time,json=statusModifyTime,proto3" json:"status_modify_time,omitempty"`
+	// The most recent time the owner made a modification to the issue.
+	OwnerModifyTime *timestamp.Timestamp `protobuf:"bytes,20,opt,name=owner_modify_time,json=ownerModifyTime,proto3" json:"owner_modify_time,omitempty"`
+	// The number of attachments associated with the issue.
+	AttachmentCount uint32 `protobuf:"varint,21,opt,name=attachment_count,json=attachmentCount,proto3" json:"attachment_count,omitempty"`
+	// The number of users who have starred the issue.
+	StarCount uint32 `protobuf:"varint,22,opt,name=star_count,json=starCount,proto3" json:"star_count,omitempty"`
+	// Values set on approvals associated with the issue (if applicable).
+	ApprovalValues []*Issue_ApprovalValue `protobuf:"bytes,23,rep,name=approval_values,json=approvalValues,proto3" json:"approval_values,omitempty"`
+	// Phases the issue's approval can go through (if applicable).
+	// Once created, these cannot be changed.
+	// TODO(monorail:7193): add user guide for phases/approvals.
+	Phases               []string `protobuf:"bytes,24,rep,name=phases,proto3" json:"phases,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *Issue) Reset()         { *m = Issue{} }
+func (m *Issue) String() string { return proto.CompactTextString(m) }
+func (*Issue) ProtoMessage()    {}
+func (*Issue) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1}
+}
+
+func (m *Issue) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_Issue.Unmarshal(m, b)
+}
+func (m *Issue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_Issue.Marshal(b, m, deterministic)
+}
+func (m *Issue) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Issue.Merge(m, src)
+}
+func (m *Issue) XXX_Size() int {
+	return xxx_messageInfo_Issue.Size(m)
+}
+func (m *Issue) XXX_DiscardUnknown() {
+	xxx_messageInfo_Issue.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_Issue proto.InternalMessageInfo
+
+func (m *Issue) GetName() string {
+	if m != nil {
+		return m.Name
+	}
+	return ""
+}
+
+func (m *Issue) GetSummary() string {
+	if m != nil {
+		return m.Summary
+	}
+	return ""
+}
+
+func (m *Issue) GetState() IssueContentState {
+	if m != nil {
+		return m.State
+	}
+	return IssueContentState_STATE_UNSPECIFIED
+}
+
+func (m *Issue) GetStatus() *Issue_StatusValue {
+	if m != nil {
+		return m.Status
+	}
+	return nil
+}
+
+func (m *Issue) GetDescription() string {
+	if m != nil {
+		return m.Description
+	}
+	return ""
+}
+
+func (m *Issue) GetReporter() string {
+	if m != nil {
+		return m.Reporter
+	}
+	return ""
+}
+
+func (m *Issue) GetOwner() *Issue_UserValue {
+	if m != nil {
+		return m.Owner
+	}
+	return nil
+}
+
+func (m *Issue) GetCcUsers() []*Issue_UserValue {
+	if m != nil {
+		return m.CcUsers
+	}
+	return nil
+}
+
+func (m *Issue) GetLabels() []*Issue_LabelValue {
+	if m != nil {
+		return m.Labels
+	}
+	return nil
+}
+
+func (m *Issue) GetComponents() []*Issue_ComponentValue {
+	if m != nil {
+		return m.Components
+	}
+	return nil
+}
+
+func (m *Issue) GetFieldValues() []*Issue_FieldValue {
+	if m != nil {
+		return m.FieldValues
+	}
+	return nil
+}
+
+func (m *Issue) GetMergedIntoIssueRef() *IssueRef {
+	if m != nil {
+		return m.MergedIntoIssueRef
+	}
+	return nil
+}
+
+func (m *Issue) GetBlockedOnIssueRefs() []*IssueRef {
+	if m != nil {
+		return m.BlockedOnIssueRefs
+	}
+	return nil
+}
+
+func (m *Issue) GetBlockingIssueRefs() []*IssueRef {
+	if m != nil {
+		return m.BlockingIssueRefs
+	}
+	return nil
+}
+
+func (m *Issue) GetCreateTime() *timestamp.Timestamp {
+	if m != nil {
+		return m.CreateTime
+	}
+	return nil
+}
+
+func (m *Issue) GetCloseTime() *timestamp.Timestamp {
+	if m != nil {
+		return m.CloseTime
+	}
+	return nil
+}
+
+func (m *Issue) GetModifyTime() *timestamp.Timestamp {
+	if m != nil {
+		return m.ModifyTime
+	}
+	return nil
+}
+
+func (m *Issue) GetComponentModifyTime() *timestamp.Timestamp {
+	if m != nil {
+		return m.ComponentModifyTime
+	}
+	return nil
+}
+
+func (m *Issue) GetStatusModifyTime() *timestamp.Timestamp {
+	if m != nil {
+		return m.StatusModifyTime
+	}
+	return nil
+}
+
+func (m *Issue) GetOwnerModifyTime() *timestamp.Timestamp {
+	if m != nil {
+		return m.OwnerModifyTime
+	}
+	return nil
+}
+
+func (m *Issue) GetAttachmentCount() uint32 {
+	if m != nil {
+		return m.AttachmentCount
+	}
+	return 0
+}
+
+func (m *Issue) GetStarCount() uint32 {
+	if m != nil {
+		return m.StarCount
+	}
+	return 0
+}
+
+func (m *Issue) GetApprovalValues() []*Issue_ApprovalValue {
+	if m != nil {
+		return m.ApprovalValues
+	}
+	return nil
+}
+
+func (m *Issue) GetPhases() []string {
+	if m != nil {
+		return m.Phases
+	}
+	return nil
+}
+
+// The value of an approval for an issue.
+// Next available tag: 7
+type Issue_ApprovalValue struct {
+	// The resource name of the approval.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// The users able to approve the issue.
+	Approvers []string `protobuf:"bytes,2,rep,name=approvers,proto3" json:"approvers,omitempty"`
+	// The current status of the approval.
+	Status Issue_ApprovalStatus `protobuf:"varint,3,opt,name=status,proto3,enum=monorail.v1.Issue_ApprovalStatus" json:"status,omitempty"`
+	// The time the approval value was last set.
+	SetTime *timestamp.Timestamp `protobuf:"bytes,4,opt,name=set_time,json=setTime,proto3" json:"set_time,omitempty"`
+	// The user who most recently set the issue
+	Setter string `protobuf:"bytes,5,opt,name=setter,proto3" json:"setter,omitempty"`
+	// The phase the approval is associated with (if applicable).
+	Phase                string   `protobuf:"bytes,6,opt,name=phase,proto3" json:"phase,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *Issue_ApprovalValue) Reset()         { *m = Issue_ApprovalValue{} }
+func (m *Issue_ApprovalValue) String() string { return proto.CompactTextString(m) }
+func (*Issue_ApprovalValue) ProtoMessage()    {}
+func (*Issue_ApprovalValue) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 0}
+}
+
+func (m *Issue_ApprovalValue) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_Issue_ApprovalValue.Unmarshal(m, b)
+}
+func (m *Issue_ApprovalValue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_Issue_ApprovalValue.Marshal(b, m, deterministic)
+}
+func (m *Issue_ApprovalValue) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Issue_ApprovalValue.Merge(m, src)
+}
+func (m *Issue_ApprovalValue) XXX_Size() int {
+	return xxx_messageInfo_Issue_ApprovalValue.Size(m)
+}
+func (m *Issue_ApprovalValue) XXX_DiscardUnknown() {
+	xxx_messageInfo_Issue_ApprovalValue.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_Issue_ApprovalValue proto.InternalMessageInfo
+
+func (m *Issue_ApprovalValue) GetName() string {
+	if m != nil {
+		return m.Name
+	}
+	return ""
+}
+
+func (m *Issue_ApprovalValue) GetApprovers() []string {
+	if m != nil {
+		return m.Approvers
+	}
+	return nil
+}
+
+func (m *Issue_ApprovalValue) GetStatus() Issue_ApprovalStatus {
+	if m != nil {
+		return m.Status
+	}
+	return Issue_NOT_SET
+}
+
+func (m *Issue_ApprovalValue) GetSetTime() *timestamp.Timestamp {
+	if m != nil {
+		return m.SetTime
+	}
+	return nil
+}
+
+func (m *Issue_ApprovalValue) GetSetter() string {
+	if m != nil {
+		return m.Setter
+	}
+	return ""
+}
+
+func (m *Issue_ApprovalValue) GetPhase() string {
+	if m != nil {
+		return m.Phase
+	}
+	return ""
+}
+
+// A possibly rule-derived component for the issue.
+// Next available tag: 3
+type Issue_ComponentValue struct {
+	// The component.
+	Component string `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
+	// How the component was derived.
+	Derivation           Issue_Derivation `protobuf:"varint,2,opt,name=derivation,proto3,enum=monorail.v1.Issue_Derivation" json:"derivation,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}         `json:"-"`
+	XXX_unrecognized     []byte           `json:"-"`
+	XXX_sizecache        int32            `json:"-"`
+}
+
+func (m *Issue_ComponentValue) Reset()         { *m = Issue_ComponentValue{} }
+func (m *Issue_ComponentValue) String() string { return proto.CompactTextString(m) }
+func (*Issue_ComponentValue) ProtoMessage()    {}
+func (*Issue_ComponentValue) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 1}
+}
+
+func (m *Issue_ComponentValue) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_Issue_ComponentValue.Unmarshal(m, b)
+}
+func (m *Issue_ComponentValue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_Issue_ComponentValue.Marshal(b, m, deterministic)
+}
+func (m *Issue_ComponentValue) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Issue_ComponentValue.Merge(m, src)
+}
+func (m *Issue_ComponentValue) XXX_Size() int {
+	return xxx_messageInfo_Issue_ComponentValue.Size(m)
+}
+func (m *Issue_ComponentValue) XXX_DiscardUnknown() {
+	xxx_messageInfo_Issue_ComponentValue.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_Issue_ComponentValue proto.InternalMessageInfo
+
+func (m *Issue_ComponentValue) GetComponent() string {
+	if m != nil {
+		return m.Component
+	}
+	return ""
+}
+
+func (m *Issue_ComponentValue) GetDerivation() Issue_Derivation {
+	if m != nil {
+		return m.Derivation
+	}
+	return Issue_DERIVATION_UNSPECIFIED
+}
+
+// A value of a custom field for an issue.
+// Next available tag: 5
+type Issue_FieldValue struct {
+	// The project-defined field associated with this value
+	Field string `protobuf:"bytes,1,opt,name=field,proto3" json:"field,omitempty"`
+	// The value associated with the field.
+	Value string `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	// How the value was derived.
+	Derivation Issue_Derivation `protobuf:"varint,3,opt,name=derivation,proto3,enum=monorail.v1.Issue_Derivation" json:"derivation,omitempty"`
+	// Issues with phase-specific fields can have values for each phase.
+	Phase                string   `protobuf:"bytes,4,opt,name=phase,proto3" json:"phase,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *Issue_FieldValue) Reset()         { *m = Issue_FieldValue{} }
+func (m *Issue_FieldValue) String() string { return proto.CompactTextString(m) }
+func (*Issue_FieldValue) ProtoMessage()    {}
+func (*Issue_FieldValue) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 2}
+}
+
+func (m *Issue_FieldValue) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_Issue_FieldValue.Unmarshal(m, b)
+}
+func (m *Issue_FieldValue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_Issue_FieldValue.Marshal(b, m, deterministic)
+}
+func (m *Issue_FieldValue) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Issue_FieldValue.Merge(m, src)
+}
+func (m *Issue_FieldValue) XXX_Size() int {
+	return xxx_messageInfo_Issue_FieldValue.Size(m)
+}
+func (m *Issue_FieldValue) XXX_DiscardUnknown() {
+	xxx_messageInfo_Issue_FieldValue.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_Issue_FieldValue proto.InternalMessageInfo
+
+func (m *Issue_FieldValue) GetField() string {
+	if m != nil {
+		return m.Field
+	}
+	return ""
+}
+
+func (m *Issue_FieldValue) GetValue() string {
+	if m != nil {
+		return m.Value
+	}
+	return ""
+}
+
+func (m *Issue_FieldValue) GetDerivation() Issue_Derivation {
+	if m != nil {
+		return m.Derivation
+	}
+	return Issue_DERIVATION_UNSPECIFIED
+}
+
+func (m *Issue_FieldValue) GetPhase() string {
+	if m != nil {
+		return m.Phase
+	}
+	return ""
+}
+
+// A possibly rule-derived label for an issue.
+// Next available tag: 3
+type Issue_LabelValue struct {
+	// The label.
+	Label string `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
+	// How the label was derived.
+	Derivation           Issue_Derivation `protobuf:"varint,2,opt,name=derivation,proto3,enum=monorail.v1.Issue_Derivation" json:"derivation,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}         `json:"-"`
+	XXX_unrecognized     []byte           `json:"-"`
+	XXX_sizecache        int32            `json:"-"`
+}
+
+func (m *Issue_LabelValue) Reset()         { *m = Issue_LabelValue{} }
+func (m *Issue_LabelValue) String() string { return proto.CompactTextString(m) }
+func (*Issue_LabelValue) ProtoMessage()    {}
+func (*Issue_LabelValue) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 3}
+}
+
+func (m *Issue_LabelValue) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_Issue_LabelValue.Unmarshal(m, b)
+}
+func (m *Issue_LabelValue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_Issue_LabelValue.Marshal(b, m, deterministic)
+}
+func (m *Issue_LabelValue) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Issue_LabelValue.Merge(m, src)
+}
+func (m *Issue_LabelValue) XXX_Size() int {
+	return xxx_messageInfo_Issue_LabelValue.Size(m)
+}
+func (m *Issue_LabelValue) XXX_DiscardUnknown() {
+	xxx_messageInfo_Issue_LabelValue.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_Issue_LabelValue proto.InternalMessageInfo
+
+func (m *Issue_LabelValue) GetLabel() string {
+	if m != nil {
+		return m.Label
+	}
+	return ""
+}
+
+func (m *Issue_LabelValue) GetDerivation() Issue_Derivation {
+	if m != nil {
+		return m.Derivation
+	}
+	return Issue_DERIVATION_UNSPECIFIED
+}
+
+// A possibly rule-derived status for an issue.
+// Next available tag: 3
+type Issue_StatusValue struct {
+	// The status of the issue.
+	Status string `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	// How the status was derived.
+	Derivation           Issue_Derivation `protobuf:"varint,2,opt,name=derivation,proto3,enum=monorail.v1.Issue_Derivation" json:"derivation,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}         `json:"-"`
+	XXX_unrecognized     []byte           `json:"-"`
+	XXX_sizecache        int32            `json:"-"`
+}
+
+func (m *Issue_StatusValue) Reset()         { *m = Issue_StatusValue{} }
+func (m *Issue_StatusValue) String() string { return proto.CompactTextString(m) }
+func (*Issue_StatusValue) ProtoMessage()    {}
+func (*Issue_StatusValue) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 4}
+}
+
+func (m *Issue_StatusValue) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_Issue_StatusValue.Unmarshal(m, b)
+}
+func (m *Issue_StatusValue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_Issue_StatusValue.Marshal(b, m, deterministic)
+}
+func (m *Issue_StatusValue) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Issue_StatusValue.Merge(m, src)
+}
+func (m *Issue_StatusValue) XXX_Size() int {
+	return xxx_messageInfo_Issue_StatusValue.Size(m)
+}
+func (m *Issue_StatusValue) XXX_DiscardUnknown() {
+	xxx_messageInfo_Issue_StatusValue.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_Issue_StatusValue proto.InternalMessageInfo
+
+func (m *Issue_StatusValue) GetStatus() string {
+	if m != nil {
+		return m.Status
+	}
+	return ""
+}
+
+func (m *Issue_StatusValue) GetDerivation() Issue_Derivation {
+	if m != nil {
+		return m.Derivation
+	}
+	return Issue_DERIVATION_UNSPECIFIED
+}
+
+// A possibly rule-derived user value on an issue.
+// Next available tag: 3
+type Issue_UserValue struct {
+	// The user.
+	User string `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	// How the user value was derived.
+	Derivation           Issue_Derivation `protobuf:"varint,2,opt,name=derivation,proto3,enum=monorail.v1.Issue_Derivation" json:"derivation,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}         `json:"-"`
+	XXX_unrecognized     []byte           `json:"-"`
+	XXX_sizecache        int32            `json:"-"`
+}
+
+func (m *Issue_UserValue) Reset()         { *m = Issue_UserValue{} }
+func (m *Issue_UserValue) String() string { return proto.CompactTextString(m) }
+func (*Issue_UserValue) ProtoMessage()    {}
+func (*Issue_UserValue) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{1, 5}
+}
+
+func (m *Issue_UserValue) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_Issue_UserValue.Unmarshal(m, b)
+}
+func (m *Issue_UserValue) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_Issue_UserValue.Marshal(b, m, deterministic)
+}
+func (m *Issue_UserValue) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Issue_UserValue.Merge(m, src)
+}
+func (m *Issue_UserValue) XXX_Size() int {
+	return xxx_messageInfo_Issue_UserValue.Size(m)
+}
+func (m *Issue_UserValue) XXX_DiscardUnknown() {
+	xxx_messageInfo_Issue_UserValue.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_Issue_UserValue proto.InternalMessageInfo
+
+func (m *Issue_UserValue) GetUser() string {
+	if m != nil {
+		return m.User
+	}
+	return ""
+}
+
+func (m *Issue_UserValue) GetDerivation() Issue_Derivation {
+	if m != nil {
+		return m.Derivation
+	}
+	return Issue_DERIVATION_UNSPECIFIED
+}
+
+// Specifies a column in an issues list view.
+// Next available tag: 2
+type IssuesListColumn struct {
+	// Column name shown in the column header.
+	Column               string   `protobuf:"bytes,1,opt,name=column,proto3" json:"column,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *IssuesListColumn) Reset()         { *m = IssuesListColumn{} }
+func (m *IssuesListColumn) String() string { return proto.CompactTextString(m) }
+func (*IssuesListColumn) ProtoMessage()    {}
+func (*IssuesListColumn) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{2}
+}
+
+func (m *IssuesListColumn) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_IssuesListColumn.Unmarshal(m, b)
+}
+func (m *IssuesListColumn) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_IssuesListColumn.Marshal(b, m, deterministic)
+}
+func (m *IssuesListColumn) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_IssuesListColumn.Merge(m, src)
+}
+func (m *IssuesListColumn) XXX_Size() int {
+	return xxx_messageInfo_IssuesListColumn.Size(m)
+}
+func (m *IssuesListColumn) XXX_DiscardUnknown() {
+	xxx_messageInfo_IssuesListColumn.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_IssuesListColumn proto.InternalMessageInfo
+
+func (m *IssuesListColumn) GetColumn() string {
+	if m != nil {
+		return m.Column
+	}
+	return ""
+}
+
+// Refers to an issue that may or may not be tracked in Monorail.
+// Only one of `issue` and `ext_identifier` should be set.
+// Next available tag: 3
+type IssueRef struct {
+	// Resource name of an issue tracked in Monorail
+	Issue string `protobuf:"bytes,1,opt,name=issue,proto3" json:"issue,omitempty"`
+	// For referencing external issues, e.g. b/1234, or a dangling reference
+	// to an old 'codesite' issue.
+	// TODO(monorail:7208): add more documentation on dangling references.
+	ExtIdentifier        string   `protobuf:"bytes,2,opt,name=ext_identifier,json=extIdentifier,proto3" json:"ext_identifier,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *IssueRef) Reset()         { *m = IssueRef{} }
+func (m *IssueRef) String() string { return proto.CompactTextString(m) }
+func (*IssueRef) ProtoMessage()    {}
+func (*IssueRef) Descriptor() ([]byte, []int) {
+	return fileDescriptor_3be6850bd655a92b, []int{3}
+}
+
+func (m *IssueRef) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_IssueRef.Unmarshal(m, b)
+}
+func (m *IssueRef) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_IssueRef.Marshal(b, m, deterministic)
+}
+func (m *IssueRef) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_IssueRef.Merge(m, src)
+}
+func (m *IssueRef) XXX_Size() int {
+	return xxx_messageInfo_IssueRef.Size(m)
+}
+func (m *IssueRef) XXX_DiscardUnknown() {
+	xxx_messageInfo_IssueRef.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_IssueRef proto.InternalMessageInfo
+
+func (m *IssueRef) GetIssue() string {
+	if m != nil {
+		return m.Issue
+	}
+	return ""
+}
+
+func (m *IssueRef) GetExtIdentifier() string {
+	if m != nil {
+		return m.ExtIdentifier
+	}
+	return ""
+}
+
 func init() {
 	proto.RegisterEnum("monorail.v1.IssueContentState", IssueContentState_name, IssueContentState_value)
-	proto.RegisterType((*Issue)(nil), "monorail.v1.Issue")
-	proto.RegisterType((*IssuesListColumn)(nil), "monorail.v1.IssuesListColumn")
+	proto.RegisterEnum("monorail.v1.Issue_ApprovalStatus", Issue_ApprovalStatus_name, Issue_ApprovalStatus_value)
+	proto.RegisterEnum("monorail.v1.Issue_Derivation", Issue_Derivation_name, Issue_Derivation_value)
 	proto.RegisterType((*Comment)(nil), "monorail.v1.Comment")
+	proto.RegisterType((*Issue)(nil), "monorail.v1.Issue")
+	proto.RegisterType((*Issue_ApprovalValue)(nil), "monorail.v1.Issue.ApprovalValue")
+	proto.RegisterType((*Issue_ComponentValue)(nil), "monorail.v1.Issue.ComponentValue")
+	proto.RegisterType((*Issue_FieldValue)(nil), "monorail.v1.Issue.FieldValue")
+	proto.RegisterType((*Issue_LabelValue)(nil), "monorail.v1.Issue.LabelValue")
+	proto.RegisterType((*Issue_StatusValue)(nil), "monorail.v1.Issue.StatusValue")
+	proto.RegisterType((*Issue_UserValue)(nil), "monorail.v1.Issue.UserValue")
+	proto.RegisterType((*IssuesListColumn)(nil), "monorail.v1.IssuesListColumn")
+	proto.RegisterType((*IssueRef)(nil), "monorail.v1.IssueRef")
 }
 
 func init() {
@@ -256,36 +970,90 @@ func init() {
 }
 
 var fileDescriptor_3be6850bd655a92b = []byte{
-	// 482 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x74, 0x51, 0x5b, 0x6b, 0x13, 0x41,
-	0x14, 0x36, 0x77, 0x7b, 0x02, 0x35, 0x1d, 0xad, 0x2c, 0x79, 0xd0, 0x12, 0x44, 0x42, 0x29, 0x3b,
-	0xb4, 0xbe, 0x68, 0x41, 0x74, 0x93, 0xac, 0x10, 0x68, 0xa4, 0x24, 0x69, 0xc1, 0xa7, 0x65, 0x76,
-	0x33, 0x8d, 0x23, 0x99, 0x9d, 0x65, 0x66, 0x36, 0x50, 0x42, 0xff, 0x6b, 0x9f, 0xfb, 0x07, 0x04,
-	0x9f, 0x64, 0x2e, 0xa1, 0x16, 0xdb, 0xb7, 0x73, 0xf9, 0xce, 0xcc, 0x77, 0x81, 0x77, 0xa4, 0x60,
-	0x78, 0x7d, 0x8c, 0x49, 0xc1, 0x92, 0x42, 0x0a, 0x2d, 0x30, 0x53, 0xaa, 0xa4, 0x89, 0x48, 0x7f,
-	0xd1, 0x4c, 0xab, 0xd0, 0xce, 0x50, 0x9b, 0x8b, 0x5c, 0x48, 0xc2, 0x56, 0xe1, 0xfa, 0xb8, 0x7b,
-	0xb4, 0x14, 0x62, 0xb9, 0xa2, 0x1e, 0xee, 0x1a, 0x73, 0x8f, 0xaf, 0x18, 0x5d, 0x2d, 0x92, 0x94,
-	0xfe, 0x24, 0x6b, 0x26, 0xa4, 0x3b, 0xed, 0xbe, 0x7f, 0x0a, 0x2d, 0xa9, 0x12, 0xa5, 0xcc, 0xa8,
-	0xc7, 0xbd, 0xf5, 0x2b, 0xdb, 0xa5, 0xe5, 0x15, 0xd6, 0x8c, 0x53, 0xa5, 0x09, 0x2f, 0x1c, 0xa0,
-	0x77, 0x0d, 0x8d, 0xb1, 0xa1, 0x86, 0x10, 0xd4, 0x73, 0xc2, 0x69, 0x50, 0x39, 0xa8, 0xf4, 0x77,
-	0xa6, 0xb6, 0x46, 0x01, 0xb4, 0x54, 0xc9, 0x39, 0x91, 0xd7, 0x41, 0xd5, 0x8e, 0xb7, 0xed, 0xe9,
-	0xe0, 0x2e, 0xfa, 0x02, 0x2f, 0x49, 0xc1, 0xc2, 0x4c, 0xa6, 0xe5, 0x32, 0xcc, 0x04, 0xc7, 0xee,
-	0x9d, 0x7e, 0x21, 0x85, 0x11, 0x89, 0x37, 0xbe, 0x48, 0xcc, 0x53, 0x37, 0xce, 0x00, 0x85, 0x37,
-	0xce, 0x08, 0xb6, 0xb8, 0xe9, 0x1d, 0x42, 0xc7, 0x9e, 0xa8, 0x33, 0xa6, 0xf4, 0x50, 0xac, 0x4a,
-	0x9e, 0xa3, 0xd7, 0xd0, 0xcc, 0x6c, 0xe5, 0x79, 0xf8, 0xae, 0xf7, 0xbb, 0x0a, 0xad, 0xa1, 0xe0,
-	0x9c, 0xe6, 0xfa, 0x51, 0xa6, 0x9f, 0xa0, 0xa1, 0x34, 0xd1, 0xd4, 0xf2, 0xdc, 0x3d, 0x79, 0x13,
-	0xfe, 0x63, 0x6d, 0x68, 0x7f, 0x19, 0x8a, 0x5c, 0xd3, 0x5c, 0xcf, 0x0c, 0x6a, 0x50, 0xbb, 0x8d,
-	0x6a, 0x53, 0x77, 0x61, 0x44, 0x66, 0x6e, 0x17, 0xd4, 0x9c, 0x48, 0xdf, 0xa2, 0x8f, 0xb0, 0x93,
-	0xb9, 0x3f, 0xa9, 0x0c, 0xea, 0x66, 0x37, 0xe8, 0xde, 0x46, 0xb5, 0x3f, 0xd1, 0x2b, 0x40, 0x0f,
-	0xa5, 0x5f, 0x28, 0x2a, 0xa7, 0xf7, 0x60, 0xf4, 0x15, 0xda, 0x99, 0xa4, 0x44, 0xd3, 0xc4, 0xf8,
-	0x1d, 0x34, 0x0e, 0x2a, 0xfd, 0xf6, 0x49, 0x37, 0x74, 0x61, 0x84, 0xdb, 0x30, 0xc2, 0xf9, 0x36,
-	0x0c, 0x47, 0x08, 0xdc, 0x8d, 0x99, 0xa2, 0x23, 0x78, 0xc1, 0xf2, 0x54, 0x94, 0xf9, 0x22, 0xe1,
-	0x54, 0x29, 0xb2, 0xa4, 0x41, 0xd3, 0x32, 0xb0, 0xc8, 0x5d, 0xbf, 0x9b, 0xb8, 0xd5, 0xe9, 0x8f,
-	0xbb, 0xe8, 0x12, 0xf6, 0x1f, 0x72, 0xda, 0xda, 0xf5, 0xd9, 0xe7, 0xa0, 0xee, 0x13, 0x61, 0x8b,
-	0x47, 0xf2, 0xc0, 0x9e, 0xbe, 0xc2, 0x1b, 0x5f, 0x99, 0xe9, 0xe1, 0x04, 0xf6, 0xfe, 0xf3, 0x0f,
-	0xed, 0xc3, 0xde, 0x6c, 0x1e, 0xcd, 0xe3, 0xe4, 0xe2, 0xfb, 0xec, 0x3c, 0x1e, 0x8e, 0xbf, 0x8d,
-	0xe3, 0x51, 0xe7, 0x19, 0x02, 0x68, 0x46, 0xc3, 0xf9, 0xf8, 0x32, 0xee, 0x54, 0x50, 0x1b, 0x5a,
-	0xa3, 0xf8, 0x2c, 0x9e, 0xc7, 0xa3, 0x4e, 0x15, 0x3d, 0x87, 0xfa, 0xec, 0x3c, 0x9a, 0x74, 0x6a,
-	0x69, 0xd3, 0x8a, 0xff, 0xf0, 0x37, 0x00, 0x00, 0xff, 0xff, 0x05, 0xaf, 0x0f, 0x85, 0x22, 0x03,
-	0x00, 0x00,
+	// 1351 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xa4, 0x56, 0xdb, 0x6e, 0x13, 0x47,
+	0x18, 0xc6, 0x67, 0xfb, 0x77, 0xe2, 0x6c, 0x26, 0x07, 0x16, 0x43, 0xc1, 0x58, 0x6d, 0x15, 0x51,
+	0x64, 0x8b, 0x14, 0x68, 0x89, 0x44, 0x61, 0x63, 0x2f, 0xaa, 0xd5, 0x9c, 0xba, 0x76, 0xd2, 0x4a,
+	0x95, 0xba, 0x5a, 0xaf, 0xc7, 0x61, 0x5b, 0xef, 0x8e, 0xb5, 0xb3, 0x0e, 0x20, 0xd4, 0x5e, 0xf4,
+	0x01, 0xaa, 0x3e, 0x47, 0x9f, 0x80, 0xc7, 0xe1, 0x9a, 0x47, 0x88, 0x7a, 0x51, 0xcd, 0x61, 0x0f,
+	0x0e, 0x36, 0x18, 0xe5, 0x6e, 0xe6, 0x9f, 0xef, 0xfb, 0xe6, 0x9b, 0xf9, 0x67, 0xfe, 0x19, 0xf8,
+	0xdc, 0x1a, 0x3b, 0xcd, 0xb3, 0x7b, 0x4d, 0x6b, 0xec, 0x98, 0x63, 0x9f, 0x04, 0xa4, 0xe9, 0x50,
+	0x3a, 0xc1, 0x26, 0xe9, 0xff, 0x86, 0xed, 0x80, 0x36, 0x78, 0x0c, 0x95, 0x5d, 0xe2, 0x11, 0xdf,
+	0x72, 0x46, 0x8d, 0xb3, 0x7b, 0xd5, 0xbb, 0xa7, 0x84, 0x9c, 0x8e, 0xb0, 0x84, 0x8b, 0x0e, 0xe3,
+	0x37, 0x87, 0x0e, 0x1e, 0x0d, 0xcc, 0x3e, 0x7e, 0x6e, 0x9d, 0x39, 0xc4, 0x17, 0xd4, 0xea, 0x97,
+	0xf3, 0xd0, 0x3e, 0xa6, 0x64, 0xe2, 0xdb, 0x58, 0xe2, 0x6e, 0xc9, 0x21, 0xde, 0xeb, 0x4f, 0x86,
+	0xcd, 0xc0, 0x71, 0x31, 0x0d, 0x2c, 0x77, 0x2c, 0x00, 0xf5, 0x37, 0x19, 0x28, 0xb4, 0x88, 0xeb,
+	0x62, 0x2f, 0x40, 0x08, 0xb2, 0x9e, 0xe5, 0x62, 0x35, 0x55, 0x4b, 0x6d, 0x95, 0x0c, 0xde, 0x46,
+	0x8f, 0x20, 0x47, 0x03, 0x2b, 0xc0, 0x6a, 0xba, 0x96, 0xda, 0xaa, 0x6c, 0xdf, 0x6c, 0x24, 0x3c,
+	0x37, 0x3a, 0x6c, 0x51, 0x2d, 0xe2, 0x05, 0xd8, 0x0b, 0xba, 0x0c, 0xb5, 0x9b, 0x79, 0xab, 0x65,
+	0x0c, 0xc1, 0x40, 0x2a, 0x14, 0x6c, 0x31, 0xa6, 0x66, 0xb8, 0x62, 0xd8, 0x45, 0xdf, 0x42, 0xc9,
+	0x16, 0x73, 0x62, 0x5f, 0xcd, 0xb2, 0xb1, 0xdd, 0xea, 0x5b, 0x2d, 0x73, 0xae, 0xad, 0x03, 0xb2,
+	0xc6, 0x4e, 0xc3, 0xf6, 0xfb, 0x93, 0xd3, 0x86, 0x4d, 0xdc, 0xe6, 0x31, 0xc5, 0xbe, 0x11, 0x83,
+	0xd1, 0x53, 0x28, 0xdb, 0x3e, 0xb6, 0x02, 0x6c, 0xb2, 0x85, 0xa8, 0xb9, 0x5a, 0x6a, 0xab, 0xbc,
+	0x5d, 0x6d, 0x88, 0x55, 0x36, 0xc2, 0x55, 0x36, 0x7a, 0xe1, 0x2a, 0x85, 0x21, 0x10, 0x1c, 0x16,
+	0x45, 0x77, 0x61, 0xc5, 0xf1, 0xfa, 0x64, 0xe2, 0x0d, 0x4c, 0x17, 0x53, 0x6a, 0x9d, 0x62, 0x35,
+	0xcf, 0x1d, 0x70, 0x64, 0x45, 0x8e, 0xed, 0x8b, 0x21, 0xb4, 0x03, 0x45, 0x6b, 0x3c, 0xf6, 0xc9,
+	0x99, 0x35, 0x52, 0x0b, 0x1c, 0x76, 0xf3, 0x5c, 0xbb, 0x0e, 0xd7, 0xa6, 0x5d, 0x6a, 0x12, 0xd2,
+	0xc6, 0x43, 0x23, 0xc2, 0xef, 0xfc, 0xfa, 0x4e, 0xfb, 0x05, 0xaa, 0xd3, 0x48, 0xb9, 0x63, 0x62,
+	0xbf, 0x1f, 0x8f, 0x7d, 0xc2, 0xcf, 0x43, 0xf3, 0xb5, 0x6c, 0x99, 0xce, 0xe0, 0x0f, 0x71, 0x54,
+	0x68, 0xf3, 0xb5, 0x38, 0x32, 0x2c, 0x22, 0xd7, 0x4f, 0x9b, 0xaf, 0x65, 0x8b, 0x45, 0xeb, 0xff,
+	0xad, 0x43, 0x8e, 0xeb, 0xcd, 0x4c, 0x9c, 0x0a, 0x05, 0x3a, 0x71, 0x5d, 0xcb, 0x7f, 0xc5, 0x53,
+	0x57, 0x32, 0xc2, 0x2e, 0xba, 0x1f, 0xa6, 0x34, 0xb3, 0x48, 0x4a, 0xc3, 0x6c, 0x3e, 0x84, 0x3c,
+	0x6b, 0x4c, 0x28, 0x4f, 0x58, 0x79, 0x16, 0xad, 0xd1, 0xe5, 0x80, 0x13, 0x6b, 0x34, 0xc1, 0x86,
+	0x44, 0xa3, 0x1a, 0x94, 0x07, 0x98, 0xda, 0xbe, 0x33, 0x0e, 0x1c, 0xe2, 0xf1, 0x8c, 0x95, 0x8c,
+	0x64, 0x08, 0x3d, 0x84, 0xa2, 0x8f, 0xc7, 0xc4, 0x67, 0x87, 0x21, 0xff, 0xd1, 0xc3, 0x10, 0x61,
+	0xd1, 0x36, 0xe4, 0xc8, 0x0b, 0x0f, 0xfb, 0x3c, 0x31, 0xe5, 0xed, 0x1b, 0x33, 0x0c, 0x31, 0x86,
+	0xb0, 0x23, 0xa0, 0xe8, 0x1b, 0x28, 0xda, 0xb6, 0x39, 0xa1, 0xd8, 0xa7, 0x6a, 0xb1, 0x96, 0xf9,
+	0x28, 0xad, 0x60, 0xdb, 0xac, 0x43, 0xd1, 0x03, 0xc8, 0x8f, 0xac, 0x3e, 0x1e, 0x51, 0xb5, 0xc4,
+	0x69, 0x9f, 0xcd, 0xa0, 0xed, 0x31, 0x80, 0x5c, 0xbd, 0x00, 0x23, 0x0d, 0xc0, 0x26, 0xee, 0x98,
+	0x78, 0x2c, 0x7d, 0x2a, 0x70, 0xea, 0xed, 0x19, 0xd4, 0x56, 0x08, 0x12, 0xf4, 0x04, 0x09, 0x3d,
+	0x85, 0x25, 0x51, 0x02, 0xce, 0xd8, 0x10, 0x55, 0xcb, 0x73, 0xe7, 0x7f, 0xc6, 0x60, 0x42, 0xa0,
+	0x3c, 0x8c, 0xda, 0x14, 0x7d, 0x0f, 0x1b, 0x2e, 0xf6, 0x4f, 0xf1, 0xc0, 0x74, 0xbc, 0x80, 0x98,
+	0xe2, 0x5c, 0xf9, 0x78, 0xa8, 0x2e, 0xf1, 0x8d, 0xdb, 0x78, 0x5f, 0xca, 0xc0, 0x43, 0x03, 0x09,
+	0x4e, 0xc7, 0x0b, 0x48, 0x18, 0x63, 0x4a, 0xfd, 0x11, 0xb1, 0x7f, 0xc7, 0x03, 0x93, 0x78, 0xb1,
+	0x10, 0x55, 0x97, 0xb9, 0xa9, 0x79, 0x4a, 0x92, 0x73, 0xe8, 0x85, 0x21, 0x8a, 0x74, 0x58, 0xe3,
+	0x51, 0xc7, 0x3b, 0x4d, 0xea, 0x54, 0x3e, 0xa4, 0xb3, 0x1a, 0x32, 0x62, 0x99, 0x0b, 0xf5, 0x60,
+	0xe5, 0xd3, 0xeb, 0xc1, 0x77, 0x00, 0xf6, 0x88, 0x50, 0x29, 0xa0, 0x2c, 0x26, 0x50, 0xe2, 0x14,
+	0xce, 0x7f, 0x0a, 0x65, 0x97, 0x0c, 0x9c, 0xe1, 0x2b, 0x21, 0xb0, 0xba, 0xa0, 0x03, 0xc1, 0xe1,
+	0x0a, 0x5d, 0xd8, 0x88, 0xd2, 0x6d, 0x26, 0xb5, 0xd0, 0x62, 0x5a, 0x6b, 0x11, 0x7b, 0x3f, 0x16,
+	0xdd, 0x07, 0x24, 0x2e, 0xe0, 0x94, 0xe2, 0xda, 0x62, 0x8a, 0x8a, 0xa0, 0x26, 0xe4, 0x7e, 0x80,
+	0x55, 0x7e, 0x81, 0xa6, 0xd4, 0xd6, 0x17, 0x53, 0x5b, 0xe1, 0xcc, 0x84, 0x58, 0x03, 0x14, 0x2b,
+	0x08, 0x2c, 0xfb, 0x39, 0x2f, 0x65, 0x36, 0x99, 0x78, 0x81, 0xba, 0x51, 0x4b, 0x6d, 0x2d, 0x4b,
+	0x7c, 0x3c, 0xd8, 0x62, 0x63, 0xa8, 0x0e, 0x40, 0x03, 0xcb, 0x97, 0xc8, 0xcd, 0x18, 0x59, 0x62,
+	0x61, 0x81, 0xe9, 0xc0, 0x4a, 0x58, 0x78, 0xc3, 0x8b, 0x72, 0x95, 0x9f, 0xa5, 0xda, 0x8c, 0x8b,
+	0x12, 0xd6, 0x6b, 0x71, 0x57, 0x2a, 0x56, 0xb2, 0x4b, 0xd1, 0x26, 0xe4, 0xc7, 0xcf, 0x2d, 0x8a,
+	0xa9, 0xaa, 0xd6, 0x32, 0x5b, 0x25, 0x43, 0xf6, 0xaa, 0x6f, 0xd2, 0xb0, 0x3c, 0xc5, 0x44, 0xdb,
+	0xc9, 0xba, 0xfb, 0xd1, 0x97, 0x41, 0xd4, 0xe5, 0x07, 0x50, 0x12, 0xf3, 0xb1, 0x12, 0x94, 0x66,
+	0x13, 0xec, 0x5e, 0x9d, 0xfb, 0xf0, 0x45, 0x48, 0xf4, 0x28, 0x2a, 0xbf, 0xa2, 0x6a, 0xdf, 0xfe,
+	0xc0, 0xb2, 0x44, 0x19, 0x8e, 0x2a, 0xf0, 0x0e, 0x14, 0x29, 0x0e, 0x44, 0xca, 0xb2, 0x8b, 0xa5,
+	0xac, 0x40, 0x71, 0xc0, 0x53, 0xd5, 0x84, 0x3c, 0xc5, 0x01, 0xab, 0xcc, 0xbc, 0x70, 0xcf, 0xb7,
+	0x2a, 0x61, 0x68, 0x1d, 0x72, 0x7c, 0xbb, 0x44, 0x25, 0x37, 0x44, 0xa7, 0xfa, 0x77, 0x0a, 0x2a,
+	0xd3, 0x25, 0x0e, 0x3d, 0xe6, 0x7f, 0x00, 0x11, 0x91, 0x1b, 0x78, 0xeb, 0x5c, 0xbb, 0x71, 0xf1,
+	0xc1, 0x8c, 0x58, 0x6c, 0x07, 0x63, 0x06, 0x7a, 0x0c, 0x30, 0xc0, 0xbe, 0x73, 0x66, 0xf1, 0x57,
+	0x45, 0x7c, 0x4e, 0x66, 0xd5, 0xc4, 0x76, 0x04, 0x32, 0x12, 0x84, 0xea, 0xbf, 0x29, 0x80, 0xb8,
+	0x5c, 0xa2, 0x7b, 0x90, 0xe3, 0x05, 0x53, 0x1a, 0xb9, 0x7e, 0xae, 0xa9, 0xb0, 0x39, 0x6d, 0x84,
+	0xa3, 0x99, 0x09, 0x81, 0x64, 0x0b, 0xe5, 0xe7, 0x4c, 0xbe, 0xae, 0xa2, 0x73, 0xc1, 0x56, 0xe6,
+	0x13, 0x6d, 0xc5, 0xbb, 0x97, 0x4d, 0xee, 0xde, 0x9f, 0x00, 0xf1, 0xd3, 0xc2, 0xbc, 0xf2, 0xc7,
+	0xe5, 0x03, 0x5e, 0x39, 0x9a, 0x7b, 0xe5, 0xc8, 0xcb, 0x6e, 0xd6, 0x5f, 0x29, 0x28, 0x27, 0x9e,
+	0x76, 0x74, 0x3f, 0x3a, 0x8b, 0xc2, 0xc2, 0x8d, 0x73, 0xed, 0x1a, 0x5c, 0x9d, 0xb6, 0x20, 0xf0,
+	0xcc, 0x43, 0x78, 0x0c, 0x2f, 0x69, 0xe2, 0x05, 0x94, 0xa2, 0x67, 0x19, 0x7d, 0x05, 0x59, 0xf6,
+	0x86, 0xcb, 0xf9, 0xe7, 0x1e, 0x4a, 0x0e, 0xba, 0xe4, 0xc4, 0xf5, 0x7f, 0x52, 0x50, 0x99, 0xbe,
+	0x59, 0xa8, 0x0c, 0x85, 0x83, 0xc3, 0x9e, 0xd9, 0xd5, 0x7b, 0xca, 0x15, 0xa4, 0xc0, 0xd2, 0x81,
+	0xae, 0xb7, 0xbb, 0xa6, 0xa1, 0x9f, 0x74, 0xf4, 0x9f, 0x94, 0x14, 0xca, 0x43, 0xfa, 0x40, 0x53,
+	0xd2, 0x68, 0x1d, 0x14, 0x11, 0x33, 0x0d, 0xfd, 0xc7, 0x63, 0xbd, 0xdb, 0xd3, 0xdb, 0x4a, 0x06,
+	0x21, 0xa8, 0xc8, 0x68, 0xb7, 0xa7, 0x19, 0x2c, 0x96, 0x45, 0xcb, 0x50, 0x62, 0x1a, 0x66, 0xe7,
+	0xe0, 0xd9, 0xa1, 0x92, 0x43, 0x4b, 0x50, 0xd4, 0x8e, 0x8e, 0x8c, 0xc3, 0x13, 0xbd, 0xad, 0xe4,
+	0xf9, 0x04, 0x87, 0x3d, 0x33, 0x8a, 0x14, 0xea, 0x4f, 0x00, 0x62, 0xb3, 0xa8, 0x0a, 0x9b, 0x6d,
+	0xdd, 0xe8, 0x9c, 0x68, 0xbd, 0xce, 0xe1, 0x81, 0x79, 0x7c, 0xd0, 0x3d, 0xd2, 0x5b, 0x9d, 0x67,
+	0x1d, 0xbd, 0xad, 0x5c, 0x61, 0x4e, 0xf5, 0x9f, 0x8f, 0xf6, 0x3a, 0xad, 0x9e, 0x92, 0x42, 0x45,
+	0xc8, 0x1a, 0xc7, 0x7b, 0xba, 0x92, 0xde, 0xd9, 0x7d, 0xa7, 0x3d, 0x81, 0xb5, 0x19, 0x5f, 0x53,
+	0xb4, 0x25, 0x7f, 0xa2, 0xf1, 0x97, 0x94, 0x55, 0xad, 0x19, 0x9f, 0xd2, 0xfa, 0x1d, 0x50, 0x38,
+	0x85, 0xee, 0x39, 0x34, 0x68, 0x91, 0xd1, 0xc4, 0xf5, 0x58, 0xe9, 0xb4, 0x79, 0x4b, 0x7e, 0x45,
+	0x65, 0xaf, 0x6e, 0x41, 0x31, 0xfa, 0x43, 0x34, 0x20, 0xc7, 0x45, 0x64, 0xf2, 0xd4, 0x73, 0x6d,
+	0x63, 0xa6, 0x15, 0x43, 0xc0, 0xd0, 0x17, 0x50, 0xc1, 0x2f, 0xd9, 0x8f, 0x17, 0x7b, 0x81, 0x33,
+	0x74, 0xb0, 0x2f, 0x6f, 0xdc, 0x32, 0x7e, 0x19, 0x74, 0xa2, 0xe0, 0x9d, 0x7d, 0x58, 0x7d, 0xef,
+	0xef, 0x8a, 0x36, 0x60, 0xb5, 0xdb, 0xd3, 0x7a, 0xfa, 0x85, 0x5d, 0x01, 0xc8, 0x6b, 0xad, 0x5e,
+	0xe7, 0x44, 0x57, 0x52, 0x6c, 0x87, 0xda, 0xfa, 0x9e, 0xce, 0xf2, 0x90, 0x66, 0x3b, 0xd4, 0x3d,
+	0xd2, 0xf6, 0x95, 0x4c, 0x3f, 0xcf, 0x4b, 0xe3, 0xd7, 0xff, 0x07, 0x00, 0x00, 0xff, 0xff, 0xdd,
+	0xac, 0xa6, 0x33, 0xca, 0x0d, 0x00, 0x00,
 }
