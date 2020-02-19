@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "89a0297f_712d2ed0",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-19T01:46:07Z",
+      "side": 1,
+      "message": "you\u0027re right, we don\u0027t have to commit to resource name meanings and also display_names are necessary, regardless to preserve capitalization etc.",
+      "parentUuid": "d4f9807d_1c0ea031",
+      "range": {
+        "startLine": 89,
+        "startChar": 79,
+        "endLine": 89,
+        "endChar": 81
+      },
+      "revId": "d1e9e6cbf10d83952dfa5983950094031cf956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cca767e_4bdbc677",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 2
