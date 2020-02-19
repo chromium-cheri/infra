@@ -5,6 +5,7 @@
 package skylab
 
 import (
+	"context"
 	"sort"
 	"testing"
 
@@ -114,6 +115,7 @@ func TestSingleAutotestTaskResults(t *testing.T) {
 			Convey(c.description, func() {
 				Convey("then task results are correctly converted to verdict.", func() {
 					result := callTaskResult(c.result)
+					So(result, ShouldNotBeNil)
 					So(result.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 					So(result.State.Verdict, ShouldEqual, c.expectVerdict)
 					So(result.Attempt, ShouldEqual, 5)
@@ -207,13 +209,25 @@ func TestAutotestTestCases(t *testing.T) {
 	})
 }
 
+type fakeTaskReference struct{}
+
+func (*fakeTaskReference) URL() string {
+	return "foo-URL"
+}
+
+func (*fakeTaskReference) SwarmingTaskID() string {
+	return "foo-task-ID"
+}
+
+func (*fakeTaskReference) FetchResults(_ context.Context) (*FetchResultsResponse, error) {
+	return nil, nil
+}
+
 func callTaskResult(autotestResult *skylab_test_runner.Result_Autotest) *steps.ExecuteResponse_TaskResult {
 	t := &Task{
+		taskReference:  &fakeTaskReference{},
 		autotestResult: autotestResult,
-		taskReference: &TaskReference{
-			swarmingTaskID: "foo-task-ID",
-		},
-		lifeCycle: test_platform.TaskState_LIFE_CYCLE_COMPLETED,
+		lifeCycle:      test_platform.TaskState_LIFE_CYCLE_COMPLETED,
 	}
 	return t.Result(5)
 }
