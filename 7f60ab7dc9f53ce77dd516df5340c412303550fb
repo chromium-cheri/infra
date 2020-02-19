@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d39cdff4_7b84aa31",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-19T17:37:32Z",
+      "side": 1,
+      "message": "nit: could be a oneliner\n\n  non_empty_or_none \u003d lambda m: m if m.ListFields() else None",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 60
+      },
+      "revId": "7f60ab7dc9f53ce77dd516df5340c412303550fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
