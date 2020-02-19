@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b99ef384_1f0a73b5",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-02-19T21:14:06Z",
+      "side": 1,
+      "message": "TIL: we run subtree replication for mirrored github repos...",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "beabef7fb09ef0676771e6048ba0b5b8d1accd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
