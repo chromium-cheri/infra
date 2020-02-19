@@ -744,7 +744,8 @@ class FeaturesService(object):
 
   def UpdateHotlist(
       self, cnxn, hotlist_id, name=None, summary=None, description=None,
-      is_private=None, default_col_spec=None):
+      is_private=None, default_col_spec=None, owner_id=None,
+      add_editor_ids=None):
     """Update the DB with the given hotlist information."""
     # Note: If something is None, it does not get changed to None,
     # it just does not get updated.
@@ -764,7 +765,10 @@ class FeaturesService(object):
     if default_col_spec is not None:
       delta['default_col_spec'] = default_col_spec
 
-    self.hotlist_tbl.Update(cnxn, delta, id=hotlist_id)
+    self.hotlist_tbl.Update(cnxn, delta, id=hotlist_id, commit=False)
+    if owner_id or add_editor_ids:
+      self._AddHotlistUsers(
+          cnxn, hotlist_id, owner_id=owner_id, add_editor_ids=add_editor_ids)
 
     self.hotlist_2lc.InvalidateKeys(cnxn, [hotlist_id])
     if not hotlist.owner_ids:  # Should never happen.
@@ -774,6 +778,8 @@ class FeaturesService(object):
       self.hotlist_id_2lc.InvalidateKeys(
           cnxn, [(hotlist.name.lower(), owner_id) for
                  owner_id in hotlist.owner_ids])
+
+    cnxn.Commit()
 
     # Update the hotlist PB in RAM
     if name is not None:
@@ -786,6 +792,28 @@ class FeaturesService(object):
       hotlist.is_private = is_private
     if default_col_spec is not None:
       hotlist.default_col_spec = default_col_spec
+
+  def _AddHotlistUsers(
+      self, cnxn, hotlist_id, owner_id=None, add_editor_ids=None):
+    """Add users to a Hotlist in the DB."""
+    hotlist = self.GetHotlist(cnxn, hotlist_id, use_cache=False)
+    if not hotlist:
+      raise NoSuchHotlistException()
+
+    insert_rows = []
+    if owner_id:
+      insert_rows.append((hotlist_id, owner_id, 'owner'))
+      self.hotlist2user_tbl.Delete(
+          cnxn, hotlist_id=hotlist_id, role='owner', commit=False)
+
+    if add_editor_ids:
+      insert_rows.extend(
+          [(hotlist_id, user_id, 'editor') for user_id in add_editor_ids])
+
+    if insert_rows:
+      self.hotlist2user_tbl.InsertRows(
+          cnxn, HOTLIST2USER_COLS, insert_rows, commit=False)
+
 
   def AddIssueToHotlists(self, cnxn, hotlist_ids, issue_tuple, issue_svc,
                          chart_svc, commit=True):
