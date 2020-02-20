@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c11d5abe_1d03ef34",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "why is this needed? this will be overridden by ParseFromString",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d95184_a4ecf928",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "this request is not idempotent because it is missing request_id. let\u0027s use \n\n  \u0027\u003cbuildbucket-hostname\u003e/\u003cbuild-id\u003e\u0027\n\nas request id, or just \u0027build:\u003cid\u003e\u0027",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52601f61_25622847",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "this is empty for prod buildbucket. please don\u0027t call create_invocation for builds that don\u0027t have resultdb hostname",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b8409d_0fd13f1b",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "let\u0027s inline until you plan to use it in multiple places, in which case this should be public?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b066e3c1_49202f2b",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5032aa42_6af07765",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "scopes\u003dnet.EMAIL_SCOPE,",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "843bd05b_eeee07d1",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "either also specify Accept header, or omit headers because this is the default",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "639f2046_d499a59f",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "this will cause an assertion error in swarming.py",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34cb7ebb_12c56e01",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "this name is no longer accurate, since it is not only swarming",
+      "range": {
+        "startLine": 474,
+        "startChar": 16,
+        "endLine": 474,
+        "endChar": 28
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c6dc7e_ee0d938f",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-20T19:30:28Z",
+      "side": 1,
+      "message": "invocation creation must not be in _create_swarming_task() because it is not a swarming task. i think we are mixing concerns here: swarming task and resultdb invocation. i think this CL should not touch this func.\n\nbesides, we must create an invocation before creating a task, otherwise the task might start reporting results to an unexistent invocation and fail.",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 10
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
