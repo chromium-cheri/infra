@@ -162,6 +162,121 @@
       "revId": "636ac46675288613db037c402f8bb9c5f443f360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da035955_8071a02c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T19:07:34Z",
+      "side": 1,
+      "message": "Very unclear from the name what this stores.\n\nAlso, I think a \"fake\" object should be a legitimate implementation of the API.\n\nSo, create should generate a new ID and store a map from ID -\u003e createCalls.\nGetRestuls should actually walk the known create calls and return results that are somewhat consistent (right name etc).\n\nTest targetted methods to add results etc should add results for specified IDs. Not doing it this way often leads to very carefully crafted tests that miss out on bugs because the preconditions are setup \"just right\" for the test to pass.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d9b2a64_a248ed55",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T19:07:34Z",
+      "side": 1,
+      "message": "See my comment above about setting task state for an already created task only.",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5532931_d19a63a6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T19:07:34Z",
+      "side": 1,
+      "message": "Once again, I think it\u0027s better to implement fakes as actual lightweight implementation of the API you want, rather than as poor man\u0027s mocks.\n\ni.e, instead of saving getCalls and then verifying, setup the fake so that GetFile(.. \"specific-hex\", \"specific-file\") returns the desired result, and errors out on all other calls.\n\nThen, simply run your test and validate the end result (no need to validat the GetFile() calls)\n\nhttps://blog.pragmatists.com/test-doubles-fakes-mocks-and-stubs-1a7491dfa3da\n\nWhat you\u0027ve implemented is a cross of mock and stub (some simple canned responses ignoring arguments to API calls + some call validation after the fact). Fakes are far sturdier than either stubs of mocks, with the limitation that it\u0027s harder to inject error conditions (I find it easiest to use stubs for error injection)",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 20
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ccddef7_f72ea5da",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T19:07:34Z",
+      "side": 1,
+      "message": "If you change the getter to an actual fake, this becomes\n  \n  i :\u003d fakeResultStore{}\n  i.AddResult(\"foo-isolated\", \"results.json\", \u0026skylab_test_runner.Result{})\n  skylab :\u003d \u0026Client {\n    Swarming: swarming,\n    IsolateGetter: fakeGetterFactory(i),\n  }\n\n... and no call validation later.\n\nThis is strictly better than your current setup -- I need to go look at line 106 to understand why the getter returns the result it does. This violates DAMP: go/tott/598",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 27
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12483d8c_8dbe16e8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T19:07:34Z",
+      "side": 1,
+      "message": "If you convert to a fake, this will not be necessary because fakeResultStore should panic / return error when called with an unknown isolated hash and file path.\n\nThe choice between panic vs error is unclear: If you return an error, the unittest is likely to fail in a more meaningful way, but a bug in the implementation may drop the error on the floor and the test may pass.\nIf you panic, the test is guaranteed to fail, but may leave a confusing stack trace.\n\nI\u0027d side with panic() here.",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 43
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
