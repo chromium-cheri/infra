@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e8c1cb2_feed9b65",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/snapshotitem.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-20T07:44:17Z",
+      "side": 1,
+      "message": "\u003e \"corresonds\" is a possible misspelling of \"corresponds\".\n\nPlease fix.",
+      "parentUuid": "888a705c_ee28dae6",
+      "range": {
+        "startLine": 14,
+        "startChar": 33,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "7614b679788eacfec6cbf70cd5462d6a8e8af48c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
