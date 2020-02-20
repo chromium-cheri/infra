@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "106116da_4ecdbd69",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T01:54:19Z",
+      "side": 1,
+      "message": "This test will pass if ValidateArgs() is implemented as \"return false, nil\".\nPlease add a success case.",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "485c3eeb493c3aee6a73878d5f386bc0e1eeb4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
