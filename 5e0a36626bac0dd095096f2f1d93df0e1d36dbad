@@ -82,6 +82,29 @@
     },
     {
       "key": {
+        "uuid": "12205f9a_972d5707",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-02-20T20:47:50Z",
+      "side": 1,
+      "message": "Task invocations are using \"task:\u003cswarming-hostname\u003e:\u003ctask-id\u003e\" as invocation id, should we use a similar format for build invocations?\n\nThough invocationIDPattern \u003d `[a-z][a-z0-9_\\-:]{0,63}` so \"build:\u003cbuild-id\u003e\" will definitely work.",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b066e3c1_49202f2b",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 1
