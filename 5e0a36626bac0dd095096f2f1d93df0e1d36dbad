@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d915137a_289743c0",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c11d5abe_1d03ef34",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5d95184_a4ecf928",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9479d04_fb71b3ff",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d95184_a4ecf928",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "74292340_1f36ec82",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52601f61_25622847",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03b8409d_0fd13f1b",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 1
@@ -79,6 +139,30 @@
       "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916afd97_862c9a28",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b8409d_0fd13f1b",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -129,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3a0d527d_6a14b136",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6bf2a532_ce5026ed",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b066e3c1_49202f2b",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 1
@@ -149,6 +257,30 @@
       "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10629c75_1adf1f4c",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b066e3c1_49202f2b",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -175,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "704a0909_49917799",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5032aa42_6af07765",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "843bd05b_eeee07d1",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 1
@@ -192,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "e8a802b4_c5d0e8d2",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843bd05b_eeee07d1",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639f2046_d499a59f",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 1
@@ -206,6 +380,24 @@
       "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39757980_315386eb",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639f2046_d499a59f",
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "b50817e3_9e156998",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34cb7ebb_12c56e01",
+      "range": {
+        "startLine": 474,
+        "startChar": 16,
+        "endLine": 474,
+        "endChar": 28
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51c6dc7e_ee0d938f",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 1
@@ -243,6 +459,30 @@
       "writtenOn": "2020-02-20T19:30:28Z",
       "side": 1,
       "message": "invocation creation must not be in _create_swarming_task() because it is not a swarming task. i think we are mixing concerns here: swarming task and resultdb invocation. i think this CL should not touch this func.\n\nbesides, we must create an invocation before creating a task, otherwise the task might start reporting results to an unexistent invocation and fail.",
+      "range": {
+        "startLine": 585,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 10
+      },
+      "revId": "5e0a36626bac0dd095096f2f1d93df0e1d36dbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a819d90_248d85de",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-20T21:23:42Z",
+      "side": 1,
+      "message": "PTAL. I have reduced the change to this file.",
+      "parentUuid": "51c6dc7e_ee0d938f",
       "range": {
         "startLine": 585,
         "startChar": 2,
