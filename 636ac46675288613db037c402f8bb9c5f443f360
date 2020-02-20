@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0680e997_2a9657ac",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:18:15Z",
+      "side": 1,
+      "message": "This smells wrong to me. The client already stores IsolateGetter and Swarming interfaces. The TaskReference shouldn\u0027t duplicate these references.\n\nIf you need these interfaces to FetchResults, then the method should be on the client.\n\n  func (c *Client) FetchResult(ctx context.Context, t *TaskReference) (*FetchResultsResponse, error) {\n    ...\n  }",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352b08c3_8b954434",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:18:15Z",
+      "side": 1,
+      "message": "nit: return URL instead?\n\nAlso applies to other annotations below.",
+      "range": {
+        "startLine": 90,
+        "startChar": 66,
+        "endLine": 90,
+        "endChar": 80
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f6690a4_52d0aa21",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:18:15Z",
+      "side": 1,
+      "message": "What\u0027s the reason for treating this error differently from others above? \nPlease document.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 15
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661fe7ac_05cc63e3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:18:15Z",
+      "side": 1,
+      "message": "nit: I think this reads better at callsite:\n\n   r :\u003d extractSingleResultWithID(results, id)",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9d4d98f_28a79020",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:18:15Z",
+      "side": 1,
+      "message": "nit: name isn\u0027t indicative of what this does.\n\nIt should be named downloadAndParseTestRunnerResult() which indicates you should split into two functions:\n\n downloadTestRunnerResult()\n and optionally parseTestRunnerResult() [considering simply inlining the unmarshal code at callsite)",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 18
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
