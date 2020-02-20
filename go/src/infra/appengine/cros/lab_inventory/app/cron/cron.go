@@ -6,11 +6,14 @@
 package cron
 
 import (
+	"fmt"
 	"net/http"
+	"time"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
+	"github.com/google/uuid"
 	"go.chromium.org/gae/service/info"
 	"go.chromium.org/luci/appengine/gaemiddleware"
 	"go.chromium.org/luci/common/bq"
@@ -32,6 +35,8 @@ import (
 	"infra/libs/cros/lab_inventory/manufacturingconfig"
 )
 
+var losAngelesTZ = getLosAngelesTZ()
+
 // InstallHandlers installs handlers for cron jobs that are part of this app.
 //
 // All handlers serve paths under /internal/cron/*
@@ -39,6 +44,8 @@ import (
 func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	mwCron := mwBase.Extend(gaemiddleware.RequireCron)
 	r.GET("/internal/cron/dump-to-bq", mwCron, logAndSetHTTPErr(dumpToBQCronHandler))
+
+	r.GET("/internal/cron/dump-inventory-snapshot", mwCron, logAndSetHTTPErr(dumpToBQCronHandler))
 
 	r.GET("/internal/cron/sync-dev-config", mwCron, logAndSetHTTPErr(syncDevConfigHandler))
 
@@ -129,6 +136,61 @@ func dumpChangeHistoryToBQCronHandler(c *router.Context) error {
 	return changehistory.FlushDatastore(ctx, changes)
 }
 
+// dumpInventorySnapshot takes a snapshot of the inventory at the current time and
+// uploads it to bigquery.
+func dumpInventorySnapshot(c *router.Context) error {
+	ctx := c.Context
+	logging.Infof(c.Context, "Start dumping inventory snapshot")
+	project := info.AppID(ctx)
+	dataset := "inventory"
+	table := "snapshots"
+	client, err := bigquery.NewClient(ctx, project)
+	if err != nil {
+		return fmt.Errorf("bq client: %s", err)
+	}
+
+	allDevices, err := datastore.GetAllDevices(ctx)
+	logging.Debugf(ctx, "geting all devices (%d)", len(allDevices))
+	if err != nil {
+		return fmt.Errorf("gathering devices: %s", ctx)
+	}
+	logging.Debugf(ctx, "successfully got (%d) devices", len(allDevices))
+
+	now := time.Now()
+	attemptID := uuid.New().String()
+
+	msgs := convertAllDevicesToSnapshotItems(attemptID, now, allDevices)
+
+	logging.Debugf(ctx, "uploading to bigquery dataset (%s) table (%s)", dataset, table)
+	up := bq.NewUploader(ctx, client, dataset, table)
+	if err := up.Put(ctx, msgs...); err != nil {
+		return fmt.Errorf("snapshot put: %s", err)
+	}
+	logging.Debugf(ctx, "successfully uploaded to bigquery")
+	return nil
+}
+
+// convertAllDevicesToSnapshotItems takes a list of devices taken from the inventory
+// and converts it into a format that can be uploaded to bigquery.
+func convertAllDevicesToSnapshotItems(attemptID string, currentTime time.Time, allDevices datastore.DeviceOpResults) []proto.Message {
+	collectionTime, _ := ptypes.TimestampProto(currentTime)
+	today, _ := ptypes.TimestampProto(truncateTimeToGSTDay(currentTime))
+
+	msgs := make([]proto.Message, len(allDevices))
+
+	for i, d := range allDevices {
+		msgs[i] = &apibq.SnapshotItem{
+			SnapshotAttempt: attemptID,
+			Date:            collectionTime,
+			Collected:       today,
+			BotId:           d.Entity.Hostname,
+			DutId:           string(d.Entity.ID),
+		}
+	}
+
+	return msgs
+}
+
 func pushToDroneQueenCronHandler(c *router.Context) error {
 	ctx := c.Context
 	logging.Infof(c.Context, "Start to push inventory to drone queen")
@@ -185,4 +247,25 @@ func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
 			http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
 		}
 	}
+}
+
+// getLosAngelesTZ gets the Google Standard Time time zone.
+// Day boundaries for the purposes of reporting and analysis are
+// determined using this time zone.
+func getLosAngelesTZ() *time.Location {
+	tz, err := time.LoadLocation("America/Los_Angeles")
+	if err != nil {
+		panic("Los Angeles time zone does not exist.")
+	}
+	return tz
+}
+
+// truncateTimeToGSTDay rounds a given timestamp to a timestamp that is a day in
+// GST (America/Los_Angeles)
+func truncateTimeToGSTDay(t time.Time) time.Time {
+	timestamp := t.In(losAngelesTZ)
+	year := timestamp.Year()
+	month := timestamp.Month()
+	day := timestamp.Day()
+	return time.Date(year, month, day, 0, 0, 0, 0, losAngelesTZ)
 }
