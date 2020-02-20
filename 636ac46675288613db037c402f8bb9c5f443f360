@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "242906c5_b5354005",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T18:47:02Z",
+      "side": 1,
+      "message": "Summarizing from discussion IRL:\n\nCurrent scheme splits the behaviour across Client and TaskReference. An alternative is\n\n  type TaskReference string\n\nAnd then all methods move to Client\n  func (c *Client) FetchResults(t TaskReference) ...\n  func (c *Client) URL(t TaskReference) ...\n  func (c *Client) SwarmingTaskID(T TaskReference) ... \n\nwhere the TaskReference is likely implemented as some form of UID mapping into the actual swarming/buildbucket task ID as necessary.\n\n---\n\nLet\u0027s go ahead with the current refactoring stack and reconsider this tweak at the top.",
+      "parentUuid": "aeec7c81_ca5ba02a",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "352b08c3_8b954434",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
         "patchSetId": 4
