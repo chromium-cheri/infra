@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d507caa_fb902c28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-20T20:45:10Z",
+      "side": 1,
+      "message": "The format should be\n\"Bug: monorail:4993\"\nlike your previous changelist here: https://chromium-review.googlesource.com/c/infra/infra/+/2040177\n\nwhen you merge yoru CL,\nthis bug line is parsed and allows for \"bugdroid\" to know which issue to post a comment to, like so:  https://bugs.chromium.org/p/monorail/issues/detail?id\u003d7124#c3\n\nI\u0027m not sure a full bug link will be parse-able.",
+      "revId": "7b74694cacca9700eddfb93f3cd55c3e47cd31e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
