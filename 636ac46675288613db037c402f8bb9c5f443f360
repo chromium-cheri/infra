@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aeec7c81_ca5ba02a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-20T04:23:29Z",
+      "side": 1,
+      "message": "Here\u0027s my thinking.\n\nFetchResults really needs both the clients and some reference to the task. I want to keep the reference to the task opaque, i.e. an interface (it\u0027s not yet in this CL but it will be in the final one). The only way to do that is for FetchResults to be a method of the TaskReference interface, since if FetchResults is a method of the client then it would have to take TaskReference as an input which doesn\u0027t make sense.\n\nWDYT?",
+      "parentUuid": "0680e997_2a9657ac",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "636ac46675288613db037c402f8bb9c5f443f360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "352b08c3_8b954434",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
         "patchSetId": 4
