@@ -164,6 +164,6 @@ func progress(c context.Context, runID int64) (tricium.State, []*tricium.Functio
 		return requestRes.State, res, errors.Annotate(err, "failed to get AnalyzeRequest").
 			Tag(grpcutil.InternalTag).Err()
 	}
-	progressRequestCount.Add(c, 1, request.Project, strconv.FormatInt(runID, 10))
+	progressRequestCount.Add(c, 1, request.Project)
 	return requestRes.State, res, nil
 }
