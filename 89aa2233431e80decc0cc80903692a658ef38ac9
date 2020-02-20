@@ -52,6 +52,24 @@
       "revId": "89aa2233431e80decc0cc80903692a658ef38ac9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53422c47_7caae474",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-20T05:01:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "45685cd2_48714e27",
+      "revId": "89aa2233431e80decc0cc80903692a658ef38ac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
