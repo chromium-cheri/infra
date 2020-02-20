@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31dbf908_e491fef5",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-header/mr-hotlist-header.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-02-20T18:19:15Z",
+      "side": 1,
+      "message": "Constant casing should only apply to truly immutable variables. Arrays are not immutable.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "55c9089e18b8523b35142ab39138b3a46016f9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7130109_f46706de",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-02-20T18:19:15Z",
+      "side": 1,
+      "message": "Do you mind explaining why you need to filter here?",
+      "revId": "55c9089e18b8523b35142ab39138b3a46016f9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
