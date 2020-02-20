@@ -1,0 +1,26 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package apibq;
+
+import "google/protobuf/timestamp.proto";
+
+message SnapshotItem {
+  string snapshot_attempt = 1;
+
+  // The date that the timestamp corresonds to.
+  // The date is relative to the timezone 'America/Los_Angeles'
+  google.protobuf.Timestamp date = 2;
+
+  // The time that the actual snapshot was collected.
+  google.protobuf.Timestamp collected = 3;
+
+  // The bot id is the hostname of the dut, which is used to label the bot.
+  string bot_id = 5;
+
+  // The DUT id is an arbitrary UUID used to label a DUT.
+  string dut_id = 6;
+}
