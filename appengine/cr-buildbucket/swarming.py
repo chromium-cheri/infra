@@ -52,6 +52,7 @@ import config
 import errors
 import events
 import model
+import resultdb
 import tokens
 import tq
 import user
@@ -581,6 +582,10 @@ def _create_swarming_task(build):
     new_task_id = res['task_id']
     assert new_task_id
     logging.info('Created a swarming task %r', new_task_id)
+    # Create a resultdb invocation
+    new_invocation = resultdb.create_invocation(build)
+    assert new_invocation
+    logging.info('Created a resultdb invocation %r', new_invocation.name)
   except net.Error as err:
     if err.status_code >= 500 or err.status_code is None:
       raise
@@ -627,6 +632,7 @@ def _create_swarming_task(build):
         return False
 
       sw.task_id = new_task_id
+      infra.resultdb.invocation = new_invocation.name
 
     assert not build.swarming_task_key
     build.swarming_task_key = task_key
@@ -644,6 +650,7 @@ def _create_swarming_task(build):
           new_task_id,
       )
       cancel_task(sw.hostname, new_task_id)
+      # CreateInvocation is idempotent so there's no need to undo it.
 
 
 class TaskSyncBuild(webapp2.RequestHandler):  # pragma: no cover

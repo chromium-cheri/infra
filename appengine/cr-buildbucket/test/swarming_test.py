@@ -32,11 +32,13 @@ from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import launcher_pb2
 from go.chromium.org.luci.buildbucket.proto import project_config_pb2
 from go.chromium.org.luci.buildbucket.proto import service_config_pb2
+from go.chromium.org.luci.resultdb.proto.rpc.v1 import invocation_pb2
 from test import test_util
 from test.test_util import future, future_exception
 import bbutil
 import errors
 import model
+import resultdb
 import swarming
 import tq
 import user
@@ -64,6 +66,12 @@ class BaseTest(testing.AppengineTestCase):
     self.now = NOW
     self.patch(
         'components.utils.utcnow', autospec=True, side_effect=lambda: self.now
+    )
+    self.patch(
+        'resultdb.create_invocation',
+        return_value=invocation_pb2.Invocation(
+            name='invocations/build:81234567890'
+        ),
     )
 
     self.settings = service_config_pb2.SettingsCfg(
@@ -725,6 +733,7 @@ class SyncBuildTest(BaseTest):
     self.assertIsNotNone(bundle)
     self.assertTrue(bundle.build.swarming_task_key)
     self.assertTrue(bundle.infra.parse().swarming.task_id)
+    self.assertTrue(bundle.infra.parse().resultdb.invocation)
 
     expected_continuation_payload = {
         'id': 1,
