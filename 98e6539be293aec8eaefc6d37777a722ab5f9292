@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2acfaa6_5adaa0df",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-20T21:51:51Z",
+      "side": 1,
+      "message": "don\u0027t reuse other cron handler.",
+      "range": {
+        "startLine": 48,
+        "startChar": 74,
+        "endLine": 48,
+        "endChar": 93
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8801ad_bd32ba6a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-20T21:51:51Z",
+      "side": 1,
+      "message": "move everything to a separate bq file, too much unrelated thing in this cron.go.",
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0d964d5_aeede3e0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-20T21:51:51Z",
+      "side": 1,
+      "message": "what\u0027s the attemptID for?",
+      "range": {
+        "startLine": 175,
+        "startChar": 38,
+        "endLine": 175,
+        "endChar": 54
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c982fba_f3e1172e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-20T21:51:51Z",
+      "side": 1,
+      "message": "collectionTime is not converted, but today is converted? They\u0027re not consistent",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7337905_9b081560",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-20T21:51:51Z",
+      "side": 1,
+      "message": "what\u0027s SnapshotItem? how does it pass unittest?\n\nPlease dump all inventory data with pre-defined proto:\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/cros/lab_inventory/api/bigquery/lab.proto;l\u003d12;cl\u003dmaster\n\nAny further pipelines can get a list of hostnames based on it.",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 31
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e677d741_044f1b8d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-20T21:51:51Z",
+      "side": 1,
+      "message": "move time-related operations to cros/lib/...",
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e39c64b_9261c348",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-20T21:51:51Z",
+      "side": 1,
+      "message": "Move test to the \u003cyour_bq_lib\u003e_test.go or \u003cyour_time_lib\u003e_test. It\u0027s not testing the cron job, but testing all helper functions.",
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
