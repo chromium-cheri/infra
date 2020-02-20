@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "940bfaee_a3b24c96",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-header/mr-hotlist-header.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-02-20T23:40:21Z",
+      "side": 1,
+      "message": "Done. Made it immutable.\n\nUnfortunately, Closure type syntax doesn\u0027t support readonly Arrays, so I\u0027ve changed to a different syntax.",
+      "parentUuid": "31dbf908_e491fef5",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "55c9089e18b8523b35142ab39138b3a46016f9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7130109_f46706de",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "55c9089e18b8523b35142ab39138b3a46016f9ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d625de_8eddcfa5",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-02-20T23:40:21Z",
+      "side": 1,
+      "message": "Done. Added a comment. Technically it\u0027s because \u003cmr-issue-list\u003e assumes certain fields are included in the Issue data. So this prevents it from throwing a temporary error in the time period while the Issue data is being fetched.",
+      "parentUuid": "d7130109_f46706de",
+      "revId": "55c9089e18b8523b35142ab39138b3a46016f9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
