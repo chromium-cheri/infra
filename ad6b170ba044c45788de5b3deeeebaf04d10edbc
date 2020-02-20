@@ -22,6 +22,30 @@
       "revId": "ad6b170ba044c45788de5b3deeeebaf04d10edbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bba8955_93b94a4b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-20T01:52:29Z",
+      "side": 1,
+      "message": "This is taken care of in the launch-specific refactoring.",
+      "parentUuid": "14008b90_b1d3ac73",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "ad6b170ba044c45788de5b3deeeebaf04d10edbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
