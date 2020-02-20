@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0467e326_a6102652",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-20T04:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc24fb05_8e46c2aa",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c171ed10_b88ff083",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f6f1ce_224af774",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-20T04:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c171ed10_b88ff083",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9b33539b_57dada1f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-20T04:13:51Z",
+      "side": 1,
+      "message": "This is exactly where this fake implementation is going to end up at the end of this refactoring together with these tests (namely, the swarming package).",
+      "parentUuid": "007180d5_cd328a27",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37fa78ee_201d4f29",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d61ff46_8c863f88",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-20T04:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37fa78ee_201d4f29",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
