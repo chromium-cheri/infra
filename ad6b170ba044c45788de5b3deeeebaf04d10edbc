@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14008b90_b1d3ac73",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T01:50:17Z",
+      "side": 1,
+      "message": "s/clients/c/g ?\n\n(feel free to do on top of stack to avoid rebase hell)",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "ad6b170ba044c45788de5b3deeeebaf04d10edbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
