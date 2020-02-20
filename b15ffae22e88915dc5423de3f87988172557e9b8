@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc24fb05_8e46c2aa",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:02:46Z",
+      "side": 1,
+      "message": "s/oblique/opaque/ ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c171ed10_b88ff083",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:02:46Z",
+      "side": 1,
+      "message": "nit: Document that this does not wait for the tasK to start.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007180d5_cd328a27",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:02:46Z",
+      "side": 1,
+      "message": "I have learnt the hard way that fake implementations of interfaces should live where the interface is defined.\n\nCurrently, if somebody else starts using the swarming interface, then expands it, suddenly they need to go update fake implementations in unrelated places for the code to compile.\n\ne.g. I\u0027ve committed this sin for the gerrit REST API client.",
+      "range": {
+        "startLine": 30,
+        "startChar": 9,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37fa78ee_201d4f29",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-20T02:02:46Z",
+      "side": 1,
+      "message": "ctx is used in exactly one place, inline context.Background()",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "b15ffae22e88915dc5423de3f87988172557e9b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
