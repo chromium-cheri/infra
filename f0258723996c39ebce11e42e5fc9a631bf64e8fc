@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c0e30a6f_fddabdd8",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-20T02:28:12Z",
+      "side": 1,
+      "message": "Just in case, maybe a TODO here?",
+      "parentUuid": "c9506793_21e8d04a",
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1335ea5b_8d4c1810",
         "filename": "appengine/monorail/framework/paginate.py",
         "patchSetId": 7
@@ -269,6 +287,30 @@
       "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4427c9e5_ed9dc961",
+        "filename": "appengine/monorail/framework/paginate.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-20T02:28:12Z",
+      "side": 1,
+      "message": "Thank you Jessan for surfacing this and Joanna for the additional context.\n\ntl;dr, my interpretation of the linked doc (and the more specific protobuf oriented https://g3doc.corp.google.com/company/teams/ise/docs-for-ise/crypto-faq.md?cl\u003dhead#how-to-signverify-a-protocol-buffer) is that we are following both the spirit and letter of the guideline.\n\nI agree with Joanna\u0027s assessment that the only content we are checking for authenticity (maybe more accurately accuracy/similarity?) is the ListRequestContents message. I see no need to verify the signature of the `start` field.\n\nIIUC, the risk we\u0027re trying to prevent here is a munging of the to-be-authenticated, serialized proto exploiting a vulnerability in the proto (de)serialization code that causes the signature to match when it otherwise shouldn\u0027t. The risk is this could result in a deserialized value that doesn\u0027t map to the original message, but we treat it as though it did.\n\nHere\u0027s a concrete example:\n\n```\ndef sign(wire_proto):\n  serialized_proto \u003d serialize(wire_proto)\n  return hmac(serialized_proto)\n\ndef verify(serialized_proto, hmac_proto):\n  deserialized_proto \u003d deserialize(serialized_proto)\n  return hmac_proto \u003d\u003d hmac(deserialized_proto)\n````\n\nIFF the serialize() method does something naive like null terminated key/value pairs and doesn\u0027t do any validation of input data, you might end up with something like:\n\n```\nverify(\"\"\"{\u0027a\u0027:\u00271\u0027, \u0027b\u0027:\u00273\u0027}\"\"\", sign(\"\"\"{\u0027a\u0027:\u00271\\0b\\03\u0027, \u0027b\u0027:\u00272\u0027}\"\"\")) \u003d\u003d True\n```\n\nThis would be especially problematic if the deserialize() method did something clever like stripping nulls inside of quotes. Especially if the business logic didn\u0027t do other checking of the input data (eg. enforcing access controls at the wrong point).\n\nI really appreciate the lengths ya\u0027ll have gone to to reduce the risk of accidental data leaking if a user were to share their otherwise encrypted-in-transit Monorail RPC traffic. I think we\u0027re going above and beyond the call of duty here!",
+      "parentUuid": "fcc5a6db_10f4c203",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 39
+      },
+      "revId": "f0258723996c39ebce11e42e5fc9a631bf64e8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
