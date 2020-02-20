@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c19e1ae_b30f674d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-20T21:33:56Z",
+      "side": 1,
+      "message": "nit: You can also parallel the subtests.  You have to add\n\n tt :\u003d tt\n\nto bind the var to per-loop scope vs entire for loop scope",
+      "revId": "9e63f2e8484816d0f7c76278831193250d721b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c88b21_58e0b3f4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-20T21:33:56Z",
+      "side": 1,
+      "message": "Suggest adding \n\n if host !\u003d args[0] {\n   printToStderr(\"args[0] seems wrong, using host instead\")\n }\n\nThat clues the user into what kind of rewrite we\u0027re doing for them.  User doesn\u0027t have to care, but the feature becomes less magic, e.g. if the user copied a different representation of a hostname expecting it to also be handled, but they don\u0027t see the rewrite message that they usually see with crossk-",
+      "revId": "9e63f2e8484816d0f7c76278831193250d721b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
