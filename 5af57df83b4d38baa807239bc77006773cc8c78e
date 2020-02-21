@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f2497cd_6a6a4480",
+        "filename": "crdx/packages/prpc-client/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T17:32:00Z",
+      "side": 1,
+      "message": "doesn\u0027t this mean that different developers and CI may get different versions on their machines and have inconsistent results? we generally keep lock files in source code: https://source.chromium.org/search?q\u003df:%5C.lock$\u0026ss\u003dchromium",
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4bac25_e7d3ff37",
+        "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T17:32:00Z",
+      "side": 1,
+      "message": "please mark them readonly\n\nmaybe accessToken is being set to refresh it, but that wouldn\u0027t be entirely correct: ideally it is refreshed upon receiving 401, in which case accessToken should be a function that returns an actual access token. Then its ok to have it readonly",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da872bbf_5672cae2",
+        "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T17:32:00Z",
+      "side": 1,
+      "message": "you can simply add \"public\" in constructor: https://www.typescriptlang.org/play/?ssl\u003d10\u0026ssc\u003d1\u0026pln\u003d11\u0026pc\u003d1#code/KYDwDg9gTgLgBAYwDYEMDOa4HEpgQUSimjlBmADsATTQ4qOAbwCg44wBXAIyQEsE4UYCioQKSAJ6IIVYADkUAW2AAuOGhhReFAOYBuZqzgB6AFSmjcU3AACCMRqgcEMaJes2wKKEumymFByKXMBQAL5wOgBKAAoAwn7AAHTutl4+inCyaAhaYDC8YkyO2joRofRwyhgoOsnuxkb2FI7OrlAAFJw8-ILCouJS9rJqgcGhADTs3HwCQiJiklnAOXkFYmolugCUTJbqHGChHdsGbGy8AGZwHcPAcAC8T3CBSEi7LOfnMAAWxADuL2AgLo0A6ACJFLwMKU+gBHDi8IRUODeHRBSgwNR3cGnfZhQxfX7QpJ3R6JM7fH4ku4KZTk3AIOIyYAAFQgzNkdOAtxZeKJ1LQSWyuV4+UKFHJIrWEspBKMdXg1TQtR5H32QhgHCgkoABnc1AASRjEoV3CIdY2m0ks7lhXYio0mwXClai8ViMK6uXMMJAA\n\nalso please mark all these fields readonly\n\nsame with ProtocolError",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 29
+      },
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20427655_ab7c9f27",
+        "filename": "crdx/packages/prpc-client/tsconfig.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T17:32:00Z",
+      "side": 1,
+      "message": "we are going to have tsconfig.json in each package? why not share it at crdx level.",
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
