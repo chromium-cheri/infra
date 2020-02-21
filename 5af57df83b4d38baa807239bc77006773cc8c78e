@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2aa4d8f_51fd7eab",
+        "filename": "crdx/packages/prpc-client/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-21T18:01:51Z",
+      "side": 1,
+      "message": "Committing package-lock.json so that users can get the same versions of dependencies is generally recommended.",
+      "parentUuid": "8f2497cd_6a6a4480",
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f4bac25_e7d3ff37",
         "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
         "patchSetId": 3
