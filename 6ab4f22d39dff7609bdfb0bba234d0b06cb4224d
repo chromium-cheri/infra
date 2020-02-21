@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "cee56478_355d1621",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:41:15Z",
+      "side": 1,
+      "message": "Maybe code_coverage_summaries to clarify that this is for summaries only? It\u0027s pretty clear for directories and components, but later, if we plan to add files, it might become confusing otherwise.",
+      "range": {
+        "startLine": 666,
+        "startChar": 41,
+        "endLine": 666,
+        "endChar": 54
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "932a9334_805a1557",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -133,6 +156,29 @@
         "startChar": 41,
         "endLine": 667,
         "endChar": 65
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f65d951c_51d3696e",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:41:15Z",
+      "side": 1,
+      "message": "it seems that the implementation has nothing to do with code coverage, does it make sense to have a more generic name?",
+      "range": {
+        "startLine": 505,
+        "startChar": 10,
+        "endLine": 505,
+        "endChar": 22
       },
       "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
