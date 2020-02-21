@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9a2152b_107c55ea",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T00:39:11Z",
+      "side": 1,
+      "message": "nit: i see little value in this. the invocation name is obvious from the push task URL because the latter contains the build id. if this does not succeed, there should be a stack trace, so we\u0027d know\n\nstepping back, its not ok to proceed without an invocation. so this if statement and conditional logic L47 shouldn\u0027t exist",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "ab1bf9c17c818c98311dafe06038eb235243d7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c56569_994d40bf",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T00:39:11Z",
+      "side": 1,
+      "message": "unlike swarming.py, we don\u0027t need a whole bundle, since we modify only infra. Please get/put only model.BuildInfra",
+      "revId": "ab1bf9c17c818c98311dafe06038eb235243d7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2060ad6f_287d468c",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T00:39:11Z",
+      "side": 1,
+      "message": "please add a TODO to also create an invocation \"build:\u003cproject\u003e/\u003cbucket\u003e/\u003cbuilder\u003e/\u003cnumber\u003e\" if number is available. This inv would include the \"build:\u003cid\u003e\" inv.",
+      "revId": "ab1bf9c17c818c98311dafe06038eb235243d7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfea34a3_6b5faea2",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T00:39:11Z",
+      "side": 1,
+      "message": "nit: \"Makes\", otherwise it is \"Call a remote procedure call\"",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "ab1bf9c17c818c98311dafe06038eb235243d7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7645e1c3_b287c46d",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T00:39:11Z",
+      "side": 1,
+      "message": "it is still not OK to swallow errors though. why do we need this try..except?",
+      "revId": "ab1bf9c17c818c98311dafe06038eb235243d7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
