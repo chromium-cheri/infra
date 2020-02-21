@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64f10bcd_5b51c4e5",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T19:26:00Z",
+      "side": 1,
+      "message": "create invocation also returns an update token, as \"update-token\" metadata. we will need it to finalize invocation and to pass to recipes. please retrieve it from the response and save in the datastore.\n\nperhaps the best place to save it is Build, so looks like we need to restore the code that used BuildBundle",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "fbde71ec28f35ac7f3dba6cc5a113c3756854e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a16dcc3_9d3a00e9",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T19:26:00Z",
+      "side": 1,
+      "message": "build.key",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 4
+      },
+      "revId": "fbde71ec28f35ac7f3dba6cc5a113c3756854e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c9d303_bc4bca6a",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T19:26:00Z",
+      "side": 1,
+      "message": "inline?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "fbde71ec28f35ac7f3dba6cc5a113c3756854e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70a4069b_5cb77de4",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T19:26:00Z",
+      "side": 1,
+      "message": "inline?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "fbde71ec28f35ac7f3dba6cc5a113c3756854e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3915307d_2ab05991",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T19:26:00Z",
+      "side": 1,
+      "message": "why not https://source.chromium.org/chromium/infra/infra/+/master:luci/appengine/components/components/prpc/client.py;l\u003d193",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "fbde71ec28f35ac7f3dba6cc5a113c3756854e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ebbfbc_e68c48c0",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-21T19:26:00Z",
+      "side": 1,
+      "message": "not very consistent with the code above. this fits on one line, doesn\u0027t it?",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 5
+      },
+      "revId": "fbde71ec28f35ac7f3dba6cc5a113c3756854e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
