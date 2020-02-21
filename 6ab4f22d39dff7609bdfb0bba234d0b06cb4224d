@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f866270_93bc1055",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:37:36Z",
+      "side": 1,
+      "message": "Please document this method.",
+      "range": {
+        "startLine": 438,
+        "startChar": 4,
+        "endLine": 438,
+        "endChar": 22
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031a7bc6_8c36af4c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:37:36Z",
+      "side": 1,
+      "message": "This parameter name is confusing because the |data_type| is also used elsewhere in this context, and they referred to such as \u0027dirs\u0027, \u0027files\u0027 etc, whose semantic meaning is different from here.",
+      "range": {
+        "startLine": 438,
+        "startChar": 23,
+        "endLine": 438,
+        "endChar": 32
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99d26ab_2f7d22f1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:37:36Z",
+      "side": 1,
+      "message": "It seems that this parameters contains much more information than needed, maybe it would be better to be more specific about what\u0027s needed? Such as spliting this to two parameters: |path| and |summaries|.",
+      "range": {
+        "startLine": 439,
+        "startChar": 23,
+        "endLine": 439,
+        "endChar": 33
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "101ab7e3_02f5a6da",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:37:36Z",
+      "side": 1,
+      "message": "Based on the code below, there are two different tables for directories and components, so this field seems unnecessary.",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 36
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "733a948b_0311648e",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:37:36Z",
+      "side": 1,
+      "message": "How will this work with Java, I think Java uses a different set of metrics.",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 43
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "932a9334_805a1557",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-02-21T23:37:36Z",
+      "side": 1,
+      "message": "Based on the table names of other projects, it seems that the convention is to use all lower cases, and additionally, since the database name already contains code_coverage, it seems that the \u0027codecoverage\u0027 prefix can be dropped.",
+      "range": {
+        "startLine": 667,
+        "startChar": 41,
+        "endLine": 667,
+        "endChar": 65
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
