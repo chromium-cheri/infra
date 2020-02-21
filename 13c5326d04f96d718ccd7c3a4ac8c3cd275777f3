@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "de507d41_7525ce2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-21T18:54:59Z",
+      "side": 1,
+      "message": "Ideally, we shouldn\u0027t allow this. Can we block the auditing and ask user to login first? If users don\u0027t login, how can they write to gs bucket?",
+      "revId": "13c5326d04f96d718ccd7c3a4ac8c3cd275777f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "baecf5c7_62d2d01f",
         "filename": "go/src/infra/cmd/labtool/audit/scanner.go",
         "patchSetId": 2
