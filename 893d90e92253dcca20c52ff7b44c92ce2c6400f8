@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4844b6b_0e4f4b00",
+        "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-02-21T04:02:29Z",
+      "side": 1,
+      "message": "We can convert this to typescript enum as well. That will be a breaking change but AFAIK, no other code in the infra repo depends on it.",
+      "revId": "893d90e92253dcca20c52ff7b44c92ce2c6400f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
