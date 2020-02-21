@@ -500,3 +500,12 @@ def ReportEventsToBigquery(events_and_ids, project_id, dataset_id, table_id):
 
   return InsertRequest(_GetBigqueryClient(), project_id, dataset_id, table_id,
                        rows)
+
+
+def ReportCodeCoverageToBigquery(data, project_id, dataset_id, table_id):
+  rows = [{
+      'json': datum,
+  } for datum in data]
+
+  return InsertRequest(_GetBigqueryClient(), project_id, dataset_id, table_id,
+                       rows)

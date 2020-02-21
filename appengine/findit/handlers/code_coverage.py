@@ -42,6 +42,7 @@ from model.code_coverage import FileCoverageData
 from model.code_coverage import PresubmitCoverageData
 from model.code_coverage import SummaryCoverageData
 from services.code_coverage import code_coverage_util
+from services import bigquery_helper as bq
 from waterfall import waterfall_config
 
 # The regex to extract the build id from the url path.
@@ -434,6 +435,36 @@ def _GetFileContentFromGitiles(report, file_path,
   return repo.GetSource(relative_file_path, revision)
 
 
+def _CreateBigqueryRow(data_type, commit, commit_timestamp, builder,
+                       group_data):
+  row = {
+      'project': commit.project,
+      'builder': builder.builder,
+      'bucket': builder.bucket,
+      'host': commit.host,
+      'ref': commit.ref,
+      'commit': commit.id,
+      'commit_timestamp': commit_timestamp.strftime('%Y-%m-%d %H:%M:%S.%f%z'),
+      data_type: group_data['path'],
+  }
+
+  for metric in group_data['summaries']:
+    if metric['name'] == 'line':
+      row['line_covered'] = metric['covered']
+      row['line_total'] = metric['total']
+    elif metric['name'] == 'function':
+      row['function_covered'] = metric['covered']
+      row['function_total'] = metric['total']
+    elif metric['name'] == 'region':
+      row['region_covered'] = metric['covered']
+      row['region_total'] = metric['total']
+    elif metric['name'] == 'branch':
+      row['branch_covered'] = metric['covered']
+      row['branch_total'] = metric['total']
+
+  return row
+
+
 def _IsReportSuspicious(report):
   """Returns True if the newly generated report is suspicious to be incorrect.
 
@@ -541,6 +572,8 @@ class ProcessCodeCoverageData(BaseHandler):
         visible=False)
     report.put()
 
+    component_bq_rows = []
+    directory_bq_rows = []
     # Save the file-level, directory-level and line-level coverage data.
     for data_type in ('dirs', 'components', 'files', 'file_shards'):
       sub_data = data.get(data_type)
@@ -615,10 +648,27 @@ class ProcessCodeCoverageData(BaseHandler):
                 builder=builder.builder,
                 data=group_data)
 
+            bq_key = 'directory' if actual_data_type == 'dirs' else 'component'
+            bq_row = _CreateBigqueryRow(
+                bq_key, commit, change_log.committer.time, builder, group_data)
+            if actual_data_type == 'dirs':
+              directory_bq_rows.append(bq_row)
+            else:
+              component_bq_rows.append(bq_row)
+
           entities.append(coverage_data)
           entities, total = FlushEntries(entities, total, last=False)
         del dataset  # Explicitly release memory.
       FlushEntries(entities, total, last=True)
+
+      if directory_bq_rows:
+        bq.ReportCodeCoverageToBigquery(directory_bq_rows, 'findit-for-me',
+                                        'code_coverage',
+                                        'CodeCoverage_Directories')
+      if component_bq_rows:
+        bq.ReportCodeCoverageToBigquery(component_bq_rows, 'findit-for-me',
+                                        'code_coverage',
+                                        'CodeCoverage_Components')
 
       if component_summaries:
         component_summaries.sort(key=lambda x: x['path'])
