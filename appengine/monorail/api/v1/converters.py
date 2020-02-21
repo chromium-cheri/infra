@@ -14,6 +14,8 @@ from api import resource_name_converters as rnc
 from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import issue_objects_pb2
 
+# Hotlists
+
 
 def ConvertHotlist(hotlist):
   # proto.features_pb2.Hotlist -> api_proto.feature_objects_pb2.Hotlist
@@ -104,3 +106,12 @@ def ConvertHotlistItems(cnxn, hotlist_id, items, services):
       api_items.append(api_item)
 
   return api_items
+
+
+# Issues
+
+
+def IngestIssuesListColumn(issues_list_columns):
+  # Sequence[proto.issue_objects_pb2.IssuesListColumn]-> str
+  """Ingest a protoc IssueListColumns sequence and returns a string version."""
+  return ' '.join([col.column for col in issues_list_columns])
