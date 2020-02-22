@@ -28,7 +28,10 @@ var RunTest = &subcommands.Command{
 	ShortDesc: "Run a test against one or multiple DUTs.",
 	LongDesc: `Run a test against one or multiple DUTs.
 
-A wrapper around 'autoserv'.`,
+A wrapper around 'autoserv'.
+
+Non-zero return codes from this command must be interpreted as infrastructure
+error.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &runTestRun{}
 		c.Flags.StringVar(&c.inputPath, "input_json", "", "Path that contains JSON encoded test_platform.phosphorus.RunTestRequest")
@@ -40,6 +43,9 @@ type runTestRun struct {
 	commonRun
 }
 
+// Run an autotest test.
+//
+// Non-zero return code indicate infrastructure failure.
 func (c *runTestRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.validateArgs(); err != nil {
 		fmt.Fprintln(a.GetErr(), err.Error())

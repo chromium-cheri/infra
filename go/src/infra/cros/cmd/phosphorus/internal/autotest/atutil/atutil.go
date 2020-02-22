@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/cros/cmd/phosphorus/internal/autotest"
 	"infra/cros/cmd/phosphorus/internal/osutil"
@@ -127,8 +128,10 @@ func runTask(ctx context.Context, c autotest.Config, a *autotest.AutoservArgs, w
 	} else {
 		return r, errors.New("RunAutoserv: failed to get exit status: unknown process state")
 	}
+
+	logging.Infof(ctx, "autoserv exited with %d", r.Exit)
 	if r.Exit != 0 {
-		return r, errors.Errorf("RunAutoserv: exited %d", r.Exit)
+		logging.Warningf(ctx, "Ignored non-zero return code from autoserv. Should be detected when parsing results.")
 	}
 	return r, nil
 }
