@@ -151,6 +151,10 @@ class Build(ndb.Model):
   # api.
   swarming_task_key = ndb.StringProperty(indexed=False)
 
+  # Update token required to finalize the invocation. Set at invocation creation
+  # time.
+  resultdb_update_token = ndb.StringProperty(indexed=False)
+
   # == proto-derived properties ================================================
   #
   # These properties are derived from "proto" properties.
