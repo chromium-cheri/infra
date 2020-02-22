@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "378d2d26_3832cdc8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-22T08:22:05Z",
+      "side": 1,
+      "message": "Thanks for the comment.\n\nThis makes me wonder if the behaviour is correct after all.\nEven in case of an abnormal finish (abort or timeout), we want skylab to do the cleanup properly. Not uploading the result is an infrastructure error.\nSee also: my work on crbug.com/1054850\n\nPerhaps this is the wrong CL to fix this behaviour, but please follow up.",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 72
+      },
+      "revId": "e9826211610103f11d323f2cf79793b59817407c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
