@@ -21,6 +21,7 @@ import (
 
 const autoservRelpath = "server/autoserv"
 
+// Keep this in sync with autotest/files/server/autoserv to let client tests inherit it
 const offloadPath = "SYNCHRONOUS_OFFLOAD_DIR"
 
 // AutoservArgs is the arguments for creating an autoserv command.
