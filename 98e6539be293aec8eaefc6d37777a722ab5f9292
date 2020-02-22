@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb027122_b597cb77",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-22T00:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2acfaa6_5adaa0df",
+      "range": {
+        "startLine": 48,
+        "startChar": 74,
+        "endLine": 48,
+        "endChar": 93
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb8801ad_bd32ba6a",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b46d0f_3c1e5a92",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-22T00:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8801ad_bd32ba6a",
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "68bb9c27_37d9d6f9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-22T00:44:02Z",
+      "side": 1,
+      "message": "attemptID is a UUID generated for each snapshot. I am trying to keep the snapshot table flat, so each record represents one device observed on one day.\n\nthe attemptID is mostly here for correlation with logs.",
+      "parentUuid": "a0d964d5_aeede3e0",
+      "range": {
+        "startLine": 175,
+        "startChar": 38,
+        "endLine": 175,
+        "endChar": 54
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c982fba_f3e1172e",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad487976_956c815f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-22T00:44:02Z",
+      "side": 1,
+      "message": "collectionTime is a timestamp. `today` is a date. In order to convert a timestamp to a date we need to know the current time zone.\n\nInstead of a real date, I am using a midnight at a given day boundary in America/Los_Angeles.",
+      "parentUuid": "4c982fba_f3e1172e",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 15
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -135,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "c3c7a7f5_02952766",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-22T00:44:02Z",
+      "side": 1,
+      "message": "This cron job not supposed to be a general purpose dump of the entire state of the inventory. I am just picking out a little bit of information about which duts exist because that\u0027s what\u0027s needed to support to dashboards and ad hoc analyses.\n\nI think we should create a separate cron job if we want to back up the inventory completely.",
+      "parentUuid": "7d126cec_cfeabd7c",
+      "range": {
+        "startLine": 182,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 31
+      },
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e677d741_044f1b8d",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
@@ -149,6 +263,24 @@
       "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c279e9f_011e9f86",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-22T00:44:02Z",
+      "side": 1,
+      "message": "I moved it to an internal library.",
+      "parentUuid": "e677d741_044f1b8d",
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
