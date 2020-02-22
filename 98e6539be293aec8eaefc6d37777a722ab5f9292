@@ -298,6 +298,24 @@
       "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8151efa1_e8290eea",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-22T00:45:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e39c64b_9261c348",
+      "revId": "98e6539be293aec8eaefc6d37777a722ab5f9292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
