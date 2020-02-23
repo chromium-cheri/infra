@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "75a43ecd_ab18997f",
+        "filename": "crdx/packages/prpc-client/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-02-23T23:52:00Z",
+      "side": 1,
+      "message": "That\u0027s only applicable to apps but not libraries. When users add this dependency to their application/library, they don\u0027t have to respect this lock file at all. Instead, they will download transitive dependencies and generate their own lock file.\nThe only effect of a lock file of a library is enforcing the dependency versions to be the same during the development of the library. But that\u0027s not necessarily a good thing. Because we want the lib to be compatible with any dependency versions satisfied with the constraint listed in package.json, not the version we originally developed it with.\nIn fact, it\u0027s recommended to not commit lock file for libraries in many languages, including nodejs.",
+      "parentUuid": "38f35c9d_ce8080ea",
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f4bac25_e7d3ff37",
         "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
         "patchSetId": 3
@@ -75,6 +93,30 @@
       "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb6c788_1861ab9b",
+        "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-02-23T23:52:00Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "4f4bac25_e7d3ff37",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -101,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "1268b9ec_69b07308",
+        "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-02-23T23:52:00Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "da872bbf_5672cae2",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 29
+      },
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20427655_ab7c9f27",
         "filename": "crdx/packages/prpc-client/tsconfig.json",
         "patchSetId": 3
@@ -115,6 +181,24 @@
       "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e5c33a_cf368ba2",
+        "filename": "crdx/packages/prpc-client/tsconfig.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-02-23T23:52:00Z",
+      "side": 1,
+      "message": "Good suggestion. But some of the properties still need to be configured individually (e.g. \"outDir\"). We could have a common tsconfig file but I think it\u0027s better to do it when we have a second TS package so we can decide what should go into the shared config.\nNeed to figure out if it could have any impact on the dependent too. (the shared tsconfig file may not be included in the packaged lib.)",
+      "parentUuid": "20427655_ab7c9f27",
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
