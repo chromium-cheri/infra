@@ -22,6 +22,30 @@
       "revId": "e9826211610103f11d323f2cf79793b59817407c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fed27d3c_c53fc01c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-24T00:16:58Z",
+      "side": 1,
+      "message": "This behavior is specifically for the case when the isolated output is missing, so it will become irrelevant after the switch to bb (which uses output properties instead).",
+      "parentUuid": "378d2d26_3832cdc8",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 72
+      },
+      "revId": "e9826211610103f11d323f2cf79793b59817407c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
