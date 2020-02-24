@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06146fdc_3d6c072f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-24T23:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b370fb3b_97464d65",
+      "range": {
+        "startLine": 145,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 11
+      },
+      "revId": "76fb0383168d79df84f1c2948d10d24af5bb4ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f32492d4_5dae58db",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a8a7bf89_0336324a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-24T23:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32492d4_5dae58db",
+      "range": {
+        "startLine": 163,
+        "startChar": 11,
+        "endLine": 163,
+        "endChar": 12
+      },
+      "revId": "76fb0383168d79df84f1c2948d10d24af5bb4ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f07c42e_5d4d58ce",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/run-test.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "76fb0383168d79df84f1c2948d10d24af5bb4ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04885fb2_28dbc7ae",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/run-test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-24T23:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f07c42e_5d4d58ce",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 41
+      },
+      "revId": "76fb0383168d79df84f1c2948d10d24af5bb4ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
