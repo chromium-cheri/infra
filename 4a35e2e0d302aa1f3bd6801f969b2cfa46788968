@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3448582_4d9f301b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/skylab/results_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-24T19:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42665516_40b0930e",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 22
+      },
+      "revId": "4a35e2e0d302aa1f3bd6801f969b2cfa46788968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d790e37_439e7a13",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming.go",
         "patchSetId": 26
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-20T19:22:28Z",
       "side": 1,
       "message": "I\u0027m quite convinced that we don\u0027t need a factory function here at all.",
+      "range": {
+        "startLine": 58,
+        "startChar": 48,
+        "endLine": 58,
+        "endChar": 70
+      },
+      "revId": "4a35e2e0d302aa1f3bd6801f969b2cfa46788968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58914c51_f1d653d5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-24T19:28:31Z",
+      "side": 1,
+      "message": "I\u0027m guessing this is a relic of the autotest-execute. I don\u0027t want to change it in this CL, as I want to keep it as close to a simple move as possible. I\u0027m not entirely sure it\u0027s worth changing at all, as this code path will go away after bb migration.",
+      "parentUuid": "0d790e37_439e7a13",
       "range": {
         "startLine": 58,
         "startChar": 48,
