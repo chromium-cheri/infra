@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c5e92d76_ea5f5d11",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-24T22:42:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3909593a_c310eadf",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "d741d672051cac6060744110f5d658e2b020bb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "187931a4_45cce4f3",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
         "patchSetId": 6
