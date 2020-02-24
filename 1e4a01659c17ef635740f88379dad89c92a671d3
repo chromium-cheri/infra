@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f4a0e67_145775e7",
+        "filename": "go/src/infra/libs/cros/lab_inventory/dronecfg/dronecfg_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-24T23:58:32Z",
+      "side": 1,
+      "message": "you don\u0027t need to sort?",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "1e4a01659c17ef635740f88379dad89c92a671d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
