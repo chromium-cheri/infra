@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef8baaa3_a85f09ca",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-02-24T18:45:44Z",
+      "side": 1,
+      "message": "It\u0027s a little unclear to me what this means in practice.\n\nDoes it mean that there will be a named constant inside autotest/files/server/autoserv that will be inherited by tests that needs to be changed if this is changed?\n\nOr will the tests refer to the string \"SYNCHRONOUS_OFFLOAD_DIR\" directly as they do now? If so, then it\u0027s probably better to document that this value should not be changed at all as it will break all the tests that use it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 87
+      },
+      "revId": "9331d3583bf1234575eef0e3467fa9a44f53e62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
