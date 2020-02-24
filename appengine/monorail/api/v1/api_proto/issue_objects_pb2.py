@@ -13,6 +13,7 @@ from google.protobuf import symbol_database as _symbol_database
 _sym_db = _symbol_database.Default()
 
 
+from api.v1.api_proto import user_objects_pb2 as api_dot_v1_dot_api__proto_dot_user__objects__pb2
 from google_proto.google.api import field_behavior_pb2 as google__proto_dot_google_dot_api_dot_field__behavior__pb2
 from google_proto.google.api import resource_pb2 as google__proto_dot_google_dot_api_dot_resource__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
@@ -23,9 +24,9 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='monorail.v1',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=_b('\n$api/v1/api_proto/issue_objects.proto\x12\x0bmonorail.v1\x1a,google_proto/google/api/field_behavior.proto\x1a&google_proto/google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe8\x02\n\x07\x43omment\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x32\n\x05state\x18\x02 \x01(\x0e\x32\x1e.monorail.v1.IssueContentStateB\x03\xe0\x41\x03\x12\x0f\n\x07\x63ontent\x18\x03 \x01(\t\x12-\n\tcommenter\x18\x04 \x01(\tB\x1a\xfa\x41\x14\n\x12\x61pi.crbug.com/User\xe0\x41\x03\x12\x34\n\x0b\x63reate_time\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x1c\n\x0finbound_message\x18\x06 \x01(\tB\x03\xe0\x41\x03\x12\x30\n\x08\x61pproval\x18\x07 \x01(\tB\x1e\xfa\x41\x1b\n\x19\x61pi.crbug.com/ApprovalDef:U\xea\x41R\n\x1a\x61pi.crbug.com/IssueComment\x12\x34projects/{project}/issues/{issue}/comments/{comment}\"\xa0\x11\n\x05Issue\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0f\n\x07summary\x18\x02 \x01(\t\x12-\n\x05state\x18\x03 \x01(\x0e\x32\x1e.monorail.v1.IssueContentState\x12.\n\x06status\x18\x04 \x01(\x0b\x32\x1e.monorail.v1.Issue.StatusValue\x12\x13\n\x0b\x64\x65scription\x18\x05 \x01(\t\x12,\n\x08reporter\x18\x06 \x01(\tB\x1a\xfa\x41\x14\n\x12\x61pi.crbug.com/User\xe0\x41\x03\x12+\n\x05owner\x18\x07 \x01(\x0b\x32\x1c.monorail.v1.Issue.UserValue\x12.\n\x08\x63\x63_users\x18\x08 \x03(\x0b\x32\x1c.monorail.v1.Issue.UserValue\x12-\n\x06labels\x18\t \x03(\x0b\x32\x1d.monorail.v1.Issue.LabelValue\x12\x35\n\ncomponents\x18\n \x03(\x0b\x32!.monorail.v1.Issue.ComponentValue\x12\x33\n\x0c\x66ield_values\x18\x0b \x03(\x0b\x32\x1d.monorail.v1.Issue.FieldValue\x12\x34\n\x15merged_into_issue_ref\x18\x0c \x01(\x0b\x32\x15.monorail.v1.IssueRef\x12\x34\n\x15\x62locked_on_issue_refs\x18\r \x03(\x0b\x32\x15.monorail.v1.IssueRef\x12\x32\n\x13\x62locking_issue_refs\x18\x0e \x03(\x0b\x32\x15.monorail.v1.IssueRef\x12\x34\n\x0b\x63reate_time\x18\x0f \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x33\n\nclose_time\x18\x10 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x34\n\x0bmodify_time\x18\x11 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12>\n\x15\x63omponent_modify_time\x18\x12 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12;\n\x12status_modify_time\x18\x13 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12:\n\x11owner_modify_time\x18\x14 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x1d\n\x10\x61ttachment_count\x18\x15 \x01(\rB\x03\xe0\x41\x03\x12\x17\n\nstar_count\x18\x16 \x01(\rB\x03\xe0\x41\x03\x12\x39\n\x0f\x61pproval_values\x18\x17 \x03(\x0b\x32 .monorail.v1.Issue.ApprovalValue\x12\x0e\n\x06phases\x18\x18 \x03(\t\x1a\x87\x02\n\rApprovalValue\x12,\n\x04name\x18\x01 \x01(\tB\x1e\xfa\x41\x1b\n\x19\x61pi.crbug.com/ApprovalDef\x12*\n\tapprovers\x18\x02 \x03(\tB\x17\xfa\x41\x14\n\x12\x61pi.crbug.com/User\x12\x31\n\x06status\x18\x03 \x01(\x0e\x32!.monorail.v1.Issue.ApprovalStatus\x12\x31\n\x08set_time\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\'\n\x06setter\x18\x05 \x01(\tB\x17\xfa\x41\x14\n\x12\x61pi.crbug.com/User\x12\r\n\x05phase\x18\x06 \x01(\t\x1aw\n\x0e\x43omponentValue\x12\x32\n\tcomponent\x18\x01 \x01(\tB\x1f\xfa\x41\x1c\n\x1a\x61pi.crbug.com/ComponentDef\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x1a\x89\x01\n\nFieldValue\x12*\n\x05\x66ield\x18\x01 \x01(\tB\x1b\xfa\x41\x18\n\x16\x61pi.crbug.com/FieldDef\x12\r\n\x05value\x18\x02 \x01(\t\x12\x31\n\nderivation\x18\x03 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x12\r\n\x05phase\x18\x04 \x01(\t\x1ak\n\nLabelValue\x12*\n\x05label\x18\x01 \x01(\tB\x1b\xfa\x41\x18\n\x16\x61pi.crbug.com/LabelDef\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x1an\n\x0bStatusValue\x12,\n\x06status\x18\x01 \x01(\tB\x1c\xfa\x41\x19\n\x17\x61pi.crbug.com/StatusDef\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x1a\x65\n\tUserValue\x12%\n\x04user\x18\x01 \x01(\tB\x17\xfa\x41\x14\n\x12\x61pi.crbug.com/User\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\"\x90\x01\n\x0e\x41pprovalStatus\x12\x0b\n\x07NOT_SET\x10\x00\x12\x10\n\x0cNEEDS_REVIEW\x10\x01\x12\x06\n\x02NA\x10\x02\x12\x14\n\x10REVIEW_REQUESTED\x10\x03\x12\x12\n\x0eREVIEW_STARTED\x10\x04\x12\r\n\tNEED_INFO\x10\x05\x12\x0c\n\x08\x41PPROVED\x10\x06\x12\x10\n\x0cNOT_APPROVED\x10\x07\"?\n\nDerivation\x12\x1a\n\x16\x44\x45RIVATION_UNSPECIFIED\x10\x00\x12\x0b\n\x07\x45XPLICT\x10\x01\x12\x08\n\x04RULE\x10\x02::\xea\x41\x37\n\x13\x61pi.crbug.com/Issue\x12 project/{project}/issues/{issue}\"\"\n\x10IssuesListColumn\x12\x0e\n\x06\x63olumn\x18\x01 \x01(\t\"K\n\x08IssueRef\x12\'\n\x05issue\x18\x01 \x01(\tB\x18\xfa\x41\x15\n\x13\x61pi.crbug.com/Issue\x12\x16\n\x0e\x65xt_identifier\x18\x02 \x01(\t*M\n\x11IssueContentState\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\n\n\x06\x41\x43TIVE\x10\x01\x12\x0b\n\x07\x44\x45LETED\x10\x02\x12\x08\n\x04SPAM\x10\x03\x62\x06proto3')
+  serialized_pb=_b('\n$api/v1/api_proto/issue_objects.proto\x12\x0bmonorail.v1\x1a#api/v1/api_proto/user_objects.proto\x1a,google_proto/google/api/field_behavior.proto\x1a&google_proto/google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe4\x02\n\x07\x43omment\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x32\n\x05state\x18\x02 \x01(\x0e\x32\x1e.monorail.v1.IssueContentStateB\x03\xe0\x41\x03\x12\x0f\n\x07\x63ontent\x18\x03 \x01(\t\x12)\n\tcommenter\x18\x04 \x01(\x0b\x32\x11.monorail.v1.UserB\x03\xe0\x41\x03\x12\x34\n\x0b\x63reate_time\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x1c\n\x0finbound_message\x18\x06 \x01(\tB\x03\xe0\x41\x03\x12\x30\n\x08\x61pproval\x18\x07 \x01(\tB\x1e\xfa\x41\x1b\n\x19\x61pi.crbug.com/ApprovalDef:U\xea\x41R\n\x1a\x61pi.crbug.com/IssueComment\x12\x34projects/{project}/issues/{issue}/comments/{comment}\"\x8a\x11\n\x05Issue\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0f\n\x07summary\x18\x02 \x01(\t\x12-\n\x05state\x18\x03 \x01(\x0e\x32\x1e.monorail.v1.IssueContentState\x12.\n\x06status\x18\x04 \x01(\x0b\x32\x1e.monorail.v1.Issue.StatusValue\x12\x13\n\x0b\x64\x65scription\x18\x05 \x01(\t\x12(\n\x08reporter\x18\x06 \x01(\x0b\x32\x11.monorail.v1.UserB\x03\xe0\x41\x03\x12+\n\x05owner\x18\x07 \x01(\x0b\x32\x1c.monorail.v1.Issue.UserValue\x12.\n\x08\x63\x63_users\x18\x08 \x03(\x0b\x32\x1c.monorail.v1.Issue.UserValue\x12-\n\x06labels\x18\t \x03(\x0b\x32\x1d.monorail.v1.Issue.LabelValue\x12\x35\n\ncomponents\x18\n \x03(\x0b\x32!.monorail.v1.Issue.ComponentValue\x12\x33\n\x0c\x66ield_values\x18\x0b \x03(\x0b\x32\x1d.monorail.v1.Issue.FieldValue\x12\x34\n\x15merged_into_issue_ref\x18\x0c \x01(\x0b\x32\x15.monorail.v1.IssueRef\x12\x34\n\x15\x62locked_on_issue_refs\x18\r \x03(\x0b\x32\x15.monorail.v1.IssueRef\x12\x32\n\x13\x62locking_issue_refs\x18\x0e \x03(\x0b\x32\x15.monorail.v1.IssueRef\x12\x34\n\x0b\x63reate_time\x18\x0f \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x33\n\nclose_time\x18\x10 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x34\n\x0bmodify_time\x18\x11 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12>\n\x15\x63omponent_modify_time\x18\x12 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12;\n\x12status_modify_time\x18\x13 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12:\n\x11owner_modify_time\x18\x14 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12\x1d\n\x10\x61ttachment_count\x18\x15 \x01(\rB\x03\xe0\x41\x03\x12\x17\n\nstar_count\x18\x16 \x01(\rB\x03\xe0\x41\x03\x12\x39\n\x0f\x61pproval_values\x18\x17 \x03(\x0b\x32 .monorail.v1.Issue.ApprovalValue\x12\x0e\n\x06phases\x18\x18 \x03(\t\x1a\xfb\x01\n\rApprovalValue\x12,\n\x04name\x18\x01 \x01(\tB\x1e\xfa\x41\x1b\n\x19\x61pi.crbug.com/ApprovalDef\x12$\n\tapprovers\x18\x02 \x03(\x0b\x32\x11.monorail.v1.User\x12\x31\n\x06status\x18\x03 \x01(\x0e\x32!.monorail.v1.Issue.ApprovalStatus\x12\x31\n\x08set_time\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x03\xe0\x41\x03\x12!\n\x06setter\x18\x05 \x01(\x0b\x32\x11.monorail.v1.User\x12\r\n\x05phase\x18\x06 \x01(\t\x1aw\n\x0e\x43omponentValue\x12\x32\n\tcomponent\x18\x01 \x01(\tB\x1f\xfa\x41\x1c\n\x1a\x61pi.crbug.com/ComponentDef\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x1a\x89\x01\n\nFieldValue\x12*\n\x05\x66ield\x18\x01 \x01(\tB\x1b\xfa\x41\x18\n\x16\x61pi.crbug.com/FieldDef\x12\r\n\x05value\x18\x02 \x01(\t\x12\x31\n\nderivation\x18\x03 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x12\r\n\x05phase\x18\x04 \x01(\t\x1ak\n\nLabelValue\x12*\n\x05label\x18\x01 \x01(\tB\x1b\xfa\x41\x18\n\x16\x61pi.crbug.com/LabelDef\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x1an\n\x0bStatusValue\x12,\n\x06status\x18\x01 \x01(\tB\x1c\xfa\x41\x19\n\x17\x61pi.crbug.com/StatusDef\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\x1a_\n\tUserValue\x12\x1f\n\x04user\x18\x01 \x01(\x0b\x32\x11.monorail.v1.User\x12\x31\n\nderivation\x18\x02 \x01(\x0e\x32\x1d.monorail.v1.Issue.Derivation\"\x90\x01\n\x0e\x41pprovalStatus\x12\x0b\n\x07NOT_SET\x10\x00\x12\x10\n\x0cNEEDS_REVIEW\x10\x01\x12\x06\n\x02NA\x10\x02\x12\x14\n\x10REVIEW_REQUESTED\x10\x03\x12\x12\n\x0eREVIEW_STARTED\x10\x04\x12\r\n\tNEED_INFO\x10\x05\x12\x0c\n\x08\x41PPROVED\x10\x06\x12\x10\n\x0cNOT_APPROVED\x10\x07\"?\n\nDerivation\x12\x1a\n\x16\x44\x45RIVATION_UNSPECIFIED\x10\x00\x12\x0b\n\x07\x45XPLICT\x10\x01\x12\x08\n\x04RULE\x10\x02::\xea\x41\x37\n\x13\x61pi.crbug.com/Issue\x12 project/{project}/issues/{issue}\"\"\n\x10IssuesListColumn\x12\x0e\n\x06\x63olumn\x18\x01 \x01(\t\"K\n\x08IssueRef\x12\'\n\x05issue\x18\x01 \x01(\tB\x18\xfa\x41\x15\n\x13\x61pi.crbug.com/Issue\x12\x16\n\x0e\x65xt_identifier\x18\x02 \x01(\t*M\n\x11IssueContentState\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\n\n\x06\x41\x43TIVE\x10\x01\x12\x0b\n\x07\x44\x45LETED\x10\x02\x12\x08\n\x04SPAM\x10\x03\x62\x06proto3')
   ,
-  dependencies=[google__proto_dot_google_dot_api_dot_field__behavior__pb2.DESCRIPTOR,google__proto_dot_google_dot_api_dot_resource__pb2.DESCRIPTOR,google_dot_protobuf_dot_timestamp__pb2.DESCRIPTOR,])
+  dependencies=[api_dot_v1_dot_api__proto_dot_user__objects__pb2.DESCRIPTOR,google__proto_dot_google_dot_api_dot_field__behavior__pb2.DESCRIPTOR,google__proto_dot_google_dot_api_dot_resource__pb2.DESCRIPTOR,google_dot_protobuf_dot_timestamp__pb2.DESCRIPTOR,])
 
 _ISSUECONTENTSTATE = _descriptor.EnumDescriptor(
   name='IssueContentState',
@@ -52,8 +53,8 @@ _ISSUECONTENTSTATE = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=2859,
-  serialized_end=2936,
+  serialized_start=2870,
+  serialized_end=2947,
 )
 _sym_db.RegisterEnumDescriptor(_ISSUECONTENTSTATE)
 
@@ -105,8 +106,8 @@ _ISSUE_APPROVALSTATUS = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=2475,
-  serialized_end=2619,
+  serialized_start=2486,
+  serialized_end=2630,
 )
 _sym_db.RegisterEnumDescriptor(_ISSUE_APPROVALSTATUS)
 
@@ -131,8 +132,8 @@ _ISSUE_DERIVATION = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=2621,
-  serialized_end=2684,
+  serialized_start=2632,
+  serialized_end=2695,
 )
 _sym_db.RegisterEnumDescriptor(_ISSUE_DERIVATION)
 
@@ -167,11 +168,11 @@ _COMMENT = _descriptor.Descriptor(
       serialized_options=None, file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='commenter', full_name='monorail.v1.Comment.commenter', index=3,
-      number=4, type=9, cpp_type=9, label=1,
-      has_default_value=False, default_value=_b("").decode('utf-8'),
+      number=4, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
-      serialized_options=_b('\372A\024\n\022api.crbug.com/User\340A\003'), file=DESCRIPTOR),
+      serialized_options=_b('\340A\003'), file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='create_time', full_name='monorail.v1.Comment.create_time', index=4,
       number=5, type=11, cpp_type=10, label=1,
@@ -205,8 +206,8 @@ _COMMENT = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=173,
-  serialized_end=533,
+  serialized_start=210,
+  serialized_end=566,
 )
 
 
@@ -226,11 +227,11 @@ _ISSUE_APPROVALVALUE = _descriptor.Descriptor(
       serialized_options=_b('\372A\033\n\031api.crbug.com/ApprovalDef'), file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='approvers', full_name='monorail.v1.Issue.ApprovalValue.approvers', index=1,
-      number=2, type=9, cpp_type=9, label=3,
+      number=2, type=11, cpp_type=10, label=3,
       has_default_value=False, default_value=[],
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
-      serialized_options=_b('\372A\024\n\022api.crbug.com/User'), file=DESCRIPTOR),
+      serialized_options=None, file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='status', full_name='monorail.v1.Issue.ApprovalValue.status', index=2,
       number=3, type=14, cpp_type=8, label=1,
@@ -247,11 +248,11 @@ _ISSUE_APPROVALVALUE = _descriptor.Descriptor(
       serialized_options=_b('\340A\003'), file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='setter', full_name='monorail.v1.Issue.ApprovalValue.setter', index=4,
-      number=5, type=9, cpp_type=9, label=1,
-      has_default_value=False, default_value=_b("").decode('utf-8'),
+      number=5, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
-      serialized_options=_b('\372A\024\n\022api.crbug.com/User'), file=DESCRIPTOR),
+      serialized_options=None, file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='phase', full_name='monorail.v1.Issue.ApprovalValue.phase', index=5,
       number=6, type=9, cpp_type=9, label=1,
@@ -271,8 +272,8 @@ _ISSUE_APPROVALVALUE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1624,
-  serialized_end=1887,
+  serialized_start=1653,
+  serialized_end=1904,
 )
 
 _ISSUE_COMPONENTVALUE = _descriptor.Descriptor(
@@ -308,8 +309,8 @@ _ISSUE_COMPONENTVALUE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=1889,
-  serialized_end=2008,
+  serialized_start=1906,
+  serialized_end=2025,
 )
 
 _ISSUE_FIELDVALUE = _descriptor.Descriptor(
@@ -359,8 +360,8 @@ _ISSUE_FIELDVALUE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2011,
-  serialized_end=2148,
+  serialized_start=2028,
+  serialized_end=2165,
 )
 
 _ISSUE_LABELVALUE = _descriptor.Descriptor(
@@ -396,8 +397,8 @@ _ISSUE_LABELVALUE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2150,
-  serialized_end=2257,
+  serialized_start=2167,
+  serialized_end=2274,
 )
 
 _ISSUE_STATUSVALUE = _descriptor.Descriptor(
@@ -433,8 +434,8 @@ _ISSUE_STATUSVALUE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2259,
-  serialized_end=2369,
+  serialized_start=2276,
+  serialized_end=2386,
 )
 
 _ISSUE_USERVALUE = _descriptor.Descriptor(
@@ -446,11 +447,11 @@ _ISSUE_USERVALUE = _descriptor.Descriptor(
   fields=[
     _descriptor.FieldDescriptor(
       name='user', full_name='monorail.v1.Issue.UserValue.user', index=0,
-      number=1, type=9, cpp_type=9, label=1,
-      has_default_value=False, default_value=_b("").decode('utf-8'),
+      number=1, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
-      serialized_options=_b('\372A\024\n\022api.crbug.com/User'), file=DESCRIPTOR),
+      serialized_options=None, file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='derivation', full_name='monorail.v1.Issue.UserValue.derivation', index=1,
       number=2, type=14, cpp_type=8, label=1,
@@ -470,8 +471,8 @@ _ISSUE_USERVALUE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2371,
-  serialized_end=2472,
+  serialized_start=2388,
+  serialized_end=2483,
 )
 
 _ISSUE = _descriptor.Descriptor(
@@ -518,11 +519,11 @@ _ISSUE = _descriptor.Descriptor(
       serialized_options=None, file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='reporter', full_name='monorail.v1.Issue.reporter', index=5,
-      number=6, type=9, cpp_type=9, label=1,
-      has_default_value=False, default_value=_b("").decode('utf-8'),
+      number=6, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
-      serialized_options=_b('\372A\024\n\022api.crbug.com/User\340A\003'), file=DESCRIPTOR),
+      serialized_options=_b('\340A\003'), file=DESCRIPTOR),
     _descriptor.FieldDescriptor(
       name='owner', full_name='monorail.v1.Issue.owner', index=6,
       number=7, type=11, cpp_type=10, label=1,
@@ -663,8 +664,8 @@ _ISSUE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=536,
-  serialized_end=2744,
+  serialized_start=569,
+  serialized_end=2755,
 )
 
 
@@ -694,8 +695,8 @@ _ISSUESLISTCOLUMN = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2746,
-  serialized_end=2780,
+  serialized_start=2757,
+  serialized_end=2791,
 )
 
 
@@ -732,14 +733,17 @@ _ISSUEREF = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=2782,
-  serialized_end=2857,
+  serialized_start=2793,
+  serialized_end=2868,
 )
 
 _COMMENT.fields_by_name['state'].enum_type = _ISSUECONTENTSTATE
+_COMMENT.fields_by_name['commenter'].message_type = api_dot_v1_dot_api__proto_dot_user__objects__pb2._USER
 _COMMENT.fields_by_name['create_time'].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
+_ISSUE_APPROVALVALUE.fields_by_name['approvers'].message_type = api_dot_v1_dot_api__proto_dot_user__objects__pb2._USER
 _ISSUE_APPROVALVALUE.fields_by_name['status'].enum_type = _ISSUE_APPROVALSTATUS
 _ISSUE_APPROVALVALUE.fields_by_name['set_time'].message_type = google_dot_protobuf_dot_timestamp__pb2._TIMESTAMP
+_ISSUE_APPROVALVALUE.fields_by_name['setter'].message_type = api_dot_v1_dot_api__proto_dot_user__objects__pb2._USER
 _ISSUE_APPROVALVALUE.containing_type = _ISSUE
 _ISSUE_COMPONENTVALUE.fields_by_name['derivation'].enum_type = _ISSUE_DERIVATION
 _ISSUE_COMPONENTVALUE.containing_type = _ISSUE
@@ -749,10 +753,12 @@ _ISSUE_LABELVALUE.fields_by_name['derivation'].enum_type = _ISSUE_DERIVATION
 _ISSUE_LABELVALUE.containing_type = _ISSUE
 _ISSUE_STATUSVALUE.fields_by_name['derivation'].enum_type = _ISSUE_DERIVATION
 _ISSUE_STATUSVALUE.containing_type = _ISSUE
+_ISSUE_USERVALUE.fields_by_name['user'].message_type = api_dot_v1_dot_api__proto_dot_user__objects__pb2._USER
 _ISSUE_USERVALUE.fields_by_name['derivation'].enum_type = _ISSUE_DERIVATION
 _ISSUE_USERVALUE.containing_type = _ISSUE
 _ISSUE.fields_by_name['state'].enum_type = _ISSUECONTENTSTATE
 _ISSUE.fields_by_name['status'].message_type = _ISSUE_STATUSVALUE
+_ISSUE.fields_by_name['reporter'].message_type = api_dot_v1_dot_api__proto_dot_user__objects__pb2._USER
 _ISSUE.fields_by_name['owner'].message_type = _ISSUE_USERVALUE
 _ISSUE.fields_by_name['cc_users'].message_type = _ISSUE_USERVALUE
 _ISSUE.fields_by_name['labels'].message_type = _ISSUE_LABELVALUE
@@ -861,14 +867,11 @@ _COMMENT.fields_by_name['inbound_message']._options = None
 _COMMENT.fields_by_name['approval']._options = None
 _COMMENT._options = None
 _ISSUE_APPROVALVALUE.fields_by_name['name']._options = None
-_ISSUE_APPROVALVALUE.fields_by_name['approvers']._options = None
 _ISSUE_APPROVALVALUE.fields_by_name['set_time']._options = None
-_ISSUE_APPROVALVALUE.fields_by_name['setter']._options = None
 _ISSUE_COMPONENTVALUE.fields_by_name['component']._options = None
 _ISSUE_FIELDVALUE.fields_by_name['field']._options = None
 _ISSUE_LABELVALUE.fields_by_name['label']._options = None
 _ISSUE_STATUSVALUE.fields_by_name['status']._options = None
-_ISSUE_USERVALUE.fields_by_name['user']._options = None
 _ISSUE.fields_by_name['reporter']._options = None
 _ISSUE.fields_by_name['create_time']._options = None
 _ISSUE.fields_by_name['close_time']._options = None

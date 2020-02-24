@@ -10,6 +10,7 @@ syntax = "proto3";
 
 package monorail.v1;
 
+import "api/v1/api_proto/user_objects.proto";
 import "google_proto/google/api/field_behavior.proto";
 import "google_proto/google/api/resource.proto";
 import "google/protobuf/timestamp.proto";
@@ -32,11 +33,8 @@ message Comment {
   IssueContentState state = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
   // The text of the comment.
   string content = 3;
-  // Resource name of the author of the comment.
-  string commenter = 4 [
-    (google.api.resource_reference) = { type: "api.crbug.com/User" },
-    (google.api.field_behavior) = OUTPUT_ONLY
-  ];
+  // Author of the comment.
+  User commenter = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
   // The time this comment was added to the Issue.
   google.protobuf.Timestamp create_time = 5
       [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -90,16 +88,14 @@ message Issue {
       (google.api.resource_reference) = { type: "api.crbug.com/ApprovalDef" }
     ];
     // The users able to approve the issue.
-    repeated string approvers = 2
-        [(google.api.resource_reference) = { type: "api.crbug.com/User" }];
+    repeated User approvers = 2;
     // The current status of the approval.
     ApprovalStatus status = 3;
     // The time the approval value was last set.
     google.protobuf.Timestamp set_time = 4
         [(google.api.field_behavior) = OUTPUT_ONLY];
     // The user who most recently set the issue
-    string setter = 5
-        [(google.api.resource_reference) = { type: "api.crbug.com/User" }];
+    User setter = 5;
     // The phase the approval is associated with (if applicable).
     string phase = 6;
   }
@@ -153,8 +149,7 @@ message Issue {
   // Next available tag: 3
   message UserValue {
     // The user.
-    string user = 1
-        [(google.api.resource_reference) = { type: "api.crbug.com/User" }];
+    User user = 1;
     // How the user value was derived.
     Derivation derivation = 2;
   }
@@ -172,10 +167,7 @@ message Issue {
   // Longer text describing the issue.
   string description = 5;
   // The user who created the issue.
-  string reporter = 6 [
-    (google.api.resource_reference) = { type: "api.crbug.com/User" },
-    (google.api.field_behavior) = OUTPUT_ONLY
-  ];
+  User reporter = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
   // The user currently responsible for the issue.
   UserValue owner = 7;
   // Additional users receiving notifications on the issue.

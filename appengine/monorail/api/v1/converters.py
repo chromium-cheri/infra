@@ -104,3 +104,39 @@ def ConvertHotlistItems(cnxn, hotlist_id, items, services):
       api_items.append(api_item)
 
   return api_items
+
+
+# Users
+
+def ConvertUsers(cnxn, user_ids, user_auth, services, project):
+  api_users = []
+  names_by_id = rnc.ConvertUserNames(user_ids)
+  users_by_id = services.user.GetUsersByIDs(cnxn, list(set(user_ids)))
+  display_names_by_id = CreateUserDisplayNames(
+      user_auth, users_by_id.values(), project)
+  for user_id in user_ids:
+    user = users_by_id.get(user_id)
+    api_users.append(user_objects_pb2.User(
+        name=names_by_id.get(user_id),
+        display_name=display_names_by_id.get(user_id),
+        availability_message=user.vacation_message))
+  return api_users
+
+
+def CreateUserDisplayNames(user_auth, users, project):
+  display_names = {}
+  for user in users:
+    if user.user_id == framework_constants.DELETED_USER_ID:
+      display_names[user.user_id] = framework_constants.DELETED_USER_NAME
+    elif user.email:
+      #TODO(jojwang): Move ShouldRevealEmail to framework_helpers.
+      if framework_views._ShouldRevealEmail(
+          user_auth, project, user.email) or not user.obscure_email:
+        display_names[user.user_id] = user.email
+      else:
+        # TODO(jojwang): Move ObscuredEmail to framework_helpers
+        display_names[user.user_id] = testing_helpers.ObscuredEmail(user.email)
+    else:
+      display_names[user.user_id] = ''
+
+  return display_names
