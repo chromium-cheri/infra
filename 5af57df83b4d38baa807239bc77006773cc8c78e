@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "72cca61c_92383d51",
+        "filename": "crdx/packages/prpc-client/.gitignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-02-24T23:07:10Z",
+      "side": 1,
+      "message": "You are right. I didn\u0027t consider pinning dependencies used in dev process. We should commit package-lock.json.\nMy misunderstanding came from that in npm, package-lock.json is not published and in rust, cargo.lock file is automatically git ignored when the project is initialized as a library.\nAdded package-lock to git.",
+      "parentUuid": "2f0918e9_ebeda0d8",
+      "revId": "5af57df83b4d38baa807239bc77006773cc8c78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f4bac25_e7d3ff37",
         "filename": "crdx/packages/prpc-client/src/prpc-client.ts",
         "patchSetId": 3
