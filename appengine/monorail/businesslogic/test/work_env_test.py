@@ -3382,6 +3382,39 @@ class WorkEnvTest(unittest.TestCase):
       with self.work_env as we:
         we.CreateHotlist('name', 'foo', 'bar', [], [], True)
 
+  def testUpdateHotlist(self):
+    """We can update a hotlist."""
+    hotlist = self.work_env.services.features.TestAddHotlist(
+        'myhotlist', summary='old sum', owner_ids=[self.user_1.user_id],
+        description='old desc', hotlist_id=459, is_private=True)
+
+    self.SignIn(user_id=self.user_1.user_id)
+    with self.work_env as we:
+      we.UpdateHotlist(
+          hotlist.hotlist_id, hotlist_name='MyHotlist', summary='new sum',
+          description='new desc', owner_id=self.user_2.user_id,
+          add_editor_ids=[self.user_1.user_id, self.user_2.user_id],
+          is_private=False)
+      updated_hotlist = we.GetHotlist(hotlist.hotlist_id)
+
+    expected_hotlist = features_pb2.Hotlist(
+        hotlist_id=hotlist.hotlist_id, name='MyHotlist', summary='new sum',
+        description='new desc', owner_ids=[self.user_2.user_id],
+        editor_ids=[self.user_1.user_id], is_private=False)
+    self.assertEqual(updated_hotlist, expected_hotlist)
+
+  def testUpdateHotlist_NoChanges(self):
+    pass
+
+  def testUpdateHotlist_HotlistNotFound(self):
+    pass
+
+  def testUpdateHotlist_InvalidName(self):
+    pass
+
+  def testUpdateHotlist_HotlistAlreadyExists(self):
+    pass
+
   def testUpdateHotlistSettings_AdminCanMakeChange(self):
     """Admins can update hotlist settings."""
     hotlist = self.work_env.services.features.TestAddHotlist(
