@@ -22,6 +22,30 @@
       "revId": "f722dfa13502f486d8929ec66dc9c2d26c55d06e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015f0ad4_cee4ed7e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-02-25T20:28:31Z",
+      "side": 1,
+      "message": "I missed it. the first plan was rolling it out after update dependencies. Will recheck all code",
+      "parentUuid": "762c2090_3e7d087e",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 45
+      },
+      "revId": "f722dfa13502f486d8929ec66dc9c2d26c55d06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
