@@ -16,6 +16,24 @@
       "revId": "a6e59d73de3f762d00b6c0c953a9b85448f0f163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2643e1aa_154b47cf",
+        "filename": "crdx/packages/prpc-client/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-02-25T23:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1c6996_7f86597e",
+      "revId": "a6e59d73de3f762d00b6c0c953a9b85448f0f163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
