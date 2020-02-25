@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d407dd62_63d27829",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/autotest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-25T23:52:46Z",
+      "side": 1,
+      "message": "I think the name \"--offload-dir\" will cause confusion in autoserv (since gs_offloader already offloads all of results directory).\n\n--synchronous-offload-dir is better (though longer)",
+      "range": {
+        "startLine": 110,
+        "startChar": 23,
+        "endLine": 110,
+        "endChar": 35
+      },
+      "revId": "18c55b4a7d25b45857f5d6275aec290a0c2f0384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
