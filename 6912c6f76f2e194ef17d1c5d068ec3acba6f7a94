@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0e28305_b224cd6b",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists_prpc_pb2.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-25T22:23:29Z",
+      "side": 1,
+      "message": "Ignore these auto-generated files. \nThere was a proto change made previously where the accompanying auto-generated files were not updated. \nI accidentally ran `make prpc_v1` which updated these and there\u0027s no easy way to undo it",
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
