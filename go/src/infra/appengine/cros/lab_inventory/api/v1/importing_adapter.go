@@ -334,7 +334,7 @@ func createDutState(states *[]*lab.DutState, olddata *inventory.CommonDeviceSpec
 	peri := olddata.GetLabels().GetPeripherals()
 	*states = append(*states, &lab.DutState{
 		Id:                  &lab.ChromeOSDeviceID{Value: olddata.GetId()},
-		Servo:               boolToDutState(peri.GetServo()),
+		Servo:               lab.PeripheralState(peri.GetServoState()),
 		Chameleon:           boolToDutState(peri.GetChameleon()),
 		AudioLoopbackDongle: boolToDutState(peri.GetAudioLoopbackDongle()),
 	})
