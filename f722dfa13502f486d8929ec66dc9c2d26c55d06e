@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762c2090_3e7d087e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-25T19:22:11Z",
+      "side": 1,
+      "message": "as you haven\u0027t remove all servo test dependencies, you should set both servo and servo state here so that label-servo and label-servo_state appear together.",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 45
+      },
+      "revId": "f722dfa13502f486d8929ec66dc9c2d26c55d06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
