@@ -13,6 +13,7 @@ from google.protobuf import timestamp_pb2
 from api import resource_name_converters as rnc
 from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import issue_objects_pb2
+from framework import framework_bizobj
 
 
 def ConvertHotlist(hotlist):
@@ -104,3 +105,33 @@ def ConvertHotlistItems(cnxn, hotlist_id, items, services):
       api_items.append(api_item)
 
   return api_items
+
+
+# Users
+
+def ConvertUsers(cnxn, services, user_ids, user_auth, project):
+  # type: MonorailConnection, Sequence[int], AuthData, Services, Project ->
+  #   Sequence[api_proto.user_objects_pb2.User]
+  """Convert a Sequence of protorpc Users into a Sequence of protoc Users.
+
+  Args:
+    cnxn: MonorailConnection object.
+    services: Services object for connections to backend services.
+    user_auth: Authdata object that identifies the logged in user.
+    project: Project PB that the logged in user is viewing the users in.
+
+  Returns:
+    Sequence of protoc User objects.
+  """
+  api_users = []
+  names_by_id = rnc.ConvertUserNames(user_ids)
+  users_by_id = services.user.GetUsersByIDs(cnxn, list(set(user_ids)))
+  display_names_by_id = framework_bizobj.CreateUserDisplayNames(
+      cnxn, services, user_auth, users_by_id.values(), project)
+  for user_id in user_ids:
+    user = users_by_id.get(user_id)
+    api_users.append(user_objects_pb2.User(
+        name=names_by_id.get(user_id),
+        display_name=display_names_by_id.get(user_id),
+        availability_message=user.vacation_message))
+  return api_users

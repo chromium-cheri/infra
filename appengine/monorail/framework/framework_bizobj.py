@@ -22,6 +22,7 @@ from third_party import six
 import settings
 from framework import framework_constants
 from proto import tracker_pb2
+from services import client_config_svc
 
 
 # Pattern to match a valid project name.  Users of this pattern MUST use
@@ -46,6 +47,42 @@ RE_COLUMN_NAME = r'\w+[\w+-.]*\w+'
 
 # Compiled regexp to match a valid column specification.
 RE_COLUMN_SPEC = re.compile('(%s(\s%s)*)*$' % (RE_COLUMN_NAME, RE_COLUMN_NAME))
+
+
+# TODO(crbug/monorail/7238): allow checking for multiple projects for Hotlists.
+def CreateUserDisplayNames(user_auth, users, project):
+  # type: AuthData, Colections[user_pb2.User], project_pb2.Project ->
+  #   Mapping[int, str]
+  """Create the display names of the given users based on the current user and
+      project.
+
+  Args:
+    user_auth: AuthData object that identifies the logged in user.
+    users: Collection of User PB objects.
+    project: Project PB that the logged in user is viewing the users in.
+
+  Returns:
+    A Dict of user_ids to display names. If a given User does not have an email,
+      the email will be an empty string.
+  """
+  display_names = {}
+  for user in users:
+    if user.user_id == framework_constants.DELETED_USER_ID:
+      display_names[user.user_id] = framework_constants.DELETED_USER_NAME
+    elif not user.email:
+      display_names[user.user_id] = ''
+    elif user.email in client_config_svc.GetServiceAccountMap():
+        display_names[user.user_id] = client_config_svc.GetServiceAccountMap()[
+            user.email]
+    elif framework_views._ShouldRevealEmail(
+        user_auth, project, user.email) or not user.obscure_email:
+      #TODO(crbug/monorail/7238): Move ShouldRevealEmail to framework_bizobj.
+      display_names[user.user_id] = user.email
+    else:
+      # TODO(crbug/monorail/7238): Move ObscuredEmail to framework_bizobj.
+      display_names[user.user_id] = testing_helpers.ObscuredEmail(user.email)
+
+  return display_names
 
 
 def IsValidProjectName(s):
