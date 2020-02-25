@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "835786aa_3eac018e",
+        "filename": "appengine/monorail/static_src/elements/issue-entry/mr-issue-entry-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-25T20:51:15Z",
+      "side": 1,
+      "message": "Would it makes sense to name this test based on the use case being tested rather than the implementation? ie: \"redirects user to login if logged out\" or something.",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "9f8c36685d19327560a0377bf7db3749f4a82e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802ee2c9_405e7425",
+        "filename": "appengine/monorail/static_src/elements/issue-entry/mr-issue-entry-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-25T20:51:15Z",
+      "side": 1,
+      "message": "Are these lines necessary? It looks like they do the same setup that beforeEach does.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "9f8c36685d19327560a0377bf7db3749f4a82e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b26921_93acc99f",
+        "filename": "appengine/monorail/static_src/elements/issue-entry/mr-issue-entry-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-25T20:51:15Z",
+      "side": 1,
+      "message": "I think this can be removed too (and in the below test) - Updates should still happen even if an element remains connected to the DOM.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "9f8c36685d19327560a0377bf7db3749f4a82e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0846305a_22d26e53",
+        "filename": "appengine/monorail/static_src/elements/issue-entry/mr-issue-entry-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-25T20:51:15Z",
+      "side": 1,
+      "message": "Perhaps \u0027shows page when logged in\u0027 or something similar instead?",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "9f8c36685d19327560a0377bf7db3749f4a82e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
