@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be1c6996_7f86597e",
+        "filename": "crdx/packages/prpc-client/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-02-25T19:02:28Z",
+      "side": 1,
+      "message": "prepublish seems to be deprecated [1] though I don\u0027t see any complaints when I run npm run prepublish and I\u0027m on npm version 6.13.0\nhttps://docs.npmjs.com/misc/scripts#deprecation-note",
+      "revId": "a6e59d73de3f762d00b6c0c953a9b85448f0f163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
