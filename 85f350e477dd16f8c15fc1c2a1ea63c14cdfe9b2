@@ -16,6 +16,24 @@
       "revId": "85f350e477dd16f8c15fc1c2a1ea63c14cdfe9b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6854105a_1747cded",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T20:56:31Z",
+      "side": 1,
+      "message": "We don\u0027t anticipate this actually happening. The work_env.RemoveHotlistEditors that I will add after this should check if there are actually valid editors to be removed and if not would not call this method at all.\nthanks for pointing this out\nso exceptional case \u003d\u003e should raise exception, I believe?",
+      "parentUuid": "d818a2d3_4b3a6171",
+      "revId": "85f350e477dd16f8c15fc1c2a1ea63c14cdfe9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
