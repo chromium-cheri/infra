@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "7a2553c7_c1c338f1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:50:13Z",
+      "side": 1,
+      "message": "To clarify, I am now proposing that we show only line and branch information in the table. C++ will have only line info, Java will have both branch and line info. Does that seem reasonable?",
+      "parentUuid": "70f32d84_8519c071",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 43
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cee56478_355d1621",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
