@@ -80,14 +80,14 @@ func (c *runTestRun) innerRun(a subcommands.Application, args []string, env subc
 }
 
 func (c *runTestRun) response(r *atutil.Result) *phosphorus.RunTestResponse {
+	resp := &phosphorus.RunTestResponse{
+		ResultsDir: r.ResultsDir,
+		State:      phosphorus.RunTestResponse_FAILED,
+	}
 	if r.Success() {
-		return &phosphorus.RunTestResponse{
-			State: phosphorus.RunTestResponse_SUCCEEDED,
-		}
+		resp.State = phosphorus.RunTestResponse_SUCCEEDED
 	}
-	return &phosphorus.RunTestResponse{
-		State: phosphorus.RunTestResponse_FAILED,
-	}
+	return resp
 }
 
 func validateRunTestRequest(r phosphorus.RunTestRequest) error {

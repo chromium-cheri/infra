@@ -110,7 +110,9 @@ func createOutputDir(a *autotest.AutoservArgs) error {
 //
 // Result.TestsFailed is always zero.
 func runTask(ctx context.Context, c autotest.Config, a *autotest.AutoservArgs, w io.Writer) (*Result, error) {
-	r := &Result{}
+	r := &Result{
+		ResultsDir: a.ResultsDir,
+	}
 	cmd := autotest.AutoservCommand(c, a)
 	cmd.Stdout = w
 	cmd.Stderr = w
