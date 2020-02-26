@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "832690de_636a73a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-26T20:41:03Z",
+      "side": 1,
+      "message": "yes I agree, thinking to remove the backup. \n\nfollowup-removed",
+      "parentUuid": "de507d41_7525ce2e",
+      "revId": "13c5326d04f96d718ccd7c3a4ac8c3cd275777f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "baecf5c7_62d2d01f",
         "filename": "go/src/infra/cmd/labtool/audit/scanner.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "13c5326d04f96d718ccd7c3a4ac8c3cd275777f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de840986_d9daae83",
+        "filename": "go/src/infra/cmd/labtool/audit/scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-26T20:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baecf5c7_62d2d01f",
+      "revId": "13c5326d04f96d718ccd7c3a4ac8c3cd275777f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
