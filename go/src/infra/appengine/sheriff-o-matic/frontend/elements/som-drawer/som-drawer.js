@@ -13,8 +13,44 @@ const ROTATIONS = {
   ],
   'chromeos': [
     {
+      name: 'CI Bobby',
+      url: 'https://oncall.corp.google.com/chromeos-ci-eng/json',
+    },
+    {
+      name: 'Infra Deputy',
+      url: 'https://oncall.corp.google.com/chromeos-test-infra/json',
+    },
+    {
       name: 'Gardener',
-      url: 'https://rota-ng.appspot.com/legacy/sheriff_cr_cros_gardeners.json',
+      url: 'https://oncall.corp.google.com/chromeos-gardeners/json',
+    },
+    {
+      name: 'Shadow Gardener',
+      url: 'https://oncall.corp.google.com/chromeos-shadow-gardeners/json',
+    },
+    {
+      name: 'Sheriff (West)',
+      url: 'https://oncall.corp.google.com/chromeos-sheriffs-west/json',
+    },
+    {
+      name: 'Sheriff (East)',
+      url: 'https://oncall.corp.google.com/chromeos-sheriffs-east/json',
+    },
+    {
+      name: 'ARC Constable (PST)',
+      url: 'https://oncall.corp.google.com/chromeos-arc-constable-pst/json',
+    },
+    {
+      name: 'ARC Constable (non-PST)',
+      url: 'https://oncall.corp.google.com/chromeos-arc-constable-nonpst/json',
+    },
+    {
+      name: 'ChromeOS Build Team',
+      url: 'https://oncall.corp.google.com/chromeos-build-eng/json',
+    },
+    {
+      name: 'ChromeOS Toolchain Team',
+      url: 'https://oncall.corp.google.com/chromeos-toolchain/json',
     },
     {
       name: 'Morning Planner',
@@ -126,10 +162,6 @@ class SomDrawer extends Polymer.Element {
   _refreshAsync() {
     this._refresh();
     this.async(this._refreshAsync, drawerRefreshDelayMs);
-  }
-
-  _isCros(tree) {
-    return tree && tree.name === 'chromeos';
   }
 
   _treeChanged(tree) {
