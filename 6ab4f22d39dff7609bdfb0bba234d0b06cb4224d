@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "896230cf_f2ae9501",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "031a7bc6_8c36af4c",
+      "range": {
+        "startLine": 438,
+        "startChar": 23,
+        "endLine": 438,
+        "endChar": 32
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62503838_63a344df",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f866270_93bc1055",
+      "range": {
+        "startLine": 438,
+        "startChar": 4,
+        "endLine": 438,
+        "endChar": 22
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a99d26ab_2f7d22f1",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1807b4be_44246643",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a99d26ab_2f7d22f1",
+      "range": {
+        "startLine": 439,
+        "startChar": 23,
+        "endLine": 439,
+        "endChar": 33
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "64f245c6_8bc51bcb",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101ab7e3_02f5a6da",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 36
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "733a948b_0311648e",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2020-02-21T23:37:36Z",
       "side": 1,
       "message": "How will this work with Java, I think Java uses a different set of metrics.",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 43
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70f32d84_8519c071",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Java will fill out the branch coverage column and the line coverage column. It is easier to add columns to a bigquery table than it is to delete them, so I do not want to add additional Java columns such as instruction coverage unless someone specifically requests to see them.\n\nAlthough by that logic we may not need function or region data for C++ either. veenita@, do you have a preference on function and region coverage information?",
+      "parentUuid": "733a948b_0311648e",
       "range": {
         "startLine": 451,
         "startChar": 0,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "789f58fb_602c92b3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee56478_355d1621",
+      "range": {
+        "startLine": 666,
+        "startChar": 41,
+        "endLine": 666,
+        "endChar": 54
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "932a9334_805a1557",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "637047e6_c8dd9672",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932a9334_805a1557",
+      "range": {
+        "startLine": 667,
+        "startChar": 41,
+        "endLine": 667,
+        "endChar": 65
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f65d951c_51d3696e",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec64976_7a3b0d58",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T01:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65d951c_51d3696e",
+      "range": {
+        "startLine": 505,
+        "startChar": 10,
+        "endLine": 505,
+        "endChar": 22
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
