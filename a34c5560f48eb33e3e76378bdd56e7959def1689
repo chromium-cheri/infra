@@ -22,6 +22,30 @@
       "revId": "a34c5560f48eb33e3e76378bdd56e7959def1689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646a4176_24fcfb59",
+        "filename": "go/src/infra/third_party/govanityurls/vanity.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-26T20:12:52Z",
+      "side": 1,
+      "message": "Yeeeees.....",
+      "parentUuid": "abb30064_448a574e",
+      "range": {
+        "startLine": 4,
+        "startChar": 14,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "a34c5560f48eb33e3e76378bdd56e7959def1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
