@@ -81,7 +81,11 @@ func (r servoHostRegistry) getServoHost(ctx context.Context, hostname string) (*
 		}
 
 	}
-	return r[hostname].message.GetLabstation(), nil
+	labstation := r[hostname].message.GetLabstation()
+	if labstation == nil {
+		return nil, errors.Reason("device was not deployed as a labstation: %s", hostname).Err()
+	}
+	return labstation, nil
 }
 
 func looksLikeLabstation(hostname string) bool {
