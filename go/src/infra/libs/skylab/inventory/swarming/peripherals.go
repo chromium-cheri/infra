@@ -5,6 +5,8 @@
 package swarming
 
 import (
+	"fmt"
+	"strconv"
 	"strings"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
@@ -86,6 +88,15 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 			dims["label-servo_state"] = []string{labSState}
 		}
 	}
+
+	if n := p.GetWorkingBluetoothBtpeer(); n > 0 {
+		i := 1
+		dims["label-working_bluetooth_btpeer"] = []string{}
+		for int32(i) <= n {
+			dims["label-working_bluetooth_btpeer"] = append(dims["label-working_bluetooth_btpeer"], fmt.Sprint(i))
+			i++
+		}
+	}
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -106,6 +117,13 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		}
 		p.ServoState = &servoState
 		delete(d, "label-servo_state")
+	}
+
+	if v, ok := getLastStringValue(d, "label-working_bluetooth_btpeer"); ok {
+		if i, err := strconv.Atoi(v); err == nil {
+			*p.WorkingBluetoothBtpeer = int32(i)
+		}
+		delete(d, "label-working_bluetooth_btpeer")
 	}
 
 	return d

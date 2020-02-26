@@ -5,6 +5,8 @@
 package labels
 
 import (
+	"fmt"
+	"strconv"
 	"strings"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
@@ -78,6 +80,10 @@ func otherPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 		}
 	}
 
+	if p.GetWorkingBluetoothBtpeer() > 0 {
+		labels = append(labels, "working_bluetooth_btpeer:"+fmt.Sprintf("%d", p.GetWorkingBluetoothBtpeer()))
+	}
+
 	return labels
 }
 
@@ -127,6 +133,7 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) [
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 	p := ls.GetPeripherals()
+	fmt.Println(labels)
 	for i := 0; i < len(labels); i++ {
 		k, v := splitLabel(labels[i])
 		switch k {
@@ -146,6 +153,12 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 				servoState := inventory.PeripheralState(labSStateVal)
 				p.ServoState = &servoState
 			}
+		case "working_bluetooth_btpeer":
+			i, err := strconv.Atoi(v)
+			if err != nil {
+				*p.WorkingBluetoothBtpeer = 0
+			}
+			*p.WorkingBluetoothBtpeer = int32(i)
 		default:
 			continue
 		}
