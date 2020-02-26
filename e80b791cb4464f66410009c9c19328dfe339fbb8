@@ -22,6 +22,30 @@
       "revId": "e80b791cb4464f66410009c9c19328dfe339fbb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d877a8c4_07775607",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-26T19:46:02Z",
+      "side": 1,
+      "message": "Whatever timezone to use should be ok. It just for ssw to check if the response is fresh or not.",
+      "parentUuid": "ac4139ce_5b8b33db",
+      "range": {
+        "startLine": 279,
+        "startChar": 19,
+        "endLine": 279,
+        "endChar": 22
+      },
+      "revId": "e80b791cb4464f66410009c9c19328dfe339fbb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
