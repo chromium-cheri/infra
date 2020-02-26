@@ -178,7 +178,10 @@ type Result struct {
 	osutil.RunResult
 	// Exit is the exit status for the autoserv command, if
 	// autoserv was run.
-	Exit        int
+	Exit int
+	// ResultsDir is the absolute path to the results directory populated
+	// by the autoserv command.
+	ResultsDir  string
 	TestsFailed int
 }
 

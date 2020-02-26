@@ -76,20 +76,24 @@ func (c *runTestRun) innerRun(a subcommands.Application, args []string, env subc
 	if err != nil {
 		return err
 	}
-	return writeJSONPb(c.outputPath, c.response(ar))
+	return writeJSONPb(c.outputPath, runTestResponse(ar))
 }
 
-func (c *runTestRun) response(r *atutil.Result) *phosphorus.RunTestResponse {
-	var s phosphorus.RunTestResponse_State
-	switch {
-	case r.Success():
-		s = phosphorus.RunTestResponse_SUCCEEDED
-	case r.RunResult.Aborted:
-		s = phosphorus.RunTestResponse_ABORTED
-	default:
-		s = phosphorus.RunTestResponse_FAILED
+func runTestResponse(r *atutil.Result) *phosphorus.RunTestResponse {
+	return &phosphorus.RunTestResponse{
+		ResultsDir: r.ResultsDir,
+		State:      runTestState(r),
 	}
-	return &phosphorus.RunTestResponse{State: s}
+}
+
+func runTestState(r *atutil.Result) phosphorus.RunTestResponse_State {
+	if r.Success() {
+		return phosphorus.RunTestResponse_SUCCEEDED
+	}
+	if r.RunResult.Aborted {
+		return phosphorus.RunTestResponse_ABORTED
+	}
+	return phosphorus.RunTestResponse_FAILED
 }
 
 func validateRunTestRequest(r phosphorus.RunTestRequest) error {
@@ -135,6 +139,6 @@ func runTestStep(ctx context.Context, r phosphorus.RunTestRequest) (*atutil.Resu
 	if err != nil {
 		return nil, errors.Wrap(err, "run test")
 	}
-
+	ar.ResultsDir = dir
 	return ar, nil
 }

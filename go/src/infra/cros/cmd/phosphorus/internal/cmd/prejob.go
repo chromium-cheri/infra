@@ -163,5 +163,6 @@ func runReset(ctx context.Context, r phosphorus.PrejobRequest) (*atutil.Result, 
 	if err != nil {
 		return nil, errors.Wrap(err, "run reset")
 	}
+	ar.ResultsDir = fullPath
 	return ar, nil
 }
