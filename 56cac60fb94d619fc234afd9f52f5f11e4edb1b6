@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a49108c_3115dd01",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T19:15:50Z",
+      "side": 1,
+      "message": "Note many of our test files are mix between using the \"mox\" and \"mock\" package.\n\nWe want to move towards \"mock\"\nEventually we will be able to reuse a lot of our \"mock\" setup code so we don\u0027t have to repeat things like this (as much as we do now) for each different method we need to test.",
+      "revId": "56cac60fb94d619fc234afd9f52f5f11e4edb1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
