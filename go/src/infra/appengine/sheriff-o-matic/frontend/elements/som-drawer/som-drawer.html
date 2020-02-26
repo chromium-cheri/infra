@@ -112,10 +112,6 @@
     </h2>
 
     <iron-collapse id="onCallMenu" opened no-animation>
-      <template is="dom-if" if="[[_isCros(tree)]]">
-        <iframe
-          src="https://frog.googleplex.com/?rota=chromeos-gardeners,chromeos-shadow-gardeners,chromeos-sheriffs-west,chromeos-sheriffs-east,chromeos-arc-constable-pst,chromeos-arc-constable-nonpst,chromeos-ci-eng,chromeos-build-eng,chromeos-toolchain,chromeos-test-infra&showEscChain=true"></iframe>
-      </template>
       <label>Trooper (<a href="https://goto.google.com/bugatrooper" target="_blank">go/bugatrooper</a>)</label>
       <ul id="currentTroopers">
         <template is="dom-repeat" items="[[_troopers]]" as="trooper">
