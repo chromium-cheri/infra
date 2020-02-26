@@ -857,6 +857,36 @@ Delete.assert_called_once_with(
         ],
         commit=False)
 
+  def SetUpRemoveHotlistEditors(self, hotlist):
+    self.features_service.GetHotlist = mock.Mock(return_value=hotlist)
+    self.features_service.hotlist2user_tbl.Delete = mock.Mock()
+
+  def testRemoveHotlistEditors(self):
+    hotlist = fake.Hotlist(
+        hotlist_name='hotlist',
+        hotlist_id=456,
+        owner_ids=[111],
+        editor_ids=[222, 333, 444])
+    self.SetUpRemoveHotlistEditors(hotlist)
+    remove_editor_ids = [222, 333]
+    self.features_service.RemoveHotlistEditors(
+        self.cnxn, hotlist.hotlist_id, remove_editor_ids=remove_editor_ids)
+    self.features_service.hotlist2user_tbl.Delete.assert_called_once_with(
+        self.cnxn, hotlist_id=hotlist.hotlist_id, user_id=remove_editor_ids)
+    self.assertEqual(hotlist.editor_ids, [444])
+
+  def testRemoveHotlistEditors_NoOp(self):
+    hotlist = fake.Hotlist(
+        hotlist_name='hotlist',
+        hotlist_id=456,
+        owner_ids=[111],
+        editor_ids=[222, 333, 444])
+    self.SetUpRemoveHotlistEditors(hotlist)
+    self.features_service.RemoveHotlistEditors(
+        self.cnxn, hotlist.hotlist_id, remove_editor_ids=[])
+    self.features_service.hotlist2user_tbl.Delete.assert_not_called()
+    self.assertEqual(hotlist.editor_ids, [222, 333, 444])
+
   def SetUpUpdateHotlistItemsFields(self, hotlist_id, issue_ids):
     hotlist_rows = [(hotlist_id, 'hotlist', '', '', True, '')]
     insert_rows = [(345, 11, 112, 333, 2002, ''),
