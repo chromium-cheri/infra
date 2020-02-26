@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d818a2d3_4b3a6171",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-26T20:24:40Z",
+      "side": 1,
+      "message": "For my own understanding, do we anticipate that it will be common for this be called with an empty list or would that be an exceptional case? Trying to understand if it makes sense to raise an exception here vs. returning silently.",
+      "revId": "85f350e477dd16f8c15fc1c2a1ea63c14cdfe9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
