@@ -16,6 +16,8 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+
 	"github.com/golang/protobuf/ptypes"
 	build_api "go.chromium.org/chromiumos/infra/proto/go/chromite/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -103,6 +105,8 @@ func (g *Generator) getUnsupportedDependencies() []string {
 	return unsupported.ToSlice()
 }
 
+const displayNameKey = "label"
+
 // GenerateArgs generates request.Args, combining all the inputs to
 // argsGenerator.
 func (g *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
@@ -123,7 +127,8 @@ func (g *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
 
 	kv := g.baseKeyvals()
 	g.updateWithInvocationKeyvals(kv)
-	g.addKeyvalsForDisplayName(ctx, kv)
+	displayName := g.displayName(ctx, kv)
+	kv[displayNameKey] = displayName
 
 	cmd := &worker.Command{
 		ClientTest:      isClient,
@@ -149,6 +154,7 @@ func (g *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
 		ProvisionableDimensions: provisionableDimensions,
 		StatusTopic:             g.params.GetNotification().GetPubsubTopic(),
 		SwarmingTags:            g.swarmingTags(cmd),
+		Test:                    g.testRunnerRequest(isClient, displayName),
 		Timeout:                 timeout,
 	}, nil
 
@@ -245,14 +251,11 @@ func (g *Generator) timeout() (time.Duration, error) {
 	return duration, nil
 }
 
-func (g *Generator) addKeyvalsForDisplayName(ctx context.Context, kv map[string]string) {
-	const displayNameKey = "label"
-
+func (g *Generator) displayName(ctx context.Context, kv map[string]string) string {
 	if g.invocation.DisplayName != "" {
-		kv[displayNameKey] = g.invocation.DisplayName
-		return
+		return g.invocation.DisplayName
 	}
-	kv[displayNameKey] = g.constructDisplayNameFromRequestParams(ctx, kv)
+	return g.constructDisplayNameFromRequestParams(ctx, kv)
 }
 
 const (
@@ -371,4 +374,18 @@ func extractBuilds(deps []*test_platform.Request_Params_SoftwareDependency) (*bu
 		}
 	}
 	return b, nil
+}
+
+func (g *Generator) testRunnerRequest(isClient bool, displayName string) *skylab_test_runner.Request_Test {
+	return &skylab_test_runner.Request_Test{
+		Harness: &skylab_test_runner.Request_Test_Autotest_{
+			Autotest: &skylab_test_runner.Request_Test_Autotest{
+				DisplayName:  displayName,
+				IsClientTest: isClient,
+				Name:         g.invocation.Test.Name,
+				Keyvals:      g.invocation.ResultKeyvals,
+				TestArgs:     g.invocation.TestArgs,
+			},
+		},
+	}
 }
