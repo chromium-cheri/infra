@@ -19,6 +19,109 @@
     },
     {
       "key": {
+        "uuid": "1fa6cdfc_62ed050b",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-26T00:37:57Z",
+      "side": 1,
+      "message": "Type annotations?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "635ea2ae_b54b14eb",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-26T00:37:57Z",
+      "side": 1,
+      "message": "Non-blocking: for future CLs, it can be speed review if refactors/renames are separated from functional changes and new code.",
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f59be9bc_94b4fb5a",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-26T00:37:57Z",
+      "side": 1,
+      "message": "Type annotations?",
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bc0fd5b_c52d65cc",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-26T00:37:57Z",
+      "side": 1,
+      "message": "Is the consumer of this method coming in a future CL or is there another file that wasn\u0027t included in this changelist?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47404b76_8b6bf092",
+        "filename": "appengine/monorail/framework/test/framework_bizobj_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-02-26T00:37:57Z",
+      "side": 1,
+      "message": "This is very thorough unit test coverage. Thanks Joanna!",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1ec877f_b9c9d15e",
         "filename": "appengine/monorail/testing/testing_helpers.py",
         "patchSetId": 5
