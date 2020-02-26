@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "17b925e9_6876bd8d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1388110
+      },
+      "writtenOn": "2020-02-26T19:24:22Z",
+      "side": 1,
+      "message": "Hello\n\nThe requirements is to get the code coverage numbers per OS,Component,Team and Directory.\n\nIt is fine if it is Line and Branch coverage. Ideally if there is a link to the file , I can link from PLX dashboard to the code coverage tool.",
+      "parentUuid": "7a2553c7_c1c338f1",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 43
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cee56478_355d1621",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
