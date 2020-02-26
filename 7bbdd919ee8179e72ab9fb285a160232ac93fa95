@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5de3b727_45c46782",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 4028,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T02:00:45Z",
+      "side": 1,
+      "message": "because self.hotlist in setup() adds a hotlist to user 111\nchanging user here to 444 so there\u0027s not conflict.\n\nI considered leaving a TODO for having these tests reuse the self.hotlist\nbut that doesn\u0027t make much sense for these tests.",
+      "range": {
+        "startLine": 4028,
+        "startChar": 19,
+        "endLine": 4028,
+        "endChar": 22
+      },
+      "revId": "7bbdd919ee8179e72ab9fb285a160232ac93fa95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
