@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "f57f6eef_f0f48ca1",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T02:11:28Z",
+      "side": 1,
+      "message": "right, sry forgot to add when i did the copy paste",
+      "parentUuid": "1fa6cdfc_62ed050b",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 11
+      },
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "635ea2ae_b54b14eb",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
@@ -56,6 +80,24 @@
       "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a3091f1_09427e31",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T02:11:28Z",
+      "side": 1,
+      "message": "yeah agree, this was bigger than my ideal. will be more disciplined in future",
+      "parentUuid": "635ea2ae_b54b14eb",
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "562febdf_eca72eab",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T02:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f59be9bc_94b4fb5a",
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bc0fd5b_c52d65cc",
         "filename": "appengine/monorail/framework/framework_bizobj.py",
         "patchSetId": 5
@@ -87,6 +147,30 @@
       "writtenOn": "2020-02-26T00:37:57Z",
       "side": 1,
       "message": "Is the consumer of this method coming in a future CL or is there another file that wasn\u0027t included in this changelist?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "6912c6f76f2e194ef17d1c5d068ec3acba6f7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c58bdc_881492d6",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T02:11:28Z",
+      "side": 1,
+      "message": "yes, this will be called a lot in upcoming API CLs\n\nv0 relies on existing UserView code (https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/framework/framework_views.py;l\u003d78?q\u003dUserView\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F)\n\nto calculate user display info\n\nThis code is mean to replace our need to depend on UserView for v3, because UserView has a lot of stuff we don\u0027t need and was written with ezt in mind.",
+      "parentUuid": "7bc0fd5b_c52d65cc",
       "range": {
         "startLine": 107,
         "startChar": 4,
