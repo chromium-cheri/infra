@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4df6f41_883defd3",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "include \"Next available tag: n\" n \u003d the tag number we\u0027d assign to the next field we add\n\nfor IssueTemplate\nand TemplatePrivacy enum\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/issues.proto;l\u003d45",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4935b6_4c7a00b6",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "add comment here and for every field and enum\nhttps://aip.dev/192",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e52d9ddf_c7467bc3",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "please follow similar wording set by issues and hotlist service\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/issues.proto;l\u003d15",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dead52fb_7b3fef97",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "Please include \"Next available tag",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bef8786_51f1dc32",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "please include a `page_size` and `page_token` field\n\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/issues.proto;l\u003d69",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12387ccd_8dbbcad0",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "include next available tag",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62823834_c872628f",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "include a comment above every field",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f2a90c_042e20a7",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-02-26T22:57:42Z",
+      "side": 1,
+      "message": "include a `next_page_token` field even if we\u0027re not ready to populate it yet\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/issues.proto;l\u003d91",
+      "revId": "f6e7501d880514954aa544511d9d74c2ae478b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
