@@ -309,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "4758d21b_a4cdcaa0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-02-26T19:49:48Z",
+      "side": 1,
+      "message": "\u003e sgtm, however, in the latest patchset, the code doesn\u0027t reflect your proposal, do you plan to have another patchset to remove functions and regions?\n\nYes, I plan to remove that in the next patchset.\n\n\u003e It is fine if it is Line and Branch coverage. Ideally if there is a link to the file , I can link from PLX dashboard to the code coverage tool.\n\nGreat, I will look into generating a link to the tool.",
+      "parentUuid": "110bc0ca_71159ff7",
+      "range": {
+        "startLine": 451,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 43
+      },
+      "revId": "6ab4f22d39dff7609bdfb0bba234d0b06cb4224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cee56478_355d1621",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
