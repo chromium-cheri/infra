@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b8377987_0f9ed501",
+        "filename": "appengine/monorail/static_src/elements/issue-entry/mr-issue-entry-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-26T22:02:52Z",
+      "side": 1,
+      "message": "Gotcha, thanks for explaining.",
+      "parentUuid": "5777f8a3_ffbeccbd",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "9f8c36685d19327560a0377bf7db3749f4a82e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40b26921_93acc99f",
         "filename": "appengine/monorail/static_src/elements/issue-entry/mr-issue-entry-page.test.js",
         "patchSetId": 2
