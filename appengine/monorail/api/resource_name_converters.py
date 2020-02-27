@@ -22,6 +22,10 @@ from framework import exceptions
 from project import project_constants
 
 # Constants that hold regex patterns for resource names.
+PROJECT_NAME_PATTERN = (r'projects\/(?P<project_name>%s)' %
+                 project_constants.PROJECT_NAME_PATTERN)
+PROJECT_NAME_RE = re.compile(r'%s$' % PROJECT_NAME_PATTERN)
+
 HOTLIST_PATTERN = r'hotlists\/(?P<hotlist_id>\d+)'
 HOTLIST_NAME_RE = re.compile(r'%s$' % HOTLIST_PATTERN)
 HOTLIST_ITEM_NAME_RE = re.compile(
@@ -300,3 +304,23 @@ def ConvertUserNames(user_ids):
     user_ids_to_names[user_id] = USER_NAME_TMPL.format(user_id=user_id)
 
   return user_ids_to_names
+
+
+# Projects
+
+def IngestProjectName(name):
+  # str -> str
+  """Takes a Project resource name and returns the project name.
+
+  Args:
+    name: Resource name of a Project.
+
+  Returns:
+    The project's name
+
+  Raises:
+    InputException if the given name does not have a valid format.
+  """
+  match = _GetResourceNameMatch(name, PROJECT_NAME_RE)
+  return match.group('PROJECT_NAME_RE')
+
