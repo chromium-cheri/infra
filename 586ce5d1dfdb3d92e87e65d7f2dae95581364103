@@ -172,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "593b0350_85ac7b2d",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-27T23:37:54Z",
+      "side": 1,
+      "message": "I recalled my thought which is just don\u0027t want to make an array with length 0... but I\u0027m ok with the changes if all reviewers think it\u0027s needed",
+      "parentUuid": "99ed826e_8bcf679c",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0cca5a6_1836702c",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 1
