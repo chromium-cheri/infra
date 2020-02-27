@@ -5,9 +5,15 @@
 package datastore
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
+
+	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
+
+	apibq "infra/appengine/cros/lab_inventory/api/bigquery"
 )
 
 // DeviceOpResult is the common response of all device-related datastore
@@ -35,6 +41,33 @@ func (rs DeviceOpResults) filter(f func(*DeviceOpResult) bool) []DeviceOpResult 
 		}
 	}
 	return result
+}
+
+// ToLabInventory converts a DeviceOpResult to a LabInventory item with the same content.
+func (d *DeviceOpResult) ToLabInventory() (*apibq.LabInventory, error) {
+	var dev *lab.ChromeOSDevice
+	id := ""
+	hostname := ""
+	if d == nil {
+		return nil, fmt.Errorf("deviceOpResult cannot be nil")
+	}
+	if d.Err != nil {
+		return nil, fmt.Errorf("failed device response: %s", d.Err)
+	}
+	if d.Entity != nil {
+		id = string(d.Entity.ID)
+		hostname = d.Entity.Hostname
+		if err := d.Entity.GetCrosDeviceProto(dev); err != nil {
+			return nil, fmt.Errorf("get device proto: %s", err)
+		}
+	}
+	utime, _ := ptypes.TimestampProto(d.Timestamp)
+	return &apibq.LabInventory{
+		Id:          id,
+		Hostname:    hostname,
+		Device:      dev,
+		UpdatedTime: utime,
+	}, nil
 }
 
 // Passed generates the list of devices passed the operation.
