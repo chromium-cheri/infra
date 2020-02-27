@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef16e49_640dbb7c",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-27T20:43:17Z",
+      "side": 1,
+      "message": "Just use one format for this instead of add+format?",
+      "range": {
+        "startLine": 84,
+        "startChar": 44,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4c3382_b527fecc",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-27T20:43:17Z",
+      "side": 1,
+      "message": "forgot this?",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdd756d_20981f7e",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-27T20:43:17Z",
+      "side": 1,
+      "message": "link to bug will probably be helpful in the future.",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffb5ebe_9eb0bd6c",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-27T20:43:17Z",
+      "side": 1,
+      "message": "I think this can be simplified\n\n n :\u003d p.GetWorkingBluetoothBtpeer()\n var btpeers []string\n for i :\u003d int32(1); i \u003c n; i++ {\n   btpeers \u003d append(btpeers, strconv.Itoa(i))\n }\n if len(btpeers) \u003e 0 {  // This check may not even be needed, but not sure.\n   dims[\"...\"] \u003d btpeers\n }\n\nless indentation, only assigning to map once.",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0cca5a6_1836702c",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-27T20:43:17Z",
+      "side": 1,
+      "message": "You can\u0027t rely on the order I think, you should get the max value.",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
