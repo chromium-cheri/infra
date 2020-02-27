@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "acdb0c97_6386b878",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-27T22:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef16e49_640dbb7c",
+      "range": {
+        "startLine": 84,
+        "startChar": 44,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac4c3382_b527fecc",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2020-02-27T20:43:17Z",
       "side": 1,
       "message": "forgot this?",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a667b2f_ca089d83",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-27T22:27:23Z",
+      "side": 1,
+      "message": "oops, removed",
+      "parentUuid": "ac4c3382_b527fecc",
       "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "067257aa_c66a36fc",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-27T22:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbdd756d_20981f7e",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fffb5ebe_9eb0bd6c",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 1
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "8ae19822_872ab362",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-27T22:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fffb5ebe_9eb0bd6c",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0cca5a6_1836702c",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 1
@@ -87,6 +165,24 @@
       "writtenOn": "2020-02-27T20:43:17Z",
       "side": 1,
       "message": "You can\u0027t rely on the order I think, you should get the max value.",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faba920c_4ac9a70c",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-27T22:27:23Z",
+      "side": 1,
+      "message": "we add the value by order, so the last one is the max one? anyway, sort it...",
+      "parentUuid": "a0cca5a6_1836702c",
       "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
