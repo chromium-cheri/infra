@@ -146,7 +146,7 @@ CREATE TABLE FieldDef2Admin (
 
 CREATE TABLE FieldDef2Editor (
   field_id INT NOT NULL,
-  user_id INT UNSIGNED NOT NULL,
+  editor_id INT UNSIGNED NOT NULL,
   project_id SMALLINT UNSIGNED NOT NULL,
 
   PRIMARY KEY (field_id, user_id),
