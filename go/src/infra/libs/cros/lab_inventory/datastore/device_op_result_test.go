@@ -57,6 +57,58 @@ func TestToLabInventory(t *testing.T) {
 	}
 }
 
+var testToLabInventorySeqData = []struct {
+	name   string
+	in     DeviceOpResults
+	out    []*apibq.LabInventory
+	isGood bool
+}{
+	{
+		"nil is failure",
+		DeviceOpResults(nil),
+		nil,
+		false,
+	},
+	{
+		"empty successfully produces nothing",
+		DeviceOpResults([]DeviceOpResult{}),
+		[]*apibq.LabInventory{},
+		true,
+	},
+	{
+		"just timestamp",
+		[]DeviceOpResult{
+			{
+				Timestamp: time.Unix(42, 67),
+			},
+		},
+		[]*apibq.LabInventory{
+			{
+				UpdatedTime: timestampOrPanic(time.Unix(42, 67)),
+			},
+		},
+		true,
+	},
+}
+
+func TestToLabInventorySeq(t *testing.T) {
+	t.Parallel()
+	for _, tt := range testToLabInventorySeqData {
+		t.Run(tt.name, func(t *testing.T) {
+			out, err := tt.in.ToLabInventorySeq()
+			isGood := err == nil
+			if isGood != tt.isGood {
+				t.Errorf("error mismatch: expected (%v) got (%v) err was (%#v)", tt.isGood, isGood, err)
+			}
+			diff := cmp.Diff(tt.out, out)
+			if diff != "" {
+				msg := fmt.Sprintf("unexpected diff (%s)", diff)
+				t.Errorf("%s", msg)
+			}
+		})
+	}
+}
+
 func timestampOrPanic(t time.Time) *timestamp.Timestamp {
 	out, err := ptypes.TimestampProto(t)
 	if err != nil {

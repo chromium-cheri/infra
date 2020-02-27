@@ -12,6 +12,7 @@ import (
 	"github.com/golang/protobuf/ptypes"
 
 	lab "go.chromium.org/chromiumos/infra/proto/go/lab"
+	"go.chromium.org/luci/common/errors"
 
 	apibq "infra/appengine/cros/lab_inventory/api/bigquery"
 )
@@ -68,6 +69,28 @@ func (d *DeviceOpResult) ToLabInventory() (*apibq.LabInventory, error) {
 		Device:      dev,
 		UpdatedTime: utime,
 	}, nil
+}
+
+// ToLabInventorySeq converts a DeviceOpResults into a sequence of
+// items that can be committed to the inventory.
+func (rs DeviceOpResults) ToLabInventorySeq() ([]*apibq.LabInventory, error) {
+	if rs == nil {
+		return nil, fmt.Errorf("deviceOpResult cannot be nil")
+	}
+	out := make([]*apibq.LabInventory, len(rs))
+	merr := errors.NewMultiError()
+	for i, dev := range rs {
+		item, err := dev.ToLabInventory()
+		if err != nil {
+			merr = append(merr, err)
+			continue
+		}
+		out[i] = item
+	}
+	if len(merr) == 0 {
+		return out, nil
+	}
+	return nil, merr
 }
 
 // Passed generates the list of devices passed the operation.
