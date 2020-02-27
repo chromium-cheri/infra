@@ -171,6 +171,14 @@ var fullLabels = []string{
 	"wificell",
 }
 
+const fullTextProtoSpecial = `
+variant: ""
+`
+
+var fullLabelsSpecial = []string{
+	"variant:",
+}
+
 func TestConvertEmpty(t *testing.T) {
 	t.Parallel()
 	ls := inventory.SchedulableLabels{}
@@ -291,3 +299,32 @@ func TestRevertFull(t *testing.T) {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
+
+//func TestConvertSpecial(t *testing.T) {
+//	t.Parallel()
+//	var ls inventory.SchedulableLabels
+//	if err := proto.UnmarshalText(fullTextProtoSpecial, &ls); err != nil {
+//		t.Fatalf("Error unmarshalling example text: %s", err)
+//	}
+//	got := Convert(&ls)
+//	sort.Sort(sort.StringSlice(got))
+//	want := make([]string, len(fullLabelsSpecial))
+//	copy(want, fullLabelsSpecial)
+//	if diff := pretty.Compare(want, got); diff != "" {
+//		t.Errorf("labels differ -want +got, %s", diff)
+//	}
+//}
+//
+//func TestRevertSpecial(t *testing.T) {
+//	t.Parallel()
+//	var want inventory.SchedulableLabels
+//	if err := proto.UnmarshalText(fullTextProtoSpecial, &want); err != nil {
+//		t.Fatalf("Error unmarshalling example text: %s", err)
+//	}
+//	labels := make([]string, len(fullLabelsSpecial))
+//	copy(labels, fullLabelsSpecial)
+//	got := Revert(labels)
+//	if diff := pretty.Compare(want, *got); diff != "" {
+//		t.Errorf("labels differ -want +got, %s", diff)
+//	}
+//}

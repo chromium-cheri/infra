@@ -15,7 +15,6 @@ import (
 )
 
 const fullTextProto = `
-variant: "somevariant"
 test_coverage_hints {
   usb_detect: true
   use_lid: true
@@ -155,7 +154,6 @@ var fullDimensions = Dimensions{
 	"label-test_usbprinting": {"True"},
 	"label-usb_detect":       {"True"},
 	"label-use_lid":          {"True"},
-	"label-variant":          {"somevariant"},
 	"label-video_acceleration": {
 		"VIDEO_ACCELERATION_ENC_VP9",
 		"VIDEO_ACCELERATION_ENC_VP9_2",
