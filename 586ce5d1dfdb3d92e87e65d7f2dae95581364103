@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "99ed826e_8bcf679c",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-27T22:44:21Z",
+      "side": 1,
+      "message": "As we know the array size already, we can allocate memory at the first place, i.e.\n\n  n :\u003d ...\n  btpeers :\u003d make([]string, n - 1)\n  for i :\u003d int32(0); i\u003cn-1; i++{\n    btpeers[i] \u003d strconv.Itoa(i+1) \n  }\n  ...",
+      "parentUuid": "fffb5ebe_9eb0bd6c",
+      "revId": "586ce5d1dfdb3d92e87e65d7f2dae95581364103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0cca5a6_1836702c",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 1
