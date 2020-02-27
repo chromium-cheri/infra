@@ -42,7 +42,6 @@ export class MrApp extends connectStore(LitElement) {
       css`
         :host {
           display: block;
-          padding-top: var(--monorail-header-height);
           margin-top: -1px; /* Prevent a double border from showing up. */
         }
         main {

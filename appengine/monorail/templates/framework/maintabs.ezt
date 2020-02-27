@@ -8,7 +8,7 @@
 [if-any projectname]
 
 [# Non-fixed container around mr-header to allow the fixed header to "take up space". ]
-<div style="width: 100%; height: var(--monorail-header-height); margin-bottom: -1px;">
+<div style="width: 100%; margin-bottom: -1px;">
   <mr-header
     [if-any logged_in_user]
     userDisplayName="[logged_in_user.email]"

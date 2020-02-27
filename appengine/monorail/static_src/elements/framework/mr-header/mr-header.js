@@ -44,7 +44,7 @@ export class MrHeader extends connectStore(LitElement) {
           background-color: var(--chops-primary-header-bg);
           border-bottom: var(--chops-normal-border);
           top: 0;
-          position: fixed;
+          position: sticky;
           padding: 0 4px;
           font-size: var(--chops-large-font-size);
         }
@@ -179,7 +179,7 @@ export class MrHeader extends connectStore(LitElement) {
       <a class="hamburger-icon" title="Main menu">
         <i class="material-icons">menu</i>
       </a>
-      <a href="/" class="home-link">Monorail</a>
+      <a href="/" class="home-link">${this._headerTitle || 'Monorail'}</a>
 
       <div class="right-section">
         ${this._renderAccount()}
@@ -222,6 +222,7 @@ export class MrHeader extends connectStore(LitElement) {
       //   frontend with logic similar to ComputeIssueEntryURL().
       issueEntryUrl: {type: String},
       clientLogger: {type: Object},
+      _headerTitle: {type: String},
       _currentQuery: {type: String},
       _currentCan: {type: String},
     };
@@ -236,6 +237,8 @@ export class MrHeader extends connectStore(LitElement) {
     this.isSiteAdmin = false;
 
     this.clientLogger = new ClientLogger('mr-header');
+
+    this._headerTitle = '';
   }
 
   /** @override */
@@ -252,6 +255,8 @@ export class MrHeader extends connectStore(LitElement) {
     // Set separately in order allow EZT pages to load project logo before
     // the GetPresentationConfig pRPC request.
     this.projectThumbnailUrl = presentationConfig.projectThumbnailUrl;
+
+    this._headerTitle = sitewide.headerTitle(state);
 
     this._currentQuery = sitewide.currentQuery(state);
     this._currentCan = sitewide.currentCan(state);
