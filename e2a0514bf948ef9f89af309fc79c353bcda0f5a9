@@ -16,6 +16,24 @@
       "revId": "e2a0514bf948ef9f89af309fc79c353bcda0f5a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0d1b83c_32c97af0",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-02-27T22:01:14Z",
+      "side": 1,
+      "message": "rdb.invocation and resultdb_update_token are updated atomically. we do have a check that rdb.invocation is not set in L41. I don\u0027t understand how could that check pass, but this didn\u0027t. There is something wrong. I am worried that changing this assertion would mask the problem.",
+      "parentUuid": "68662c73_f22c1a02",
+      "revId": "e2a0514bf948ef9f89af309fc79c353bcda0f5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
