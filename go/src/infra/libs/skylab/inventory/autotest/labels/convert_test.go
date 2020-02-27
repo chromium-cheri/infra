@@ -16,7 +16,6 @@ import (
 )
 
 const fullTextProto = `
-variant: "somevariant"
 test_coverage_hints {
   usb_detect: true
   use_lid: true
@@ -166,7 +165,7 @@ var fullLabels = []string{
 	"touchscreen",
 	"usb_detect",
 	"use_lid",
-	"variant:somevariant",
+	"variant:",
 	"webcam",
 	"wifi_chip:wireless_xxxx",
 	"wificell",
