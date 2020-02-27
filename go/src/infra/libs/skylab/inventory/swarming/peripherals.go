@@ -5,10 +5,13 @@
 package swarming
 
 import (
+	"fmt"
+	"strconv"
 	"strings"
 
-	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"infra/libs/skylab/inventory"
+
+	"go.chromium.org/chromiumos/infra/proto/go/lab"
 )
 
 func init() {
@@ -86,6 +89,15 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 			dims["label-servo_state"] = []string{labSState}
 		}
 	}
+
+	n := p.GetWorkingBluetoothBtpeer()
+	var btpeers []string
+	for i := int32(1); i <= n; i++ {
+		btpeers = append(btpeers, fmt.Sprint(i))
+	}
+	if len(btpeers) > 0 { // Empty dimensions may cause swarming page to fail to load: crbug.com/1056285
+		dims["label-working_bluetooth_btpeer"] = btpeers
+	}
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -107,6 +119,17 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 		p.ServoState = &servoState
 		delete(d, "label-servo_state")
 	}
+
+	if btpeers, ok := d["label-working_bluetooth_btpeer"]; ok && len(btpeers) > 0 {
+		max := 0
+		for _, v := range btpeers {
+			if i, err := strconv.Atoi(v); err == nil && i > max {
+				max = i
+			}
+		}
+		*p.WorkingBluetoothBtpeer = int32(max)
+	}
+	delete(d, "label-working_bluetooth_btpeer")
 
 	return d
 }
