@@ -13,12 +13,44 @@ const ROTATIONS = {
   ],
   'chromeos': [
     {
-      name: 'Gardener',
-      url: 'https://rota-ng.appspot.com/legacy/sheriff_cr_cros_gardeners.json',
+      name: 'Sheriff (West)',
+      url: 'https://oncall.corp.google.com/chromeos-sheriffs-west/json',
     },
     {
-      name: 'Morning Planner',
-      url: 'https://rotation.googleplex.com/json?id=140009',
+      name: 'Sheriff (East)',
+      url: 'https://oncall.corp.google.com/chromeos-sheriffs-east/json',
+    },
+    {
+      name: 'CI Bobby',
+      url: 'https://oncall.corp.google.com/chromeos-ci-eng/json',
+    },
+    {
+      name: 'Infra Deputy',
+      url: 'https://oncall.corp.google.com/chromeos-test-infra/json',
+    },
+    {
+      name: 'Gardener',
+      url: 'https://oncall.corp.google.com/chromeos-gardeners/json',
+    },
+    {
+      name: 'Shadow Gardener',
+      url: 'https://oncall.corp.google.com/chromeos-shadow-gardeners/json',
+    },
+    {
+      name: 'ARC Constable (PST)',
+      url: 'https://oncall.corp.google.com/chromeos-arc-constable-pst/json',
+    },
+    {
+      name: 'ChromeOS Build Team',
+      url: 'https://oncall.corp.google.com/chromeos-build-eng/json',
+    },
+    {
+      name: 'ChromeOS Toolchain Team',
+      url: 'https://oncall.corp.google.com/chromeos-toolchain/json',
+    },
+    {
+      name: 'ARC Constable (non-PST)',
+      url: 'https://oncall.corp.google.com/chromeos-arc-constable-nonpst/json',
     },
     {
       name: 'Moblab Peeler',
@@ -27,6 +59,10 @@ const ROTATIONS = {
     {
       name: 'Jetstream Sheriff',
       url: 'https://rotation.googleplex.com/json?id=5186988682510336',
+    },
+    {
+      name: 'Morning Planner',
+      url: 'https://rotation.googleplex.com/json?id=140009',
     },
   ],
   'chromium': [
@@ -70,6 +106,10 @@ class SomDrawer extends Polymer.Element {
         notify: true,
       },
       _rotations: {
+        type: Object,
+        value: ROTATIONS,
+      },
+      _currentOncalls: {
         type: Array,
         value: null,
       },
@@ -128,18 +168,18 @@ class SomDrawer extends Polymer.Element {
     this.async(this._refreshAsync, drawerRefreshDelayMs);
   }
 
-  _isCros(tree) {
-    return tree && tree.name === 'chromeos';
-  }
-
   _treeChanged(tree) {
-    if (!(tree && ROTATIONS[tree.name])) {
+    if (!(tree && this._rotations[tree.name])) {
       return;
     }
 
-    this._rotations = [];
+    this._currentOncalls = [];
     const self = this;
-    ROTATIONS[tree.name].forEach(function(rotation) {
+    this._rotations[tree.name].forEach(function(rotation, index) {
+      self.push('_currentOncalls', {
+        name: rotation.name,
+        people: 'Loading...',
+      });
       switch (rotation.url.split('/')[2]) {
         case 'rota-ng.appspot.com':
           fetch(rotation.url, {
@@ -147,9 +187,9 @@ class SomDrawer extends Polymer.Element {
           }).then(function(response) {
             return response.json();
           }).then(function(response) {
-            self.push('_rotations', {
+            self.splice('_currentOncalls', index, 1, {
               name: rotation.name,
-              people: response.emails,
+              people: response.emails.join(', '),
             });
           });
           break;
@@ -160,9 +200,9 @@ class SomDrawer extends Polymer.Element {
           }).then(function(response) {
             return response.json();
           }).then(function(response) {
-            self.push('_rotations', {
+            self.splice('_currentOncalls', index, 1, {
               name: rotation.name,
-              people: [response.primary],
+              people: response.primary,
             });
           });
           break;
@@ -173,13 +213,15 @@ class SomDrawer extends Polymer.Element {
           }).then(function(response) {
             return response.json();
           }).then(function(response) {
+            const people = [];
             response.forEach(function(entry) {
-              if (entry.position == '1') {
-                self.push('_rotations', {
-                  name: rotation.name,
-                  people: [entry.person],
-                });
+              if (entry.person) {
+                people.push(entry.person);
               }
+            });
+            self.splice('_currentOncalls', index, 1, {
+              name: rotation.name,
+              people: people.length ? people.join(', ') : 'None',
             });
           });
           break;
