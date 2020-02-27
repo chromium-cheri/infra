@@ -959,6 +959,12 @@ Delete.assert_called_once_with(
         self.cnxn, 456, [111, 222], [333], [])
     self.mox.VerifyAll()
 
+  def testUpdateHotlistIssues(self):
+    pass
+
+  def testUpdateHotlistIssues_NoChanges(self):
+    pass
+
   def SetUpUpdateHotlistItems(self, cnxn, hotlist_id, remove, added_tuples):
     self.features_service.hotlist2issue_tbl.Delete(
         cnxn, hotlist_id=hotlist_id, issue_id=remove, commit=False)
