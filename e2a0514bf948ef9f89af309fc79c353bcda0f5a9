@@ -34,6 +34,24 @@
       "revId": "e2a0514bf948ef9f89af309fc79c353bcda0f5a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81b6effc_0ff28256",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-02-27T22:31:38Z",
+      "side": 1,
+      "message": "Good point. My first thought was that this would happen if new_invocation.name was be empty, but I don\u0027t see how that could be.",
+      "parentUuid": "a0d1b83c_32c97af0",
+      "revId": "e2a0514bf948ef9f89af309fc79c353bcda0f5a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
