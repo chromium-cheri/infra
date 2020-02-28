@@ -18,12 +18,10 @@ var (
 	progressRequestCount = metric.NewCounter("tricium/request/progress_count",
 		"Number of progress requests",
 		nil,
-		field.String("project"),
-		field.String("run_id"))
+		field.String("project"))
 
 	resultsRequestCount = metric.NewCounter("tricium/request/results_count",
 		"Number of results requests",
 		nil,
-		field.String("project"),
-		field.String("run_id"))
+		field.String("project"))
 )
