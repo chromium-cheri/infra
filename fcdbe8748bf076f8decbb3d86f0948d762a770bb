@@ -22,6 +22,30 @@
       "revId": "fcdbe8748bf076f8decbb3d86f0948d762a770bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6a25e17_20901bc2",
+        "filename": "appengine/monorail/static_src/reducers/sitewide.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-02-28T19:40:21Z",
+      "side": 0,
+      "message": "Acknowledged.\n\nThe name of the tool at the end of the page title seems pretty common, but not universal. It seems more common on main or overview pages than on detail pages.",
+      "parentUuid": "06f13c66_f501f3aa",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 35
+      },
+      "revId": "fcdbe8748bf076f8decbb3d86f0948d762a770bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
