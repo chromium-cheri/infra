@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76a89afd_3cb2a1ba",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-28T08:59:56Z",
+      "side": 1,
+      "message": "Can we change this name to something like \u0027working_bluetooth_btpeer_count\u0027? That might be clearer.",
+      "range": {
+        "startLine": 391,
+        "startChar": 17,
+        "endLine": 391,
+        "endChar": 41
+      },
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
