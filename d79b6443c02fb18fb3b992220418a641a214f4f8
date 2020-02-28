@@ -16,6 +16,24 @@
       "revId": "d79b6443c02fb18fb3b992220418a641a214f4f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3e961dd_13aef668",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-02-28T20:12:26Z",
+      "side": 1,
+      "message": "In Pinpoint (back in Polymer 1.0 land when we were trying to make everything a component) I used a \u003cloading-wrapper\u003e [1] that had a \u003cslot\u003e to show the main content. It would also give us a standard way of handling errors.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/dashboard/dashboard/pinpoint/elements/loading-wrapper.html",
+      "parentUuid": "e5efc5f2_0663a0a0",
+      "revId": "d79b6443c02fb18fb3b992220418a641a214f4f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
