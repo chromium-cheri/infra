@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "615940be_a324dd70",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-28T17:50:08Z",
+      "side": 1,
+      "message": "The logging here and line 171 is duplicated. Please only keep one.",
+      "revId": "01a244d10aeeb7a5d0f04c4455d57b14d081233c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
