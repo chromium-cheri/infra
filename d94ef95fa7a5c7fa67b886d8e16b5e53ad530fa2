@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d6ef70a_0d065425",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-28T21:38:32Z",
+      "side": 1,
+      "message": "nit: no period",
+      "range": {
+        "startLine": 7,
+        "startChar": 49,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63489ad8_13ff3809",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-28T21:38:32Z",
+      "side": 1,
+      "message": "Should make these fit in under ~80 columns wide.",
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59999331_456db3c8",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-28T21:38:32Z",
+      "side": 1,
+      "message": "nit:\n\n if n :\u003d p.GetWorking...(); n \u003e 0 {\n   labels \u003d append(labels, fmt.Sprintf(..., n))\n }",
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76a89afd_3cb2a1ba",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 3
@@ -18,6 +75,46 @@
         "startChar": 17,
         "endLine": 391,
         "endChar": 41
+      },
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1072003e_61c5067c",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-28T21:38:32Z",
+      "side": 1,
+      "message": "Put this comment on a separate line and wrap if necessary so it\u0027s not so wide.",
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be64a6e_b5313c1a",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-28T21:38:32Z",
+      "side": 1,
+      "message": "It seems like you don\u0027t need the len check?  If btpeers is empty, we just set WorkingBluetoothBtpeer to 0.  You don\u0027t need the ok check either since the default value is nil/empty slice.",
+      "range": {
+        "startLine": 123,
+        "startChar": 62,
+        "endLine": 123,
+        "endChar": 78
       },
       "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
