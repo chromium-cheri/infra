@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10bcb834_038b05a1",
+        "filename": "appengine/monorail/static_src/reducers/sitewide.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-02-28T01:25:33Z",
+      "side": 1,
+      "message": "Why are you duplicating queryParams?, bannerTime, and bannerMessage?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 71
+      },
+      "revId": "978ec370f2e7627abcba42399ba1daf5f00114e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
