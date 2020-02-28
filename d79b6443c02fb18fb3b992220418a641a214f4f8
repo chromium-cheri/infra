@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5efc5f2_0663a0a0",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-28T01:40:11Z",
+      "side": 1,
+      "message": "We have logic like this to show a loading text until some request or set of requests finishes. I wonder if it\u0027s boilerplate-y enough for us to consider creating some sort of shared code for this. \n\nNot super obvious to me how it would work though. This seems like the domain of class mixins, but I\u0027ve been avoiding Mixin because of the problems described in: https://reactjs.org/blog/2016/07/13/mixins-considered-harmful.html",
+      "revId": "d79b6443c02fb18fb3b992220418a641a214f4f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
