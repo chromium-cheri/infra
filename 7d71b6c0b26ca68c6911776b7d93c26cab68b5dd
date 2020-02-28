@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a98423_33433d53",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-28T08:25:49Z",
+      "side": 1,
+      "message": "nit: I usually like to print logs of \u0027getting.../doing...\u0027 before I really do the operation. After the operation, I like to print another log to record the result, or how many data returned. So please consider to move this line before line 169 and change the log line to just \u0027getting all devices\u0027.\n\nanother nit: s/geting/getting/",
+      "revId": "7d71b6c0b26ca68c6911776b7d93c26cab68b5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8a6369_f1b065a8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-28T08:25:49Z",
+      "side": 1,
+      "message": "ctx? or err?",
+      "range": {
+        "startLine": 172,
+        "startChar": 45,
+        "endLine": 172,
+        "endChar": 48
+      },
+      "revId": "7d71b6c0b26ca68c6911776b7d93c26cab68b5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
