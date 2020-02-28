@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d338e6a_98970d7b",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T00:41:17Z",
+      "side": 1,
+      "message": "It\u0027s purely related to lab_inventory project, So I think the converter should be purely in lab_inventory project, not in the common lib. Otherwise lab-inventory project is calling the common lib, and the common lib is referencing the lab-inventory project, just a circle.\n\n@guocb could comment it as it\u0027s part of inventory V2",
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ccdc60_803a7175",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T00:41:17Z",
+      "side": 1,
+      "message": "ToBQLabInventory",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4f0a37_af452984",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T00:41:17Z",
+      "side": 1,
+      "message": "should be a passed-in current time, I\u0027m not sure Timestamp is always updated. Defer to @guocb",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b89f44_f89c8b4b",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T00:41:17Z",
+      "side": 1,
+      "message": "should test with a real ChromeOSDevice with ID/hostname",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
