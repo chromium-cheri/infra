@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6164e1e9_49808f39",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-28T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3da6aa0_df0483e4",
+      "revId": "16f04f3c78a5202472901026cff5f62f84d1aab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3a42191_89ed4e6c",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "819c76c5_8337ed31",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-28T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3a42191_89ed4e6c",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 43
+      },
+      "revId": "16f04f3c78a5202472901026cff5f62f84d1aab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5dd0545_ef6c5441",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "16f04f3c78a5202472901026cff5f62f84d1aab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c2e7cb_6994d181",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-28T06:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5dd0545_ef6c5441",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "16f04f3c78a5202472901026cff5f62f84d1aab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
