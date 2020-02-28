@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26d77a3e_15bc9cf8",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/state/controller.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-02-28T20:24:48Z",
+      "side": 1,
+      "message": "Combine into one line\n\n log.Printf(\"Failed to start bot %s: %s\", dutID, err)",
+      "revId": "3767607605acabd64deaa411cc37c53807c33858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
