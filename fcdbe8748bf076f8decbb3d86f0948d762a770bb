@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06f13c66_f501f3aa",
+        "filename": "appengine/monorail/static_src/reducers/sitewide.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-02-28T01:39:11Z",
+      "side": 0,
+      "message": "No action required for this change since it\u0027s a larger product problem, and we can always easily change this back later if we need. \n\nBut looking at other examples of sites online, it\u0027s pretty standard to have the name of the tool at the end of the page title. \n\nI\u0027m not convinced we\u0027ll want to have this part removed long-term, but it should be easy enough to add back later if we change our minds. I\u0027m iffy on the whole idea of de-emphasizing branding in general, though, because without our product name, we don\u0027t have a name for users to call our tool, and this is going to become more of a problem as \"crbug\" or \"bugs.chromium.org\" become less fitting names for the product as more alternate domains get added. Even Mozilla puts the name of their issue tracker in their subdomain, even when they could have used bugs.mozilla.org or similar: https://bugzilla.mozilla.org/ \n\nIf we de-emphasize Monorail as a name more, it\u0027d be good to replace it with some sort of clear branding strategy. A common problem in Chops is that people assume that users know the internal names of products, which makes communication with users less clear. :P",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 35
+      },
+      "revId": "fcdbe8748bf076f8decbb3d86f0948d762a770bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
