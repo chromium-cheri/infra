@@ -117,6 +117,30 @@
       "revId": "5f523512fa309e25b3cecdf1da7edff874ee070a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8fbaa8d_f6499dda",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/converter/converter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-28T17:54:24Z",
+      "side": 1,
+      "message": "Ah, I see. You made the change in another CL.\nI am fine for now. But in the future, in order to reduce confusing, please make changes by uploading a new patchset of the CL. You could rebase all other CLs depend on it.",
+      "parentUuid": "47056cf5_39ad618e",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "5f523512fa309e25b3cecdf1da7edff874ee070a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
