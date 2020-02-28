@@ -183,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "6e99ae4b_26129eaf",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T23:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1072003e_61c5067c",
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9be64a6e_b5313c1a",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 3
@@ -203,6 +221,30 @@
       "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62c2137_6d0025db",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T23:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be64a6e_b5313c1a",
+      "range": {
+        "startLine": 123,
+        "startChar": 62,
+        "endLine": 123,
+        "endChar": 78
+      },
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
