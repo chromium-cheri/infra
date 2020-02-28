@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f416dcf_886c14c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T22:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6ef70a_0d065425",
+      "range": {
+        "startLine": 7,
+        "startChar": 49,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63489ad8_13ff3809",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cefa6aa_45a8128c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T22:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63489ad8_13ff3809",
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "750a0f0d_5049c63c",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T22:58:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59999331_456db3c8",
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76a89afd_3cb2a1ba",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 3
@@ -70,6 +130,30 @@
       "writtenOn": "2020-02-28T08:59:56Z",
       "side": 1,
       "message": "Can we change this name to something like \u0027working_bluetooth_btpeer_count\u0027? That might be clearer.",
+      "range": {
+        "startLine": 391,
+        "startChar": 17,
+        "endLine": 391,
+        "endChar": 41
+      },
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d2e7a67_d486bee2",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T22:58:53Z",
+      "side": 1,
+      "message": "ah, test team already thinks this name is too long, I won\u0027t bother to add a count to make it even longer...",
+      "parentUuid": "76a89afd_3cb2a1ba",
       "range": {
         "startLine": 391,
         "startChar": 17,
