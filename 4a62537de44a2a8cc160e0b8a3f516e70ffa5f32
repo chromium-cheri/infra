@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "581d9e68_71a5fb9d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "Move definition below, where it is used, or top of the file.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5797b37c_5ba42a11",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "request.Args now contains Cmd as well as TestRunnerRequest. The two of them are never used together. Also, it is unclear exactly which of the remaining fields are used with TestRunnerRequest vs. Cmd.\n\nThis is unfortunate. request.Args no longer has a single cohesive purpose in life.",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 19
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f9b5f0_99232da3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "inline g.displayName()",
+      "range": {
+        "startLine": 321,
+        "startChar": 22,
+        "endLine": 321,
+        "endChar": 33
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1e1299_e7dd0029",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "Use google.NewTimestamp()\n\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/proto/google/util.go?q\u003dLoadTimestamp\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026g\u003d0\u0026l\u003d29",
+      "range": {
+        "startLine": 444,
+        "startChar": 5,
+        "endLine": 444,
+        "endChar": 16
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64401e20_b4280e63",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "Aside: What do you gain from Convey() tests? After using them vs raw testing.T based tests, I\u0027ve concluded that Convey() is not worth the effort. It makes for slightly more verbose code with assertions that need some getting used to. \nThe only benefit is the web UI, but you can\u0027t run Convey tests in parallel because that confuses the UI...",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "200d9761_b2a1bb92",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "Can the environment be unspecified? What should be the behaviour then?",
+      "range": {
+        "startLine": 73,
+        "startChar": 36,
+        "endLine": 73,
+        "endChar": 77
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0965f64_86538616",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "Here and elsewhere. If err is non-nil, assertions in the inner Convey() will likely panic(). iirc, there was a way to setup the Convey blocks such that an assertion failure in a Convey skips all inner Conveys...",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aad5f4d_3c7937a0",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "nit: These should really be split into cases such that each case tests one thing (is the build keyval set; does the request override the test...) so that failures are obvious.",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66306638_193bfaf5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-02-28T17:22:43Z",
+      "side": 1,
+      "message": "Food for thought:\n\nI think of each unittest file as containing a simple DSL.\nThe intent is to write helper functions that make reading the tests as easy as possible.\n\nFor instance, all these tests create an EnumerationResponse_AutotestInvocation instance.  And just the creation is a lot of boiler plate, which adds overhead to understanding. The crux of this test is on line 192 (was the name constructed correctly), but this is hiden in 30 lines of unrelated code. The leaner we can make this, the more understandable the test will be.\n\nI\u0027d consider adding helpers to take away some of the boilerplate:\n\n    var inv steps.EnumerationResponse_AutotestInvocation\n    setInvocationName(\u0026inv, \"foo-name\")\n    setChromeosBuildDependency(\u0026inv, \"foo-build\")\n    setDecorationKeyvals(\u0026inv, map[string]string{\"suite\": \"foo-suite\"})\n\nEven if you use each of these helpers twice in the unittests, I think they\u0027re worth it. I wouldn\u0027t be ashamed to add something to be called just once, if it helps readability.\n\nNaming of these helpers is key. If you name them poorly, they\u0027ll make it harder to understand the tests rather than simpler.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 3
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
