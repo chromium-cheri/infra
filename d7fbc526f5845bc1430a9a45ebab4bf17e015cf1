@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "02910520_81af0e78",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-28T05:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d338e6a_98970d7b",
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24ccdc60_803a7175",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c19e72f7_59a16b9c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-28T05:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24ccdc60_803a7175",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7c93d3d1_fb164ebf",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-28T05:46:12Z",
+      "side": 1,
+      "message": "Discussed in person, time is the time of last modification in both the LabInventory item and the original proto.",
+      "parentUuid": "8e4f0a37_af452984",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79b89f44_f89c8b4b",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result_test.go",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d47e6d15_7bec5878",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-02-28T05:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b89f44_f89c8b4b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "d7fbc526f5845bc1430a9a45ebab4bf17e015cf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
