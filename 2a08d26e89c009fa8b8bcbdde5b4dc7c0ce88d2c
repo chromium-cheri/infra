@@ -128,6 +128,24 @@
       "revId": "2a08d26e89c009fa8b8bcbdde5b4dc7c0ce88d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fce5ac0c_b0b8c2df",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/converter/converter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-28T17:44:44Z",
+      "side": 1,
+      "message": "forgot to update?",
+      "parentUuid": "514bb099_59276b07",
+      "revId": "2a08d26e89c009fa8b8bcbdde5b4dc7c0ce88d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
