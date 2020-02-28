@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3da6aa0_df0483e4",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T00:42:45Z",
+      "side": 1,
+      "message": "almost same comment as the last CL, this should be in lab-inventory project.",
+      "revId": "16f04f3c78a5202472901026cff5f62f84d1aab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3a42191_89ed4e6c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T00:42:45Z",
+      "side": 1,
+      "message": "ToBQLabInventorySeq, it makes me misunderstand it\u0027s converting results to a normal lab inventory object (lab config).",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 43
+      },
+      "revId": "16f04f3c78a5202472901026cff5f62f84d1aab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5dd0545_ef6c5441",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_op_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T00:42:45Z",
+      "side": 1,
+      "message": "ToBQLabInventory",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "16f04f3c78a5202472901026cff5f62f84d1aab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
