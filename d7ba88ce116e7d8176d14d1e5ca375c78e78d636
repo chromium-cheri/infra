@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b263e9e_1c095f22",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T17:59:12Z",
+      "side": 1,
+      "message": "table is \"lab\": https://pantheon.corp.google.com/bigquery?project\u003dcros-lab-inventory\u0026p\u003dcros-lab-inventory\u0026page\u003dproject",
+      "range": {
+        "startLine": 163,
+        "startChar": 11,
+        "endLine": 163,
+        "endChar": 20
+      },
+      "revId": "d7ba88ce116e7d8176d14d1e5ca375c78e78d636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14c68d9_d8e40515",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-02-28T17:59:12Z",
+      "side": 1,
+      "message": "in order to make your table partitioned, you want to rename table as sth like:\n\ntable :\u003d fmt.Sprintf(\"lab$%s\", nowTime.Format(\"20060102\"))",
+      "range": {
+        "startLine": 188,
+        "startChar": 44,
+        "endLine": 188,
+        "endChar": 49
+      },
+      "revId": "d7ba88ce116e7d8176d14d1e5ca375c78e78d636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
