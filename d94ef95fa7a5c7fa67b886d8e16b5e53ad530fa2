@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "ae12bd31_b6c6d268",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-02-29T00:24:07Z",
+      "side": 1,
+      "message": "Per https://stackoverflow.com/questions/2290016/git-commit-messages-50-72-formatting, it should be 72 instead of 80.",
+      "parentUuid": "0cefa6aa_45a8128c",
+      "revId": "d94ef95fa7a5c7fa67b886d8e16b5e53ad530fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59999331_456db3c8",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
         "patchSetId": 3
