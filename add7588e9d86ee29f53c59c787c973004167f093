@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e00c3301_b67c9a08",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-02T23:36:46Z",
+      "side": 1,
+      "message": "Don\u0027t do this, setting top level variables to make pointers to them.  You can just do\n\nfunc ptrBool(b bool) *bool { return \u0026b }",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "add7588e9d86ee29f53c59c787c973004167f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47123d53_4ee92149",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-02T23:36:46Z",
+      "side": 1,
+      "message": "Don\u0027t use double pointers.  Avoid using return arguments.\n\nSome of the other functions here are like methods on objects so they are fine.\n\n  someObject.setThing(x) \u003d\u003d setThing(someObject, x)\n\nBut having a pointer to a bool as a return argument is bad, having a double pointer to a bool as a return argument is really bad.",
+      "range": {
+        "startLine": 316,
+        "startChar": 46,
+        "endLine": 316,
+        "endChar": 58
+      },
+      "revId": "add7588e9d86ee29f53c59c787c973004167f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8b53d42_685e017e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-02T23:36:46Z",
+      "side": 1,
+      "message": "If config is broken, then set this to true?  seems wrong.",
+      "revId": "add7588e9d86ee29f53c59c787c973004167f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
