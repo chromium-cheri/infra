@@ -13,6 +13,7 @@ from google.protobuf import timestamp_pb2
 from api import resource_name_converters as rnc
 from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import issue_objects_pb2
+from api.v1.api_proto import user_objects_pb2
 
 
 def ConvertHotlist(hotlist):
@@ -93,14 +94,68 @@ def ConvertHotlistItems(cnxn, hotlist_id, items, services):
 
   api_items = []
   for item in found_items:
-      api_item = feature_objects_pb2.HotlistItem(
-          name=resource_names_dict.get(item.issue_id),
-          issue=issue_names_dict.get(item.issue_id),
-          rank=friendly_ranks_dict[item.rank],
-          adder=adder_names_dict.get(item.adder_id),
-          note=item.note)
-      if item.date_added:
-        api_item.create_time.FromSeconds(item.date_added)
-      api_items.append(api_item)
+    api_item = feature_objects_pb2.HotlistItem(
+        name=resource_names_dict.get(item.issue_id),
+        issue=issue_names_dict.get(item.issue_id),
+        rank=friendly_ranks_dict[item.rank],
+        adder=adder_names_dict.get(item.adder_id),
+        note=item.note)
+    if item.date_added:
+      api_item.create_time.FromSeconds(item.date_added)
+    api_items.append(api_item)
 
   return api_items
+
+
+def ConvertUsers(userpbs_by_id, userviews_by_id):
+  # Dict(int: protorpc.User), Dict(int: UserView) ->
+  # api_proto.user_objects_pb2.User
+  """Convert dict of users and UserViews into list of protoc Users.
+
+  Args:
+    userpbs_by_id: Dictionary of protorpc.Users
+    userviews_by_id: Dictionary of UserViews 
+
+  Returns:
+    List of equivalent protoc Users.
+
+  """
+  output = []
+
+  # Aggregate list of user ids
+  all_user_ids = []
+  for user_id, user in userpbs_by_id.items():
+    all_user_ids.append(user_id)
+    if user.linked_parent_id is not None:
+      all_user_ids.append(user.linked_parent_id)
+    # all_user_ids += [user_id, user.linked_parent_id]
+  # Convert all of them to resource names
+  user_resource_names_dict = rnc.ConvertUserNames(all_user_ids)
+
+  for user_id, user in userpbs_by_id.items():
+    user_view = userviews_by_id.get(user_id)
+
+    name = user_resource_names_dict.get(user_id)
+    display_name = user_view.display_name
+
+    if user.is_site_admin:
+      site_role = 2
+    elif user.is_site_admin == False:
+      site_role = 1
+    else:
+      site_role = 0
+
+    availability_message = user_view.avail_message
+    linked_primary_user = None
+    if user.linked_parent_id is not None:
+      linked_primary_user = user_resource_names_dict.get(user.linked_parent_id)
+
+    output.append(
+        user_objects_pb2.User(
+            name=name,
+            display_name=display_name,
+            site_role=site_role,
+            availability_message=availability_message,
+            linked_primary_user=linked_primary_user))
+
+  return output
