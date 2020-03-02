@@ -315,14 +315,16 @@ func setHwidData(l *inventory.SchedulableLabels, h *HwidData) {
 
 func setDutStateHelper(s lab.PeripheralState, target **bool) {
 	switch s {
-	case lab.PeripheralState_WORKING:
-		fallthrough
-	case lab.PeripheralState_BROKEN:
-		*target = &trueValue
+	case lab.PeripheralState_UNKNOWN:
+		// do nothing
 	case lab.PeripheralState_NOT_CONNECTED:
 		*target = &falseValue
+	default:
+		// if device connected then it is exist
+		*target = &trueValue
 	}
 }
+
 func setServoState(s lab.PeripheralState, target **inventory.PeripheralState) {
 	if s != lab.PeripheralState_UNKNOWN {
 		value := inventory.PeripheralState(s)

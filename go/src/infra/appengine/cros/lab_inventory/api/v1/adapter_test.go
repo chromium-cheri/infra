@@ -546,6 +546,16 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 				inventory.PeripheralState_BROKEN)
 			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
+		Convey("servo_state is wrong_config", func() {
+			dataCopy.DutState = &lab.DutState{}
+			dataCopy.DutState.Servo = lab.PeripheralState_WRONG_CONFIG
+			d, err := AdaptToV1DutSpec(&dataCopy)
+			So(err, ShouldBeNil)
+			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+				ShouldEqual,
+				inventory.PeripheralState_WRONG_CONFIG)
+			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+		})
 		Convey("servo_state is working", func() {
 			dataCopy.DutState = &lab.DutState{}
 			dataCopy.DutState.Servo = lab.PeripheralState_WORKING
