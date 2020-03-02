@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5612cd09_47172605",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-02T22:32:20Z",
+      "side": 1,
+      "message": "We discussed offline that this CL should wait for and make use of the following two changes: \nhttps://chromium-review.googlesource.com/c/infra/infra/+/2083815\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2070884\n\nrather than use the UserView object.",
+      "revId": "810b6917f1ae345e6673cbf94974ee82c33834e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80f12fee_98f769b5",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-02T22:32:20Z",
+      "side": 1,
+      "message": "please just pass in the user pb objects rather than a dictionary. \nWe want to keep the parameters passed into our converters as consistent as possible.\nThe general pattern should be: the general pb object(s), and the cnxn and services if those are necessary.",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "810b6917f1ae345e6673cbf94974ee82c33834e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
