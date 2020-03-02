@@ -24,6 +24,8 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	api "infra/appengine/cros/lab_inventory/api/v1"
 	invV1Api "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/libs/cros/lab_inventory/utils"
+	fleet "infra/libs/fleet/protos"
 	"infra/libs/skylab/inventory"
 )
 
@@ -91,6 +93,43 @@ func (c *invServiceClient) addManyDUTsToFleet(ctx context.Context, nds []*invent
 		err = errors.Reason(strings.Join(msgs, ",")).Err()
 	}
 	return "URL N/A", passedDevSpecs, err
+}
+
+func (c *invServiceClient) updateAssetsInRegistration(ctx context.Context, newDevices []*inventory.CommonDeviceSpecs) (*api.AssetResponse, error) {
+	// In case there's any panic happens in the new code.
+	defer func() {
+		if r := recover(); r != nil {
+			logging.Errorf(ctx, "Recovered in updateAssetsInRegistration(%s)", r)
+			debug.PrintStack()
+		}
+	}()
+
+	c.logInfo(ctx, "Access inventory service as user: %s", auth.CurrentUser(ctx))
+
+	// Update existing assets to registration system
+	var existingAssets = make([]*fleet.ChopsAsset, 0, len(newDevices))
+	for _, newDevice := range newDevices {
+		existingAssets = append(existingAssets,
+			&fleet.ChopsAsset{
+				Id:       newDevice.GetId(),
+				Location: utils.GetLocation(newDevice.GetHostname()),
+			})
+	}
+
+	var assetResponse *api.AssetResponse
+	var err error
+	f := func() error {
+		assetResponse, err = c.client.UpdateAssets(ctx, &api.AssetList{
+			Asset: existingAssets,
+		})
+		return err
+	}
+	err = retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "updateAssetsInRegistration v2"))
+	if err != nil {
+		return nil, err
+	}
+
+	return assetResponse, err
 }
 
 func getPassedDevSpecs(allDevSpecs []*inventory.CommonDeviceSpecs, passedDevices []*api.DeviceOpResult) []*inventory.CommonDeviceSpecs {

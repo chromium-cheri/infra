@@ -217,6 +217,21 @@ func deployManyDUTs(ctx context.Context, ic inventoryClient, sc clients.Swarming
 		failDeployStatus(ctx, ds, fmt.Sprintf("failed to add DUT(s) to fleet: %s", err))
 		return ds
 	}
+	// Update registration datastore
+	if len(newDevices) > 0 {
+		assetResponse, err := ic.updateAssetsInRegistration(ctx, newDevices)
+		if err != nil {
+			logging.Errorf(ctx, "failed to add DUT(s) to registration: %s", err)
+		} else {
+			// Write to log for both successful and failed transactions
+			for _, assetResult := range assetResponse.Passed {
+				logging.Infof(ctx, "Updated in registration for %s", assetResult.Asset.GetId())
+			}
+			for _, assetResult := range assetResponse.Failed {
+				logging.Infof(ctx, "failed to update in registration for %s", assetResult.Asset.GetId())
+			}
+		}
+	}
 	if a.GetSkipDeployment() {
 		ds.IsFinal = true
 		ds.Status = fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_SUCCEEDED
