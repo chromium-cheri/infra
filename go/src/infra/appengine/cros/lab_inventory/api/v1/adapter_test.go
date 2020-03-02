@@ -5,14 +5,16 @@
 package api
 
 import (
+	"fmt"
 	"testing"
+
+	"infra/libs/skylab/inventory"
 
 	"github.com/golang/protobuf/proto"
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/chromiumos/infra/proto/go/manufacturing"
-	"infra/libs/skylab/inventory"
 )
 
 var servoInV2 = lab.Servo{
@@ -127,6 +129,8 @@ var devInV2State = lab.DutState{
 	Chameleon:              lab.PeripheralState_WORKING,
 	AudioLoopbackDongle:    lab.PeripheralState_NOT_CONNECTED,
 	WorkingBluetoothBtpeer: 3,
+	Cr50Phase:              lab.DutState_CR50_PHASE_PVT,
+	Cr50KeyEnv:             lab.DutState_CR50_KEYENV_PROD,
 }
 
 var labstationInV2 = lab.ChromeOSDevice{
@@ -203,8 +207,6 @@ var data = ExtendedDeviceData{
 			Value: "test_hwid",
 		},
 		DevicePhase: manufacturing.Config_PHASE_DVT,
-		Cr50Phase:   manufacturing.Config_CR50_PHASE_PVT,
-		Cr50KeyEnv:  manufacturing.Config_CR50_KEYENV_PROD,
 	},
 }
 
@@ -642,6 +644,7 @@ func TestImportFromV1DutSpecs(t *testing.T) {
 
 		// Verify dut states.
 		So(len(states), ShouldEqual, 1)
+		fmt.Println(states[0])
 		So(proto.Equal(states[0], &devInV2State), ShouldBeTrue)
 
 		Convey("set servo from servo_state", func() {
