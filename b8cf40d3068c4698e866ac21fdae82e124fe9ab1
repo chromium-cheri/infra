@@ -16,6 +16,23 @@
       "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4c297a2_21b43503",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-02T21:53:28Z",
+      "side": 1,
+      "message": "Is Array.prototype.reduce() really the culprit?",
+      "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
