@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a59922a6_e419e486",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "581d9e68_71a5fb9d",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5797b37c_5ba42a11",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-28T17:22:43Z",
       "side": 1,
       "message": "request.Args now contains Cmd as well as TestRunnerRequest. The two of them are never used together. Also, it is unclear exactly which of the remaining fields are used with TestRunnerRequest vs. Cmd.\n\nThis is unfortunate. request.Args no longer has a single cohesive purpose in life.",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 19
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66408f72_8ec5fa28",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "I agree with that being unfortunate. Here\u0027s my thinking.\n\nI want a single source of truth on whether to create a Swarming or a BB request - skylab.Client. If we wanted different args depending on whether they\u0027re to be consumed Swarming or BB, then their generation would need to be part of skylab.Client too. I don\u0027t think that\u0027s worth the refactoring given that it would be a temporary measure.\n\nMy plan is to clean up the unused args after the switch to bb is complete. Part of the reason this refactoring would take a while is that I\u0027m not entirely sure what fields will end up being used in the post-ssw world and how. That will become a lot clearer once I start deleting unused stuff.\n\nWDYT?",
+      "parentUuid": "5797b37c_5ba42a11",
       "range": {
         "startLine": 160,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "64dea424_6fcf789e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f9b5f0_99232da3",
+      "range": {
+        "startLine": 321,
+        "startChar": 22,
+        "endLine": 321,
+        "endChar": 33
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f1e1299_e7dd0029",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d56b9033_b115f3a4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "So I guess there\u0027s a conversion tool one way but not the other?",
+      "parentUuid": "8f1e1299_e7dd0029",
+      "range": {
+        "startLine": 444,
+        "startChar": 5,
+        "endLine": 444,
+        "endChar": 16
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64401e20_b4280e63",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2020-02-28T17:22:43Z",
       "side": 1,
       "message": "Aside: What do you gain from Convey() tests? After using them vs raw testing.T based tests, I\u0027ve concluded that Convey() is not worth the effort. It makes for slightly more verbose code with assertions that need some getting used to. \nThe only benefit is the web UI, but you can\u0027t run Convey tests in parallel because that confuses the UI...",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7408791d_9db843d4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "The main reason I\u0027m using Convey() is for uniformity purposes: I find codebases which use completely different unit test philosophies in different parts hard to follow.\n\nI agree that the nested Convey() statements make the code somewhat more verbose. However, I do prefer the one line assertions with clear descriptions instead of custom comparison and custom messages crafting via t.Fatalf or t.Errorf (it\u0027s the same gripe that I have with the idiomatic way of error \"handling\"). This is particularly helpful when accessing a deeply nested member where a bunch of things could be nil.",
+      "parentUuid": "64401e20_b4280e63",
       "range": {
         "startLine": 58,
         "startChar": 1,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "cb477352_40836f99",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "Good point. Added a failing case.",
+      "parentUuid": "200d9761_b2a1bb92",
+      "range": {
+        "startLine": 73,
+        "startChar": 36,
+        "endLine": 73,
+        "endChar": 77
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0965f64_86538616",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
         "patchSetId": 4
@@ -160,6 +304,30 @@
       "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c00caac_bf632813",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "If an assertion fails, it does not proceed further and the inner convey doesn\u0027t get executed (at least in the current settings - I verified it).",
+      "parentUuid": "e0965f64_86538616",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "12b0228a_61eee376",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aad5f4d_3c7937a0",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 3
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66306638_193bfaf5",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
         "patchSetId": 4
@@ -206,6 +398,30 @@
       "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d63620b_639f78e5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-02T20:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66306638_193bfaf5",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 191,
+        "endChar": 3
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
