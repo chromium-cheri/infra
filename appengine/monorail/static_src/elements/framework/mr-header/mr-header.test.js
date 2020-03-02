@@ -27,6 +27,7 @@ describe('mr-header', () => {
   });
 
   it('presentationConfig renders', async () => {
+    element.projectName = 'proj';
     element.issueEntryUrl = 'https://google.com/test/';
     element.projectThumbnailUrl = 'http://images.google.com/';
     element.presentationConfig = {
