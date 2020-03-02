@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "35e50698_45c648d8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/inventoryclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-02T22:29:45Z",
+      "side": 1,
+      "message": "This is a pointer, you need to make a copy before modifying it.",
+      "revId": "321e1c6e7205055064dd779605889ab382d83774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c261734_bad72cb4",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/version.go",
         "patchSetId": 1
@@ -37,6 +54,29 @@
       "side": 1,
       "message": "CIPD don\u0027t know if the change is a MAJOR, MINOR, or a PATCH. CPID info should go the METADATA part.",
       "parentUuid": "1c261734_bad72cb4",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "321e1c6e7205055064dd779605889ab382d83774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c56625_e43d1c29",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-02T22:29:45Z",
+      "side": 1,
+      "message": "typo?  Readable\n\nAlthough I think just version is good enough.  It\u0027s not just for humans, crosskylabadmin will use it too.",
       "range": {
         "startLine": 27,
         "startChar": 6,
