@@ -86,6 +86,30 @@
       "revId": "321e1c6e7205055064dd779605889ab382d83774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b85e18cb_8abc4b71",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-02T22:59:15Z",
+      "side": 1,
+      "message": "I thought people should add tag to a given branch at least, in prod. just like current \"prod\", \"staging\", ...",
+      "parentUuid": "0e228310_d4fdc797",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "321e1c6e7205055064dd779605889ab382d83774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
