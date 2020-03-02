@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddb7b14_88cf77ed",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-02T23:54:16Z",
+      "side": 1,
+      "message": "nit:\n\n for i :\u003d range btpeers {\n   btpeers[i] \u003d int32(i+1)\n }",
+      "revId": "548377877ba56c6d00bbe6d861e4ce35c93174f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
