@@ -33,6 +33,24 @@
       "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5aba52_cedafc34",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-02T22:38:16Z",
+      "side": 1,
+      "message": "I think the Object spread operator in each iteration of the reduce loop was more the culprit than reduce() itself. With the Object spread operator, I believe this function is O(n^2) (possibly worse depending on what spread is doing under the hood) because it iterates through the entire existing Object to create a new one in each loop. \n\nI just got rid of the reduce() function because it seemed weird to me to edit an accumulator in place. \n\nI feel relatively confident that this fix works because I was able to reliably reproduce this issue before this fix and reliably failed to reproduce it afterwards. In addition, I did performance timings that found this section of the code took ~20s to run with 10K stars before this fix. And, the test that I wrote in this CL passes with this fix but times out without it.",
+      "parentUuid": "b4c297a2_21b43503",
+      "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
