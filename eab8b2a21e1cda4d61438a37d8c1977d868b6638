@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da737efd_d203cf42",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/chops-signin.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2020-03-02T01:14:18Z",
+      "side": 1,
+      "message": "user.getAuthResponse() returns an empty object instead of undefined when the user logs out.\nCheck access_token to ensure we have it.",
+      "revId": "eab8b2a21e1cda4d61438a37d8c1977d868b6638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
