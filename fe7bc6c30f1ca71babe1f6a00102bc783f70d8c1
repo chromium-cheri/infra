@@ -33,6 +33,24 @@
       "revId": "fe7bc6c30f1ca71babe1f6a00102bc783f70d8c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "128537af_2379aac2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-02T23:34:28Z",
+      "side": 1,
+      "message": "it\u0027s ok that state.WorkingBluetoothBtpeer \u003d 0, if it\u0027s not set, by default it\u0027s also 0.",
+      "parentUuid": "f450f670_64a77a37",
+      "revId": "fe7bc6c30f1ca71babe1f6a00102bc783f70d8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
