@@ -69,6 +69,24 @@
       "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5804fd0_2b122f19",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-03T01:20:08Z",
+      "side": 1,
+      "message": "Woops, I forgot to copy over the last part:\n\nconst result \u003d reducer1(inputArray)",
+      "parentUuid": "a8105388_16173dbb",
+      "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
