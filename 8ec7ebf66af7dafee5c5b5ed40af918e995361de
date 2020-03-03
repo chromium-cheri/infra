@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "d38f05e3_d858ce39",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-03T23:27:15Z",
+      "side": 1,
+      "message": "nit: typo",
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "812e3c91_f6a479d4",
         "filename": "appengine/monorail/tracker/field_helpers.py",
         "patchSetId": 4
@@ -88,6 +105,23 @@
         "endLine": 366,
         "endChar": 69
       },
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54912ed5_1b131a28",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-03T23:27:15Z",
+      "side": 1,
+      "message": "nit: \"There were problems\" is a little to vague, it might be helpful to give a more specific, acitonable message. (https://engdoc.corp.google.com/eng/doc/tott/episodes/607.md)",
       "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
