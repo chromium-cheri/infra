@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c974bbb_76486b86",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T06:12:41Z",
+      "side": 1,
+      "message": "Please read comments at the top of this file, line #6, for previously agreed on standards.\n\nWe want IngestFooName to return the resource id. Most things in the backend use the project_id. Returning a project_name here means that whenever we write a method that calls IngestProjectName, that method will always have to call something else to turn project_name into project_id.\nSo we might as well do the work here instead.\nSee IngestIssueName as example.",
+      "revId": "b0d7240c17598fc5d1ec49c5c6922811bff1d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1acfe58c_3a958a3f",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T06:12:41Z",
+      "side": 1,
+      "message": "We probably want this to be ConvertTemplateResourceNames that converts several templates at a time. This would prevent duplicate fetches (i.e if all templates needed are from the same project, ConvertTemplateResourceNames would only be fetching that project once).",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 31
+      },
+      "revId": "b0d7240c17598fc5d1ec49c5c6922811bff1d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed661a93_dfbfa6ad",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T06:12:41Z",
+      "side": 1,
+      "message": "See comments at the top of this file and ConvertIssueName.\nMuch of the backend operates using resource ids so project_name and template_name is not readily available and requires making extra calls.\nWith the current code those extra calls to get the project_name and template_name would need to be made in every method that calls this one. \nTo avoid repeating that code many times, those fetches should just be done within ConvertTemplateResourceName which gets passed (cnxn, templates, services)\n\nIt\u0027s also better if the servicer layer does not need to be concerned with the details of how the resource names are created. And in the event of some resource name format being changed, we\u0027d be minimizing the chance of having to update everywhere where the converter method is called, rather than just having to updating the converter method itself.",
+      "range": {
+        "startLine": 331,
+        "startChar": 32,
+        "endLine": 331,
+        "endChar": 59
+      },
+      "revId": "b0d7240c17598fc5d1ec49c5c6922811bff1d654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
