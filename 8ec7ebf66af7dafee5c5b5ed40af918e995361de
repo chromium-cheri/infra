@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21170519_dae57519",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T22:04:01Z",
+      "side": 1,
+      "message": "This name is a bit long and i don\u0027t think \"Revise\" is necessary. So just \"ParsedFieldDefAssertions\"",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 10
+      },
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe5429f_5935aca9",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T22:04:01Z",
+      "side": 1,
+      "message": "this should be a bug number\ne.g. crbug/monorail/2345\nin codesearch, this would get autolinked.\nI created a bug, so do crbug/monorail/7275\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d7275",
+      "range": {
+        "startLine": 358,
+        "startChar": 23,
+        "endLine": 358,
+        "endChar": 30
+      },
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0351b163_15a0ccb0",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T22:04:01Z",
+      "side": 1,
+      "message": "Here and below, include a space between \"#\" and following text.",
+      "range": {
+        "startLine": 358,
+        "startChar": 2,
+        "endLine": 358,
+        "endChar": 4
+      },
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "812e3c91_f6a479d4",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T22:04:01Z",
+      "side": 1,
+      "message": "\"date action\" since this is an action, not a date.",
+      "range": {
+        "startLine": 366,
+        "startChar": 58,
+        "endLine": 366,
+        "endChar": 69
+      },
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4357ed0a_dd081c7b",
+        "filename": "appengine/monorail/tracker/fieldcreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T22:04:01Z",
+      "side": 1,
+      "message": "should be a bug number. I created a bug to track this work instead of tacking it on to your project.\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d7275",
+      "range": {
+        "startLine": 119,
+        "startChar": 25,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdea6731_e62e0c05",
+        "filename": "appengine/monorail/tracker/fieldcreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T22:04:01Z",
+      "side": 1,
+      "message": "style nit: add space between \"#\" and following text, here and below\nhttps://www.python.org/dev/peps/pep-0008/#comments",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 6
+      },
+      "revId": "8ec7ebf66af7dafee5c5b5ed40af918e995361de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
