@@ -34,6 +34,24 @@
       "revId": "c3bd4de0b8233d27eaf88a662013a712371ab33e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a34a9c_1d9c2580",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-03T23:30:19Z",
+      "side": 1,
+      "message": "I\u0027ve split this page into separate presentation + container components that are tested separately. PTAL!",
+      "parentUuid": "d19d1829_82faae5b",
+      "revId": "c3bd4de0b8233d27eaf88a662013a712371ab33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
