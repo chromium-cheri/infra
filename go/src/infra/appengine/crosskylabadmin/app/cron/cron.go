@@ -51,6 +51,9 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	// Generate repair or reset jobs for CrOS DUTs.
 	r.GET("/internal/cron/push-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksCronHandler))
 
+	// Generate repair or reset jobs for repair_failed CrOS DUTs at night.
+	r.GET("/internal/cron/push-repair-failed-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(pushRepairFailedBotsForAdminTasksCronHandler))
+
 	// for repair jobs of labstation.
 	r.GET("/internal/cron/push-repair-jobs-for-labstations", mwCron, logAndSetHTTPErr(pushRepairJobsForLabstationsCronHandler))
 
@@ -95,6 +98,25 @@ func updateManufacturingConfigCronHandler(c *router.Context) (err error) {
 
 // pushBotsForAdminTasksCronHandler pushes bots that require admin tasks to bot queue.
 func pushBotsForAdminTasksCronHandler(c *router.Context) (err error) {
+	request := fleet.PushBotsForAdminTasksRequest{}
+	request.TargetDutStates = []fleet.DutState{
+		fleet.DutState_NeedsRepair,
+		fleet.DutState_NeedsReset,
+	}
+	return pushBotsForAdminTasksByDutStatesCronHandler(c, request)
+}
+
+// pushRepairFailedBotsForAdminTasksCronHandler pushes bots that require admin tasks to bot queue.
+func pushRepairFailedBotsForAdminTasksCronHandler(c *router.Context) (err error) {
+	request := fleet.PushBotsForAdminTasksRequest{}
+	request.TargetDutStates = []fleet.DutState{
+		fleet.DutState_RepairFailed,
+	}
+	return pushBotsForAdminTasksByDutStatesCronHandler(c, request)
+}
+
+func pushBotsForAdminTasksByDutStatesCronHandler(c *router.Context,
+	req fleet.PushBotsForAdminTasksRequest) (err error) {
 	defer func() {
 		pushBotsForAdminTasksCronHandlerTick.Add(c.Context, 1, err == nil)
 	}()
@@ -106,7 +128,7 @@ func pushBotsForAdminTasksCronHandler(c *router.Context) (err error) {
 	}
 
 	tsi := frontend.TrackerServerImpl{}
-	if _, err := tsi.PushBotsForAdminTasks(c.Context, &fleet.PushBotsForAdminTasksRequest{}); err != nil {
+	if _, err := tsi.PushBotsForAdminTasks(c.Context, &req); err != nil {
 		return err
 	}
 	logging.Infof(c.Context, "Successfully finished")
