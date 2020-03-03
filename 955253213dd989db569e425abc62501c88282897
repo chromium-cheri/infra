@@ -70,6 +70,30 @@
       "revId": "955253213dd989db569e425abc62501c88282897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48af48c8_8a1fabaf",
+        "filename": "infra/tools/histogram_converter/histogram_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-03T03:34:47Z",
+      "side": 1,
+      "message": "Unless you can import the catapult repo into a recipe\u0027s dependencies, this is probably not the right place to do this.\n\nBut if you intend to run a script from a checkout of something like Chromium that has access to this code (it is vendored in as a third-party repository), I\u0027d check first whether there\u0027s already a converter that\u0027s already in Chromium that will accomplish what you want to do already.\n\nYou\u0027d want to check with the recipe module owners to see whether they\u0027d be willing to host a module that\u0027s specific to the data transformation being done here. That means however that you might not have access to the utilities available in this repository if you go that route.\n\nThere are no easy answers here, and I\u0027m sorry about that. 😞",
+      "parentUuid": "24d06b45_bbfa4df9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "955253213dd989db569e425abc62501c88282897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
