@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff56a5cd_d14d522e",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-03T01:04:37Z",
+      "side": 1,
+      "message": "We can\u0027t test this code with the current testing strategy. We\u0027ll need to either define a separate unconnected component or test components using a real Redux store.",
+      "revId": "c3bd4de0b8233d27eaf88a662013a712371ab33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
