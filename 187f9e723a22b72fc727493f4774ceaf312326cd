@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44bd68a8_1482ce53",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-03T01:37:19Z",
+      "side": 1,
+      "message": "Missing parens here, should be `# type: (x, y, z)`\n\nFYI, for any of these which are not imported explicitly into the current namespace, we may need a fully qualified import path.\n\nMeta: would you mind checking these with pytype? (pip install pytype \u0026\u0026 pytype \u003cfile\u003e.py) -- it\u0027s possible you\u0027ll hit a roadblock but it\u0027s worth checking.",
+      "range": {
+        "startLine": 825,
+        "startChar": 37,
+        "endLine": 825,
+        "endChar": 47
+      },
+      "revId": "187f9e723a22b72fc727493f4774ceaf312326cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce67ef1_9a11d615",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-03T01:37:19Z",
+      "side": 1,
+      "message": "I believe in this case you can use `list(hotlist.items)` or `hotlist.items.keys()`.\n\nFYI, while poking around for detail about the `hotlist` object, I noticed we were using a similar list comprehension in other places where `list()` or `.keys()` would suffice.",
+      "range": {
+        "startLine": 856,
+        "startChar": 34,
+        "endLine": 856,
+        "endChar": 38
+      },
+      "revId": "187f9e723a22b72fc727493f4774ceaf312326cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69509100_99c930a9",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-03T01:37:19Z",
+      "side": 1,
+      "message": "The indentation here is a bit hard to follow at first glance. Maybe an improvement:\n\n```\ninsert_rows \u003d [\n    (hotlist_id, item.issue_id, item.rank, item.adder_id,\n     item.date_added, item.note)\n    for item in updated_items\n]\n```\n\nThough, in this case, I might lean toward not using a list comprehension for readability since the subject of the comprehension spans multiple lines. go/pystyle#comprehensions-decision",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 11
+      },
+      "revId": "187f9e723a22b72fc727493f4774ceaf312326cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb20cfa_56b0b7e8",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-03T01:37:19Z",
+      "side": 1,
+      "message": "Nit, line wrapping here is a bit strange.",
+      "range": {
+        "startLine": 897,
+        "startChar": 4,
+        "endLine": 897,
+        "endChar": 22
+      },
+      "revId": "187f9e723a22b72fc727493f4774ceaf312326cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "399c29e8_bc72c074",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-03T01:37:19Z",
+      "side": 1,
+      "message": "Given the importance of getting this part right and not regressing in a way that compromises data integrity, it may be worth testing behavior of updated_items and remove_issue_ids independently.",
+      "range": {
+        "startLine": 972,
+        "startChar": 6,
+        "endLine": 972,
+        "endChar": 29
+      },
+      "revId": "187f9e723a22b72fc727493f4774ceaf312326cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
