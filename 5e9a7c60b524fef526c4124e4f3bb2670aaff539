@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57a933f1_363432af",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T17:37:39Z",
+      "side": 1,
+      "message": "please match how we parse other boolean fields, e.g. see how is_multivalued is parse and match that since it\u0027s also a boolean field represented by a checkbox in the UI\nHere we\u0027re just getting the value, which isn\u0027t necessary true or false",
+      "range": {
+        "startLine": 82,
+        "startChar": 24,
+        "endLine": 82,
+        "endChar": 60
+      },
+      "revId": "5e9a7c60b524fef526c4124e4f3bb2670aaff539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa9c8e98_02cdebb2",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T17:37:39Z",
+      "side": 1,
+      "message": "Now that I\u0027ve looked more closely, there\u0027s a lot of code in the field servlets that already check a bunch of stuff and set mr.errors values. So from the reader\u0027s perspective it\u0027s weird that we\u0027ve just pulled these three checks into a function of it\u0027s own.\n\nNot necessary to address that for this CL. Just add a note somewhere here\n\"TODO(crbug/monorail/###): ....\"\nthat explains, this method should do all checking and assign all mr.error values.",
+      "revId": "5e9a7c60b524fef526c4124e4f3bb2670aaff539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c75516_3b6d853b",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T17:37:39Z",
+      "side": 1,
+      "message": "include the \"parsed\" argument\n\nalso include the object type for both\ne.g. \n\"mr: MonorailRequest object used to hold commonly .... \"\n\nAlso rearrange order to be (mr, parsed)\n\nWe generally make best-effort to order arguments from most ~big/important/common to least. \n\nmr is a very common argument used through the code and it\u0027s a huge object.\nIn most instances we have \u0027mr\u0027 as the first argument.\nhttps://osscs.corp.google.com/search?q\u003d%22(mr,%20%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 352,
+        "endChar": 9
+      },
+      "revId": "5e9a7c60b524fef526c4124e4f3bb2670aaff539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bad4fb2a_501c04c8",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T17:37:39Z",
+      "side": 1,
+      "message": "why are both if statements necessary?\n\nis it enough to just use the second if statement?\n\nAlso, do we expect cases where those values would be None?",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 356,
+        "endChar": 48
+      },
+      "revId": "5e9a7c60b524fef526c4124e4f3bb2670aaff539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a69bbdc_0766d587",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T17:37:39Z",
+      "side": 1,
+      "message": "same comment as above",
+      "range": {
+        "startLine": 358,
+        "startChar": 2,
+        "endLine": 361,
+        "endChar": 50
+      },
+      "revId": "5e9a7c60b524fef526c4124e4f3bb2670aaff539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a0f2bd2_2ea573e0",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T17:37:39Z",
+      "side": 1,
+      "message": "DATE_ACTION_ENUM does not hold a None value\nhttps://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/monorail/services/config_svc.py;l\u003d75?q\u003dDATE_ACTION_ENUM\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nSo if date_action_str is None, I think only the second if-statement is enough.",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 65
+      },
+      "revId": "5e9a7c60b524fef526c4124e4f3bb2670aaff539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c5c2f4_f064e950",
+        "filename": "appengine/monorail/tracker/test/field_helpers_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-03T17:37:39Z",
+      "side": 1,
+      "message": "add a check for is_restricted?",
+      "revId": "5e9a7c60b524fef526c4124e4f3bb2670aaff539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
