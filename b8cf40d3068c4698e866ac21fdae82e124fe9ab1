@@ -51,6 +51,24 @@
       "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8105388_16173dbb",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-03T01:19:13Z",
+      "side": 1,
+      "message": "I see your point. I\u0027m not sure how browsers deal with spread operators, but I can imagine this getting expensive as the object gets larger and larger.\n\nIf this change consistently fixes the issue then yay!\n\nOut of curiosity sake I tried this: \n\nconst randomString \u003d () \u003d\u003e {\n  return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);\n}\n\nconst generateObj \u003d (index) \u003d\u003e {\n  return {\n    id: index,\n    starred: !!(Math.random() \u003c 0.5)\n  };\n}\n\nconst reducer1 \u003d (input) \u003d\u003e {\n  return input.reduce((acc, obj) \u003d\u003e ({\n    ...acc, [obj.id]: obj.starred\n  }), {});\n}\n\n\nlet x \u003d 10000\nlet inputArray \u003d [];\nfor (let i\u003d0; i\u003cx; i++) {\n  inputArray.push(generateObj(i+1))\n}\n\nRunning this in the browser console seemed perfectly fine. In fact, even when I bump that number up to 100,000 it\u0027s still fine",
+      "parentUuid": "fc5aba52_cedafc34",
+      "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
