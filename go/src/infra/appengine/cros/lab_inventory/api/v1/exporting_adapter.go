@@ -18,13 +18,6 @@ import (
 	"infra/libs/skylab/inventory"
 )
 
-var (
-	trueValue            bool   = true
-	falseValue           bool   = false
-	emptyString          string = ""
-	invServoStateUnknown        = inventory.PeripheralState_UNKNOWN
-)
-
 var arcBoardMap = map[string]bool{
 	"asuka":                   true,
 	"atlas":                   true,
@@ -109,6 +102,7 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *lab.Peripherals) 
 	if d == nil {
 		return
 	}
+	trueValue, falseValue := true, false
 
 	p := labels.Peripherals
 	c := labels.Capabilities
@@ -191,6 +185,7 @@ func setDutPools(labels *inventory.SchedulableLabels, inputPools []string) {
 		}
 
 		if _, ok := appMap[p]; ok {
+			trueValue := true
 			labels.TestCoverageHints.HangoutApp = &trueValue
 			labels.TestCoverageHints.MeetApp = &trueValue
 		}
@@ -210,11 +205,7 @@ func setManufacturingConfig(l *inventory.SchedulableLabels, m *manufacturing.Con
 	case manufacturing.Config_CR50_KEYENV_DEV:
 		cr50Env = "dev"
 	}
-	if cr50Env != "" {
-		l.Cr50RoKeyid = &cr50Env
-	} else {
-		l.Cr50RoKeyid = &emptyString
-	}
+	l.Cr50RoKeyid = &cr50Env
 	wifiChip := m.GetWifiChip()
 	l.WifiChip = &wifiChip
 	hwidComponent := m.GetHwidComponent()
@@ -237,6 +228,7 @@ func setDeviceConfig(labels *inventory.SchedulableLabels, d *device.Config) {
 	}
 	c.Graphics = &graphics
 
+	trueValue := true
 	for _, f := range d.GetHardwareFeatures() {
 		switch f {
 		case device.Config_HARDWARE_FEATURE_DETACHABLE_KEYBOARD:
@@ -313,28 +305,40 @@ func setHwidData(l *inventory.SchedulableLabels, h *HwidData) {
 	}
 }
 
-func setDutStateHelper(s lab.PeripheralState, target **bool) {
+func setDutStateHelper(s lab.PeripheralState) (val, ok bool) {
 	switch s {
-	case lab.PeripheralState_WORKING:
-		fallthrough
-	case lab.PeripheralState_BROKEN:
-		*target = &trueValue
+	case lab.PeripheralState_UNKNOWN:
+		// do nothing
+		return false, false
 	case lab.PeripheralState_NOT_CONNECTED:
-		*target = &falseValue
-	}
-}
-func setServoState(s lab.PeripheralState, target **inventory.PeripheralState) {
-	if s != lab.PeripheralState_UNKNOWN {
-		value := inventory.PeripheralState(s)
-		*target = &value
+		return false, true
+	default:
+		// if device connected then it is exist
+		return true, true
 	}
 }
 
+func setServoState(s lab.PeripheralState) (target inventory.PeripheralState, ok bool) {
+	if s != lab.PeripheralState_UNKNOWN {
+		value := inventory.PeripheralState(s)
+		return value, true
+	}
+	return inventory.PeripheralState_UNKNOWN, false
+}
+
 func setDutState(p *inventory.Peripherals, s *lab.DutState) {
-	setServoState(s.GetServo(), &(p.ServoState))
-	setDutStateHelper(s.GetServo(), &(p.Servo))
-	setDutStateHelper(s.GetChameleon(), &(p.Chameleon))
-	setDutStateHelper(s.GetAudioLoopbackDongle(), &(p.AudioLoopbackDongle))
+	if val, ok := setServoState(s.GetServo()); ok {
+		p.ServoState = &val
+	}
+	if val, ok := setDutStateHelper(s.GetServo()); ok {
+		p.Servo = &val
+	}
+	if val, ok := setDutStateHelper(s.GetChameleon()); ok {
+		p.Chameleon = &val
+	}
+	if val, ok := setDutStateHelper(s.GetAudioLoopbackDongle()); ok {
+		p.AudioLoopbackDongle = &val
+	}
 }
 
 func createDutLabels(lc *lab.ChromeOSDevice, osType *inventory.SchedulableLabels_OSType) *inventory.SchedulableLabels {
@@ -441,6 +445,9 @@ func adaptV2LabstationToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUn
 	lc := data.GetLabConfig()
 	l := lc.GetLabstation()
 	sn := lc.GetSerialNumber()
+
+	falseValue, emptyString := false, ""
+	invServoStateUnknown := inventory.PeripheralState_UNKNOWN
 
 	var attrs attributes
 	attrs.
