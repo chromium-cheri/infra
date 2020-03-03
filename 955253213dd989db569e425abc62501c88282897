@@ -118,6 +118,30 @@
       "revId": "955253213dd989db569e425abc62501c88282897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd2a12e_513e748a",
+        "filename": "infra/tools/histogram_converter/histogram_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-03T22:56:03Z",
+      "side": 1,
+      "message": "If this will be called as an executable by the recipe, then this repo is the right place to put it, as it supports an automated creation of CIPD packages (which is the preferred way for recipes to get executables).\n\nThe CIPD package creation is controlled by .yaml files in https://cs.chromium.org/chromium/infra/build/packages/\nOur team only ever dealt with go binaries in CIPD, so I recommend getting someone from the Foundations team to help craft a config for a python executable.\n\nExisting python examples include yapf.yaml, send_ts_mon_values.yaml and swarm_docker.yaml.",
+      "parentUuid": "46ee4527_64a3c6ce",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "955253213dd989db569e425abc62501c88282897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
