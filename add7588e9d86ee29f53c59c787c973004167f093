@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a2535cb_fc557439",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-03T00:44:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e00c3301_b67c9a08",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "add7588e9d86ee29f53c59c787c973004167f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47123d53_4ee92149",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "95bde51a_3d21b265",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-03T00:44:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "47123d53_4ee92149",
+      "range": {
+        "startLine": 316,
+        "startChar": 46,
+        "endLine": 316,
+        "endChar": 58
+      },
+      "revId": "add7588e9d86ee29f53c59c787c973004167f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8b53d42_685e017e",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
         "patchSetId": 2
@@ -59,6 +107,24 @@
       "writtenOn": "2020-03-02T23:36:46Z",
       "side": 1,
       "message": "If config is broken, then set this to true?  seems wrong.",
+      "revId": "add7588e9d86ee29f53c59c787c973004167f093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c967d5c5_e3888f90",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-03T00:44:24Z",
+      "side": 1,
+      "message": "servo\u003dtrue \u003d\u003e servo is exist. Configuration was not set up correct",
+      "parentUuid": "f8b53d42_685e017e",
       "revId": "add7588e9d86ee29f53c59c787c973004167f093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
