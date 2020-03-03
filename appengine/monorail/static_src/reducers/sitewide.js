@@ -114,18 +114,11 @@ export const readOnly =
     createSelector(sitewide, (sitewide) => sitewide.readOnly);
 
 /**
- * Compute the current columns that the user is viewing in the list
- * view, based on default columns and URL parameters.
+ * Computes the issue list columns from the URL parameters.
  */
 export const currentColumns = createSelector(
-    project.defaultColumns,
     queryParams,
-    (defaultColumns, params = {}) => {
-      if (params.colspec) {
-        return parseColSpec(params.colspec);
-      }
-      return defaultColumns;
-    });
+    (params = {}) => params.colspec ? parseColSpec(params.colspec) : null);
 
 /**
 * Get the default canned query for the currently viewed project.

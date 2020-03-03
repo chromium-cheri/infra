@@ -86,7 +86,7 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
       <mr-issue-list
         .issues=${issues}
         .projectName=${projectName}
-        .columns=${this._hotlist.defaultColumns.map((col) => col.column)}
+        .columns=${this._columns}
         .defaultFields=${DEFAULT_HOTLIST_FIELDS}
         .extractFieldValues=${this._extractFieldValues.bind(this)}
         .rerank=${hotlist.rerankItems.bind(null, this._hotlist.name)}
@@ -132,6 +132,11 @@ export class MrHotlistIssuesPage extends connectStore(LitElement) {
   stateChanged(state) {
     this._hotlist = hotlist.viewedHotlist(state);
     this._hotlistItems = hotlist.viewedHotlistItems(state);
+
+    const hotlistColumns =
+        this._hotlist && this._hotlist.defaultColumns.map((col) => col.column);
+    this._columns = sitewide.currentColumns(state) || hotlistColumns;
+
     this._issue = issue.issue(state);
     this._extractFieldValuesFromIssue =
       project.extractFieldValuesFromIssue(state);

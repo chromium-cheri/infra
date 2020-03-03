@@ -69,19 +69,14 @@ describe('mr-hotlist-issues-page', () => {
     const clock = sinon.useFakeTimers(24 * 60 * 60 * 1000);
 
     try {
-      element._hotlist = {
-        ...example.HOTLIST,
-        defaultColumns: [
-          {column: 'Summary'}, {column: 'Rank'},
-          {column: 'Added'}, {column: 'Adder'},
-        ],
-      };
+      element._hotlist = example.HOTLIST;
       element._hotlistItems = [{
         issue: exampleIssue.NAME,
         rank: 52,
         adder: 'users/5678',
         createTime: new Date(0).toISOString(),
       }];
+      element._columns = ['Summary', 'Rank', 'Added', 'Adder'];
       element._issue = () => ({...exampleIssue.ISSUE, summary: 'Summary'});
       await element.updateComplete;
 
