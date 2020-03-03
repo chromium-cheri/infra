@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d01d898b_31dd83f3",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-03T00:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5612cd09_47172605",
+      "revId": "810b6917f1ae345e6673cbf94974ee82c33834e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80f12fee_98f769b5",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-03-02T22:32:20Z",
       "side": 1,
       "message": "please just pass in the user pb objects rather than a dictionary. \nWe want to keep the parameters passed into our converters as consistent as possible.\nThe general pattern should be: the general pb object(s), and the cnxn and services if those are necessary.",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 30
+      },
+      "revId": "810b6917f1ae345e6673cbf94974ee82c33834e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "770c036c_150b26a4",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-03T00:15:32Z",
+      "side": 1,
+      "message": "A few reasons why we should use a dictionary instead of a list:\n1. O(1) look up time once it\u0027s in memory\n2. Related to 1: allows batched user conversions without needing to use the service in loops.\n3. A converter shouldn\u0027t need to look up anything and shouldn\u0027t have a connection to DB or cache. If a method needs to look up the DB, it\u0027s business logic and not a converter.",
+      "parentUuid": "80f12fee_98f769b5",
       "range": {
         "startLine": 110,
         "startChar": 16,
