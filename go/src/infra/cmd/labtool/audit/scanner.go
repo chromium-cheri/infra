@@ -12,7 +12,6 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
-	"regexp"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -26,6 +25,7 @@ import (
 	"infra/cmd/labtool/site"
 	"infra/cmd/labtool/utils"
 	"infra/cmdsupport/cmdlib"
+	invUtils "infra/libs/cros/lab_inventory/utils"
 	fleet "infra/libs/fleet/protos"
 )
 
@@ -183,7 +183,7 @@ func (c *bcScanner) parseLoop() {
 	currLoc = c.defaultLocation()
 	prompt()
 	for scanner.Scan() {
-		iput := scanner.Text()
+		input := scanner.Text()
 		/* The four types of input that can be expected in this loop
 		*  and the: actions taken are as follows
 		*  1. Location input
@@ -199,26 +199,26 @@ func (c *bcScanner) parseLoop() {
 		*      -> Any input that doesn't fit the other three options is
 		*         considered as Asset tag and assetList updated
 		 */
-		if utils.IsLocation(iput) {
-			currLoc = c.getLocation(iput)
+		if utils.IsLocation(input) {
+			currLoc = invUtils.GetLocation(input)
 			u.AddAsset(assetList)
 			assetList = []*fleet.ChopsAsset{}
-		} else if isClose(iput) {
+		} else if isClose(input) {
 			if len(assetList) != 0 {
 				u.AddAsset(assetList)
 			}
 			u.Close()
 			return
-		} else if isBack(iput) {
+		} else if isBack(input) {
 			if len(assetList) > 0 {
 				prompt()
 				last := assetList[len(assetList)-1]
 				fmt.Println("- " + last.GetId())
 				assetList = assetList[:len(assetList)-1]
 			}
-		} else if iput != "" {
+		} else if input != "" {
 			dev := &fleet.ChopsAsset{
-				Id:       iput,
+				Id:       input,
 				Location: currLoc,
 			}
 			assetList = append(assetList, dev)
@@ -231,80 +231,16 @@ func prompt() {
 	fmt.Print("[" + currLoc.String() + "] ")
 }
 
-// getLocation attempts to parse the input string and return a Location object.
-// Default location is updated with values from the string. This is done
-// because the barcodes do not specify the complete location of the asset
-func (c *bcScanner) getLocation(iput string) (loc *fleet.Location) {
-	loc = c.defaultLocation()
-	// Extract lab if it exists
-	for _, exp := range labs {
-		labStr := exp.FindString(iput)
-		if labStr != "" {
-			loc.Lab = labStr
-		}
-	}
-	// Extract row if it exists
-	for _, exp := range rows {
-		rowStr := exp.FindString(iput)
-		if rowStr != "" {
-			loc.Row = num.FindString(rowStr)
-			break
-		}
-	}
-	// Extract rack if it exists
-	for _, exp := range racks {
-		rackStr := exp.FindString(iput)
-		if rackStr != "" {
-			loc.Rack = num.FindString(rackStr)
-			break
-		}
-	}
-	// Extract position if it exists
-	for _, exp := range hosts {
-		positionStr := exp.FindString(iput)
-		if positionStr != "" {
-			loc.Position = num.FindString(positionStr)
-			break
-		}
-	}
-	return loc
-}
-
-/* Regular expressions to match various parts of the input string - START */
-
-var num = regexp.MustCompile(`[0-9]+`)
-
-var labs = []*regexp.Regexp{
-	regexp.MustCompile(`chromeos[\d]*`),
-}
-
-var rows = []*regexp.Regexp{
-	regexp.MustCompile(`ROW[\d]*`),
-	regexp.MustCompile(`row[\d]*`),
-}
-
-var racks = []*regexp.Regexp{
-	regexp.MustCompile(`RACK[\d]*`),
-	regexp.MustCompile(`rack[\d]*`),
-}
-
-var hosts = []*regexp.Regexp{
-	regexp.MustCompile(`HOST[\d]*`),
-	regexp.MustCompile(`host[\d]*`),
-}
-
-/* Regular expressions to match various parts of the input string - END */
-
 // Determines if the input string describes close action
 // Not supported the barcode for scanning yet.
-func isClose(iput string) bool {
-	return iput == "%close"
+func isClose(input string) bool {
+	return input == "%close"
 }
 
 // Determines if the input string describes back action
 // Not supported the barcode for scanning yet.
-func isBack(iput string) bool {
-	return iput == "%back"
+func isBack(input string) bool {
+	return input == "%back"
 }
 
 func (c *bcScanner) defaultLocation() *fleet.Location {
