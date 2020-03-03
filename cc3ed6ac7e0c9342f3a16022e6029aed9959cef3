@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc10f905_081d3184",
+        "filename": "appengine/monorail/static_src/reducers/sitewide.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-03T23:46:17Z",
+      "side": 0,
+      "message": "No longer using project.defaultColumns?",
+      "range": {
+        "startLine": 127,
+        "startChar": 13,
+        "endLine": 127,
+        "endChar": 27
+      },
+      "revId": "cc3ed6ac7e0c9342f3a16022e6029aed9959cef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
