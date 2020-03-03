@@ -22,6 +22,7 @@ service Tracker {
 }
 
 message PushBotsForAdminTasksRequest {
+  repeated DutState targetDutStates = 1;
 }
 
 message PushBotsForAdminTasksResponse {

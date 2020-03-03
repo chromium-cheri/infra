@@ -73,7 +73,7 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 	logging.Infof(ctx, "successfully get %d alive idle cros bots.", len(bots))
 
 	// Parse DUT name to schedule tasks for readability.
-	repairDUTs, resetDUTs := identifyBots(ctx, bots)
+	repairDUTs, resetDUTs := identifyBots(ctx, bots, req.GetTargetDutStates())
 	err1 := clients.PushRepairDUTs(ctx, repairDUTs)
 	err2 := clients.PushResetDUTs(ctx, resetDUTs)
 	if err1 != nil || err2 != nil {
@@ -217,25 +217,44 @@ var healthyDutStates = map[fleet.DutState]bool{
 }
 
 // identifyBots identifies bots that need reset and need repair.
-func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) (repairDUTs []string, resetDUTs []string) {
+func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo, dutStates []fleet.DutState) (repairDUTs []string, resetDUTs []string) {
 	repairDUTs = make([]string, 0, len(bots))
 	resetDUTs = make([]string, 0, len(bots))
-	for _, b := range bots {
-		s := clients.GetStateDimension(b.Dimensions)
-		dims := swarming_utils.DimensionsMap(b.Dimensions)
-		os, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
-		n, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
-		if err != nil {
-			logging.Warningf(ctx, "failed to obtain DUT name for bot %q", b.BotId)
-			continue
+	if len(dutStates) > 0 {
+		dutStateMap := make(map[fleet.DutState]bool, len(dutStates))
+		for _, dutState := range dutStates {
+			dutStateMap[dutState] = true
 		}
-		if os != "OS_TYPE_LABSTATION" && (s == fleet.DutState_NeedsRepair || s == fleet.DutState_RepairFailed) {
-			logging.Infof(ctx, "DUT: %s - Needs repair", n)
-			repairDUTs = append(repairDUTs, n)
-		}
-		if os != "OS_TYPE_LABSTATION" && s == fleet.DutState_NeedsReset {
-			logging.Infof(ctx, "DUT: %s - Needs reset", n)
-			resetDUTs = append(resetDUTs, n)
+		for _, b := range bots {
+			s := clients.GetStateDimension(b.Dimensions)
+			if _, ok := dutStateMap[s]; !ok {
+				// bot not matched by requested states
+				continue
+			}
+
+			dims := swarming_utils.DimensionsMap(b.Dimensions)
+			os, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
+			if os == "OS_TYPE_LABSTATION" {
+				continue
+			}
+
+			n, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
+			if err != nil {
+				logging.Warningf(ctx, "failed to obtain DUT name for bot %q", b.BotId)
+				continue
+			}
+
+			switch s {
+			case fleet.DutState_NeedsRepair:
+				fallthrough
+			case fleet.DutState_RepairFailed:
+				logging.Infof(ctx, "DUT: %s - Needs repair", n)
+				repairDUTs = append(repairDUTs, n)
+
+			case fleet.DutState_NeedsReset:
+				logging.Infof(ctx, "DUT: %s - Needs reset", n)
+				resetDUTs = append(resetDUTs, n)
+			}
 		}
 	}
 	return repairDUTs, resetDUTs
