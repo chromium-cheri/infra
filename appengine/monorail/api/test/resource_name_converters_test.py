@@ -192,3 +192,20 @@ class ResourceNameConverterTest(unittest.TestCase):
   def testConvertUserNames_Empty(self):
     """We can process an empty Users list."""
     self.assertEqual(rnc.ConvertUserNames([]), {})
+
+  def testIngestProjectName(self):
+    """We can get project name from Project resource names."""
+    name = 'projects/proj'
+    expected = 'proj'
+    self.assertEqual(rnc.IngestProjectName(name), expected)
+
+  def testIngestProjectName_InvalidName(self):
+    """An exception is raised if the Hotlist's resource name is invalid"""
+    with self.assertRaises(exceptions.InputException):
+      rnc.IngestHotlistName('projects/')
+
+  def testConvertTemplateResourceName(self):
+    """We can get issueTemplate resource name."""
+    self.assertEqual(
+        rnc.ConvertTemplateResourceName('proj', 'foo bar'),
+        'projects/proj/templates/foo bar')
