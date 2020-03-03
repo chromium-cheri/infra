@@ -87,6 +87,24 @@
       "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "705f0968_c24c249f",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-03T01:32:04Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not sure why the thresholds are different with your code sample, but for me, if I run your code sample with 10,000 stars, it\u0027s fine, but with 100,000 it does seem to temporarily freeze UI interactions. For example, if I run the script with 100,000 stars, then immediately try to click any dropdown menu, that click won\u0027t register.",
+      "parentUuid": "f5804fd0_2b122f19",
+      "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
