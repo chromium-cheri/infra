@@ -73,7 +73,7 @@ def GenTests(api):
   yield (
     api.test('presubmit_try_job') +
     api.buildbucket.try_build(
-        'infra', 'try', 'Luci-go Presubmit', change_number=607472, patch_set=2,
+        'infra', 'try', 'Luci-go Presubmit', change_number=607472, patch_set=3,
     ) + api.step_data('presubmit', api.json.output([[]]))
   )
 
@@ -84,7 +84,7 @@ def GenTests(api):
         'infra', 'try', 'luci-go-trusty-64',
         git_repo='https://chromium.googlesource.com/infra/luci/luci-go',
         change_number=607472,
-        patch_set=2,
+        patch_set=3,
     ) + api.properties(GOARCH='386')
   )
 
