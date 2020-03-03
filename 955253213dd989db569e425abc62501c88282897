@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f2b2d1d_009a0cf6",
+        "filename": "infra/tools/histogram_converter/histogram_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-03T02:59:42Z",
+      "side": 1,
+      "message": "Where is this code going to run and how it is going to be deployed? The bug has a bunch of options with no definitive answer.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "955253213dd989db569e425abc62501c88282897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
