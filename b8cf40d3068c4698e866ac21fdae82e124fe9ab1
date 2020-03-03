@@ -105,6 +105,24 @@
       "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b29b60cd_a24638f7",
+        "filename": "appengine/monorail/static_src/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-03T18:42:29Z",
+      "side": 1,
+      "message": "Even ignoring how spread operators work, you\u0027re re-creating the entire accumulator object with every iteration of the loop, which causes it to be O(N^2). An explainer in the CL description might be helpful.",
+      "parentUuid": "705f0968_c24c249f",
+      "revId": "b8cf40d3068c4698e866ac21fdae82e124fe9ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
