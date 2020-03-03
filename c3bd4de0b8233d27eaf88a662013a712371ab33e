@@ -16,6 +16,24 @@
       "revId": "c3bd4de0b8233d27eaf88a662013a712371ab33e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d19d1829_82faae5b",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-03T01:09:36Z",
+      "side": 1,
+      "message": "Does stubbing stateChanged work? \n\nIf not, consider picking up one of these two issues related to this: \n\n- https://crbug.com/monorail/6489\n- https://crbug.com/monorail/6846\n\nIn cases like this, I have at times also written tests that directly dispatch Redux actions then check their effect on the component. If we want to be organized about it, we could start putting those kinds of tests in a file like mr-hotlist-issues-page.integration.test.js",
+      "parentUuid": "ff56a5cd_d14d522e",
+      "revId": "c3bd4de0b8233d27eaf88a662013a712371ab33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
