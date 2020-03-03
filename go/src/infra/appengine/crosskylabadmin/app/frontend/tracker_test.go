@@ -89,11 +89,6 @@ func TestFlattenAndDuplicateBots(t *testing.T) {
 }
 func TestPushBotsForAdminTasks(t *testing.T) {
 	Convey("Handling 4 different state of cros bots", t, func() {
-		tf, validate := newTestFixture(t)
-		defer validate()
-		tqt := taskqueue.GetTestable(tf.C)
-		tqt.CreateQueue(repairQ)
-		tqt.CreateQueue(resetQ)
 		bot1 := test.BotForDUT("dut_1", "needs_repair", "label-os_type:OS_TYPE_CROS")
 		bot2 := test.BotForDUT("dut_2", "repair_failed", "label-os_type:OS_TYPE_CROS")
 		bot3 := test.BotForDUT("dut_3", "needs_reset", "label-os_type:OS_TYPE_JETSTREAM")
@@ -107,46 +102,141 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 		getDutName := func(bot *swarming.SwarmingRpcsBotInfo) string {
 			h, err := swarming_utils.ExtractSingleValuedDimension(swarming_utils.DimensionsMap(bot.Dimensions), clients.DutNameDimensionKey)
 			if err != nil {
-				t.Fatalf("fail to extract dut_name for bot %s", bot1.BotId)
+				t.Fatalf("fail to extract dut_name for bot %s", bot.BotId)
 			}
 			return h
 		}
 		h1 := getDutName(bot1)
 		h2 := getDutName(bot2)
 		h3 := getDutName(bot3)
-		tf.MockSwarming.EXPECT().ListAliveIdleBotsInPool(
-			gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool), gomock.Any(),
-		).AnyTimes().Return(bots, nil)
-		expectDefaultPerBotRefresh(tf)
-		_, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &fleet.PushBotsForAdminTasksRequest{})
-		So(err, ShouldBeNil)
+		Convey("run needs_repair, needs_repair and needs_reset statuses", func() {
+			tf, validate := newTestFixture(t)
+			defer validate()
+			tqt := taskqueue.GetTestable(tf.C)
+			tqt.CreateQueue(repairQ)
+			tqt.CreateQueue(resetQ)
+			tf.MockSwarming.EXPECT().ListAliveIdleBotsInPool(
+				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool), gomock.Any(),
+			).AnyTimes().Return(bots, nil)
+			expectDefaultPerBotRefresh(tf)
+			request := fleet.PushBotsForAdminTasksRequest{}
+			request.TargetDutStates = []fleet.DutState{
+				fleet.DutState_NeedsRepair,
+				fleet.DutState_RepairFailed,
+				fleet.DutState_NeedsReset,
+			}
+			_, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &request)
+			So(err, ShouldBeNil)
 
-		tasks := tqt.GetScheduledTasks()
-		fmt.Println(tasks)
-		repairTasks, ok := tasks[repairQ]
-		So(ok, ShouldBeTrue)
-		var repairPaths []string
-		for _, v := range repairTasks {
-			repairPaths = append(repairPaths, v.Path)
-		}
-		sort.Strings(repairPaths)
-		expectedPaths := []string{
-			fmt.Sprintf("/internal/task/cros_repair/%s", h1),
-			fmt.Sprintf("/internal/task/cros_repair/%s", h2),
-		}
-		sort.Strings(expectedPaths)
-		So(repairPaths, ShouldResemble, expectedPaths)
+			tasks := tqt.GetScheduledTasks()
+			fmt.Println(tasks)
+			repairTasks, ok := tasks[repairQ]
+			So(ok, ShouldBeTrue)
+			var repairPaths []string
+			for _, v := range repairTasks {
+				repairPaths = append(repairPaths, v.Path)
+			}
+			sort.Strings(repairPaths)
+			expectedPaths := []string{
+				fmt.Sprintf("/internal/task/cros_repair/%s", h1),
+				fmt.Sprintf("/internal/task/cros_repair/%s", h2),
+			}
+			sort.Strings(expectedPaths)
+			So(repairPaths, ShouldResemble, expectedPaths)
 
-		resetTasks, ok := tasks[resetQ]
-		So(ok, ShouldBeTrue)
-		var resetPaths []string
-		for _, v := range resetTasks {
-			resetPaths = append(resetPaths, v.Path)
-		}
-		expectedPaths = []string{
-			fmt.Sprintf("/internal/task/reset/%s", h3),
-		}
-		So(resetPaths, ShouldResemble, expectedPaths)
+			resetTasks, ok := tasks[resetQ]
+			So(ok, ShouldBeTrue)
+			var resetPaths []string
+			for _, v := range resetTasks {
+				resetPaths = append(resetPaths, v.Path)
+			}
+			expectedPaths = []string{
+				fmt.Sprintf("/internal/task/reset/%s", h3),
+			}
+			So(resetPaths, ShouldResemble, expectedPaths)
+		})
+		Convey("run only needs_reset statuses", func() {
+			tf, validate := newTestFixture(t)
+			defer validate()
+			tqt := taskqueue.GetTestable(tf.C)
+			tqt.CreateQueue(repairQ)
+			tqt.CreateQueue(resetQ)
+			tf.MockSwarming.EXPECT().ListAliveIdleBotsInPool(
+				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool), gomock.Any(),
+			).AnyTimes().Return(bots, nil)
+			expectDefaultPerBotRefresh(tf)
+			request := fleet.PushBotsForAdminTasksRequest{}
+			request.TargetDutStates = []fleet.DutState{
+				fleet.DutState_NeedsReset,
+			}
+			_, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &request)
+			So(err, ShouldBeNil)
+
+			tasks := tqt.GetScheduledTasks()
+			fmt.Println(tasks)
+			repairTasks, ok := tasks[repairQ]
+			So(ok, ShouldBeTrue)
+			var repairPaths []string
+			for _, v := range repairTasks {
+				repairPaths = append(repairPaths, v.Path)
+			}
+			sort.Strings(repairPaths)
+			var expectedPaths []string
+			sort.Strings(expectedPaths)
+			So(repairPaths, ShouldResemble, expectedPaths)
+
+			resetTasks, ok := tasks[resetQ]
+			So(ok, ShouldBeTrue)
+			var resetPaths []string
+			for _, v := range resetTasks {
+				resetPaths = append(resetPaths, v.Path)
+			}
+			expectedPaths = []string{
+				fmt.Sprintf("/internal/task/reset/%s", h3),
+			}
+			So(resetPaths, ShouldResemble, expectedPaths)
+		})
+		Convey("run only for need_repair status", func() {
+			tf, validate := newTestFixture(t)
+			defer validate()
+			tqt := taskqueue.GetTestable(tf.C)
+			tqt.CreateQueue(repairQ)
+			tqt.CreateQueue(resetQ)
+			tf.MockSwarming.EXPECT().ListAliveIdleBotsInPool(
+				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool), gomock.Any(),
+			).AnyTimes().Return(bots, nil)
+			expectDefaultPerBotRefresh(tf)
+			request := fleet.PushBotsForAdminTasksRequest{}
+			request.TargetDutStates = []fleet.DutState{
+				fleet.DutState_NeedsRepair,
+			}
+			_, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &request)
+			So(err, ShouldBeNil)
+
+			tasks := tqt.GetScheduledTasks()
+			fmt.Println(tasks)
+			repairTasks, ok := tasks[repairQ]
+			So(ok, ShouldBeTrue)
+			var repairPaths []string
+			for _, v := range repairTasks {
+				repairPaths = append(repairPaths, v.Path)
+			}
+			sort.Strings(repairPaths)
+			expectedPaths := []string{
+				fmt.Sprintf("/internal/task/cros_repair/%s", h1),
+			}
+			sort.Strings(expectedPaths)
+			So(repairPaths, ShouldResemble, expectedPaths)
+
+			resetTasks, ok := tasks[resetQ]
+			So(ok, ShouldBeTrue)
+			var resetPaths []string
+			for _, v := range resetTasks {
+				resetPaths = append(resetPaths, v.Path)
+			}
+			expectedPaths = nil
+			So(resetPaths, ShouldResemble, expectedPaths)
+		})
 	})
 }
 
