@@ -142,6 +142,30 @@
       "revId": "955253213dd989db569e425abc62501c88282897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6900f4ff_e857227f",
+        "filename": "infra/tools/histogram_converter/histogram_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-03T23:41:43Z",
+      "side": 1,
+      "message": "BTW, you can test the .yaml file locally via\ncipd create -pkg-def $PATH_TO_YAML",
+      "parentUuid": "dcd2a12e_513e748a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "955253213dd989db569e425abc62501c88282897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
