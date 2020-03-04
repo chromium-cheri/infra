@@ -48,8 +48,11 @@ var devInV2 = lab.ChromeOSDevice{
 			Peripherals: &lab.Peripherals{
 				Servo: &servoInV2,
 				Chameleon: &lab.Chameleon{
-					ChameleonPeripherals: []lab.ChameleonType{lab.ChameleonType_CHAMELEON_TYPE_BT_BLE_HID, lab.ChameleonType_CHAMELEON_TYPE_BT_PEER},
-					AudioBoard:           true,
+					ChameleonPeripherals: []lab.ChameleonType{
+						lab.ChameleonType_CHAMELEON_TYPE_BT_BLE_HID,
+						lab.ChameleonType_CHAMELEON_TYPE_BT_PEER,
+					},
+					AudioBoard: true,
 				},
 				Rpm: &lab.RPM{
 					PowerunitName:   "test_power_unit_name",
@@ -161,6 +164,9 @@ var labstationInV2 = lab.ChromeOSDevice{
 }
 
 var data = ExtendedDeviceData{
+	DutState: &lab.DutState{
+		Chameleon: lab.PeripheralState_WORKING,
+	},
 	LabConfig: &devInV2,
 	DeviceConfig: &device.Config{
 		Id: &device.ConfigId{
@@ -274,6 +280,7 @@ common {
 		peripherals {
 			audio_board: true
 			audio_box: true
+			audio_loopback_dongle: false
 			chameleon: true
 			chameleon_type: CHAMELEON_TYPE_BT_BLE_HID
 			chameleon_type: CHAMELEON_TYPE_BT_PEER
@@ -281,6 +288,8 @@ common {
 			huddly: true
 			mimo: true
 			ptzpro2: true
+			servo: false
+      servo_state: UNKNOWN
 			camerabox: true
 			wificell: true
 			router_802_11ax: true
@@ -472,6 +481,8 @@ common {
 }
 `
 
+var trueValue, falseValue = true, false
+
 func TestAdaptToV1DutSpec(t *testing.T) {
 	t.Parallel()
 
@@ -530,11 +541,11 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			})
 			So(s1, ShouldEqual, s2)
 		})
-		Convey("servo_state is empty by default", func() {
+		Convey("servo_state is UNKNOWN/false by default", func() {
 			d, err := AdaptToV1DutSpec(&dataCopy)
 			So(err, ShouldBeNil)
-			So(d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldBeNil)
-			So(d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldBeNil)
+			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState, ShouldEqual, inventory.PeripheralState_UNKNOWN)
+			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldBeFalse)
 		})
 		Convey("servo_state is broken", func() {
 			dataCopy.DutState = &lab.DutState{}
@@ -544,6 +555,16 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				ShouldEqual,
 				inventory.PeripheralState_BROKEN)
+			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
+		})
+		Convey("servo_state is wrong_config", func() {
+			dataCopy.DutState = &lab.DutState{}
+			dataCopy.DutState.Servo = lab.PeripheralState_WRONG_CONFIG
+			d, err := AdaptToV1DutSpec(&dataCopy)
+			So(err, ShouldBeNil)
+			So(*d.GetCommon().GetLabels().GetPeripherals().ServoState,
+				ShouldEqual,
+				inventory.PeripheralState_WRONG_CONFIG)
 			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, true)
 		})
 		Convey("servo_state is working", func() {
@@ -567,7 +588,9 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			So(*d.GetCommon().GetLabels().GetPeripherals().Servo, ShouldEqual, false)
 		})
 		Convey("happy path", func() {
-			d, err := AdaptToV1DutSpec(&data)
+			data2 := data
+			data2.GetDutState().Chameleon = lab.PeripheralState_WORKING
+			d, err := AdaptToV1DutSpec(&data2)
 			So(err, ShouldBeNil)
 			s, err := inventory.WriteLabToString(&inventory.Lab{
 				Duts: []*inventory.DeviceUnderTest{d},
