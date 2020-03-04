@@ -58,6 +58,8 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 
 	r.GET("/internal/cron/report-inventory", mwCron, logAndSetHTTPErr(reportInventoryCronHandler))
 
+	r.GET("/internal/cron/sync-dev-list-to-drone-config", mwCron, logAndSetHTTPErr(syncDevListToDroneConfigHandler))
+
 	r.GET("/internal/cron/compare-inventory", mwCron, logAndSetHTTPErr(compareInventoryCronHandler))
 }
 
@@ -242,6 +244,12 @@ func reportInventoryCronHandler(c *router.Context) error {
 func compareInventoryCronHandler(c *router.Context) error {
 	logging.Infof(c.Context, "start to comparing inventory from v1 and v2")
 	return migration.CompareInventory(c.Context)
+}
+
+func syncDevListToDroneConfigHandler(c *router.Context) error {
+	ctx := c.Context
+	logging.Infof(c.Context, "start to sync dev list to drone config")
+	return dronecfg.SyncDevList(ctx, dronecfg.QueenDroneName(config.Get(ctx).Environment))
 }
 
 func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
