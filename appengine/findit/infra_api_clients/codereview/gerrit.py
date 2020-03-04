@@ -41,8 +41,8 @@ class Gerrit(codereview.CodeReview):
                             method='GET',
                             headers=None):
     # Prepend /a/ to make the request authenticated.
-    if path_parts[0] != 'a':
-      path_parts = ['a'] + list(path_parts)
+    # if path_parts[0] != 'a':
+    #   path_parts = ['a'] + list(path_parts)
     path_parts = [urllib.quote(p, safe='~') for p in path_parts]
     url = 'https://%s/%s' % (self._server_hostname, '/'.join(path_parts))
     headers = headers or {}
