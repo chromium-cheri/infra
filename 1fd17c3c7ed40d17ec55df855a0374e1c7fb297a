@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "587c4b40_b1477f00",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-03-04T00:00:22Z",
+      "side": 1,
+      "message": "I don\u0027t know how many builds you\u0027re typically dealing with here but you could iterate once and look at both _SUCCESS and _TRANSIENT_FAILURE.",
+      "revId": "1fd17c3c7ed40d17ec55df855a0374e1c7fb297a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
