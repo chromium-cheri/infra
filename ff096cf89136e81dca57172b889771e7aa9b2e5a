@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac13c906_e104311e",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-04T20:33:54Z",
+      "side": 1,
+      "message": "thanks for the catch",
+      "range": {
+        "startLine": 2084,
+        "startChar": 53,
+        "endLine": 2084,
+        "endChar": 66
+      },
+      "revId": "ff096cf89136e81dca57172b889771e7aa9b2e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
