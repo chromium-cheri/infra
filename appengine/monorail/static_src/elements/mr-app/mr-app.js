@@ -220,7 +220,7 @@ export class MrApp extends connectStore(LitElement) {
      * The context of the page. This should not be a LitElement property
      * because we don't want to re-render when updating this.
      */
-    this._currentContext = undefined;
+    this._lastContext = undefined;
   }
 
   /** @override */
@@ -308,9 +308,9 @@ export class MrApp extends connectStore(LitElement) {
    */
   _preRouteHandler(ctx, next) {
     // We're not really navigating anywhere, so don't do anything.
-    if (this._currentContext && this._currentContext.path &&
-      ctx.path === this._currentContext.path) {
-      Object.assign(ctx, this._currentContext);
+    if (this._lastContext && this._lastContext.path &&
+      ctx.path === this._lastContext.path) {
+      Object.assign(ctx, this._lastContext);
       // Set ctx.handled to false, so we don't push the state to browser's
       // history.
       ctx.handled = false;
@@ -321,7 +321,7 @@ export class MrApp extends connectStore(LitElement) {
     // page.
     const discardMessage = this._confirmDiscardMessage();
     if (discardMessage && !confirm(discardMessage)) {
-      Object.assign(ctx, this._currentContext);
+      Object.assign(ctx, this._lastContext);
       // Set ctx.handled to false, so we don't push the state to browser's
       // history.
       ctx.handled = false;
@@ -369,11 +369,13 @@ export class MrApp extends connectStore(LitElement) {
     // Clear dirty forms when entering a new page.
     store.dispatch(ui.clearDirtyForms());
 
-    // Save the context of this page to be compared to later.
-    this._currentContext = ctx;
+    if (!this._lastContext || this._lastContext.pathname !== ctx.pathname) {
+      // Reset the scroll position after a new page has rendered.
+      window.scrollTo(0, 0);
+    }
 
-    // Reset the scroll position after a new page has rendered.
-    window.scrollTo(0, 0);
+    // Save the context of this page to be compared to later.
+    this._lastContext = ctx;
   }
 
   /**
