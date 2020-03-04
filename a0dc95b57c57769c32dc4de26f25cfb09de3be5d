@@ -22,6 +22,30 @@
       "revId": "a0dc95b57c57769c32dc4de26f25cfb09de3be5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f8bba2_0a22bc2c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/swarming/swarming_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-04T20:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b982df_88db3873",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 84
+      },
+      "revId": "a0dc95b57c57769c32dc4de26f25cfb09de3be5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
