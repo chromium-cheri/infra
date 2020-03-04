@@ -34,6 +34,24 @@
       "revId": "3b1cf2c6990417a5597a234b8a7c90abf102c2e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4672d65_32313a0f",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-04T19:34:26Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "9ca0f968_1deb2f7d",
+      "revId": "3b1cf2c6990417a5597a234b8a7c90abf102c2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
