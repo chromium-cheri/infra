@@ -16,6 +16,24 @@
       "revId": "548377877ba56c6d00bbe6d861e4ce35c93174f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94047cbe_75f0df20",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T21:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ddb7b14_88cf77ed",
+      "revId": "548377877ba56c6d00bbe6d861e4ce35c93174f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
