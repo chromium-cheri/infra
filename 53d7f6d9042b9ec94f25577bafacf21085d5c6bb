@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eae37ca5_48293c89",
+        "filename": "appengine/monorail/features/hotlistissues.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-04T19:17:14Z",
+      "side": 0,
+      "message": "I\u0027m removing the ability to delete a hotlist from the hotlist issues page.\n\nChangs in tracker-editing.js and issue-list-controls-top.ezt are also for doing this.",
+      "revId": "53d7f6d9042b9ec94f25577bafacf21085d5c6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
