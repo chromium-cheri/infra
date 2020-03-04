@@ -22,6 +22,30 @@
       "revId": "7c254492c48a508ee43e0de7fdaedd8e060888a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7327a30d_93b2228a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-04T18:33:09Z",
+      "side": 0,
+      "message": "Recommendation do not use/create global variable. Fix in this CL. Do I need split them",
+      "parentUuid": "39c32d21_fbb957df",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "7c254492c48a508ee43e0de7fdaedd8e060888a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f2df4d5_24db0bc8",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-04T18:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7317135_1138840b",
+      "range": {
+        "startLine": 308,
+        "startChar": 45,
+        "endLine": 308,
+        "endChar": 60
+      },
+      "revId": "fe236441e0a61a793f02fa421f4bde9865805432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76f78b8b_b2302b40",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "eb68e72a_edad6d69",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-04T18:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f78b8b_b2302b40",
+      "range": {
+        "startLine": 321,
+        "startChar": 77,
+        "endLine": 321,
+        "endChar": 85
+      },
+      "revId": "fe236441e0a61a793f02fa421f4bde9865805432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52d562bf_9709f774",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "fe236441e0a61a793f02fa421f4bde9865805432",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60e43a3_56b31092",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-04T18:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52d562bf_9709f774",
+      "range": {
+        "startLine": 330,
+        "startChar": 44,
+        "endLine": 330,
+        "endChar": 46
+      },
+      "revId": "fe236441e0a61a793f02fa421f4bde9865805432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
