@@ -166,6 +166,30 @@
       "revId": "955253213dd989db569e425abc62501c88282897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50ce406a_bcdc0a3e",
+        "filename": "infra/tools/histogram_converter/histogram_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-04T00:50:09Z",
+      "side": 1,
+      "message": "I don\u0027t see a yaml file for catapult in that directory. This repository (catapult) is not exactly in Chromium, it\u0027s considered a third-party library that\u0027s imported/vendored/rolled-into the main Chromium project.",
+      "parentUuid": "6900f4ff_e857227f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 75
+      },
+      "revId": "955253213dd989db569e425abc62501c88282897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
