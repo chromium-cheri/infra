@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "b1d6df98_0db38ae4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-04T18:08:25Z",
+      "side": 1,
+      "message": "google.TimeFromProto() takes you the other way.",
+      "parentUuid": "d56b9033_b115f3a4",
+      "range": {
+        "startLine": 444,
+        "startChar": 5,
+        "endLine": 444,
+        "endChar": 16
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64401e20_b4280e63",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
         "patchSetId": 4
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "If an assertion fails, it does not proceed further and the inner convey doesn\u0027t get executed (at least in the current settings - I verified it).",
       "parentUuid": "e0965f64_86538616",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "4a62537de44a2a8cc160e0b8a3f516e70ffa5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89e84cf9_9a568672",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-04T18:08:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9c00caac_bf632813",
       "range": {
         "startLine": 88,
         "startChar": 5,
