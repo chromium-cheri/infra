@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7317135_1138840b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T08:51:39Z",
+      "side": 1,
+      "message": "ok seems not needed, we can directly return val and set val to servoState, chameleon, ... because by default, they\u0027re false/PeripheralState_UNKNOWN.",
+      "range": {
+        "startLine": 308,
+        "startChar": 45,
+        "endLine": 308,
+        "endChar": 60
+      },
+      "revId": "fe236441e0a61a793f02fa421f4bde9865805432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f78b8b_b2302b40",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T08:51:39Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 321,
+        "startChar": 77,
+        "endLine": 321,
+        "endChar": 85
+      },
+      "revId": "fe236441e0a61a793f02fa421f4bde9865805432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d562bf_9709f774",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T08:51:39Z",
+      "side": 1,
+      "message": "this \"ok\" check is not needed as by default ServoState/chameleon is false/PeripheralState_UNKNOWN, it\u0027s the same for what you return for \"ok\u003dfalse\".",
+      "range": {
+        "startLine": 330,
+        "startChar": 44,
+        "endLine": 330,
+        "endChar": 46
+      },
+      "revId": "fe236441e0a61a793f02fa421f4bde9865805432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
