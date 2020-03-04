@@ -16,6 +16,24 @@
       "revId": "1fd17c3c7ed40d17ec55df855a0374e1c7fb297a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5a4b6b_8042bb36",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-04T00:04:46Z",
+      "side": 1,
+      "message": "150, see L86",
+      "parentUuid": "587c4b40_b1477f00",
+      "revId": "1fd17c3c7ed40d17ec55df855a0374e1c7fb297a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
