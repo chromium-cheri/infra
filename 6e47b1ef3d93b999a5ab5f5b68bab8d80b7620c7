@@ -16,6 +16,24 @@
       "revId": "6e47b1ef3d93b999a5ab5f5b68bab8d80b7620c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8ac741_a5997777",
+        "filename": "appengine/monorail/services/secrets_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-04T23:28:02Z",
+      "side": 0,
+      "message": "This plan sounds good to me. I\u0027ll make not in testing instructions for next release.",
+      "parentUuid": "f7466d84_e093a17c",
+      "revId": "6e47b1ef3d93b999a5ab5f5b68bab8d80b7620c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
