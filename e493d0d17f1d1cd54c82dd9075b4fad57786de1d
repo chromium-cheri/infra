@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb2787d1_fdb23e3c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-04T19:57:13Z",
+      "side": 1,
+      "message": "field names use lowercase underscore.",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8caa86c7_891e2c64",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-04T19:57:13Z",
+      "side": 1,
+      "message": "change description so it\u0027s distinguishable",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90c78301_1b62479b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-04T19:57:13Z",
+      "side": 1,
+      "message": "consider moving this into pushBotsForAdminTasksByDutStatesCronHandler to deduplicate it.\n\nAlso, can you rename/refactor these functions?  It\u0027s really hard to tell them apart.  You can use a higher order function possibly.\n\n  r.GET(\"/internal/cron/push-repair-failed-bots-for-admin-tasks\", mwCron, logAndSetHTTPErr(makeAdminTaskHandler(fleet.DutState_NeedsRepair,\n\t\tfleet.DutState_NeedsReset))",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdea96d7_e8c908c0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-04T19:57:13Z",
+      "side": 1,
+      "message": "I don\u0027t think this change is necessary?  The previous version should still work.",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
