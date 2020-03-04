@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "685c2674_f05238e3",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-04T00:17:06Z",
+      "side": 1,
+      "message": "switch order here to match ConvertHotlistItemNames",
+      "range": {
+        "startLine": 335,
+        "startChar": 39,
+        "endLine": 335,
+        "endChar": 63
+      },
+      "revId": "7ef2093f90624182b0e2541865d66229235f35e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f559220_58d0ff26",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-04T00:17:06Z",
+      "side": 1,
+      "message": "note that we only return templates that are found.",
+      "range": {
+        "startLine": 346,
+        "startChar": 59,
+        "endLine": 346,
+        "endChar": 77
+      },
+      "revId": "7ef2093f90624182b0e2541865d66229235f35e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c515a7f_1315afed",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-04T00:17:06Z",
+      "side": 1,
+      "message": "If this is None, raise a NoSuchProjectException\n\nWe don\u0027t expect a project to be deleted between whenever project_id is procured and calling this method.",
+      "revId": "7ef2093f90624182b0e2541865d66229235f35e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53237d98_884505d5",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-04T00:17:06Z",
+      "side": 1,
+      "message": "this can be done in the above for loop instead and we won\u0027t need two loops. \ne.g.\nfor template in templates:\n  id_to_resource_name[template.template_id] \u003d ISSUE_TEMPLATE_TMPL.format(\n      project_name\u003dproject_name, template_name\u003dtemplate.name)\n\nAlso if a template gets deleted between when the list of template_ids is fetched and when the GetTemplateById is called, template from `template_dict.get(template_id)` may be None, so better to just loop through `templates` which we know exist.",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 62
+      },
+      "revId": "7ef2093f90624182b0e2541865d66229235f35e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
