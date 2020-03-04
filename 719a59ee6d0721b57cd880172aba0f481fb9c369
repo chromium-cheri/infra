@@ -22,6 +22,23 @@
       "revId": "719a59ee6d0721b57cd880172aba0f481fb9c369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d519da_6c6f5aee",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-04T00:30:55Z",
+      "side": 1,
+      "message": "I like this. Thanks for trying out this pattern. :) \"-base\" suffix as a convention SGTM.",
+      "revId": "719a59ee6d0721b57cd880172aba0f481fb9c369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
