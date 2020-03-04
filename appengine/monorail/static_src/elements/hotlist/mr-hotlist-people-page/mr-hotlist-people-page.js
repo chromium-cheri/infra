@@ -11,7 +11,7 @@ import * as sitewide from 'reducers/sitewide.js';
 import 'elements/hotlist/mr-hotlist-header/mr-hotlist-header.js';
 
 /** Hotlist People page */
-export class MrHotlistPeoplePage extends connectStore(LitElement) {
+class _MrHotlistPeoplePage extends LitElement {
   /** @override */
   static get styles() {
     return css`
@@ -58,11 +58,6 @@ export class MrHotlistPeoplePage extends connectStore(LitElement) {
   }
 
   /** @override */
-  stateChanged(state) {
-    this._hotlist = hotlist.viewedHotlist(state);
-  }
-
-  /** @override */
   updated(changedProperties) {
     if (changedProperties.has('_hotlist') && this._hotlist) {
       const pageTitle = 'People - ' + this._hotlist.displayName;
@@ -73,4 +68,13 @@ export class MrHotlistPeoplePage extends connectStore(LitElement) {
   }
 };
 
+/** Redux-connected version of _MrHotlistPeoplePage. */
+export class MrHotlistPeoplePage extends connectStore(_MrHotlistPeoplePage) {
+  /** @override */
+  stateChanged(state) {
+    this._hotlist = hotlist.viewedHotlist(state);
+  }
+}
+
+customElements.define('mr-hotlist-people-page-base', _MrHotlistPeoplePage);
 customElements.define('mr-hotlist-people-page', MrHotlistPeoplePage);

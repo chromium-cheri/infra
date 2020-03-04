@@ -11,7 +11,7 @@ import * as sitewide from 'reducers/sitewide.js';
 import 'elements/hotlist/mr-hotlist-header/mr-hotlist-header.js';
 
 /** Hotlist Settings page */
-export class MrHotlistSettingsPage extends connectStore(LitElement) {
+class _MrHotlistSettingsPage extends LitElement {
   /** @override */
   static get styles() {
     return css`
@@ -96,11 +96,6 @@ export class MrHotlistSettingsPage extends connectStore(LitElement) {
   }
 
   /** @override */
-  stateChanged(state) {
-    this._hotlist = hotlist.viewedHotlist(state);
-  }
-
-  /** @override */
   updated(changedProperties) {
     if (changedProperties.has('_hotlist') && this._hotlist) {
       const pageTitle = 'Settings - ' + this._hotlist.displayName;
@@ -111,4 +106,14 @@ export class MrHotlistSettingsPage extends connectStore(LitElement) {
   }
 };
 
+/** Redux-connected version of _MrHotlistSettingsPage. */
+export class MrHotlistSettingsPage extends connectStore(
+    _MrHotlistSettingsPage) {
+  /** @override */
+  stateChanged(state) {
+    this._hotlist = hotlist.viewedHotlist(state);
+  }
+}
+
+customElements.define('mr-hotlist-settings-page-base', _MrHotlistSettingsPage);
 customElements.define('mr-hotlist-settings-page', MrHotlistSettingsPage);
