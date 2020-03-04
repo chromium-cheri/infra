@@ -240,10 +240,12 @@ class FieldDetailTest(unittest.TestCase):
 
     self.mox.StubOutWithMock(self.servlet, 'PleaseCorrect')
     self.servlet.PleaseCorrect(
-        self.mr, field_def=mox.IgnoreArg(),
+        self.mr,
+        field_def=mox.IgnoreArg(),
         initial_applicable_type='',
         initial_choices='',
         initial_admins='',
+        initial_editors='',
         initial_approvers='')
     self.mox.ReplayAll()
 
@@ -266,10 +268,12 @@ class FieldDetailTest(unittest.TestCase):
 
     self.mox.StubOutWithMock(self.servlet, 'PleaseCorrect')
     self.servlet.PleaseCorrect(
-        self.mr, field_def=mox.IgnoreArg(),
+        self.mr,
+        field_def=mox.IgnoreArg(),
         initial_applicable_type='',
         initial_choices='',
         initial_admins='',
+        initial_editors='',
         initial_approvers='')
     self.mox.ReplayAll()
 

@@ -37,6 +37,7 @@ class FieldCreateTest(unittest.TestCase):
     self.mr = testing_helpers.MakeMonorailRequest(
         project=self.project, perms=permissions.OWNER_ACTIVE_PERMISSIONSET)
     self.services.user.TestAddUser('gatsby@example.com', 111)
+    self.services.user.TestAddUser('sport@example.com', 222)
 
     self.mox = mox.Mox()
 
@@ -129,7 +130,8 @@ class FieldCreateTest(unittest.TestCase):
 
     self.mox.StubOutWithMock(self.servlet, 'PleaseCorrect')
     self.servlet.PleaseCorrect(
-        self.mr, initial_field_name=post_data.get('name'),
+        self.mr,
+        initial_field_name=post_data.get('name'),
         initial_type=post_data.get('field_type'),
         initial_field_docstring=post_data.get('docstring', ''),
         initial_applicable_type=post_data.get('applical_type', ''),
@@ -140,14 +142,14 @@ class FieldCreateTest(unittest.TestCase):
         initial_is_multivalued=ezt.boolean('is_multivalued' in post_data),
         initial_grants_perm=post_data.get('grants_perm', '').strip(),
         initial_notify_on=0,
-        initial_date_action= post_data.get('date_action'),
+        initial_date_action=post_data.get('date_action'),
         initial_choices=post_data.get('choices', ''),
         initial_approvers=post_data.get('approver_names'),
         initial_parent_approval_name=post_data.get('parent_approval_name', ''),
         initial_survey=post_data.get('survey', ''),
         initial_is_phase_field=False,
-        initial_admins=post_data.get('admin_names')
-    )
+        initial_admins=post_data.get('admin_names'),
+        initial_editors='')
     self.mox.ReplayAll()
     url = self.servlet.ProcessFormData(self.mr, post_data)
     self.mox.VerifyAll()
