@@ -19,11 +19,13 @@ from framework import framework_bizobj
 from framework import framework_helpers
 
 
-def ConvertHotlist(hotlist):
-  # proto.features_pb2.Hotlist -> api_proto.feature_objects_pb2.Hotlist
+def ConvertHotlist(user_auth, hotlist):
+  # type: (AuthData, proto.feature_objects_pb2.Hotlist) ->
+  #   api_proto.feature_objects_pb2.Hotlist
   """Convert a protorpc Hotlist into a protoc Hotlist.
 
   Args:
+    user_auth: AuthData of the logged-in user.
     hotlist: Hotlist protorpc object.
 
   Returns:
@@ -31,18 +33,18 @@ def ConvertHotlist(hotlist):
 
   """
   hotlist_resource_name = rnc.ConvertHotlistName(hotlist.hotlist_id)
-  user_resource_names_dict = rnc.ConvertUserNames(
-      hotlist.owner_ids + hotlist.editor_ids)
+  # TODO(crbug/monorail/7238): Get the list of projects that have issues
+  # in hotlist.
+  members_by_id = ConvertUsers(
+      hotlist.owner_ids + hotlist.editor_ids, user_auth, None)
   default_columns  = [issue_objects_pb2.IssuesListColumn(column=col)
                       for col in hotlist.default_col_spec.split()]
   api_hotlist = feature_objects_pb2.Hotlist(
       name=hotlist_resource_name,
       display_name=hotlist.name,
-      owner=user_resource_names_dict.get(hotlist.owner_ids[0]),
-      editors=[
-          user_resource_names_dict.get(user_id)
-          for user_id in hotlist.editor_ids
-      ],
+      owner=members_by_id.get(hotlist.owner_ids[0]),
+      editors=[members_by_id.get(editor_id) for editor_id in
+               hotlist.editor_ids],
       summary=hotlist.summary,
       description=hotlist.description,
       default_columns=default_columns)
@@ -52,14 +54,14 @@ def ConvertHotlist(hotlist):
   return api_hotlist
 
 
-def ConvertHotlistItems(cnxn, hotlist_id, items, services):
-  # MonorailConnection, int, Sequence[proto.features_pb2.HotlistItem],
+def ConvertHotlistItems(mc, hotlist_id, items, services):
+  # MonorailContext, int, Sequence[proto.features_pb2.HotlistItem],
   #     Services -> Sequence[api_proto.feature_objects_pb2.Hotlist]
   """Convert a Sequence of protorpc HotlistItems into a Sequence of protoc
      HotlistItems.
 
   Args:
-    cnxn: MonorailConnection object.
+    mc: MonorailContext object.
     hotlist_id: ID of the Hotlist the items belong to.
     items: Sequence of HotlistItem protorpc objects.
     services: Services object for connections to backend services.
@@ -74,9 +76,11 @@ def ConvertHotlistItems(cnxn, hotlist_id, items, services):
   # issues in the hotlist. However, we want to keep the code clean and readable
   # so we keep the two processes separate.
   resource_names_dict = rnc.ConvertHotlistItemNames(
-      cnxn, hotlist_id, issue_ids, services)
-  issue_names_dict = rnc.ConvertIssueNames(cnxn, issue_ids, services)
-  adder_names_dict = rnc.ConvertUserNames([item.adder_id for item in items])
+      mc.cnxn, hotlist_id, issue_ids, services)
+  issue_names_dict = rnc.ConvertIssueNames(mc.cnxn, issue_ids, services)
+  # TODO(crbug/monorail/7238): Get the list of projects that have issues
+  # in hotlist.
+  adders_by_id = ConvertUsers([item.adder_id for item in items], mr.auth, None)
 
   # Filter out items whose issues were not found.
   found_items = [
@@ -101,7 +105,7 @@ def ConvertHotlistItems(cnxn, hotlist_id, items, services):
         name=resource_names_dict.get(item.issue_id),
         issue=issue_names_dict.get(item.issue_id),
         rank=friendly_ranks_dict[item.rank],
-        adder=adder_names_dict.get(item.adder_id),
+        adder=adders_by_id.get(item.adder_id),
         note=item.note)
     if item.date_added:
       api_item.create_time.FromSeconds(item.date_added)
@@ -109,7 +113,17 @@ def ConvertHotlistItems(cnxn, hotlist_id, items, services):
 
   return api_items
 
+# Users
 
+
+# Because Monorail obscures emails of Users on the site, wherever
+# in the API we would normally use User resource names, we use
+# full User objects instead. For this reason, ConvertUsers is called
+# where we would normally call some ConvertUserResourceNames function.
+# So ConvertUsers follows the patterns in resource_name_converters.py
+# and returns a dict rather than a list.
+# TODO(crbug/monorail/7238): take a list of projects when
+# CreateUserDisplayNames() can take in a list of projects.
 def ConvertUsers(users, user_auth, project):
   # List(protorpc.User), AuthData, protorpc.Project ->
   # List(api_proto.user_objects_pb2.User)
@@ -121,9 +135,9 @@ def ConvertUsers(users, user_auth, project):
     project: currently viewed project
 
   Returns:
-    List of equivalent protoc Users.
+    Dict of User IDs to User resource names for all given users.
   """
-  api_users = []
+  user_ids_to_names = []
 
   # Get display names
   display_names = framework_bizobj.CreateUserDisplayNames(
@@ -137,10 +151,17 @@ def ConvertUsers(users, user_auth, project):
     availability = framework_helpers.GetUserAvailability(user)
     availability_message, _availability_status = availability
 
-    api_users.append(
-        user_objects_pb2.User(
-            name=name,
-            display_name=display_name,
-            availability_message=availability_message))
+    user_ids_to_names[user_id] = user_objects_pb2.User(
+        name=name,
+        display_name=display_name,
+        availability_message=availability_message)
 
-  return api_users
+  return user_ids_to_names
+
+# Issues
+
+
+def IngestIssuesListColumn(issues_list_columns):
+  # Sequence[proto.issue_objects_pb2.IssuesListColumn]-> str
+  """Ingest a protoc IssueListColumns sequence and returns a string version."""
+  return ' '.join([col.column for col in issues_list_columns])
