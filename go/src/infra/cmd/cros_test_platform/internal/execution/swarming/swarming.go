@@ -109,7 +109,10 @@ func (c *rawSwarmingSkylabClient) ValidateArgs(ctx context.Context, args *reques
 		return false, errors.Annotate(err, "validate dependencies").Err()
 	}
 	if !exists {
-		logging.Warningf(ctx, "Dependency validation failed for %s: no bot exists with dimensions %+v.", args.Cmd.TaskName, dims)
+		logging.Warningf(ctx, "Dependency validation failed for %s: no bot exists with dimensions:", args.Cmd.TaskName)
+		for _, dim := range dims {
+			logging.Warningf(ctx, "%+v", dim)
+		}
 	}
 	return exists, nil
 }
