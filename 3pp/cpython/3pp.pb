@@ -9,7 +9,9 @@ create {
     # Python 2 is officially done, and 2.7.17 is the last official release.
     cipd {
       pkg: "infra/third_party/source/python"
-      default_version: "2.7.17",
+      # TODO(crbug.com/812428): Bump this back to 2.7.17 after a package for
+      # 2.7.15 is built.
+      default_version: "2.7.15",
       original_download_url: "https://www.python.org/downloads/release/python-2717/"
     }
     unpack_archive: true
