@@ -9,6 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import time
+import logging
 
 from third_party import ezt
 
@@ -36,7 +37,8 @@ class HotlistDetails(servlet.Servlet):
 
   def AssertBasePermission(self, mr):
     super(HotlistDetails, self).AssertBasePermission(mr)
-    if not permissions.CanViewHotlist(mr.auth.effective_ids, mr.perms, mr.hotlist):
+    if not permissions.CanViewHotlist(
+        mr.auth.effective_ids, mr.perms, mr.hotlist):
       raise permissions.PermissionException(
           'User is not allowed to view the hotlist details')
 
@@ -60,6 +62,10 @@ class HotlistDetails(servlet.Servlet):
 
   def ProcessFormData(self, mr, post_data):
     """Process the posted form."""
+    if not permissions.CanAdministerHotlist(
+        mr.auth.effective_ids, mr.perms, mr.hotlist):
+      raise permissions.PermissionException(
+          'User is not allowed to update this hotlist settings')
 
     if post_data.get('deletestate') == 'true':
       hotlist_helpers.RemoveHotlist(mr.cnxn, mr.hotlist_id, self.services)
@@ -78,6 +84,8 @@ class HotlistDetails(servlet.Servlet):
           default_col_spec=default_col_spec)
 
     if mr.errors.AnyErrors():
+      logging.info('pooopp')
+      logging.info(mr.errors)
       self.PleaseCorrect(
           mr, initial_summary=summary, initial_description=description,
           initial_name=name, initial_default_col_spec=default_col_spec)
