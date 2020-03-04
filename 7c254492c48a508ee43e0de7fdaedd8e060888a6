@@ -46,6 +46,30 @@
       "revId": "7c254492c48a508ee43e0de7fdaedd8e060888a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef49698d_f3b0fd3a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T20:41:30Z",
+      "side": 0,
+      "message": "yeah, to make the CL more clearer and fit the title.",
+      "parentUuid": "7327a30d_93b2228a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "7c254492c48a508ee43e0de7fdaedd8e060888a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
