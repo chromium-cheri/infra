@@ -100,10 +100,6 @@ func NewClient(ctx context.Context, c *config.Config_Swarming) (*swarming.Client
 
 // ValidateArgs checks whether this test has dependencies satisfied by
 // at least one Skylab bot.
-//
-// Any changes to this implementation should be also reflected in
-// bbSkylabClient.ValidateArgs
-// TODO(crbug.com/1033287): Remove this implementation.
 func (c *rawSwarmingSkylabClient) ValidateArgs(ctx context.Context, args *request.Args) (bool, error) {
 	dims, err := args.StaticDimensions()
 	if err != nil {
