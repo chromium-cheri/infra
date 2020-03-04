@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b51ee8d8_5baa85ba",
+        "filename": "go/src/infra/cmd/skylab/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-04T19:58:55Z",
+      "side": 1,
+      "message": "I think you don\u0027t have to declare the type again since Go can infer it from the value.",
+      "range": {
+        "startLine": 132,
+        "startChar": 29,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "0fb80ace0acda0d037b84c26c1770371d844a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
