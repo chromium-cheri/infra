@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7466d84_e093a17c",
+        "filename": "appengine/monorail/services/secrets_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-04T22:24:54Z",
+      "side": 0,
+      "message": "Some extra work was required when adding new properties to Secrets, detailed in line 22.\nI\u0027m not sure if the same applies for removing properties.\n\nMy impression is for removing properties, we can \n1) merge this, \n2) wait for it to get to prod, \n3) and then we can go to Datastore in pantheon and delete these properties and then flush cache.\n\nI also think (3) might not be required and nothing would break if we just kept the properties there. But that\u0027s for my own understanding. I think we should still do it either way.\n\nI also haven\u0027t worked with Datastore much.",
+      "revId": "6e47b1ef3d93b999a5ab5f5b68bab8d80b7620c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
