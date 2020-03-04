@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cb0e53c_0acd4e29",
+        "filename": "go/src/infra/libs/cros/lab_inventory/dronecfg/dronecfg.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T19:05:01Z",
+      "side": 1,
+      "message": "dev means device? I thought it\u0027s for dev environment or sth... probably just name it as SyncDeviceList",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "03aaa1be163df2e884ee56791b0870498f5cb6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
