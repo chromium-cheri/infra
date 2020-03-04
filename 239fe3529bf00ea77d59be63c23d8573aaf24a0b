@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d306a7fd_e0ae6d41",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T20:50:56Z",
+      "side": 1,
+      "message": "I don\u0027t think UpdateAssets return any transient errors like \"someerror.Tag(transient.Tag)\" so that this retry is actually useless?",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "791de834_cca04d27",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T20:50:56Z",
+      "side": 1,
+      "message": "Better to add logging here for easy debugging later, e.g. \"updating registration location...\"",
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a1a723_1bb267cc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T20:50:56Z",
+      "side": 1,
+      "message": "is it possible to log the old and new registration, e.g. update location for dut1 from lab1 to lab2?",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 47
+      },
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ac7ef2_4c6f2c64",
+        "filename": "go/src/infra/cmd/labtool/audit/scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T20:50:56Z",
+      "side": 1,
+      "message": "this input refactor change should be separated to another CL. http://go/smallcl",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 7
+      },
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

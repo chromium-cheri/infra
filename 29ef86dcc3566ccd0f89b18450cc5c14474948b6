@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa5f4952_ccdecbbd",
+        "filename": "go/src/infra/cmd/labtool/audit/scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-04T20:50:56Z",
+      "side": 0,
+      "message": "same for this refactoring, should be in another CL.",
+      "range": {
+        "startLine": 237,
+        "startChar": 20,
+        "endLine": 237,
+        "endChar": 31
+      },
+      "revId": "29ef86dcc3566ccd0f89b18450cc5c14474948b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
