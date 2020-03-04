@@ -70,7 +70,7 @@ var Prod = Environment{
 	SwarmingService:      "https://chromeos-swarming.appspot.com/",
 	LogDogHost:           "luci-logdog.appspot.com",
 	InventoryService:     "cros-lab-inventory.appspot.com",
-	DefaultInventory:     "v1",
+	DefaultInventory:     "v2",
 	DefaultInventoryOnly: false,
 	AdminService:         "chromeos-skylab-bot-fleet.appspot.com",
 	QueenService:         "drone-queen-prod.appspot.com",
