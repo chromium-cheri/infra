@@ -40,6 +40,8 @@ _MSG_INVALID_ISSUES_INPUT = (
     'Please follow project_name:issue_id, project_name:issue_id..')
 _MSG_ISSUES_NOT_FOUND = 'One or more of your issues were not found.'
 _MSG_ISSUES_NOT_VIEWABLE = 'You lack permission to view one or more issues.'
+_MSG_CANNOT_DELETE_HOTLIST = 'You lack permissions to delete this hotlist.'
+_MSG_CANNOT_EDIT_HOTLIST = 'You lack permissions to edit this hotlist.'
 
 
 class HotlistIssues(servlet.Servlet):
@@ -181,11 +183,12 @@ class HotlistIssues(servlet.Servlet):
     return table_view_data
 
   def ProcessFormData(self, mr, post_data):
-    if post_data.get('deletestate') == 'true':
-      hotlist_helpers.RemoveHotlist(mr.cnxn, mr.hotlist_id, self.services)
-      return framework_helpers.FormatAbsoluteURL(
-          mr, '/u/%s/hotlists' % mr.auth.email,
-          saved=1, ts=int(time.time()), include_project=False)
+    # The user is not making an administer change, so the user must be trying
+    # to make an edit change.
+    edit_permissions = permissions.CanEditHotlist(
+        mr.auth.effective_ids, mr.perms, mr.hotlist)
+    if not edit_permissions:
+      mr.errors.edit = _MSG_CANNOT_EDIT_HOTLIST
 
     hotlist_view_url = hotlist_helpers.GetURLOfHotlist(
         mr.cnxn, mr.hotlist, self.services.user)
@@ -206,7 +209,7 @@ class HotlistIssues(servlet.Servlet):
         return default_url
 
     selected_iids = []
-    if project_and_local_ids:
+    if project_and_local_ids and edit_permissions:
       pattern = re.compile(features_constants.ISSUE_INPUT_REGEX)
       if pattern.match(project_and_local_ids):
         issue_refs_tuples = [(pair.split(':')[0].strip(),
@@ -224,7 +227,6 @@ class HotlistIssues(servlet.Servlet):
           # TODO(jojwang): give issues that were not found.
       else:
         mr.errors.issues = _MSG_INVALID_ISSUES_INPUT
-
     try:
       with work_env.WorkEnv(mr, self.services) as we:
         selected_issues = we.GetIssuesDict(selected_iids)

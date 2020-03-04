@@ -26,6 +26,7 @@ _MSG_COL_SPEC_MISSING = 'Hotlist default columns are missing.'
 _MSG_HOTLIST_NAME_NOT_AVAIL = 'You already have a hotlist with that name.'
 # pylint: disable=line-too-long
 _MSG_INVALID_HOTLIST_NAME = "Invalid hotlist name. Please make sure your hotlist name begins with a letter followed by any number of letters, numbers, -'s, and .'s"
+_MSG_CANNOT_ADMINISTER = 'You do not have permisison to change this hotlist'
 
 
 class HotlistDetails(servlet.Servlet):
@@ -60,8 +61,12 @@ class HotlistDetails(servlet.Servlet):
 
   def ProcessFormData(self, mr, post_data):
     """Process the posted form."""
+    can_administer_hotlist = permisisons.CanAdministerHotlist(
+        mr.auth.effective_ids, mr.perms, mr.hotlist)
+    if not can_administer_hotlist:
+      self.mr.errors.permissions = _MSG_CANNOT_ADMINISTER
 
-    if post_data.get('deletestate') == 'true':
+    if can_administer_hotlist and post_data.get('deletestate') == 'true':
       hotlist_helpers.RemoveHotlist(mr.cnxn, mr.hotlist_id, self.services)
       return framework_helpers.FormatAbsoluteURL(
           mr, '/u/%s/hotlists' % mr.auth.email,
