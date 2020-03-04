@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "bed2f526_07b9b2d5",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-04T22:41:00Z",
+      "side": 1,
+      "message": "These updated methods should go in the connected version.",
+      "revId": "3987f49e0840a0f47fe6446442f2eb2b7bbadfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d63cc48_4d7dc87d",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-04T22:41:00Z",
+      "side": 1,
+      "message": "These updated methods should go in the connected version.",
+      "revId": "3987f49e0840a0f47fe6446442f2eb2b7bbadfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29d72b3b_912a1b45",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
         "patchSetId": 1
