@@ -403,7 +403,6 @@ class Servlet(webapp2.RequestHandler):
 
   def _GatherFlagData(self, mr):
     page_data = {
-        'recaptcha_public_key': secrets_svc.GetRecaptchaPublicKey(),
         'project_stars_enabled': ezt.boolean(
             settings.enable_project_stars),
         'user_stars_enabled': ezt.boolean(settings.enable_user_stars),
