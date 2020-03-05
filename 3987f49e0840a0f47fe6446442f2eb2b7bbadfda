@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6e66f15f_e43702d6",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-05T00:31:03Z",
+      "side": 1,
+      "message": "Yes, because they do only store.dispatch() and nothing else, they\u0027re strictly Redux-only features. If updated() did both Redux and non-Redux stuff, we would split it between the connected and unconnected versions, and call super().\n\nI think we only want properties to be public if we want the parent component to be able to reach into those fields and methods. For example, ChopsDialog.open() might be public or ChopsFilterChips.selected might be public.",
+      "parentUuid": "84a91e22_0df86d40",
+      "revId": "3987f49e0840a0f47fe6446442f2eb2b7bbadfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29d72b3b_912a1b45",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
         "patchSetId": 1
