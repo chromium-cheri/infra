@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6431fb6d_46b14a76",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-05T19:47:11Z",
+      "side": 1,
+      "message": "HTML is surprisingly permissive. :)",
+      "parentUuid": "7f34f791_c6031762",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 9
+      },
+      "revId": "8156442d4d023bcb1dd498d643b0a4ae82a5b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11924c6a_ae63ae9f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "503b6432_c89e6424",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-05T19:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11924c6a_ae63ae9f",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "8156442d4d023bcb1dd498d643b0a4ae82a5b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ef7a479_a3f175b4",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2020-03-05T18:50:16Z",
       "side": 1,
       "message": "getAvailalbeGridFields() sorts the list and adds \u0027None\u0027 to the front of the list. So this is not exactly a drop-in replacement. This difference at constructor time *may* be okay?",
+      "revId": "8156442d4d023bcb1dd498d643b0a4ae82a5b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20866299_c2a59c48",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-05T19:47:11Z",
+      "side": 1,
+      "message": "Good call. I replaced this with computeGridOptions()",
+      "parentUuid": "3ef7a479_a3f175b4",
       "revId": "8156442d4d023bcb1dd498d643b0a4ae82a5b937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -79,6 +145,24 @@
       "revId": "8156442d4d023bcb1dd498d643b0a4ae82a5b937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f2eac1_0209796c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-05T19:47:11Z",
+      "side": 1,
+      "message": ":D",
+      "parentUuid": "96aa71ab_136eff6a",
+      "revId": "8156442d4d023bcb1dd498d643b0a4ae82a5b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
