@@ -49,7 +49,14 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	r.GET("/internal/cron/balance-pools", mwCron, logAndSetHTTPErr(balancePoolCronHandler))
 
 	// Generate repair or reset jobs for CrOS DUTs.
-	r.GET("/internal/cron/push-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksCronHandler))
+	r.GET("/internal/cron/push-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(func(c *router.Context) error {
+		return pushBotsForAdminTasksCronHandler(c, fleet.DutState_NeedsRepair, fleet.DutState_NeedsReset)
+	}))
+
+	// Generate repair or reset jobs for repair_failed CrOS DUTs at night.
+	r.GET("/internal/cron/push-repair-failed-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(func(c *router.Context) error {
+		return pushBotsForAdminTasksCronHandler(c, fleet.DutState_RepairFailed)
+	}))
 
 	// for repair jobs of labstation.
 	r.GET("/internal/cron/push-repair-jobs-for-labstations", mwCron, logAndSetHTTPErr(pushRepairJobsForLabstationsCronHandler))
@@ -94,7 +101,8 @@ func updateManufacturingConfigCronHandler(c *router.Context) (err error) {
 }
 
 // pushBotsForAdminTasksCronHandler pushes bots that require admin tasks to bot queue.
-func pushBotsForAdminTasksCronHandler(c *router.Context) (err error) {
+func pushBotsForAdminTasksCronHandler(c *router.Context,
+	dutStates ...fleet.DutState) (err error) {
 	defer func() {
 		pushBotsForAdminTasksCronHandlerTick.Add(c.Context, 1, err == nil)
 	}()
@@ -105,9 +113,13 @@ func pushBotsForAdminTasksCronHandler(c *router.Context) (err error) {
 		return nil
 	}
 
-	tsi := frontend.TrackerServerImpl{}
-	if _, err := tsi.PushBotsForAdminTasks(c.Context, &fleet.PushBotsForAdminTasksRequest{}); err != nil {
-		return err
+	for _, dutState := range dutStates {
+		request := fleet.PushBotsForAdminTasksRequest{}
+		request.TargetDutState = dutState
+		tsi := frontend.TrackerServerImpl{}
+		if _, err := tsi.PushBotsForAdminTasks(c.Context, &request); err != nil {
+			return err
+		}
 	}
 	logging.Infof(c.Context, "Successfully finished")
 	return nil
