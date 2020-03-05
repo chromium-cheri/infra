@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a50c4374_80b33462",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-05T23:02:13Z",
+      "side": 1,
+      "message": "Wouldn\u0027t \"ConvertHostlistItemNames\" be \"ConvertHotlistItemResourceNames\" in this pattern?",
+      "parentUuid": "297909d5_018e6095",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 17
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55c84cbf_62c6ab5c",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
