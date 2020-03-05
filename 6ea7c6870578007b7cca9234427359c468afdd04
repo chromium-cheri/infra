@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe77c4fe_c9b56839",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T21:34:21Z",
+      "side": 1,
+      "message": "nit: {Create|Update} Field:  ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "6ea7c6870578007b7cca9234427359c468afdd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa441e71_d071eecb",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T21:34:21Z",
+      "side": 1,
+      "message": "since this is testing two different scenarios, split this test up into \n\n\"testParsePostDataUsers\"\n\"testParsePostDataUsers_Empty\"",
+      "range": {
+        "startLine": 834,
+        "startChar": 4,
+        "endLine": 835,
+        "endChar": 47
+      },
+      "revId": "6ea7c6870578007b7cca9234427359c468afdd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f340a7_c9b1d9b5",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T21:34:21Z",
+      "side": 1,
+      "message": "This change is great as it, but just FYI, this name change would be a good candidate for splitting into another change.\n \nIt\u0027s a very simple change, so would take just a few minutes to review on it\u0027s own, but spans  several files which adds complexity when combined with another change. This usually means it\u0027s a good thing to split.",
+      "revId": "6ea7c6870578007b7cca9234427359c468afdd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e1cbf94_e6c55fe6",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T21:34:21Z",
+      "side": 1,
+      "message": "Update this to something like:\n\"Parse all the usernames from a users string found in a post data.\"",
+      "range": {
+        "startLine": 947,
+        "startChar": 4,
+        "endLine": 947,
+        "endChar": 68
+      },
+      "revId": "6ea7c6870578007b7cca9234427359c468afdd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f14fd271_82bc89f3",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T21:34:21Z",
+      "side": 1,
+      "message": "better name would me `emails` because this is a list of emails.\n`pd_users` and previously `admins` don\u0027t tell you what kind of data this is.",
+      "range": {
+        "startLine": 948,
+        "startChar": 2,
+        "endLine": 948,
+        "endChar": 10
+      },
+      "revId": "6ea7c6870578007b7cca9234427359c468afdd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f494f566_871c8408",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T21:34:21Z",
+      "side": 1,
+      "message": "I know this was the existing name but, it\u0027s not immediately clear that this is a dict and not a list.\nConsider changing to: user_ids_by_email",
+      "range": {
+        "startLine": 949,
+        "startChar": 2,
+        "endLine": 949,
+        "endChar": 14
+      },
+      "revId": "6ea7c6870578007b7cca9234427359c468afdd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f12c2d_4ccf00bd",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T21:34:21Z",
+      "side": 1,
+      "message": "nit: just `user_ids`",
+      "range": {
+        "startLine": 950,
+        "startChar": 2,
+        "endLine": 950,
+        "endChar": 14
+      },
+      "revId": "6ea7c6870578007b7cca9234427359c468afdd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
