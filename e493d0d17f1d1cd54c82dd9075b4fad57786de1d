@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64d5ccee_8fd05486",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-05T01:30:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb2787d1_fdb23e3c",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8caa86c7_891e2c64",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe0be74_bf17ef35",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-05T01:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8caa86c7_891e2c64",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d53d97e7_ab1f509f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-05T01:30:30Z",
+      "side": 1,
+      "message": "using anonymous functions on high level to call single function to drive all logic. I did not touch \u0027logAndSetHTTPErr\u0027 because will bring too many changes",
+      "parentUuid": "90c78301_1b62479b",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cdea96d7_e8c908c0",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 3
@@ -67,6 +121,24 @@
       "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50adbe1_e64d5cb5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-05T01:30:30Z",
+      "side": 1,
+      "message": "I rollback changes and using swarming filter by dimensions",
+      "parentUuid": "cdea96d7_e8c908c0",
+      "revId": "e493d0d17f1d1cd54c82dd9075b4fad57786de1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
