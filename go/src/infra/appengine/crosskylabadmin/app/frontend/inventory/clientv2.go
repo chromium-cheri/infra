@@ -93,6 +93,40 @@ func (c *invServiceClient) addManyDUTsToFleet(ctx context.Context, nds []*invent
 	return "URL N/A", passedDevSpecs, err
 }
 
+func (c *invServiceClient) getAssetsFromRegistration(ctx context.Context, assetIDList *api.AssetIDList) (*api.AssetResponse, error) {
+	// In case there's any panic happens in the new code.
+	defer func() {
+		if r := recover(); r != nil {
+			logging.Errorf(ctx, "Recovered in getAssetsFromRegistration(%s)", r)
+			debug.PrintStack()
+		}
+	}()
+	c.logInfo(ctx, "Getting Assets from Registration System as user : %s", auth.CurrentUser(ctx))
+	// getting existing assets from registration system
+	assetResponse, err := c.client.GetAssets(ctx, assetIDList)
+	if err != nil {
+		c.logInfo(ctx, "failed to get assets from registration: %s", err)
+	}
+	return assetResponse, err
+}
+
+func (c *invServiceClient) updateAssetsInRegistration(ctx context.Context, assetList *api.AssetList) (*api.AssetResponse, error) {
+	// In case there's any panic happens in the new code.
+	defer func() {
+		if r := recover(); r != nil {
+			logging.Errorf(ctx, "Recovered in updateAssetsInRegistration(%s)", r)
+			debug.PrintStack()
+		}
+	}()
+	c.logInfo(ctx, "Updating Registration System as user : %s", auth.CurrentUser(ctx))
+	// Update existing assets to registration system
+	assetResponse, err := c.client.UpdateAssets(ctx, assetList)
+	if err != nil {
+		c.logInfo(ctx, "failed to update assets in registration: %s", err)
+	}
+	return assetResponse, err
+}
+
 func getPassedDevSpecs(allDevSpecs []*inventory.CommonDeviceSpecs, passedDevices []*api.DeviceOpResult) []*inventory.CommonDeviceSpecs {
 	// The response only has hostname/id, so we need to get other data from the
 	// input.
