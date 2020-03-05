@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abe20a06_ebb07093",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T22:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e337d11b_b54909bc",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "9e4edb503ea977a181d21dcc55daba080ab997d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d12bd3fe_ec9802d4",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "9e4edb503ea977a181d21dcc55daba080ab997d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621437d5_7bc7f46e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T22:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12bd3fe_ec9802d4",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 49
+      },
+      "revId": "9e4edb503ea977a181d21dcc55daba080ab997d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0f86fa2c_79ee991a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T22:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe5b5a8_1b5b7f8b",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 33
+      },
+      "revId": "9e4edb503ea977a181d21dcc55daba080ab997d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1497bb18_5bb64395",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bad94a7c_aeffd0b2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T22:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1497bb18_5bb64395",
+      "range": {
+        "startLine": 146,
+        "startChar": 11,
+        "endLine": 146,
+        "endChar": 55
+      },
+      "revId": "9e4edb503ea977a181d21dcc55daba080ab997d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1fb9520_4142c415",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 7
@@ -114,6 +210,30 @@
       "revId": "9e4edb503ea977a181d21dcc55daba080ab997d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e8a4a0_24319e61",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T22:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1fb9520_4142c415",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 20
+      },
+      "revId": "9e4edb503ea977a181d21dcc55daba080ab997d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
