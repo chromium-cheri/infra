@@ -22,6 +22,30 @@
       "revId": "5be3a68892fa9d80017b089f27a57690b0d165ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ba8c7d9_5edb91ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-03-05T03:38:05Z",
+      "side": 1,
+      "message": "I meant, n of the oldest Task entities, where n is the maximum number of the Task entities to purge by a single run of the cron.\n\nUpdated the description",
+      "parentUuid": "c8ae1e20_32195ebb",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "5be3a68892fa9d80017b089f27a57690b0d165ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
