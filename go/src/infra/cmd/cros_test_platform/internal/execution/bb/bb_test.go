@@ -8,11 +8,18 @@ import (
 	"context"
 	"testing"
 
+	"github.com/golang/mock/gomock"
+	"github.com/golang/protobuf/jsonpb"
+	structpb "github.com/golang/protobuf/ptypes/struct"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/memlogger"
 
+	"infra/cmd/cros_test_platform/internal/execution/skylab"
 	"infra/libs/skylab/request"
 )
 
@@ -107,4 +114,75 @@ func TestExistingBot(t *testing.T) {
 
 func addBoard(args *request.Args, board string) {
 	args.SchedulableLabels.Board = &board
+}
+
+func TestLaunch(t *testing.T) {
+	Convey("When a task is launched", t, func() {
+		ctrl := gomock.NewController(t)
+		defer ctrl.Finish()
+		bbClient := buildbucket_pb.NewMockBuildsClient(ctrl)
+		skylab := &bbSkylabClient{
+			bbClient:    bbClient,
+			knownBuilds: make(map[skylab.TaskReference]build),
+		}
+		var args request.Args
+		addTestName(&args, "foo-test")
+
+		call := bbClient.EXPECT().ScheduleBuild(gomock.Any(), gomock.Any())
+		capturedReqRef := captureScheduleBuildRequest(call)
+		call.Return(&buildbucket_pb.Build{Id: 42}, nil)
+
+		task, err := skylab.LaunchTask(context.Background(), &args)
+		So(err, ShouldBeNil)
+		Convey("the BB client is called with the correct args.", func() {
+			capturedReq := *capturedReqRef
+			So(capturedReq, ShouldNotBeNil)
+			So(capturedReq.Properties, ShouldNotBeNil)
+			So(capturedReq.Properties.Fields, ShouldNotBeNil)
+			So(capturedReq.Properties.Fields["request"], ShouldNotBeNil)
+			req, err := structPBToTestRunnerRequest(capturedReq.Properties.Fields["request"])
+			So(err, ShouldBeNil)
+			So(req.GetTest().GetAutotest().GetName(), ShouldEqual, "foo-test")
+			Convey("and the task reference is recorded correctly.", func() {
+				So(task, ShouldNotBeNil)
+				So(skylab.knownBuilds[task], ShouldNotBeNil)
+				So(skylab.knownBuilds[task].bbID, ShouldEqual, 42)
+			})
+		})
+	})
+}
+
+func addTestName(args *request.Args, name string) {
+	if args.TestRunnerRequest == nil {
+		args.TestRunnerRequest = &skylab_test_runner.Request{}
+	}
+	if args.TestRunnerRequest.Test == nil {
+		args.TestRunnerRequest.Test = &skylab_test_runner.Request_Test{
+			Harness: &skylab_test_runner.Request_Test_Autotest_{
+				Autotest: &skylab_test_runner.Request_Test_Autotest{},
+			},
+		}
+	}
+	args.TestRunnerRequest.Test.GetAutotest().Name = name
+}
+
+func captureScheduleBuildRequest(call *gomock.Call) **buildbucket_pb.ScheduleBuildRequest {
+	var capturedReq *buildbucket_pb.ScheduleBuildRequest
+	call.Do(func(_ context.Context, req *buildbucket_pb.ScheduleBuildRequest) {
+		capturedReq = req
+	})
+	return &capturedReq
+}
+
+func structPBToTestRunnerRequest(from *structpb.Value) (*skylab_test_runner.Request, error) {
+	m := jsonpb.Marshaler{}
+	json, err := m.MarshalToString(from)
+	if err != nil {
+		return nil, errors.Annotate(err, "structPBToTestRunnerRequest").Err()
+	}
+	var req skylab_test_runner.Request
+	if err := jsonpb.UnmarshalString(json, &req); err != nil {
+		return nil, errors.Annotate(err, "structPBToTestRunnerRequest").Err()
+	}
+	return &req, nil
 }
