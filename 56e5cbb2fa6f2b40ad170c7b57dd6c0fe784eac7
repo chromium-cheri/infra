@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bd92b10_e1f41559",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-05T23:13:05Z",
+      "side": 1,
+      "message": "For all three methods I opted against fetching project config and ensuring that the passed-as-argument resource key exists in the project config: ie project has such a status, or project has such a label.",
+      "revId": "56e5cbb2fa6f2b40ad170c7b57dd6c0fe784eac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
