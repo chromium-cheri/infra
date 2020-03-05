@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f22b7493_922da5b9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-05T00:49:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d306a7fd_e0ae6d41",
+      "range": {
+        "startLine": 127,
+        "startChar": 24,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "791de834_cca04d27",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5638c7f_966f1cbf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-05T00:49:04Z",
+      "side": 1,
+      "message": "Will add it inside the updateAssetsInRegistration func",
+      "parentUuid": "791de834_cca04d27",
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f6e6e5cd_6ce03d88",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-05T00:49:04Z",
+      "side": 1,
+      "message": "I will do a getAssets and try to print oldLocation and newLocation",
+      "parentUuid": "07a1a723_1bb267cc",
+      "range": {
+        "startLine": 228,
+        "startChar": 35,
+        "endLine": 228,
+        "endChar": 47
+      },
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14ac7ef2_4c6f2c64",
         "filename": "go/src/infra/cmd/labtool/audit/scanner.go",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0971c27_3861e262",
+        "filename": "go/src/infra/cmd/labtool/audit/scanner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-05T00:49:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14ac7ef2_4c6f2c64",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 7
+      },
+      "revId": "239fe3529bf00ea77d59be63c23d8573aaf24a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
