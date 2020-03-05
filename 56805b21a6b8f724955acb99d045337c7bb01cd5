@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c42d172d_f48691f4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T03:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745f359b_bdde2491",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "56805b21a6b8f724955acb99d045337c7bb01cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebb4d33a_bbd4b8e4",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "56805b21a6b8f724955acb99d045337c7bb01cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d60386_5fd4eb08",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T03:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebb4d33a_bbd4b8e4",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "56805b21a6b8f724955acb99d045337c7bb01cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "03e6affd_7fd97434",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T03:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e92c57_c0704a06",
+      "range": {
+        "startLine": 87,
+        "startChar": 42,
+        "endLine": 87,
+        "endChar": 49
+      },
+      "revId": "56805b21a6b8f724955acb99d045337c7bb01cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d92106a3_837d66f8",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "56805b21a6b8f724955acb99d045337c7bb01cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e59a6ba_8f39f60d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-05T03:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92106a3_837d66f8",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "56805b21a6b8f724955acb99d045337c7bb01cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
