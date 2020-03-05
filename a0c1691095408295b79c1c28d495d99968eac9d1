@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23f04f59_de200103",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-05T04:19:13Z",
+      "side": 1,
+      "message": "swarm,img -\u003e swarming",
+      "revId": "a0c1691095408295b79c1c28d495d99968eac9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03d5e07_759df7ef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-05T04:19:13Z",
+      "side": 1,
+      "message": "I think you should log and return an error value if the target state doesn\u0027t map to anything.\n\nIf ayatane@ disagrees, I defer to his judgment.",
+      "revId": "a0c1691095408295b79c1c28d495d99968eac9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b35d84_55ddbd73",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-05T04:19:13Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "a0c1691095408295b79c1c28d495d99968eac9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
