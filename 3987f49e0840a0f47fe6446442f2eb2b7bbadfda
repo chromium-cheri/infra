@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "74235e40_a3365ea1",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-05T00:36:50Z",
+      "side": 1,
+      "message": "Makes sense. \n\nThe public vs. private thing for Redux connected properties is fundamentally odd essentially because for unconnected versions of the component, the properties are public (One way to think of it is that Redux *is* the external caller that\u0027s setting those properties). But for the connected versions of those components, we want the methods to be private. \n\nMaking the methods private is probably the most convenient path forward for our code base, but it doesn\u0027t really feel completely right to me because I think of connected versions of components as functional components with a public interface that just happens to be set by Redux. For now it\u0027s not a big deal, but this would become a much bigger problem if we ever tried to create shared components based on our native elements - in that case, we would be sharing non-Redux connected versions of our Redux connected components for consumption outside of Monorail itself.",
+      "parentUuid": "6e66f15f_e43702d6",
+      "revId": "3987f49e0840a0f47fe6446442f2eb2b7bbadfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29d72b3b_912a1b45",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
         "patchSetId": 1
