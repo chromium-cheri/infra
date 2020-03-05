@@ -63,15 +63,25 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
 	}
 
+	dutState, ok := clients.DutStateRevMap[req.GetTargetDutState()]
+	if !ok {
+		return nil, fmt.Errorf("DutState=%v does not mapped to swarming value", req.GetTargetDutState())
+	}
+
 	// Schedule admin tasks to idle DUTs.
 	dims := make(strpair.Map)
-	dims[clients.DutOSDimensionKey] = []string{"OS_TYPE_CROS"}
-	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, strpair.Map{})
+	dims[clients.DutStateDimensionKey] = []string{dutState}
+	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, dims)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to list alive idle cros bots").Err()
+		reason := fmt.Sprintf(
+			"failed to list alive idle cros bots with dut_state %s",
+			dutState)
+		return nil, errors.Annotate(err, reason).Err()
 	}
-	logging.Infof(ctx, "successfully get %d alive idle cros bots.", len(bots))
-
+	logging.Infof(ctx,
+		"successfully get %d alive idle cros bots with dut_state %s.",
+		len(bots),
+		dutState)
 	// Parse DUT name to schedule tasks for readability.
 	repairDUTs, resetDUTs := identifyBots(ctx, bots)
 	err1 := clients.PushRepairDUTs(ctx, repairDUTs)
