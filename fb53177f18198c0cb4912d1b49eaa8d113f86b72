@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8e0676b_34105ddc",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T22:20:42Z",
+      "side": 1,
+      "message": "Here and below, \n\"format of api.crbug.com/Template\" is misleading\n\ncan you follow what we have written for the previous convert methods\ne.g.\n\"\"\"\"Takes a List of Users and returns the User\u0027s resource names.\"\"\"",
+      "range": {
+        "startLine": 340,
+        "startChar": 53,
+        "endLine": 340,
+        "endChar": 75
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297909d5_018e6095",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T22:20:42Z",
+      "side": 1,
+      "message": "ConvertStatusDefResourceName",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 17
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c84cbf_62c6ab5c",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T22:20:42Z",
+      "side": 1,
+      "message": "ConvertLabelDefResourceNames",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 17
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b57698_84705838",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T22:20:42Z",
+      "side": 1,
+      "message": "missing type here\nalso Sequence instead of List as per:\nhttp://shortn/_G3SCQ1KuXe",
+      "range": {
+        "startLine": 392,
+        "startChar": 24,
+        "endLine": 392,
+        "endChar": 29
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42a241f_04584a4f",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T22:20:42Z",
+      "side": 1,
+      "message": "ConvertComponentDefResourceNames",
+      "range": {
+        "startLine": 419,
+        "startChar": 4,
+        "endLine": 419,
+        "endChar": 21
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dae31ea_2c482124",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T22:20:42Z",
+      "side": 1,
+      "message": "Sequence[int]",
+      "range": {
+        "startLine": 420,
+        "startChar": 24,
+        "endLine": 420,
+        "endChar": 30
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2692e9b3_cca87df1",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-05T22:20:42Z",
+      "side": 1,
+      "message": "Assuming you added this to prevent/alert of when in the future someone adds a project with 1999 project_id?\n\nConsider adding self.project_id\u003d1999 in setUp() since it\u0027s used in several tests. People will see it and know not to create a project with that id.\nand then this assertNotIn() wouldn\u0027t be necessary here and all cases below.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 63
+      },
+      "revId": "fb53177f18198c0cb4912d1b49eaa8d113f86b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
