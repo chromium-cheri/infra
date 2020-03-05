@@ -49,6 +49,9 @@ ISSUE_NAME_TMPL = 'projects/{project}/issues/{local_id}'
 USER_NAME_TMPL = 'users/{user_id}'
 
 ISSUE_TEMPLATE_TMPL = 'projects/{project_name}/templates/{template_name}'
+STATUS_DEF_TMPL = 'projects/{project_name}/statusDefs/{status}'
+LABEL_DEF_TMPL = 'projects/{project_name}/labelDefs/{label}'
+COMPONENT_DEF_TMPL = 'projects/{project_name}/componentDefs/{component_id}'
 
 
 def _GetResourceNameMatch(name, regex):
@@ -361,3 +364,81 @@ def ConvertTemplateResourceNames(cnxn, project_id, template_ids, services):
         project_name=project_name, template_name=template.name)
 
   return id_to_resource_names
+
+
+def ConvertStatus(cnxn, status, project_id, services):
+  # MonorailConnection, str, int, Service -> str
+  """Output status def resource name in the format of api.crbug.com/StatusDef
+
+  Args:
+    cnxn: MonorailConnection object.
+    status: status name as string
+    project_id: project id of project this belongs to
+    services: Service object.
+
+  Returns:
+    String of status's resource name
+
+  Raises:
+    NoSuchProjectException if no project exists with given id.
+  """
+  project = services.project.GetProject(cnxn, project_id)
+
+  return STATUS_DEF_TMPL.format(
+      project_name=project.project_name, status=status)
+
+
+def ConvertLabels(cnxn, labels, project_id, services):
+  # MonorailConnection, [str], int, Service -> Mapping[str, str]
+  """Output a dict of label def resource names in the format of
+     api.crbug.com/LabelDef
+
+  Args:
+    cnxn: MonorailConnection object.
+    labels: List of labels as string
+    project_id: project id of project this belongs to
+    services: Service object.
+
+  Returns:
+    Dict of label string to label's resource name
+
+  Raises:
+    NoSuchProjectException if no project exists with given id.
+  """
+  project = services.project.GetProject(cnxn, project_id)
+
+  name_dict = {}
+
+  for label in labels:
+    name_dict[label] = LABEL_DEF_TMPL.format(
+        project_name=project.project_name, label=label)
+
+  return name_dict
+
+
+def ConvertComponents(cnxn, component_ids, project_id, services):
+  # MonorailConnection, [int], int, Service -> Mapping[int, str]
+  """Output a dict of component resource name in the format of
+     api.crbug.com/ComponentDef
+
+  Args:
+    cnxn: MonorailConnection object.
+    component_ids: List of component ids
+    project_id: project id of project this belongs to
+    services: Service object.
+
+  Returns:
+    Dict of component id to component's resource name
+
+  Raises:
+    NoSuchProjectException if no project exists with given id.
+  """
+  project = services.project.GetProject(cnxn, project_id)
+
+  id_dict = {}
+
+  for component_id in component_ids:
+    id_dict[component_id] = COMPONENT_DEF_TMPL.format(
+        project_name=project.project_name, component_id=component_id)
+
+  return id_dict
