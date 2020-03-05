@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c310cce_41d82045",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/client_duo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-05T23:20:55Z",
+      "side": 1,
+      "message": "Log errors too much? at least 3 logging for this error. if you log both response and error here, probably you don\u0027t need the other two. Up to you, but keep it once",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "d3861dc877c64e5f8d313ba028f9deca6929c23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12c0354_1a76eafa",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/client_duo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-05T23:20:55Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "d3861dc877c64e5f8d313ba028f9deca6929c23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a33b576_7440764a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-05T23:20:55Z",
+      "side": 1,
+      "message": "should depend on the caller to decide if logging it or not. Actually your callers log the errors already.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "d3861dc877c64e5f8d313ba028f9deca6929c23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eb30451_f67b3b1c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-05T23:20:55Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "d3861dc877c64e5f8d313ba028f9deca6929c23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6abd2d9d_a0042ff7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-05T23:20:55Z",
+      "side": 1,
+      "message": "if len(newDevices) \u003c\u003d 0 {\n    return\n}\n\nlogics....\n\nThis makes the code have less indent.",
+      "range": {
+        "startLine": 247,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 25
+      },
+      "revId": "d3861dc877c64e5f8d313ba028f9deca6929c23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
