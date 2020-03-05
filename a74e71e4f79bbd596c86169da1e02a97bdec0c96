@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a144188_e26c135e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-03-05T23:31:14Z",
+      "side": 1,
+      "message": "Since we will remove the DUT from inventory, where do we record the bug number?",
+      "revId": "a74e71e4f79bbd596c86169da1e02a97bdec0c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
