@@ -219,7 +219,7 @@ export class MrKeystrokes extends connectStore(LitElement) {
       this._bindProjectKeys(this.projectName, this.issueEntryUrl);
     }
     if (changedProperties.has('projectName') || changedProperties.has('issueId') ||
-        changedProperties.has('issuePermissions') ||
+        changedProperties.has('_issuePermissions') ||
         changedProperties.has('queryParams')) {
       this._bindIssueDetailKeys(this.projectName, this.issueId,
           this._issuePermissions, this.queryParams);
