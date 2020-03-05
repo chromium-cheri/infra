@@ -54,6 +54,30 @@ func TestGetStateDimension(t *testing.T) {
 	}
 }
 
+var testSourceConvertToValue = []struct {
+	in  fleet.DutState
+	out string
+}{
+	{fleet.DutState_DutStateInvalid, ""},
+	{fleet.DutState_Ready, "ready"},
+	{fleet.DutState_NeedsCleanup, "needs_cleanup"},
+	{fleet.DutState_NeedsRepair, "needs_repair"},
+	{fleet.DutState_NeedsReset, "needs_reset"},
+	{fleet.DutState_RepairFailed, "repair_failed"},
+}
+
+func TestConvertToValue(t *testing.T) {
+	t.Parallel()
+	for _, c := range testSourceConvertToValue {
+		t.Run(c.in.String(), func(t *testing.T) {
+			got := ConvertToValue(c.in)
+			if got != c.out {
+				t.Errorf("ConvertToValue(%#v) = %#v; want %#v", c.in, got, c.out)
+			}
+		})
+	}
+}
+
 func TestTimeSinceBotTaskN(t *testing.T) {
 	t.Parallel()
 	now := time.Date(2016, 1, 2, 3, 4, 5, 0, time.UTC)

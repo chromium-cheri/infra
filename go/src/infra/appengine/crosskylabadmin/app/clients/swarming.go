@@ -448,6 +448,11 @@ func GetStateDimension(dims []*swarming.SwarmingRpcsStringListPair) fleet.DutSta
 	return fleet.DutState_DutStateInvalid
 }
 
+// ConvertToValue translate proto value to swarming representation
+func ConvertToValue(state fleet.DutState) string {
+	return dutStateRevMap[state]
+}
+
 // HealthyDutStates is the set of healthy DUT states.
 var HealthyDutStates = map[fleet.DutState]bool{
 	fleet.DutState_Ready:        true,
@@ -464,4 +469,12 @@ var dutStateMap = map[string]fleet.DutState{
 	"needs_repair":  fleet.DutState_NeedsRepair,
 	"needs_reset":   fleet.DutState_NeedsReset,
 	"repair_failed": fleet.DutState_RepairFailed,
+}
+
+var dutStateRevMap = map[fleet.DutState]string{
+	fleet.DutState_Ready:        "ready",
+	fleet.DutState_NeedsCleanup: "needs_cleanup",
+	fleet.DutState_NeedsRepair:  "needs_repair",
+	fleet.DutState_NeedsReset:   "needs_reset",
+	fleet.DutState_RepairFailed: "repair_failed",
 }
