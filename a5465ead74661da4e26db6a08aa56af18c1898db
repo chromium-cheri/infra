@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f0ef9d7_4c73710a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-05T21:25:40Z",
+      "side": 1,
+      "message": "Should be imperative tense, e.g. Create",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "a5465ead74661da4e26db6a08aa56af18c1898db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ac6197_8564e277",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-05T21:25:40Z",
+      "side": 1,
+      "message": "This is fine, although I still think a higher order function would improve readability\n\n logAndSetHTTPErr(makePushAdminTaskHandler(fleet.DutState_NeedsRepair, fleet.DutState_NeedsReset))",
+      "revId": "a5465ead74661da4e26db6a08aa56af18c1898db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3754dc4_7c720279",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-05T21:25:40Z",
+      "side": 1,
+      "message": "Join this with the previous line, there is no strict line width limit",
+      "revId": "a5465ead74661da4e26db6a08aa56af18c1898db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a8af81_6c5238ca",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-05T21:25:40Z",
+      "side": 1,
+      "message": "Don\u0027t put one and el next to each other like this, depending on the font you can\u0027t tell them apart.",
+      "revId": "a5465ead74661da4e26db6a08aa56af18c1898db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
