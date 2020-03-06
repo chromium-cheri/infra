@@ -62,6 +62,8 @@ var (
 		"backed",      // as in "backed by"
 		"bae",         // person name
 		"ba",          // person name
+		"beng",        // person username
+		"bengr",       // person username
 		"cancelation", // alternative of cancellation
 		"cant",        // contraction, may appear in variable names
 		"cas",         // abbr. for Content Addressed Storage
@@ -72,7 +74,9 @@ var (
 		"crate",       // Rust keyword
 		"cros",        // CrOS, ChromeOS
 		"didi",        // person name
+		"couldnt",     // contraction, may appear in variable names
 		"doesnt",      // contraction, may appear in variable names
+		"havent",      // contraction, may appear in variable names
 		"doman",       // person name
 		"donn",        // person name
 		"dont",        // contraction, may appear in variable names
