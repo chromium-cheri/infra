@@ -411,6 +411,9 @@ func (is *InventoryServerImpl) UpdateCrosDevicesSetup(ctx context.Context, req *
 	}
 	updatingResults, err := datastore.UpdateDeviceSetup(changehistory.Use(ctx, req.Reason), req.Devices, req.PickServoPort)
 	if err != nil {
+		if strings.Contains(err.Error(), "Deploy it first") {
+			return nil, errors.Annotate(err, "update device setup").Tag(grpcutil.InvalidArgumentTag).Err()
+		}
 		return nil, err
 	}
 
