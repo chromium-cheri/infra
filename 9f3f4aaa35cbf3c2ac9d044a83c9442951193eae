@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a00920be_02c1e005",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-06T19:11:30Z",
+      "side": 1,
+      "message": "Could you document what happens if a target_position \u003e # of items is provided? Also, \"currently\" here is a bit ambiguous in that it could be interpreted to mean that we intend to support higher numbers in the future.",
+      "range": {
+        "startLine": 170,
+        "startChar": 23,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "9f3f4aaa35cbf3c2ac9d044a83c9442951193eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
