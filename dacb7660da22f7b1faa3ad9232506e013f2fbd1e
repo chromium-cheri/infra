@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "2e7d2ab5_3dd67b03",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-06T19:30:56Z",
+      "side": 1,
+      "message": "resolved via in-person conversation. There\u0027s a check on line 242 rendering this additional constraint unnecessary.\n\n```\nif os !\u003d \"OS_TYPE_LABSTATION\" \u0026\u0026 (s \u003d\u003d fleet.DutState_NeedsRepair || s \u003d\u003d fleet.DutState_RepairFailed)\n```",
+      "parentUuid": "ccf59cb4_8ec732a7",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acd7d47c_bcb34f35",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 9
