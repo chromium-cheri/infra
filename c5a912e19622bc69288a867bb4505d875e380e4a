@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b08f4a23_d4a2c675",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-06T00:09:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc90d707_c9e73704",
+      "revId": "c5a912e19622bc69288a867bb4505d875e380e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81ced359_7d576153",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-05T21:18:36Z",
       "side": 1,
       "message": "I think this could be repeated so we can handle multiple states in one request",
+      "revId": "c5a912e19622bc69288a867bb4505d875e380e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993a50f5_b3515e0a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-06T00:09:50Z",
+      "side": 1,
+      "message": "because swarming it taking one value per request I wanted to simplify the pipeline. and we can paralleled them if needed",
+      "parentUuid": "81ced359_7d576153",
       "revId": "c5a912e19622bc69288a867bb4505d875e380e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
