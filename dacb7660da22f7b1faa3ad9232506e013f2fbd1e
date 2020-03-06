@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14541e2b_e98da480",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-06T18:17:09Z",
+      "side": 1,
+      "message": "The `at night` comment does not belong here. We control when the cron job is run from the `cron.yaml` file.",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22c14ae8_35f7fb4b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-06T18:17:09Z",
+      "side": 1,
+      "message": "please log the dut states that we were given before beginning entering the for loop.",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69cdaf2_cc44c3cc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-06T18:17:09Z",
+      "side": 1,
+      "message": "please change the format specifier from %v to %#v .",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d77813dc_598ef206",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-06T18:17:09Z",
+      "side": 1,
+      "message": "please change \"does not mapped to\" to \"does not map to\" on line 68.",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf59cb4_8ec732a7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-06T18:17:09Z",
+      "side": 1,
+      "message": "Why did we remove the `OS_TYPE_CROS` constraint? labstations have an `OS_TYPE_LABSTATION`, so keeping the `OS_TYPE_CROS` constraint does a good job of filtering them out.",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acd7d47c_bcb34f35",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-06T18:17:09Z",
+      "side": 1,
+      "message": "can we use `(%s)` instead of `%s` so it is easier to tell in log messages that the dut state is not hard-coded?",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff3fc99_131dd3bf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-06T18:17:09Z",
+      "side": 1,
+      "message": "can we use `(%s)` instead of `%s` so it is easier to tell in log messages that the dut state is not hard-coded?",
+      "revId": "dacb7660da22f7b1faa3ad9232506e013f2fbd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
