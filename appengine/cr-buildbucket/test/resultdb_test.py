@@ -2,19 +2,33 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import base64
+import json
+import logging
+
+from google.appengine.ext import ndb
+
+import webtest
+
 from components import utils
 utils.fix_protobuf_package()
 
 from components import net
-from components.prpc import client
+from components.prpc import client, codes
 from testing_utils import testing
+import mock
 
+from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.resultdb.proto.rpc.v1 import invocation_pb2
+from go.chromium.org.luci.resultdb.proto.rpc.v1 import recorder_pb2
 from test.test_util import build_bundle, future, future_exception
+import main
+import model
 import resultdb
+import tq
 
 
-def _make_build(build_id, hostname='rdb.example.com', invocation=None):
+def _make_build(build_id, hostname='rdb.dev', invocation=None):
   bundle = build_bundle(
       id=build_id,
       for_creation=True,
@@ -81,3 +95,149 @@ class ResultDBTest(testing.AppengineTestCase):
     self.assertTrue(resultdb.sync(self.build))
     # if called a second time there should be no changes written to datastore.
     self.assertFalse(resultdb.sync(self.build))
+
+
+class ResultDBEnqueueFinalizeTaskTest(testing.AppengineTestCase):
+
+  def setUp(self):
+    super(ResultDBEnqueueFinalizeTaskTest, self).setUp()
+    self.patch('tq.enqueue_async', autospec=True, return_value=future(None))
+    self.build = _make_build(1)
+
+  @ndb.transactional
+  def txn(self):
+    resultdb.enqueue_invocation_finalization_async(self.build)
+
+  def test_enqueue_invocation_finalization_not_ended(self):
+    self.build.proto.status = common_pb2.STARTED
+    with self.assertRaises(AssertionError):
+      self.txn()
+
+  def test_enqueue_invocation_finalization(self):
+    self.build.proto.status = common_pb2.SUCCESS
+    self.txn()
+    request = {
+        'url': '/internal/task/resultdb/finalize/%d' % self.build.key.id(),
+        'retry_options': {
+            'task_age_limit': model.BUILD_TIMEOUT.total_seconds(),
+        },
+        'payload': {'id': self.build.key.id()},
+    }
+    tq.enqueue_async.assert_called_with('backend-default', [request])
+
+
+class ResultDBFinalizeInvocationTest(testing.AppengineTestCase):
+
+  def setUp(self):
+    super(ResultDBFinalizeInvocationTest, self).setUp()
+    self.patch('components.net.request_async')
+    self.app = webtest.TestApp(
+        main.create_backend_app(), extra_environ={'REMOTE_ADDR': '127.0.0.1'}
+    )
+
+  def _create_and_finalize(self, build_id, hostname=None, invocation=None):
+    bundle = build_bundle(
+        id=build_id,
+        infra=dict(
+            resultdb=dict(
+                hostname=hostname or '',
+                invocation=invocation or '',
+            )
+        )
+    )
+    bundle.build.resultdb_update_token = 'FakeToken'
+    bundle.put()
+
+    return self.app.post_json(
+        '/internal/task/resultdb/finalize/%d' % build_id,
+        params={'id': build_id},
+        headers={'X-AppEngine-QueueName': 'backend-default'}
+    ).status_code
+
+  def _check_rpc_params(self, invocation_name, call_args):
+    """Check that rpc was called correctly."""
+    self.assertTrue(
+        call_args[1]['url']
+        .endswith('/prpc/luci.resultdb.rpc.v1.Recorder/FinalizeInvocation')
+    )
+    req = recorder_pb2.FinalizeInvocationRequest()
+    req.ParseFromString(call_args[1]['payload'])
+    self.assertEqual(invocation_name, req.name)
+
+  @mock.patch.object(logging, 'error')
+  def test_no_resultdb(self, mock_log):
+    self.assertEqual(200, self._create_and_finalize(1))
+    self.assertFalse(mock_log.called)
+    self.assertFalse(net.request_async.called)
+
+  @mock.patch.object(logging, 'error')
+  def test_no_invocation(self, mock_log):
+    self.assertEqual(200, self._create_and_finalize(2, 'rdb.com'))
+    self.assertTrue(mock_log.called)
+    self.assertFalse(net.request_async.called)
+
+  @mock.patch.object(logging, 'error')
+  def test_no_permission(self, mock_log):
+    net.request_async.side_effect = [
+        future_exception(
+            net.Error(
+                'Permission Denied',
+                403,
+                'Permission Denied',
+                headers={'X-Prpc-Grpc-Code': '7'}
+            )
+        )
+    ]
+    self.assertEqual(
+        200, self._create_and_finalize(3, 'rdb.dev', 'invocations/build:3')
+    )
+    self._check_rpc_params('invocations/build:3', net.request_async.call_args)
+    self.assertTrue(mock_log.called)
+
+  @mock.patch.object(logging, 'warning')
+  def test_failed_precondition(self, mock_log):
+
+    def mock_client_factory(*_args, **_kwargs):
+
+      class _MockClient(object):
+
+        def FinalizeInvocation(self, *_args, **_kwargs):
+          raise client.RpcError(
+              'Failed Precondition', codes.StatusCode.FAILED_PRECONDITION, {}
+          )
+
+      return _MockClient()
+
+    with mock.patch.object(client, 'Client', mock_client_factory):
+      self.assertEqual(
+          200, self._create_and_finalize(4, 'rdb.dev', 'invocations/build:4')
+      )
+    self.assertTrue(mock_log.called)
+
+  @mock.patch.object(logging, 'error')
+  def test_success(self, mock_log):
+    response = invocation_pb2.Invocation()
+    response.name = 'invocations/build:5'
+    net.request_async.return_value = future(response.SerializeToString())
+    self.assertEqual(
+        200, self._create_and_finalize(5, 'rdb.dev', 'invocations/build:5')
+    )
+    self._check_rpc_params('invocations/build:5', net.request_async.call_args)
+    self.assertFalse(mock_log.called)
+
+  @mock.patch.object(logging, 'error')
+  def test_transient_fail(self, mock_log):
+    net.request_async.side_effect = [
+        future_exception(
+            net.Error(
+                'Unavailable',
+                502,
+                'Unavailable',
+                headers={'X-Prpc-Grpc-Code': '14'}
+            )
+        )
+    ]
+    with self.assertRaises(webtest.app.AppError):  # Causes retry.
+      self._create_and_finalize(6, 'rdb.dev', 'invocations/build:6')
+    self._check_rpc_params('invocations/build:6', net.request_async.call_args)
+    self.assertTrue(mock_log.called)
