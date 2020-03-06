@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c5598bf_12bde96b",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-06T18:22:21Z",
+      "side": 1,
+      "message": "Here and for ConvertLabelNames and ConvertComponentDefNames\nspecify we always return all resource names like: \n\n\"Dict of User IDs to User resource names for all given user_ids.\"",
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "795a2c0d_d9417894",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-06T18:22:21Z",
+      "side": 1,
+      "message": "unless I forgot a discussion we had, this should be \"ConvertLabelDefName\"",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 16
+      },
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcb6d88_4bc59ff8",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-06T18:22:21Z",
+      "side": 1,
+      "message": "Please specify we\u0027re only returning found fields like:\n\"Dict of Issue IDs to Issue resource names for Issues that are found.\"",
+      "range": {
+        "startLine": 457,
+        "startChar": 36,
+        "endLine": 457,
+        "endChar": 49
+      },
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df5bf98_491dbb13",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-06T18:22:21Z",
+      "side": 1,
+      "message": "since this is defined in setUp() \nshould just make this \nself.field_def_1.field_name\notherwise it\u0027s not clear where \"test_field\" is coming from.",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 293,
+        "endChar": 48
+      },
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
