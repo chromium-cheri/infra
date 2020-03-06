@@ -9,6 +9,7 @@ import * as user from 'reducers/user.js';
 import * as project from 'reducers/project.js';
 import * as sitewide from 'reducers/sitewide.js';
 
+import {prpcClient} from 'prpc-client-instance.js';
 import 'elements/framework/mr-keystrokes/mr-keystrokes.js';
 import '../mr-dropdown/mr-dropdown.js';
 import '../mr-dropdown/mr-account-dropdown.js';
@@ -226,13 +227,11 @@ export class MrHeader extends connectStore(LitElement) {
       userProjects: {type: Object},
       presentationConfig: {type: Object},
       queryParams: {type: Object},
-      // TODO(zhangtiff): Change this to be dynamically computed by the
-      //   frontend with logic similar to ComputeIssueEntryURL().
-      issueEntryUrl: {type: String},
       clientLogger: {type: Object},
       _headerTitle: {type: String},
       _currentQuery: {type: String},
       _currentCan: {type: String},
+      _issueWizardToken: {type: String},
     };
   }
 
@@ -247,6 +246,10 @@ export class MrHeader extends connectStore(LitElement) {
     this.clientLogger = new ClientLogger('mr-header');
 
     this._headerTitle = '';
+
+    // TODO(crbug.com/monorail/6891): XSRF token passing will no longer be
+    // needed when the issue filing wizard has been rewritten.
+    this._issueWizardToken = '';
   }
 
   /** @override */
@@ -272,6 +275,19 @@ export class MrHeader extends connectStore(LitElement) {
     this.queryParams = sitewide.queryParams(state);
   }
 
+  /** @override */
+  async updated(changedProperties) {
+    // TODO(crbug.com/monorail/6891): Remove once we deprecate the old issue
+    // filing wizard.
+    if (changedProperties.has('projectName') && this.projectName) {
+      // Fetch an XSRF token for the issue entry URL, for used by the wizard.
+      const {token} = await prpcClient.call(
+          'monorail.Sitewide', 'RefreshToken', {
+            token: prpcClient.token, tokenPath: this.wizardPostUrl});
+      this._issueWizardToken = token;
+    }
+  }
+
   /**
    * @return {boolean} whether the currently logged in user has admin
    *   privileges for the currently viewed project.
@@ -281,6 +297,55 @@ export class MrHeader extends connectStore(LitElement) {
     if (this.isSiteAdmin) return true;
     if (!this.userProjects || !this.userProjects.ownerOf) return false;
     return this.userProjects.ownerOf.includes(this.projectName);
+  }
+
+  /**
+   * @return {string} The name of the role the user has in the viewed project.
+   */
+  get roleInCurrentProject() {
+    if (!this.userProjects || !this.projectName) return '';
+    const {ownerOf = [], memberOf = [], contributorTo = []} = this.userProjects;
+
+    if (ownerOf.includes(this.projectName)) return 'Owner';
+    if (memberOf.includes(this.projectName)) return 'Member';
+    if (contributorTo.includes(this.projectName)) return 'Contributor';
+
+    return '';
+  }
+
+  // TODO(crbug.com/monorail/6891): Remove once we deprecate the old issue
+  // filing wizard.
+  /**
+   * @return {string} A URL for the page the issue filing wizard posts to.
+   */
+  get wizardPostUrl() {
+    // The issue filing wizard posts to the legacy issue entry page's ".do"
+    // endpoint.
+    return `/p/${this.projectName}/issues/entry.do`;
+  }
+
+  /**
+   * Computes the URL the user should see to a file an issue, accounting
+   * for the case where a project has a customIssueEntryUrl to navigate to
+   * the wizard as well.
+   * @return {string} The URL that "New issue" button goes to.
+   */
+  get issueEntryUrl() {
+    const config = this.presentationConfig;
+    const role = this.roleInCurrentProject;
+    const mayBeRedirectedToWizard = !role;
+    if (!config || !config.customIssueEntryUrl || !mayBeRedirectedToWizard) {
+      return `/p/${this.projectName}/issues/entry`;
+    }
+
+    // Don't let the user file an issue in the wizard with no XSRF token.
+    if (!this._issueWizardToken) return '';
+
+    const customUrl = this.presentationConfig.customIssueEntryUrl;
+
+    return `${customUrl}?token=${this._issueWizardToken}&role=${
+      this.roleInCurrentProject}&continue=${
+      window.location.origin}${this.wizardPostUrl}`;
   }
 
   /**
