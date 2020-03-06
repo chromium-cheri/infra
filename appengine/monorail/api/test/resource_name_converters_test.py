@@ -25,7 +25,8 @@ class ResourceNameConverterTest(unittest.TestCase):
         project=fake.ProjectService(),
         user=fake.UserService(),
         features=fake.FeaturesService(),
-        template=fake.TemplateService())
+        template=fake.TemplateService(),
+        config=fake.ConfigService())
     self.cnxn = fake.MonorailConnection()
     self.PAST_TIME = 12345
     self.project_1 = self.services.project.TestAddProject(
@@ -56,6 +57,12 @@ class ResourceNameConverterTest(unittest.TestCase):
 
     self.template_1 = self.services.template.TestAddIssueTemplateDef(
         1, 789, 'template_1_name')
+
+    self.field_def_1 = self.services.config.CreateFieldDef(
+        self.cnxn, self.project_1.project_id, 'test_field', 'STR_TYPE', None,
+        None, None, None, None, None, None, None, None, None, None, None, None,
+        None, [], [])
+    self.dne_field_def_id = 999999
 
   def testGetResourceNameMatch(self):
     """We can get a resource name match."""
@@ -279,3 +286,20 @@ class ResourceNameConverterTest(unittest.TestCase):
     with self.assertRaises(exceptions.NoSuchProjectException):
       rnc.ConvertComponentDefNames(
           self.cnxn, [component_id], self.dne_project_id, self.services)
+
+  def testConvertFieldDefNames(self):
+    expected_key = self.field_def_1
+    expected_value = 'projects/{}/fieldDefs/{}'.format(
+        self.project_1.project_name, 'test_field')
+
+    field_ids = [self.field_def_1, self.dne_field_def_id]
+    self.assertEqual(
+        rnc.ConvertFieldDefNames(
+            self.cnxn, field_ids, self.project_1.project_id, self.services),
+        {expected_key: expected_value})
+
+  def testConvertFieldDefNames_NoSuchProjectException(self):
+    field_ids = [self.field_def_1, self.dne_field_def_id]
+    with self.assertRaises(exceptions.NoSuchProjectException):
+      rnc.ConvertFieldDefNames(
+          self.cnxn, field_ids, self.dne_project_id, self.services)
