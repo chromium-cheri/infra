@@ -22,6 +22,30 @@
       "revId": "9f3f4aaa35cbf3c2ac9d044a83c9442951193eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32385af2_fe3ea06a",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-06T19:45:02Z",
+      "side": 1,
+      "message": "ok rearranged placement of \"current\" to be more clear. specified that request will fail, \nalso specified inclusivity in range with []",
+      "parentUuid": "a00920be_02c1e005",
+      "range": {
+        "startLine": 170,
+        "startChar": 23,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "9f3f4aaa35cbf3c2ac9d044a83c9442951193eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
