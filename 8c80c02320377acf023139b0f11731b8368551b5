@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39861492_02f1ce30",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-06T20:15:09Z",
+      "side": 1,
+      "message": "can PushBotsForAdminTasksRequest accept multiple dutStates? PushBotsForAdminTasks is actually very expensive as it queries swarming instance for all bots. Currently, if there\u0027s multiple dutstates, the query will be conducted multiple times.",
+      "range": {
+        "startLine": 125,
+        "startChar": 26,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1435e0_fab56ca3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-06T20:15:09Z",
+      "side": 1,
+      "message": "request :\u003d fleet.PushBotsForAdminTasksRequest{\n    Target***: ***\n}",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95768f0c_443b2621",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-06T20:15:09Z",
+      "side": 1,
+      "message": "no need to initialize a tracker server every time?",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 37
+      },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
