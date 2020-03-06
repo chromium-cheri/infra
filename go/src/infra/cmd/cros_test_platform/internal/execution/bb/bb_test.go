@@ -25,8 +25,8 @@ import (
 
 func newBBSkylabClient(bbc buildbucket_pb.BuildsClient) *bbSkylabClient {
 	return &bbSkylabClient{
-		bbClient:    bbc,
-		knownBuilds: make(map[skylab.TaskReference]build),
+		bbClient:   bbc,
+		knownTasks: make(map[skylab.TaskReference]task),
 	}
 }
 
@@ -156,8 +156,8 @@ func TestLaunch(t *testing.T) {
 				// TODO(zamorzaev): remove this implementation check once
 				// results tests are added.
 				So(task, ShouldNotBeNil)
-				So(skylab.knownBuilds[task], ShouldNotBeNil)
-				So(skylab.knownBuilds[task].bbID, ShouldEqual, 42)
+				So(skylab.knownTasks[task], ShouldNotBeNil)
+				So(skylab.knownTasks[task].bbID, ShouldEqual, 42)
 			})
 		})
 	})
