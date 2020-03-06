@@ -201,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "8bf54ba3_7cdcd267",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-03-06T22:08:28Z",
+      "side": 1,
+      "message": "I am not sure that we should use service names as \u0027authentication schemes\u0027 given that \u0027Authorization\u0027 is a standard header name and is expected to contain a type of credentials(scheme) and the credentials themselves.\n\nMy first instinct is to just call it `Authorization: Bearer \u003ctoken\u003e` as this is pretty standard, and although it implies that the token is an oauth2 token, the opaque string that follows only has to mean something for the receiver of the request.\n\nIf we really need to distinguish the service the token is for from just the contents of this header, then we could do `Authorization: Token \u003cservice\u003e:\u003ctoken\u003e` this way we make it clear this is not oauth2 token, we can tell what service the token is intended for, yet we only use one custom auth scheme (as in [1]) instead of one per service.\n\n[1]: http://www.iana.org/assignments/http-authschemes/http-authschemes.xhtml",
+      "parentUuid": "e3b07c84_ef6d045f",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9bb860d_d10efbc4",
         "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
         "patchSetId": 1
