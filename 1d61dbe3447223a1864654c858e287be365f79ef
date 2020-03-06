@@ -225,6 +225,30 @@
     },
     {
       "key": {
+        "uuid": "82a98e66_59ff2bf1",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T23:42:56Z",
+      "side": 1,
+      "message": "we can\u0027t use Bearer because our existing auth framework would start rejecting such requests.\n\nI am fine with Token or UpdateToken or something like that. It does not have to be \"ResultDB\"",
+      "parentUuid": "8bf54ba3_7cdcd267",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9bb860d_d10efbc4",
         "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
         "patchSetId": 1

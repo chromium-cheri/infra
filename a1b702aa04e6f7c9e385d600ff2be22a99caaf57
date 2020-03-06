@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baf5688a_622aeab5",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T23:42:56Z",
+      "side": 1,
+      "message": "i am worried that we start easily not notice these errors.\nunlike logging.warning, logging.error causes ereporter2 to send emails about failures.\n\nbesides, why is this a warning? this seems to be clearly an error",
+      "range": {
+        "startLine": 140,
+        "startChar": 14,
+        "endLine": 140,
+        "endChar": 21
+      },
+      "revId": "a1b702aa04e6f7c9e385d600ff2be22a99caaf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e6b9e9c_76606e44",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T23:42:56Z",
+      "side": 1,
+      "message": "this logic is not covered by tests unnecessarily. If we move this logic to the callsite, our test coverage will increase, and we\u0027d still not make real RPCs",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "a1b702aa04e6f7c9e385d600ff2be22a99caaf57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
