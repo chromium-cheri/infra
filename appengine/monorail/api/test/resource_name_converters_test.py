@@ -32,6 +32,7 @@ class ResourceNameConverterTest(unittest.TestCase):
         'proj', project_id=789)
     self.project_2 = self.services.project.TestAddProject(
         'goose', project_id=788)
+    self.dne_project_id = 1999
 
     self.issue_1 = fake.MakeTestIssue(
         self.project_1.project_id, 1, 'sum', 'New', 111,
@@ -222,12 +223,59 @@ class ResourceNameConverterTest(unittest.TestCase):
 
   def testConvertTemplateResourceNames_NoSuchProjectException(self):
     """We get an exception if project with id does not exist."""
-    not_a_project_id = 1999
-    self.assertNotIn(
-        not_a_project_id,
-        self.services.project.GetAllProjects(self.cnxn).keys())
-
     with self.assertRaises(exceptions.NoSuchProjectException):
       rnc.ConvertTemplateResourceNames(
-          self.cnxn, not_a_project_id, [self.template_1.template_id],
+          self.cnxn, self.dne_project_id, [self.template_1.template_id],
           self.services)
+
+  def testConvertStatusDefResourceName(self):
+    """We can get Status resource name."""
+    expected_resource_name = 'projects/{}/statusDefs/{}'.format(
+        self.project_1.project_name, self.issue_1.status)
+
+    self.assertEqual(
+        rnc.ConvertStatusDefResourceName(
+            self.cnxn, self.issue_1.status, self.project_1.project_id,
+            self.services), expected_resource_name)
+
+  def testConvertStatusDefResourceName_NoSuchProjectException(self):
+    """We can get an exception if project with id does not exist."""
+    with self.assertRaises(exceptions.NoSuchProjectException):
+      rnc.ConvertStatusDefResourceName(
+          self.cnxn, self.issue_1.status, self.dne_project_id, self.services)
+
+  def testConvertLabelResourceNames(self):
+    """We can get Label resource names."""
+    expected_label = 'some label'
+    expected_resource_name = 'projects/{}/labelDefs/{}'.format(
+        self.project_1.project_name, expected_label)
+
+    self.assertEqual(
+        rnc.ConvertLabelResourceNames(
+            self.cnxn, [expected_label], self.project_1.project_id,
+            self.services), {expected_label: expected_resource_name})
+
+  def testConvertLabelResourceNames_NoSuchProjectException(self):
+    """We can get an exception if project with id does not exist."""
+    some_label = 'some label'
+    with self.assertRaises(exceptions.NoSuchProjectException):
+      rnc.ConvertLabelResourceNames(
+          self.cnxn, [some_label], self.dne_project_id, self.services)
+
+  def testConvertComponentDefResourceNames(self):
+    """We can get Component resource names."""
+    expected_id = 123456
+    expected_resource_name = 'projects/{}/componentDefs/{}'.format(
+        self.project_1.project_name, expected_id)
+
+    self.assertEqual(
+        rnc.ConvertComponentDefResourceNames(
+            self.cnxn, [expected_id], self.project_1.project_id, self.services),
+        {expected_id: expected_resource_name})
+
+  def testConvertComponentDefResourceNames_NoSuchProjectException(self):
+    """We can get an exception if project with id does not exist."""
+    component_id = 123456
+    with self.assertRaises(exceptions.NoSuchProjectException):
+      rnc.ConvertComponentDefResourceNames(
+          self.cnxn, [component_id], self.dne_project_id, self.services)
