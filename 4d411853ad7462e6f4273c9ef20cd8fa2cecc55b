@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ba3675e_cf23fd7b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-06T19:08:14Z",
+      "side": 1,
+      "message": "Hate to be blocking fixes, but can we add a test?",
+      "range": {
+        "startLine": 222,
+        "startChar": 31,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "4d411853ad7462e6f4273c9ef20cd8fa2cecc55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
