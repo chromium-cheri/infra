@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
+import sinon from 'sinon';
 import {MrKeystrokes} from './mr-keystrokes.js';
 import page from 'page';
 import Mousetrap from 'mousetrap';
@@ -18,7 +19,7 @@ describe('mr-keystrokes', () => {
       document.createElement('mr-keystrokes'));
     document.body.appendChild(element);
 
-    element.projectName = 'proj';
+    element._projectName = 'proj';
     element.issueId = 11;
 
     sinon.stub(page, 'call');
@@ -32,6 +33,15 @@ describe('mr-keystrokes', () => {
 
   it('initializes', () => {
     assert.instanceOf(element, MrKeystrokes);
+  });
+
+  it('tracks if the issue is currently starring', async () => {
+    await element.updateComplete;
+    assert.isFalse(element._isStarring);
+
+    const issueRefStr = issueRefToString(element._issueRef);
+    element._starringIssues.set(issueRefStr, {requesting: true});
+    assert.isTrue(element._isStarring);
   });
 
   it('? and esc open and close dialog', async () => {
@@ -49,14 +59,158 @@ describe('mr-keystrokes', () => {
     assert.isFalse(element._opened);
   });
 
-  it('tracks if the issue is currently starring', async () => {
-    await element.updateComplete;
-    assert.isFalse(element._isStarring);
+  describe('issue detail keys', () => {
+    beforeEach(() => {
+      sinon.stub(element, '_page');
 
-    const issueRefStr = issueRefToString(element._issueRef);
-    element._starringIssues.set(issueRefStr, {requesting: true});
-    assert.isTrue(element._isStarring);
+      sinon.stub(element, '_jumpToEditForm');
+      sinon.stub(element, '_starIssue');
+    });
+
+    it('not bound when _projectName not set', async () => {
+      element._projectName = '';
+      element.issueId = 1;
+
+      await element.updateComplete;
+
+      // Navigation hot keys.
+      Mousetrap.trigger('k');
+      Mousetrap.trigger('j');
+      Mousetrap.trigger('u');
+      sinon.assert.notCalled(element._page);
+
+      // Jump to edit form hot key.
+      Mousetrap.trigger('r');
+      sinon.assert.notCalled(element._jumpToEditForm);
+
+      // Star issue hotkey.
+      Mousetrap.trigger('s');
+      sinon.assert.notCalled(element._starIssue);
+    });
+
+    it('not bound when issueId not set', async () => {
+      element._projectName = 'proj';
+      element.issueId = 0;
+
+      await element.updateComplete;
+
+      // Navigation hot keys.
+      Mousetrap.trigger('k');
+      Mousetrap.trigger('j');
+      Mousetrap.trigger('u');
+      sinon.assert.notCalled(element._page);
+
+      // Jump to edit form hot key.
+      Mousetrap.trigger('r');
+      sinon.assert.notCalled(element._jumpToEditForm);
+
+      // Star issue hotkey.
+      Mousetrap.trigger('s');
+      sinon.assert.notCalled(element._starIssue);
+    });
+
+    it('binds j and k navigation hot keys', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {q: 'something'};
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('k');
+      sinon.assert.calledWith(element._page,
+          '/p/test/issues/detail/previous?q=something');
+
+      Mousetrap.trigger('j');
+      sinon.assert.calledWith(element._page,
+          '/p/test/issues/detail/next?q=something');
+
+      Mousetrap.trigger('u');
+      sinon.assert.calledWith(element._page,
+          '/p/test/issues/list?q=something&cursor=test%3A11');
+    });
+
+    it('u key navigates back to issue list wth cursor set', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {q: 'something'};
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('u');
+      sinon.assert.calledWith(element._page,
+          '/p/test/issues/list?q=something&cursor=test%3A11');
+    });
+
+    it('u key navigates back to hotlist when hotlist_id set', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {hotlist_id: 1234};
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('u');
+      sinon.assert.calledWith(element._page,
+          '/p/test/issues/detail/list?hotlist_id=1234&cursor=test%3A11');
+    });
+
+    it('does not star when user does not have permission', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {q: 'something'};
+      element._issuePermissions = [];
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('s');
+      sinon.assert.notCalled(element._starIssue);
+    });
+
+    it('does star when user has permission', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {q: 'something'};
+      element._issuePermissions = ['setstar'];
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('s');
+      sinon.assert.calledOnce(element._starIssue);
+    });
+
+    it('does not star when user does not have permission', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {q: 'something'};
+      element._issuePermissions = [];
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('s');
+      sinon.assert.notCalled(element._starIssue);
+    });
+
+    it('does not jump to edit form when user cannot comment', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {q: 'something'};
+      element._issuePermissions = [];
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('r');
+      sinon.assert.notCalled(element._jumpToEditForm);
+    });
+
+    it('does jump to edit form when user can comment', async () => {
+      element._projectName = 'test';
+      element.issueId = 11;
+      element.queryParams = {q: 'something'};
+      element._issuePermissions = ['addissuecomment'];
+
+      await element.updateComplete;
+
+      Mousetrap.trigger('r');
+      sinon.assert.calledOnce(element._jumpToEditForm);
+    });
   });
-
-  // TODO(zhangtiff): Figure out how to best test page navigation.
 });
