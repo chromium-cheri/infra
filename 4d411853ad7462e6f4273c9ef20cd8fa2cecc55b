@@ -22,6 +22,30 @@
       "revId": "4d411853ad7462e6f4273c9ef20cd8fa2cecc55b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ae0888_4d80c2f7",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-06T20:56:29Z",
+      "side": 1,
+      "message": "No worries at all - I think it\u0027s a great practice to try to write tests when fixing regressions. \n\nI ended up adding lots of missing keystroke tests and also refactored the code to make it easier to write general tests that didn\u0027t worry too much about implementation details. PTAL again as this CL has changed quite a bit.",
+      "parentUuid": "5ba3675e_cf23fd7b",
+      "range": {
+        "startLine": 222,
+        "startChar": 31,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "4d411853ad7462e6f4273c9ef20cd8fa2cecc55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
