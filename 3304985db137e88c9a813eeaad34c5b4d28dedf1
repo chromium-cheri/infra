@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8456e25_2cfb6064",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-06T19:01:12Z",
+      "side": 1,
+      "message": "An issue only has one status, and a template only has one issue. There is no need to make this method a plural. This is fine as is. If converting multiple statuses become a necessity this can be an easy refactor to look like ConvertIssueName.",
+      "parentUuid": "5c5598bf_12bde96b",
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "795a2c0d_d9417894",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8dda3b5_c2db63ca",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-06T19:01:12Z",
+      "side": 1,
+      "message": "This is simply because this branch isn\u0027t rebased yet",
+      "parentUuid": "795a2c0d_d9417894",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 16
+      },
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "4c38e5dd_b5af9b39",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-06T19:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcb6d88_4bc59ff8",
+      "range": {
+        "startLine": 457,
+        "startChar": 36,
+        "endLine": 457,
+        "endChar": 49
+      },
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df5bf98_491dbb13",
         "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210c46bf_ee2b4f9d",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-06T19:01:12Z",
+      "side": 1,
+      "message": "Unfortunately fake config service\u0027s CreateFieldDef() method returns just the ID. But I can make this clearer",
+      "parentUuid": "3df5bf98_491dbb13",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 293,
+        "endChar": 48
+      },
+      "revId": "3304985db137e88c9a813eeaad34c5b4d28dedf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
