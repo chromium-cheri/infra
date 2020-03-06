@@ -2,6 +2,138 @@
   "comments": [
     {
       "key": {
+        "uuid": "a945203f_cd6711a1",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "this codebase (at least not tests) has one import line per imported symbol. see L17-19",
+      "range": {
+        "startLine": 15,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee69aae3_a0f82848",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "docstring",
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d352b41_983fee38",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "this uses build_id and L109 uses body[\u0027id\u0027]\n\nhow about we overwrite build_id with build[\u0027id\u0027] in the beginning of the func",
+      "range": {
+        "startLine": 120,
+        "startChar": 65,
+        "endLine": 120,
+        "endChar": 73
+      },
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2b5d960_858f7a55",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "...finalize invocation for build...\n\notherwise it may be misleading",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 120,
+        "endChar": 26
+      },
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3b07c84_ef6d045f",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "not related to this CL, but I wonder if should standardize on Authorization header before its too late. ResultSink does this: \"Authorization: ResultSink ...\". We could use \"Authorization: ResultDB \u003cupdate token\u003e\". \n\nWDYT?",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9bb860d_d10efbc4",
+        "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "instead of dealing with/mocking HTTP, it is much easier to extra handler body into a separate global func and test it like you\u0027d normally test any other function.\nexample: https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/swarming.py;l\u003d655;drc\u003d845de1689837ae5e6134d38086b3fbb854bf0051",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 30
+      },
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b6af0c3_2f80f172",
         "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
         "patchSetId": 1
@@ -13,6 +145,47 @@
       "writtenOn": "2020-03-06T07:48:28Z",
       "side": 1,
       "message": "+nodir: Is there a nicer way to do this? I failed to find something more concise. (with or without the mock module)",
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0f2e4ec_6f972806",
+        "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "yeah:\n\n  # resultdb.py\n  def _finalize_invocation(hostname, request, metadata):  # pragma: no cover\n    # Make actual RPC\n    # This code should be as simple as possible because it won\u0027t be covered\n    # with unit tests\n\nand then here mock _finalize_invocation here",
+      "parentUuid": "6b6af0c3_2f80f172",
+      "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "308e36da_ff18a383",
+        "filename": "appengine/cr-buildbucket/test/resultdb_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-06T17:39:18Z",
+      "side": 1,
+      "message": "nit: \n\n  invocation_pb2.Invocation(name \u003d \u0027invocations/build:5\u0027)\n\nfor consistency with other tests",
+      "range": {
+        "startLine": 219,
+        "startChar": 41,
+        "endLine": 220,
+        "endChar": 41
+      },
       "revId": "1d61dbe3447223a1864654c858e287be365f79ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
