@@ -7,11 +7,8 @@ package cmdlib
 import (
 	"flag"
 	"strings"
-	"time"
 
 	"infra/cmd/skylab/internal/site"
-
-	lflag "go.chromium.org/luci/common/flag"
 )
 
 // DefaultTaskPriority is the default priority for a swarming task.
@@ -37,22 +34,6 @@ func (f EnvFlags) Env() site.Environment {
 		return site.Dev
 	}
 	return site.Prod
-}
-
-// RemovalReason is the reason that a DUT has been removed from the inventory.
-// Removal requires a buganizer or monorail bug and possibly a comment and
-// expiration time.
-type RemovalReason struct {
-	Bug     string
-	Comment string
-	Expire  time.Time
-}
-
-// Register sets up the command line arguments for specifying a removal reason.
-func (rr *RemovalReason) Register(f *flag.FlagSet) {
-	f.StringVar(&rr.Bug, "bug", "", "Bug link for why DUT is being removed.  Required.")
-	f.StringVar(&rr.Comment, "comment", "", "Short comment about why DUT is being removed.")
-	f.Var(lflag.RelativeTime{T: &rr.Expire}, "expires-in", "Expire removal reason in `days`.")
 }
 
 // FixSuspiciousHostname checks whether a hostname is suspicious and potentially indicates a bug of some kind.
