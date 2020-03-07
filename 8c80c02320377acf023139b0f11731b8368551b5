@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "f1049d32_9aec7048",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-07T04:43:31Z",
+      "side": 1,
+      "message": "The `map[string][]string` is misleading that you can pass multi-values. I will refactor it to `map[string]string` later.",
+      "parentUuid": "9fc353a7_28d0ac1f",
+      "range": {
+        "startLine": 125,
+        "startChar": 26,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf1435e0_fab56ca3",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
         "patchSetId": 10
@@ -185,6 +209,23 @@
         "endLine": 129,
         "endChar": 37
       },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32543b4f_4ce2ad14",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-07T04:43:31Z",
+      "side": 1,
+      "message": "Forget that go does not have limitation of line, made it inline.",
       "revId": "8c80c02320377acf023139b0f11731b8368551b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
