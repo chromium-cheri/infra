@@ -39,7 +39,7 @@ config:
 
 .PHONY: dev
 dev:
-	gae.py devserver -A dev --app-dir $(APP_PATH) -- --host 0.0.0.0 --port 8082 --admin_port 7999 --log_level debug
+	gae.py devserver -A dev --app-dir $(APP_PATH) -- --host 0.0.0.0 --port 8081 --admin_port 7998 --log_level debug
 
 # Uploading
 .PHONY: up-dev
