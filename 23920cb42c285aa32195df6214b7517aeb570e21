@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "febe479d_8dafbbe0",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-07T02:02:17Z",
+      "side": 1,
+      "message": "nit: the only diff between this and above case is that error message is a bit different. FWIU the purpose of the except block is to avoid retrying non-retrieable errors, so perhaps the two if stmts could be combines into \n\n  if rpc.status_code in (....permanent errors...):\n  \n\n?",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "revId": "23920cb42c285aa32195df6214b7517aeb570e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
