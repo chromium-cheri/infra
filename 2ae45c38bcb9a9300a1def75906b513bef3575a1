@@ -16,6 +16,74 @@
       "revId": "2ae45c38bcb9a9300a1def75906b513bef3575a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea507dbb_0a37ef5d",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-07T03:41:50Z",
+      "side": 1,
+      "message": "is swarmingservice guaranteed to end in `/`?",
+      "revId": "2ae45c38bcb9a9300a1def75906b513bef3575a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0bcc7e4_46c5f505",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-07T03:41:50Z",
+      "side": 1,
+      "message": "For TaskListURL can we build the url using the URL type in `net/url`?",
+      "revId": "2ae45c38bcb9a9300a1def75906b513bef3575a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388c515e_a32347c6",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-07T03:41:50Z",
+      "side": 1,
+      "message": "I think we need to use `\u0026` as a delimiter and use `url.QueryEscape`.",
+      "revId": "2ae45c38bcb9a9300a1def75906b513bef3575a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d7ca95_8ec9c9eb",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-03-07T03:41:50Z",
+      "side": 1,
+      "message": "please add a test for TaskListURL.",
+      "revId": "2ae45c38bcb9a9300a1def75906b513bef3575a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
