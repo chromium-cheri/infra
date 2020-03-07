@@ -16,6 +16,24 @@
       "revId": "a74e71e4f79bbd596c86169da1e02a97bdec0c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e96362_a312b60b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-07T00:48:10Z",
+      "side": 1,
+      "message": "good question, clean it.",
+      "parentUuid": "2a144188_e26c135e",
+      "revId": "a74e71e4f79bbd596c86169da1e02a97bdec0c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
