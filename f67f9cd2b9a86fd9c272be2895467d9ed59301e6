@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3373c692_102fbf1d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-07T06:36:43Z",
+      "side": 1,
+      "message": "Using output properties to store JSON encoded protobuf is causing a bunch of headache for cros_test_platform builder. See crbug.com/1028732\n\nPhosphorus doesn\u0027t have real traffic and doesn\u0027t have extra dependencies like existing users of the BQ data. So, let\u0027s learn from our mistake and change this while it\u0027s still cheap.\n\n* At a minimum, store the output property as a binary encoded protobuf (see also go/cros-binary-proto)\n* Better still, similar to current skylab tasks, use Isolate to return these results instead of output properties.\n\nIn either case, you\u0027ll need a post-processing builder to process the results and dump it to a dedicated BQ dataset. Talk to Xinan about adding this while we add it for cros_test_platform.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76ce904_c1a3aa41",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-07T06:36:43Z",
+      "side": 1,
+      "message": "Use errors.Reason(...).Err() instead to get context information similar to errors.Annotate()",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 24
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90a611fb_3812f35f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-07T06:36:43Z",
+      "side": 1,
+      "message": "Include the ID that was not found. go/tott/607",
+      "range": {
+        "startLine": 138,
+        "startChar": 54,
+        "endLine": 138,
+        "endChar": 61
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa249287_c8692000",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-07T06:36:43Z",
+      "side": 1,
+      "message": "nit: Consider naming this global variable getBuildFieldMask\nA field mask has a very specific meaning in REST APIs.",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d7feea_4c58bd01",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-07T06:36:43Z",
+      "side": 1,
+      "message": "You already add \"fetch result for build %s\" above. This will add redundant build ID to the error message.\n\nMy rule of thumb is that an argument is added to the error message at the deepest stack where it is still available. So, if you call a function without a particular argument, you\u0027re responsible for adding information about that argument to the error (because the called function can not), but any arguments that are passed in should already have been referred to in the error you receive from the called function.\n\nThis doesn\u0027t apply to external functions (they may not add any context information about the arguments you pass in, in which case you must)\n\nIn this particular case, it means that extractResult() should add this information. Also note that this recommendation goes slightly against the recommendation that all error context in a function should be identical.",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 56
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
