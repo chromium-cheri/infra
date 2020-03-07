@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ac8cb3e7_eec6b504",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-07T01:33:06Z",
+      "side": 1,
+      "message": "I made PushBotsForAdminTasksRequest accept only one value to keep loop out of service.\n\nTo validate performance I have wrote email to tikuta@ (did not get answer yet), as additional talk to vadimsh@. As the result: we cannot pass more that one value per key, swarming indexing all bots by all dimensions, request with filter will be faster then load all of them and then filter on local. Answer: \"the performance of bots.list request is ~\u003d proportional to number of results\". We need about ~20% of all bots.",
+      "parentUuid": "16e99b7a_46f3572c",
+      "range": {
+        "startLine": 125,
+        "startChar": 26,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf1435e0_fab56ca3",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
         "patchSetId": 10
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c31c6fc0_d4388d39",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-07T01:33:06Z",
+      "side": 1,
+      "message": ":) Done",
+      "parentUuid": "bf1435e0_fab56ca3",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 35
+      },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95768f0c_443b2621",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
         "patchSetId": 10
@@ -92,6 +140,30 @@
       "revId": "8c80c02320377acf023139b0f11731b8368551b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d3773b_594d5ec6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-07T01:33:06Z",
+      "side": 1,
+      "message": ":) Done",
+      "parentUuid": "95768f0c_443b2621",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 37
+      },
+      "revId": "8c80c02320377acf023139b0f11731b8368551b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
