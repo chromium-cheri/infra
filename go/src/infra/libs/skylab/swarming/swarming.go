@@ -397,3 +397,12 @@ func callWithRetries(ctx context.Context, f func() error) error {
 func TaskURL(swarmingService string, taskID string) string {
 	return fmt.Sprintf("%stask?id=%s", swarmingService, taskID)
 }
+
+// TaskListURL returns a URL to inspect a task with the given ID.
+func TaskListURL(swarmingService string, tags []string) string {
+	u := fmt.Sprintf("%stasklist?", swarmingService)
+	for _, t := range tags {
+		u += fmt.Sprintf("f=%s", t)
+	}
+	return u
+}
