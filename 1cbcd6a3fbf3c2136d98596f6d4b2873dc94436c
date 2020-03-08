@@ -16,6 +16,24 @@
       "revId": "1cbcd6a3fbf3c2136d98596f6d4b2873dc94436c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d0cab5b_7422ed4a",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-03-08T18:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1173fc5a_7067bee2",
+      "revId": "1cbcd6a3fbf3c2136d98596f6d4b2873dc94436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
