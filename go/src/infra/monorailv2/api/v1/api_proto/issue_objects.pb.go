@@ -34,6 +34,7 @@ const (
 	// The Issue or Comment has been deleted.
 	IssueContentState_DELETED IssueContentState = 2
 	// The Issue or Comment has been flagged as spam.
+	// Takes precedent over DELETED.
 	IssueContentState_SPAM IssueContentState = 3
 )
 
