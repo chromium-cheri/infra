@@ -232,6 +232,12 @@ def _compute_task_slices(build, settings):
       },
   }
 
+  if build.proto.infra.resultdb.hostname:
+    base_slice['properties']['resultdb'] = {
+        'hostname': build.proto.infra.resultdb.hostname,
+        'invocation': build.proto.infra.resultdb.invocation,
+    }
+
   if not dims:
     return [base_slice]
 
@@ -559,6 +565,7 @@ def _create_swarming_task(build):
   # Insert secret bytes.
   secrets = launcher_pb2.BuildSecrets(
       build_token=tokens.generate_build_token(build_id),
+      resultdb_invocation_update_token=build.resultdb_update_token,
   )
   secret_bytes_b64 = base64.b64encode(secrets.SerializeToString())
   for ts in task_def['task_slices']:

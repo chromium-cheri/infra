@@ -265,6 +265,21 @@ class TaskDefTest(BaseTest):
 
     self.assertEqual(slices[0]['properties']['execution_timeout_secs'], '120')
 
+  def test_resultdb_params(self):
+    invocation = 'invocations/build:1'
+    hostname = 'test.results.cr.dev'
+    build = self._test_build(
+        infra=dict(resultdb=dict(
+            hostname=hostname,
+            invocation=invocation,
+        ))
+    )
+    slices = self.compute_task_def(build)['task_slices']
+    self.assertEqual(slices[0]['properties']['resultdb']['hostname'], hostname)
+    self.assertEqual(
+        slices[0]['properties']['resultdb']['invocation'], invocation
+    )
+
   def test_scheduling_timeout(self):
     build = self._test_build(scheduling_timeout=dict(seconds=120))
     slices = self.compute_task_def(build)['task_slices']
