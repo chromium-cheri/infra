@@ -5,6 +5,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -422,6 +423,34 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 	// Read BuildSecrets message from swarming secret bytes.
 	if c.buildSecrets, err = readBuildSecrets(ctx); err != nil {
 		return fail(errors.Annotate(err, "failed to read build secrets").Err())
+	}
+
+	// Get resultdb parameters from the buildbucket property.
+	buildbucketProperty, ok := c.engine.properties["$recipe_engine/buildbucket"]
+	if ok {
+		// The "build" value of the property above was parsed from json encoded text.
+		// Marshal it to a byte array and then populate a proto from it with jsonpb.
+		buildMap, ok := buildbucketProperty.(map[string]interface{})["build"]
+		if ok {
+			buildJSON, err := json.Marshal(buildMap)
+			if err != nil {
+				return fail(err)
+			}
+			buildProto := &buildbucketpb.Build{}
+			err = jsonpb.Unmarshal(bytes.NewReader(buildJSON), buildProto)
+			if err != nil {
+				return fail(err)
+			}
+
+			// Set resultdb parameters in the luci context.
+			ctx = lucictx.SetResultDB(ctx, &lucictx.ResultDB{
+				Hostname: buildProto.Infra.Resultdb.Hostname,
+				CurrentInvocation: lucictx.Invocation{
+					Name:        buildProto.Infra.Resultdb.Invocation,
+					UpdateToken: c.buildSecrets.ResultdbInvocationUpdateToken,
+				},
+			})
+		}
 	}
 
 	// Create systemAuth and recipeAuth authentication contexts, since we are
