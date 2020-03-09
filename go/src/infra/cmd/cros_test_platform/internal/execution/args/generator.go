@@ -210,6 +210,11 @@ func (g *Generator) inventoryLabels() (*inventory.SchedulableLabels, error) {
 			panic(fmt.Sprintf("unhandled scheduling type %#v", p))
 		}
 	}
+	priority := g.params.GetScheduling().GetPriority()
+	qs := g.params.GetScheduling().GetQsAccount()
+	if priority > 0 && qs != "" {
+		panic(fmt.Sprintf("Priority and qs_account should not be set both. Got priority: %d and qs_account: %s", priority, qs))
+	}
 	return inv, nil
 }
 
