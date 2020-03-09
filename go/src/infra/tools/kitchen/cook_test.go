@@ -132,6 +132,13 @@ func TestCook(t *testing.T) {
 						"exitCode":           recipeExitCode,
 						"mocked_result_path": mockedRecipeResultPath,
 					},
+					"$recipe_engine/buildbucket": map[string]interface{}{
+						"build": map[string]interface{}{
+							"infra": map[string]interface{}{
+								"resultdb": map[string]interface{}{
+									"invocation": "invocations/build:1",
+									"hostname":   "test.results.cr.dev",
+								}}}},
 					"$kitchen": map[string]interface{}{
 						"git_auth":    true,
 						"emulate_gce": true,
@@ -183,6 +190,16 @@ func TestCook(t *testing.T) {
 					"$recipe_engine/path": map[string]interface{}{
 						"cache_dir": cacheDirPath,
 						"temp_dir":  filepath.Join(kitchenTempDir, "rt"),
+					},
+					"$recipe_engine/buildbucket": map[string]interface{}{
+						"build": map[string]interface{}{
+							"infra": map[string]interface{}{
+								"resultdb": map[string]interface{}{
+									"hostname":   "test.results.cr.dev",
+									"invocation": "invocations/build:1",
+								},
+							},
+						},
 					},
 				}
 				So(actualRecipeInput, ShouldResemble, recipeInput{
