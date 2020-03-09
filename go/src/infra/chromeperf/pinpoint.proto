@@ -1,0 +1,149 @@
+syntax = "proto3";
+
+package chromeperf;
+
+// Service definition for Pinpoint's API.
+service Pinpoint {
+  // Creates a Pinpoint Job.
+  rpc CreateJob(CreateJobRequest) returns (PinpointJob) {}
+
+  // Retrieves details about a Pinpoint Job.
+  rpc GetJob(GetJobRequest) returns (PinpointJob) {}
+
+  // Lists jobs with filters.
+  rpc ListJobs(ListJobsRequest) returns (ListJobsResponse) {}
+
+  // Cancels an ongoing job.
+  rpc CancelJob(CancelJobRequest) returns (PinpointJob) {}
+}
+
+message RequestCredentials {
+  string requesting_user = 1;
+  string service_account = 2;
+}
+
+enum Statistic {
+  NONE = 0;
+  MIN = 1;
+  MAX = 2;
+  MEAN = 3;
+  STD_DEV = 4;
+  MEDIAN = 5;
+  PCT90 = 6;
+  PCT99 = 7;
+}
+
+message TelemetryBenchmark {
+  string benchmark = 1;
+  string story = 2;
+  string metric = 3;
+  string grouping_label = 4;
+  Statistic statistic = 5;
+  repeated string extra_args = 6;
+}
+
+message GTestBenchmark {
+  string benchmark = 1;
+  string chart = 2;
+  string trace = 3;
+}
+
+message CommitSpec {
+  string repository = 1;
+  string git_hash = 2;
+}
+
+message Bisection {
+  CommitSpec start_commit = 1;
+  CommitSpec end_commit = 2;
+
+  // A patch to apply to all commits.
+  string patch = 3;
+}
+
+message Experiment {
+  // The commit and optional patch from which we'd perform the A/B Test.
+  CommitSpec base_commit = 1;
+  string base_patch = 2;
+
+  // The commit and required patch which we'll compare against the base and
+  // optional patch. If the experiment_commit is empty, we use the base_commit
+  // instead.
+  CommitSpec experiment_commit = 3;
+  string experiment_patch = 4;
+}
+
+// Contains the required information for creating a PinpointJob represented in
+// the datastore.
+message CreateJobRequest {
+  RequestCredentials credentials = 1;
+
+  // The type of job to create.
+  enum ComparisonMode {
+    PERFORMANCE = 0;
+    FUNCTIONAL = 1;
+  }
+
+  ComparisonMode comparison_mode = 2;
+
+  double comparison_magnitude = 3;
+
+  // A named configuration, representing a "bot pool" in Pinpoint.
+  string configuration = 4;
+
+  oneof job_kind {
+    Bisection bisection = 5;
+    Experiment experiment = 6;
+  }
+
+  oneof job_configuration {
+    TelemetryBenchmark telemetry_benchmark = 4;
+    GTestBenchmark gtest_benchmark = 5;
+
+    // Support all job configurations here.
+  }
+}
+
+// A representation of a Pinpoint Job.
+message PinpointJob {
+  string id = 1;
+
+  // Job Statuses for a PinpointJob.
+  enum Status {
+    PENDING = 0;
+    ONGOING = 1;
+    COMPLETED = 2;
+    FAILED = 3;
+    CANCELLED = 4;
+  }
+
+  Status status = 2;
+  string requesting_user = 3;
+  string service_account = 4;
+  google.Timestamp creation_time = 5;
+  google.Timestamp last_update_time = 6;
+
+  // TODO: Fill this out with more interesting details.
+}
+
+message GetJobRequest {
+  RequestCredentials credentials = 1;
+  string id = 2;
+}
+
+message ListJobsRequest {
+  RequestCredentials credentials = 1;
+  int64 max_responses = 2;
+
+  // An explicit list of configurations.
+  repeated string configurations = 4;
+
+  // An explicit list of users.
+  repeated string users = 5;
+}
+
+message CancelJobRequest {
+  RequestCredentials credentials = 1;
+  string id = 2;      // Required.
+  string reason = 3;  // Required.
+}
