@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "490f54fb_0e2d7e67",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-09T22:45:12Z",
+      "side": 1,
+      "message": "Does this work?  sudo reads the password from stdin I think, which is skylabLatest",
+      "revId": "dd7963dd98253730afb330208ef425a9a540f9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
