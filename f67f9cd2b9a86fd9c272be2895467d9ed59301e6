@@ -114,6 +114,144 @@
       "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6378c16d_cafb2e67",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-09T17:10:56Z",
+      "side": 1,
+      "message": "nit: I don\u0027t like the basicArgs() name / pattern. Every single time I read this, I feel the need to go read the definition of the function to understand what the \"basic args\" are. So the point of the function is lost from a readability POV.\n\nNow, there is a subtle difference between this and providing a bb.NewRequest() function which returns a no-op request that would lead to a trivial run (that runs nothing). Using that, and building on top would be better, imo.",
+      "range": {
+        "startLine": 133,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 19
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37fd4fe1_047c52c1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-09T17:10:56Z",
+      "side": 1,
+      "message": "This boilerplate will repeat in each test.\nConsider adding a testFixture\n\n\n   f, cleanup :\u003d newTestFixture()\n   defer cleanup()\n\n   ... f.bbClient ...\n   ... f.ctx ...",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 39
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc6f11b_550a8056",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-09T17:10:56Z",
+      "side": 1,
+      "message": "Some mock frameworks don\u0027t let you mix expectations with calls.\n\nIs it safe to set expectations here after the call on line 197?\n\nEven if it is, this violates the arrange-act-assert guidance: http://wiki.c2.com/?ArrangeActAssert adding some cognitive load to reading this test.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 41
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a15320cb_bc5f5b41",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-09T17:10:56Z",
+      "side": 1,
+      "message": "I\u0027m on the fence about whether it\u0027s a good idea to separate this into its own test. On the one hand, each test fails for a more specific reason, OTOH, so much duplication. Especially, with Convey, you are supposed to just create different Convey blocks for this.\n\n  Convey(\"When a task is launched and complete\" ...\n    ...\n    Convey(\"the BB lcient is called with correct args\" ...\n\n    )\n    Convey(\"the task results are reported correctly\" ...\n    )\n  )\n\nI\u0027d lean towards a single task here, or reduce boilerplate duplication in some other fashion. Reducing boilerplate is likely better, given than you\u0027ll have other tests anyway (below) that will benefit from reduced boilerplate.\n\nSoft recommendation.",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 49
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91c9c2e6_c92debd6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-09T17:10:56Z",
+      "side": 1,
+      "message": "How will this error be handled? If a single skylab build completes without any result, will cros_test_platform.skylab-execute end in an error (i.e. an INFRASTRUCTURE_FAILURE in cros_test_platform)?\n\nIf at all possible, this should be an INFRASTRUCTURE_FAILURE in test-runner so that if results can\u0027t be uploaded, test-runner fails to complete. I think the behaviour here still makes sense, since we could fail to get results that were successfully uploaded.\n\nIn either case, please document the expected behaviour (the answer to my question) as a comment in this test to serve as breadcrumbs for the developer whose change breaks this test in the future.",
+      "range": {
+        "startLine": 281,
+        "startChar": 3,
+        "endLine": 281,
+        "endChar": 26
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a574cb3_ed09fb47",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-09T17:10:56Z",
+      "side": 1,
+      "message": "The term \"aborted\" is overloaded.\n\nIf the test-runner times out, the intention is to bubble that up as VERDICT_UNSPECIFIED from test-runner (no verdict could be returned).\nAdd a test for that case as well.",
+      "range": {
+        "startLine": 307,
+        "startChar": 27,
+        "endLine": 307,
+        "endChar": 47
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
