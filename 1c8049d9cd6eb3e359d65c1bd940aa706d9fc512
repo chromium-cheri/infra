@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5b4cdfd_b3e65c7f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-09T19:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab884aa7_a985e29a",
+      "range": {
+        "startLine": 114,
+        "startChar": 70,
+        "endLine": 114,
+        "endChar": 86
+      },
+      "revId": "1c8049d9cd6eb3e359d65c1bd940aa706d9fc512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11ec6476_eb4bc571",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1c8049d9cd6eb3e359d65c1bd940aa706d9fc512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23ed5020_5977b6d5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-09T19:27:07Z",
+      "side": 1,
+      "message": "Printing a diagnostic message to stdout is not right since it isn\u0027t data.",
+      "parentUuid": "11ec6476_eb4bc571",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "1c8049d9cd6eb3e359d65c1bd940aa706d9fc512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
