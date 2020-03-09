@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70f528ea_02e0a0b7",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-09T19:47:46Z",
+      "side": 1,
+      "message": "1) this is swarming task properties, not recipe properties\n2) entire build proto is already available in recipe properties https://screenshot.googleplex.com/babbU5bh8wL",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 0
+      },
+      "revId": "4f8659e4b65a1b7d350fd3f1a7371837a023ca6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
