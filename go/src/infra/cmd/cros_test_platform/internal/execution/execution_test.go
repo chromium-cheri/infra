@@ -1018,10 +1018,12 @@ func TestQuotaSchedulerAccount(t *testing.T) {
 		skylab := newFakeSkylab()
 		invs := []*steps.EnumerationResponse_AutotestInvocation{serverTestInvocation("name1", "")}
 		params := basicParams()
-		params.Scheduling.Pool = &test_platform.Request_Params_Scheduling_QuotaAccount{
-			QuotaAccount: "foo-account",
+		params.Scheduling = &test_platform.Request_Params_Scheduling{
+			Pool: &test_platform.Request_Params_Scheduling_QuotaAccount{
+				QuotaAccount: "foo-account",
+			},
+			QsAccount: "",
 		}
-
 		ts, err := execution.NewRequestTaskSet(invs, params, basicConfig(), "foo-parent-task-id", noDeadline)
 		So(err, ShouldBeNil)
 		run := execution.NewRunnerWithRequestTaskSets(ts)
@@ -1037,6 +1039,64 @@ func TestQuotaSchedulerAccount(t *testing.T) {
 			So(launchArgs.SchedulableLabels.GetCriticalPools(), ShouldHaveLength, 1)
 			So(launchArgs.SchedulableLabels.GetCriticalPools()[0], ShouldEqual, inventory.SchedulableLabels_DUT_POOL_QUOTA)
 		})
+	})
+}
+
+func TestQuotaSchedulerAccountOnQSAccount(t *testing.T) {
+	Convey("Given a client test and a selected quota account", t, func() {
+		ctx := context.Background()
+		skylab := newFakeSkylab()
+		invs := []*steps.EnumerationResponse_AutotestInvocation{serverTestInvocation("name1", "")}
+		params := basicParams()
+		// params.Scheduling.Pool = &test_platform.Request_Params_Scheduling_QuotaAccount{
+		// 	QuotaAccount: "foo-account",
+		// }
+		params.Scheduling = &test_platform.Request_Params_Scheduling{
+			Pool: &test_platform.Request_Params_Scheduling_ManagedPool_{
+				ManagedPool: test_platform.Request_Params_Scheduling_MANAGED_POOL_QUOTA,
+			},
+			QsAccount: "foo-account",
+		}
+		params.Decorations = &test_platform.Request_Params_Decorations{
+			Tags: []string{"qs_account:fake"},
+		}
+		ts, err := execution.NewRequestTaskSet(invs, params, basicConfig(), "foo-parent-task-id", noDeadline)
+		So(err, ShouldBeNil)
+		run := execution.NewRunnerWithRequestTaskSets(ts)
+
+		err = run.LaunchAndWait(ctx, skylab)
+		So(err, ShouldBeNil)
+
+		Convey("the launched task request should have a tag specifying the correct quota account and run in the quota pool.", func() {
+			So(skylab.launchCalls, ShouldHaveLength, 1)
+			launchArgs := skylab.launchCalls[0]
+			So(launchArgs.SwarmingTags, ShouldContain, "qs_account:foo-account")
+			So(launchArgs.SchedulableLabels.GetSelfServePools(), ShouldHaveLength, 0)
+			So(launchArgs.SchedulableLabels.GetCriticalPools(), ShouldHaveLength, 1)
+			So(launchArgs.SchedulableLabels.GetCriticalPools()[0], ShouldEqual, inventory.SchedulableLabels_DUT_POOL_QUOTA)
+		})
+	})
+}
+
+func TestShouldNotSetQSAccountAndPriority(t *testing.T) {
+	Convey("Given a client test and a selected quota account", t, func() {
+		ctx := context.Background()
+		skylab := newFakeSkylab()
+		invs := []*steps.EnumerationResponse_AutotestInvocation{serverTestInvocation("name1", "")}
+		params := basicParams()
+		params.Scheduling = &test_platform.Request_Params_Scheduling{
+			Pool: &test_platform.Request_Params_Scheduling_UnmanagedPool{
+				UnmanagedPool: "foo-pool",
+			},
+			QsAccount: "foo-account",
+			Priority:  50,
+		}
+		ts, err := execution.NewRequestTaskSet(invs, params, basicConfig(), "foo-parent-task-id", noDeadline)
+		So(err, ShouldBeNil)
+		run := execution.NewRunnerWithRequestTaskSets(ts)
+
+		err = run.LaunchAndWait(ctx, skylab)
+		So(err, ShouldBeError)
 	})
 }
 
@@ -1246,4 +1306,14 @@ func getSingleResponse(r *execution.Runner) *steps.ExecuteResponse {
 	}
 	So(resps, ShouldHaveLength, 1)
 	return resps[0]
+}
+
+func setRequestKeyval(p *test_platform.Request_Params, key string, value string) {
+	if p.Decorations == nil {
+		p.Decorations = &test_platform.Request_Params_Decorations{}
+	}
+	if p.Decorations.AutotestKeyvals == nil {
+		p.Decorations.AutotestKeyvals = make(map[string]string)
+	}
+	p.Decorations.AutotestKeyvals[key] = value
 }
