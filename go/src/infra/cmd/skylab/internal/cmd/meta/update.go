@@ -15,6 +15,8 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 
+	"golang.org/x/sys/unix"
+
 	"infra/cmd/skylab/internal/site"
 )
 
@@ -57,15 +59,12 @@ func (c *updateRun) innerRun(a subcommands.Application, args []string, env subco
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command("cipd", "ensure", "-root", root, "-ensure-file", "-")
+	cmdArgs := makeCipdEnsureInvocation(a, root)
+	cmd := exec.Command(cmdArgs[0], cmdArgs[1:]...)
 	cmd.Stdin = strings.NewReader("chromiumos/infra/skylab/${platform} latest")
 	cmd.Stdout = a.GetOut()
 	cmd.Stderr = a.GetErr()
 	if err := cmd.Run(); err != nil {
-		if strings.Contains(err.Error(), " failed to update packages") {
-			fmt.Printf("skylab has insufficient permissions to update itself.\n")
-			fmt.Printf("please run 'sudo env PATH=\"$PATH\" skylab update'\n")
-		}
 		return err
 	}
 	fmt.Fprintf(a.GetErr(), "%s: You may need to run skylab login again after the update\n", a.GetName())
@@ -102,4 +101,22 @@ func isCIPDRootDir(dir string) bool {
 		return false
 	}
 	return fi.Mode().IsDir()
+}
+
+// makeCipdEnsureInvocation takes an application and a directory and returns a command and
+// arguments that will read a cipd manifest from stdin and then run "ensure".
+//
+// Without this function, you need to run `sudo env PATH="$PATH" skylab update` in order to update
+// skylab if skylab was installed as root.
+//
+// makeCipdEnsureInvocation assumes that the directory exists and that the [[dir]]/.cipd directory
+// exists.
+func makeCipdEnsureInvocation(a subcommands.Application, dir string) []string {
+	realCipdRoot := filepath.Join(dir, "cipd")
+	if err := unix.Access(realCipdRoot, unix.W_OK); err == nil {
+		return []string{"cipd", "ensure", "-root", dir, "-ensure-file", "-"}
+	}
+	fmt.Fprintf(a.GetErr(), "Updating skylab through cipd as root.\n")
+	pathvar := fmt.Sprintf("PATH=%s", os.Getenv("PATH"))
+	return []string{"sudo", "/usr/bin/env", pathvar, "cipd", "ensure", "-root", dir, "-ensure-file", "-"}
 }
