@@ -204,11 +204,17 @@ func (g *Generator) inventoryLabels() (*inventory.SchedulableLabels, error) {
 			inv.CriticalPools = append(inv.CriticalPools, pool)
 		case *test_platform.Request_Params_Scheduling_UnmanagedPool:
 			inv.SelfServePools = append(inv.SelfServePools, v.UnmanagedPool)
+			// TODO(crbug/1059076) Deprecate Scheduling_QuotaAccount.
 		case *test_platform.Request_Params_Scheduling_QuotaAccount:
 			inv.CriticalPools = append(inv.CriticalPools, inventory.SchedulableLabels_DUT_POOL_QUOTA)
 		default:
 			panic(fmt.Sprintf("unhandled scheduling type %#v", p))
 		}
+	}
+	priority := g.params.GetScheduling().GetPriority()
+	qs := g.params.GetScheduling().GetQsAccount()
+	if priority > 0 && qs != "" {
+		panic(fmt.Sprintf("Priority and qs_account should not be set both. Got priority: %d and qs_account: %s", priority, qs))
 	}
 	return inv, nil
 }
@@ -362,13 +368,35 @@ func (g *Generator) swarmingTags(cmd *worker.Command) []string {
 		"luci_project:" + g.workerConfig.LuciProject,
 		"log_location:" + cmd.LogDogAnnotationURL,
 	}
-	if qa := g.params.GetScheduling().GetQuotaAccount(); qa != "" {
+	if qa := g.params.GetScheduling().GetQsAccount(); qa != "" {
 		tags = append(tags, "qs_account:"+qa)
+	} else {
+		// TODO(crbug/1059076) Drop this after migration, as
+		// scheduling.qs_account should be the only field for quota account.
+		if qa := g.params.GetScheduling().GetQuotaAccount(); qa != "" {
+			tags = append(tags, "qs_account:"+qa)
+		}
 	}
-	// TODO(akeshet): Consider whether to ban qs_account, luci_project, log_location,
-	// and other "special tags" from being client-specified here.
-	tags = append(tags, g.params.GetDecorations().GetTags()...)
+	tags = append(tags, sanitizeTags(g.params.GetDecorations().GetTags())...)
 	return tags
+}
+
+// sanitizeTags removes the reserved tags attached by users.
+func sanitizeTags(tags []string) []string {
+	var res []string
+	reservedTags := map[string]bool{
+		"qs_account":   true,
+		"luci_project": true,
+		"log_location": true,
+	}
+	for _, tag := range tags {
+		keyval := strings.Split(tag, ":")
+		if _, ok := reservedTags[keyval[0]]; ok {
+			continue
+		}
+		res = append(res, tag)
+	}
+	return res
 }
 
 // builds describes the build names that were requested by a test_platform
