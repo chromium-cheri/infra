@@ -18,6 +18,10 @@ import (
 	"infra/cmd/skylab/internal/site"
 )
 
+// skylabLatest is a fragment of a cipd manifest that is used to install the latest version of the skylab
+// command line tool.
+const skylabLatest = "chromiumos/infra/skylab/${platform} latest"
+
 // Update subcommand: Update skylab tool.
 var Update = &subcommands.Command{
 	UsageLine: "update",
@@ -57,20 +61,11 @@ func (c *updateRun) innerRun(a subcommands.Application, args []string, env subco
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command("cipd", "ensure", "-root", root, "-ensure-file", "-")
-	cmd.Stdin = strings.NewReader("chromiumos/infra/skylab/${platform} latest")
-	cmd.Stdout = a.GetOut()
-	cmd.Stderr = a.GetErr()
-	if err := cmd.Run(); err != nil {
-		if strings.Contains(err.Error(), " failed to update packages") {
-			fmt.Printf("skylab has insufficient permissions to update itself.\n")
-			fmt.Printf("please run 'sudo env PATH=\"$PATH\" skylab update'\n")
-		}
-		return err
-	}
+
+	err = cipdEnsureLatest(a, root)
 	fmt.Fprintf(a.GetErr(), "%s: You may need to run skylab login again after the update\n", a.GetName())
 	fmt.Fprintf(a.GetErr(), "%s: Run skylab whoami to check login status\n", a.GetName())
-	return nil
+	return err
 }
 
 // executableDir returns the directory the current executable came
@@ -102,4 +97,38 @@ func isCIPDRootDir(dir string) bool {
 		return false
 	}
 	return fi.Mode().IsDir()
+}
+
+// cipdEnsureLatest takes an application and a directory and runs a command with
+// arguments that will read a cipd manifest from stdin and then run "ensure".
+//
+// Without this function, you need to run `sudo env PATH="$PATH" skylab update` in order to update
+// skylab if skylab was installed as root.
+//
+// makeCipdEnsureInvocation assumes that the directory exists and that the [[dir]]/.cipd directory
+// exists.
+func cipdEnsureLatest(a subcommands.Application, dir string) error {
+	pathvar := fmt.Sprintf("PATH=%s", os.Getenv("PATH"))
+	asSelf := exec.Command("cipd", "ensure", "-root", dir, "-ensure-file", "-")
+	asSelf.Stdin = strings.NewReader(skylabLatest)
+	asSelf.Stdout = a.GetOut()
+	asSelf.Stderr = a.GetErr()
+	// Windows does not support sudo
+	asRootUnix := exec.Command("sudo", "/usr/bin/env", pathvar, "cipd", "ensure", "-root", dir, "-ensure-file", "-")
+	asRootUnix.Stdin = strings.NewReader(skylabLatest)
+	asRootUnix.Stdout = a.GetOut()
+	asRootUnix.Stderr = a.GetErr()
+
+	err := asSelf.Run()
+	if err == nil {
+		return nil
+	}
+
+	// We unconditionally run `sudo` on all OS's, however, we expect it to fail on Windows.
+	fmt.Fprintf(a.GetErr(), "Updating skylab through cipd as root.\n")
+	err = asRootUnix.Run()
+	if err != nil {
+		return fmt.Errorf("updating cipd as root: %s", err)
+	}
+	return nil
 }
