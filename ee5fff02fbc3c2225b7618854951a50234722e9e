@@ -16,6 +16,24 @@
       "revId": "ee5fff02fbc3c2225b7618854951a50234722e9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9de824_98e4a045",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-09T18:43:37Z",
+      "side": 1,
+      "message": "The API call also won\u0027t return anything on our test runner unless we mock an API response. One other slightly weird thing is that we use connect() mixin in an asymmetrical way. Data connects to the Redux store through connect() to read Redux store data, but store.dispatch() should still work on unconnected components because store.dispatch() works in any code as long as the store is imported. \n\nIt\u0027s probably over engineering for our needs at this time, but I think with presentational/container, we\u0027d ideally be running store.dispatch() on container components, in response to something like native events fired by presentational components.",
+      "parentUuid": "d660e2d6_dcd5f10c",
+      "revId": "ee5fff02fbc3c2225b7618854951a50234722e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
