@@ -16,6 +16,24 @@
       "revId": "dd7963dd98253730afb330208ef425a9a540f9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5936186d_e4d8a3b2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-09T22:50:40Z",
+      "side": 1,
+      "message": "Yes. `sudo` does some kind of secure tty thing to read the password and does not use stdin for this purpose.\nI don\u0027t know the exact details.\n\nProof:\n\n```\n$ sh -c \u0027sudo ls\u0027 \u003c /dev/null\n[sudo] password for gregorynisbet:\n```",
+      "parentUuid": "490f54fb_0e2d7e67",
+      "revId": "dd7963dd98253730afb330208ef425a9a540f9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
