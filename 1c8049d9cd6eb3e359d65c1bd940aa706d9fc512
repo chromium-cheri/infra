@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab884aa7_a985e29a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-09T19:19:52Z",
+      "side": 1,
+      "message": "seems don\u0027t need to return string + []string as the first return is the first cmdarg? Just return []string as cmd, and use cmd[0] as exec.Command(cmds[0], cmds[1:]...)",
+      "range": {
+        "startLine": 114,
+        "startChar": 70,
+        "endLine": 114,
+        "endChar": 86
+      },
+      "revId": "1c8049d9cd6eb3e359d65c1bd940aa706d9fc512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ec6476_eb4bc571",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-09T19:19:52Z",
+      "side": 1,
+      "message": "why print in GetErr()?",
+      "range": {
+        "startLine": 119,
+        "startChar": 13,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "1c8049d9cd6eb3e359d65c1bd940aa706d9fc512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
