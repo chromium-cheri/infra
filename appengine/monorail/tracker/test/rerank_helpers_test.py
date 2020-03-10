@@ -52,7 +52,6 @@ class Rerank_HelpersTest(unittest.TestCase):
         self.hotlist.items, moved_issue_ids, target_position)
     self.assertEqual(changed_ranks, [(78903, 6)])
 
-
   def testGetHotlistRerankChanges_NewMoveIds(self):
     "We can handle reranking for inserting new issues."
     moved_issue_ids = [78909, 78910, 78903]
