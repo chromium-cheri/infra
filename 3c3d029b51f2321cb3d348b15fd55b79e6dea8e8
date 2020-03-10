@@ -22,6 +22,30 @@
       "revId": "3c3d029b51f2321cb3d348b15fd55b79e6dea8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e89f46_f63b71b4",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-10T18:52:14Z",
+      "side": 1,
+      "message": "no, if something expects proper resultdb in luci contxt, it will fail.\nthat\u0027s OK until we enable resultdb integration on prod buildbucket.\nutil then, not using GetXXX would cause a panic here.\n\nto be clear: when we specify resultdb hostname in prod buildbucket config, we should make this code unconditional (i.e. use Foo, not GetFoo)",
+      "parentUuid": "488223f2_ce60612c",
+      "range": {
+        "startLine": 982,
+        "startChar": 50,
+        "endLine": 982,
+        "endChar": 61
+      },
+      "revId": "3c3d029b51f2321cb3d348b15fd55b79e6dea8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
