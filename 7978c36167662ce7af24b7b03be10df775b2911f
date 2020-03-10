@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b292435a_ec20305d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 4669,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-10T21:21:12Z",
+      "side": 1,
+      "message": "do the adders matter here?\n\na helper method like the following might help with readability\nCreateHotlistItem(78903, rank\u003d11)",
+      "range": {
+        "startLine": 4669,
+        "startChar": 0,
+        "endLine": 4669,
+        "endChar": 41
+      },
+      "revId": "7978c36167662ce7af24b7b03be10df775b2911f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9944d4fb_ec88176b",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-10T21:21:12Z",
+      "side": 1,
+      "message": "maybe unnecessary parens? (i\u0027m also fine keeping them if preferred)",
+      "range": {
+        "startLine": 2672,
+        "startChar": 8,
+        "endLine": 2672,
+        "endChar": 24
+      },
+      "revId": "7978c36167662ce7af24b7b03be10df775b2911f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9178b816_5b1c0c0f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-10T21:21:12Z",
+      "side": 1,
+      "message": "Just confirming we want these items to each have different times, rather than all having the same time?",
+      "range": {
+        "startLine": 2679,
+        "startChar": 25,
+        "endLine": 2679,
+        "endChar": 43
+      },
+      "revId": "7978c36167662ce7af24b7b03be10df775b2911f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
