@@ -70,6 +70,30 @@
       "revId": "3c3d029b51f2321cb3d348b15fd55b79e6dea8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a7d083_fbca55eb",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-10T19:12:07Z",
+      "side": 1,
+      "message": "i am fine with this design except it requires more work that does not make a difference. \nWe don\u0027t have any clients downstream that consume resultdb-in-luci-context and I don\u0027t expect them to appear before we enable the integration in prod in ~2w. The code is closer to what we are going to have in ~2w.\n\nleaving up to Roberto to decide",
+      "parentUuid": "513cf7a1_9457224d",
+      "range": {
+        "startLine": 982,
+        "startChar": 50,
+        "endLine": 982,
+        "endChar": 61
+      },
+      "revId": "3c3d029b51f2321cb3d348b15fd55b79e6dea8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
