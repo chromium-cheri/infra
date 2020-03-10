@@ -22,6 +22,30 @@
       "revId": "7e5a9999867e33e423d2b5f9f7cb88fccbff53c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "298c1d44_2477883b",
+        "filename": "appengine/monorail/tracker/rerank_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-10T18:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64806fee_3deabbfd",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "7e5a9999867e33e423d2b5f9f7cb88fccbff53c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
