@@ -37,13 +37,10 @@ def GetHotlistRerankChanges(hotlist_items, moved_issue_ids, target_position):
     A list of [(issue_id, rank), ...] of HotlistItems that need to be updated.
 
   Raises:
-    InputException: If the target_position or moved_issue_ids are not valid.
+    InputException: If the target_position is not valid.
   """
   # Sort hotlist items by rank.
   sorted_hotlist_items = sorted(hotlist_items, key=lambda item: item.rank)
-  hotlist_issue_ids = [item.issue_id for item in sorted_hotlist_items]
-  if not set(moved_issue_ids).issubset(set(hotlist_issue_ids)):
-    raise exceptions.InputException('An issue to move is not in the hotlist')
   unmoved_hotlist_items = [
       item for item in sorted_hotlist_items
       if item.issue_id not in moved_issue_ids]
