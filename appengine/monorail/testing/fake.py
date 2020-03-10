@@ -86,7 +86,8 @@ def MakeTestIssue(
     closed_timestamp=None, modified_timestamp=None, is_spam=False,
     component_ids=None, project_name=None, field_values=None, cc_ids=None,
     derived_cc_ids=None, assume_stale=True, phases=None, approval_values=None,
-    merged_into_external=None, attachment_count=0):
+    merged_into_external=None, attachment_count=0, status_id=1,
+    label_ids=None, derived_label_ids=None):
   """Easily make an Issue for testing."""
   issue = tracker_pb2.Issue()
   issue.project_id = project_id
@@ -96,6 +97,7 @@ def MakeTestIssue(
   issue.reporter_id = reporter_id if reporter_id else owner_id
   issue.summary = summary
   issue.status = status
+  issue.status_id = status_id
   issue.owner_id = owner_id
   issue.derived_owner_id = derived_owner_id
   issue.star_count = star_count
@@ -121,10 +123,14 @@ def MakeTestIssue(
     if isinstance(labels, string_types):
       labels = labels.split()
     issue.labels.extend(labels)
+  if label_ids is not None:
+    issue.label_ids.extend(label_ids)
   if derived_labels is not None:
     if isinstance(derived_labels, string_types):
       derived_labels = derived_labels.split()
     issue.derived_labels.extend(derived_labels)
+  if derived_label_ids is not None:
+    issue.derived_label_ids.extend(derived_label_ids)
   if derived_status is not None:
     issue.derived_status = derived_status
   if component_ids is not None:

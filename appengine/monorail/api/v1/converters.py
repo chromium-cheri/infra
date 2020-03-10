@@ -39,14 +39,17 @@ def ConvertHotlist(cnxn, user_auth, hotlist, services):
   # in hotlist.
   members_by_id = ConvertUsers(
       cnxn, hotlist.owner_ids + hotlist.editor_ids, user_auth, None, services)
-  default_columns  = [issue_objects_pb2.IssuesListColumn(column=col)
-                      for col in hotlist.default_col_spec.split()]
+  default_columns = [
+      issue_objects_pb2.IssuesListColumn(column=col)
+      for col in hotlist.default_col_spec.split()
+  ]
   api_hotlist = feature_objects_pb2.Hotlist(
       name=hotlist_resource_name,
       display_name=hotlist.name,
       owner=members_by_id.get(hotlist.owner_ids[0]),
-      editors=[members_by_id.get(editor_id) for editor_id in
-               hotlist.editor_ids],
+      editors=[
+          members_by_id.get(editor_id) for editor_id in hotlist.editor_ids
+      ],
       summary=hotlist.summary,
       description=hotlist.description,
       default_columns=default_columns)
@@ -117,6 +120,62 @@ def ConvertHotlistItems(cnxn, user_auth, hotlist_id, items, services):
 
   return api_items
 
+
+# Issues
+
+
+def _ConvertStatusValue(cnxn, issue, services):
+  status_id = issue.status_id or issue.derived_status_id
+  derivation = issue_objects_pb2.Issue.Derivation.Value(
+      'DERIVATION_UNSPECIFIED')
+  if not issue.status_id:
+    derivation = issue_objects_pb2.Issue.Derivation.Value('RULE')
+  else:
+    derivation = issue_objects_pb2.Issue.Derivation.Value('EXPLICIT')
+  return issue_objects_pb2.Issue.StatusValue(
+      status=rnc.ConvertStatusDefName(
+          cnxn, status_id, issue.project_id, services),
+      derivation=derivation)
+
+
+def _ConvertLabelValues(cnxn, services):
+  # WIP
+  return []
+
+
+def ConvertIssues(cnxn, issues, services):
+  # TODO(jessan): Add docstring.
+  # type: (MonorailConnection, Sequence[proto.tracker_pb2.Issue], Services) ->
+  #     Sequence[api_proto.issue_objects_pb2.Issue]
+  issue_ids = [issue.issue_id for issue in issues]
+  issue_names_dict = rnc.ConvertIssueNames(cnxn, issue_ids, services)
+  # TODO(jessan): Assert that all issues are for the same project (config).
+  found_issues = [
+      issue for issue in issues if issue.issue_id in issue_names_dict
+  ]
+  converted_issues = []
+  for issue in found_issues:
+    status = _ConvertStatusValue(cnxn, issue, services)
+    content_state = issue_objects_pb2.IssueContentState.Value(
+        'STATE_UNSPECIFIED')
+    if issue.is_spam:
+      content_state = issue_objects_pb2.IssueContentState.Value('SPAM')
+    elif issue.deleted:
+      content_state = issue_objects_pb2.IssueContentState.Value('DELETED')
+    else:
+      content_state = issue_objects_pb2.IssueContentState.Value('ACTIVE')
+    converted_issues.append(
+        issue_objects_pb2.Issue(
+            name=issue_names_dict[issue.issue_id],
+            summary=issue.summary,
+            status=status,
+            state=content_state,
+            description='TODO(jessan): Pull description from comments',
+            star_count=issue.star_count,
+        ))
+  return converted_issues
+
+
 # Users
 
 
@@ -149,7 +208,6 @@ def ConvertUsers(cnxn, user_ids, user_auth, project, services):
   users_by_id = services.user.GetUsersByIDs(cnxn, user_ids)
   display_names_by_id = framework_bizobj.CreateUserDisplayNames(
       user_auth, users_by_id.values(), project)
-
 
   for user_id, user in users_by_id.items():
     name = rnc.ConvertUserNames([user_id]).get(user_id)

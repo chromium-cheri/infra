@@ -239,11 +239,11 @@ class ResourceNameConverterTest(unittest.TestCase):
   def testConvertStatusDefName(self):
     """We can get Status resource name."""
     expected_resource_name = 'projects/{}/statusDefs/{}'.format(
-        self.project_1.project_name, self.issue_1.status)
+        self.project_1.project_name, self.issue_1.status_id)
 
     self.assertEqual(
         rnc.ConvertStatusDefName(
-            self.cnxn, self.issue_1.status, self.project_1.project_id,
+            self.cnxn, self.issue_1.status_id, self.project_1.project_id,
             self.services), expected_resource_name)
 
   def testConvertStatusDefName_NoSuchProjectException(self):

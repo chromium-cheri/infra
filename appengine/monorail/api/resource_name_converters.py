@@ -367,13 +367,13 @@ def ConvertTemplateNames(cnxn, project_id, template_ids, services):
   return id_to_resource_names
 
 
-def ConvertStatusDefName(cnxn, status, project_id, services):
-  # MonorailConnection, str, int, Service -> str
+def ConvertStatusDefName(cnxn, status_id, project_id, services):
+  # MonorailConnection, int, int, Service -> str
   """Takes a status string and returns a StatusDef resource name
 
   Args:
     cnxn: MonorailConnection object.
-    status: status name as string
+    status_id: the id of the status.
     project_id: project id of project this belongs to
     services: Service object.
 
@@ -386,7 +386,7 @@ def ConvertStatusDefName(cnxn, status, project_id, services):
   project = services.project.GetProject(cnxn, project_id)
 
   return STATUS_DEF_TMPL.format(
-      project_name=project.project_name, status=status)
+      project_name=project.project_name, status=status_id)
 
 
 def ConvertLabelDefNames(cnxn, labels, project_id, services):

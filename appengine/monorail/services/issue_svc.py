@@ -202,6 +202,7 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
     if status_id is not None:
       status = self.config_service.LookupStatus(cnxn, project_id, status_id)
       issue.status = status
+    issue.status_id = status_id
     issue.owner_id = owner_id or 0
     issue.reporter_id = reporter_id or 0
     issue.derived_owner_id = derived_owner_id or 0
@@ -209,6 +210,7 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
       derived_status = self.config_service.LookupStatus(
           cnxn, project_id, derived_status_id)
       issue.derived_status = derived_status
+    issue.derived_status_id = derived_status_id
     issue.deleted = bool(deleted)
     if opened:
       issue.opened_timestamp = opened
@@ -281,8 +283,10 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
                      (label_id, issue_id, issue.project_id))
       if derived:
         results_dict[issue_id].derived_labels.append(label)
+        results_dict[issue_id].derived_label_ids.append(label_id)
       else:
         results_dict[issue_id].labels.append(label)
+        results_dict[issue_id].label_ids.append(label_id)
 
     for issue_id, component_id, derived in component_rows:
       if derived:

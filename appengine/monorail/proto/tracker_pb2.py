@@ -98,7 +98,7 @@ class Issue(messages.Message):
   Summary, Status, Owner, CC, reporter, and opened_timestamp are hard
   fields that are always there.  All other metadata is stored as
   labels or custom fields.
-  Next available tag: 62.
+  Next available tag: 66.
   """
   # Globally unique issue ID.
   issue_id = messages.IntegerField(42)
@@ -109,9 +109,11 @@ class Issue(messages.Message):
   local_id = messages.IntegerField(2, required=True)
   summary = messages.StringField(3, default='')
   status = messages.StringField(4, default='')
+  status_id = messages.IntegerField(62)
   owner_id = messages.IntegerField(5)
   cc_ids = messages.IntegerField(6, repeated=True)
   labels = messages.StringField(7, repeated=True)
+  label_ids = messages.IntegerField(64, repeated=True)
   component_ids = messages.IntegerField(39, repeated=True)
 
   # Denormalized count of stars on this Issue.
@@ -158,12 +160,14 @@ class Issue(messages.Message):
 
   # Default derived via rules, used iff status == ''.
   derived_status = messages.StringField(30, default='')
+  derived_status_id = messages.IntegerField(63)
   # Default derived via rules, used iff owner_id == 0.
   derived_owner_id = messages.IntegerField(31, default=0)
   # Additional CCs derived via rules.
   derived_cc_ids = messages.IntegerField(32, repeated=True)
   # Additional labels derived via rules.
   derived_labels = messages.StringField(33, repeated=True)
+  derived_label_ids = messages.IntegerField(65, repeated=True)
   # Additional notification email addresses derived via rules.
   derived_notify_addrs = messages.StringField(34, repeated=True)
   # Additional components derived via rules.

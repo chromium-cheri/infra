@@ -19,6 +19,7 @@ from api.v1.api_proto import user_objects_pb2
 from framework import authdata
 from testing import fake
 from testing import testing_helpers
+from tracker import tracker_bizobj
 from services import service_manager
 
 class ConverterFunctionsTest(unittest.TestCase):
@@ -33,6 +34,7 @@ class ConverterFunctionsTest(unittest.TestCase):
     self.PAST_TIME = 12345
     self.project_1 = self.services.project.TestAddProject(
         'proj', project_id=789)
+    self.config_1 = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
     self.project_2 = self.services.project.TestAddProject(
         'goose', project_id=788)
     self.issue_1 = fake.MakeTestIssue(
@@ -41,14 +43,17 @@ class ConverterFunctionsTest(unittest.TestCase):
         'sum',
         'New',
         111,
-        project_name=self.project_1.project_name)
+        project_name=self.project_1.project_name,
+        star_count=1,
+        status_id=10)
     self.issue_2 = fake.MakeTestIssue(
         self.project_2.project_id,
         2,
-        'sum',
-        'New',
+        'sum2',
+        'New2',
         111,
-        project_name=self.project_2.project_name)
+        project_name=self.project_2.project_name,
+        status_id=2)
     self.services.issue.TestAddIssue(self.issue_1)
     self.services.issue.TestAddIssue(self.issue_2)
     self.user_1 = self.services.user.TestAddUser('one@example.com', 111)
@@ -154,6 +159,32 @@ class ConverterFunctionsTest(unittest.TestCase):
     api_items = converters.ConvertHotlistItems(
         self.cnxn, user_auth, hotlist.hotlist_id, hotlist.items, self.services)
     self.assertEqual(api_items, [])
+
+  def testConvertIssues(self):
+    """We can convert Issues."""
+    # TODO(jessan): Add self.issue_2 once method fully implemented.
+    issues = [self.issue_1]
+    expected_issues = [
+        issue_objects_pb2.Issue(
+            name='projects/proj/issues/1',
+            summary='sum',
+            state=issue_objects_pb2.IssueContentState.Value('ACTIVE'),
+            status=issue_objects_pb2.Issue.StatusValue(
+                derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICIT'),
+                status='projects/proj/statusDefs/10'
+            ),
+            description='TODO(jessan): Pull description from comments',
+            star_count=1
+        )]
+    self.assertEqual(
+        converters.ConvertIssues(
+            self.cnxn, issues, self.services), expected_issues)
+
+  def testConvertIssues_Empty(self):
+    """ConvertIssues works with no issues passed in."""
+    self.assertEqual(
+        converters.ConvertIssues(self.cnxn, [], self.services),
+        [])
 
   def testConvertUsers(self):
     self.user_1.vacation_message='non-empty-string'
