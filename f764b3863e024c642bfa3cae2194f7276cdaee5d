@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b822792_53dedb9e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "nit: Unindent.\n\nnit: \"Scheduling_QuotaAccount is deprecated\"\nWe\u0027re already deprecating it. We just can\u0027t remove it yet.",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 7
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2fcec5_1c61fe1f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "Also make sure that QsAccount() and QuotaAccount() are never both set.",
+      "range": {
+        "startLine": 215,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 3
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5cb1cef_5e7c82dc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "Grammar nit: should not both be set.\n\nMore importantly, this is not the right place for request validation.\nWe should add a step \"validate requests\" early in cros_test_platform recipe that does all this validation, or as an early separate validation step in skylab-execute. User request validation this deep in business logic of execution is surprising for debugging failures.\n\nWith that validation in place, we could simply panic() here.",
+      "range": {
+        "startLine": 217,
+        "startChar": 50,
+        "endLine": 217,
+        "endChar": 72
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f18379d_5013fa56",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "nit: s/sanitizeTags/removeReservedTags\n\nThe name sanitizeTags tells me that something mysterious is done to the tags. The name removeReservedTags tells me that reserved tags are removed (with the new name, the private function removeReservedTags no longer needs a docstring at all)",
+      "range": {
+        "startLine": 380,
+        "startChar": 21,
+        "endLine": 380,
+        "endChar": 33
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39fcb919_73760131",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "pre-allocate:\n\n  res :\u003d make([]string, 0, len(tags))",
+      "range": {
+        "startLine": 386,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35ff82cd_d573b4a6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "Make a private global variable, since this is called repeatedly.",
+      "range": {
+        "startLine": 387,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 2
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a360f293_daa03672",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 1027,
+        "startChar": 34,
+        "endLine": 1027,
+        "endChar": 45
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dfb12ba_b87915ce",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "Do you want a test with a different pool?",
+      "range": {
+        "startLine": 1056,
+        "startChar": 31,
+        "endLine": 1056,
+        "endChar": 75
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "638a2575_903d6d02",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "range": {
+        "startLine": 1078,
+        "startChar": 5,
+        "endLine": 1078,
+        "endChar": 41
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6da6951c_4d41cc5a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-10T16:31:05Z",
+      "side": 1,
+      "message": "I\u0027d prefer to fail validation of the request, instead of silently dropping tags.\n\nAny such silent overriding of user-set fields violates the principle of least surprise. Just reject the request that tries to set these tags. And as I said with other validation here, validate early (perhaps as the first step of skylab-execute)",
+      "range": {
+        "startLine": 1090,
+        "startChar": 1,
+        "endLine": 1092,
+        "endChar": 3
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
