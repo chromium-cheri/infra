@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11469ed9_625ac10b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/cmdlib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-03-10T07:12:28Z",
+      "side": 0,
+      "message": "I\u0027d like to still record the bug number and comment in the change history. Please add them back.\n\nFor Expire time, I think we are OK to remove.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "314227ef3084277e36ce03a7233d549e361cca63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
