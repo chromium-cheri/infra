@@ -16,6 +16,24 @@
       "revId": "46c6b161a3663650d144fafbf2013baf39cb8e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e7ade92_6d531b6c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-keystrokes/mr-keystrokes.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-10T00:16:55Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "c281566b_9ee71f07",
+      "revId": "46c6b161a3663650d144fafbf2013baf39cb8e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
