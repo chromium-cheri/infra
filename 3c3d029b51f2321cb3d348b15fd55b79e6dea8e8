@@ -46,6 +46,30 @@
       "revId": "3c3d029b51f2321cb3d348b15fd55b79e6dea8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "513cf7a1_9457224d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-10T18:58:04Z",
+      "side": 1,
+      "message": "I was meaning; we could check for these fields, log a warning, and then not set ResultDB if not all the fields are present. Then downstream clients won\u0027t have to handle partial ResultDB messages in lucictx (i.e. it will either all be there, or none of it will)",
+      "parentUuid": "17e89f46_f63b71b4",
+      "range": {
+        "startLine": 982,
+        "startChar": 50,
+        "endLine": 982,
+        "endChar": 61
+      },
+      "revId": "3c3d029b51f2321cb3d348b15fd55b79e6dea8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
