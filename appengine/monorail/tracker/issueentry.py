@@ -46,6 +46,8 @@ class IssueEntry(servlet.Servlet):
   _PAGE_TEMPLATE = 'tracker/issue-entry-page.ezt'
   _MAIN_TAB_MODE = servlet.Servlet.MAIN_TAB_ISSUES
 
+  ALLOW_XHR = True
+
   def AssertBasePermission(self, mr):
     """Check whether the user has any permission to visit this page.
 
