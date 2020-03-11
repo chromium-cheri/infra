@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fd6fc571_e1ef2d06",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-11T21:26:11Z",
+      "side": 1,
+      "message": "I think this function should be moved into Inventory V2 (or we can move it later when UFS is ready, add a TODO), as users of DeleteCrosDevices won\u0027t know they need to update the assets locations later.",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 13
+      },
+      "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f384069d_8344aa72",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
         "patchSetId": 1
@@ -37,6 +60,53 @@
       "side": 1,
       "message": "add-dut/update-dut goes through crosskylabadmin which inturn calls inventoryV2.\ndeploy(in crosskylabadmin) uses client_duo(which then calls the inventory v2 or gitstoreclient).\n\nupdateAssets in deploy calls client_duo methods to invoke inventoryV2 service.\n-deploy calls client_duo\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go;rcl\u003d31cb9d3a64248b38263de50de809e55dcd350b90;cl\u003dmaster;l\u003d260\n\n-client_duo calls clientV2 \nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/client_duo.go;rcl\u003d65ee0cd4d6c5621d6f2e731555a1d2bdf9b6b79b;cl\u003dmaster;l\u003d98\n\n-clientV2 calls inventoryV2 service\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/clientv2.go;rcl\u003d31cb9d3a64248b38263de50de809e55dcd350b90;cl\u003dmaster;l\u003d96\n\nremove-dut directly calls the inventoryV2 surpassing crosskylabadmin.\nupdateAssets in delete-dut directly invokes inventoryV2 service.\n\nThats why kept the methods separate.",
       "parentUuid": "f384069d_8344aa72",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d19fb1e_a5cbed1f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-11T21:26:11Z",
+      "side": 1,
+      "message": "pass in the devices directly instead of a response",
+      "range": {
+        "startLine": 210,
+        "startChar": 66,
+        "endLine": 210,
+        "endChar": 109
+      },
+      "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc88de77_0451d7e9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-11T21:26:11Z",
+      "side": 1,
+      "message": "oops...understood..",
+      "parentUuid": "442a656a_73dbc8a9",
       "range": {
         "startLine": 210,
         "startChar": 5,
