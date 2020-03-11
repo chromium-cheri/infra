@@ -678,7 +678,7 @@ class FieldHelpersTest(unittest.TestCase):
         is_phase_field=False,
         is_restricted_field=False)
 
-    field_helpers.ParsedFieldDefAssertions(self.mr, parsed_fd)
+    field_helpers.ParsedFieldDefAssertions(self.mr, parsed_fd, None)
     self.assertFalse(self.mr.errors.AnyErrors())
 
   def testParsedFieldDefAssertions_Rejected(self):
@@ -708,12 +708,14 @@ class FieldHelpersTest(unittest.TestCase):
         is_phase_field=False,
         is_restricted_field=True)
 
-    field_helpers.ParsedFieldDefAssertions(self.mr, parsed_fd)
+    field_helpers.ParsedFieldDefAssertions(self.mr, parsed_fd, [111])
     self.assertTrue(self.mr.errors.AnyErrors())
 
     self.assertEqual(
         self.mr.errors.is_restricted_field,
         'An approval field cannot be restricted.')
+    self.assertEqual(
+        self.mr.errors.editors, 'An approval field cannot have editors.')
     self.assertEqual(
         self.mr.errors.is_niche, 'A field cannot be both required and niche.')
     self.assertEqual(

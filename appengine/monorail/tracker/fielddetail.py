@@ -177,7 +177,7 @@ class FieldDetail(servlet.Servlet):
     editor_ids, editor_str = tracker_helpers.ParsePostDataUsers(
         mr.cnxn, '', self.services.user)
 
-    field_helpers.ParsedFieldDefAssertions(mr, parsed)
+    field_helpers.ParsedFieldDefAssertions(mr, parsed, editor_ids)
 
     if field_def.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE:
       if parsed.approvers_str:
