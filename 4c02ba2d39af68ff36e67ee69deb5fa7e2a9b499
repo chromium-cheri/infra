@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f384069d_8344aa72",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-11T20:57:41Z",
+      "side": 1,
+      "message": "looks similar to https://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go;l\u003d246?q\u003dupdateAssets\u0026sq\u003dpackage:%5Echromium_infra$, can we merge these to by passing in a \u003cdevice:newLocation\u003e map?",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
