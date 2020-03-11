@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e9e7a00c_dc2bc75c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-11T22:19:00Z",
+      "side": 1,
+      "message": "Done. Put in a TODO.",
+      "parentUuid": "fd6fc571_e1ef2d06",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 13
+      },
+      "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f384069d_8344aa72",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
         "patchSetId": 1
@@ -116,6 +140,54 @@
       "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e44b8b_c0a9d005",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-11T22:19:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc88de77_0451d7e9",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "092e980e_dcc3a22c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/remove-duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-11T22:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d19fb1e_a5cbed1f",
+      "range": {
+        "startLine": 210,
+        "startChar": 66,
+        "endLine": 210,
+        "endChar": 109
+      },
+      "revId": "4c02ba2d39af68ff36e67ee69deb5fa7e2a9b499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
