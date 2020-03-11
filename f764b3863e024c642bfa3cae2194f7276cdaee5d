@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6aa685b_3eb6be17",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b822792_53dedb9e",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 7
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a2fcec5_1c61fe1f",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93e4625f_43e88b7b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5a2fcec5_1c61fe1f",
+      "range": {
+        "startLine": 215,
+        "startChar": 1,
+        "endLine": 215,
+        "endChar": 3
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "98ae92a8_010c1996",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5cb1cef_5e7c82dc",
+      "range": {
+        "startLine": 217,
+        "startChar": 50,
+        "endLine": 217,
+        "endChar": 72
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f18379d_5013fa56",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a07401fe_3b1da0a6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f18379d_5013fa56",
+      "range": {
+        "startLine": 380,
+        "startChar": 21,
+        "endLine": 380,
+        "endChar": 33
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f9a5ac22_a4ceff82",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39fcb919_73760131",
+      "range": {
+        "startLine": 386,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35ff82cd_d573b4a6",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
         "patchSetId": 9
@@ -137,6 +257,30 @@
       "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25be878_08441edd",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35ff82cd_d573b4a6",
+      "range": {
+        "startLine": 387,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 2
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "bbd3b7f5_2739a074",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Need to change my spellcheck extension...",
+      "parentUuid": "a360f293_daa03672",
+      "range": {
+        "startLine": 1027,
+        "startChar": 34,
+        "endLine": 1027,
+        "endChar": 45
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dfb12ba_b87915ce",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
         "patchSetId": 9
@@ -183,6 +351,30 @@
       "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed371d71_990f0ca7",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dfb12ba_b87915ce",
+      "range": {
+        "startLine": 1056,
+        "startChar": 31,
+        "endLine": 1056,
+        "endChar": 75
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +421,30 @@
       "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d098337_1610d5eb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/execution_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-03-11T00:09:07Z",
+      "side": 1,
+      "message": "Ack. I will add new step of validate-request in CTP. Should I hold off this CL?",
+      "parentUuid": "6da6951c_4d41cc5a",
+      "range": {
+        "startLine": 1090,
+        "startChar": 1,
+        "endLine": 1092,
+        "endChar": 3
+      },
+      "revId": "f764b3863e024c642bfa3cae2194f7276cdaee5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
