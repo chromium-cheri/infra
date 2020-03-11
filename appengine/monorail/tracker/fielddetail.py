@@ -177,9 +177,13 @@ class FieldDetail(servlet.Servlet):
     editor_ids, editor_str = tracker_helpers.ParsePostDataUsers(
         mr.cnxn, '', self.services.user)
 
-    field_helpers.ParsedFieldDefAssertions(mr, parsed)
+    field_helpers.ParsedFieldDefAssertions(mr, parsed, editor_ids)
 
     if field_def.field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE:
+      if parsed.is_restricted_field:
+        mr.errors.is_restricted_field = 'Approval fields cannot be restricted.'
+      if editor_ids:
+        mr.errors.editors = 'Approval fields cannot have editors.'
       if parsed.approvers_str:
         approver_ids_dict = self.services.user.LookupUserIDs(
             mr.cnxn, re.split('[,;\s]+', parsed.approvers_str),
