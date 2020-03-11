@@ -4648,6 +4648,73 @@ class WorkEnvTest(unittest.TestCase):
       with self.work_env as we:
         we.RemoveHotlistItems(hotlist.hotlist_id, [404])
 
+  def testAddHotlistItems_ItemAlreadyInHotlist(self):
+    hotlist = self.createHotlistWithItems()
+    self.SignIn(self.user_2.user_id)
+    with self.assertRaises(exceptions.InputException):
+      with self.work_env as we:
+        we.AddHotlistItems(hotlist.hotlist_id, [78901], 0)
+
+  def testAddHotlistItems_NoSuchHotlist(self):
+    with self.assertRaises(features_svc.NoSuchHotlistException):
+      with self.work_env as we:
+        we.AddHotlistItems(self.dne_hotlist_id, [78901], 0)
+
+  def testAddHotlistItems_NoHotlistEditPermissions(self):
+    self.SignIn(self.user_3.user_id)
+    with self.assertRaises(permissions.PermissionException):
+      with self.work_env as we:
+        we.AddHotlistItems(self.hotlist.hotlist_id, [78901], 0)
+
+  def testAddHotlistItems_NoItemsGiven(self):
+    hotlist = self.createHotlistWithItems()
+    self.SignIn(self.user_2.user_id)
+    with self.assertRaises(exceptions.InputException):
+      with self.work_env as we:
+        we.AddHotlistItems(hotlist.hotlist_id, [], 0)
+
+  @mock.patch('time.time')
+  def testAddHotlistItems(self, fake_time):
+    fake_time.return_value = self.PAST_TIME
+    hotlist = self.createHotlistWithItems()
+    self.SignIn(self.user_2.user_id)
+    with self.work_env as we:
+      updated_hotlist = we.AddHotlistItems(hotlist.hotlist_id, [78909], 2)
+    expected_hotlist_items = [
+        features_pb2.Hotlist.HotlistItem(
+            issue_id=78901,
+            rank=1,
+            note='',
+            adder_id=self.user_1.user_id,
+            date_added=self.PAST_TIME),
+        features_pb2.Hotlist.HotlistItem(
+            issue_id=78902,
+            rank=11,
+            note='',
+            adder_id=self.user_2.user_id,
+            date_added=self.PAST_TIME),
+        features_pb2.Hotlist.HotlistItem(
+            issue_id=78909,
+            rank=16,
+            adder_id=self.user_2.user_id,
+            date_added=self.PAST_TIME),
+        features_pb2.Hotlist.HotlistItem(
+            issue_id=78903,
+            rank=21,
+            note='',
+            adder_id=self.user_1.user_id,
+            date_added=self.PAST_TIME),
+        features_pb2.Hotlist.HotlistItem(
+            issue_id=78904,
+            rank=31,
+            note='',
+            adder_id=self.user_3.user_id,
+            date_added=self.PAST_TIME),
+    ]
+    for i, item in enumerate(expected_hotlist_items):
+      self.assertEqual(item, updated_hotlist.items[i])
+    self.assertEqual(updated_hotlist.items, expected_hotlist_items)
+
   @mock.patch('time.time')
   def testRerankHotlistItems(self, fake_time):
     """We can rerank new and existing hotlist issues."""
