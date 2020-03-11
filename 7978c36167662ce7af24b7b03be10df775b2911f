@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b989c448_ca8ffa1f",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 4669,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-11T00:54:15Z",
+      "side": 1,
+      "message": "yes, we want to make sure new HotlistItems are created with the current logged in user as the adder",
+      "parentUuid": "b292435a_ec20305d",
+      "range": {
+        "startLine": 4669,
+        "startChar": 0,
+        "endLine": 4669,
+        "endChar": 41
+      },
+      "revId": "7978c36167662ce7af24b7b03be10df775b2911f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9944d4fb_ec88176b",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3dfba3a3_201b1611",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-11T00:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9944d4fb_ec88176b",
+      "range": {
+        "startLine": 2672,
+        "startChar": 8,
+        "endLine": 2672,
+        "endChar": 24
+      },
+      "revId": "7978c36167662ce7af24b7b03be10df775b2911f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9178b816_5b1c0c0f",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 12
@@ -68,6 +116,30 @@
       "revId": "7978c36167662ce7af24b7b03be10df775b2911f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a82458_a2181029",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-11T00:54:15Z",
+      "side": 1,
+      "message": "good point",
+      "parentUuid": "9178b816_5b1c0c0f",
+      "range": {
+        "startLine": 2679,
+        "startChar": 25,
+        "endLine": 2679,
+        "endChar": 43
+      },
+      "revId": "7978c36167662ce7af24b7b03be10df775b2911f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
