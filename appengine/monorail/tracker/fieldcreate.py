@@ -110,7 +110,7 @@ class FieldCreate(servlet.Servlet):
     editor_ids, editor_str = tracker_helpers.ParsePostDataUsers(
         mr.cnxn, '', self.services.user)
 
-    field_helpers.ParsedFieldDefAssertions(mr, parsed)
+    field_helpers.ParsedFieldDefAssertions(mr, parsed, editor_ids)
 
     # TODO(crbug/monorail/7275): This condition could potentially be
     # included in the field_helpers.ParsedFieldDefAssertions method,
