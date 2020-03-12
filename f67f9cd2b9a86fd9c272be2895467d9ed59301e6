@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2df4dd1b_1e3ea470",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll change it in a follow up CL, potentially keeping it in line with the new CTP output format (see crbug.com/1060933).",
+      "parentUuid": "3373c692_102fbf1d",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e76ce904_c1a3aa41",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
         "patchSetId": 6
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "15d6c673_6ea5530e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76ce904_c1a3aa41",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 24
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6063818_d7c2c00c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "The not found ID is a transient UUID which is recreated each time the test is run. IMO including it would add confusion.",
+      "parentUuid": "90a611fb_3812f35f",
+      "range": {
+        "startLine": 138,
+        "startChar": 54,
+        "endLine": 138,
+        "endChar": 61
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa249287_c8692000",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a1b834_833d87b5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa249287_c8692000",
+      "range": {
+        "startLine": 142,
+        "startChar": 39,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "288cbc75_5cfbbfef",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Trying to make sure that the build ID is added only once *somewhere* in the stack seems brittle in the long term. I prefer having a redundant error message now to the ID disappearing from the error altogether in a future refactoring.",
+      "parentUuid": "f1d7feea_4c58bd01",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 56
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6378c16d_cafb2e67",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab2d768e_1b123add",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "The goal of basicArgs is to provide args that are as minimally filled as possible without causing errors. Is newArgs better?",
+      "parentUuid": "6378c16d_cafb2e67",
+      "range": {
+        "startLine": 133,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 19
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "46abaff4_33a00df5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37fd4fe1_047c52c1",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 39
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cc6f11b_550a8056",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14266262_6156c729",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cc6f11b_550a8056",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 41
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "79d5ba18_d81e2628",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a15320cb_bc5f5b41",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 49
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91c9c2e6_c92debd6",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 6
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "daee9f82_740e4fed",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c9c2e6_c92debd6",
+      "range": {
+        "startLine": 281,
+        "startChar": 3,
+        "endLine": 281,
+        "endChar": 26
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a574cb3_ed09fb47",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 6
@@ -252,6 +492,30 @@
       "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3a82b3_f30c6379",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-12T07:59:51Z",
+      "side": 1,
+      "message": "In the current implementation, test_runner does not have a single verdict, it has a bunch of test cases which are propagated verbatim to a higher level abstraction (skylab.Task) that knows how to deal with them. Hence, no separate test for VERDICT_UNSPECIFIED is needed.",
+      "parentUuid": "1a574cb3_ed09fb47",
+      "range": {
+        "startLine": 307,
+        "startChar": 27,
+        "endLine": 307,
+        "endChar": 47
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
