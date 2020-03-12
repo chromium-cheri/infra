@@ -10,10 +10,13 @@ from __future__ import absolute_import
 
 import unittest
 
+from google.protobuf import field_mask_pb2
+
 from api import resource_name_converters as rnc
 from api.v1 import hotlists_servicer
 from api.v1 import converters
 from api.v1.api_proto import hotlists_pb2
+from api.v1.api_proto import feature_objects_pb2
 from framework import exceptions
 from framework import monorailcontext
 from framework import permissions
@@ -170,3 +173,19 @@ class HotlistsServicerTest(unittest.TestCase):
     self.assertEqual(api_hotlist,
                      converters.ConvertHotlist(
                          mc.cnxn, mc.auth, self.hotlist_1, self.services))
+
+
+  def testUpdateHotlist(self):
+    """We can update a Hotlist."""
+    request = hotlists_pb2.UpdateHotlistRequest(
+        update_mask=field_mask_pb2.FieldMask(paths=['editors, summary',
+                                                    'description']),
+        hotlist=feature_objects_pb2.Hotlist(
+            name=self.hotlist_resource_name,
+            editors=['users/1', 'users/2'], summary='newsum',
+            description='new description'))
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_1.email)
+    mc.LookupLoggedInUserPerms(None)
+    api_hotlist = self.CallWrapped(
+        self.hotlists_svcr.UpdateHotlist, mc, request)

@@ -19,6 +19,8 @@ from framework import exceptions
 from framework import framework_bizobj
 from framework import framework_helpers
 
+# Hotlists
+
 
 def ConvertHotlist(cnxn, user_auth, hotlist, services):
   # type: (MonorailConnection, AuthData, proto.feature_objects_pb2.Hotlist,
@@ -283,3 +285,11 @@ def _ComputeFieldValueDerivation(field_value):
     return issue_objects_pb2.Issue.Derivation.Value('RULE')
   else:
     return issue_objects_pb2.Issue.Derivation.Value('EXPLICIT')
+
+# Issues
+
+
+def IngestIssuesListColumn(issues_list_columns):
+  # Sequence[proto.issue_objects_pb2.IssuesListColumn]-> str
+  """Ingest a protoc IssueListColumns sequence and returns a string version."""
+  return ' '.join([col.column for col in issues_list_columns])
