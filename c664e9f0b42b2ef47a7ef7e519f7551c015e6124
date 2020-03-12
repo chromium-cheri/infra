@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4d4c1999_17150180",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-12T19:30:20Z",
+      "side": 1,
+      "message": "Generated .pb.go must be committed into the repository. It is customary to generate them via \"go generate .\" (so that all such files in the tree can be regenerated at once via \"go generate ./...\"). See how https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/cq/api/config/v2 is setup for an example.",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02a43f5e_b616b7c7",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2020-03-12T17:46:36Z",
       "side": 1,
       "message": "k8s/gke expects a few things from binaries, e.g. healthchecks (otherwise it is not going to work well). i recommend using https://godoc.org/go.chromium.org/luci/server\n+Vadim\n\nnot sure how to properly start serving grpc with server.Server though.",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e011d16f_f7e0153b",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-12T19:30:20Z",
+      "side": 1,
+      "message": "I haven\u0027t touched gRPC neither in go.chromium.org/luci/server, nor in k8s traffic routing, so Dean is on his own in this adventure.",
+      "parentUuid": "02a43f5e_b616b7c7",
       "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
