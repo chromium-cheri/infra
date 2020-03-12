@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4b6eac_6acd8c4a",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-12T18:57:13Z",
+      "side": 1,
+      "message": "Nit: Could this be: \n\n{...item, rank: item.rank || 0}",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 65
+      },
+      "revId": "b4873b731aa97b984907eab162709836a51fc74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
