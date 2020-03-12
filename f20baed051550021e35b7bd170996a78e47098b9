@@ -16,6 +16,40 @@
       "revId": "f20baed051550021e35b7bd170996a78e47098b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d65c5ed_092c79fd",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-button-bar/mr-button-bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-12T22:39:45Z",
+      "side": 1,
+      "message": "Nit: Can we make the \u003cmr-dropdown\u003e icon line up with the other action bar icons? \n\n\u003cmr-dropdown\u003e should already have CSS variables to adjust things like the anchor padding, which can help.",
+      "revId": "f20baed051550021e35b7bd170996a78e47098b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8b8de6_5de2e183",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-button-bar/mr-button-bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-12T22:39:45Z",
+      "side": 1,
+      "message": "Nit: Does it make sense to try to make the 3-dot menu blue as well so that its the same color as the other icons?",
+      "revId": "f20baed051550021e35b7bd170996a78e47098b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
