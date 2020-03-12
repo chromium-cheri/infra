@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23d88b7b_6c952a08",
+        "filename": "go/src/infra/libs/fleet/protos/src/location.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-12T17:55:25Z",
+      "side": 1,
+      "message": "We already have a Location here - http://cs/chromium_infra/go/src/infra/libs/fleet/protos/asset.proto\n\nShould we reuse it?",
+      "revId": "27cf0803be09cb08c584686b6d593d48dfe736d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
