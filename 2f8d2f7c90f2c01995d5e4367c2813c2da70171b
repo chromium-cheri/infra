@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf9c0184_ddb54e10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-03-12T09:07:41Z",
+      "side": 1,
+      "message": "It seems that the feature is to obey the \u0027needs_bisection\u0027 flag if given. The decision of which builders is critical is not related to this change.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "2f8d2f7c90f2c01995d5e4367c2813c2da70171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d3f0fb_92a54975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-03-12T09:07:41Z",
+      "side": 1,
+      "message": "Consider filing a separate bug for this work, the referred bug is for surfacing an indicator, whereas this work is for acting upon such indication.",
+      "revId": "2f8d2f7c90f2c01995d5e4367c2813c2da70171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbaa2ef_b00ff9ba",
+        "filename": "appengine/findit/findit_v2/model/proto/compile_failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-03-12T09:07:41Z",
+      "side": 1,
+      "message": "this line gives context on the use of this flag, but it also leaves some questions for the reader (e.g. what is a non-critical builder?) consider instead pointing to a bug or a doc.",
+      "revId": "2f8d2f7c90f2c01995d5e4367c2813c2da70171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ce3504_467cfc56",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-03-12T09:07:41Z",
+      "side": 1,
+      "message": "I think this needs a comment.",
+      "revId": "2f8d2f7c90f2c01995d5e4367c2813c2da70171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c6e8eb1_b53c8cb2",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-03-12T09:07:41Z",
+      "side": 1,
+      "message": "Maybe comment on why if the key is missing, it\u0027s assumed to be true.",
+      "revId": "2f8d2f7c90f2c01995d5e4367c2813c2da70171b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
