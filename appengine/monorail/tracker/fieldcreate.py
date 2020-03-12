@@ -112,11 +112,17 @@ class FieldCreate(servlet.Servlet):
 
     field_helpers.ParsedFieldDefAssertions(mr, parsed)
 
+    if not (parsed.is_restricted_field):
+      assert not editor_ids, 'Editors are only for restricted fields.'
+
     # TODO(crbug/monorail/7275): This condition could potentially be
     # included in the field_helpers.ParsedFieldDefAssertions method,
     # just remember that it should be compatible with its usage in
     # fielddetail.py where there is a very similar condition.
     if parsed.field_type_str == 'approval_type':
+      assert not (
+          parsed.is_restricted_field), 'Approval fields cannot be restricted.'
+      assert not editor_ids, 'Approval fields cannot have editors.'
       if parsed.approvers_str:
         approver_ids_dict = self.services.user.LookupUserIDs(
             mr.cnxn, re.split('[,;\s]+', parsed.approvers_str),
