@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6da5104_74002e01",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-12T01:25:03Z",
+      "side": 1,
+      "message": "It\u0027s very unfortunate that this code needs to be repeated here and there\u0027s no way to avoid this unless we do some refactoring and shuffling the code around. Please include a comment in the code about why this is necessary, so it\u0027s clear that this was done on purpose.",
+      "revId": "536e9387eccec1ae047c18414fc6bf1f3543567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
