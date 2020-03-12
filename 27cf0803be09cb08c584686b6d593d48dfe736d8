@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f1541c10_e806652c",
+        "filename": "go/src/infra/libs/fleet/protos/generate.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-12T18:03:29Z",
+      "side": 1,
+      "message": "We already have asset.proto amd state.proto under fleet/protos dir. Any plans move to them under src later?",
+      "revId": "27cf0803be09cb08c584686b6d593d48dfe736d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23d88b7b_6c952a08",
         "filename": "go/src/infra/libs/fleet/protos/src/location.proto",
         "patchSetId": 3
