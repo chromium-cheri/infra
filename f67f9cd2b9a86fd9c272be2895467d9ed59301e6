@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "df88e893_bc85ae3a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-12T18:54:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2df4dd1b_1e3ea470",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e76ce904_c1a3aa41",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
         "patchSetId": 6
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "The not found ID is a transient UUID which is recreated each time the test is run. IMO including it would add confusion.",
       "parentUuid": "90a611fb_3812f35f",
+      "range": {
+        "startLine": 138,
+        "startChar": 54,
+        "endLine": 138,
+        "endChar": 61
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bb9a411_908dcc71",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-12T18:54:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a6063818_d7c2c00c",
       "range": {
         "startLine": 138,
         "startChar": 54,
@@ -237,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "a03ddf6c_71c801b2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-12T18:54:34Z",
+      "side": 1,
+      "message": "We agree to disagree then.\n\nThis is why I have a rule of thumb.\nI think that redundant (spammy) logs are as bad as missing logs because the spam grows to the point where logs become unredable (so there\u0027s no justification for favoring one over the other).",
+      "parentUuid": "288cbc75_5cfbbfef",
+      "range": {
+        "startLine": 177,
+        "startChar": 26,
+        "endLine": 177,
+        "endChar": 56
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6378c16d_cafb2e67",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
         "patchSetId": 6
@@ -281,6 +353,30 @@
       "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1a9857_d56ed202",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-12T18:54:34Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ab2d768e_1b123add",
+      "range": {
+        "startLine": 133,
+        "startChar": 10,
+        "endLine": 133,
+        "endChar": 19
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -507,6 +603,30 @@
       "side": 1,
       "message": "In the current implementation, test_runner does not have a single verdict, it has a bunch of test cases which are propagated verbatim to a higher level abstraction (skylab.Task) that knows how to deal with them. Hence, no separate test for VERDICT_UNSPECIFIED is needed.",
       "parentUuid": "1a574cb3_ed09fb47",
+      "range": {
+        "startLine": 307,
+        "startChar": 27,
+        "endLine": 307,
+        "endChar": 47
+      },
+      "revId": "f67f9cd2b9a86fd9c272be2895467d9ed59301e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "570c47f8_e2d87699",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-12T18:54:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf3a82b3_f30c6379",
       "range": {
         "startLine": 307,
         "startChar": 27,
