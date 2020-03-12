@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bfda244_3236ee78",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 4651,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-12T22:56:10Z",
+      "side": 1,
+      "message": "These are very extensive unit tests and you\u0027ve done a great job of keeping them independent and specific!\n\nAPI boundaries are a great place for these sorts of \"what\" tests, and in some cases can liberate us to decommission more brittle implementation focused (\"how\") tests.\n\nKeep an eye out for these opportunities as we progress with implementation, and consider if there are places where we could move the \"what\" even closer to the user.",
+      "range": {
+        "startLine": 4651,
+        "startChar": 6,
+        "endLine": 4651,
+        "endChar": 46
+      },
+      "revId": "93e92634ee39b932b80cef58380795465e913f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10774ed2_cc46dbe5",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2652,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-12T22:56:10Z",
+      "side": 1,
+      "message": "Another way of writing this is `if item_issue_ids.intersection(...)`, which reads less like a double-negative, and is more familiar for those not versed in set theory ;)",
+      "range": {
+        "startLine": 2652,
+        "startChar": 26,
+        "endLine": 2652,
+        "endChar": 36
+      },
+      "revId": "93e92634ee39b932b80cef58380795465e913f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456fda7e_d73b496f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-12T22:56:10Z",
+      "side": 1,
+      "message": "You\u0027ve done a great job keeping this consistent with the proto definition and implementing to spec. Thinking on this a bit, the frontend may need to jump through hoops to create a more ergonomic user experience.\n\nAs a user, I select 10 issues to add to a hotlist but 1 of those issues is already in the hotlist. What should I expect to happen? My initial thought is that I\u0027d expect the other 9 to be added.\n\nIIUC, with this API restriction, the frontend might need extra API round trips to fetch the current hotlist contents so the lists can be diffed before calling AddHotlistItems().",
+      "range": {
+        "startLine": 2653,
+        "startChar": 23,
+        "endLine": 2653,
+        "endChar": 37
+      },
+      "revId": "93e92634ee39b932b80cef58380795465e913f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
