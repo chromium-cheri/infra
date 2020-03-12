@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "464eacbf_49438c1c",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-12T20:08:03Z",
+      "side": 1,
+      "message": "Let\u0027s remove the checks from here since we\u0027re doing this outside for both fieldcreate and fielddetail and then we also don\u0027t need to pass in the \u0027editors\u0027",
+      "revId": "989eef82ec9c4fa154968c4d88d6719cdc7fbc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63284340_7ade2b22",
+        "filename": "appengine/monorail/tracker/fieldcreate.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-12T20:08:03Z",
+      "side": 1,
+      "message": "Let\u0027s add an extra check outside of this if statement to assert that we\u0027re not adding editors for non-restricted fields. for here and in fielddetail",
+      "revId": "989eef82ec9c4fa154968c4d88d6719cdc7fbc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
