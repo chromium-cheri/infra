@@ -5,6 +5,7 @@
 package frontend
 
 import (
+	"fmt"
 	"strings"
 
 	"go.chromium.org/chromiumos/infra/proto/go/device"
@@ -435,6 +436,13 @@ func (is *InventoryServerImpl) UpdateCrosDevicesSetup(ctx context.Context, req *
 	return resp, nil
 }
 
+func getRemovalReason(req *api.DeleteCrosDevicesRequest) string {
+	if r := req.GetReason(); r.GetBug() != "" || r.GetComment() != "" {
+		return fmt.Sprintf("%s: %s", r.GetBug(), r.GetComment())
+	}
+	return ""
+}
+
 // DeleteCrosDevices delete the selelcted devices from the inventory.
 func (is *InventoryServerImpl) DeleteCrosDevices(ctx context.Context, req *api.DeleteCrosDevicesRequest) (resp *api.DeleteCrosDevicesResponse, err error) {
 	defer func() {
@@ -445,8 +453,9 @@ func (is *InventoryServerImpl) DeleteCrosDevices(ctx context.Context, req *api.D
 		return nil, err
 	}
 	hostnames, ids := extractHostnamesAndDeviceIDs(ctx, req)
-	deletingResults := datastore.DeleteDevicesByIds(ctx, ids)
-	deletingResultsByHostname := datastore.DeleteDevicesByHostnames(ctx, hostnames)
+	ctx2 := changehistory.Use(ctx, getRemovalReason(req))
+	deletingResults := datastore.DeleteDevicesByIds(ctx2, ids)
+	deletingResultsByHostname := datastore.DeleteDevicesByHostnames(ctx2, hostnames)
 	deletingResults = append(deletingResults, deletingResultsByHostname...)
 
 	removedDevices := getPassedResults(ctx, deletingResults)
