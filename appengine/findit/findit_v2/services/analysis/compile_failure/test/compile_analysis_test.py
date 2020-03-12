@@ -162,6 +162,7 @@ class CompileAnalysisTest(wf_testcase.TestCase):
     self.assertTrue(
         compile_analysis.AnalyzeCompileFailure(self.context, Build(), []))
 
+
   @mock.patch.object(ChromeOSProjectAPI, 'GetCompileFailures')
   def testProcessRerunBuildResult(self, mock_compile_failures):
     build_id = 8000000000123
