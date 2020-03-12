@@ -51,6 +51,24 @@
       "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db8302b_6838cbc2",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-12T19:38:47Z",
+      "side": 1,
+      "message": "Dean, if you are not using server.Server, then i think you would to have the problems that server.Server solves: healthchecks, graceful termination, tsmon integration, chrome-infra-auth integration, cloud profiling, concurrent request limiting, default request timeouts, memcache (redis) and so on.\n\ni think it is much easier to use prpc for now (which server.Server already supports) and jump on gRPC wagon together with others later. I don\u0027t see anything in these protos that make gRPC as superior choice compared to pRPC.",
+      "parentUuid": "e011d16f_f7e0153b",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
