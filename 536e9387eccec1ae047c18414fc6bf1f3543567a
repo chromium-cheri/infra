@@ -52,6 +52,24 @@
       "revId": "536e9387eccec1ae047c18414fc6bf1f3543567a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2d5464d_2ea31383",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-03-12T19:02:51Z",
+      "side": 1,
+      "message": "Got you. I made all the changes with the following mindset: Shared assertions for Create/Update I made them in the field_helpers method. The specific assertions for every file were made in that same file (outside of the field_helpers method). I also changed mr.errors to asserts when needed.",
+      "parentUuid": "cda9b13b_8417b0ea",
+      "revId": "536e9387eccec1ae047c18414fc6bf1f3543567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
