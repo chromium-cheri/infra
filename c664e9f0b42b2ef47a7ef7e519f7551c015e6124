@@ -69,6 +69,24 @@
       "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa4cd79c_58c970ad",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-12T22:56:48Z",
+      "side": 1,
+      "message": "All of those are handled by Cloud Endpoints v2 already today, using the Endpoints Service Proxy container (save for the luci-auth integration). Integration of those things would be handled by the ESP when deploying gRPC on GKE:\n\nhttps://cloud.google.com/endpoints/docs/grpc/get-started-kubernetes-engine\n\nWill that not be sufficient?",
+      "parentUuid": "1db8302b_6838cbc2",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
