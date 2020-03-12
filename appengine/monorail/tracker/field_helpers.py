@@ -344,7 +344,7 @@ def ReviseFieldDefFromParsed(parsed, old_fd):
       is_phase_field=old_fd.is_phase_field)
 
 
-def ParsedFieldDefAssertions(mr, parsed):
+def ParsedFieldDefAssertions(mr, parsed, editors):
   """Checks if new/updated FieldDef is not violating basic assertions.
       If the assertions are violated, the errors
       will be included in the mr.errors.
@@ -360,8 +360,8 @@ def ParsedFieldDefAssertions(mr, parsed):
   # and assign all mr.errors values.
   if (parsed.is_required and parsed.is_niche):
     mr.errors.is_niche = 'A field cannot be both required and niche.'
-  if (parsed.is_restricted_field and parsed.field_type_str == 'approval_type'):
-    mr.errors.is_restricted_field = 'An approval field cannot be restricted.'
+  if not (parsed.is_restricted_field):
+    assert not editors, 'Editors are only for restricted fields.'
   if parsed.date_action_str is not None and (
       parsed.date_action_str not in config_svc.DATE_ACTION_ENUM):
     mr.errors.date_action = 'The date action should be either: ' + ', '.join(
