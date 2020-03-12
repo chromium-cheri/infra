@@ -16,6 +16,24 @@
       "revId": "536e9387eccec1ae047c18414fc6bf1f3543567a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fccd06b_8a51dbf1",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-03-12T16:27:07Z",
+      "side": 1,
+      "message": "I just checked: One option would be to remove the is_restricted_field assertion from the field_helpers.ParsedFieldDefAssertions method (called in line 180) and put it only in fieldcreate.py. That way even if we have a similar condition in f..create and f..update, no repeated code would be executed when running one of each files. Let me know what you think.",
+      "parentUuid": "d6da5104_74002e01",
+      "revId": "536e9387eccec1ae047c18414fc6bf1f3543567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
