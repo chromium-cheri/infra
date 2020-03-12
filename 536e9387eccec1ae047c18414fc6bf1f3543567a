@@ -34,6 +34,24 @@
       "revId": "536e9387eccec1ae047c18414fc6bf1f3543567a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda9b13b_8417b0ea",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-12T16:42:07Z",
+      "side": 1,
+      "message": "great!\nif we\u0027re changing it anyways, please make these checks asserts rather than setting mr.errors\n\ne.g.\n# first check we\u0027re not assigning editors to non restricted fields\nif not parsed.is_restricted_field:\n  assert not editor_ids \u0027\u003cadd error message\u003e\u0027\n\nif field_def.field_type \u003d\u003d tracker_pb2.FieldTypes.APPROVAL_TYPE:\n  assert not parsed.is_restricted_field \u0027\u003cadd error message\u003e\u0027\n\nif either of these cases happens, it\u0027s because there\u0027s either a bug in our ezt UI or someone is sending this request directly without using the UI. Either way, this assert would help us catch it faster.",
+      "parentUuid": "7fccd06b_8a51dbf1",
+      "revId": "536e9387eccec1ae047c18414fc6bf1f3543567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
