@@ -16,6 +16,10 @@ import (
 	apb "infra/appengine/rotang/proto/rotangapi"
 )
 
+var prettyConfig = &pretty.Config{
+	IncludeUnexported: false,
+}
+
 func TestRPCAllMembersOwners(t *testing.T) {
 	ctx := newTestContext()
 
@@ -251,7 +255,7 @@ func TestRPCAllMembersOwners(t *testing.T) {
 			sort.Strings(cfg[0].Config.Owners)
 			sort.Strings(tst.want)
 
-			if diff := pretty.Compare(tst.want, cfg[0].Config.Owners); diff != "" {
+			if diff := prettyConfig.Compare(tst.want, cfg[0].Config.Owners); diff != "" {
 				t.Fatalf("%s: MakeAllMembersOwners(ctx, %q) differ -want +got: %s", tst.name, tst.rota, diff)
 			}
 		})
@@ -515,7 +519,7 @@ func TestRPCRotationMembers(t *testing.T) {
 				return
 			}
 
-			if diff := pretty.Compare(wantPB, res); diff != "" {
+			if diff := prettyConfig.Compare(wantPB, res); diff != "" {
 				t.Fatalf("%s: h.RotationMembers(ctx, _) differ -want +got: %s", tst.name, diff)
 			}
 		})

@@ -6,6 +6,7 @@ package converter
 
 import (
 	"fmt"
+	"reflect"
 	"testing"
 	"time"
 
@@ -86,7 +87,9 @@ func TestToBQLabInventory(t *testing.T) {
 			if isGood != tt.isGood {
 				t.Errorf("error mismatch: expected (%v) got (%v) err was (%#v)", tt.isGood, isGood, err)
 			}
-			diff := cmp.Diff(tt.out, out)
+			diff := cmp.Diff(tt.out, out, cmp.Exporter(func(t reflect.Type) bool {
+				return !t.Implements(reflect.TypeOf((*proto.Message)(nil)).Elem())
+			}))
 			if diff != "" {
 				msg := fmt.Sprintf("unexpected diff (%s)", diff)
 				t.Errorf("%s", msg)
@@ -142,7 +145,9 @@ func TestToBQLabInventorySeq(t *testing.T) {
 			if isGood != tt.isGood {
 				t.Errorf("error mismatch: expected (%v) got (%v) err was (%#v)", tt.isGood, isGood, err)
 			}
-			diff := cmp.Diff(tt.out, out)
+			diff := cmp.Diff(tt.out, out, cmp.Exporter(func(t reflect.Type) bool {
+				return !t.Implements(reflect.TypeOf((*proto.Message)(nil)).Elem())
+			}))
 			if diff != "" {
 				msg := fmt.Sprintf("unexpected diff (%s)", diff)
 				t.Errorf("%s", msg)

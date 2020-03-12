@@ -25,6 +25,10 @@ import (
 	"infra/libs/skylab/request"
 )
 
+var prettyConfig = &pretty.Config{
+	IncludeUnexported: false,
+}
+
 func TestBuilderID(t *testing.T) {
 	Convey("Given request arguments that specify a builder ID", t, func() {
 		id := buildbucket_pb.BuilderID{
@@ -42,7 +46,7 @@ func TestBuilderID(t *testing.T) {
 			So(req, ShouldNotBeNil)
 			Convey("then request should have a builder ID.", func() {
 				So(req.Builder, ShouldNotBeNil)
-				diff := pretty.Compare(req.Builder, id)
+				diff := prettyConfig.Compare(req.Builder, id)
 				So(diff, ShouldBeEmpty)
 			})
 		})
@@ -86,8 +90,7 @@ func TestDimensionsBB(t *testing.T) {
 						Value: "foo-model",
 					},
 				}
-
-				diff := pretty.Compare(sortBBDimensions(req.Dimensions), sortBBDimensions(want))
+				diff := prettyConfig.Compare(sortBBDimensions(req.Dimensions), sortBBDimensions(want))
 				So(diff, ShouldBeEmpty)
 			})
 		})
@@ -145,7 +148,7 @@ func TestPropertiesBB(t *testing.T) {
 				err = jsonpb.UnmarshalString(s, &got)
 				So(err, ShouldBeNil)
 
-				diff := pretty.Compare(got, want)
+				diff := prettyConfig.Compare(got, want)
 				So(diff, ShouldBeEmpty)
 			})
 		})
@@ -176,7 +179,7 @@ func TestTagsBB(t *testing.T) {
 					},
 				}
 
-				diff := pretty.Compare(sortBBStringPairs(req.Tags), sortBBStringPairs(want))
+				diff := prettyConfig.Compare(sortBBStringPairs(req.Tags), sortBBStringPairs(want))
 				So(diff, ShouldBeEmpty)
 			})
 		})
@@ -262,11 +265,11 @@ func TestProvisionableDimensions(t *testing.T) {
 					fmt.Sprintf("label-model:%s", model),
 					"k1:v1",
 				})
-				diff := pretty.Compare(sortDimensions(s1.Properties.Dimensions), sortDimensions(s1Expect))
+				diff := prettyConfig.Compare(sortDimensions(s1.Properties.Dimensions), sortDimensions(s1Expect))
 				So(diff, ShouldBeEmpty)
 
 				s0Expect := append(s1Expect, toStringPairs([]string{"k2:v2", "k3:v3"})...)
-				diff = pretty.Compare(sortDimensions(s0.Properties.Dimensions), sortDimensions(s0Expect))
+				diff = prettyConfig.Compare(sortDimensions(s0.Properties.Dimensions), sortDimensions(s0Expect))
 				So(diff, ShouldBeEmpty)
 
 				// First slice command doesn't include provisioning.
@@ -382,7 +385,7 @@ func TestStaticDimensions(t *testing.T) {
 			}
 			want := sortDimensions(c.Want)
 			got = sortDimensions(got)
-			if diff := pretty.Compare(want, got); diff != "" {
+			if diff := prettyConfig.Compare(want, got); diff != "" {
 				t.Errorf("Incorrect static dimensions, -want +got: %s", diff)
 			}
 		})

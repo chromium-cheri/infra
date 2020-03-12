@@ -10,11 +10,15 @@ import:
   version: master
   repo: https://chromium.googlesource.com/external/github.com/dustin/go-humanize.git
 - package: github.com/golang/protobuf
+  version: api-v1
   repo: https://chromium.googlesource.com/external/github.com/golang/protobuf.git
   subpackages:
   - jsonpb
   - proto
   - protoc-gen-go
+- package: google.golang.org/protobuf
+  version: master
+  repo: https://go.googlesource.com/protobuf/
 - package: github.com/gorhill/cronexpr
   version: master
   repo: https://chromium.googlesource.com/external/github.com/gorhill/cronexpr.git
@@ -470,9 +474,6 @@ import:
 - package: github.com/hashicorp/errwrap
   version: master
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/errwrap.git
-
-# Freeze all prometheus packages since future versions are incompatible with
-# Glide-based vendoring and will require switching to go modules.
 - package: github.com/prometheus/client_golang
   version: 9a37535b1ba53f6216e9c8557559a714e0dbb84a
   repo: https://chromium.googlesource.com/external/github.com/prometheus/client_golang.git
@@ -485,7 +486,6 @@ import:
 - package: github.com/prometheus/procfs
   version: de25ac347ef9305868b04dc42425c973b863b18c
   repo: https://chromium.googlesource.com/external/github.com/prometheus/procfs.git
-
 - package: github.com/beorn7/perks
   version: master
   repo: https://chromium.googlesource.com/external/github.com/beorn7/perks.git

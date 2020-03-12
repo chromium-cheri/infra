@@ -16,6 +16,7 @@ package scheduler
 
 import (
 	"context"
+	"reflect"
 	"testing"
 	"time"
 
@@ -24,6 +25,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/data/stringset"
 )
@@ -144,7 +146,9 @@ func TestToMetricsSchedulerState(t *testing.T) {
 				tasks,
 				workers,
 			}
-			diff := cmp.Diff(s.state.snapshot(pool), want)
+			diff := cmp.Diff(s.state.snapshot(pool), want, cmp.Exporter(func(t reflect.Type) bool {
+				return !t.Implements(reflect.TypeOf((*proto.Message)(nil)).Elem())
+			}))
 			So(diff, ShouldBeBlank)
 		})
 	})
