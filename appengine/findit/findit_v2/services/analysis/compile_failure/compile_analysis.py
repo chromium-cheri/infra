@@ -92,6 +92,8 @@ def AnalyzeCompileFailure(context, build, compile_steps):
   analysis = analysis_api.SaveFailureAnalysis(project_api, context, build,
                                               failures_without_existing_group,
                                               should_group_failures)
+  if not analysis:
+    return False
 
   # Attempt finding suspected culprits.
   if should_get_suspects:
