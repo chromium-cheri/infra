@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a76369_f46ca42c",
+        "filename": "go/src/infra/chromeperf/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-12T17:10:26Z",
+      "side": 1,
+      "message": "we always include go-generate artifacts, otherwise you are making everyone else generate it and this isn\u0027t automated like in g3.\n\nalso it is insecure. imagine some open source project requires to run its go-generate in order to use. that\u0027s remote-exec. i am not sure our security people would be happy with that.",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d952c9a3_50df7bef",
+        "filename": "go/src/infra/chromeperf/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-12T17:10:26Z",
+      "side": 1,
+      "message": "this should be a part of go-generate, not makefile",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc54bc7_6c121467",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-12T17:10:26Z",
+      "side": 1,
+      "message": "high level: there are a few problems that can be solved by following the Google API style guide: aip.dev.  I will take another look when this proto follows the guidelines.",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
