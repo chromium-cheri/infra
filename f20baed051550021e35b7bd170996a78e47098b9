@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "79564924_713c6983",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-button-bar/mr-button-bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-12T23:07:34Z",
+      "side": 1,
+      "message": "Done. (`background: none`)",
+      "parentUuid": "28a8c077_09f5184a",
+      "revId": "f20baed051550021e35b7bd170996a78e47098b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d65c5ed_092c79fd",
         "filename": "appengine/monorail/static_src/elements/framework/mr-button-bar/mr-button-bar.js",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ff0e20f7_3758540f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-button-bar/mr-button-bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-12T23:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d65c5ed_092c79fd",
+      "revId": "f20baed051550021e35b7bd170996a78e47098b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b8b8de6_5de2e183",
         "filename": "appengine/monorail/static_src/elements/framework/mr-button-bar/mr-button-bar.js",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "f20baed051550021e35b7bd170996a78e47098b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7fe368_ef056eb8",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-button-bar/mr-button-bar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-12T23:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b8b8de6_5de2e183",
+      "revId": "f20baed051550021e35b7bd170996a78e47098b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
