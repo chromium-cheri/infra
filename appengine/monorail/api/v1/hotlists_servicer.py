@@ -7,6 +7,8 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import logging
+
 from google.protobuf import empty_pb2
 
 from api import resource_name_converters as rnc
@@ -16,6 +18,7 @@ from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import hotlists_pb2
 from api.v1.api_proto import hotlists_prpc_pb2
 from businesslogic import work_env
+from framework import exceptions
 from tracker import tracker_constants
 
 
@@ -119,3 +122,61 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
       hotlist = we.GetHotlist(hotlist_id)
 
     return converters.ConvertHotlist(mc.cnxn, mc.auth, hotlist, self.services)
+
+
+  @monorail_servicer.PRPCMethod
+  def UpdateHotlist(self, mc, request):
+    # MonorailConnection, UpdateHotlistRequest -> UpdateHotlistResponse
+    """pRPC API method that implements UpdateHotlist.
+
+    Raises:
+      NoSuchHotlistException if the hotlist is not found.
+      PermissionException if the user is not allowed to make this update.
+      InputException if some request parameters are required and missing or
+        invalid.
+    """
+    if not request.update_mask.paths:
+      raise exceptions.InputException('No paths given in `update_mask`.')
+
+
+    logging.info(request.update_mask)
+    logging.info(request.hotlist)
+
+    if not request.update_mask.IsValidForDescriptor(
+        feature_objects_pb2.Hotlist.DESCRIPTOR):
+      raise exceptions.InputException('Invalid `update_mask` for `hotlist`')
+
+    hotlist_id = rnc.IngestHotlistName(request.hotlist.name)
+
+    merged_hotlist = feature_objects_pb2.Hotlist()
+    request.update_mask.MergeMessage(
+        source=request.hotlist, destination=merged_hotlist)
+    logging.info(merged_hotlist)
+
+
+
+    update_args = {}
+    hotlist = request.hotlist
+    for path in request.update_mask.paths:
+      if path == 'display_name':
+        update_args['hotlist_name'] = hotlist.display_name
+      elif path == 'summary':
+        update_args['summary'] = hotlist.summary
+      elif path == 'description':
+        update_args['description'] = hotlist.description
+      elif path == 'hotlist_privacy':
+        update_args['is_private'] = (
+            hotlist.hotlist_privacy == feature_objects_pb2.HotlistPrivacy.Value(
+                'PRIVATE'))
+      elif path == 'default_columns':
+        update_args['default_col_spec'] = converters.IngestIssueListColumns(
+            hotlist.default_columns)
+      elif path == 'owner':
+        update_args['owner_id'] = rnc.IngestUserNames([hotlist.owner])[0]
+      elif path == 'editors':
+        update_args['editor_ids'] = rnc.IngestUserNames(hotlist.editors)
+    with work_env.WorkEnv(mc, self.services) as we:
+      we.UpdateHotlist(hotlist_id, **update_args)
+      hotlist = we.GetHotlist(hotlist_id, use_cache=False)
+
+    return ConvertHotlist(hotlist)
