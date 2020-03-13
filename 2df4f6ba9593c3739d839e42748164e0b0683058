@@ -16,6 +16,24 @@
       "revId": "2df4f6ba9593c3739d839e42748164e0b0683058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54278fcf_878139e8",
+        "filename": "appengine/monorail/tracker/fielddetail.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-03-13T07:26:45Z",
+      "side": 1,
+      "message": "It was not being tested. The reason was: The post_data is not currently being used in line 178 to avoid possible usage of the new feature before the launch (creating a test simulating post_data while it is not being used was not an option).\n\nHowever, given your suggestion, I still tried to do the tests. The solution that I found is: use post_data in line 178 but don\u0027t use editor_ids in UpdateFieldDef, that way I could run those tests while still avoiding possible usage of the new feature before the launch.\n\nWhile doing this, I improved the documentation, upgraded a little bit the assertions and the tests (still, some tests are pending but will only be possible to implement when the feature is launched, at least in my understanding).\n\nI will wait for a new LGTM before submitting the code.",
+      "parentUuid": "ae4ec4a8_2ca1c4d6",
+      "revId": "2df4f6ba9593c3739d839e42748164e0b0683058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
