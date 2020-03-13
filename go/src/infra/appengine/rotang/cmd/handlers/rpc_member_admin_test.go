@@ -8,17 +8,12 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
 	apb "infra/appengine/rotang/proto/rotangapi"
 )
-
-var prettyConfig = &pretty.Config{
-	IncludeUnexported: false,
-}
 
 func TestRPCAllMembersOwners(t *testing.T) {
 	ctx := newTestContext()
