@@ -1,0 +1,189 @@
+syntax = "proto3";
+
+package chromeperf;
+
+import "google/protobuf/timestamp.proto";
+
+// Service definition for Pinpoint's API.
+service Pinpoint {
+  // Creates a Pinpoint Job.
+  rpc CreateJob(CreateJobRequest) returns (Job) {
+    option (google.api.http) = {
+      post: "/v1/jobs"
+      body: "job"
+    };
+    option (google.api.method_signature) = "job";
+  }
+
+  // Retrieves details about a Pinpoint Job.
+  rpc GetJob(GetJobRequest) returns (Job) {
+    option (google.api.http) = {
+      get: "/v1/jobs/*"
+    };
+    option (google.api.method_signature) = "id";
+  }
+
+  // Lists jobs with filters.
+  rpc ListJobs(ListJobsRequest) returns (ListJobsResponse) {
+    option (google.api.http) = {
+      get: "/v1/jobs"
+    };
+  }
+
+  // Cancels an ongoing job.
+  rpc CancelJob(CancelJobRequest) returns (Job) {
+    option (google.api.http) = {
+      post: "/v1/job/*:cancel"
+      body: "*"
+    };
+  }
+}
+
+message RequestCredentials {
+  string requesting_user = 1;
+  string service_account = 2;
+}
+
+enum Statistic {
+  NONE = 0;
+  MIN = 1;
+  MAX = 2;
+  MEAN = 3;
+  STD_DEV = 4;
+  MEDIAN = 5;
+  PCT90 = 6;
+  PCT99 = 7;
+}
+
+message TelemetryBenchmark {
+  string benchmark = 1;
+  string story = 2;
+  string metric = 3;
+  string grouping_label = 4;
+  Statistic statistic = 5;
+  repeated string extra_args = 6;
+}
+
+message GTestBenchmark {
+  string benchmark = 1;
+  string chart = 2;
+  string trace = 3;
+}
+
+message CommitSpec {
+  string repository = 1;
+  string git_hash = 2;
+}
+
+message Bisection {
+  CommitSpec start_commit = 1;
+  CommitSpec end_commit = 2;
+
+  // A patch to apply to all commits.
+  string patch = 3;
+}
+
+message Experiment {
+  // The commit and optional patch from which we'd perform the A/B Test.
+  CommitSpec base_commit = 1;
+  string base_patch = 2;
+
+  // The commit and required patch which we'll compare against the base and
+  // optional patch. If the experiment_commit is empty, we use the base_commit
+  // instead.
+  CommitSpec experiment_commit = 3;
+  string experiment_patch = 4;
+}
+
+// Contains the required information for creating a Job represented in
+// the datastore.
+message CreateJobRequest {
+  message JobSpec {
+    RequestCredentials credentials = 1;
+
+    // The type of job to create.
+    enum ComparisonMode {
+      PERFORMANCE = 0;
+      FUNCTIONAL = 1;
+    }
+
+    ComparisonMode comparison_mode = 2;
+
+    double comparison_magnitude = 3;
+
+    // A named configuration, representing a "bot pool" in Pinpoint.
+    string configuration = 4;
+
+    oneof job_kind {
+      Bisection bisection = 5;
+      Experiment experiment = 6;
+    }
+
+    oneof job_configuration {
+      TelemetryBenchmark telemetry_benchmark = 7;
+      GTestBenchmark gtest_benchmark = 8;
+
+      // Support all job configurations here.
+    }
+  }
+
+  JobSpec job = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+// A representation of a Pinpoint Job.
+message Job {
+  string id = 1;
+
+  enum Status {
+    PENDING = 0;
+    ONGOING = 1;
+    COMPLETED = 2;
+    FAILED = 3;
+    CANCELLED = 4;
+  }
+
+  Status status = 2;
+  string requesting_user = 3;
+  string service_account = 4;
+  google.protobuf.Timestamp creation_time = 5;
+  google.protobuf.Timestamp last_update_time = 6;
+
+  // TODO: Fill this out with more interesting details.
+}
+
+message GetJobRequest {
+  string id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "api.pinpoint.cr.dev/Job" }
+  ];
+}
+
+message ListJobsRequest {
+  // If unspecified, at most 100 Jobs will be returned.
+  // Max is 1000, any values above will be capped to 1000.
+  int32 page_size = 1;
+
+  // A page token, received from a previous `ListJobs` call.
+  // Provide this to retrieve the subsequent page.
+  // When paginating, all other parameters provided must match previous
+  // requests.
+  string page_token = 2;
+
+  // A structured string specifying a filter on Job properties.
+  // TODO(dberris): Document this, see https://aip.dev/160 for details.
+  string filter = 3;
+}
+
+message ListJobsResponse {
+  repeated Job jobs = 1;
+  string next_page_token = 2;
+}
+
+message CancelJobRequest {
+  RequestCredentials credentials = 1;
+  string id = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "api.pinpoint.cr.dev/Job" }
+  ];
+  string reason = 3 [(google.api.field_behavior) = REQUIRED];
+}
