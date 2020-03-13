@@ -19,6 +19,8 @@ from framework import exceptions
 from framework import framework_bizobj
 from framework import framework_helpers
 
+# Hotlists
+
 
 def ConvertHotlist(cnxn, user_auth, hotlist, services):
   # type: (MonorailConnection, AuthData, proto.feature_objects_pb2.Hotlist,
@@ -51,7 +53,10 @@ def ConvertHotlist(cnxn, user_auth, hotlist, services):
       summary=hotlist.summary,
       description=hotlist.description,
       default_columns=default_columns)
-  if not hotlist.is_private:
+  if hotlist.is_private:
+    api_hotlist.hotlist_privacy = (
+        feature_objects_pb2.Hotlist.HotlistPrivacy.Value('PRIVATE'))
+  else:
     api_hotlist.hotlist_privacy = (
         feature_objects_pb2.Hotlist.HotlistPrivacy.Value('PUBLIC'))
   return api_hotlist
