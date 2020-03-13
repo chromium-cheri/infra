@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c0ee6df_aef7c5a7",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-13T23:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e076d64_cfa95013",
+      "range": {
+        "startLine": 142,
+        "startChar": 30,
+        "endLine": 142,
+        "endChar": 33
+      },
+      "revId": "b31bb709b2d8f0501df4698f984e6111105baf8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd5a462e_dd37dfcd",
         "filename": "appengine/monorail/tracker/issueentry.py",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "b31bb709b2d8f0501df4698f984e6111105baf8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04dddbc6_298889d3",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-13T23:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5a462e_dd37dfcd",
+      "revId": "b31bb709b2d8f0501df4698f984e6111105baf8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
