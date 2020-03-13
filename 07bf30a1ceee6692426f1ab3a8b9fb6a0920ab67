@@ -22,6 +22,30 @@
       "revId": "07bf30a1ceee6692426f1ab3a8b9fb6a0920ab67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1029e94a_329b0ffa",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-13T16:48:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56c9bf9d_67b2a7fc",
+      "range": {
+        "startLine": 196,
+        "startChar": 38,
+        "endLine": 196,
+        "endChar": 44
+      },
+      "revId": "07bf30a1ceee6692426f1ab3a8b9fb6a0920ab67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
