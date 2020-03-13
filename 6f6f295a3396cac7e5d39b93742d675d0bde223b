@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eb6317b_a043ec54",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-13T19:19:59Z",
+      "side": 1,
+      "message": "a little bit confused for users to understand which call should use ctx2 and which call should use ctx... can we use ctx2 for all following context?",
+      "range": {
+        "startLine": 457,
+        "startChar": 49,
+        "endLine": 457,
+        "endChar": 53
+      },
+      "revId": "6f6f295a3396cac7e5d39b93742d675d0bde223b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
