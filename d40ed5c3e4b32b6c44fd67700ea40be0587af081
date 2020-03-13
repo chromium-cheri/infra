@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9f42a903_88b05e7f",
+        "filename": "go/src/infra/chromeperf/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-13T20:18:49Z",
+      "side": 1,
+      "message": "it is a general practice to run go-generate in the code base you modify. \nit is not a general practice to run go-generate in all your transitive dependencies.\n\nGoogle places .pb.go files in vcs, e.g. that\u0027s the whole purpose of this entire repo https://github.com/googleapis/go-genproto",
+      "parentUuid": "6a6b3b4d_b9db30bc",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d952c9a3_50df7bef",
         "filename": "go/src/infra/chromeperf/Makefile",
         "patchSetId": 4
@@ -84,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "ad468255_116e0336",
+        "filename": "go/src/infra/chromeperf/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-13T20:18:49Z",
+      "side": 1,
+      "message": "\u003e Other projects in the repo seem to do this (I looked at arquebus), so I\u0027m not sure what\u0027s the difference... \n\n\ni see 112 search results for https://source.chromium.org/search?q\u003d%2F%2Fgo:generate%5C%20cproto\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra\n\nand only 1 for query \"cproto f:Makefile f:infra\"\n\nthat\u0027s 112x diference.\n\n\u003e where should I be doing the go generate when I don\u0027t have other go files here yet?\n\nin go/src/infra/chromeperf/pinpoint/gen.go\n\n  //go:generate cproto\n\nlike others in this and luci-go repos\n\nsome use gen.go and some use generate.go. no consistency here unfortunately",
+      "parentUuid": "4b8e8f56_3c7893a5",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdc54bc7_6c121467",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 4
@@ -113,6 +155,24 @@
       "side": 1,
       "message": "Alright, I didn\u0027t know we followed the aip.dev guidelines for services. It\u0027s not that hard to follow and it\u0027s good to know, but I\u0027m getting:\n\n`Option \"(google.api.field_behavior)\" unknown.`\n\nWhen running cproto. Is this a grpc-specific thing that cproto doesn\u0027t support yet?",
       "parentUuid": "bdc54bc7_6c121467",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "910ea267_072ce82f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-13T20:18:49Z",
+      "side": 1,
+      "message": "\u003e Alright, I didn\u0027t know we followed the aip.dev guidelines for services. \n\nBuildbucket, ResultDB and Monorail do. This is not rolled out to all of Core Infra yet, but I plan to when we have a quorum. In this specific case, it is much easier (for me) to point to those guidelines than repeating them here. Learning them would be good too.\n\nanother important resource is go/apidosdonts\n\n\n\u003e It\u0027s not that hard to follow and it\u0027s good to know, but I\u0027m getting:\n\u003e \n\u003e `Option \"(google.api.field_behavior)\" unknown.`\n\u003e \n\u003e When running cproto. Is this a grpc-specific thing that cproto doesn\u0027t support yet?\n\nResultDB uses it.\nhttps://source.chromium.org/search?q\u003dgoogle.api.field_behavior%20f:resultdb\u0026sq\u003d\n\ndid you add\n\n  \"google/api/field_behavior.proto\";\n\n?",
+      "parentUuid": "7cd3f064_c7007e24",
       "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
