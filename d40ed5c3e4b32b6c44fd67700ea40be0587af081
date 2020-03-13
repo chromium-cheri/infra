@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a6b3b4d_b9db30bc",
+        "filename": "go/src/infra/chromeperf/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-13T05:34:36Z",
+      "side": 1,
+      "message": "I\u0027m still not sure about whether go-generate is a security issue, because that seems to be a general practice anyway (running go-generate) but I\u0027ll follow convention for now.",
+      "parentUuid": "d9a76369_f46ca42c",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d952c9a3_50df7bef",
         "filename": "go/src/infra/chromeperf/Makefile",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4b8e8f56_3c7893a5",
+        "filename": "go/src/infra/chromeperf/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-13T05:34:36Z",
+      "side": 1,
+      "message": "Other projects in the repo seem to do this (I looked at arquebus), so I\u0027m not sure what\u0027s the difference... where should I be doing the go generate when I don\u0027t have other go files here yet?",
+      "parentUuid": "d952c9a3_50df7bef",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdc54bc7_6c121467",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 4
@@ -53,6 +95,24 @@
       "writtenOn": "2020-03-12T17:10:26Z",
       "side": 1,
       "message": "high level: there are a few problems that can be solved by following the Google API style guide: aip.dev.  I will take another look when this proto follows the guidelines.",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cd3f064_c7007e24",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-13T05:34:36Z",
+      "side": 1,
+      "message": "Alright, I didn\u0027t know we followed the aip.dev guidelines for services. It\u0027s not that hard to follow and it\u0027s good to know, but I\u0027m getting:\n\n`Option \"(google.api.field_behavior)\" unknown.`\n\nWhen running cproto. Is this a grpc-specific thing that cproto doesn\u0027t support yet?",
+      "parentUuid": "bdc54bc7_6c121467",
       "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
