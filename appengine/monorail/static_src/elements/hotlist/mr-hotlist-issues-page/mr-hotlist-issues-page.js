@@ -8,6 +8,7 @@ import {defaultMemoize} from 'reselect';
 import {relativeTime}
   from 'elements/chops/chops-timestamp/chops-timestamp-helpers.js';
 import {DEFAULT_ISSUE_FIELD_LIST} from 'shared/issue-fields.js';
+import {issueRefToName} from 'shared/converters.js';
 
 import {store, connectStore} from 'reducers/base.js';
 import * as hotlist from 'reducers/hotlist.js';
@@ -16,6 +17,7 @@ import * as sitewide from 'reducers/sitewide.js';
 
 import 'elements/chops/chops-filter-chips/chops-filter-chips.js';
 import 'elements/framework/mr-issue-list/mr-issue-list.js';
+import 'elements/framework/mr-button-bar/mr-button-bar.js';
 import 'elements/hotlist/mr-hotlist-header/mr-hotlist-header.js';
 
 const DEFAULT_HOTLIST_FIELDS = Object.freeze([
@@ -37,11 +39,14 @@ export class _MrHotlistIssuesPage extends LitElement {
         margin: 16px 24px;
       }
       div {
-        display: flex;
         align-items: center;
+        display: flex;
       }
       chops-filter-chips {
         margin-left: 6px;
+      }
+      mr-button-bar {
+        margin: 16px 24px 8px 24px;
       }
     `;
   }
@@ -78,6 +83,8 @@ export class _MrHotlistIssuesPage extends LitElement {
         ></chops-filter-chips>
       </div>
 
+      <mr-button-bar .items=${this._buttonBarItems()}></mr-button-bar>
+
       <mr-issue-list
         .issues=${items}
         .projectName=${projectName}
@@ -86,25 +93,48 @@ export class _MrHotlistIssuesPage extends LitElement {
         .extractFieldValues=${this._extractFieldValues.bind(this)}
         .rerank=${this._rerank.bind(this)}
         ?selectionEnabled=${true}
+        @selectionChange=${this._onSelectionChange}
       ></mr-issue-list>
     `;
+  }
+
+  /**
+   * @return {Array<MenuItem>}
+   */
+  _buttonBarItems() {
+    if (this._selected.length) {
+      return [
+        {icon: 'remove', text: 'Remove', handler: this._removeItems.bind(this)},
+        // {icon: 'forward', text: 'Add to another hotlist'},
+      ];
+    } else {
+      return [
+        // {icon: 'add', text: 'Add Issues'},
+        // {icon: 'table_chart', text: 'Change columns'},
+      ];
+    }
   }
 
   /** @override */
   static get properties() {
     return {
+      // Populated from Redux.
       _hotlist: {type: Object},
       _items: {type: Array},
       _columns: {type: Array},
       _issue: {type: Object},
       _extractFieldValuesFromIssue: {type: Object},
+
+      // Populated from events.
       _filter: {type: Object},
+      _selected: {type: Array},
     };
   };
 
   /** @override */
   constructor() {
     super();
+
     /** @type {?HotlistV3} */
     this._hotlist = null;
     /** @type {Array<HotlistIssue>} */
@@ -117,8 +147,11 @@ export class _MrHotlistIssuesPage extends LitElement {
      * @return {Array<string>}
      */
     this._extractFieldValuesFromIssue = (_issue, _fieldName) => [];
+
     /** @type {Object<string, boolean>} */
     this._filter = {Open: true};
+    /** @type {Array<string>} */
+    this._selected = [];
   }
 
   /**
@@ -145,6 +178,16 @@ export class _MrHotlistIssuesPage extends LitElement {
   _onFilterChange(e) {
     this._filter = e.target.selected;
   }
+
+  /**
+   * @param {CustomEvent} e A selectionChange event fired by <mr-issue-list>.
+   */
+  _onSelectionChange(e) {
+    this._selected = e.target.selectedIssues.map(issueRefToName);
+  }
+
+  /** Removes items from the Hotlist. */
+  async _removeItems() {}
 
   /**
    * Reranks items in the hotlist, dispatching the action to the Redux store.
@@ -178,6 +221,12 @@ export class MrHotlistIssuesPage extends connectStore(_MrHotlistIssuesPage) {
       const headerTitle = `Hotlist ${this._hotlist.displayName}`;
       store.dispatch(sitewide.setHeaderTitle(headerTitle));
     }
+  }
+
+  /** @override */
+  async _removeItems() {
+    const action = hotlist.removeItems(this._hotlist.name, this._selected);
+    await store.dispatch(action);
   }
 
   /** @override */
