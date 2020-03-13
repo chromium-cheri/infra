@@ -92,6 +92,30 @@
       "revId": "93e92634ee39b932b80cef58380795465e913f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460886be_d75926e7",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-13T16:30:00Z",
+      "side": 1,
+      "message": "never mind. We can still keep the two concepts separate. After I change the current RerankHotlistITems -\u003e _UpdateHotlistItem, I will implement a RerankHotlistItems that does check that only existing items are getting reranked.\n\nAnd AddHotlistItem will allow you to add items that may or may not already exist in the hotlist. Added description of how AddHotlistItems treats items that already exist.",
+      "parentUuid": "4bd7e8e4_a3a3fff4",
+      "range": {
+        "startLine": 2653,
+        "startChar": 23,
+        "endLine": 2653,
+        "endChar": 37
+      },
+      "revId": "93e92634ee39b932b80cef58380795465e913f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
