@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e7002d0_3fb8b23d",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-03-13T22:30:32Z",
+      "side": 1,
+      "message": "Question, how will we know if this triggers?",
+      "revId": "dc4c2c6fb0c5b0fe9b390f1201bddabd1ce91747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
