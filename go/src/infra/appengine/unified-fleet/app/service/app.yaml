@@ -1,0 +1,13 @@
+runtime: go112
+service: default
+handlers:
+# login:admin is not supported anymore.
+- url: /internal/.*
+  script: auto
+  secure: always
+- url: /admin/.*
+  script: auto
+  secure: always
+- url: /.*
+  script: auto
+  secure: always
