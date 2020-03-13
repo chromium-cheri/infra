@@ -275,6 +275,13 @@ class Build(ndb.Model):
     assert self.proto.HasField('end_time') == is_ended
     assert not is_started or self.proto.HasField('start_time')
 
+    # Assert we don't store data that we store in other entities.
+    assert not self.proto.HasField('infra')
+    assert not self.proto.input.HasField('properties')
+    assert not self.proto.output.HasField('properties')
+    assert not self.proto.HasField('steps')
+    assert not self.proto.tags
+
     def _ts_less(ts1, ts2):
       return ts1.seconds and ts2.seconds and ts1.ToDatetime() < ts2.ToDatetime()
 
