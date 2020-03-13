@@ -10,10 +10,15 @@ from __future__ import absolute_import
 
 import unittest
 
+from google.protobuf import field_mask_pb2
+
 from api import resource_name_converters as rnc
 from api.v1 import hotlists_servicer
 from api.v1 import converters
 from api.v1.api_proto import hotlists_pb2
+from api.v1.api_proto import feature_objects_pb2
+from api.v1.api_proto import issue_objects_pb2
+from api.v1.api_proto import user_objects_pb2
 from framework import exceptions
 from framework import monorailcontext
 from framework import permissions
@@ -78,8 +83,9 @@ class HotlistsServicerTest(unittest.TestCase):
             'note4')
     ]
     self.hotlist_1 = self.services.features.TestAddHotlist(
-        'HotlistName', owner_ids=[self.user_1.user_id],
-        editor_ids=[self.user_2.user_id], hotlist_item_fields=hotlist_items)
+        'HotlistName', summary='summary', description='description',
+        owner_ids=[self.user_1.user_id], editor_ids=[self.user_2.user_id],
+        hotlist_item_fields=hotlist_items)
     self.hotlist_resource_name = rnc.ConvertHotlistName(
         self.hotlist_1.hotlist_id)
 
@@ -170,3 +176,27 @@ class HotlistsServicerTest(unittest.TestCase):
     self.assertEqual(api_hotlist,
                      converters.ConvertHotlist(
                          mc.cnxn, mc.auth, self.hotlist_1, self.services))
+
+  def testUpdateHotlist(self):
+    """We can update a Hotlist."""
+    request = hotlists_pb2.UpdateHotlistRequest(
+        update_mask=field_mask_pb2.FieldMask(paths=['summary', 'editors']),
+        hotlist=feature_objects_pb2.Hotlist(
+            name=self.hotlist_resource_name,
+            display_name='newName',
+            summary='new summary',
+            description='new description',
+            default_columns=issue_objects_pb2.IssuesListColumn(column='new-chicken-egg')))
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_1.email)
+    mc.LookupLoggedInUserPerms(None)
+    expected_hotlist = feature_objects_pb2.Hotlist(
+        summary='new summary', description='description',
+        owner=user_objects_pb2.User(
+            display_name=self.user_1.email),
+        editors=[
+            user_objects_pb2.User(display_name=self.user_2.email),
+            user_objects_pb2.User(display_name=self.user_3.email)],
+        )
+    api_hotlist = self.CallWrapped(
+        self.hotlists_svcr.UpdateHotlist, mc, request)

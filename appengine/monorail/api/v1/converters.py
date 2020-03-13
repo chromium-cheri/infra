@@ -19,6 +19,8 @@ from framework import exceptions
 from framework import framework_bizobj
 from framework import framework_helpers
 
+# Hotlists
+
 
 def ConvertHotlist(cnxn, user_auth, hotlist, services):
   # type: (MonorailConnection, AuthData, proto.feature_objects_pb2.Hotlist,

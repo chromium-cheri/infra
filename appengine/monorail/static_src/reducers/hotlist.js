@@ -239,9 +239,12 @@ export const rerankItems = (name, items, index) => async (dispatch) => {
   dispatch({type: RERANK_ITEMS_START});
 
   try {
-    const args = {name, hotlistItems: items, targetPosition: index};
-    await prpcClient.call('monorail.v1.Hotlists', 'RerankHotlistItems', args);
+    const args = {hotlist: {name: name, summary: 'hey hey', owner: {name: 'joname', displayName:'jo'},
+			    editors: [{name: 'doname', displayName: 'dodo'}], description: 'desc'},
+		  updateMask: 'description,owner.displayName,editors'};
+    await prpcClient.call('monorail.v1.Hotlists', 'UpdateHotlist', args);
 
+    console.log(args);
     dispatch({type: RERANK_ITEMS_SUCCESS});
 
     await dispatch(fetchItems(name));
