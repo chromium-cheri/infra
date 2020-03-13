@@ -123,6 +123,24 @@
       "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64aad57_717d769c",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-13T01:23:53Z",
+      "side": 1,
+      "message": "perhaps cloud endpoints adds timeouts and updates rpc stackdriver metrics, but i don\u0027t see how cloud endpoints would help with the rest. How would the ESP container know that your container is healthy without healthchecks on your side? how would your container know when is it safe to exit(0) on sigterm without tracking in-flight connections, etc",
+      "parentUuid": "aa4cd79c_58c970ad",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
