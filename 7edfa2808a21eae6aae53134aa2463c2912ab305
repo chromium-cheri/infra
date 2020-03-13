@@ -16,6 +16,24 @@
       "revId": "7edfa2808a21eae6aae53134aa2463c2912ab305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee23bed_d53268eb",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-13T19:24:20Z",
+      "side": 1,
+      "message": "I think this comment is coming from the impression that Ingest_xxx methods are only (going to be) used in resource names converting and ingesting.\n\nBut eventually, we will need to do some actual resource message ingesting. So this converters.py will eventually have other Ingest_xxx methods just like resource_name_converters.py.\n\nE.g. we\u0027ll need an IngestAttachments() and a ConvertAttachments()",
+      "parentUuid": "15663767_25523b1e",
+      "revId": "7edfa2808a21eae6aae53134aa2463c2912ab305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
