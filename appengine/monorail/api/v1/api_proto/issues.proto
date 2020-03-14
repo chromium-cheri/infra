@@ -16,7 +16,7 @@ import "api/v1/api_proto/issue_objects.proto";
 service Issues {
   // Returns the requested Issue.
   // TODO(monorail:6988): Document possible errors when implemented.
-  rpc GetIssue (GetIssueRequest) returns (Issue) {
+  rpc GetIssue(GetIssueRequest) returns (Issue) {
     option (google.api.http) = {
       post: "/prpc/monorail.v1.Issues/GetIssue"
       body: "*"
@@ -24,7 +24,7 @@ service Issues {
   }
   // Searches over issues within the specified project.
   // TODO(monorail:6988): Document possible errors when implemented.
-  rpc SearchIssues (SearchIssuesRequest) returns (SearchIssuesResponse) {
+  rpc SearchIssues(SearchIssuesRequest) returns (SearchIssuesResponse) {
     option (google.api.http) = {
       post: "/prpc/monorail.v1.Issues/SearchIssues"
       body: "*"
@@ -32,7 +32,7 @@ service Issues {
   }
   // Lists comments for an issue.
   // TODO(monorail:6988): Document possible errors when implemented.
-  rpc ListComments (ListCommentsRequest) returns (ListCommentsResponse) {
+  rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse) {
     option (google.api.http) = {
       post: "/prpc/monorail.v1.Issues/ListComments"
       body: "*"
@@ -40,14 +40,14 @@ service Issues {
   }
 }
 
-
 // The request message for Issues.GetIssue.
 // Next available tag: 2
 message GetIssueRequest {
   // The name of the issue to request.
   string name = 1 [
-      (google.api.resource_reference) = {type: "api.crbug.com/Issue"},
-      (google.api.field_behavior) = REQUIRED ];
+    (google.api.resource_reference) = { type: "api.crbug.com/Issue" },
+    (google.api.field_behavior) = REQUIRED
+  ];
 }
 
 // The request message for Issues.SearchIssues.
@@ -55,8 +55,9 @@ message GetIssueRequest {
 message SearchIssuesRequest {
   // The name of the Project in which to search issues.
   string parent = 1 [
-    (google.api.resource_reference) = {type: "api.crbug.com/Project"},
-    (google.api.field_behavior) = REQUIRED ];
+    (google.api.resource_reference) = { type: "api.crbug.com/Project" },
+    (google.api.field_behavior) = REQUIRED
+  ];
   // The query string can contain any number of free text and
   // field search expressions.
   // Please see https://bugs.chromium.org/p/chromium/issues/searchtips for more
@@ -78,6 +79,8 @@ message SearchIssuesRequest {
   // E.g. 'stars,-status' sorts the items by number of stars, high to low,
   // then by status, low to high.
   string order_by = 5;
+
+  boolean prefetch_related = 6;  // probably actually some kind of enum
 }
 
 // The response message for Issues.SearchIssues.
@@ -88,6 +91,17 @@ message SearchIssuesResponse {
   // A token, which can be sent as `page_token` to retrieve the next page.
   // If this field is omitted, there are no subsequent pages.
   string next_page_token = 2;
+
+  RelatedStuff related_stuff = 7;
+}
+
+message RelatedStuff {
+  repeated User users;
+  repeated ComponentDef components;
+  // ... anything else we need in order to be able to render isuses.
+
+  // repeated Hotlist hotlists; if we wanted to add the ability to show hotlists
+  // in the list view
 }
 
 // The request message for Issues.ListComments.
@@ -95,8 +109,9 @@ message SearchIssuesResponse {
 message ListCommentsRequest {
   // The name of the issue for which to list comments.
   string parent = 1 [
-    (google.api.resource_reference) = {type: "api.crbug.com/Issue"},
-    (google.api.field_behavior) = REQUIRED ];
+    (google.api.resource_reference) = { type: "api.crbug.com/Issue" },
+    (google.api.field_behavior) = REQUIRED
+  ];
   // The maximum number of items to return. The service may return fewer than
   // this value.
   // If unspecified, at most 1000 items will be returned.
