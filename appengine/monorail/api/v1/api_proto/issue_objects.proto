@@ -121,7 +121,13 @@ message Issue {
     // The project-defined field associated with this value
     string field = 1
         [(google.api.resource_reference) = { type: "api.crbug.com/FieldDef" }];
-    // The value associated with the field.
+    // The value associated with the field. How each type converts to a string
+    // ENUM_TYPE(int) => str(<field_name>-<field_value>)
+    // INT_TYPE(int) => str(value)
+    // STR_TYPE(str) => value
+    // USER_TYPE(int) => that user's display name
+    // DATE_TYPE(int) => str(int) represents time in seconds since epoch
+    // URL_TYPE => value
     string value = 2;
     // How the value was derived.
     Derivation derivation = 3;
