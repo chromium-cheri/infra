@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd1b798f_d363e4f1",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-14T03:01:42Z",
+      "side": 1,
+      "message": "We\u0027ll probably want to move this out of `issue-list/`. Maybe `elements/dialogs/` or `framework/`?",
+      "revId": "aac9812d9045fdba208029326834da3c5b6257cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
