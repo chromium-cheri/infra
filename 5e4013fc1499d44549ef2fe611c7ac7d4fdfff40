@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "46221824_7f08c0aa",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-14T01:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9979f5cb_3e68c320",
+      "revId": "5e4013fc1499d44549ef2fe611c7ac7d4fdfff40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "469e9445_295dc0b7",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-13T23:55:16Z",
       "side": 1,
       "message": "I like this pattern. One day if we ever upgraded to TypeScript, we\u0027d also be able to mark methods like these as Abstract.",
+      "revId": "5e4013fc1499d44549ef2fe611c7ac7d4fdfff40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f079a375_9a04111f",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-14T01:55:00Z",
+      "side": 1,
+      "message": "😎",
+      "parentUuid": "469e9445_295dc0b7",
       "revId": "5e4013fc1499d44549ef2fe611c7ac7d4fdfff40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
