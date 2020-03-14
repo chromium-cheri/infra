@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "33b87e8f_5d12d6e0",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-14T01:15:56Z",
+      "side": 1,
+      "message": "thanks for thinking of this!",
+      "parentUuid": "c15f0bf2_9b63f70d",
+      "range": {
+        "startLine": 441,
+        "startChar": 4,
+        "endLine": 441,
+        "endChar": 5
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1eaf212_bcd10cfc",
         "filename": "appengine/monorail/api/features_servicer.py",
         "patchSetId": 4
@@ -59,6 +83,30 @@
       "writtenOn": "2020-01-06T18:50:24Z",
       "side": 1,
       "message": "I think we\u0027ll also need to handle the case where a path is comma separated",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 42
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90913f66_c9f8d900",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-14T01:15:56Z",
+      "side": 1,
+      "message": "I did several tests just to make sure, but I don\u0027t think `path` will ever have a comma separated string with two different fields specified.\n\nin JSON an update_mask \u003d \u0027summary,description,owner,owner.displayName\u0027 results in four elements in update_mask.paths\n\nand to test the python form, in the test, I tried giving \nupdate_mask\u003dfield_mask_pb2.FieldMask(\n            paths\u003d[\u0027owner,owner.display_name\u0027, \u0027summary\u0027, \u0027description\u0027])\n\nand it failed at the \n```if not request.update_mask.IsValidForDescriptor(...```\n\nonly something like\n```paths\u003d[\u0027owner\u0027, \u0027owner.display_name\u0027, \u0027summary\u0027, \u0027description\u0027])```\nwas ever accepted.",
+      "parentUuid": "b1eaf212_bcd10cfc",
       "range": {
         "startLine": 444,
         "startChar": 0,
