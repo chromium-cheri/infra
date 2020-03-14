@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a88bfaed_3967c30b",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-14T01:19:14Z",
+      "side": 1,
+      "message": "regarding comma separated `path`, responded here\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1984380/4/appengine/monorail/api/features_servicer.py#444",
+      "revId": "0f8f78111f7125ad06ba9689cec3e823d005e856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
