@@ -20,6 +20,8 @@ from framework import framework_bizobj
 from framework import framework_helpers
 from proto import tracker_pb2
 
+# Hotlists
+
 
 def ConvertHotlist(cnxn, user_auth, hotlist, services):
   # type: (MonorailConnection, AuthData, proto.feature_objects_pb2.Hotlist,
@@ -48,7 +50,8 @@ def ConvertHotlist(cnxn, user_auth, hotlist, services):
         'PRIVATE')
   else:
     hotlist_privacy = feature_objects_pb2.Hotlist.HotlistPrivacy.Value('PUBLIC')
-  api_hotlist = feature_objects_pb2.Hotlist(
+
+  return feature_objects_pb2.Hotlist(
       name=hotlist_resource_name,
       display_name=hotlist.name,
       owner=members_by_id.get(hotlist.owner_ids[0]),
@@ -59,7 +62,6 @@ def ConvertHotlist(cnxn, user_auth, hotlist, services):
       description=hotlist.description,
       default_columns=default_columns,
       hotlist_privacy=hotlist_privacy)
-  return api_hotlist
 
 
 def ConvertHotlistItems(cnxn, user_auth, hotlist_id, items, services):
