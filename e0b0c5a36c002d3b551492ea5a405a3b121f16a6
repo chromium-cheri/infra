@@ -22,6 +22,30 @@
       "revId": "e0b0c5a36c002d3b551492ea5a405a3b121f16a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36bcb0be_4fdc6146",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-03-14T08:56:35Z",
+      "side": 1,
+      "message": "Maybe the problem was always there, but we just didn\u0027t verify that.",
+      "parentUuid": "7e9bfe81_abb4b934",
+      "range": {
+        "startLine": 388,
+        "startChar": 46,
+        "endLine": 388,
+        "endChar": 86
+      },
+      "revId": "e0b0c5a36c002d3b551492ea5a405a3b121f16a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
