@@ -196,7 +196,7 @@ func getDeviceConfigID(labels *inventory.SchedulableLabels) *dev_proto.ConfigId 
 	}
 }
 
-func getPeripherals(l *inventory.SchedulableLabels) *lab.Peripherals {
+func getPeripherals(l *inventory.SchedulableLabels, servo *lab.Servo) *lab.Peripherals {
 	peripherals := l.GetPeripherals()
 	capabilities := l.GetCapabilities()
 	testHints := l.GetTestCoverageHints()
@@ -220,6 +220,12 @@ func getPeripherals(l *inventory.SchedulableLabels) *lab.Peripherals {
 		Carrier:   parseCarrier(capabilities.GetCarrier()),
 		Camerabox: peripherals.GetCamerabox(),
 		Chaos:     testHints.GetChaosDut(),
+	}
+	if servo != nil {
+		if servoType := peripherals.GetServoType(); len(servoType) > 0 {
+			servo.ServoType = servoType
+		}
+		p.Servo = servo
 	}
 	getCables(&p, testHints)
 	getConnectedCamera(&p, peripherals)
@@ -267,10 +273,9 @@ func getPools(l *inventory.SchedulableLabels) []string {
 func createDut(devices *[]*lab.ChromeOSDevice, servoHostRegister servoHostRegister, olddata *inventory.CommonDeviceSpecs) error {
 	hwid, servo, rpm := importAttributes(olddata.GetAttributes())
 
-	peri := getPeripherals(olddata.Labels)
+	peri := getPeripherals(olddata.Labels, servo)
 	if servo != nil {
 		servoHostRegister.addServo(servo)
-		peri.Servo = servo
 	}
 	if rpm != nil {
 		peri.Rpm = rpm

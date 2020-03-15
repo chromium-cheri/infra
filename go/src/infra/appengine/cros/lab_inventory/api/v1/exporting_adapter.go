@@ -180,6 +180,12 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *lab.Peripherals) 
 			hint.TestHdmiaudio = &trueValue
 		}
 	}
+
+	if servo := d.GetServo(); servo != nil {
+		if servoType := servo.GetServoType(); len(servoType) > 0 {
+			p.ServoType = &servoType
+		}
+	}
 }
 
 func setDutPools(labels *inventory.SchedulableLabels, inputPools []string) {
