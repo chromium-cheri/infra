@@ -9,6 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import unittest
+import logging
 
 from api import resource_name_converters as rnc
 from api.v1 import hotlists_servicer
@@ -83,8 +84,9 @@ class HotlistsServicerTest(unittest.TestCase):
     self.hotlist_resource_name = rnc.ConvertHotlistName(
         self.hotlist_1.hotlist_id)
 
-  def CallWrapped(self, wrapped_handler, *args, **kwargs):
-    return wrapped_handler.wrapped(self.hotlists_svcr, *args, **kwargs)
+  def CallWrapped(self, wrapped_handler, mc, *args, **kwargs):
+    self.hotlists_svcr.converter = converters.Converter(mc, self.services)
+    return wrapped_handler.wrapped(self.hotlists_svcr, mc, *args, **kwargs)
 
   # TODO(crbug/monorail/7104): Add page_token tests when implemented.
   def testListHotlistItems(self):
@@ -96,10 +98,9 @@ class HotlistsServicerTest(unittest.TestCase):
     mc.LookupLoggedInUserPerms(None)
     response = self.CallWrapped(
         self.hotlists_svcr.ListHotlistItems, mc, request)
-    expected_items = converters.ConvertHotlistItems(
-        mc.cnxn, mc.auth, self.hotlist_1.hotlist_id,
-        [self.hotlist_1.items[1], self.hotlist_1.items[2]],
-        self.services)
+    expected_items = self.hotlists_svcr.converter.ConvertHotlistItems(
+        self.hotlist_1.hotlist_id,
+        [self.hotlist_1.items[1], self.hotlist_1.items[2]])
     self.assertEqual(
         response, hotlists_pb2.ListHotlistItemsResponse(items=expected_items))
 
@@ -168,5 +169,4 @@ class HotlistsServicerTest(unittest.TestCase):
     mc.LookupLoggedInUserPerms(None)
     api_hotlist = self.CallWrapped(self.hotlists_svcr.GetHotlist, mc, request)
     self.assertEqual(api_hotlist,
-                     converters.ConvertHotlist(
-                         mc.cnxn, mc.auth, self.hotlist_1, self.services))
+                     self.hotlists_svcr.converter.ConvertHotlist(self.hotlist_1))
