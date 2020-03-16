@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "643d8e80_4cec9c8e",
+        "filename": "appengine/monorail/api/features_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-16T16:42:02Z",
+      "side": 1,
+      "message": "Sorry about that. I think I must have misinterpreted the fieldmask documentation. That\u0027s great that it\u0027s not allowed.",
+      "parentUuid": "90913f66_c9f8d900",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 42
+      },
+      "revId": "7406f652f3c9d0e40e82a63f00cd26b1a27c9858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48e0d575_ef3adc92",
         "filename": "appengine/monorail/api/resource_names_re.py",
         "patchSetId": 4
