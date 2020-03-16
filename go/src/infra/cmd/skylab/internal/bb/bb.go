@@ -7,14 +7,19 @@
 package bb
 
 import (
+	"bytes"
+	"compress/zlib"
 	"context"
+	"encoding/base64"
 	"fmt"
+	"io/ioutil"
 	"math"
 	"net/http"
 	"strings"
 	"time"
 
 	"github.com/golang/protobuf/jsonpb"
+	"github.com/golang/protobuf/proto"
 	structpb "github.com/golang/protobuf/ptypes/struct"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
@@ -183,6 +188,10 @@ type Build struct {
 	// BackfillRequests may be nil if the output properties of the build do not
 	// contain a backfill_requests field.
 	BackfillRequests map[string]*test_platform.Request
+
+	// Debugging information about how responses were parsed. Keys will
+	// be {"raw", "compressed"} for each, values are whether it succeeded.
+	ResponsesSourcesSuccess map[string]bool
 }
 
 // GetBuild gets a buildbucket build by ID.
@@ -305,20 +314,37 @@ func extractBuildData(from *buildbucket_pb.Build) (*Build, error) {
 	}
 
 	if op := from.GetOutput().GetProperties().GetFields(); op != nil {
-		if rawResponse, ok := op["response"]; ok {
-			response, err := structPBToExecuteResponse(rawResponse)
+		build.ResponsesSourcesSuccess = map[string]bool{"raw": false, "compressed": false}
+		if raw, ok := op["response"]; ok {
+			r, err := structPBToExecuteResponse(raw)
 			if err != nil {
 				return nil, errors.Annotate(err, "extractBuildData").Err()
 			}
-			build.Response = response
+			build.Response = r
 		}
 
-		if raw, ok := op["responses"]; ok {
-			r, err := structPBToResponses(raw)
+		if compressedResponses, ok := op["compressed_responses"]; ok {
+			// If parsing failed but it should failover to raw, succ = false and err = nil
+			dict, err := coerceValToStringMap(compressedResponses)
 			if err != nil {
 				return nil, errors.Annotate(err, "extractBuildData").Err()
 			}
-			build.Responses = r
+			r, succ, err := compressedPBToExecuteResponses(dict)
+			if err != nil {
+				return nil, errors.Annotate(err, "extractBuildData").Err()
+			}
+			if succ {
+				build.Responses = r
+				build.ResponsesSourcesSuccess["compressed"] = true
+			}
+		}
+		if raw, ok := op["responses"]; build.Responses == nil && ok {
+			rs, err := structPBToResponses(raw)
+			if err != nil {
+				return nil, errors.Annotate(err, "extractBuildData").Err()
+			}
+			build.Responses = rs
+			build.ResponsesSourcesSuccess["raw"] = true
 		}
 
 		if reqValue, ok := op["request"]; ok {
@@ -399,6 +425,78 @@ func structPBToExecuteResponse(from *structpb.Value) (*steps.ExecuteResponse, er
 		return nil, errors.Annotate(err, "structPBToExecuteResponse").Err()
 	}
 	return response, nil
+}
+
+func binPBToExecuteResponse(from []byte) (*steps.ExecuteResponse, error) {
+	response := &steps.ExecuteResponse{}
+	if err := proto.Unmarshal(from, response); err != nil {
+		return nil, errors.Annotate(err, "binPBToExecuteResponse").Err()
+	}
+	return response, nil
+}
+
+// Returns the response proto, a boolean 'success', and/or an error
+func compressedPBToExecuteResponse(from string) (*steps.ExecuteResponse, bool, error) {
+	if from == "" {
+		return nil, false, nil
+	}
+	bs, err := base64.StdEncoding.DecodeString(from)
+	if err != nil {
+		return nil, false, errors.Annotate(err, "compressedPBToExecuteResponse").Err()
+	}
+	reader, err := zlib.NewReader(bytes.NewReader(bs))
+	if err != nil {
+		return nil, false, errors.Annotate(err, "compressedPBToExecuteResponse").Err()
+	}
+	bs, err = ioutil.ReadAll(reader)
+	if err != nil {
+		return nil, false, errors.Annotate(err, "compressedPBToExecuteResponse").Err()
+	}
+	resp, err := binPBToExecuteResponse(bs)
+	if err != nil {
+		return nil, false, nil
+	}
+	return resp, true, nil
+
+}
+
+// Returns the response proto, a boolean 'success', and/or an error
+func compressedPBToExecuteResponses(from map[string]string) (map[string]*steps.ExecuteResponse, bool, error) {
+	if from == nil {
+		return nil, false, nil
+	}
+	resps := map[string]*steps.ExecuteResponse{}
+	for k, v := range from {
+		if v == "" {
+			continue
+		}
+		r, succ, err := compressedPBToExecuteResponse(v)
+		if err != nil {
+			return nil, false, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		}
+		if !succ {
+			return nil, false, nil
+		}
+		resps[k] = r
+	}
+	return resps, true, nil
+}
+
+func coerceValToStringMap(from *structpb.Value) (map[string]string, error) {
+	e := errors.Reason("Invalid argument to coerceValToStringMap").Err()
+	s := from.GetStructValue()
+	if s == nil {
+		return nil, e
+	}
+	sToS := make(map[string]string)
+	for k, v := range s.GetFields() {
+		str := v.GetStringValue()
+		if str == "" {
+			return nil, e
+		}
+		sToS[k] = str
+	}
+	return sToS, nil
 }
 
 func structPBToRequests(from *structpb.Value) (map[string]*test_platform.Request, error) {
