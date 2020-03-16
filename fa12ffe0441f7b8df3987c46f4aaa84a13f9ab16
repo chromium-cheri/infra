@@ -34,6 +34,24 @@
       "revId": "fa12ffe0441f7b8df3987c46f4aaa84a13f9ab16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead01bf9_b936cf6e",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-16T20:20:21Z",
+      "side": 1,
+      "message": "+xianuowang\n\nI think we should identify all the options now, unless inventory v2 is replacing this very soon.\n\n+xixuan",
+      "parentUuid": "746430b3_44468bc1",
+      "revId": "fa12ffe0441f7b8df3987c46f4aaa84a13f9ab16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
