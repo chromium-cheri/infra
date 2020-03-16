@@ -218,6 +218,24 @@
       "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c2c0469_26f98b95",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:24:15Z",
+      "side": 1,
+      "message": "http annotations are used only with grpc. never with prpc (because prpc has its own http mapping).\n\nif you are using grpc, we can definitely add them later",
+      "parentUuid": "4401f3c6_f284e1c6",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
