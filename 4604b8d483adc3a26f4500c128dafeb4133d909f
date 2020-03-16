@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "346dab66_d7ccdf52",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-16T18:56:39Z",
+      "side": 1,
+      "message": "During failed test 601 is showing the diff when 602 just failed with with no details. Switched for better logging",
+      "parentUuid": "93455f20_66ec4ce6",
+      "range": {
+        "startLine": 602,
+        "startChar": 3,
+        "endLine": 602,
+        "endChar": 25
+      },
+      "revId": "4604b8d483adc3a26f4500c128dafeb4133d909f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83469b16_5c86fa83",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "59dc0555_d4976ab9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-16T18:56:39Z",
+      "side": 1,
+      "message": "yes we do not need it",
+      "parentUuid": "83469b16_5c86fa83",
+      "range": {
+        "startLine": 185,
+        "startChar": 40,
+        "endLine": 185,
+        "endChar": 58
+      },
+      "revId": "4604b8d483adc3a26f4500c128dafeb4133d909f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e3fad76_7c35b358",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/importing_adapter.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-16T07:42:45Z",
       "side": 1,
       "message": "Should set peri.Servo in this \"if\", i.e. move \n\n\"\"\"\nif servoType :\u003d peripherals.GetServoType(); len(servoType) \u003e 0 {\n    servo.ServoType \u003d servoType\n}\np.Servo \u003d servo\n\"\"\"\n\nhere.\n\nAlso not sure why to check the length of servoType?",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 16
+      },
+      "revId": "4604b8d483adc3a26f4500c128dafeb4133d909f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "440aa945_6f64be22",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/importing_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-16T18:56:39Z",
+      "side": 1,
+      "message": "Moved here. Length checker to prevent field from reset when servo_type was not provided as part of the labels. The servo_type can be empty",
+      "parentUuid": "6e3fad76_7c35b358",
       "range": {
         "startLine": 277,
         "startChar": 4,
