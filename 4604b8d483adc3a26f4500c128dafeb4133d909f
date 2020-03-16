@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93455f20_66ec4ce6",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-16T07:42:45Z",
+      "side": 1,
+      "message": "any reason to switch the order?",
+      "range": {
+        "startLine": 602,
+        "startChar": 3,
+        "endLine": 602,
+        "endChar": 25
+      },
+      "revId": "4604b8d483adc3a26f4500c128dafeb4133d909f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83469b16_5c86fa83",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-16T07:42:45Z",
+      "side": 1,
+      "message": "why to have this check?",
+      "range": {
+        "startLine": 185,
+        "startChar": 40,
+        "endLine": 185,
+        "endChar": 58
+      },
+      "revId": "4604b8d483adc3a26f4500c128dafeb4133d909f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3fad76_7c35b358",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/importing_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-16T07:42:45Z",
+      "side": 1,
+      "message": "Should set peri.Servo in this \"if\", i.e. move \n\n\"\"\"\nif servoType :\u003d peripherals.GetServoType(); len(servoType) \u003e 0 {\n    servo.ServoType \u003d servoType\n}\np.Servo \u003d servo\n\"\"\"\n\nhere.\n\nAlso not sure why to check the length of servoType?",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 16
+      },
+      "revId": "4604b8d483adc3a26f4500c128dafeb4133d909f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
