@@ -126,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "40d6007e_8d2a9a32",
+        "filename": "go/src/infra/chromeperf/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-16T02:27:29Z",
+      "side": 1,
+      "message": "Wow, I checked exactly one project (arquebus) and found the exception. 😊\n\nI\u0027ve added a gen.go file instead.",
+      "parentUuid": "ad468255_116e0336",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdc54bc7_6c121467",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 4
@@ -173,6 +197,24 @@
       "side": 1,
       "message": "\u003e Alright, I didn\u0027t know we followed the aip.dev guidelines for services. \n\nBuildbucket, ResultDB and Monorail do. This is not rolled out to all of Core Infra yet, but I plan to when we have a quorum. In this specific case, it is much easier (for me) to point to those guidelines than repeating them here. Learning them would be good too.\n\nanother important resource is go/apidosdonts\n\n\n\u003e It\u0027s not that hard to follow and it\u0027s good to know, but I\u0027m getting:\n\u003e \n\u003e `Option \"(google.api.field_behavior)\" unknown.`\n\u003e \n\u003e When running cproto. Is this a grpc-specific thing that cproto doesn\u0027t support yet?\n\nResultDB uses it.\nhttps://source.chromium.org/search?q\u003dgoogle.api.field_behavior%20f:resultdb\u0026sq\u003d\n\ndid you add\n\n  \"google/api/field_behavior.proto\";\n\n?",
       "parentUuid": "7cd3f064_c7007e24",
+      "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4401f3c6_f284e1c6",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-16T02:27:29Z",
+      "side": 1,
+      "message": "\u003e another important resource is go/apidosdonts\n\nThis is what I was familiar with -- I didn\u0027t know we externalised these too.\n\n\u003e did you add...\n\nGood catch -- I did, but now it\u0027s a new error:\n\n```\ninfra/chromeperf/pinpoint/pinpoint.proto: Import \"google/api/annotations.proto\" was not found or had errors.\ninfra/chromeperf/pinpoint/pinpoint.proto: warning: Import google/api/http.proto but not used.\n```\n\nIt turns out to use the `google.api.http` annotations, these two protos are required but somehow aren\u0027t available in the current version of the googleapi protos we have access to in infra.git.\n\nShould I be dropping these instead, or is there a process for us to update to the most recent definition of these annotations?",
+      "parentUuid": "910ea267_072ce82f",
       "revId": "d40ed5c3e4b32b6c44fd67700ea40be0587af081",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
