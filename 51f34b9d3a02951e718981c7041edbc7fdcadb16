@@ -33,6 +33,24 @@
       "revId": "51f34b9d3a02951e718981c7041edbc7fdcadb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc41a8e3_60f83048",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-16T21:15:12Z",
+      "side": 1,
+      "message": "(this decision was made in the interest of having some standard defined. Otherwise, tests in a single file may vary from unit tests to integration tests depending on who changed the code. and whenever we add code, we have to make the decision of which path we want to follow etc.)",
+      "parentUuid": "f6272f9b_3f9f6b8b",
+      "revId": "51f34b9d3a02951e718981c7041edbc7fdcadb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
