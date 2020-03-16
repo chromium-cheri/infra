@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c0ccc7e_78cde5b0",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-03-16T23:58:29Z",
+      "side": 1,
+      "message": "Let\u0027s add some exercising code to `recipes/recipe_modules/cloudkms/examples/usage.py`.",
+      "revId": "6d76925b34b477145c2353b37a73c972503dfe6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9e708e0_df59466c",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-03-16T23:58:29Z",
+      "side": 1,
+      "message": "Probably will be rarely used so `\u003d None` is probably fine to avoid having to set it.",
+      "range": {
+        "startLine": 48,
+        "startChar": 70,
+        "endLine": 48,
+        "endChar": 96
+      },
+      "revId": "6d76925b34b477145c2353b37a73c972503dfe6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed44e37_2e657bdd",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-03-16T23:58:29Z",
+      "side": 1,
+      "message": "Hrm; I don\u0027t think there\u0027s any way to do stdin/out within Recipes so we probably have to drop this. So, no default args, either.",
+      "range": {
+        "startLine": 54,
+        "startChar": 65,
+        "endLine": 54,
+        "endChar": 84
+      },
+      "revId": "6d76925b34b477145c2353b37a73c972503dfe6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f0e0bd_fc0469fe",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-03-16T23:58:29Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 67,
+        "startChar": 88,
+        "endLine": 67,
+        "endChar": 114
+      },
+      "revId": "6d76925b34b477145c2353b37a73c972503dfe6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705bffa2_5b060dfe",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-03-16T23:58:29Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 73,
+        "startChar": 65,
+        "endLine": 73,
+        "endChar": 84
+      },
+      "revId": "6d76925b34b477145c2353b37a73c972503dfe6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
