@@ -46,6 +46,30 @@
       "revId": "a0b46c9cf36829b540cbb5d91da39a7896c4b795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288390ff_ad03c818",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-16T21:33:47Z",
+      "side": 1,
+      "message": "this should return empty and the proto in hotlists.proto whould return google.protobuf.Empty\n\nwe.DeleteHotlist does not soft-delete\n\nit fully deletes: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d2318?q\u003dDeleteHotlist\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "parentUuid": "27bae4f4_74cc4103",
+      "range": {
+        "startLine": 191,
+        "startChar": 47,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "a0b46c9cf36829b540cbb5d91da39a7896c4b795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
