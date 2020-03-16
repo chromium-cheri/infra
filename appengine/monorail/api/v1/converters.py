@@ -13,6 +13,7 @@ from google.protobuf import timestamp_pb2
 from api import resource_name_converters as rnc
 from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import issue_objects_pb2
+from api.v1.api_proto import project_objects_pb2
 from api.v1.api_proto import user_objects_pb2
 
 from framework import exceptions
@@ -381,3 +382,170 @@ def _ComputeApprovalValueStatus(status):
     return issue_objects_pb2.Issue.ApprovalStatus.Value('NOT_APPROVED')
   else:
     raise ValueError('Unrecognized tracker_pb2.ApprovalStatus enum')
+
+
+# Projects
+
+
+def ConvertIssueTemplates(cnxn, user_auth, project_id, templates, services):
+  # type: (MonorailConnection, AuthData, int,
+  #     Sequence[proto.tracker_pb2.TemplateDef], Services ->
+  #     Sequence[api_proto.project_objects_pb2.IssueTemplate]
+  """Convert a Sequence of TemplateDef to  protoc IssueTemplates.
+
+  Args:
+    cnxn: MonorailConnection object.
+    user_auth: AuthData of the logged-in user.
+    project_id: ID of the Project the templates belong to.
+    templates: Sequence of TemplateDef protorpc objects.
+    services: Services object for connections to backend services.
+
+  Returns:
+    Sequence of protoc IssueTemplate in the same order they are given in
+    `templates`. In the rare event that any templates are not found,
+    they will be omitted from the result.
+  """
+  api_templates = []
+
+  resource_names_dict = rnc.ConvertTemplateNames(
+      cnxn, project_id, [template.id for template in templates], services)
+
+  project = services.project.GetProject(cnxn, project_id)
+
+  for template in templates:
+    name = resource_names_dict.get(template.template_id)
+    summary_must_be_edited = template.summary_must_be_edited
+    template_privacy = _ComputeTemplatePrivacy(template)
+    default_owner = _ComputeTemplateDefaultOwner(template)
+    component_required = template.component_required
+    admins = ConvertUsers(
+        cnxn, template.admin_ids, user_auth, project, services).values()
+    issue = _FillIssueFromTemplate(cnxn, template, project_id, services)
+    api_templates.append(
+        project_objects_pb2.IssueTemplate(
+            name=name,
+            issue=issue,
+            summary_must_be_edited=summary_must_be_edited,
+            template_privacy=template_privacy,
+            default_owner=default_owner,
+            component_required=component_required,
+            admins=admins))
+
+  return api_templates
+
+
+def _FillIssueFromTemplate(cnxn, template, project_id, services):
+  """Given a template return the pre-filled issue, excluding default owner."""
+
+  _project = services.project.GetProject(cnxn, project_id)
+
+  # name = No name for new issue
+  summary = template.summary
+  state = issue_objects_pb2.Issue.IssueContentState.Value('ACTIVE')
+  status = issue_objects_pb2.Issue.StatusValue(
+      status=rnc.ConvertStatusDefName(
+          cnxn, template.status, project_id, services),
+      derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICT'))
+  description = template.content
+  # reporter = Not set
+  owner = issue_objects_pb2.Issue.UserValue(
+      user=rnc.ConvertUserNames([template.owner_id]).get(template.owner_id))
+  # cc_users = Templates do not include cc
+
+  label_dict = rnc.ConvertLabelDefNames(
+      cnxn, template.labels, project_id, services)
+  labels = map(
+      lambda label_resource_name: issue_objects_pb2.Issue.LabelValue(
+          label=label_resource_name,
+          derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICT')),
+      label_dict.values())
+  components_dict = rnc.ConvertComponentDefNames(
+      cnxn, template.component_ids, project_id, services)
+  components = map(
+      lambda component_resource_name: issue_objects_pb2.Issue.ComponentValue(
+          component=component_resource_name,
+          derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICT')),
+      components_dict.values())
+  field_values = ConvertFieldValues(
+      cnxn, template.field_values, project_id, template.phases, services)
+  # blocked_on_issue_refs = Templates do not set this field
+  # blocking_issue_refs = Templates do not set this field
+  # create_time = Templates do not set this field
+  # close_time = Templates do not set this field
+  # modify_time = Templates do not set this field
+  # component_modify_time = Templates do not set this field
+  # status_modify_time = Templates do not set this field
+  # owner_modify_time = Templates do not set this field
+  # attachment_count = Templates do not set this field
+  # star_count = Templates do not set this field
+  approval_values = ConvertApprovalValues(
+      cnxn, template.approval_values, project_id, template.phases, services)
+  phases = _ComputeTemplatePhases(template)
+
+  filled_issue = issue_objects_pb2.Issue(
+      summary=summary,
+      state=state,
+      status=status,
+      description=description,
+      owner=owner,
+      labels=labels,
+      components=components,
+      field_values=field_values,
+      approval_values=approval_values,
+      phases=phases)
+  return filled_issue
+
+
+def _ComputeTemplatePrivacy(template):
+  # type: (proto.tracker_pb2.TemplateDef) ->
+  #     api_proto.project_object_pb2.IssueTemplate.TemplatePrivacy
+  """Convert a protorpc TemplateDef to its protoc TemplatePrivacy
+
+  Args:
+    template: protorpc TemplateDef
+
+  Returns:
+    IssueTemplate.TemplatePrivacy of given `template`
+  """
+  if template.members_only:
+    return project_object_pb2.IssueTemplate.TemplatePrivacy.Value(
+        'MEMBERS_ONLY')
+  elif template.members_only == False:
+    return project_object_pb2.IssueTemplate.TemplatePrivacy.Value('PUBLIC')
+  else:
+    return project_object_pb2.IssueTemplate.TemplatePrivacy.Value(
+        'TEMPLATE_PRIVACY_UNSPECIFIED')
+
+
+def _ComputeTemplateDefaultOwner(template):
+  # type: (proto.tracker_pb2.TemplateDef) ->
+  #     api_proto.project_object_pb2.IssueTemplate.DefaultOwner
+  """Convert a protorpc TemplateDef to its protoc DefaultOwner
+
+  Args:
+    template: protorpc TemplateDef
+
+  Returns:
+    IssueTemplate.DefaultOwner of given `template`
+  """
+  if template.owner_defaults_to_member:
+    return project_object_pb2.IssueTemplate.DefaultOwner.Value(
+        'PROJECT_MEMBER_REPORTER')
+  else:
+    return project_object_pb2.IssueTemplate.DefaultOwner.Value(
+        'DEFAULT_OWNER_UNSPECIFIED')
+
+
+def _ComputeTemplatePhases(template):
+  # type:(proto.tracker_pb2.TemplateDef) -> Sequence[str])
+  """Compute and sort a protorpc TemplateDef's phases in rank order
+
+  Args:
+    template: protorpc TemplateDef
+
+  Return:
+    Sequence of strings ordered by phase rank
+
+  """
+  sorted_phases = sorted(template.phases, key=lambda phase: phase.rank)
+  return [phase.name for phase in sorted_phases]
