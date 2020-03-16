@@ -208,6 +208,30 @@ class HotlistsServicerTest(unittest.TestCase):
     api_hotlist = self.CallWrapped(self.hotlists_svcr.GetHotlist, mc, request)
     self.assertEqual(api_hotlist, self.converter.ConvertHotlist(self.hotlist_1))
 
+  def testGetHotlist_Public_Allowed(self):
+    """User who is not in a hotlist can't view a private hotlist."""
+    request = hotlists_pb2.GetHotlistRequest(name=self.hotlist_resource_name)
+
+    self.hotlist_1.is_private = False
+
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_3.email)
+    mc.LookupLoggedInUserPerms(None)
+
+    api_hotlist = self.CallWrapped(self.hotlists_svcr.GetHotlist, mc, request)
+    self.assertEqual(api_hotlist, self.converter.ConvertHotlist(self.hotlist_1))
+
+  def testGetHotlist_Private_Denied(self):
+    """User who is not in a hotlist can't view a private hotlist."""
+    request = hotlists_pb2.GetHotlistRequest(name=self.hotlist_resource_name)
+
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_3.email)
+    mc.LookupLoggedInUserPerms(None)
+
+    with self.assertRaises(permissions.PermissionException):
+      self.CallWrapped(self.hotlists_svcr.GetHotlist, mc, request)
+
   def testUpdateHotlist_AllFields(self):
     """We can update a Hotlist."""
     request = hotlists_pb2.UpdateHotlistRequest(
@@ -296,3 +320,36 @@ class HotlistsServicerTest(unittest.TestCase):
     mc.LookupLoggedInUserPerms(None)
     with self.assertRaises(exceptions.InputException):
       self.CallWrapped(self.hotlists_svcr.UpdateHotlist, mc, request)
+
+  def testDeleteHotlist(self):
+    """We can delete a Hotlist."""
+    request = hotlists_pb2.GetHotlistRequest(name=self.hotlist_resource_name)
+
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_1.email)
+    mc.LookupLoggedInUserPerms(None)
+    api_hotlist = self.CallWrapped(
+        self.hotlists_svcr.DeleteHotlist, mc, request)
+    self.assertEqual(api_hotlist, self.converter.ConvertHotlist(self.hotlist_1))
+
+  def testDeleteHotlist_Editor_Denied(self):
+    """We can delete a Hotlist."""
+    request = hotlists_pb2.GetHotlistRequest(name=self.hotlist_resource_name)
+
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_2.email)
+    mc.LookupLoggedInUserPerms(None)
+
+    with self.assertRaises(permissions.PermissionException):
+      self.CallWrapped(self.hotlists_svcr.DeleteHotlist, mc, request)
+
+  def testDeleteHotlist_NonMember_Denied(self):
+    """We can delete a Hotlist."""
+    request = hotlists_pb2.GetHotlistRequest(name=self.hotlist_resource_name)
+
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_3.email)
+    mc.LookupLoggedInUserPerms(None)
+
+    with self.assertRaises(permissions.PermissionException):
+      self.CallWrapped(self.hotlists_svcr.DeleteHotlist, mc, request)
