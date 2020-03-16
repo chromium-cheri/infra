@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2b68a800_aa09bc3d",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-16T21:18:05Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "5fba760d_61f7e894",
+      "revId": "51f34b9d3a02951e718981c7041edbc7fdcadb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6272f9b_3f9f6b8b",
         "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
         "patchSetId": 2
@@ -51,6 +69,24 @@
       "revId": "51f34b9d3a02951e718981c7041edbc7fdcadb16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aedc202f_ef54f0af",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-16T21:18:05Z",
+      "side": 1,
+      "message": "Thanks for the context! Removed these tests. No worries at all, as these tests took very little time to write.",
+      "parentUuid": "f6272f9b_3f9f6b8b",
+      "revId": "51f34b9d3a02951e718981c7041edbc7fdcadb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
