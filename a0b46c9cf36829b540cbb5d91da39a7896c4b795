@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c0bbeee_48db7cfc",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-16T21:25:35Z",
+      "side": 1,
+      "message": "@jojwang I can\u0027t remember - is there a reason we\u0027re not returning empty?\n\nhttps://aip.dev/135",
+      "range": {
+        "startLine": 191,
+        "startChar": 47,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "a0b46c9cf36829b540cbb5d91da39a7896c4b795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
