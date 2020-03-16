@@ -16,6 +16,24 @@
       "revId": "aac9812d9045fdba208029326834da3c5b6257cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20fa92e_6678d2c5",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-16T18:24:11Z",
+      "side": 1,
+      "message": "Good point - it is a bit odd for the hotlist page to import something from the project list page folders. \n\nIf we move it somewhere else, I think closer to the \u003cmr-issue-list\u003e component might be reasonable. In that case, maybe we could start either a mr-issue-list/dialogs folder or a framework/dialogs folder. \n\n(Related side note: for clearer organization, we should probably add a base folder for all project scoped pages at some point)",
+      "parentUuid": "dd1b798f_d363e4f1",
+      "revId": "aac9812d9045fdba208029326834da3c5b6257cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
