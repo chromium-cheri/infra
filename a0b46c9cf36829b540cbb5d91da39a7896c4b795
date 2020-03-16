@@ -22,6 +22,30 @@
       "revId": "a0b46c9cf36829b540cbb5d91da39a7896c4b795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27bae4f4_74cc4103",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-16T21:31:39Z",
+      "side": 1,
+      "message": "When I looked at the AIPs for Delete, I saw \"If the resource is soft deleted, the response message should be the resource itself.\" \n\nI believe hotlists are soft deleted rather than fully deleted because they have a \"deleted\" boolean to mark when they\u0027re deleted.",
+      "parentUuid": "2c0bbeee_48db7cfc",
+      "range": {
+        "startLine": 191,
+        "startChar": 47,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "a0b46c9cf36829b540cbb5d91da39a7896c4b795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
