@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af09d0e6_350fbfa3",
+        "filename": "appengine/monorail/api/v1/api_proto/permission_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-16T15:50:48Z",
+      "side": 1,
+      "message": "FYI jessan, using \"PermissionSet\" here since we have an enum \"Permission\". \nI did not want these two names to be too similar.",
+      "revId": "5c60655e38531245e94ac296bb07d0b6000d50de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
