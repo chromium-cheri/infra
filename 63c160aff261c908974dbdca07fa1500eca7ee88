@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e81ffdb_61f91301",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-16T22:38:42Z",
+      "side": 1,
+      "message": "just noting that taking in the entire issue rather than just a string and, say, a boolean of the derivation, means that this method could not be shared as easily with converting templates.\nit requires that we create a protorpc Issue from a protorpc Template before calling ConvertIssues.\n\nWhich after typing it out, seems like what we would want to do anyways. but commenting anyways to save other people from going through this same thought process.",
+      "revId": "63c160aff261c908974dbdca07fa1500eca7ee88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
