@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "910914e4_76aae93f",
+        "filename": "go/src/infra/chromeperf/pinpoint/gen.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "copyright should be first\nthen blank space\nthen package comment\nthen `package pinpoint`\n\nsee how all other files are structured",
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3eb9b02_ccec7976",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "rule #1: http://engdoc/eng/doc/devguide/proto/api##1-precisely-concisely-document-every-field-and-message",
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f18da6_fb2e31f5",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "how does this authentication works?\n\ngrpc/prpc have their own secure methods of authentication. Core Infra systems generally use OAuth 2.0, which means the credentials go via side channel, not request message.",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10422062_2c033613",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "STATISTIC_UNSPECIFIED\n\nhttps://aip.dev/126",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1092187f_1bbc8f45",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "what are the possible values?",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24493805_93c9d810",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "if this specific to Git, let\u0027s call it GitCommitSpec",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "604bd134_822e4d0d",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "what is the format of this string?",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac757c4_5446ca70",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "COMPARISON_MODE_UNSPECIFIED \u003d 0\nmissing\nhttps://aip.dev/126",
+      "range": {
+        "startLine": 123,
+        "startChar": 9,
+        "endLine": 123,
+        "endChar": 23
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03183eae_8ce52ce0",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "what combinations of job kinds and job configurations possible? all possible?",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503848fe_834a2705",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "this should be Job\n\nhttps://aip.dev/133\n\nwhy not move JobSpec content into Job?",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 9
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891e8187_159a3c94",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "State\nhttps://aip.dev/216",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0f8314_07507688",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "what is the diff between these? why not just email address of user or service account?\nthat would be consistent with other Core Infra systems",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58248cec_9f0a08ed",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "create_time https://aip.dev/142#timestamps",
+      "range": {
+        "startLine": 166,
+        "startChar": 28,
+        "endLine": 166,
+        "endChar": 41
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f877c1f_b5015c0c",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-16T22:35:24Z",
+      "side": 1,
+      "message": "this should be name, not id\nhttps://aip.dev/131\nhttps://aip.dev/122",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
