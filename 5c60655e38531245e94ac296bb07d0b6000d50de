@@ -16,6 +16,41 @@
       "revId": "5c60655e38531245e94ac296bb07d0b6000d50de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f39bc5b4_c9762246",
+        "filename": "appengine/monorail/api/v1/api_proto/permission_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-16T17:00:13Z",
+      "side": 1,
+      "message": "Great point",
+      "parentUuid": "af09d0e6_350fbfa3",
+      "revId": "5c60655e38531245e94ac296bb07d0b6000d50de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f2c5c6b_464c3fef",
+        "filename": "appengine/monorail/api/v1/api_proto/permissions.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-16T17:00:13Z",
+      "side": 1,
+      "message": "There are a few proto lint issues here. (e.g. too many spaces)\n\nI think https://clang.llvm.org/docs/ClangFormat.html should work if you\u0027d like a command line tool.",
+      "revId": "5c60655e38531245e94ac296bb07d0b6000d50de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
