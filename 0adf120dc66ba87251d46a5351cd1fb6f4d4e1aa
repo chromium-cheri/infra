@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a96586b_c3c399de",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/admin/admin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-16T07:35:53Z",
+      "side": 1,
+      "message": "The backend will always whitelist SkylabSwarmingWorker right?",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "0adf120dc66ba87251d46a5351cd1fb6f4d4e1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
