@@ -70,6 +70,30 @@
       "revId": "a0b46c9cf36829b540cbb5d91da39a7896c4b795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a04f5b2_400e70e7",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-16T22:09:40Z",
+      "side": 1,
+      "message": "Thanks for the clarification - Changed the proto to return empty.",
+      "parentUuid": "288390ff_ad03c818",
+      "range": {
+        "startLine": 191,
+        "startChar": 47,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "a0b46c9cf36829b540cbb5d91da39a7896c4b795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
