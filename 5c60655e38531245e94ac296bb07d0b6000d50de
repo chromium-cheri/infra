@@ -51,6 +51,24 @@
       "revId": "5c60655e38531245e94ac296bb07d0b6000d50de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19411f1b_c4e955bc",
+        "filename": "appengine/monorail/api/v1/api_proto/permissions.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-16T17:42:49Z",
+      "side": 1,
+      "message": "I spent some time trying to get this working, but ran into some issues that I\u0027ll resolve later.\n\nSo for now, I manually found 2 too many spaces and fixed. also double checked with style guide here (https://developers.google.com/protocol-buffers/docs/style#standard-file-formatting) to make sure we\u0027re not breaking anything major.",
+      "parentUuid": "8f2c5c6b_464c3fef",
+      "revId": "5c60655e38531245e94ac296bb07d0b6000d50de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
