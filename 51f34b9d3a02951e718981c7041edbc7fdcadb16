@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fba760d_61f7e894",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-16T21:12:27Z",
+      "side": 1,
+      "message": "See comment below",
+      "revId": "51f34b9d3a02951e718981c7041edbc7fdcadb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6272f9b_3f9f6b8b",
+        "filename": "appengine/monorail/api/v1/test/hotlists_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-16T21:12:27Z",
+      "side": 1,
+      "message": "We definitely should have documented this decision, but we had decided that *_servicer_test.py was only going to behave like true unit tests. \nMeaning that testing for things that are implemented in work_env.py should not be done here and should be done in work_env_test.py instead.",
+      "revId": "51f34b9d3a02951e718981c7041edbc7fdcadb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
