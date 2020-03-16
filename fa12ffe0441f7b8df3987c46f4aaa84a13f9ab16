@@ -70,6 +70,24 @@
       "revId": "fa12ffe0441f7b8df3987c46f4aaa84a13f9ab16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e807753_dfa49ccc",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-03-16T22:27:12Z",
+      "side": 1,
+      "message": "I prefer use string here given that it somehow frequently get updated.(e.g. We only have v3, v4 micro servo and v4 ccd back in last year, and we have v4 micro servo + ccd now while expecting v4.1 in near future.)",
+      "parentUuid": "533ee5ff_91b8468c",
+      "revId": "fa12ffe0441f7b8df3987c46f4aaa84a13f9ab16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
