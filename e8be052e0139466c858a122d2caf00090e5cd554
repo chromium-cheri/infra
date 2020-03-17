@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "df2b6ed1_b4fef3c4",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-03-17T20:22:24Z",
+      "side": 1,
+      "message": "Yes, it\u0027s a signature and will be in json format. Will add that in the updated CL. \n\"Path to write output signature to a json file\" - does this comment look good?",
+      "parentUuid": "24ce004d_873c2216",
+      "range": {
+        "startLine": 56,
+        "startChar": 37,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13d445f5_f82b796c",
         "filename": "recipes/recipe_modules/cloudkms/api.py",
         "patchSetId": 3
