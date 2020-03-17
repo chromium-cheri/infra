@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e3c93fb_57e4a2a6",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-17T19:06:46Z",
+      "side": 1,
+      "message": "no spaces around \u0027\u003d\u0027, see https://github.com/google/styleguide/blob/gh-pages/pyguide.md#36-whitespace",
+      "range": {
+        "startLine": 48,
+        "startChar": 84,
+        "endLine": 48,
+        "endChar": 87
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec6bf1a_25dcf4db",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-17T19:06:46Z",
+      "side": 1,
+      "message": "Data to sign and verify?",
+      "range": {
+        "startLine": 54,
+        "startChar": 66,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ce004d_873c2216",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-17T19:06:46Z",
+      "side": 1,
+      "message": "can it be more specific? Is it a signature? If so, in what format?",
+      "range": {
+        "startLine": 56,
+        "startChar": 37,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d445f5_f82b796c",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-17T19:06:46Z",
+      "side": 1,
+      "message": "Our python code should have line lengths no longer than 80 chars, please wrap lines. Pylint checks should complain about that when you try to submit the CL.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 117
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
