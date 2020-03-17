@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52684c8f_5a6320dc",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-17T00:04:00Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of the defensive programming here - it\u0027s easy to miss errors until we switch off the uncompressed response, particularly if it involves some strange edge cases.\n\nWhat I would do instead is bubble up this error just like all the other errors.\n\nThat being said the code *should be* carefully tested locally before landing because the release builders run the \u0027latest\u0027 CIPD package: http://cs/chromeos_public/chromite/cbuildbot/commands.py?l\u003d1208\n\nThis is good in that we don\u0027t have to worry about porting the change to the old branches but bad in that any bad CL will instantly break all release branches upon landing without a way to gate it behind a push-to-prod.\n\nThe local testing can be done by calling `wait-task` and `backfill` on builds that do populate the compressed field.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 81
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6280130a_c963722a",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-17T00:04:00Z",
+      "side": 1,
+      "message": "Right now for builds that populate both compressed and uncompressed fields, the response obtained from the compressed field will be overwritten by the one from the uncompressed one. This again, can obscure error until the uncompressed field disappears. IMO, better to ignore uncompressed field altogether if the compressed one is present.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
