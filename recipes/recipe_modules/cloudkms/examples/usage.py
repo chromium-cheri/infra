@@ -21,6 +21,18 @@ def RunSteps(api):
     api.path['cleanup'].join('decrypted'),
   )
 
+  api.cloudkms.sign(
+    'projects/PROJECT/locations/LOCATION/keyRings/KEYRING/cryptoKeys/KEY',
+    'chrome_build',
+    'signed_bin',
+  )
+
+  api.cloudkms.verify(
+    'projects/PROJECT/locations/LOCATION/keyRings/KEYRING/cryptoKeys/KEY',
+    'signed_chrome',
+    'signature',
+  )
+
 
 def GenTests(api):
   yield api.test('simple')
