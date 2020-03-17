@@ -114,8 +114,4 @@ func createRepairTask(ctx context.Context, t *swarming.Client, e site.Environmen
 	return resp.TaskId, nil
 }
 
-func repairTags(attemptID string) []string {
-	return []string{
-		fmt.Sprintf("repairAttemptID:%s", attemptID),
-	}
-}
+
