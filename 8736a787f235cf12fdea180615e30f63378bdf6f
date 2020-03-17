@@ -93,6 +93,30 @@
       "revId": "8736a787f235cf12fdea180615e30f63378bdf6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ea5f840_fd547fb0",
+        "filename": "go/src/infra/appengine/unified-fleet/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-17T19:12:44Z",
+      "side": 1,
+      "message": "Hm, this is weird. How did it know the binary is called \u0027ufs-service\u0027? \u0027ufs-service\u0027 is mentioned only in Makefile, GAE should have no idea about it. GAE usually accepts source code only and builds the binary itself. Maybe it uploads ufs-service you built locally as a binary and it happened to run successfully in the GAE sandbox?.. Either way, we should probably keep using GAE for building code.",
+      "parentUuid": "a8b36d65_4c678f11",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "8736a787f235cf12fdea180615e30f63378bdf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
