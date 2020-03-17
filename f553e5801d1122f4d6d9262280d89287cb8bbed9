@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8a937b16_b2003747",
+        "filename": "go/src/infra/chromeperf/pinpoint/gen.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "910914e4_76aae93f",
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3eb9b02_ccec7976",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e25c2c_d50612ec",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3eb9b02_ccec7976",
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "fbc03a74_1335b24d",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "We can just rely on the OAuth 2.0 information that comes through the gRPC context, and force everything through OAuth 2.0 (and explicit request delegation).",
+      "parentUuid": "62f18da6_fb2e31f5",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10422062_2c033613",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -79,6 +139,30 @@
       "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e37aeb_91b21bf1",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10422062_2c033613",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "62ddf145_81061d39",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Documented.",
+      "parentUuid": "1092187f_1bbc8f45",
+      "range": {
+        "startLine": 87,
+        "startChar": 9,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24493805_93c9d810",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -125,6 +233,30 @@
       "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8460df8c_366ee0af",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24493805_93c9d810",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "854fe8a9_199c8121",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Good call, it\u0027s a URL.",
+      "parentUuid": "604bd134_822e4d0d",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ac757c4_5446ca70",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -171,6 +327,30 @@
       "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62f2a94d_b4b9e291",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac757c4_5446ca70",
+      "range": {
+        "startLine": 123,
+        "startChar": 9,
+        "endLine": 123,
+        "endChar": 23
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "5a0542ab_0a80eed1",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "All possible -- i.e. we can have {performance,functional} x {bisection,experiment} x {telemetry,gtest}.",
+      "parentUuid": "03183eae_8ce52ce0",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 27
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "503848fe_834a2705",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -217,6 +421,30 @@
       "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f9773e_526c3c65",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "It can\u0027t be Job because users may not specify all the details of a Job.\n\nGood call on JobSpec being part of Job. I moved out the JobSpec message definition to the global scope, and added a \"job_spec\" field in Job.",
+      "parentUuid": "503848fe_834a2705",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 9
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "42fa2f9d_2d597746",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "891e8187_159a3c94",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 13
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f0f8314_07507688",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -263,6 +515,30 @@
       "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e69c21_ee526150",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Good point. I was thinking it was possible to have a requesting user through a proxy/intermediary service, in which case we can track through which service account the request was made on behalf of a user.\n\nRemoved this in favour of a \"user\" in the Job which represents just the user that initiated the request.",
+      "parentUuid": "6f0f8314_07507688",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -289,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "9b117d13_8a7915a4",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58248cec_9f0a08ed",
+      "range": {
+        "startLine": 166,
+        "startChar": 28,
+        "endLine": 166,
+        "endChar": 41
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f877c1f_b5015c0c",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -300,6 +600,30 @@
       "writtenOn": "2020-03-16T22:35:24Z",
       "side": 1,
       "message": "this should be name, not id\nhttps://aip.dev/131\nhttps://aip.dev/122",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dcb7600_a445bd9a",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T01:27:40Z",
+      "side": 1,
+      "message": "Should !\u003d Must ?",
+      "parentUuid": "8f877c1f_b5015c0c",
       "range": {
         "startLine": 173,
         "startChar": 9,
