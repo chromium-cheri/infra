@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4613f08e_e62ffced",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T23:08:24Z",
+      "side": 1,
+      "message": "ComponentValue",
+      "range": {
+        "startLine": 138,
+        "startChar": 53,
+        "endLine": 138,
+        "endChar": 64
+      },
+      "revId": "a2f945754b496e363234d82e99774b507e997417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49b9fa0c_f582f1ec",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T23:08:24Z",
+      "side": 1,
+      "message": "status -\u003e component",
+      "revId": "a2f945754b496e363234d82e99774b507e997417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bcb1315_f864c2a2",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T23:08:24Z",
+      "side": 1,
+      "message": "was itertools.chain chosen over \n```issue.component_ids + issue.derived_component_ids```\nfor readability or some other reason?",
+      "revId": "a2f945754b496e363234d82e99774b507e997417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
