@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b89dfdd3_ceb5b20f",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-17T20:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe8f562_cdc4c805",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 81
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38a064a0_277e1c53",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 1
@@ -164,6 +188,30 @@
       "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e9dc2f_f8a3d6b3",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-17T20:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0adf047f_e6459a5e",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
