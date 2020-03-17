@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c33ba331_7e07d71a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-17T22:45:39Z",
+      "side": 1,
+      "message": "This looks to be some enum, where non-members and non-contributors have an empty role.\nMight this be more useful to establish CONST strings for OWNER, MEMBER, CONTRIBUTOR, NONE?",
+      "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53047480_d59918c8",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-17T22:45:39Z",
+      "side": 1,
+      "message": "!\u0027\u0027 could be better written as role \u003d\u003d\u003d SOME_ENUM",
+      "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a9e706_22b4f3da",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-17T22:45:39Z",
+      "side": 1,
+      "message": "nit: const role \u003d this.roleInCurrentProject already exists, use it.",
+      "range": {
+        "startLine": 338,
+        "startChar": 11,
+        "endLine": 338,
+        "endChar": 31
+      },
+      "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
