@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8329b69b_a0be369c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-17T23:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33ba331_7e07d71a",
+      "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53047480_d59918c8",
         "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9733b6ce_2a65a62a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-17T23:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53047480_d59918c8",
+      "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049dbe3a_86a1a55b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-header.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-17T23:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32a9e706_22b4f3da",
+      "range": {
+        "startLine": 338,
+        "startChar": 11,
+        "endLine": 338,
+        "endChar": 31
+      },
+      "revId": "6fb3e5d52d4b2b34f2ae1e152394fa81a007e1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
