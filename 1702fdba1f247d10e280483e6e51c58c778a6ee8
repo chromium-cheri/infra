@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5e0d2b87_4a573f19",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T23:46:41Z",
+      "side": 1,
+      "message": "We check for whether a user can View the hotlist in the very first line, inside GetHotlist()\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d2144?q\u003dGetHotlist\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nwork_env.py\u0027s GetFoo methods should all be doing basic checking that the user can view Foo before returning it and I think it\u0027s something that makes sense for other methods calling GetFoo to depend on. \ne.g. GetFoo will take care of checking if you can view Foo\nUpdateFoo, which calls GetFoo, will do the additional checking of whether or not you can edit Foo. wdyt?",
+      "parentUuid": "68f2412f_125fa774",
+      "range": {
+        "startLine": 2819,
+        "startChar": 0,
+        "endLine": 2819,
+        "endChar": 13
+      },
+      "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83080a8b_72879a10",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 1
