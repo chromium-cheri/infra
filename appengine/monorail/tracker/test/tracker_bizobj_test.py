@@ -111,6 +111,19 @@ class BizobjTest(unittest.TestCase):
     self.assertEqual(fd, tracker_bizobj.FindFieldDef('ESTDAYS', config))
     self.assertIsNone(tracker_bizobj.FindFieldDef('Unknown', config))
 
+  def testFieldDefsDictComprehension_Empty(self):
+    config = tracker_pb2.ProjectIssueConfig()
+    self.assertEqual({}, tracker_bizobj.FieldDefsDictComprehension(config))
+
+  def testFieldDefsDictComprehension_Normal(self):
+    config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
+    fd1 = tracker_pb2.FieldDef(field_id=1)
+    fd2 = tracker_pb2.FieldDef(field_id=2)
+    config.field_defs = [fd1, fd2]
+    fielddefs_dict = tracker_bizobj.FieldDefsDictComprehension(config)
+    self.assertEqual(fd1, fielddefs_dict[fd1.field_id])
+    self.assertEqual(fd2, fielddefs_dict[fd2.field_id])
+
   def testFindFieldDefByID_Empty(self):
     config = tracker_pb2.ProjectIssueConfig()
     self.assertIsNone(tracker_bizobj.FindFieldDefByID(1, config))

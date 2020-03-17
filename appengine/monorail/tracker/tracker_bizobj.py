@@ -103,6 +103,23 @@ def FindFieldDef(field_name, config):
   return None
 
 
+def FieldDefsDictComprehension(config):
+  """Creates a dictionary for more efficient lookup
+     of fieldDefs by using its corresponding id.
+
+  Args:
+    config: ProjectIssueConfig that holds the fieldDefs.
+
+  Returns:
+    A dictionary fieldDefs mapped by their own id."""
+
+  fielddefs_dict = {}
+  for fd in config.field_defs:
+    fielddefs_dict[fd.field_id] = fd
+
+  return fielddefs_dict
+
+
 def FindFieldDefByID(field_id, config):
   """Find the specified field, or return None."""
   for fd in config.field_defs:
