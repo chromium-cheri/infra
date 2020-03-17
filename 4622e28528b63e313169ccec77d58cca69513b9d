@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f8085a_ab2178ac",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "what\u0027s the diff between these two?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 11
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c1f9bdc_53e3692c",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "are these key:value pairs?",
+      "range": {
+        "startLine": 80,
+        "startChar": 13,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3e17398_67c267a2",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "if this is a name of the value/metric, should this be called metric?",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 14
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a7ddf52_c241dbaa",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "git urls may or may not end with \".git\". Do we accept only the canonical one (without .git)? both?",
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba27e60_18c82229",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "please add comments\n\nthis applies to all messages in this file",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf796c3_6108e1da",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "what is this string? https://www.gnu.org/software/diffutils/manual/html_node/Unified-Format.html ?\nsame applies to other *_patch fields below\n\n-\n\nstepping back, why is this needed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 8
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bed6f0_a027a0a2",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "please add comments\n\ni cannot tell what is this doing by looking at the fields, or why this feature is needed to begin with.",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5c32e6_06f833b5",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "seems inconsistent. Is this job type or comparison type?\n\nbelow I also see job kind",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11bcd42b_b70f72ae",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "COMPARISON_MODE_UNSPECIFIED https://aip.dev/126",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603b1b2e_21e55949",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "as a potential user reading this, this does not explain what pools exist. Could you add a link to the place where valid values can be found (or add a TODO to add if it does not currently exist)",
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace2f025_6b962d62",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "if this is used only in the contet of TelemetryBenchmark and/or GTestBenchmark, should this field be there?\n\nstepping back, is this field used with TelemetryBenchmark?",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0e16e05_75fbb1a4",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "both fields below end with \"benchmark\". Is \"benchmark\" a better name for this oneof? There is also \"configuration\" above, which does not help understanding the diff between them",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0c749a9_123e0133",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "this must be Job itself https://aip.dev/133#request-message",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761a0ff1_7cabd76f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "consider more standard \"RUNNING\" https://aip.dev/216#active-states",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 11
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c393eb3_735f6257",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "consider more standard \"SUCCEEDED\"",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 13
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deb5ae8d_a5397f9b",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "state",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c807d32c_e5d88623",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "please elaborate on the format. is this full name, email address?",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 8
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd6aa64b_e2c889b1",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "there are different types of users, e.g. there are users that view the job, or created the job, or maybe something else in the future. I\u0027d useful to be explicit, e.g. created_by.\n\nbuildbucket uses created_by",
+      "range": {
+        "startLine": 209,
+        "startChar": 9,
+        "endLine": 209,
+        "endChar": 13
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e886ad9e_ed9a11db",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "is this a write-only field? i don\u0027t see cancelation_reason field in Job",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -448,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "4260d811_068be251",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "\u003e It can\u0027t be Job because users may not specify all the details of a Job.\n\ncould you elaborate? In general, not all details of a resource must be specified on creation. Only those marked as REQUIRED are .. required. Would this remove the need for Job/JobSpec separation?",
+      "parentUuid": "c6f9773e_526c3c65",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 9
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "891e8187_159a3c94",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -624,6 +648,30 @@
       "side": 1,
       "message": "Should !\u003d Must ?",
       "parentUuid": "8f877c1f_b5015c0c",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c204f5af_d342daf1",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T19:47:43Z",
+      "side": 1,
+      "message": "yes, Should !\u003d Must.\n\nI generally ask others to follow all SHOULD and MUST, and I am OK with violating SHOULD if there is a reason. What\u0027s the reason in this case?",
+      "parentUuid": "9dcb7600_a445bd9a",
       "range": {
         "startLine": 173,
         "startChar": 9,
