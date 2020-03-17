@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "5bea7aeb_a712a2e4",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-17T17:26:35Z",
+      "side": 1,
+      "message": "I understand your concern, and that\u0027s a good reason to limit the set of errors which cause failover. But I\u0027m very confident there is at least one case where failing over is correct, which is the case where compressedResponses is the empty string.\nCurrently, the only other case where it fails over is if the unzipping to binary succeeds but parsing it to a proto fails.",
+      "parentUuid": "52684c8f_5a6320dc",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 81
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a064a0_277e1c53",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-17T17:26:35Z",
+      "side": 1,
+      "message": "This is added so that unless compression unpacking fails/noops, uncompressed responses will never overwrite it.",
+      "range": {
+        "startLine": 341,
+        "startChar": 33,
+        "endLine": 341,
+        "endChar": 61
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6280130a_c963722a",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 1
@@ -45,6 +92,30 @@
       "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579cfb12_43bd7374",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-17T17:26:35Z",
+      "side": 1,
+      "message": "This CL as currently written does \"ignore uncompressed field altogether if the compressed one is present\". See line 341.",
+      "parentUuid": "6280130a_c963722a",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
