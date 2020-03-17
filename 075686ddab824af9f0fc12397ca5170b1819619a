@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0dfdd15_18ab3a69",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-17T23:53:16Z",
+      "side": 1,
+      "message": "We still need to add the uuid *somewhere*, either here or in the recipe. I prefer keeping it here because\n* we already have an established flow of returning a gsUrl from this binary,\n* if push that uid creation onto the users of the binary and some user forgets to add the uid, they\u0027ll end up filling the top level directory with garbage.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "075686ddab824af9f0fc12397ca5170b1819619a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
