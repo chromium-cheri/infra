@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "415c1d08_77e6bd2d",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T16:53:12Z",
+      "side": 1,
+      "message": "See comment in tracker_bizobj.py\njust a one-line dict comprehension here would be more readable. No need to wrap it in another method.",
+      "revId": "10c17015236f6631ebc53c203bc1c248f957fb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b58239_0f5510cd",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T16:53:12Z",
+      "side": 1,
+      "message": "This is a good change. given that we\u0027re in a for-loop, the dict should definitely have been calculated before hand, rather than research all the fields in config.",
+      "revId": "10c17015236f6631ebc53c203bc1c248f957fb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29605938_c081bed3",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T16:53:12Z",
+      "side": 1,
+      "message": "We may or may not have been consistent with this in the past, \nbut let\u0027s not merge the steps that \"validate and set mr.error messages for potential mistakes made by our UI users\" with steps that do sanity check asserts which expose bugs in our own code or expose some hacker trying to do an exploit.\n\nIn other words, let\u0027s keep these ValidateCustomFields as is and add the permission checking (\"sanity checking\" because we\u0027re checking that something impossible did not happen) outside of this method in the servlet itself.\n\nthat does mean that we\u0027ll have to calculate the dict of fields twice, but it is not worth making this micro optimization at the expense of readability and code organization. Computers are fast and will manage, humans reading code need as much help as they can get.",
+      "revId": "10c17015236f6631ebc53c203bc1c248f957fb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41e43c9_b37d4088",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T16:53:12Z",
+      "side": 1,
+      "message": "I\u0027d say that a method just for this seems like more overhead than necessary.\nSee Dict Comprehension in Python:\nhttps://www.python.org/dev/peps/pep-0274/\n\nthis entire method can be expressed with\n```fds_by_id \u003d {fd.field_id: fd for fd in config.field_defs}```\n\nWhen to use:\nThe benefit of list and dict comprehension is that it can often\nfit, otherwise for-loop multi-line expressions, into one simple, very readable line.\nSo use list/dict comprehension when you can do it in 1-2 lines.\n\ne.g. \n```\nresult \u003d [complicated_transform(x)\n            for x in iterable if predicate(x)]\n```\nif you need three lines, best to go back to using a for-loop.\n\nSo instead of adding an enitrely new method,\ni would go with adding the one-line dict comprehension wherever you need it.",
+      "revId": "10c17015236f6631ebc53c203bc1c248f957fb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
