@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "8e7e416a_29717de6",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-17T22:19:29Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "e044bd8e_ccb7acc3",
+      "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68f2412f_125fa774",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-17T22:19:29Z",
+      "side": 1,
+      "message": "It\u0027s a little surprising to me for this to not throw permission exception if user doesn\u0027t meet the criteria for the HotlistPrivacy. Where is that enforced?",
+      "range": {
+        "startLine": 2819,
+        "startChar": 0,
+        "endLine": 2819,
+        "endChar": 13
+      },
+      "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83080a8b_72879a10",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 1
@@ -30,6 +71,24 @@
       "writtenOn": "2020-03-17T21:43:51Z",
       "side": 1,
       "message": "FYI, I don\u0027t think it\u0027s necessary, or even a good idea/makes sense, for all other resources to have \n\u003cresource\u003e_\u003crole\u003e_PERMISSIONS \u003d []\ndefined.\nThese just happened to already be defined for Hotlists.\nI think for most other resources, the list of resources will be created within the ListFooPermissions method itself.",
+      "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08ff804e_3ca309a8",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-17T22:19:29Z",
+      "side": 1,
+      "message": "SGTM - comment in the code?",
+      "parentUuid": "83080a8b_72879a10",
       "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
