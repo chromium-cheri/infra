@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57f752d2_5f93ad22",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-17T23:43:51Z",
+      "side": 1,
+      "message": "In the current form the business logic of what information is required to construct a results dir is duplicated across validation and run. When adding a third way of getting the local path in the future, it\u0027s very easy to forget to add it to validation.\n\nIt\u0027s more sustainable to encapsulate the logic into a helper function getLocalPath and simply check for getLocalPath(...) \u003d\u003d \"\" in the validator.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "9706517aa601df8cd9035178fa6008e67ddf9873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda99ec8_769aa126",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-17T23:43:51Z",
+      "side": 1,
+      "message": "It just occurred to me: this cleanup logic was added under the assumption that the sync offload dir is not inside the results dir and hence needs to be cleaned up separately. This assumption is no longer true. Moreover, in the cases when localPath is nested under the main results dir, the desired behavior is to *not* clean it up, so that it also ends up inside the \"complete\" results offloaded asynchronously by gs_offloader.\n\nPossible ways going forward:\n- Get rid of the cleanup altogether and document that the caller is responsible for cleanup in the cmd description.\n- Only clean up when the localPath is explicitly provided. I\u0027m not a fan of this solution, since it results in heterogeneous behavior.\n\nDoes not have to be fixed in this CL, but something to keep in mind before we roll this out widely.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "9706517aa601df8cd9035178fa6008e67ddf9873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
