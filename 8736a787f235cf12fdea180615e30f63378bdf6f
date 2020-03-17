@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85584cf8_00b5d65c",
+        "filename": "go/src/infra/appengine/unified-fleet/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T05:20:52Z",
+      "side": 1,
+      "message": "Ack, done",
+      "parentUuid": "0b2cef5a_e81c95ef",
+      "range": {
+        "startLine": 13,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "8736a787f235cf12fdea180615e30f63378bdf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5d5341b_b42d0474",
         "filename": "go/src/infra/appengine/unified-fleet/app.yaml",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-17T00:20:55Z",
       "side": 1,
       "message": "this has to be /usr/local/bin/start, it\u0027s how the server binary is started on GAE",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "8736a787f235cf12fdea180615e30f63378bdf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b36d65_4c678f11",
+        "filename": "go/src/infra/appengine/unified-fleet/app.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T05:20:52Z",
+      "side": 1,
+      "message": "tested with dev gae instance by connecting to the API, actually they both work?\n\nbut changed to /usr/local/bin/start as ./ufs-service is a customized name",
+      "parentUuid": "c5d5341b_b42d0474",
       "range": {
         "startLine": 14,
         "startChar": 2,
