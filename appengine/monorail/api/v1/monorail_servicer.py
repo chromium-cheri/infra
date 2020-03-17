@@ -22,7 +22,6 @@ from components.prpc import server
 from infra_libs.ts_mon.common import http_metrics
 
 import settings
-from api.v1 import converters
 from framework import authdata
 from framework import exceptions
 from framework import framework_constants
@@ -74,7 +73,6 @@ class MonorailServicer(object):
     # RefreshToken method to check the token with a longer expiration and
     # generate a new one.
     self.xsrf_timeout = xsrf_timeout or xsrf.TOKEN_TIMEOUT_SEC
-    self.converter = None
 
   def Run(
       self, handler, request, prpc_context,
@@ -113,7 +111,7 @@ class MonorailServicer(object):
       self.AssertBaseChecks(request, metadata)
       requester_auth = self.GetAndAssertRequesterAuth(
           cnxn, metadata, self.services)
-      logging.info('request proto is:\n%r\n', request)
+      logging.info('request proto is:\n%r\n', requester_auth.email)
       logging.info('requester is %r', requester_auth.email)
 
       if self.rate_limiter:
@@ -122,8 +120,6 @@ class MonorailServicer(object):
       mc.auth = requester_auth
       if not perms:
         mc.LookupLoggedInUserPerms(self.GetRequestProject(mc.cnxn, request))
-
-      self.converter = converters.Converter(mc, self.services)
       response = handler(self, mc, request)
 
     except Exception as e:
@@ -284,14 +280,13 @@ class MonorailServicer(object):
   def GetRequestProject(self, cnxn, request):
     """Return the Project business object that the user is viewing or None."""
     if hasattr(request, 'project_name'):
-      project = self.services.project.GetProjectByName(
-          cnxn, request.project_name)
-      if not project:
-        logging.info(
-            'Request has project_name: %r but it does not exist.',
-            request.project_name)
-        return None
-      return project
+        project = self.services.project.GetProjectByName(
+            cnxn, request.project_name)
+        if not project:
+          logging.info('Request has project_name: %r but it does not exist.',
+                       request.project_name)
+          return None
+        return project
     else:
       return None
 

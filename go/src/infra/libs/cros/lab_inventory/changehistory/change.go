@@ -10,7 +10,6 @@ import (
 	"sort"
 	"time"
 
-	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/chromiumos/infra/proto/go/lab"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
@@ -19,22 +18,8 @@ import (
 	"infra/libs/cros/lab_inventory/utils"
 )
 
-// LifeCycleEvent is the type for all life cycle events, e.g. deployment,
-// decommission, etc.
-type LifeCycleEvent string
-
-const (
-	// DatastoreKind is the datastore kind.
-	DatastoreKind = "ChangeHistory"
-
-	lifeCycleEventLabel = "LIFE_CYCLE_EVENT"
-
-	// LifeCycleDeployment indicates the deployment of a device.
-	LifeCycleDeployment LifeCycleEvent = "DEPLOYMENT"
-
-	// LifeCycleDecomm indicates the decommission of a device.
-	LifeCycleDecomm LifeCycleEvent = "DECOMMISSION"
-)
+// DatastoreKind is the datastore kind.
+const DatastoreKind = "ChangeHistory"
 
 // Change tracks the change of a ChromeOSDevice.
 type Change struct {
@@ -57,34 +42,6 @@ type Changes []Change
 type changeReasonKeyType struct{}
 
 var changeReasonKey changeReasonKeyType
-
-// LogDeployment logs the deployment of a ChromeOSDevice.
-func (c *Changes) LogDeployment(id, hostname string) {
-	deployment := Change{
-		DeviceID: id,
-		Hostname: hostname,
-		Label:    lifeCycleEventLabel,
-		// Set the event to both old and new value so queries might be more
-		// convenient.
-		OldValue: string(LifeCycleDeployment),
-		NewValue: string(LifeCycleDeployment),
-	}
-	*c = append(*c, deployment)
-}
-
-// LogDecommission logs the decommission of a ChromeOSDevice.
-func (c *Changes) LogDecommission(id, hostname string) {
-	decomm := Change{
-		DeviceID: id,
-		Hostname: hostname,
-		Label:    lifeCycleEventLabel,
-		// Set the event to both old and new value so queries might be more
-		// convenient.
-		OldValue: string(LifeCycleDecomm),
-		NewValue: string(LifeCycleDecomm),
-	}
-	*c = append(*c, decomm)
-}
 
 func (c *Changes) log(label string, oldValue interface{}, newValue interface{}) {
 	oldValueStr := fmt.Sprintf("%v", oldValue)
@@ -115,9 +72,7 @@ func (c Changes) SaveToDatastore(ctx context.Context) error {
 		c[i].ByWhomName = user.Name
 		c[i].ByWhomEmail = user.Email
 		c[i].Comment = reason
-		if c[i].Updated.IsZero() {
-			c[i].Updated = now
-		}
+		c[i].Updated = now
 	}
 	if err := datastore.Put(ctx, c); err != nil {
 		return errors.Annotate(err, "failed to save changes to datastore").Err()
@@ -157,9 +112,6 @@ func LogDutStateChanges(hostname string, old *lab.DutState, newData *lab.DutStat
 
 // LogChromeOSDeviceChanges logs the change of the given ChromeOSDevice.
 func LogChromeOSDeviceChanges(old *lab.ChromeOSDevice, newData *lab.ChromeOSDevice) (changes Changes) {
-	changes.log("serial_number", old.GetSerialNumber(), newData.GetSerialNumber())
-	changes.log("manufacturing.config_id", old.GetManufacturingId().GetValue(), newData.GetManufacturingId().GetValue())
-	changes = append(changes, logDeviceConfigID(old.GetDeviceConfigId(), newData.GetDeviceConfigId())...)
 	changes = append(changes, logDutChange(old.GetDut(), newData.GetDut())...)
 	changes = append(changes, logLabstationChange(old.GetLabstation(), newData.GetLabstation())...)
 
@@ -227,18 +179,6 @@ func logServoChange(old *lab.Servo, newData *lab.Servo) (changes Changes) {
 		servo = newData
 	}
 	changes.log(fmt.Sprintf("servo.%v", servo.ServoSerial), old, newData)
-	return
-}
-
-func logDeviceConfigID(old *device.ConfigId, newData *device.ConfigId) (changes Changes) {
-	if old == nil || newData == nil {
-		changes.log("DeviceConfigID", old, newData)
-		return
-	}
-	changes.log("platform_id", old.GetPlatformId().GetValue(), newData.GetPlatformId().GetValue())
-	changes.log("model_id", old.GetModelId().GetValue(), newData.GetModelId().GetValue())
-	changes.log("variant_id", old.GetVariantId().GetValue(), newData.GetVariantId().GetValue())
-	changes.log("brand_id", old.GetBrandId().GetValue(), newData.GetBrandId().GetValue())
 	return
 }
 

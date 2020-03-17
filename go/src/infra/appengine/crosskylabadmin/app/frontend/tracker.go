@@ -63,20 +63,14 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
 	}
 
-	dutState, ok := clients.DutStateRevMap[req.GetTargetDutState()]
-	if !ok {
-		return nil, fmt.Errorf("DutState=%#v does not map to swarming value", req.GetTargetDutState())
-	}
-
 	// Schedule admin tasks to idle DUTs.
 	dims := make(strpair.Map)
-	dims[clients.DutStateDimensionKey] = []string{dutState}
-	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, dims)
+	dims[clients.DutOSDimensionKey] = []string{"OS_TYPE_CROS"}
+	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, strpair.Map{})
 	if err != nil {
-		reason := fmt.Sprintf("failed to list alive idle cros bots with dut_state %q", dutState)
-		return nil, errors.Annotate(err, reason).Err()
+		return nil, errors.Annotate(err, "failed to list alive idle cros bots").Err()
 	}
-	logging.Infof(ctx, "successfully get %d alive idle cros bots with dut_state %q.", len(bots), dutState)
+	logging.Infof(ctx, "successfully get %d alive idle cros bots.", len(bots))
 
 	// Parse DUT name to schedule tasks for readability.
 	repairDUTs, resetDUTs := identifyBots(ctx, bots)
@@ -227,22 +221,19 @@ func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) (re
 	repairDUTs = make([]string, 0, len(bots))
 	resetDUTs = make([]string, 0, len(bots))
 	for _, b := range bots {
+		s := clients.GetStateDimension(b.Dimensions)
 		dims := swarming_utils.DimensionsMap(b.Dimensions)
 		os, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
 		n, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
 		if err != nil {
 			logging.Warningf(ctx, "failed to obtain DUT name for bot %q", b.BotId)
 			continue
-		} else if os == "OS_TYPE_LABSTATION" {
-			continue
 		}
-
-		s := clients.GetStateDimension(b.Dimensions)
-		if s == fleet.DutState_NeedsRepair || s == fleet.DutState_RepairFailed {
+		if os != "OS_TYPE_LABSTATION" && (s == fleet.DutState_NeedsRepair || s == fleet.DutState_RepairFailed) {
 			logging.Infof(ctx, "DUT: %s - Needs repair", n)
 			repairDUTs = append(repairDUTs, n)
-
-		} else if s == fleet.DutState_NeedsReset {
+		}
+		if os != "OS_TYPE_LABSTATION" && s == fleet.DutState_NeedsReset {
 			logging.Infof(ctx, "DUT: %s - Needs reset", n)
 			resetDUTs = append(resetDUTs, n)
 		}
@@ -260,12 +251,17 @@ func identifyLabstationsForRepair(ctx context.Context, bots []*swarming.Swarming
 			logging.Warningf(ctx, "failed to obtain os type for bot %q", b.BotId)
 			continue
 		}
+		pool, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutPoolDimensionKey)
+		if err != nil {
+			logging.Warningf(ctx, "failed to obtain pool label for bot %q", b.BotId)
+			continue
+		}
 		n, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
 		if err != nil {
 			logging.Warningf(ctx, "failed to obtain DUT name for bot %q", b.BotId)
 			continue
 		}
-		if os == "OS_TYPE_LABSTATION" {
+		if os == "OS_TYPE_LABSTATION" && pool == "labstation_main" {
 			dutNames = append(dutNames, n)
 		}
 	}

@@ -19,12 +19,12 @@ import {
   userIsMember,
 } from 'shared/helpers.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
-import 'elements/framework/dialogs/mr-change-columns/mr-change-columns.js';
 import 'elements/framework/mr-button-bar/mr-button-bar.js';
 import 'elements/framework/mr-dropdown/mr-dropdown.js';
 import 'elements/framework/mr-issue-list/mr-issue-list.js';
 // eslint-disable-next-line max-len
 import 'elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js';
+import '../dialogs/mr-change-columns/mr-change-columns.js';
 import '../mr-mode-selector/mr-mode-selector.js';
 
 export const DEFAULT_ISSUES_PER_PAGE = 100;
@@ -288,7 +288,7 @@ export class MrListPage extends connectStore(LitElement) {
       },
       {
         icon: 'table_chart', text: 'Change columns',
-        handler: this.openColumnsDialog.bind(this),
+        handler: this.changeColumns.bind(this),
       },
       {icon: 'more_vert', text: 'More actions...', items: [
         {text: 'Flag as spam', handler: () => this._flagIssues(true)},
@@ -508,7 +508,7 @@ export class MrListPage extends connectStore(LitElement) {
   /**
    * Opens the the column selector.
    */
-  openColumnsDialog() {
+  changeColumns() {
     this.shadowRoot.querySelector('mr-change-columns').open();
   }
 

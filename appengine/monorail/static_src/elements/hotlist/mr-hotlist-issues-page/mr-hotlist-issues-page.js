@@ -7,7 +7,6 @@ import {defaultMemoize} from 'reselect';
 
 import {relativeTime}
   from 'elements/chops/chops-timestamp/chops-timestamp-helpers.js';
-import {issueRefToName} from 'shared/converters.js';
 import {DEFAULT_ISSUE_FIELD_LIST} from 'shared/issue-fields.js';
 
 import {store, connectStore} from 'reducers/base.js';
@@ -16,8 +15,6 @@ import * as project from 'reducers/project.js';
 import * as sitewide from 'reducers/sitewide.js';
 
 import 'elements/chops/chops-filter-chips/chops-filter-chips.js';
-import 'elements/framework/dialogs/mr-change-columns/mr-change-columns.js';
-import 'elements/framework/mr-button-bar/mr-button-bar.js';
 import 'elements/framework/mr-issue-list/mr-issue-list.js';
 import 'elements/hotlist/mr-hotlist-header/mr-hotlist-header.js';
 
@@ -40,14 +37,11 @@ export class _MrHotlistIssuesPage extends LitElement {
         margin: 16px 24px;
       }
       div {
-        align-items: center;
         display: flex;
+        align-items: center;
       }
       chops-filter-chips {
         margin-left: 6px;
-      }
-      mr-button-bar {
-        margin: 16px 24px 8px 24px;
       }
     `;
   }
@@ -84,66 +78,33 @@ export class _MrHotlistIssuesPage extends LitElement {
         ></chops-filter-chips>
       </div>
 
-      <mr-button-bar .items=${this._buttonBarItems()}></mr-button-bar>
-
       <mr-issue-list
         .issues=${items}
         .projectName=${projectName}
         .columns=${this._columns}
         .defaultFields=${DEFAULT_HOTLIST_FIELDS}
         .extractFieldValues=${this._extractFieldValues.bind(this)}
-        .rerank=${this._rerankItems.bind(this)}
+        .rerank=${this._rerank.bind(this)}
         ?selectionEnabled=${true}
-        @selectionChange=${this._onSelectionChange}
       ></mr-issue-list>
-
-      <mr-change-columns .columns=${this._columns}></mr-change-columns>
     `;
-  }
-
-  /**
-   * @return {Array<MenuItem>}
-   */
-  _buttonBarItems() {
-    if (this._selected.length) {
-      return [
-        {icon: 'remove', text: 'Remove', handler: this._removeItems.bind(this)},
-        // TODO(dtu): Implement this action.
-        // {icon: 'forward', text: 'Add to another hotlist'},
-      ];
-    } else {
-      return [
-        // TODO(dtu): Implement this action.
-        // {icon: 'add', text: 'Add issues'},
-        {
-          icon: 'table_chart',
-          text: 'Change columns',
-          handler: this._openColumnsDialog.bind(this),
-        },
-      ];
-    }
   }
 
   /** @override */
   static get properties() {
     return {
-      // Populated from Redux.
       _hotlist: {type: Object},
       _items: {type: Array},
       _columns: {type: Array},
       _issue: {type: Object},
       _extractFieldValuesFromIssue: {type: Object},
-
-      // Populated from events.
       _filter: {type: Object},
-      _selected: {type: Array},
     };
   };
 
   /** @override */
   constructor() {
     super();
-
     /** @type {?HotlistV3} */
     this._hotlist = null;
     /** @type {Array<HotlistIssue>} */
@@ -156,11 +117,8 @@ export class _MrHotlistIssuesPage extends LitElement {
      * @return {Array<string>}
      */
     this._extractFieldValuesFromIssue = (_issue, _fieldName) => [];
-
     /** @type {Object<string, boolean>} */
     this._filter = {Open: true};
-    /** @type {Array<string>} */
-    this._selected = [];
   }
 
   /**
@@ -189,27 +147,12 @@ export class _MrHotlistIssuesPage extends LitElement {
   }
 
   /**
-   * @param {CustomEvent} e A selectionChange event fired by <mr-issue-list>.
-   */
-  _onSelectionChange(e) {
-    this._selected = e.target.selectedIssues.map(issueRefToName);
-  }
-
-  /** Opens a dialog to change the columns shown in the issue list. */
-  _openColumnsDialog() {
-    this.shadowRoot.querySelector('mr-change-columns').open();
-  }
-
-  /** Removes items from the hotlist, dispatching an action to Redux. */
-  async _removeItems() {}
-
-  /**
-   * Reranks items in the hotlist, dispatching an action to Redux.
+   * Reranks items in the hotlist, dispatching the action to the Redux store.
    * @param {Array<String>} items The names of the HotlistItems to move.
    * @param {number} index The index to insert the moved items.
    * @return {Promise<void>}
    */
-  async _rerankItems(items, index) {}
+  async _rerank(items, index) {}
 };
 
 /** Redux-connected version of _MrHotlistIssuesPage. */
@@ -238,13 +181,7 @@ export class MrHotlistIssuesPage extends connectStore(_MrHotlistIssuesPage) {
   }
 
   /** @override */
-  async _removeItems() {
-    const action = hotlist.removeItems(this._hotlist.name, this._selected);
-    await store.dispatch(action);
-  }
-
-  /** @override */
-  async _rerankItems(items, index) {
+  async _rerank(items, index) {
     // The index given from <mr-issue-list> includes only the items shown in
     // the list and excludes the items that are being moved. So, we need to
     // count the hidden items.
