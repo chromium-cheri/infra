@@ -115,6 +115,9 @@ export class MrHeader extends connectStore(LitElement) {
         .hamburger-icon:hover {
           text-decoration: none;
         }
+        a.button.new-issue-link {
+          margin: 0 16px;
+        }
       `,
     ];
   }
@@ -136,7 +139,11 @@ export class MrHeader extends connectStore(LitElement) {
         .queryParams=${this.queryParams}
         .issueEntryUrl=${this.issueEntryUrl}
       ></mr-keystrokes>
-      <a href="/p/${this.projectName}/issues/list" class="home-link">
+      <a
+        href="/p/${this.projectName}/issues/list"
+        class="home-link"
+        title=${this.presentationConfig.projectSummary}
+      >
         ${this.projectThumbnailUrl ? html`
           <img
             class="project-logo"
@@ -147,10 +154,9 @@ export class MrHeader extends connectStore(LitElement) {
       </a>
       <mr-dropdown
         class="project-selector"
-        .text=${this.projectName}
         .items=${this._projectDropdownItems}
         menuAlignment="left"
-        title=${this.presentationConfig.projectSummary}
+        title="Switch projects"
       ></mr-dropdown>
       <a class="button emphasized new-issue-link" href=${this.issueEntryUrl}>
         New issue
