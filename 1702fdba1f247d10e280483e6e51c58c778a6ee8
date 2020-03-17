@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e044bd8e_ccb7acc3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T21:43:51Z",
+      "side": 1,
+      "message": "open to feedback. This would have gone into the method docstring, but since it would be the exact same for all other ListFooPermissions, I though maybe we could pull it out here.",
+      "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83080a8b_72879a10",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-17T21:43:51Z",
+      "side": 1,
+      "message": "FYI, I don\u0027t think it\u0027s necessary, or even a good idea/makes sense, for all other resources to have \n\u003cresource\u003e_\u003crole\u003e_PERMISSIONS \u003d []\ndefined.\nThese just happened to already be defined for Hotlists.\nI think for most other resources, the list of resources will be created within the ListFooPermissions method itself.",
+      "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
