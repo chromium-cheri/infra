@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0941e443_499a52db",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-03-17T20:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e3c93fb_57e4a2a6",
+      "range": {
+        "startLine": 48,
+        "startChar": 84,
+        "endLine": 48,
+        "endChar": 87
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ec6bf1a_25dcf4db",
         "filename": "recipes/recipe_modules/cloudkms/api.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee9a9ff_e3b55fde",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-03-17T20:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec6bf1a_25dcf4db",
+      "range": {
+        "startLine": 54,
+        "startChar": 66,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "1531460b_0ab16d65",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-03-17T20:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a0fbac6_014182b7",
+      "range": {
+        "startLine": 56,
+        "startChar": 37,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13d445f5_f82b796c",
         "filename": "recipes/recipe_modules/cloudkms/api.py",
         "patchSetId": 3
@@ -139,6 +211,30 @@
       "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691f3555_dd645328",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2020-03-17T20:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d445f5_f82b796c",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 117
+      },
+      "revId": "e8be052e0139466c858a122d2caf00090e5cd554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
