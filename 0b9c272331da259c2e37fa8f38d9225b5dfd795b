@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cbe8f562_cdc4c805",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-17T17:57:43Z",
+      "side": 1,
+      "message": "I *do* want to fail the entire run if parsing the wired format into a proto fails. This type of error is common when there\u0027s a discrepancy between the sender and the receiver and often creeps up in the edge cases.\n\nThe empty string indeed should be treated in the same way as an absent response. IMO it\u0027s clearer to explicitly check for an empty string rather than return an error and swallow it.",
+      "parentUuid": "5bea7aeb_a712a2e4",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 81
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38a064a0_277e1c53",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 1
@@ -116,6 +140,30 @@
       "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0adf047f_e6459a5e",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-17T17:57:43Z",
+      "side": 1,
+      "message": "Indeed, I didn\u0027t notice the additional check inside the if. Which in itself suggests an issue with the code readability.\n\nOne way to make the control flow clearer is to have a getResponses function with an early return.",
+      "parentUuid": "579cfb12_43bd7374",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "revId": "0b9c272331da259c2e37fa8f38d9225b5dfd795b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
