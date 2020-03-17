@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7884a2ef_c53f74b9",
+        "filename": "go/src/infra/appengine/unified-fleet/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "Modify it to \"build and run\". add the run command",
+      "parentUuid": "ffbc4654_5075527c",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a13b2aa_821a763d",
         "filename": "go/src/infra/appengine/unified-fleet/Makefile",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c85db38_b1f5f5c3",
+        "filename": "go/src/infra/appengine/unified-fleet/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a13b2aa_821a763d",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ed0145c4_391c1f2c",
+        "filename": "go/src/infra/appengine/unified-fleet/app.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316488ac_92e04840",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf7a9ef6_ae72243b",
         "filename": "go/src/infra/appengine/unified-fleet/app.yaml",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5788406f_66fe8df3",
+        "filename": "go/src/infra/appengine/unified-fleet/app.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf7a9ef6_ae72243b",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17436ab1_559057a0",
         "filename": "go/src/infra/appengine/unified-fleet/app/site/site.go",
         "patchSetId": 6
@@ -105,6 +201,30 @@
       "writtenOn": "2020-03-16T21:50:32Z",
       "side": 1,
       "message": "what\u0027s wrong with using exiting defaults?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa12e8d_ee90dba2",
+        "filename": "go/src/infra/appengine/unified-fleet/app/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "I see, before it\u0027s because that my self-defined opts doesn\u0027t set adminPort. As switches to use server.Main(), remove these.",
+      "parentUuid": "17436ab1_559057a0",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "8c248df2_33e00927",
+        "filename": "go/src/infra/appengine/unified-fleet/app/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "make sense, removed",
+      "parentUuid": "83fdf3d1_58fd0199",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de1992a0_16b38c9b",
         "filename": "go/src/infra/appengine/unified-fleet/app/site/site.go",
         "patchSetId": 6
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7adc7c72_e644a240",
+        "filename": "go/src/infra/appengine/unified-fleet/app/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "Removed, copy what the reference does.",
+      "parentUuid": "de1992a0_16b38c9b",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "66923f89_74d30301",
         "filename": "go/src/infra/appengine/unified-fleet/main.go",
         "patchSetId": 6
@@ -174,6 +342,30 @@
       "writtenOn": "2020-03-16T21:50:32Z",
       "side": 1,
       "message": "This can be replaced with:\n\n  server.Main(nil, nil, func(srv *server.Server) error {\n    frontend.InstallServices(srv.PRPC)\n    return nil\n  })\n\nIt does inside: SeedRandomly, parsing CLI flags, detecting GAE, and running the serving loop.\n\nOr if you want to keep using custom options:\n\n  opts :\u003d server.Options{...}\n  ...\n  server.Main(\u0026opts, nil, func(srv *server.Server) error {\n    frontend.InstallServices(srv.PRPC)\n    return nil\n  })\n\nIf you want to use Cloud Datastore in the future:\n\n  modules :\u003d []module.Module{\n      gaeemulation.NewModuleFromFlags(),\n  }\n  server.Main(nil, modules, func(srv *server.Server) error {\n    ...\n  })",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "ed4ed3c1917a619e43dbbc4dcb39d0f8334ded45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a904c0a1_dd7dd1b0",
+        "filename": "go/src/infra/appengine/unified-fleet/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T00:09:32Z",
+      "side": 1,
+      "message": "Done, switch to use server.Main()",
+      "parentUuid": "66923f89_74d30301",
       "range": {
         "startLine": 19,
         "startChar": 0,
