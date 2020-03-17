@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "24df1ebd_38080e70",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T02:09:31Z",
+      "side": 1,
+      "message": "Ah, got it.\n\n\u003e What build system are you using?\n\nIn catapult, it\u0027s `make` and some ad-hoc Python deployment/build scripts. 😞",
+      "parentUuid": "1f32f261_d1dab9c6",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02a43f5e_b616b7c7",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 1
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "perhaps cloud endpoints adds timeouts and updates rpc stackdriver metrics, but i don\u0027t see how cloud endpoints would help with the rest. How would the ESP container know that your container is healthy without healthchecks on your side? how would your container know when is it safe to exit(0) on sigterm without tracking in-flight connections, etc",
       "parentUuid": "aa4cd79c_58c970ad",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4041e17b_bf95764c",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-17T02:09:31Z",
+      "side": 1,
+      "message": "It does healthchecks (see the -z flag), and for gRPC there\u0027s a protocol for health-checks:\n\nhttps://github.com/grpc/grpc/blob/master/doc/health-checking.md\n\nThere\u0027s the part where GKE needs to be able to check whether a pod is healthy, and that\u0027s achieved with a grpc-supported CLI tool for health checks for any compliant gRPC server:\n\nhttps://github.com/grpc-ecosystem/grpc-health-probe/\n\nGKE manages whether a pod is ready/live before marking it as serving, and the ESP lives in the same pod for proxying requests made through the Endpoints v2 API.\n\nThis lets us then implement whatever service-specific health/readiness checks with the same gRPC protocol that can be used in GKE. In our case, really, there\u0027s not much set-up except for maybe establishing a Spanner client and ensuring we can reach whatever other back-ends we depend on.\n\nDoes this answer the question?",
+      "parentUuid": "a64aad57_717d769c",
       "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
