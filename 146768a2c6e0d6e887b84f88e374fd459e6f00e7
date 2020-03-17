@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "975b6920_583f4d63",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-17T05:25:20Z",
+      "side": 1,
+      "message": "not sure if you want to force to run strings.ToUpper() here to ensure it\u0027s upper, just like line 152",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 35
+      },
+      "revId": "146768a2c6e0d6e887b84f88e374fd459e6f00e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
