@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92b15fbd_d08fe56f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2020-03-17T23:51:17Z",
+      "side": 1,
+      "message": "Nit: Maybe \"The expiration timeout in minutes of ...\"",
+      "revId": "7f0038b68decadbf3ab84726307c80efecacf9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363e35e4_3a9cbf88",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2020-03-17T23:51:17Z",
+      "side": 1,
+      "message": "Any reason for the extra space here?",
+      "revId": "7f0038b68decadbf3ab84726307c80efecacf9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
