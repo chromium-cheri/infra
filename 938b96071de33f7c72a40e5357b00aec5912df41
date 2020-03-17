@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1afbb567_085dac71",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-17T23:48:59Z",
+      "side": 1,
+      "message": "First thing I noticed, why change this?\n\nSecond thing, assuming that you moved this to match the order of d, s above, shouldn\u0027t the d equals check be moved above WriteLabTostring?",
+      "revId": "938b96071de33f7c72a40e5357b00aec5912df41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
