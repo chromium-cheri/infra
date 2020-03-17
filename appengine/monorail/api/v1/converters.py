@@ -13,12 +13,14 @@ from google.protobuf import timestamp_pb2
 from api import resource_name_converters as rnc
 from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import issue_objects_pb2
+from api.v1.api_proto import project_objects_pb2
 from api.v1.api_proto import user_objects_pb2
 
 from framework import exceptions
 from framework import framework_bizobj
 from framework import framework_helpers
 from proto import tracker_pb2
+from tracker import tracker_bizobj as tbo
 
 
 class Converter(object):
@@ -358,3 +360,232 @@ class Converter(object):
       return issue_objects_pb2.Issue.ApprovalStatus.Value('NOT_APPROVED')
     else:
       raise ValueError('Unrecognized tracker_pb2.ApprovalStatus enum')
+
+  # Projects
+
+  def ConvertIssueTemplates(self, project_id, templates):
+    # type: (int, Sequence[proto.tracker_pb2.TemplateDef]) ->
+    #     Sequence[api_proto.project_objects_pb2.IssueTemplate]
+    """Convert a Sequence of TemplateDefs to protoc IssueTemplates.
+
+    Args:
+      project_id: ID of the Project the templates belong to.
+      templates: Sequence of TemplateDef protorpc objects.
+
+    Returns:
+      Sequence of protoc IssueTemplate in the same order they are given in
+      `templates`. In the rare event that any templates are not found,
+      they will be omitted from the result.
+    """
+    api_templates = []
+
+    resource_names_dict = rnc.ConvertTemplateNames(
+        self.cnxn, project_id, [template.template_id for template in templates],
+        self.services)
+
+    project = self.services.project.GetProject(self.cnxn, project_id)
+
+    for template in templates:
+      if template.template_id not in resource_names_dict:
+        logging.info(
+            'Ignoring template referencing a non-existent template id: %s',
+            template.template_id)
+        continue
+      name = resource_names_dict.get(template.template_id)
+      summary_must_be_edited = template.summary_must_be_edited
+      template_privacy = self._ComputeTemplatePrivacy(template)
+      default_owner = self._ComputeTemplateDefaultOwner(template)
+      component_required = template.component_required
+      admins = self.ConvertUsers(template.admin_ids, project).values()
+      issue = self._FillIssueFromTemplate(template, project_id)
+      api_templates.append(
+          project_objects_pb2.IssueTemplate(
+              name=name,
+              issue=issue,
+              summary_must_be_edited=summary_must_be_edited,
+              template_privacy=template_privacy,
+              default_owner=default_owner,
+              component_required=component_required,
+              admins=admins))
+
+    return api_templates
+
+  def _FillIssueFromTemplate(self, template, project_id):
+    # type: (proto.tracker_pb2.TemplateDef, int) ->
+    #     api_proto.issue_objects_pb2.Issue
+    """Convert a TemplateDef to its embedded protoc Issue.
+
+    Args:
+      template: TemplateDef protorpc objects.
+      project_id: ID of the Project the template belongs to.
+
+    Returns:
+      protoc Issue filled with data from given `template`.
+    """
+    # name = Not set
+    summary = template.summary
+    state = issue_objects_pb2.IssueContentState.Value('ACTIVE')
+    status = issue_objects_pb2.Issue.StatusValue(
+        status=rnc.ConvertStatusDefName(
+            self.cnxn, template.status, project_id, self.services),
+        derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICIT'))
+    description = template.content
+    # reporter = Not set
+    owner = None
+    if template.owner_id is not None:
+      owner = issue_objects_pb2.Issue.UserValue(
+          user=rnc.ConvertUserNames([template.owner_id]).get(template.owner_id))
+    # cc_users = Templates do not set this field
+    labels = self.ConvertTemplateLabels(template.labels, project_id)
+    components_dict = rnc.ConvertComponentDefNames(
+        self.cnxn, template.component_ids, project_id, self.services)
+    components = map(
+        lambda component_resource_name: issue_objects_pb2.Issue.ComponentValue(
+            component=component_resource_name,
+            derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICIT')),
+        components_dict.values())
+    non_enum_field_values = self.ConvertFieldValues(
+        template.field_values, project_id, template.phases)
+    enum_field_values = self.ConvertEnumFieldValues(template.labels, project_id)
+    field_values = non_enum_field_values + enum_field_values
+    # blocked_on_issue_refs = Templates do not set this field
+    # blocking_issue_refs = Templates do not set this field
+    # create_time = Templates do not set this field
+    # close_time = Templates do not set this field
+    # modify_time = Templates do not set this field
+    # component_modify_time = Templates do not set this field
+    # status_modify_time = Templates do not set this field
+    # owner_modify_time = Templates do not set this field
+    # attachment_count = Templates do not set this field
+    # star_count = Templates do not set this field
+    approval_values = self.ConvertApprovalValues(
+        template.approval_values, project_id, template.phases)
+    phases = self._ComputeTemplatePhases(template)
+
+    filled_issue = issue_objects_pb2.Issue(
+        summary=summary,
+        state=state,
+        status=status,
+        description=description,
+        owner=owner,
+        labels=labels,
+        components=components,
+        field_values=field_values,
+        approval_values=approval_values,
+        phases=phases)
+    return filled_issue
+
+  def _ComputeTemplatePrivacy(self, template):
+    # type: (proto.tracker_pb2.TemplateDef) ->
+    #     api_proto.project_objects_pb2.IssueTemplate.TemplatePrivacy
+    """Convert a protorpc TemplateDef to its protoc TemplatePrivacy
+
+    Args:
+      template: protorpc TemplateDef
+
+    Returns:
+      protoc IssueTemplate.TemplatePrivacy of given `template`
+    """
+    if template.members_only:
+      return project_objects_pb2.IssueTemplate.TemplatePrivacy.Value(
+          'MEMBERS_ONLY')
+    elif template.members_only == False:
+      return project_objects_pb2.IssueTemplate.TemplatePrivacy.Value('PUBLIC')
+    else:
+      return project_objects_pb2.IssueTemplate.TemplatePrivacy.Value(
+          'TEMPLATE_PRIVACY_UNSPECIFIED')
+
+  def _ComputeTemplateDefaultOwner(self, template):
+    # type: (proto.tracker_pb2.TemplateDef) ->
+    #     api_proto.project_objects_pb2.IssueTemplate.DefaultOwner
+    """Convert a protorpc TemplateDef to its protoc DefaultOwner
+
+    Args:
+      template: protorpc TemplateDef
+
+    Returns:
+      protoc IssueTemplate.DefaultOwner of given `template`
+    """
+    if template.owner_defaults_to_member:
+      return project_objects_pb2.IssueTemplate.DefaultOwner.Value(
+          'PROJECT_MEMBER_REPORTER')
+    else:
+      return project_objects_pb2.IssueTemplate.DefaultOwner.Value(
+          'DEFAULT_OWNER_UNSPECIFIED')
+
+  def _ComputeTemplatePhases(self, template):
+    # type: (proto.tracker_pb2.TemplateDef) -> Sequence[str]
+    """Convert a protorpc TemplateDef to its sorted string phases
+
+    Args:
+      template: protorpc TemplateDef
+
+    Return:
+      Sequence of strings ordered by phase rank
+    """
+    sorted_phases = sorted(template.phases, key=lambda phase: phase.rank)
+    return [phase.name for phase in sorted_phases]
+
+  def ConvertTemplateLabels(self, labels, project_id):
+    # type: (Sequence[str], int) ->
+    #     Sequence[api_proto.issue_objects_pb2.Issue.LabelValue]
+    """Convert string labels to LabelValues for non-enum-field labels
+
+    Args:
+      labels: Sequence of string labels
+      project_id: ID of the Project these labels belong to.
+
+    Return:
+      Sequence of protoc IssueValues in the same order they are given in
+      `labels` only for labels that do not represent enum field values.
+    """
+    config = self.services.config.GetProjectConfig(self.cnxn, project_id)
+    non_fd_labels, _derived_labels = tbo.ExplicitAndDerivedNonMaskedLabels(
+        labels, [], config)
+    label_dict = rnc.ConvertLabelDefNames(
+        self.cnxn, non_fd_labels, project_id, self.services)
+
+    return [
+        issue_objects_pb2.Issue.LabelValue(
+            label=label_dict.get(label),
+            derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICIT'))
+        for label in labels
+        if label in label_dict
+    ]
+
+  def ConvertEnumFieldValues(self, labels, project_id):
+    # type: (Sequence[str], int) ->
+    #     Sequence[api_proto.issue_objects_pb2.Issue.FieldValue]
+    """Convert string labels to FieldValues for enum-field labels
+
+    Args:
+      labels: Sequence of string labels
+      project_id: ID of the Project these labels belong to.
+
+    Return:
+      Sequence of protoc FieldValues only for `labels` that
+      represent enum field values.
+    """
+    config = self.services.config.GetProjectConfig(self.cnxn, project_id)
+    enum_names_by_lower = {
+        fd.field_name.lower(): fd.field_name for fd in config.field_defs if
+        fd.field_type is tracker_pb2.FieldTypes.ENUM_TYPE and not fd.is_deleted
+    }
+
+    labels_by_prefix = tbo.LabelsByPrefix(labels, enum_names_by_lower.keys())
+
+    api_fvs = []
+    for lower_field_name, values in labels_by_prefix.items():
+      field_name = enum_names_by_lower.get(lower_field_name)
+      if not field_name:
+        continue
+      api_fvs.extend(
+          [
+              issue_objects_pb2.Issue.FieldValue(
+                  field=field_name,
+                  value=value,
+                  derivation=issue_objects_pb2.Issue.Derivation.Value(
+                      'EXPLICIT')) for value in values
+          ])
+
+    return api_fvs
