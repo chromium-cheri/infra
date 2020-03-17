@@ -177,6 +177,24 @@
       "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97bce913_ac871715",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-17T02:27:07Z",
+      "side": 1,
+      "message": "yes, thanks, this answers the healthcheck question. There is a few other questions though: chrome-infra-auth integration, redis connection, tsmon integration, concurrency limiting. Perhaps it won\u0027t be hard to add grpc to server.Server when you need them. Let\u0027s resolve this for now.",
+      "parentUuid": "4041e17b_bf95764c",
+      "revId": "c664e9f0b42b2ef47a7ef7e519f7551c015e6124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
