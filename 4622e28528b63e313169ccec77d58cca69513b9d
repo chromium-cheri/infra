@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "6001f75a_c1839881",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2020-03-17T23:47:56Z",
+      "side": 1,
+      "message": "I believe historically we\u0027ve used \"metric\" for this (and \"story\" for trace).",
+      "parentUuid": "c3e17398_67c267a2",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 14
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a7ddf52_c241dbaa",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -122,6 +146,30 @@
       "writtenOn": "2020-03-17T19:47:43Z",
       "side": 1,
       "message": "what is this string? https://www.gnu.org/software/diffutils/manual/html_node/Unified-Format.html ?\nsame applies to other *_patch fields below\n\n-\n\nstepping back, why is this needed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 8
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc89fd10_2c760df3",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2020-03-17T23:47:56Z",
+      "side": 1,
+      "message": "I believe Pinpoint supports applying some CL before compiling so that if the culprit CL is in some revision range that is broken, you can apply the fix during the bisect.",
+      "parentUuid": "dcf796c3_6108e1da",
       "range": {
         "startLine": 133,
         "startChar": 2,
@@ -397,6 +445,29 @@
         "startChar": 9,
         "endLine": 209,
         "endChar": 13
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b1e92a_2daef277",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2020-03-17T23:47:56Z",
+      "side": 1,
+      "message": "Associate with a bug?",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 9
       },
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
