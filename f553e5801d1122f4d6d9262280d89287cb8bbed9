@@ -472,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "aa824c72_ee60e4e7",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Here\u0027s a few reasons:\n\n- If a request to create a job specified an ID, do we fail the request or silently ignore?\n- If a request to create a job specified create time and last updated time, do we fail the request or silently ignore?\n- Job will contain results (when retrieved), individual tasks and their status, etc. which are not relevant to creating a job.\n\nIf anything, we\u0027d think that a JobSpec is a separate resource, one that\u0027s constrained to describe what a job should be.",
+      "parentUuid": "4260d811_068be251",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 9
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "891e8187_159a3c94",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -672,6 +696,30 @@
       "side": 1,
       "message": "yes, Should !\u003d Must.\n\nI generally ask others to follow all SHOULD and MUST, and I am OK with violating SHOULD if there is a reason. What\u0027s the reason in this case?",
       "parentUuid": "9dcb7600_a445bd9a",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ef218a_aab7bc67",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Pinpoint Job IDs are already a well-defined concept for users of Pinpoint. It\u0027s not a name for a Job (not like a book\u0027s title is a name for a book) but really an identifier/handle (much like how an ISBN is an identifier for a book).\n\nThe AIP guidelines say they \"should\" be name, but also shows how resource ID\u0027s are separate and valid. In this case we already refer to Pinpoint Job IDs in a lot of places (the Dashboard, Pinpoint\u0027s UI, etc.) and changing this to \"name\" is not going to make sense to existing users.",
+      "parentUuid": "c204f5af_d342daf1",
       "range": {
         "startLine": 173,
         "startChar": 9,

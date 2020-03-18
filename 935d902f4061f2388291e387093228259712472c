@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4803714b_3c3a233d",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "246dad23_7c1b5f49",
+      "revId": "935d902f4061f2388291e387093228259712472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a18d9434_0e6a3139",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 12
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "2eccdeb3_b11d6308",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "You can explicitly set \"NONE\" to say that we explicitly are not making decisions on a statistic, i.e. take into account all the sample values instead, rather than letting folks choose \"STATISTIC_UNSPECIFIED\" in which case the service will choose a default (which can change).",
+      "parentUuid": "a18d9434_0e6a3139",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 11
+      },
+      "revId": "935d902f4061f2388291e387093228259712472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9944a68b_8a23097a",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 12
@@ -56,6 +98,24 @@
       "revId": "935d902f4061f2388291e387093228259712472c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ccee57_21428996",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Hmmm... these are currently managed in a UI on the Chromeperf Dashboard. There\u0027s a (low-priority) effort to migrate these to configuration files instead on luci-config, but we haven\u0027t gotten around to that yet.",
+      "parentUuid": "9944a68b_8a23097a",
+      "revId": "935d902f4061f2388291e387093228259712472c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

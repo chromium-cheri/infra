@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2452eec5_846cfe39",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Documented this in the latest patch revision.\n\nUnspecified means \"service decides default\" while \"NONE\" is explicitly set that says \"do not make decisions on a statistic\".",
+      "parentUuid": "71f8085a_ab2178ac",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 11
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c1f9bdc_53e3692c",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d520c526_ccc08a1f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Nope, just a list of story tags. This has a specific meaning in Telemetry.",
+      "parentUuid": "6c1f9bdc_53e3692c",
+      "range": {
+        "startLine": 80,
+        "startChar": 13,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "15d5a701_6cd443e5",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Right -- these were still names used in Pinpoint however, and wanted to port those over. Looks like this is a good chance to rename these in the API to make it clearer.",
+      "parentUuid": "6001f75a_c1839881",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 14
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a7ddf52_c241dbaa",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -106,6 +178,24 @@
       "writtenOn": "2020-03-17T19:47:43Z",
       "side": 1,
       "message": "git urls may or may not end with \".git\". Do we accept only the canonical one (without .git)? both?",
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe63495_4ecb3380",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "It doesn\u0027t really matter -- as long as we\u0027re able to fetch those via gitiles. Any recommendations here?",
+      "parentUuid": "2a7ddf52_c241dbaa",
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -132,6 +222,30 @@
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6282fc20_df31e097",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "I would have thought the names where obvious, but... okay.",
+      "parentUuid": "9ba27e60_18c82229",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -182,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "ad5c2591_4e55a515",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Brian\u0027s right -- Pinpoint supports applying a patch to a bisection which might be able to fix builds that might be broken in that range, if there\u0027s reason to suspect that a metric regression might have been introduced in this range of CLs where the build might have been broken.\n\nAlso, this is a Gerrit patch URL.",
+      "parentUuid": "cc89fd10_2c760df3",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 8
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6bed6f0_a027a0a2",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -202,6 +340,30 @@
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d2f6db8_7b07fdbf",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Pinpoint supports tryjobs today, which is an A/B test, which really is an experiment to tell whether there\u0027s a noticeable difference between two different builds for all the metrics generated by the benchmarks run in those revisions. I\u0027m taking the chance to rename this concept from \"tryjob\" to what it really is, which is an \"experiment\".\n\nThis is a specification of an experiment. This is intended to let folks run these experiments on devices that Pinpoint has available. This is also going to be the primary configuration to be used by a CQ tryjob, where it will set up an experiment for specific benchmarks generating critical measurements, to get a suitable pass/fail signal.",
+      "parentUuid": "a6bed6f0_a027a0a2",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -228,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "81e68e3e_3d3547f9",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "This is called a comparison mode in Pinpoint.\n\nEither you\u0027re performing a comparison on performance metrics, or of functional completion of benchmarks.",
+      "parentUuid": "ef5c32e6_06f833b5",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11bcd42b_b70f72ae",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -251,6 +437,30 @@
     },
     {
       "key": {
+        "uuid": "63958b4e_cd510eb6",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bcd42b_b70f72ae",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "603b1b2e_21e55949",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -265,6 +475,24 @@
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d868a296_d64353aa",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603b1b2e_21e55949",
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -291,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "95043744_8540b7f0",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "This is used both in TelemetryBenchmark and GTestBenchmark.\n\nIt\u0027s used to tell Pinpoint which target to build. In Chromium this ends up being one of a handful of specified build targets. Those targets can be provided Telemetry-specific options, or GTest-specific options.\n\nBuilds are really independent of the test-running.\n\nPS. I was thinking about potentially having a build-specific section, which lets Pinpoint choose the build recipe to use, which builder to build on, and which target to build. Unfortunately that\u0027s a larger change to the current API model that Pinpoint works with, where it manages those internally and not by request. I was reserving that for the workflow templates and supporting higher level options here in the meantime.",
+      "parentUuid": "ace2f025_6b962d62",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0e16e05_75fbb1a4",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -314,6 +566,30 @@
     },
     {
       "key": {
+        "uuid": "8494e0da_0ca30e4a",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Good point.\n\nThe \"configuration\" field is weirdly named, I agree... but it\u0027s already being used today to refer to \"platform\" or \"bot\". Values in there are things like \"linux-perf\" which is really a bot name. Unfortunately Pinpoint has its own names for things that already have better names.\n\nSo I have options:\n\n- Stick with existing names. In this case unfortunately I\u0027d have to call this \"arguments\" to the Pinpoint job, as it\u0027s the closest concept.\n- Use overloaded names. This is currently a configuration for the job and the configuration field is what is supported by Pinpoint today. I can call this \"benchmark_arguments\" which seems better, until we introduce non-benchmark-specific options for Pinpoint jobs. 😒\n- Invent yet new names. `configuration` really ought to be `bot` because that\u0027s closer to what they are, and these are `job_arguments` which is what they are.\n\nI\u0027m happy to change `configuration` to be `bot` to be consistent with the Buildbucket concept, but it\u0027s not a 1:1 conversion unfortunately (because Pinpoint has this aliasing system to share builder pools across different configurations). So that\u0027s not a great option either.\n\nThat\u0027s a long way to say \"I\u0027ll call these `job_arguments` and leave the `configuration` field alone\". 😊",
+      "parentUuid": "a0e16e05_75fbb1a4",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0c749a9_123e0133",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -325,6 +601,30 @@
       "writtenOn": "2020-03-17T19:47:43Z",
       "side": 1,
       "message": "this must be Job itself https://aip.dev/133#request-message",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98f56b53_71a8bcb7",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "It doesn\u0027t say that it must be the resource being created.\n\n\"The resource field must be included and must map to the POST body.\"\n\nSays nothing about the type of the resource in the request.",
+      "parentUuid": "f0c749a9_123e0133",
       "range": {
         "startLine": 190,
         "startChar": 2,
@@ -360,6 +660,30 @@
     },
     {
       "key": {
+        "uuid": "746d564d_7adda36b",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761a0ff1_7cabd76f",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 11
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c393eb3_735f6257",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -383,6 +707,30 @@
     },
     {
       "key": {
+        "uuid": "52dc1dad_ffbd45b0",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c393eb3_735f6257",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 13
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "deb5ae8d_a5397f9b",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -403,6 +751,30 @@
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907ebf37_0ae7da8d",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deb5ae8d_a5397f9b",
+      "range": {
+        "startLine": 206,
+        "startChar": 8,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -452,6 +824,54 @@
     },
     {
       "key": {
+        "uuid": "e2983590_91b561d4",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c807d32c_e5d88623",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 8
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26772bb7_eaeb1f85",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd6aa64b_e2c889b1",
+      "range": {
+        "startLine": 209,
+        "startChar": 9,
+        "endLine": 209,
+        "endChar": 13
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25b1e92a_2daef277",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -475,6 +895,30 @@
     },
     {
       "key": {
+        "uuid": "ff8b2709_812b9c28",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Great catch! Yes, done. It\u0027s part of the JobSpec message, and the job_spec field.",
+      "parentUuid": "25b1e92a_2daef277",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e886ad9e_ed9a11db",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -495,6 +939,30 @@
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41860393_7e074a2e",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T04:12:08Z",
+      "side": 1,
+      "message": "Yes, this is a write-only field.\n\nGood point on cancellation_reason, added.",
+      "parentUuid": "e886ad9e_ed9a11db",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
