@@ -128,6 +128,30 @@
       "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d3c4b34_afe9f535",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "OK, looks like this is solving same problems as FindIt. +Joey FYI.",
+      "parentUuid": "89e953b2_b9ce90f9",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 32
+      },
+      "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

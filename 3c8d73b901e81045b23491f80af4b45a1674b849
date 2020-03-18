@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "095e274b_2ea57749",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "are they connected with OR or AND?",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4235be6d_ee453b80",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
@@ -25,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "7e1af6d0_761e16d9",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "i think this whole thing could be simplified to just\n\n  repeated string stories \u003d 1;\n  repeated string story_tags \u003d 2;\n\nwhere both are allowed, and stories and story_tags are connected with logical OR. I think this is OK because stories themselves are connected with logical OR. So this means, as a client, if I care about specific story or stories, I populate stories fields. Otherwise I populate story_tags fields. I can also populate both if I really need to.\n\nThis API would be simpler. I find API simplicity much more important than implementation simplicity, but I could be convinced if this complicates implementation significantly. WDYT?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26cc716c_b3819fb6",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
@@ -41,6 +87,52 @@
         "startChar": 9,
         "endLine": 105,
         "endChar": 15
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f73a9d6_cb16d476",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "i take it this refers to some telemetry input? Could you add a link to documentation for that?",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2879bf17_1e210a3d",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "to make future proof, did you consider making it repeated, in case a client wants to extract, say, both MEDIAN and MEAN?\n\nit would also mean we no longer need NONE",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
       },
       "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -117,6 +209,69 @@
     },
     {
       "key": {
+        "uuid": "7d7c17e6_a808cb8a",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "i\u0027ve noticed that we don\u0027t have Statistic here. From our GVC, I take it we fetch raw values and compute stats ourselves. Then why Stats are defined at TelementryBenchmark level and not JobSpec level?",
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f234fa_9afb38e9",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "nit: this does not seem to add meaning? Why not just \"A commit in a Gitiles repository\"?\nsame below",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7954432e_a6b6343e",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "comment says it is gitiles specific. If so, perhaps this should be GitilesCommit? \nthen we don\u0027t have to spell out \"gitiles_\" prefix in fields.\n\nnot sure about \"Spec\" suffix. Seems inconsistent with GerritChange below which does not use this suffix.",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 21
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b09ed68_5bfeaf3b",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
@@ -128,6 +283,30 @@
       "writtenOn": "2020-03-18T20:49:21Z",
       "side": 1,
       "message": "nit: it would be really cool to support revision number rather than just git hash. revision number is much easier for people to work with.",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 139,
+        "endChar": 22
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e1829a_e4ed4f5f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "should this problem be solved by the client of this API (e.g. UI or CLI) or here?",
+      "parentUuid": "0b09ed68_5bfeaf3b",
       "range": {
         "startLine": 138,
         "startChar": 14,
@@ -163,6 +342,29 @@
     },
     {
       "key": {
+        "uuid": "ed692b45_ccf85840",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "nit: should this called patch for consistent with Experiment message fields?",
+      "range": {
+        "startLine": 168,
+        "startChar": 15,
+        "endLine": 168,
+        "endChar": 28
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0222107e_c1683e9a",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
@@ -174,6 +376,29 @@
       "writtenOn": "2020-03-18T20:49:21Z",
       "side": 1,
       "message": "nit: Why not call it a TryJob here so that we are consistent? That will make things easier as we move towards Perf on CQ since these will literally be tryjobs.",
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc73d8b_bf301009",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "this makes API ambiguous/conditional. Why not push these defaults to the clients (UI, CLI)? Ideally we push hardcoded stuff further from the core.",
+      "range": {
+        "startLine": 187,
+        "startChar": 34,
+        "endLine": 187,
+        "endChar": 74
+      },
       "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -219,6 +444,138 @@
         "startChar": 7,
         "endLine": 206,
         "endChar": 14
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa1c7364_cb76b479",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "i learn much more from your CL comments like https://screenshot.googleplex.com/J82RP2ZLkzU while this comment-in-code can still be interpreted multiple ways. I think it should be other way around: descriptive comments in code, short \"Done\" in CL comments.",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 206,
+        "endChar": 15
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89ea570_cfd75e0e",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "nit: consider shorter \"config\"",
+      "range": {
+        "startLine": 228,
+        "startChar": 9,
+        "endLine": 228,
+        "endChar": 22
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97a3276_84ffa391",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "frameworks? harnesses? \n\nthis seems unrelated to job configurations that you talk about in L222-227",
+      "range": {
+        "startLine": 242,
+        "startChar": 19,
+        "endLine": 242,
+        "endChar": 37
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "512a1dcc_413a49bf",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "nit: why not just \"issue\"\n\n(otherwise why not have all fields end with \"_spec\" (target_spec, configuration_spec, gtest_benchmark_spec))",
+      "range": {
+        "startLine": 246,
+        "startChar": 16,
+        "endLine": 246,
+        "endChar": 26
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347c3cff_b6b6dbd2",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "this request should be idempotent. How can this be achieved without a request id? https://aip.dev/155",
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59630cd9_268b6954",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T23:40:14Z",
+      "side": 1,
+      "message": "STATE_UNSPECIFIED\nhttps://aip.dev/126\nhttps://aip.dev/216",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 21
       },
       "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
