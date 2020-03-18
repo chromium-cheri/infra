@@ -68,6 +68,8 @@ def _GetResourceNameMatch(name, regex):
     InputException if there is not match.
   """
   match = regex.match(name)
+  logging.info(name)
+  logging.info(match)
   if not match:
     raise exceptions.InputException(
         'Invalid resource name: %s.' % name)
