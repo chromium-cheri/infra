@@ -220,6 +220,24 @@
     },
     {
       "key": {
+        "uuid": "4166a8c3_8c0f2e25",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "Cool -- I agree it\u0027s better to use the gitiles host and project.",
+      "parentUuid": "d9167ca5_494f31ae",
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba27e60_18c82229",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -456,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "53f73253_34fb73a0",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "Ah, the comment is wrong, good call. 😊\n\nFixed.",
+      "parentUuid": "e7d9dc4e_1d792a5b",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11bcd42b_b70f72ae",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -680,6 +722,30 @@
     },
     {
       "key": {
+        "uuid": "6eddd53b_da516f96",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "Yeah, though it\u0027s a bit off-topic I think for this API review.\n\nShort version: values here tend to be something like \"Win 7 Perf\", \"linux-desktop\", \"android-go-perf\", \"android-go-webview-perf\", etc. -- these configurations will share builders (e.g. all Linux builds will be built with a Linux builder, which Pinpoint manages, all \"android-*\" builds are ARM 64 android-build capable builders, etc.). Pinpoint has a mapping of values like which builder bot to use when requesting for builds via Buildbucket, which tags to use when running benchmarks on Swarming, any magic flags being added to telemetry/gtest for those tasks, etc.\n\nI can point you to the convoluted parts of this in Pinpoint, but I\u0027m mostly hoping we sidestep those for now for the purposes of keeping this consistent with the existing system (until we can break those out into workflow-provided/defined values).",
+      "parentUuid": "7f408fa1_6147129f",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0c749a9_123e0133",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -739,6 +805,30 @@
       "side": 1,
       "message": "JobSpec isn\u0027t a resource though, e.g. it does not have identification. Job is resource.\nAlso, it is sort of a common sense that CreateFoo accepts a Foo and creates a Foo, and not Bar.",
       "parentUuid": "98f56b53_71a8bcb7",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189fc367_0cedaa71",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "So think about this in terms of patterns -- this is a Factory function, which takes inputs, and hides the details of how a thing is created in the factory implementation. A factory function wouldn\u0027t take a Job to create a Job, no? It would take inputs that specify the inputs to a Job, and then return a Job.\n\nIt makes sense that a CreateJob(Inputs) returns a Job. I\u0027m not sure it makes sense for CreateJob(Job) to be preferred over CreateJob(Inputs), and in fact the AIP guidelines don\u0027t require (i.e. it\u0027s not a \"must\") that this be the case.",
+      "parentUuid": "d079cd20_6f817117",
       "range": {
         "startLine": 190,
         "startChar": 2,
@@ -1057,6 +1147,30 @@
     },
     {
       "key": {
+        "uuid": "ff6769ff_b8f6a8e0",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "That too -- fixed. 😊",
+      "parentUuid": "033208a6_4c05a954",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e886ad9e_ed9a11db",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -1116,6 +1230,30 @@
       "side": 1,
       "message": "now that you\u0027ve added cancelation_reason, it is not a write-only field because we can read it back 😊",
       "parentUuid": "41860393_7e074a2e",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "951aee11_ea79027a",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "Ah, I misunderstood what you meant... but yes, it\u0027s really an embellishment into a Job. 😊",
+      "parentUuid": "6c9c65c7_d57ddda4",
       "range": {
         "startLine": 253,
         "startChar": 9,

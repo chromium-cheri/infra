@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0676948f_9d8bf224",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "Good call -- yeah, I also remember having to manage this translation in Pinpoint, and it even supports different formats to this day. 😞\n\nForcing this in the API is a better way to manage this, I agree.",
+      "parentUuid": "bfeed5bb_d425a236",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 18
+      },
+      "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "212f3db3_e48a6112",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 14
@@ -39,6 +63,24 @@
       "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd705df7_e148a73e",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "212f3db3_e48a6112",
+      "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e953b2_b9ce90f9",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-18T06:13:19Z",
+      "side": 1,
+      "message": "Ah! That\u0027s not an invalid combination.\n\nSometimes, Telemetry benchmarks break because of changes in Chromium/Chrome (renaming/removing tracing events for example, or changing some API that is no longer availabe, etc). A functional bisect in Pinpoint is used to determine which revisions in Chromium (for example) have started causing the Telemetry benchmark to break, hence a functional bisect on a Telemetry benchmark is a valid combination.\n\nThis is what the perf bot sheriffs use to diagnose issues with Telemetry benchmarks that suddenly start breaking in the perf waterfall. Because those aren\u0027t run in the CI/CQ (because they take non-trivial amounts of time to build/run) this is the main tool that is used to bisect issues with Telemetry benchmarks breaking in the perf waterfall.",
+      "parentUuid": "2357ac07_05f2a078",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 32
+      },
+      "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
