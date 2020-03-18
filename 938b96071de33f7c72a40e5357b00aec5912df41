@@ -16,6 +16,24 @@
       "revId": "938b96071de33f7c72a40e5357b00aec5912df41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "322e7ba2_19d42dd9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-03-18T03:49:54Z",
+      "side": 1,
+      "message": "I moved because proto.Equal shows the diff when ShouldEqual is just raise exception. This way it more understandable when it failed",
+      "parentUuid": "1afbb567_085dac71",
+      "revId": "938b96071de33f7c72a40e5357b00aec5912df41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
