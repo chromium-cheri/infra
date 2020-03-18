@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd589858_5e6add93",
+        "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T15:56:59Z",
+      "side": 1,
+      "message": "I know the above test does the same,\n\nbut in Monorail tests, three-digit repeated ints (111, 222, 333, etc.) are reserved for representing user_ids.\n\nSo at first glance this might be very confusing because \n\"Why are we putting a user_id as CPU\u0027s value? and is it a coincidence that it\u0027s the user_id of CPU\u0027s editor?\"\n\nSo do another number, like 10 or something.",
+      "range": {
+        "startLine": 402,
+        "startChar": 23,
+        "endLine": 402,
+        "endChar": 26
+      },
+      "revId": "04647d853a4b8471b80553cb2a2f3f1d05c9d092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384eb5ad_ca1c87f0",
+        "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T15:56:59Z",
+      "side": 1,
+      "message": "Nit: here and above, keep this to a one-line docstring\nhttps://www.python.org/dev/peps/pep-0257/#one-line-docstrings\ne.g. \n\"\"\"We reject edits to restricted fields by non-editors.\"\"\"",
+      "revId": "04647d853a4b8471b80553cb2a2f3f1d05c9d092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
