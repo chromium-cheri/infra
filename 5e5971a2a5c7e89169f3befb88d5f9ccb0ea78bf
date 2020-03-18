@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "65a29851_215a47d1",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T19:24:34Z",
+      "side": 1,
+      "message": "I mean an actual for loop, not list comprehension.\nhttps://g3doc.corp.google.com/eng/doc/devguide/py/style/index.md?cl\u003dhead#comprehensions-decision\n\nwhen list comprehension spans multiple lines and when each \"portion\" cannot fit on one line\ne.g. the LabelValue portion\n```issue_objects_pb2.Issue.LabelValue(\n            label\u003dlabel,\n            derivation\u003dissue_objects_pb2.Issue.Derivation.Value(\u0027EXPLICIT\u0027))\n```\nwe should use loops instead.\n\nSame for labels list comprehension above.",
+      "parentUuid": "4b37a30f_1da0ebae",
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec7091e8_bbe963e6",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 4
