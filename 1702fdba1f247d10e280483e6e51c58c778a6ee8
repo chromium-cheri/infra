@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "91c79326_f8c54516",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-18T01:26:46Z",
+      "side": 1,
+      "message": "Got it, it definitely makes sense for GetFoo to enforce that. Thanks for explaining the pattern to me. \n\nIt\u0027s a bit redundant to have in each method, but for future editors it might be worth just a comment inline in the ListFooPermission method to remind that the view permission is enforced there.\n\nTotally up to your discretion.",
+      "parentUuid": "5e0d2b87_4a573f19",
+      "range": {
+        "startLine": 2819,
+        "startChar": 0,
+        "endLine": 2819,
+        "endChar": 13
+      },
+      "revId": "1702fdba1f247d10e280483e6e51c58c778a6ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83080a8b_72879a10",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 1
