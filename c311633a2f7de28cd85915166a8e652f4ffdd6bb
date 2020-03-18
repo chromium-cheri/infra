@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f88b19_331baec4",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 1,
+      "message": "extracted from cmdBuildRun.exec",
+      "range": {
+        "startLine": 153,
+        "startChar": 22,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17db5e45_91fd7780",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 1,
+      "message": "this is mostly new, though chunks are copy-pasted from cmdBuild doc",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94006322_aeff8879",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 1,
+      "message": "moved from cmdbuild.go",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 6
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ae53c75_591d4404",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 1,
+      "message": "no new code here except imageRefsFromMetadata",
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a01e402_9c6996b3",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 1,
+      "message": "this will have to be changed to always preserve the first buildRef ever since it will be the carrier of the canonical tag, I\u0027ll do it in later CLs",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 59
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01ea681_220aa08d",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 1,
+      "message": "this is the only new code here, to make sure only metadata.go knows about the exact structure of metadata",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

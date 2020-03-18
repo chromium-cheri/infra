@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f03026f_f5b8d0a3",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 0,
+      "message": "moved to mockable.go",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 50
+      },
+      "revId": "743c16553528d5efb47c4a304015998db2a9854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c09634eb_7148a70f",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 0,
+      "message": "moved to metadata.go",
+      "range": {
+        "startLine": 265,
+        "startChar": 3,
+        "endLine": 265,
+        "endChar": 11
+      },
+      "revId": "743c16553528d5efb47c4a304015998db2a9854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0ced3a8_6471c0b7",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 0,
+      "message": "moved to cmdupload.go where it also going to be used",
+      "range": {
+        "startLine": 544,
+        "startChar": 3,
+        "endLine": 544,
+        "endChar": 9
+      },
+      "revId": "743c16553528d5efb47c4a304015998db2a9854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "963d8943_c7bb50fb",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 0,
+      "message": "move to metadata.go",
+      "range": {
+        "startLine": 732,
+        "startChar": 3,
+        "endLine": 732,
+        "endChar": 17
+      },
+      "revId": "743c16553528d5efb47c4a304015998db2a9854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73aa67ee_f291f0fa",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-18T23:29:05Z",
+      "side": 0,
+      "message": "move to mockable_test.go",
+      "range": {
+        "startLine": 396,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 20
+      },
+      "revId": "743c16553528d5efb47c4a304015998db2a9854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
