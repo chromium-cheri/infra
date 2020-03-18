@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a4811e_e610d26d",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T16:51:33Z",
+      "side": 1,
+      "message": "This should just be template.status\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2108112",
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ede4e94_24f77745",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T16:51:33Z",
+      "side": 1,
+      "message": "this should just be \n```\nlabels \u003d tempalte.labels\n```",
+      "range": {
+        "startLine": 440,
+        "startChar": 3,
+        "endLine": 440,
+        "endChar": 17
+      },
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eedade32_3ae38709",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T16:51:33Z",
+      "side": 1,
+      "message": "I think this would be much more readable with a loop of\n\n```for component_id, resource_name in components_dict.items():```",
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7091e8_bbe963e6",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T16:51:33Z",
+      "side": 1,
+      "message": "For all of these \"not set\" comments spread out in the method \nplease move to the beginning of the method, either in the docstring or as a comment after e.g.\n```\n# For the Issue in IssueTemplate we do not set name, reporter, blocked_on_issue_refs...\n```",
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92ec1abf_bf24f470",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T16:51:33Z",
+      "side": 1,
+      "message": "here and below\n\"Compute a protorpc TemplateDef\u0027s protoc TemplatePrivacy.\"\nAlso I think this method and below methods are simple enough to just need a one-line docstring and not the \"args\" and \"Returns\" part.\n\nPlease end all doc string first sentences with a period.\nhttps://www.python.org/dev/peps/pep-0257/#one-line-docstrings",
+      "range": {
+        "startLine": 484,
+        "startChar": 7,
+        "endLine": 484,
+        "endChar": 67
+      },
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e25f2ed5_03c27b09",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T16:51:33Z",
+      "side": 1,
+      "message": "TEMPLATE_PRIVACY_UNSPECIFIED is unused.\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/project_objects.proto;l\u003d121?q\u003dTEMPLATE_PRIVACY_UNSPE\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\n```\nif template.members_only:\n      return project_objects_pb2.IssueTemplate.TemplatePrivacy.Value(\n          \u0027MEMBERS_ONLY\u0027)\nelse:\n      return project_objects_pb2.IssueTemplate.TemplatePrivacy.Value(\u0027PUBLIC\u0027)\n```",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 41
+      },
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "478114be_631db9ae",
+        "filename": "appengine/monorail/api/v1/test/converters_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-18T16:51:33Z",
+      "side": 1,
+      "message": "For FieldValues and ApprovalValues, they don\u0027t always belong to phases. \nPlease add a test case for this.\nI\u0027m unsure what would happen if we assigned the string `phase` \u003d None here https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/converters.py;l\u003d414\n\nIt might be fine, but I have some memory of this being not fine. If it\u0027s not fine please fix in a follow-up CL.",
+      "revId": "5e5971a2a5c7e89169f3befb88d5f9ccb0ea78bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
