@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c94f0f49_349cbba7",
+        "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-03-18T17:55:35Z",
+      "side": 1,
+      "message": "Done. (I also changed this in the old custom field method that I used to guide me to improve code readability)",
+      "parentUuid": "bd589858_5e6add93",
+      "range": {
+        "startLine": 402,
+        "startChar": 23,
+        "endLine": 402,
+        "endChar": 26
+      },
+      "revId": "04647d853a4b8471b80553cb2a2f3f1d05c9d092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "384eb5ad_ca1c87f0",
         "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "04647d853a4b8471b80553cb2a2f3f1d05c9d092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e17539_d2a6754c",
+        "filename": "appengine/monorail/tracker/test/issuebulkedit_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-03-18T17:55:35Z",
+      "side": 1,
+      "message": "Done. (I slightly extended the test to field admins too)",
+      "parentUuid": "384eb5ad_ca1c87f0",
+      "revId": "04647d853a4b8471b80553cb2a2f3f1d05c9d092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
