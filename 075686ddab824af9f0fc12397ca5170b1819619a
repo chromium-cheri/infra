@@ -22,6 +22,30 @@
       "revId": "075686ddab824af9f0fc12397ca5170b1819619a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abf7b33d_8a56cec7",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-18T00:04:34Z",
+      "side": 1,
+      "message": "The goal of moving it to the recipe is to make the upload-to-gs command usable for things other than synchronous offloads. I made these changes thinking we already had an immediate use-case for uploads to GS that didn\u0027t follow this format (large task results). Even with that no longer looking like a plausible user, I think it still makes sense to make this tool usable for other things, though it\u0027s definitely not a priority.\n\nYou\u0027ll note that this no longer consults config to determine its properties; \"the\" top-level directory, (i.e. a single, specific directory worthy of a definite article) is no longer a meaningful concept. It can write to anything the tool has write permissions to.\n(Also, the top-level directory getting filled with garbage wouldn\u0027t actually be bad, since we want direct access to the GS bucket to be discouraged and filling it with garbage helps that goal.)",
+      "parentUuid": "c0dfdd15_18ab3a69",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "075686ddab824af9f0fc12397ca5170b1819619a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
