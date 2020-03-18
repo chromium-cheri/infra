@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6586aa33_fc6f25b5",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-18T01:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4613f08e_e62ffced",
+      "range": {
+        "startLine": 138,
+        "startChar": 53,
+        "endLine": 138,
+        "endChar": 64
+      },
+      "revId": "a2f945754b496e363234d82e99774b507e997417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49b9fa0c_f582f1ec",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1b8ba6a5_6424db13",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-18T01:40:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b9fa0c_f582f1ec",
+      "revId": "a2f945754b496e363234d82e99774b507e997417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bcb1315_f864c2a2",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2020-03-17T23:08:24Z",
       "side": 1,
       "message": "was itertools.chain chosen over \n```issue.component_ids + issue.derived_component_ids```\nfor readability or some other reason?",
+      "revId": "a2f945754b496e363234d82e99774b507e997417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00c9478e_532e17a6",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-03-18T01:40:24Z",
+      "side": 1,
+      "message": "Great question. I\u0027m just used to it.\n\n(probably trivial in most cases, but it is much less expensive since it does not need to allocate a new array)",
+      "parentUuid": "2bcb1315_f864c2a2",
       "revId": "a2f945754b496e363234d82e99774b507e997417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
