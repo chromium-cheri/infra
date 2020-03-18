@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4235be6d_ee453b80",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "if we use tags, then this could be multiple stories, not just one particular story.",
+      "range": {
+        "startLine": 98,
+        "startChar": 20,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26cc716c_b3819fb6",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "I think this should be \"measurement\". \n\nThe reason is that TBMv2 calls the code that computes a bunch of measurements a \"metric\". For example, the mediaMetric computes measurements such as seek_time, time_to_play, etc.\n\nI think if we stick to a standard word to use then this will be less confusing.",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34d9154f_bebf0e2a",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "This should be the name of the binary, or the name of the target.",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1463611c_dfd28bf3",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "I think this should be \"measurement\" as well.",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "497ffb57_efa458a6",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "This comment is super confusing. Isn\u0027t it just the name of the test?",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 79
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b09ed68_5bfeaf3b",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "nit: it would be really cool to support revision number rather than just git hash. revision number is much easier for people to work with.",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 139,
+        "endChar": 22
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c8bae9_4ad66b00",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "nit: spelling",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 15
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0222107e_c1683e9a",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "nit: Why not call it a TryJob here so that we are consistent? That will make things easier as we move towards Perf on CQ since these will literally be tryjobs.",
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e74c6d9_5c0a8409",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "nit: \"measurements\"",
+      "range": {
+        "startLine": 202,
+        "startChar": 62,
+        "endLine": 202,
+        "endChar": 69
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c723c67e_55ef56f0",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1149061
+      },
+      "writtenOn": "2020-03-18T20:49:21Z",
+      "side": 1,
+      "message": "nit: \"measurements\"",
+      "range": {
+        "startLine": 206,
+        "startChar": 7,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
