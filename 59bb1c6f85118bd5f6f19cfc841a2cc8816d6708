@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0220054_ddc5ce38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-18T22:26:16Z",
+      "side": 1,
+      "message": "Capitalize",
+      "revId": "59bb1c6f85118bd5f6f19cfc841a2cc8816d6708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625273ae_ebfb8cfc",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/dump/dump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-18T22:26:16Z",
+      "side": 1,
+      "message": "What\u0027s with these commented imports?",
+      "revId": "59bb1c6f85118bd5f6f19cfc841a2cc8816d6708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be69ef3e_044cd514",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/dump/dump.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-18T22:26:16Z",
+      "side": 1,
+      "message": "no space before colon\n\nThese error annotations are unusual and possibly redundant.\n\nThe caller of this func annotates \"filtering out model (%s)\" when this func should do that.\n\nA func foo(bar) should annotate errors that it returns with \"foo bar:\"\n\nThe rationale is that every single caller of foo would otherwise have to do that, so it\u0027s better to dedupe it by having foo annotate it.\n\nThe \"after filtering models\" below should be redundant for the same reason (ByModel should be annotating too), and the annotation is wrong since it\u0027s not after filtering models, but during filtering models.",
+      "range": {
+        "startLine": 99,
+        "startChar": 26,
+        "endLine": 99,
+        "endChar": 50
+      },
+      "revId": "59bb1c6f85118bd5f6f19cfc841a2cc8816d6708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
