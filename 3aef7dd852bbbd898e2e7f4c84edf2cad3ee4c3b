@@ -22,6 +22,30 @@
       "revId": "3aef7dd852bbbd898e2e7f4c84edf2cad3ee4c3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a492db5c_73bdff1d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-18T18:10:27Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "ec504647_420a38e2",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "3aef7dd852bbbd898e2e7f4c84edf2cad3ee4c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
