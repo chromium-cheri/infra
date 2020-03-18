@@ -202,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "d9167ca5_494f31ae",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "i recommend using canonical urls, i.e. without .git\n\nyou could also make it type-safe by accepting separate gitiles host and project.",
+      "parentUuid": "8fe63495_4ecb3380",
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ba27e60_18c82229",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -414,6 +432,30 @@
     },
     {
       "key": {
+        "uuid": "e7d9dc4e_1d792a5b",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "i mean, the message name and your comment say \"comparison mode\", but the comment says \"type of job\" and this seems inconsistent. Should the commend say \"comparison mode\" or something? \n\"job type\" does not help because the meaning is very close to the meaning of \"job kind\" that is used below",
+      "parentUuid": "81e68e3e_3d3547f9",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 23
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11bcd42b_b70f72ae",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -543,6 +585,30 @@
     },
     {
       "key": {
+        "uuid": "fa8da352_2da91a3f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "if there is a possibility that we will add more build-related fields later, it is better to have a separate message now (with one field \"target\"), because we wouldn\u0027t be able to change this later",
+      "parentUuid": "95043744_8540b7f0",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0e16e05_75fbb1a4",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -590,6 +656,30 @@
     },
     {
       "key": {
+        "uuid": "7f408fa1_6147129f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "could you talk more about \"Pinpoint has this aliasing system to share builder pools across different configurations\". I wonder if Pinpoint re-invented a wheel. This problem does not seem to be Pinpoint specific.",
+      "parentUuid": "8494e0da_0ca30e4a",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 179,
+        "endChar": 25
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0c749a9_123e0133",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -625,6 +715,30 @@
       "side": 1,
       "message": "It doesn\u0027t say that it must be the resource being created.\n\n\"The resource field must be included and must map to the POST body.\"\n\nSays nothing about the type of the resource in the request.",
       "parentUuid": "f0c749a9_123e0133",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d079cd20_6f817117",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "JobSpec isn\u0027t a resource though, e.g. it does not have identification. Job is resource.\nAlso, it is sort of a common sense that CreateFoo accepts a Foo and creates a Foo, and not Bar.",
+      "parentUuid": "98f56b53_71a8bcb7",
       "range": {
         "startLine": 190,
         "startChar": 2,
@@ -919,6 +1033,30 @@
     },
     {
       "key": {
+        "uuid": "033208a6_4c05a954",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "I think Brian meant that TODO must have a form TODO(crbug.com/XXX) so that they are actually tracked",
+      "parentUuid": "ff8b2709_812b9c28",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e886ad9e_ed9a11db",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -954,6 +1092,30 @@
       "side": 1,
       "message": "Yes, this is a write-only field.\n\nGood point on cancellation_reason, added.",
       "parentUuid": "e886ad9e_ed9a11db",
+      "range": {
+        "startLine": 253,
+        "startChar": 9,
+        "endLine": 253,
+        "endChar": 15
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c9c65c7_d57ddda4",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "now that you\u0027ve added cancelation_reason, it is not a write-only field because we can read it back 😊",
+      "parentUuid": "41860393_7e074a2e",
       "range": {
         "startLine": 253,
         "startChar": 9,

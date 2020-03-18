@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfeed5bb_d425a236",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "urls are generally unsafe to parse. for example, gerrit URL format changed in the past. Since this is protobuf, let\u0027s do something like this https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/common.proto#147\n\nfor example, we use monorail issue message and not issue url",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 18
+      },
+      "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2357ac07_05f2a078",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-18T05:34:48Z",
+      "side": 1,
+      "message": "can\u0027t this be deduced from arguments below? otherwise it seems this proto schema allows invalid combinations \n\n  comparison_mode: FUNCTIONAL\n  telemetry_benchmark { ... }",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 32
+      },
+      "revId": "43245b11d708a5aa93eaabb21caa925af52b1872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
