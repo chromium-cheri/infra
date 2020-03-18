@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b70709c_a9208b9d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-18T18:30:51Z",
+      "side": 1,
+      "message": "meh. I\u0027d drop this TODO and not bother merging.\n\nThis URL pattern is \"well known\" and too small to justify coupling between ctp and the skylab tool",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 88
+      },
+      "revId": "dbbff1ab5a6a4694db5852b8117c276f1fe317da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
