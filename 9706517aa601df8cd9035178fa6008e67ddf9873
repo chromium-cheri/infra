@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a6f4e23f_e55cf8e8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-18T00:24:26Z",
+      "side": 1,
+      "message": "ACK, but since the path-assembly pieces are only there as a transition away from the deprecated Config field, not going to do so.",
+      "parentUuid": "57f752d2_5f93ad22",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "9706517aa601df8cd9035178fa6008e67ddf9873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dda99ec8_769aa126",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "9706517aa601df8cd9035178fa6008e67ddf9873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad99e405_689b92be",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-18T00:24:26Z",
+      "side": 1,
+      "message": "Ideally, users don\u0027t know anything about where the synchronous offload dir is, other than the alias we provide, because they may rely on any known properties of the dir being stable in the future. For the specific case of them knowing it\u0027s inside the standard results dir, I think that can be safely strengthened to \"they __will__ rely on that property being stable in the future\", which we would prefer to avoid. If we want to prevent them from learning that the synchronous offload dir is within the standard results dir, then we obviously have to remove it from the results dir before asynchronous offloading happens.\n\nIf users want the contents of this directory to also be present in the main, asynchronous offload, they can copy the contents - either copying it into this subdir rather than moving it in, or copying it out. This is a bit awkward, but not obviously worse than the drawbacks of the two alternatives you mention.\n\nAlso, as mentioned on the child CL, I would prefer this tool be agnostic to how it\u0027s being used. Even the filepath join on line 108 is only there as a transitional step; once nothing is sending in requests with Config set and LocalDirectory unset, it will be removed. We\u0027re reliably placing LocalDirectory within the results directory, but that is an implementation detail that makes our lives easier for other steps of the process, not something we intend to maintain.",
+      "parentUuid": "dda99ec8_769aa126",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "9706517aa601df8cd9035178fa6008e67ddf9873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
