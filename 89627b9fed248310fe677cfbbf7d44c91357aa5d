@@ -22,6 +22,30 @@
       "revId": "89627b9fed248310fe677cfbbf7d44c91357aa5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14a8e3a5_9f510b47",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-19T18:11:44Z",
+      "side": 1,
+      "message": "If you do that, you can\u0027t use b64 outside the if block. ...which the code no longer does. Done.",
+      "parentUuid": "60f6be09_844ff7d5",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 14
+      },
+      "revId": "89627b9fed248310fe677cfbbf7d44c91357aa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
