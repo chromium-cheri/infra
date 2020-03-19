@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "7a206f6d_3959b9cb",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T03:25:47Z",
+      "side": 1,
+      "message": "I\u0027m inclined to keep metric, for consistency with what we\u0027re already calling metrics anyway (no matter how wrong that feels... we can fix that later on, not in this CL really as that requires a lot of documentation and UX-related changes). If \"story\" is the well-known concept even in GTest, then we should keep it for now.\n\nThis is the code on the Dashboard side which pre-populates the requests to bisect via Pinpoint:\n\nhttps://source.chromium.org/chromium/_/chromium/catapult.git/+/8413a03c394ccd238bb044d355b3b96a7819c589:dashboard/dashboard/pinpoint_request.py;l\u003d266;drc\u003d6dff36314cb474e7fe7e905dc66661869d92ff37?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nUnfortunately it does mix together all concepts into an attempt to consolidate on a single API (and doesn\u0027t do a great job). For instance, it actually exposes \"trace\" alongside \"story\" for better or worse.\n\nThe confusing part here is that Pinpoint currently re-uses these terms throughout the current implementation and bleeds into the way the Dashboard pre-fills the requests. I now believe we have a chance to fix these, but within reason -- if the Dashboard is still using the term \"metric\" then I\u0027m likely to keep this terminology for now until we decide it\u0027s worth re-doing the UIs and documentation to refer to measurements.\n\nI\u0027m saying, while I agree with the urge to fix these up with better names in the API, I rather we stayed consistent somewhat to the current model, until we can clean up the UX to expose these concepts better. This is for the reduced cognitive burden for those reading the API to make their own requests by hand (if that ever happens) but also for us in the team that will be crafting these APIs from the places where the calls are being made from today (which is the Dashboard, a Pinpoint CLI we\u0027re designing, and as recipe modules for perf-on-CQ use-cases).\n\nFor this API, I think it makes sense to preserve things that are already known (existing concepts) and think about evolving this API gracefully as we make changes in the clients that we control and have a better understanding of where else we need to encode these translations.\n\nDoes that make sense?\n\n+abennetts@ to comment on the UX side of this.",
+      "parentUuid": "ce952bad_2c4a1a72",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 14
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a7ddf52_c241dbaa",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -910,6 +934,30 @@
       "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05a253db_a4477de0",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T03:25:47Z",
+      "side": 1,
+      "message": "So, I don\u0027t think I\u0027m violating any \"must\"s in the API recommendation based on my reading.\n\n\"The resource field must be included and must map to the POST body\" which doesn\u0027t mean that the resource field must be of the same type as the response. It doesn\u0027t say that the resource input in the Create API must be the resource to create -- the example implies this for this specific case, but it\u0027s not a must.\n\nI\u0027m fine with naming it differently (ScheduleJob) but I\u0027m not sure that\u0027s warranted given that we\u0027re still following all the requirements in the guidelines. That said, ScheduleJob actually implies a little bit more information (like priority, actual scheduling constraints on time, duration, etc.) which sounds like it\u0027s better for Pinpoint anyway.",
+      "parentUuid": "1228c197_5bbb8d47",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -496,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "b0b683a5_5c64ef0f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T03:25:47Z",
+      "side": 1,
+      "message": "Actually, renaming the API to ScheduleJob instead of CreateJob takes away a lot of the confusion with the AIP guideline, and is a better verb for Pinpoint anyway.",
+      "parentUuid": "aa824c72_ee60e4e7",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 9
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "891e8187_159a3c94",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 7
@@ -744,6 +768,30 @@
       "side": 1,
       "message": "\u003e The AIP guidelines say they \"should\" be name, but also shows how resource ID\u0027s are separate and valid.\n\ncould you provide a link? it seems that we are seeing different things. Here is what I see https://screenshot.googleplex.com/xxhNLhOL17m\n\nwhich says that the field SHOULD be the first field, and\nMUST have type string.\n\nI interpret this as the field MUST exist. Please note that existence and (should be the first field) are different things.\n\nI also see https://screenshot.googleplex.com/XwxXzUgY0oh which refers to GetXXX methods like this one, and also CancelJobRequest. It says that the field MUST be called \"name\".\n\nWhat am I missing?",
       "parentUuid": "15ef218a_aab7bc67",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62a5a6c_d6fc7c38",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T03:25:47Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/7nnpoV4erbh\n\n\"\"\"\n- The URI should contain a single variable field corresponding to the resource name.\n  - This field should be called name.\n  - The URI should have a variable corresponding to this field.\n  - The name field should be the only variable in the URI path. All remaining parameters should map to URI query parameters.\n\"\"\"\n\nThere are no \"musts\" in that list that correspond to the resource name.\n\nhttps://aip.dev/131\n\nAs for the name: https://screenshot.googleplex.com/hxYvGfdkZ1A\n\n\"\"\"\n- A resource name field must be included. It should be called name.\n  - The field should be annotated as required.\n  - The field should identify the resource type that it references.\n\"\"\"\n\nThe field must be included, but isn\u0027t required to be called name. `name` is a suggestion (should) rather than a requirement (must).",
+      "parentUuid": "6c8c72f9_c01c0314",
       "range": {
         "startLine": 173,
         "startChar": 9,
