@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1c4728e_e3892156",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-19T02:54:58Z",
+      "side": 0,
+      "message": "oops, nil pointer dereferencing",
+      "range": {
+        "startLine": 167,
+        "startChar": 22,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "81b11cb21fd7dfe127df8cd89ee09ec30f158b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbcd2cec_2ad5d5d3",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-19T02:54:58Z",
+      "side": 0,
+      "message": "moved into writeToTemp",
+      "range": {
+        "startLine": 314,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 71
+      },
+      "revId": "81b11cb21fd7dfe127df8cd89ee09ec30f158b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
