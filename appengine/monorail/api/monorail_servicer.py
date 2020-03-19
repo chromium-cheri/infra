@@ -124,6 +124,7 @@ class MonorailServicer(object):
       response = handler(self, mc, request)
 
     except Exception as e:
+      raise exceptions.NoSuchUserException('honque honque honqeu')
       if not self.ProcessException(e, prpc_context, mc):
         raise e.__class__, e, sys.exc_info()[2]
     finally:
