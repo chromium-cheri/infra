@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf3758fa_54485eec",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbase.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-19T00:23:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0f88b19_331baec4",
+      "range": {
+        "startLine": 153,
+        "startChar": 22,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17db5e45_91fd7780",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdupload.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-18T23:29:05Z",
       "side": 1,
       "message": "this is mostly new, though chunks are copy-pasted from cmdBuild doc",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2cd3cef_0e4f1b02",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-19T00:23:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17db5e45_91fd7780",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "16b8e9dd_e05d2db5",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdupload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-19T00:23:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94006322_aeff8879",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 6
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ae53c75_591d4404",
         "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
         "patchSetId": 2
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "3020051d_e0f162cf",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-19T00:23:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ae53c75_591d4404",
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a01e402_9c6996b3",
         "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
         "patchSetId": 2
@@ -99,6 +189,30 @@
       "writtenOn": "2020-03-18T23:29:05Z",
       "side": 1,
       "message": "this will have to be changed to always preserve the first buildRef ever since it will be the carrier of the canonical tag, I\u0027ll do it in later CLs",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 59
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffde0d20_0094de21",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-19T00:23:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a01e402_9c6996b3",
       "range": {
         "startLine": 135,
         "startChar": 2,
@@ -131,6 +245,53 @@
       "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7e542eb_a267844f",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-19T00:23:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d01ea681_220aa08d",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c35a58c2_d3f73cdf",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-19T00:23:09Z",
+      "side": 1,
+      "message": "this construction seems a bit arcane, and afaict, \u0027md.Timestamp\u0027 has no documented units; Maybe add a TimestampUnix() method to Metadata to do this at least?",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 50
+      },
+      "revId": "c311633a2f7de28cd85915166a8e652f4ffdd6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
