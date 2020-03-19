@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c1c0647_13610d99",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/dump/dump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-19T21:33:16Z",
+      "side": 1,
+      "message": "Should have square bracket to indicate optional \n\nQuotes around SOME-MODEL not necessary?  Compare to the other command usage strings and to manpage USAGE sections, e.g. man ls",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "4b74906a4f986eef0d0925fcfcbeba557b519644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a014038a_39d3aa77",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/dump/dump.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-19T21:33:16Z",
+      "side": 1,
+      "message": "This can/should be \"restrict output to `model`\"\n\nSee https://pkg.go.dev/flag?tab\u003ddoc#PrintDefaults\n\nThe backticks mark the param name.",
+      "range": {
+        "startLine": 32,
+        "startChar": 44,
+        "endLine": 32,
+        "endChar": 76
+      },
+      "revId": "4b74906a4f986eef0d0925fcfcbeba557b519644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
