@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49001b9a_fcbdc81a",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T21:53:49Z",
+      "side": 1,
+      "message": "these two should run in parallel\n\n  yield (\n    foo,\n    bar,\n  )",
+      "range": {
+        "startLine": 473,
+        "startChar": 4,
+        "endLine": 474,
+        "endChar": 13
+      },
+      "revId": "88065cbeefae44777965f591516052c625e29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc725ebd_dc15cbd3",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T21:53:49Z",
+      "side": 1,
+      "message": "tailing comma",
+      "range": {
+        "startLine": 72,
+        "startChar": 32,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "88065cbeefae44777965f591516052c625e29deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
