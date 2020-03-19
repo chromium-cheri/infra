@@ -151,6 +151,30 @@
     },
     {
       "key": {
+        "uuid": "f89c7f79_c4e7af87",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T19:12:31Z",
+      "side": 1,
+      "message": "this is explained in https://source.chromium.org/chromium/infra/infra/+/master:luci/appengine/components/components/prpc/client.py;l\u003d204?q\u003dprpc%2Fclient.py",
+      "parentUuid": "2f06e8f7_5e272a9b",
+      "range": {
+        "startLine": 65,
+        "startChar": 23,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88a3d3cb_08f8bfe3",
         "filename": "appengine/cr-buildbucket/resultdb.py",
         "patchSetId": 2
