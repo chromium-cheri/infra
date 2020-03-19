@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "d727460b_1f5de97f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "assuming a (great) success, we will have a lot of users for this API. This means it will be hard to change in the future (that\u0027s why this CL gets so much attention). Unlike APIs, UI and documentation changes do not require expensive migrations. In this proto, please choose the name that we will stick with long term.",
+      "parentUuid": "7a206f6d_3959b9cb",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 14
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a7ddf52_c241dbaa",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 13
@@ -949,6 +973,30 @@
       "side": 1,
       "message": "So, I don\u0027t think I\u0027m violating any \"must\"s in the API recommendation based on my reading.\n\n\"The resource field must be included and must map to the POST body\" which doesn\u0027t mean that the resource field must be of the same type as the response. It doesn\u0027t say that the resource input in the Create API must be the resource to create -- the example implies this for this specific case, but it\u0027s not a must.\n\nI\u0027m fine with naming it differently (ScheduleJob) but I\u0027m not sure that\u0027s warranted given that we\u0027re still following all the requirements in the guidelines. That said, ScheduleJob actually implies a little bit more information (like priority, actual scheduling constraints on time, duration, etc.) which sounds like it\u0027s better for Pinpoint anyway.",
       "parentUuid": "1228c197_5bbb8d47",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 9
+      },
+      "revId": "4622e28528b63e313169ccec77d58cca69513b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff1678f6_9d0da03f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "\u003e So, I don\u0027t think I\u0027m violating any \"must\"s in the API recommendation based on my reading.\n\u003e \n\u003e \"The resource field must be included and must map to the POST body\" which doesn\u0027t mean that the resource field must be of the same type as the response. It doesn\u0027t say that the resource input in the Create API must be the resource to create -- the example implies this for this specific case, but it\u0027s not a must.\n\nI disagree with this. I think this is sort of a common sense that when they say resource they mean resource message (what else do they mean). I\u0027d understand if there was explicit paragraph or example supporting your argument, perhaps something like \"Request message MAY include input to the resource, and not the resource itself\". But if that rule existed, this would mean that you can put anything in the CreateFooRequest, which would completely defeat the purpose of the entire set of of guidelines for the creation request message.\n\n\u003e \n\u003e I\u0027m fine with naming it differently (ScheduleJob) but I\u0027m not sure that\u0027s warranted given that we\u0027re still following all the requirements in the guidelines. That said, ScheduleJob actually implies a little bit more information (like priority, actual scheduling constraints on time, duration, etc.) which sounds like it\u0027s better for Pinpoint anyway.\n\nSGTM.\n\nScheduleJob may be a future-proof choice if we want to introduce server-side configuration that defines defaults or base values in the future, i.e. what buildbucket does.",
+      "parentUuid": "05a253db_a4477de0",
       "range": {
         "startLine": 190,
         "startChar": 2,

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a7decb6e_dbb101a3",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "please answer in the code, not here 😊",
+      "parentUuid": "67587d18_33a0e5cd",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4235be6d_ee453b80",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a94c6631_37a16e04",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "should we remove the feature we don\u0027t want to support instead of proliferating this complexity to the new API? I\u0027d be happy if we drop story_tags from this CL for now and discuss it in a separate CL. We can always add more stuff :)\n\n\u003e we only support a single story in the current UIs and I don\u0027t think we want to change that\n\nthen why do we support \"OR\" for story tags. Shouldn\u0027t it be AND? I assume that story tags mean we pick all stories that have any of the tags, so the only purpose of using \"OR\" is to match multiple stories at the same time.",
+      "parentUuid": "c93b6002_b9df3453",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26cc716c_b3819fb6",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "I could make that change, which will mean we\u0027ll need to change the places in the Dashboard and Pinpoint already that say \"metric\" to make it consistent everywhere.\n\n+abennetts@ on whether UX plans we have are going to be impacted by having to rename this field (and whether it\u0027s going to be affecting UIs).",
       "parentUuid": "26cc716c_b3819fb6",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b95fc8b_e15eb782",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "backward incompatible changes in API are *much* more expensive than touch ups in UI. Please pick a name that will stay for years. From your comment, I take it the future-proof choice is \"measurement\"",
+      "parentUuid": "3a6702bf_c3244d36",
       "range": {
         "startLine": 105,
         "startChar": 9,
@@ -281,6 +353,30 @@
       "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77152682_3bd6dc1a",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "makes sense",
+      "parentUuid": "696e15a7_a0116688",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -457,6 +553,24 @@
       "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7be32c1a_8ea675ec",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "protobuf APIs we design must be future proof because APIs are expensive to change. The reason you brought up sounds historical and not conceptual/fundamental. If \"newest GTest format\" \"would have one\", would we want to move Statistics to JobSpec level? If we add support for another framework that knows how to compute statistics, would we add the same \"statistic\" field there? fields should be at the right levels of abstraction.",
+      "parentUuid": "b0e61724_3bd6f86e",
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -748,6 +862,24 @@
       "side": 1,
       "message": "Unfortunately... the tryjob naming is actually misleading.\n\nIn Pinpoint, it\u0027s not really a tryjob, it\u0027s treated as an experiment. There is no relationship between what Pinpoint calls a tryjob and what a tryjob is in the context of CQ. This means in the CQ config, we might be able to create a number of Pinpoint jobs in a single tryjob, without Pinpoint ever needing to know there\u0027s a relationship. This makes sense when you want to perform an experiment with a CL in multiple platforms/configurations.\n\nThe intent here is to name it better to describe what it really is. In this case consistency with the current system is actually harmful -- precisely for the reason you\u0027ve raised, which might point to a 1:1 correspondence to a tryjob in the CQ and an experiment in Pinpoint.",
       "parentUuid": "0222107e_c1683e9a",
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b0f6e14_384936df",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "Caleb, is \"tryjob\" an implementation detail of A/B experiment?",
+      "parentUuid": "b316d5fa_2655d493",
       "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1112,6 +1244,24 @@
       "side": 1,
       "message": "\"APIs may add a string request_id parameter to request messages (including those of standard methods) in order to uniquely identify particular requests.\"\n\nIt says \"may\". It\u0027s not required to be idempotent -- we currently don\u0027t offer ways to ensure job creation is idempotent. It\u0027s a good idea though, but not strictly required (for now).\n\nIn practice, we let folks just create jobs, and if they did duplicates we either let it happen, or have a facility for cancelling things. Because this is typically managed through the Pinpoint UI, we list the jobs anyway and have a cancellation facility.",
       "parentUuid": "347c3cff_b6b6dbd2",
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e7e2df2_fab412f2",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "we can definitely add it later. A TODO would do.\n\nas a user, if hit \"Create\" button and get two jobs, I\u0027d rightfully think it is a Pinpoint bug.",
+      "parentUuid": "4f979554_8bcb41bd",
       "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -801,6 +801,30 @@
       "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456fcb92_03fd54cd",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T07:00:59Z",
+      "side": 1,
+      "message": "ah, you are right: it is not required to be called \"name\".",
+      "parentUuid": "e62a5a6c_d6fc7c38",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "f553e5801d1122f4d6d9262280d89287cb8bbed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
