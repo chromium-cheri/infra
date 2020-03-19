@@ -22,6 +22,30 @@
       "revId": "dbbff1ab5a6a4694db5852b8117c276f1fe317da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3db2c69_ed3011cb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-19T05:45:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b70709c_a9208b9d",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 88
+      },
+      "revId": "dbbff1ab5a6a4694db5852b8117c276f1fe317da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
