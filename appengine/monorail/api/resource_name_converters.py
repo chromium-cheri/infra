@@ -19,6 +19,7 @@ import re
 import logging
 
 from framework import exceptions
+from framework import validate
 from project import project_constants
 
 # Constants that hold regex patterns for resource names.
@@ -37,7 +38,7 @@ ISSUE_PATTERN = (r'projects\/(?P<project>%s)\/issues\/(?P<local_id>\d+)' %
                  project_constants.PROJECT_NAME_PATTERN)
 ISSUE_NAME_RE = re.compile(r'%s$' % ISSUE_PATTERN)
 
-USER_NAME_RE = re.compile(r'users\/(?P<user_id>\d+)$')
+USER_NAME_RE = re.compile(r'users\/((?P<user_id>\d+)|(?P<potential_email>.+))$')
 
 # Constants that hold the template patterns for creating resource names.
 HOTLIST_NAME_TMPL = 'hotlists/{hotlist_id}'
@@ -275,7 +276,8 @@ def ConvertIssueNames(cnxn, issue_ids, services):
 
 # Users
 
-def IngestUserNames(names):
+
+def IngestUserNames(cnxn, names, services, autocreate=False):
   # Sequence[str] -> Sequence[int]
   """Takes a User resource names and returns the User IDs.
 
@@ -287,11 +289,22 @@ def IngestUserNames(names):
 
   Raises:
     InputException if an resource name does not have a valid format.
+    NoSuchUserException if autocreate is False and some users with given
+        emails were not found.
   """
   ids = []
   for name in names:
     match = _GetResourceNameMatch(name, USER_NAME_RE)
-    ids.append(int(match.group('user_id')))
+    user_id = match.group('user_id')
+    if user_id:
+      ids.append(int(user_id))
+    elif validate.IsValidEmail(match.group('potential_email')):
+      ids.append(
+          services.user.LookupUserID(
+              cnxn, match.group('potential_email'), autocreate=autocreate))
+    else:
+      raise exceptions.InputException(
+          'Invalid email format found in User resource name: %s' % name)
 
   return ids
 
