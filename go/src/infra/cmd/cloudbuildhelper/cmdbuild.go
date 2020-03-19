@@ -296,8 +296,7 @@ func maybeReuseExistingImage(ctx context.Context, p buildParams) (*imageRef, err
 //
 // On errors may return partially populated buildResult.
 func remoteBuild(ctx context.Context, p buildParams, out *fileset.Set) (res buildResult, err error) {
-	logging.Infof(ctx, "Writing tarball with %d files to a temp file to calculate its hash...", out.Len())
-	f, digest, err := writeToTemp(out)
+	f, digest, err := writeToTemp(ctx, out)
 	if err != nil {
 		err = errors.Annotate(err, "failed to write the tarball with context dir").Err()
 		return
@@ -310,15 +309,6 @@ func remoteBuild(ctx context.Context, p buildParams, out *fileset.Set) (res buil
 		f.Close()
 		os.Remove(f.Name())
 	}()
-
-	size, err := f.Seek(0, 1)
-	if err != nil {
-		err = errors.Annotate(err, "failed to query the size of the temp file").Err()
-		return
-	}
-
-	logging.Infof(ctx, "Tarball digest: %s", digest)
-	logging.Infof(ctx, "Tarball length: %s", humanize.Bytes(uint64(size)))
 
 	// Now that we know the inputs, we can resolve "-canonical-tag :inputs-hash"
 	// and do maybeReuseExistingImage check we skipped in `runBuild`.
