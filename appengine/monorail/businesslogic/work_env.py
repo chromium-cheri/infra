@@ -2279,10 +2279,12 @@ class WorkEnv(object):
     if not (removing_self_only or edit_permitted):
       raise permissions.PermissionException(
           'User is not allowed to make this hotlist members update.')
-    if (new_owner_id in (add_editor_ids + add_follower_ids) or
-        set(add_editor_ids) & set(add_follower_ids)):
-      raise exceptions.InputException(
-          'User cannot have multiple roles in hotlist.')
+
+    if add_editor_ids or add_follower_ids:
+      if (new_owner_id in (add_editor_ids + add_follower_ids) or
+          set(add_editor_ids) & set(add_follower_ids)):
+        raise exceptions.InputException(
+            'User cannot have multiple roles in hotlist.')
 
     new_owner_ids = set(hotlist.owner_ids)
     new_editor_ids = set(hotlist.editor_ids)
