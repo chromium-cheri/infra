@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b10dc84_79691de4",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-19T15:58:59Z",
+      "side": 1,
+      "message": "editors",
+      "range": {
+        "startLine": 134,
+        "startChar": 28,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "d85e9357c247e12ef862200e7f7f617de01f7110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5aa754f_447315bc",
+        "filename": "appengine/monorail/api/v1/hotlists_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-19T15:58:59Z",
+      "side": 1,
+      "message": "There is a\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/features_svc.py;l\u003d808?q\u003dRemoveHot\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\nCould you add a TODO to write a we.RemoveHotlistEditors that calls features_svc.RemoveHotlistEditors.\n\nAnd ad TOD that\nDeltaUpdateHotlistRoles should not be used anymore and should be replaced by RemoveHotlistEditors and UpdateHotlist?\n\nsorry about this. There\u0027s been some shuffling around of the hotlist methods from services layer and up.",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "d85e9357c247e12ef862200e7f7f617de01f7110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
