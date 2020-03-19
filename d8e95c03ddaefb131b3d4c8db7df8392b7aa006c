@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36705904_32117994",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T01:04:42Z",
+      "side": 1,
+      "message": "i think you meant\n\n  [nb.build for nb in to_create]",
+      "range": {
+        "startLine": 474,
+        "startChar": 44,
+        "endLine": 474,
+        "endChar": 53
+      },
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251f4acd_c116db19",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T01:04:42Z",
+      "side": 1,
+      "message": "for build, inv, tok in zip(builds, resp.invocations, tokens):",
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ecc0322_39fceba6",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T01:04:42Z",
+      "side": 1,
+      "message": "nit: given builds",
+      "range": {
+        "startLine": 45,
+        "startChar": 56,
+        "endLine": 45,
+        "endChar": 68
+      },
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d21e82_8a725001",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T01:04:42Z",
+      "side": 1,
+      "message": "less repetition:\n\n    create_inv_req \u003d req.requests.add(invocation_id\u003d\u0027build:%d\u0027 % build.proto.id)",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ebbadd_629cd8a5",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T01:04:42Z",
+      "side": 1,
+      "message": "unnecessary. request id at the batch request level is enough",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63eb0180_226cd138",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T01:04:42Z",
+      "side": 1,
+      "message": "how can this be false? we\u0027ve just created create_inv_req using req.requests.add()",
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a3d3cb_08f8bfe3",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-19T01:04:42Z",
+      "side": 1,
+      "message": "simpler:\n\n  ndb.Return(ret, response_metadata[\u0027update-token\u0027])",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 60
+      },
+      "revId": "d8e95c03ddaefb131b3d4c8db7df8392b7aa006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
