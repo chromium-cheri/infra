@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package internalcmds
+package tasks
 
 import (
 	"context"
@@ -27,7 +27,7 @@ import (
 var WaitTasks = &subcommands.Command{
 	UsageLine: "wait-tasks [FLAGS...] TASK_ID...",
 	ShortDesc: "wait for tasks to complete",
-	LongDesc:  `Wait for tasks with the given ids to complete, and summarize their results.`,
+	LongDesc:  `Wait for tasks with the given Buildbucket ids to complete, and summarize their results.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &waitTasksRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)

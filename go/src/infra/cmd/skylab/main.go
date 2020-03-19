@@ -65,6 +65,8 @@ func getApplication() *cli.Application {
 			tasks.ReleaseDuts,
 			tasks.Repair,
 			tasks.RerunTasks,
+			tasks.WaitTask,
+			tasks.WaitTasks,
 			subcommands.Section("Drone Queen Inspection"),
 			queen.InspectDuts,
 			queen.InspectDrones,
@@ -73,8 +75,6 @@ func getApplication() *cli.Application {
 			internalcmds.ListDroneDuts,
 			internalcmds.PrintBotInfo,
 			internalcmds.VerifyInventory,
-			internalcmds.WaitTask,
-			internalcmds.WaitTasks,
 		},
 	}
 }
