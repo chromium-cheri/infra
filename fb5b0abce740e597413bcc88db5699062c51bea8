@@ -46,6 +46,30 @@
       "revId": "fb5b0abce740e597413bcc88db5699062c51bea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78f2f658_d4417c4e",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T08:51:21Z",
+      "side": 1,
+      "message": "Right, missed this the first time around. 😊\n\nPinpoint uses a set of thresholds specifically for testing the ratio of failures to total attempts. We run 10x at a specific revision (or in experiments, a revision + patch) and see how many failures and successes we find. We still have that case of for example we aren\u0027t sure whether the flakiness has changed between revisions, so like in performance bisections we might scale the number of attempts too to get a stronger signal.\n\nIn this case the default flakiness threshold (if not set through the comparison_magnitude) is 50%. We can detect at 10% level of granularity by default, without the scaling (because we default to 10x). I can explain in more detail elsewhere if that\u0027s helpful for example in comparison with what FindIt is doing.",
+      "parentUuid": "6247dfd7_be793b0f",
+      "range": {
+        "startLine": 207,
+        "startChar": 9,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "fb5b0abce740e597413bcc88db5699062c51bea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

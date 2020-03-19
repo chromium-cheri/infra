@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69cb0035_86e1f556",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T08:51:21Z",
+      "side": 1,
+      "message": "Ah! Yes, s/match all/match any of/. Done.\n\nFWIW, This is a set operation, an \"or\" between sets.\n\nSo if {a, b, c} match tag \"A\" and {c, d, e} match tag \"B\", and both \"A\" and \"B\" are specified, it\u0027s the union of {a, b, c} and {c, d, e}.\n\nstories \u003d has_tag(\"A\") | has_tag(\"B\"}\n\nor...\n\nstories \u003d [story for story in stories if tag(story) in story_tags]",
+      "parentUuid": "f43349d7_3c075e64",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "83076443b7802b6778eedb49fa2acdfcd5522f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08a139a0_5e972afe",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 17
@@ -45,6 +69,30 @@
       "revId": "83076443b7802b6778eedb49fa2acdfcd5522f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fc2395_94efd9ef",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T08:51:21Z",
+      "side": 1,
+      "message": "Hmmm... this is a little awkward as written originally. Rewritten to be clearer.",
+      "parentUuid": "08a139a0_5e972afe",
+      "range": {
+        "startLine": 98,
+        "startChar": 66,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "83076443b7802b6778eedb49fa2acdfcd5522f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
