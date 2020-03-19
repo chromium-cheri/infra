@@ -523,6 +523,30 @@
     },
     {
       "key": {
+        "uuid": "3bba7a34_d6ee5e31",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T23:38:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s either of those.\n\ngtest has a flag, named \u0027--gtest-benchmark-name\u0027 which literally means the name of the benchmark in the gtest to run. The target in that case would be the gtest that contains the benchmark (if it\u0027s a Google microbenchmark then the benchmark name would be specified in the code, not in some configuration file, or in others I\u0027ve looked into seem to be using a different microbenchmark registration system unique to Chromium).\n\n+bsheedy@ to confirm what a better description here might be other than \"the name of the benchmark\".",
+      "parentUuid": "2490b345_0dd47897",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1463611c_dfd28bf3",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15

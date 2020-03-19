@@ -22,6 +22,30 @@
       "revId": "8ca332cecce42172d5f962064b0f03ff6f04835b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc9dc0b5_769bb1af",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-19T23:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22208dee_81a4f3d5",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "8ca332cecce42172d5f962064b0f03ff6f04835b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
