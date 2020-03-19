@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e90726b5_c9f502d8",
+        "filename": "appengine/monorail/doc/userguide/power-users.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-19T20:10:11Z",
+      "side": 1,
+      "message": "please add note that w/out project specified, the n is assumed to be a \"chromium\" issue.",
+      "revId": "5bc2213f5a7c4575f41ee44fff2933150efdba7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
