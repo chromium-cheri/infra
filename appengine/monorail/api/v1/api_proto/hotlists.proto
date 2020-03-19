@@ -80,6 +80,8 @@ service Hotlists {
   //
   // TODO(crbug/monorali:7104): Document possible errors when implemented.
   rpc RemoveHotlistItems (RemoveHotlistItemsRequest) returns (google.protobuf.Empty) {}
+  // Adds editors to a hotlist.
+  rpc AddHotlistEditors (AddHotlistEditorsRequest) returns (google.protobuf.Empty) {}
   // Removes editors assigned to a hotlist.
   rpc RemoveHotlistEditors (RemoveHotlistEditorsRequest) returns (google.protobuf.Empty) {}
 }
@@ -199,6 +201,20 @@ message RemoveHotlistItemsRequest {
   repeated string issues = 2 [
       (google.api.field_behavior) = REQUIRED,
       (google.api.resource_reference) = {type: "api.crbug.com/Issue"} ];
+}
+
+
+// Request message for an AddHotlistEditors call.
+// Next available tag: 3
+message AddHotlistEditorsRequest {
+  // Resource name of the Hotlist to add editors to.
+  string name = 1 [
+      (google.api.field_behavior) = REQUIRED,
+      (google.api.resource_reference) = {type: "api.crbug.com/Hotlist"} ];
+  // Resource names of Users to associate with the hotlist.
+  repeated string editors = 2 [
+      (google.api.field_behavior) = REQUIRED,
+      (google.api.resource_reference) = {type: "api.crbug.com/User"} ];
 }
 
 
