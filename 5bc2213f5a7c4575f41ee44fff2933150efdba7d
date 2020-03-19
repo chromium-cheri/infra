@@ -16,6 +16,24 @@
       "revId": "5bc2213f5a7c4575f41ee44fff2933150efdba7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98410a2_cdc6be82",
+        "filename": "appengine/monorail/doc/userguide/power-users.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1310583
+      },
+      "writtenOn": "2020-03-19T20:11:50Z",
+      "side": 1,
+      "message": "That\u0027s actually incorrect; we don\u0027t mention the project in Fuchsia and that is interpreted as a fuchsia issue. My guess is that this is configurable per monorail or bugdroid instance.",
+      "parentUuid": "e90726b5_c9f502d8",
+      "revId": "5bc2213f5a7c4575f41ee44fff2933150efdba7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
