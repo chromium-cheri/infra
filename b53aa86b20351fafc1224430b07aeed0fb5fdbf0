@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d49edf2_473fb215",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-20T19:20:57Z",
+      "side": 1,
+      "message": "not",
+      "range": {
+        "startLine": 7,
+        "startChar": 75,
+        "endLine": 7,
+        "endChar": 77
+      },
+      "revId": "b53aa86b20351fafc1224430b07aeed0fb5fdbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58379c50_a85b40e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-20T19:20:57Z",
+      "side": 1,
+      "message": "nit: \"Add asserts ....",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "b53aa86b20351fafc1224430b07aeed0fb5fdbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34527996_3ae14e50",
+        "filename": "appengine/monorail/tracker/test/issueentry_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-20T19:20:57Z",
+      "side": 1,
+      "message": "Some of our old code hasn\u0027t been consistent with this, but for any test that\u0027s not extremely simple and obvious, lets add a one-line docstring to explain what we\u0027re testing. \nE.g. \"We can create new issues with restricted or non-restricted fields.\"\"\"",
+      "revId": "b53aa86b20351fafc1224430b07aeed0fb5fdbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaf94b2a_9e91e902",
+        "filename": "appengine/monorail/tracker/test/issueentry_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-20T19:20:57Z",
+      "side": 1,
+      "message": "This was probably initially used in some test that was testing some invalid user situation and was, unfortunately reused in all these test cases where \u0027user@invalid\u0027 makes no sense or is not relevant.\n\nLet\u0027s used something that does make sense like admin@test.com or something.\n\nAnd below where we\u0027re testing rejecting because it\u0027s a non-admin\n\u0027non-admin@test.com\u0027",
+      "range": {
+        "startLine": 589,
+        "startChar": 60,
+        "endLine": 589,
+        "endChar": 72
+      },
+      "revId": "b53aa86b20351fafc1224430b07aeed0fb5fdbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314ce004_d99adb79",
+        "filename": "appengine/monorail/tracker/test/issueentry_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-20T19:20:57Z",
+      "side": 1,
+      "message": "docstring e.g \"\"\"We raise an AssertionError restricted fields are set without perms. \"\"\"",
+      "revId": "b53aa86b20351fafc1224430b07aeed0fb5fdbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57020f44_ea7f56fc",
+        "filename": "appengine/monorail/tracker/test/templatedetail_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-20T19:20:57Z",
+      "side": 1,
+      "message": "nit: one space after \"#\"\n\nAlso could you include a small note in the code about why we\u0027re using the template admin user to test this.\n\ne.g. \"Template admins can update a template but they cannot update restricted fields by default...\"",
+      "range": {
+        "startLine": 281,
+        "startChar": 40,
+        "endLine": 281,
+        "endChar": 55
+      },
+      "revId": "b53aa86b20351fafc1224430b07aeed0fb5fdbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
