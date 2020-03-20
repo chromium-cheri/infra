@@ -571,6 +571,30 @@
     },
     {
       "key": {
+        "uuid": "17d98b2a_03715465",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2020-03-20T00:03:33Z",
+      "side": 1,
+      "message": "It looks like the only thing this is used for is the output directory name https://source.chromium.org/chromium/chromium/src/+/master:testing/scripts/run_performance_tests.py;l\u003d559?q\u003d%22gtest-benchmark-name%22.\n\nPerhaps \"Name of the benchmark, typically the same as the isolate.\" ?",
+      "parentUuid": "3bba7a34_d6ee5e31",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1463611c_dfd28bf3",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
