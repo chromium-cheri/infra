@@ -107,7 +107,7 @@ fi
 
 if ! (bqschemaupdater -force \
     -message apibq.DeviceConfigInventory  \
-    -table "${APPID}".inventory.deviceconfig); then
+    -table "${APPID}".inventory.device_config); then
   echo ""
   echo ""
   echo "Oh no! You may need to restart from scratch. You can do so with:"
@@ -139,6 +139,19 @@ if ! (bqschemaupdater -force \
   echo "Oh no! You may need to restart from scratch. You can do so with:"
   echo ""
   echo "  bq rm ${APPID}:inventory.registered_assets"
+  echo ""
+  echo "and run this script again."
+  exit 1
+fi
+
+if ! (bqschemaupdater -force \
+    -message apibq.StateConfigInventory \
+    -table "${APPID}".inventory.stateconfig); then
+  echo ""
+  echo ""
+  echo "Oh no! You may need to restart from scratch. You can do so with:"
+  echo ""
+  echo "  bq rm ${APPID}:inventory.stateconfig"
   echo ""
   echo "and run this script again."
   exit 1
