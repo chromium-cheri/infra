@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4083ce2_62b94089",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-20T21:37:26Z",
+      "side": 1,
+      "message": "The package and dir separation is WAI: everything in the tasks package is meant to be used by human users outside of our team. The only reason `wait-task` command exists is to provide a crutch for the legacy release builder infrastructure. We don\u0027t want anyone else to use them and we\u0027ll get rid of them immediately after the legacy builders are gone.\n\nThat being said, we still need to make sure that `wait-task` works as long as the legacy builders exist.\n\n`wait-tasks` is not used anywhere anymore. Feel free to delete it.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "d6b4fb560858634cf6ecae151ea1db3787abe627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
