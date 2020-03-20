@@ -22,6 +22,30 @@
       "revId": "0ce222371bc1bb8a711e488ec8f03bc5c2132240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "526d2263_67649ac7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-20T16:08:32Z",
+      "side": 1,
+      "message": "oops, no, I don\u0027t dump anything related to hwid_server actually. Removed.",
+      "parentUuid": "2294d443_3708ec9f",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "0ce222371bc1bb8a711e488ec8f03bc5c2132240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
