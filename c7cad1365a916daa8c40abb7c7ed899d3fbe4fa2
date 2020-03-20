@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd58594_efb52820",
+        "filename": "appengine/monorail/static_src/reducers/user.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-20T20:42:31Z",
+      "side": 1,
+      "message": "This can be a TODO/followup bug since it\u0027s probably not too important for now, but I think it probably doesn\u0027t make sense to use a single set of request data for all batch gets since there might be multiple batch gets done at the same time with different sets of names being fetched.\n\nOne existing option we have is createKeyedRequestReducer which I created a few months ago to allow have separate request state for different request instances: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/reducers/redux-helpers.js;l\u003d17 \n\nThere might be other ways we could handle this.",
+      "revId": "c7cad1365a916daa8c40abb7c7ed899d3fbe4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57139188_892f1cbf",
+        "filename": "appengine/monorail/static_src/reducers/user.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-20T20:42:31Z",
+      "side": 1,
+      "message": "Possible nit: To reduce extra levels of nesting, what do you think about having describe \u0027user reducers\u0027, \u0027user selectors\u0027, etc instead of nesting them all under one big describe? Rationale is:\n\n- Less extra tabs\n- These different sections don\u0027t tend to share setup code\n- Could make Ducks slightly easier to split if we ever decided to split up selectors, reducers, action creators, etc into separate files\n\nCons: \n\n- Less clear grouping when viewing run tests",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "c7cad1365a916daa8c40abb7c7ed899d3fbe4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
