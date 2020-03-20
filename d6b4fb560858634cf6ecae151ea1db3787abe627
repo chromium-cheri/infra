@@ -46,6 +46,30 @@
       "revId": "d6b4fb560858634cf6ecae151ea1db3787abe627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97d960a_ceccafc0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-20T22:12:54Z",
+      "side": 1,
+      "message": "The multi-bot is definitely not happening until at least some early form of F20 lands, and it\u0027s likely to look very different from the original design due to very different requirements. Prathmesh can tell you more about multi-bot + F20.\n\nPerhaps, I don\u0027t understand the old multi-bot design enough, but I thought that the waiting was supposed to happen in a level of abstraction lower than where `skylab wait-task(s)` operates. `skylab wait-task(s)` waits for CTP builds (running on GCE bots) whereas a multi-bot test would involve multiple skylab_swarming_worker tasks / test_runner builds (running on drone bots) waiting for each other.",
+      "parentUuid": "07ad3317_79d5dc19",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "d6b4fb560858634cf6ecae151ea1db3787abe627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
