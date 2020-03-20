@@ -619,6 +619,30 @@
     },
     {
       "key": {
+        "uuid": "898cebd2_c22b042d",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-20T00:49:59Z",
+      "side": 1,
+      "message": "We are keeping track of both things. There\u0027s a \"target\" in the JobSpec, not specific to GTests.\n\nThe \"target\" can be a number of things:\n\nhttps://source.chromium.org/chromium/_/chromium/catapult.git/+/df670f0bed9e3f58ab3061f54842e4606fd9ba29:dashboard/dashboard/pinpoint/handlers/new.py;l\u003d270-280;drc\u003d41a6191ed80e747e0924c4f9286597f84492b530\n\nIf the target isn\u0027t in that explicit list, we\u0027re going to treat those as GTests. This API is lifting that logic away from the implementation details of Pinpoint, so we\u0027re ensuring that a request will specify a target and whether to treat it as a Telemetry benchmark or a standalone GTest benchmark.\n\nSo it\u0027s two different axes -- the target, which is the build/isolate target, and the \"benchmark\" which is a specifier for which thing in GTest it\u0027s going to run (which is different from the benchmark that Telemetry knows about).\n\nDoes that make sense?\n\nThe updated description already mentions these.",
+      "parentUuid": "9edaf74b_3de427f5",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "3c8d73b901e81045b23491f80af4b45a1674b849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1463611c_dfd28bf3",
         "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
         "patchSetId": 15
