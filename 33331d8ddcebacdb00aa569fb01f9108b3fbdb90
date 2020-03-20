@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fad94863_493da5b4",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/lock.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-20T02:39:19Z",
+      "side": 1,
+      "message": "I\u0027ve had enough adventures with concurrent FS modifications in CIPD to last me a lifetime...",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "33331d8ddcebacdb00aa569fb01f9108b3fbdb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad390656_23654808",
+        "filename": "go/src/infra/cmd/gaedeploy/source/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-20T02:39:19Z",
+      "side": 1,
+      "message": "Since we are going to shell out to `gcloud` anyway, I decided it\u0027ll be simpler to use gsutil here too (it should be in PATH since it is part of Cloud SDK).",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "33331d8ddcebacdb00aa569fb01f9108b3fbdb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
