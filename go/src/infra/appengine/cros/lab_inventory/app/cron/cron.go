@@ -111,6 +111,34 @@ func dumpRegisteredAssetsCronHandler(c *router.Context) error {
 	return nil
 }
 
+func dumpConfigsCronHandler(c *router.Context) error {
+	ctx := c.Context
+	logging.Infof(ctx, "Start to dump registered assets to bigquery")
+
+	curTime := time.Now()
+	curTimeStr := bqlib.GetPSTTimeStamp(curTime)
+	client, err := bigquery.NewClient(ctx, info.AppID(ctx))
+	if err != nil {
+		return err
+	}
+	uploader := bqlib.InitBQUploaderWithClient(ctx, client, "inventory", fmt.Sprintf("deviceconfig%s", curTimeStr))
+	msgs := bqlib.GetDeviceConfigProtos(ctx)
+	logging.Debugf(ctx, "Dumping %d records of device configs to bigquery", len(msgs))
+	if err := uploader.Put(ctx, msgs...); err != nil {
+		return err
+	}
+
+	uploader = bqlib.InitBQUploaderWithClient(ctx, client, "inventory", fmt.Sprintf("manufacturing%s", curTimeStr))
+	msgs = bqlib.GetManufacturingConfigProtos(ctx)
+	logging.Debugf(ctx, "Dumping %d records of manufacturing configs to bigquery", len(msgs))
+	if err := uploader.Put(ctx, msgs...); err != nil {
+		return err
+	}
+
+	logging.Debugf(ctx, "Dump is successfully finished")
+	return nil
+}
+
 func dumpChangeHistoryToBQCronHandler(c *router.Context) error {
 	ctx := c.Context
 	logging.Infof(c.Context, "Start to dump change history to bigquery")
