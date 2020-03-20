@@ -170,7 +170,7 @@ type TelemetryBenchmark struct {
 	// https://chromium.googlesource.com/catapult.git/+/HEAD/docs/how-to-write-metrics.md#histograms
 	// and
 	// https://chromium.googlesource.com/catapult/+/HEAD/docs/histogram-set-json-format.md
-	// for details on what matric names can be and how to select those from
+	// for details on what metric names can be and how to select those from
 	// histograms produced by Telemetry benchmarks.
 	Measurement string `protobuf:"bytes,4,opt,name=measurement,proto3" json:"measurement,omitempty"`
 	// The optional grouping label, as described in
@@ -342,7 +342,7 @@ type GTestBenchmark struct {
 	Benchmark string `protobuf:"bytes,1,opt,name=benchmark,proto3" json:"benchmark,omitempty"`
 	// Name of the measurement that shows up as a chart in the Dashboard.
 	Measurement string `protobuf:"bytes,2,opt,name=measurement,proto3" json:"measurement,omitempty"`
-	// Name of the testcase in the benchmark.
+	// Name of the testcase in the benchmark, supplied as a filter to the GTest.
 	Test                 string   `protobuf:"bytes,3,opt,name=test,proto3" json:"test,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
