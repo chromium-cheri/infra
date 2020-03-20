@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "576e1da6_34c801b2",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/dump/dump.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-20T20:28:47Z",
+      "side": 1,
+      "message": "Should have square bracket to indicate optional. Compare to the other command usage strings and to manpage USAGE sections, e.g. man find",
+      "revId": "a6a7b1d51df60c94f9c740aa7f118ca629bfbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
