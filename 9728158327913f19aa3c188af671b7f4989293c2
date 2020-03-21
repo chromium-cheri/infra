@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e581a19c_f998a1e5",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-03-21T02:51:42Z",
+      "side": 1,
+      "message": "👍 answered my question from reading func\u0027s doc :)",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "9728158327913f19aa3c188af671b7f4989293c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "960b8b97_9234dbe5",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcachetrim.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-03-21T02:51:42Z",
+      "side": 1,
+      "message": "\u003d\u003d0 is intentionally allowed, right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "9728158327913f19aa3c188af671b7f4989293c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
