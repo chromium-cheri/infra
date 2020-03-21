@@ -2,6 +2,138 @@
   "comments": [
     {
       "key": {
+        "uuid": "1e86a077_3ce272cb",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "consider \u003csha256\u003e.lock; that way it can be manipulated before any directory operations happen.\n\nAlso, note... this sort of stuff is why I was wondering earlier if we could use CIPD for shuttling these things around...",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3987e9d_46c08616",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "typo: temporarily\n\n(below, too)",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97fdfda_4f85894c",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "😮\n\nthis sounds bad? can you tell me why it\u0027s not bad?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534d16b0_0e9bb928",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "GC collector? Maybe just GC?",
+      "range": {
+        "startLine": 66,
+        "startChar": 66,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbf9df1f_03ca8540",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "no defer?",
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7dc8f5_c2ffadf8",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "same?",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 16
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0648f7f4_9c66d006",
         "filename": "go/src/infra/cmd/gaedeploy/cache/lock.go",
         "patchSetId": 5
@@ -71,6 +203,30 @@
     },
     {
       "key": {
+        "uuid": "f5e56b2f_520b109d",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/untar.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "why?",
+      "parentUuid": "b5f23c5a_7f5d0935",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 6
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e71474e3_07378deb",
         "filename": "go/src/infra/cmd/gaedeploy/source/gs.go",
         "patchSetId": 5
@@ -82,6 +238,30 @@
       "writtenOn": "2020-03-21T02:25:06Z",
       "side": 1,
       "message": "and why not using Go\u0027s APIs? Then technically you don\u0027t even need temp file -- you could untar on the fly.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0f93b73_4ae3a39b",
+        "filename": "go/src/infra/cmd/gaedeploy/source/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T08:19:58Z",
+      "side": 1,
+      "message": "curious about this too; gsutil is a bit gross.",
+      "parentUuid": "e71474e3_07378deb",
       "range": {
         "startLine": 28,
         "startChar": 0,
