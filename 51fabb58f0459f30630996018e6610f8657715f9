@@ -69,6 +69,24 @@
       "revId": "51fabb58f0459f30630996018e6610f8657715f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1851a2be_7f984e62",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-03-21T19:15:57Z",
+      "side": 1,
+      "message": "true, but if we add a fallback here, then it\u0027s safer and there\u0027s less chance of disruption if there\u0027s an unexpected problem.\n\nI am assuming that we are going to deploy this change first thing on Monday.\n\nThis module still uses dsinventory for updateDut, so even if we remove the dependency here we are not completely removing it for this module.",
+      "parentUuid": "342a56cd_37ef10cc",
+      "revId": "51fabb58f0459f30630996018e6610f8657715f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
