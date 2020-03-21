@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "84be551e_3ebac0b8",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-21T09:11:10Z",
+      "side": 1,
+      "message": "can we be sure that newPath doesn\u0027t exist here?",
+      "range": {
+        "startLine": 206,
+        "startChar": 15,
+        "endLine": 206,
+        "endChar": 21
+      },
+      "revId": "9728158327913f19aa3c188af671b7f4989293c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "960b8b97_9234dbe5",
         "filename": "go/src/infra/cmd/gaedeploy/cmdcachetrim.go",
         "patchSetId": 2
