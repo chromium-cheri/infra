@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35d179ed_3fbaecbd",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T01:22:57Z",
+      "side": 1,
+      "message": "A tale of how 40 lines of Python become 160 lines of non-trivial go. But hey, I wrote tests.",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 15
+      },
+      "revId": "c45a98d37e1a6ab1acfe894c7624b0652403a597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
