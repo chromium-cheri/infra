@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1d80a59_66e8a5b5",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "Creating \u003cdigest\u003e directory (with MkdirAll) is an idempotent operation. And once it exist creating \u003cdigest\u003e/lock is equivalent to creating \u003cdigest\u003e.lock.\n\nCIPD won\u0027t help in managing unpacked directories. Considering that once we support Go, these tarballs will have many thousands of files (all *.go dependencies), I decided I want to keep unpacked directories in the cache, not original tarballs.",
+      "parentUuid": "1e86a077_3ce272cb",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3987e9d_46c08616",
         "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19ff018_4671be42",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3987e9d_46c08616",
+      "range": {
+        "startLine": 31,
+        "startChar": 32,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b0bf440c_821b6258",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "It\u0027s just a documentation that there\u0027s no mechanism that detect changes. It\u0027s not bad if done carefully (especially considering we have a lock). `gaedeploy module` relies on this when rewriting app.yaml (same way gae.py does). It\u0027s unavoidable when using \"gcloud app deploy\", it grabs files in relation to *.yaml.",
+      "parentUuid": "c97fdfda_4f85894c",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "534d16b0_0e9bb928",
         "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8d333d56_74ac7781",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "534d16b0_0e9bb928",
+      "range": {
+        "startLine": 66,
+        "startChar": 66,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbf9df1f_03ca8540",
         "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
         "patchSetId": 5
@@ -108,6 +204,24 @@
       "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de5dc14_fe327c09",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "I want them gone before function exits. defer will run after \u0027cb\u0027.",
+      "parentUuid": "bbf9df1f_03ca8540",
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "4b2338bc_26299381",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "same.",
+      "parentUuid": "8f7dc8f5_c2ffadf8",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 16
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0648f7f4_9c66d006",
         "filename": "go/src/infra/cmd/gaedeploy/cache/lock.go",
         "patchSetId": 5
@@ -154,6 +292,30 @@
       "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8678f60b_5b30378c",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/lock.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0648f7f4_9c66d006",
+      "range": {
+        "startLine": 30,
+        "startChar": 41,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -227,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "0d8362bb_219a297e",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/untar.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "yeah, but defer is \"more idiomatic\"",
+      "parentUuid": "f5e56b2f_520b109d",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 6
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e71474e3_07378deb",
         "filename": "go/src/infra/cmd/gaedeploy/source/gs.go",
         "patchSetId": 5
@@ -271,6 +457,30 @@
       "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52539561_03e96f6a",
+        "filename": "go/src/infra/cmd/gaedeploy/source/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:29:47Z",
+      "side": 1,
+      "message": "We\u0027ll need to use \"gcloud\" command no matter what. Which means we already have \"gsutil\" in PATH too (being part of gcloud SDK). If we use Go, it means we need to teach it to use proper authentication. It means we\u0027ll have users (devs) to login twice: in gcloud and in this tool. By deferring to gsutil, they login only once.\n\nIMHO \"untarring on the fly\" and \"not gross\" doesn\u0027t justify confusing login experience.",
+      "parentUuid": "a0f93b73_4ae3a39b",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
