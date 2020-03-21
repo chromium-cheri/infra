@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c5fb5ea_4fe57889",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-03-21T07:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a32a4e5c_5bea0edd",
+      "revId": "51fabb58f0459f30630996018e6610f8657715f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2fffe9_c62ba58f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-21T05:04:12Z",
       "side": 1,
       "message": "we should fall back to calling dsinventory.GetSerializedDUTByHostname and log the error if getDutInfo fails.",
+      "revId": "51fabb58f0459f30630996018e6610f8657715f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342a56cd_37ef10cc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2020-03-21T07:08:12Z",
+      "side": 1,
+      "message": "I double if we should do that as we will not use dsinventory any more after the v2 migration.",
+      "parentUuid": "3a2fffe9_c62ba58f",
       "revId": "51fabb58f0459f30630996018e6610f8657715f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
