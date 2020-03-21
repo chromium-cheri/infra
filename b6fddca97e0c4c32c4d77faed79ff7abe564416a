@@ -22,6 +22,30 @@
       "revId": "b6fddca97e0c4c32c4d77faed79ff7abe564416a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f04541a4_06913d54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-21T19:27:59Z",
+      "side": 1,
+      "message": "1. gae.py updates index.yaml if it is present, see https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/master/appengine/components/tool_support/gae_sdk_utils.py#573.\n\n2. `gaedeploy yaml` accepts a list of YAMLs to deploy, this will be ultimately configured in Starlark. If you don\u0027t want to touch datastore indexes, don\u0027t put a reference to index.yaml in the configuration there.\n\n3. Automatically deploying schema changes (to Datastore, Spanner, Cloud SQL and BigQuery) is not something we have solved in Chrome Ops and I do not attempt to solve it right now. I just want to remove gae.py calls from our lives.",
+      "parentUuid": "4e671ca7_ab16fcbf",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "b6fddca97e0c4c32c4d77faed79ff7abe564416a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
