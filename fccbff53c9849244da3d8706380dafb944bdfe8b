@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da0ad260_350133e2",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdmodule.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-23T21:44:56Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment; does gae.py support \u0027luci_gae_vars\u0027? Are you recommending NOT to use this feature?",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc35139_141bc19c",
+        "filename": "go/src/infra/cmd/gaedeploy/gcloud/gcloud.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-23T21:44:56Z",
+      "side": 1,
+      "message": "note that we could potentially have a situation where the sum of TrafficSplitPercents don\u0027t sum to 100. I would at least comment this on the TrafficSplitPercent field. Also the rolling deployment thing in `gae.py` will definitely do fractional percents.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c2cebe5_e53d9d1a",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-23T21:44:56Z",
+      "side": 1,
+      "message": "I would consider implementing\n\n  func asStrMap(yamlDict interface{}) (map[string]interface{}, error) \n\nSince this would clarify this, as well as the loop below.\n\nnote: go should suck less",
+      "range": {
+        "startLine": 101,
+        "startChar": 31,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5b7bc2_62d05aac",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-23T21:44:56Z",
+      "side": 1,
+      "message": "why not use varsDecl directly?",
+      "range": {
+        "startLine": 146,
+        "startChar": 3,
+        "endLine": 146,
+        "endChar": 15
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf63964_a84c4536",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-23T21:44:56Z",
+      "side": 1,
+      "message": "note: go, stop sucking. pls stahp. staaaahp. pls. 😞",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 65
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd817739_aa5c23ef",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-23T21:44:56Z",
+      "side": 1,
+      "message": "the `r`, you say?",
+      "range": {
+        "startLine": 244,
+        "startChar": 48,
+        "endLine": 244,
+        "endChar": 50
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
