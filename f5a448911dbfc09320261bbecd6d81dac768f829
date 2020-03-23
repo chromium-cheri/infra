@@ -225,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "a8fc056d_016e97e2",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-03-23T15:42:53Z",
+      "side": 1,
+      "message": "sgtm, pls comment so someone (probably me) doesn\u0027t ask this again later?\n\nOther way to do this would be with an anonymous immediate function, but meh.",
+      "parentUuid": "9de5dc14_fe327c09",
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f7dc8f5_c2ffadf8",
         "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
         "patchSetId": 5
