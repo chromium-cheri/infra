@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "59ac62de_9f9e71ab",
+        "filename": "go/src/infra/libs/fleet/protos/src/rack.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-03-23T22:16:20Z",
+      "side": 1,
+      "message": "I\u0027m assuming that the comment was a copy paste. Probably not required here",
+      "parentUuid": "dd3ba60d_f7f8367a",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10a5d10d_1a2f5899",
         "filename": "go/src/infra/libs/fleet/protos/src/rack.proto",
         "patchSetId": 2
