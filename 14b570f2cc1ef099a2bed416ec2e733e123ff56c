@@ -22,6 +22,30 @@
       "revId": "14b570f2cc1ef099a2bed416ec2e733e123ff56c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cefce0a_14b86260",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T19:29:13Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "212bdaac_62ac0735",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "14b570f2cc1ef099a2bed416ec2e733e123ff56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
