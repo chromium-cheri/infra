@@ -143,6 +143,23 @@
     },
     {
       "key": {
+        "uuid": "147edcb9_54411e53",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-23T21:53:10Z",
+      "side": 1,
+      "message": "should this be Vlan instead of VlanID?",
+      "revId": "d10c2f15ab806a21d422b38ee239f5863c436c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd7eb7e1_6a12689d",
         "filename": "go/src/infra/libs/fleet/protos/src/network.proto",
         "patchSetId": 1
