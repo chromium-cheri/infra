@@ -16,6 +16,24 @@
       "revId": "ef365d7262efa74629f1a87c1a187f37ed3f22b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98224032_647cab7a",
+        "filename": "go/src/infra/libs/fleet/protos/src/rack_lse.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:31:58Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "c8de2db6_2da88ee7",
+      "revId": "ef365d7262efa74629f1a87c1a187f37ed3f22b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
