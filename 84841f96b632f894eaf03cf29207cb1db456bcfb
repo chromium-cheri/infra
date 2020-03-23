@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45c6eb5a_ca0f7cdf",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-23T23:01:39Z",
+      "side": 1,
+      "message": "I put this here so that clients don\u0027t need to parse the name of the status from the resource name. I did this for label as well.",
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f3910d_ad6428aa",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-23T23:01:39Z",
+      "side": 1,
+      "message": "FieldDef and ApprovalDef are a bit more involved. I decided not to tackle them in this CL. As is, this CL might already be too large. I might break this into 2: 1 updating LabelDef, StatusDef, ComponentDef, and another adding Config",
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
