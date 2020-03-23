@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "329893f3_3d55aa3b",
+        "filename": "go/src/infra/libs/fleet/protos/go/machine_lse.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-03-23T17:04:34Z",
+      "side": 1,
+      "message": "I understand that CrOs might use RPM nomenclature now, but these labs will all be under Google HWops control at some point.  We should try to switch to their standards as soon as possible.  In their world, these are CDUs.",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 360,
+        "endChar": 37
+      },
+      "revId": "d10c2f15ab806a21d422b38ee239f5863c436c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c1f801_82b2192c",
+        "filename": "go/src/infra/libs/fleet/protos/go/machine_lse.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-03-23T17:04:34Z",
+      "side": 1,
+      "message": "I understand that CrOs might use RPM nomenclature now, but these labs will all be under Google HWops control at some point.  We should try to switch to their standards as soon as possible.  In their world, these are CDUs.",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 23
+      },
+      "revId": "d10c2f15ab806a21d422b38ee239f5863c436c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7fcf79_a09968cd",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-03-23T17:04:34Z",
+      "side": 1,
+      "message": "I understand that CrOs might use RPM nomenclature now, but these labs will all be under Google HWops control at some point.  We should try to switch to their standards as soon as possible.  In their world, these are CDUs.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "d10c2f15ab806a21d422b38ee239f5863c436c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd7eb7e1_6a12689d",
+        "filename": "go/src/infra/libs/fleet/protos/src/network.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2020-03-23T17:04:34Z",
+      "side": 1,
+      "message": "tab?\n\nAlso, the IP would then give you the Vlan information since IPs are unique, so you don\u0027t need a Vlan record here anymore then.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 4
+      },
+      "revId": "d10c2f15ab806a21d422b38ee239f5863c436c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
