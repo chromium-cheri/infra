@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8efa80a_2a7b7f93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-23T05:20:38Z",
+      "side": 1,
+      "message": "Just wonder, is it not recommended to include screenshot in CL? I understand that external user cannot access googleplex",
+      "parentUuid": "12c64447_cde8002e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "5da6ed7ad0a5b2d26f5ebb7136ad46905d1b122a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c311bdf9_d46db1b7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
