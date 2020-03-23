@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3d68355a_fde9c7e1",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-23T22:52:22Z",
+      "side": 1,
+      "message": "What do we store in this old_value and new_value as string?",
+      "revId": "dcbb879689a19553c3a78579d0e53b6384d2cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ab96be0_e0f5da48",
         "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
         "patchSetId": 1
