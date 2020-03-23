@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "05017057_e02dab3a",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:48:24Z",
+      "side": 1,
+      "message": "Yeah, means that actually this hostname is also recorded in DHCP configs. Rephrase it.",
+      "parentUuid": "77004c55_9895e012",
+      "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "402dd962_26c4caaa",
         "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "df1f4fae_0e3649ac",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "402dd962_26c4caaa",
+      "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c61392ff_1286e6df",
         "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2020-03-23T22:39:37Z",
       "side": 1,
       "message": "Should we name this as just VM, since they are not ChromeVMs?",
+      "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9801bd48_c5b58cbf",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:48:24Z",
+      "side": 1,
+      "message": "make sense, Done",
+      "parentUuid": "c61392ff_1286e6df",
       "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "6b64c0c1_7402144b",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec49c01_17e76918",
+      "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e823e12f_7b7f9e0f",
         "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb3a946_8815059b",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e823e12f_7b7f9e0f",
+      "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "990935bb_3d25a459",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:48:24Z",
+      "side": 1,
+      "message": "add it in later CL. They\u0027re stacked.",
+      "parentUuid": "c3f4be4e_ef50e03a",
+      "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c686ad2_f5a17581",
         "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
         "patchSetId": 3
@@ -118,6 +226,24 @@
       "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "758b826a_d15e468b",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T23:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c686ad2_f5a17581",
+      "revId": "7e7f6d7ffeb89d900dfe3e8ca56fc93e60f6d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
