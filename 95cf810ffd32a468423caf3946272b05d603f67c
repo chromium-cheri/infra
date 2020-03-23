@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "08bdc37a_a7d888f3",
+        "filename": "go/src/infra/libs/fleet/protos/src/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:38:26Z",
+      "side": 1,
+      "message": "Done, fix it in previous CL.",
+      "parentUuid": "44ab2ad7_4a739a66",
+      "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e4ba566_29594ee1",
         "filename": "go/src/infra/libs/fleet/protos/src/peripherals.proto",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cba48a91_8c47e620",
+        "filename": "go/src/infra/libs/fleet/protos/src/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4ba566_29594ee1",
+      "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "bf377356_94345e94",
+        "filename": "go/src/infra/libs/fleet/protos/src/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b5b022_9ba57b69",
+      "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d26ebe15_4963e5e7",
         "filename": "go/src/infra/libs/fleet/protos/src/peripherals.proto",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "3ef43ae4_1ac0a897",
+        "filename": "go/src/infra/libs/fleet/protos/src/peripherals.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:38:26Z",
+      "side": 1,
+      "message": "will address it in a separate CL.",
+      "parentUuid": "d26ebe15_4963e5e7",
+      "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23ffb7e3_8652ca1f",
         "filename": "go/src/infra/libs/fleet/protos/src/rack.proto",
         "patchSetId": 2
@@ -81,6 +153,30 @@
       "writtenOn": "2020-03-23T17:31:18Z",
       "side": 1,
       "message": "Asset tag?",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd3ba60d_f7f8367a",
+        "filename": "go/src/infra/libs/fleet/protos/src/rack.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:38:26Z",
+      "side": 1,
+      "message": "Rack may not have asset tag.",
+      "parentUuid": "23ffb7e3_8652ca1f",
       "range": {
         "startLine": 17,
         "startChar": 4,
@@ -130,6 +226,24 @@
       "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3c1b7a_2d6fbe87",
+        "filename": "go/src/infra/libs/fleet/protos/src/rack.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9f4873_0c5d936a",
+      "revId": "95cf810ffd32a468423caf3946272b05d603f67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
