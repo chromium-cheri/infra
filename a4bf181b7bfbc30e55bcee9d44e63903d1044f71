@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6948e8e1_7920fb29",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-23T16:55:27Z",
+      "side": 1,
+      "message": "pprabhu: Note to self: move some of these to the recipe because these should be user-errors, not infra-errors.\n\nAny error from skylab-execute is an infra failure.",
+      "range": {
+        "startLine": 158,
+        "startChar": 27,
+        "endLine": 158,
+        "endChar": 43
+      },
+      "revId": "a4bf181b7bfbc30e55bcee9d44e63903d1044f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
