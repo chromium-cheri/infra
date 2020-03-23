@@ -16,7 +16,8 @@ syntax = "proto3";
 
 package pinpoint;
 
-// TODO(dberris): Uncomment when we have an updated aip.dev copy in infra.git.
+// TODO(dberris): Uncomment when we have an updated https://aip.dev schema
+// definitions copy in infra.git.
 // import "google/api/annotations.proto";
 // import "google/api/http.proto";
 import "google/api/field_behavior.proto";
@@ -135,7 +136,7 @@ message GTestBenchmark {
   // Name of the measurement that shows up as a chart in the Dashboard.
   string measurement = 2;
 
-  // Name of the testcase in the benchmark.
+  // Name of the testcase in the benchmark, supplied as a filter to the GTest.
   string test = 3;
 }
 
