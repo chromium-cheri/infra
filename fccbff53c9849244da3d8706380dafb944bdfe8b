@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cf73c9ba_454f5916",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdmodule.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-23T22:24:12Z",
+      "side": 1,
+      "message": "gae.py does support luci_gae_vars and existing YAMLs hardcode *real* configuration (e.g. https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/cq/appengine/frontend/app.yaml). There\u0027s no other place for them now.\n\nWith gaedeploy, the advice is to hardcode some *sample* configuration in the YAML, to act as sort-of documentation, and keep real configuration elsewhere (in Starlark configs).\n\nTried to make it clearer in the doc.",
+      "parentUuid": "da0ad260_350133e2",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "adc35139_141bc19c",
         "filename": "go/src/infra/cmd/gaedeploy/gcloud/gcloud.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9463b34_f6a37aa7",
+        "filename": "go/src/infra/cmd/gaedeploy/gcloud/gcloud.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-23T22:24:12Z",
+      "side": 1,
+      "message": "Removed this completely. I don\u0027t think I\u0027ll actually need it.",
+      "parentUuid": "adc35139_141bc19c",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3811de92_678a29c8",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-23T22:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2cebe5_e53d9d1a",
+      "range": {
+        "startLine": 101,
+        "startChar": 31,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e5b7bc2_62d05aac",
         "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129119c8_a0af7efd",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-23T22:24:12Z",
+      "side": 1,
+      "message": "Because we need to apply `vals` on top, see `provider` below, its far from a simple map lookup.",
+      "parentUuid": "8e5b7bc2_62d05aac",
+      "range": {
+        "startLine": 146,
+        "startChar": 3,
+        "endLine": 146,
+        "endChar": 15
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -137,6 +233,30 @@
       "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c5b9d1_17aa7d69",
+        "filename": "go/src/infra/cmd/gaedeploy/module/module.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-23T22:24:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd817739_aa5c23ef",
+      "range": {
+        "startLine": 244,
+        "startChar": 48,
+        "endLine": 244,
+        "endChar": 50
+      },
+      "revId": "fccbff53c9849244da3d8706380dafb944bdfe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
