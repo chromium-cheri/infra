@@ -243,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "e2d4c0a8_74fa5d4d",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-23T20:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8fc056d_016e97e2",
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f7dc8f5_c2ffadf8",
         "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
         "patchSetId": 5
@@ -514,6 +532,30 @@
       "side": 1,
       "message": "technically you could untar on the fly by using `gsutil cat` anyway.\n\nI would maybe add a comment here that this deliberately uses gsutil CLI to avoid awkward credential situation (which I agree is a bigger issue than the grossness of gsutil).",
       "parentUuid": "52539561_03e96f6a",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "f5a448911dbfc09320261bbecd6d81dac768f829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc3ef16e_dc0dca27",
+        "filename": "go/src/infra/cmd/gaedeploy/source/gs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-23T20:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5ca824d_95eeb2fb",
       "range": {
         "startLine": 28,
         "startChar": 0,
