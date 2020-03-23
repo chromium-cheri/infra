@@ -16,6 +16,24 @@
       "revId": "366f02b766d2786d90ff4daa97cb2d1df0fc2124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81e69d52_157e3319",
+        "filename": "go/src/infra/libs/fleet/protos/src/peripherals.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T19:46:10Z",
+      "side": 1,
+      "message": "Thanks for reminding :) That CL is based on this one as they\u0027re in a stack: https://screenshot.googleplex.com/oYVddbj9gCc",
+      "parentUuid": "60a74cb1_cc7796c1",
+      "revId": "366f02b766d2786d90ff4daa97cb2d1df0fc2124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
