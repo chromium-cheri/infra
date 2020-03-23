@@ -10,6 +10,7 @@ package fleet;
 option go_package = ".;fleet";
 
 import "peripherals.proto";
+import "lse_id.proto";
 import "lse_prototype.proto";
 
 message RackLSE {
@@ -31,10 +32,6 @@ message ChromeOSRackLSE {
     repeated RPM rpm = 3;
     repeated Switch switches = 4;
     repeated PeripheralHost rpm_hostnames = 5;
-}
-
-message LabSetupEnvID {
-    string value = 1;
 }
 
 message PeripheralHost {
