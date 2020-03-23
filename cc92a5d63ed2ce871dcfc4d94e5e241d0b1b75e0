@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9121209_a72799b6",
+        "filename": "go/src/infra/libs/fleet/protos/src/rack_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2afef1fe_1e6b7341",
+      "revId": "cc92a5d63ed2ce871dcfc4d94e5e241d0b1b75e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1a6a5a3_3855fbe1",
         "filename": "go/src/infra/libs/fleet/protos/src/rack_lse.proto",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "cc92a5d63ed2ce871dcfc4d94e5e241d0b1b75e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f91ca166_8ea8c30f",
+        "filename": "go/src/infra/libs/fleet/protos/src/rack_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-23T21:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a6a5a3_3855fbe1",
+      "revId": "cc92a5d63ed2ce871dcfc4d94e5e241d0b1b75e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
