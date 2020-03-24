@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90594127_654e81ce",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T16:39:07Z",
+      "side": 1,
+      "message": "I am fine with holding off on merging. I think this part will be the biggest change in our process.\nSo I just wanted to get these git instructions ready for critique early and available for whoever is doing the first release branch deployment test. So it\u0027s fine for these instructions to stay in the form of this CL.\n\n(the change to pipeline instructions should be trivial, as in they\u0027ll become more simple, and I was going to do a 2nd cl for that. But I can just append to this one.)",
+      "parentUuid": "31a9c177_d8c1d72f",
+      "range": {
+        "startLine": 178,
+        "startChar": 25,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "fb8db6aa77edf4db23d713de373a0bfd1c88bc71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12eb114b_4a97903b",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3fe47ccd_fb40c571",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T16:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12eb114b_4a97903b",
+      "range": {
+        "startLine": 196,
+        "startChar": 10,
+        "endLine": 196,
+        "endChar": 20
+      },
+      "revId": "fb8db6aa77edf4db23d713de373a0bfd1c88bc71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "120b8775_fd1a7268",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-24T16:08:06Z",
       "side": 1,
       "message": "Should we update our go/chops-workflow-notes instructions to follow this method as well? This seems like a nice way to avoid accidentally pulling in already released changes to our testing notes (less human error potential).",
+      "range": {
+        "startLine": 200,
+        "startChar": 28,
+        "endLine": 200,
+        "endChar": 34
+      },
+      "revId": "fb8db6aa77edf4db23d713de373a0bfd1c88bc71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee10bb1_f461556a",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T16:39:07Z",
+      "side": 1,
+      "message": "yes, but these instructions will change very soon, so we can do this after the change. added a todo.",
+      "parentUuid": "120b8775_fd1a7268",
       "range": {
         "startLine": 200,
         "startChar": 28,
