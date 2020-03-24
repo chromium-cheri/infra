@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2d3a3741_acd68cc4",
+        "filename": "appengine/monorail/static_src/reducers/user.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-24T22:01:56Z",
+      "side": 1,
+      "message": "Done. Using `createKeyedRequestReducer()`.",
+      "parentUuid": "abd58594_efb52820",
+      "revId": "c7cad1365a916daa8c40abb7c7ed899d3fbe4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57139188_892f1cbf",
         "filename": "appengine/monorail/static_src/reducers/user.test.js",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "c7cad1365a916daa8c40abb7c7ed899d3fbe4fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "293de464_f4c05f8d",
+        "filename": "appengine/monorail/static_src/reducers/user.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-24T22:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57139188_892f1cbf",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "c7cad1365a916daa8c40abb7c7ed899d3fbe4fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
