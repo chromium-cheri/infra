@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b6b727e0_6d8420c3",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-24T20:43:07Z",
+      "side": 1,
+      "message": "sure, address it in later CL",
+      "parentUuid": "b87bf77c_5e868035",
+      "revId": "7451db67d560e5d3cffc9ff6c068412efb87c24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "539bb7d0_7da3e091",
         "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
         "patchSetId": 7
