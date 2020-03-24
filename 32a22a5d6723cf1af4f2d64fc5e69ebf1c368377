@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1de28848_85e2b685",
+        "filename": "build/images/deterministic/chromeperf/pinpoint.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-24T02:05:45Z",
+      "side": 1,
+      "message": "This should match the YAML path (\"chromeperf/pinpoint\"). The registry is not (easily) configurable. It will be either gcr.io/chops-public-images-dev or gcr.io/chops-public-images-prod depending on where the image is built: builds from local workstations and trybots will upload to chops-public-images-dev, builds from https://ci.chromium.org/p/infra-internal/builders/prod/infra-docker-images-continuous will upload to chops-public-images-prod. The prod registry is writable only by infra-docker-images-continuous service account.\n\nIf you click https://screenshot.googleplex.com/LLLpAafvn0c you\u0027ll see https://ci.chromium.org/p/infra/builders/try/infra-try-images/b8884985010336176192? which built https://pantheon.corp.google.com/gcr/images/chops-public-images-dev/GLOBAL/gcr.io/chromeperf/pinpoint-api-service@sha256:042da702f7b0c04b822556e710d64fdd3717dfd33375707bb41a2609d4e4f080?tag\u003dcbh-inputs-2dd522ee1edca2109e42a770 :-/",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 44
+      },
+      "revId": "32a22a5d6723cf1af4f2d64fc5e69ebf1c368377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
