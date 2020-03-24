@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "539bb7d0_7da3e091",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-24T20:11:38Z",
+      "side": 1,
+      "message": "Do you want to introduce MachineID here and take out MachineHost?",
+      "revId": "7451db67d560e5d3cffc9ff6c068412efb87c24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9cb6bbb_894e8b0b",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-24T20:11:38Z",
+      "side": 1,
+      "message": "from the doc.\nmessage ChromeOSServerLSE {\n\trepeated MachineID served_machine_id \u003d 6;    // the machines that this server will serve\n}",
+      "revId": "7451db67d560e5d3cffc9ff6c068412efb87c24d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
