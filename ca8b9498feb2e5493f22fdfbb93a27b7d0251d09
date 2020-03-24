@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25e6985d_f73b4fbd",
+        "filename": "go/src/infra/appengine/rotation-proxy/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-24T05:14:16Z",
+      "side": 1,
+      "message": "Add http:// prefix so this turns into a link? (you can see if it worked by clicking the \"gitiles\" link in Gerrit for this file)",
+      "range": {
+        "startLine": 6,
+        "startChar": 34,
+        "endLine": 6,
+        "endChar": 36
+      },
+      "revId": "ca8b9498feb2e5493f22fdfbb93a27b7d0251d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
