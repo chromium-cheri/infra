@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7235a98_a964b96b",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-24T06:36:00Z",
+      "side": 1,
+      "message": "In practice of inventory v2 we save the label\u0027s value.",
+      "parentUuid": "3d68355a_fde9c7e1",
+      "revId": "dcbb879689a19553c3a78579d0e53b6384d2cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1ab96be0_e0f5da48",
         "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "dcbb879689a19553c3a78579d0e53b6384d2cea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca1d93f_6b244608",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-24T06:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab96be0_e0f5da48",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "dcbb879689a19553c3a78579d0e53b6384d2cea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
