@@ -10,6 +10,7 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 
 	"infra/cmd/cros_test_platform/internal/autotest/artifacts"
@@ -110,7 +111,10 @@ func (c *enumerateRun) innerRun(ctx context.Context, args []string) error {
 func (c *enumerateRun) enumerateOne(ctx context.Context, workspace string, tag string, r *steps.EnumerationRequest) (*steps.EnumerationResponse, error) {
 	m := r.GetMetadata().GetTestMetadataUrl()
 	if m == "" {
-		return nil, errors.Reason("empty request.metadata.test_metadata_url in %s", r).Err()
+		return &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{},
+			ErrorSummary:        fmt.Sprintf("empty request.metadata.test_metadata_url for %s", tag),
+		}, nil
 	}
 	gsPath := gs.Path(m)
 
@@ -121,6 +125,12 @@ func (c *enumerateRun) enumerateOne(ctx context.Context, workspace string, tag s
 
 	lp, err := c.downloadArtifacts(ctx, gsPath, w)
 	if err != nil {
+		if matchesUserErrorPatterns(err) {
+			return &steps.EnumerationResponse{
+				AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{},
+				ErrorSummary:        fmt.Sprintf("%s: %s", tag, err.Error()),
+			}, nil
+		}
 		return nil, err
 	}
 
@@ -138,6 +148,13 @@ func (c *enumerateRun) enumerateOne(ctx context.Context, workspace string, tag s
 		resp.ErrorSummary = errs.Error()
 	}
 	return resp, nil
+}
+
+func matchesUserErrorPatterns(err error) bool {
+	if strings.Contains(err.Error(), "object doesn't exist") {
+		return true
+	}
+	return false
 }
 
 func validateEnumeration(ts []*steps.EnumerationResponse_AutotestInvocation) ([]*steps.EnumerationResponse_AutotestInvocation, errors.MultiError) {
