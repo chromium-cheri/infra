@@ -144,12 +144,39 @@ monorail-eng+spinnaker@google.com when:
 
 ## Deploying a new version to an existing instance using Spinnaker
 
-Manual testing steps are added during Workflow's weekly meetings. Confirm that
-any changes that may have been merged between the meeting and deployment have
-been added to the meeting notes with testing steps. If there are missing
-changes, ping the CL owner to add testing instructions.
+Each week, a new `refs/releases/monorail/[*deployment number*]` branch is created at
+the latest [*commit sha*] that we want to be part of the week's deployment. Spinnaker
+will take the [*deployment number*] and deploy from HEAD of the matching branch.
 
-### Deployment steps
+Manual testing steps are added during Workflow's weekly meetings for each commit between the
+previous week's and this weeks.
+
+## Update or create a monorail release branch
+
+To create or update a monorail release branch:
+
+
+Create a new local branch at the [*commit sha*] of the latest commit we want
+included in the deployment.
+```
+git checkout -b release [*commit sha*]
+
+```
+
+[Optional] cherry pick another commit that is ahead of [*commit sha*]
+```
+git cherry-pick -x [*cherry-picked commit sha*]
+
+```
+
+Create or update a monorail release branch. If the branch already exists
+[*commit sha*] must be ahead of the current commit that the branch points to.
+```
+git push origin release:refs/releases/monorail/[*deployment number*]
+```
+
+### Spinnaker Deployment steps
+TODO(crbug/monorail/6732): Update Spinnaker instructions once new pipeline is created.
 
 If any step below fails. Stop the deploy and ping
 [Monorail chat](http://chat/room/AAAACV9ZZ8k).
