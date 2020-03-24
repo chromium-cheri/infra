@@ -19,6 +19,143 @@
     },
     {
       "key": {
+        "uuid": "926f2bb4_24446f33",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "Create an enum in StatusDe, StatusDefType to hold this value.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c424c4f4_1d005221",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "Create an enum in StatusDef, StatusDefState to hold this value.",
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0bbc8c_7a68b9f9",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "enum LabelDefState",
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da23b1c_f459740b",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "enum",
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb61040_cf600523",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "This should not be a LabelDef. labels auto-applied due to components can be any string, not just well-known labels defined in a project.\nMake this just repeated strings like they are in Issue.",
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af25add_45a72863",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "This should match what you have in type: \"ProjectConfig\"",
+      "range": {
+        "startLine": 203,
+        "startChar": 8,
+        "endLine": 203,
+        "endChar": 14
+      },
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f657f81_5654ce9d",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "this does not belong in config. This should stay in project.",
+      "range": {
+        "startLine": 211,
+        "startChar": 9,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e8f3910d_ad6428aa",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 2
@@ -30,6 +167,29 @@
       "writtenOn": "2020-03-23T23:01:39Z",
       "side": 1,
       "message": "FieldDef and ApprovalDef are a bit more involved. I decided not to tackle them in this CL. As is, this CL might already be too large. I might break this into 2: 1 updating LabelDef, StatusDef, ComponentDef, and another adding Config",
+      "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a40ba88e_1e222430",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-24T19:53:43Z",
+      "side": 1,
+      "message": "Do you need all of this for issue entry?\nIf there\u0027s anything you don\u0027t need, leave it out, so we can focus on getting the parts you need right, rather than try to get everything right in one go.\n\nAlso I\u0027m fairly certain we\u0027ll want to put some of these in Project",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 29
+      },
       "revId": "84841f96b632f894eaf03cf29207cb1db456bcfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
