@@ -110,7 +110,10 @@ func (c *enumerateRun) innerRun(ctx context.Context, args []string) error {
 func (c *enumerateRun) enumerateOne(ctx context.Context, tag string, workspace string, r *steps.EnumerationRequest) (*steps.EnumerationResponse, error) {
 	m := r.GetMetadata().GetTestMetadataUrl()
 	if m == "" {
-		return nil, errors.Reason("empty request.metadata.test_metadata_url in %s", r).Err()
+		return &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{},
+			ErrorSummary:        fmt.Sprintf("empty request.metadata.test_metadata_url for %s", tag),
+		}, nil
 	}
 	gsPath := gs.Path(m)
 
