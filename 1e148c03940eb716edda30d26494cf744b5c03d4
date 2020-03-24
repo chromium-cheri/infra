@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08c48c80_dc69da6f",
+        "filename": "go/src/infra/libs/fleet/protos/src/lse_prototype.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-24T20:50:58Z",
+      "side": 1,
+      "message": "can we change the file name to prototype_lse to keep in sync with rack and machine?",
+      "revId": "1e148c03940eb716edda30d26494cf744b5c03d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
