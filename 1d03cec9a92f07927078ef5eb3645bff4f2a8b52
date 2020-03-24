@@ -16,6 +16,24 @@
       "revId": "1d03cec9a92f07927078ef5eb3645bff4f2a8b52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04bf137_cf0b1287",
+        "filename": "go/src/infra/libs/fleet/protos/src/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-24T03:45:56Z",
+      "side": 1,
+      "message": "After thinking twice, feel it should be VlanID then there\u0027s a Vlan table for referencing the ID.",
+      "parentUuid": "142b0ed8_90a3c542",
+      "revId": "1d03cec9a92f07927078ef5eb3645bff4f2a8b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
