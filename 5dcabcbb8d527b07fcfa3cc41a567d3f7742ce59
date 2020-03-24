@@ -1,0 +1,370 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc29661_a5e749ce",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "nit: what p stands for? c would make more sense to me",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67138ced_f1c130bb",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "how and when the patchset is determined if it is not fixed? \n\nif it is not determined when accepting the job, then it can be different at different points of time? this is not a very precise spec. \n\nlooking at the call site, i don\u0027t see a reason to allow patchset\u003d0 in the new API",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b58e7492_5762e94e",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "format unclear. i see in the callsite you pass an email. Please either rename to userEmail or document in the comment",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f4fca5_34061584",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "consider making this explicit:\n\n  case pinpoing.JobSpec_FUNCTIONAL:\n    ..\n  default:\n    panic(\"impossible\")\n\nbecause we may add more enum members one day and forget/miss to update this",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5392f09c_7123eb46",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "same here `default:` would be safer",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686ea06e_a3011a6c",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "it appears that today we have two job kinds: bisection and experiment. Only bisection supports different comparison modes. However, the proto design allows specifying impossible combinations, such as (experiment \u0026 functional). Are we expecting more job kinds that support different comparison modes? Why comparison mode isn\u0027t in Bisection message?",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c47273_ecd3696e",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "it looks in our proto design, we are making the user specify the same repo up to 4 times? \nshould the 4 fields be refactored to extract the repo out to separate field, so that 4 fields specify only gitHash and changeNumber/patchsetNumber?",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "432f3b3c_2fdc05fb",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "we should reject this request if it specifies story tags consistently with L60",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64b81ac_3c76fa9d",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "default: would be safer",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6563c164_81329a4f",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c1e153_19a3b009",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "ok is false if there are no metadata. This sounds like a InvalidArgument to me\nalso there is no \"fetching request metadata\" happening here",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d044fbf8_13202f71",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "more type safe:\n\n  var userInfo struct {\n    Email string\n  }\n  if json.Unmarshal(decoded, \u0026userInfo) !\u003d nil {",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb7cf307_f7626eaa",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "everything above is specific to auth. should it be moved to a separate function?",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f1325f_c3368dd8",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "i see no authorization here, so I assume it happened at Cloud Endpoints level. Chrome Operations uses chrome-infra-auth.appspot.com for group management. How is it going to be integrated?\n\nBTW, with CIA integration, all code above would be just https://godoc.org/go.chromium.org/luci/server/auth#CurrentIdentity call",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b37f519_c3b97da4",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "missing exhaustive request validation before starting to interpret it below",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef919812_7e378e8a",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "if that\u0027s the destination format, then why does convertToMap converts to a map, as opposed to url.Values?\nWhen I was reading ConvertToMap, i thought this will turn into JSON later, so if I was a junior programmer, i might added a sub-dict there.",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a2c4ef_79d9c222",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "more typical and type safe:\n\n  var newResponse struct {\n    JobID string \n  }\n  if err :\u003d json.Unmarshal(newBody, \u0026newResponse)",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 47
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802b2890_33ea3f07",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-24T18:32:18Z",
+      "side": 1,
+      "message": "5 * time.Minute",
+      "range": {
+        "startLine": 158,
+        "startChar": 20,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
