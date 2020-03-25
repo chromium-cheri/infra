@@ -22,6 +22,30 @@
       "revId": "e543d0a177c176df60afd38eeb4f1c586674bb5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f363cf45_fa60900f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-25T22:29:17Z",
+      "side": 1,
+      "message": "Nack.\n\n- Go prefers short variable names.\n- It\u0027s actuall irrelevant for the API here what the tag is. It\u0027s just some tag used as prefix in the log.",
+      "parentUuid": "6aff02c9_667baf17",
+      "range": {
+        "startLine": 300,
+        "startChar": 59,
+        "endLine": 300,
+        "endChar": 62
+      },
+      "revId": "e543d0a177c176df60afd38eeb4f1c586674bb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
