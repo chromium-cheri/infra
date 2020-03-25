@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c65ec1d9_98a31a68",
+        "filename": "go/src/infra/libs/skylab/location/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-25T16:26:39Z",
+      "side": 1,
+      "message": "I\u0027m trying to understand the difference between dut_state and location packages.\n\nIn particular, why are dut_state.HostInfoFilePath() and localtion.ResultsDir() in different packages?\n\nIn fact if you look at the callsite, it must look like:\n\n  dut_state.HostInfoFilePath(location.ResultsDir(..), ..)\n\nWhat separates the two packages?\n\nEDIT: My guess is that \"location\" contains functions that return paths specific to a task, while \"dut_state\" contains functions that return paths specific to a dut (within a task).\n\nThis is unclear from the names. And I also think that splitting this across packages decreases readability at little gain. What would be a meaningful separation is local vs remote paths.\n\ne.g.:\n\n  // paths/local/local.go\n\n  package local\n\n  func Task(auotestDir string, runID string) Task {...}\n\n  type Task struct {\n    ResultsDir string\n  }\n\n  func (t *Task) DUT(dut_id string, dut_name string) DUT {...}\n\n  type DUT struct {\n    HostInfoFile string\n  }\n\n  // paths/remote/remote.go\n  \n  package remote\n  \n  type Task struct {\n    GSURL string\n  }\n  ...\n\nIn this case, package remote will change _only_ when the skylab LUCI environment / other infra bits change and package local will _only_ change when something specific to test_runner execute changes. Thus, that is a meaningful distinction.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "02a8f9fbc446be848cf6e3bdbece7b0eb3d585c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
