@@ -22,6 +22,29 @@
       "revId": "02a8f9fbc446be848cf6e3bdbece7b0eb3d585c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a96b35_f2cd24a5",
+        "filename": "go/src/infra/libs/skylab/location/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-25T16:27:58Z",
+      "side": 1,
+      "message": "s/GsURL/GSURL/",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "02a8f9fbc446be848cf6e3bdbece7b0eb3d585c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
