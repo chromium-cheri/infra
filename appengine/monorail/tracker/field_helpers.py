@@ -322,6 +322,49 @@ def ValidateCustomFields(mr, services, field_values, config, errors):
         errors.SetCustomFieldError(fv.field_id, err_msg)
 
 
+def AssertCustomFieldsEditPerms(
+    mr, config, field_vals, field_vals_remove, fields_clear, labels,
+    labels_remove):
+  """Check permissions for any kind of custom field edition attempt."""
+  # TODO: When clearing phase_fields is possible, include it in this method.
+  fds_by_id = {fd.field_id: fd for fd in config.field_defs}
+  for fv in field_vals:
+    fd = fds_by_id.get(fv.field_id)
+    if fd:
+      assert permissions.CanEditValueForFieldDef(
+          mr.auth.effective_ids, mr.perms, mr.project,
+          fd), 'No permission to edit certain fields.'
+  for fvr in field_vals_remove:
+    fd = fds_by_id.get(fvr.field_id)
+    if fd:
+      assert permissions.CanEditValueForFieldDef(
+          mr.auth.effective_ids, mr.perms, mr.project,
+          fd), 'No permission to remove certain fields.'
+  for fd_id in fields_clear:
+    fd = fds_by_id.get(fd_id)
+    if fd:
+      assert permissions.CanEditValueForFieldDef(
+          mr.auth.effective_ids, mr.perms, mr.project,
+          fd), 'No permission to clear certain fields.'
+  fds_by_name = {
+      fd.field_name.lower(): fd
+      for fd in config.field_defs
+      if fd.field_type is tracker_pb2.FieldTypes.ENUM_TYPE and not fd.is_deleted
+  }
+  for label in labels:
+    fd = fds_by_name.get(label.split('-')[0].lower())
+    if fd:
+      assert permissions.CanEditValueForFieldDef(
+          mr.auth.effective_ids, mr.perms, mr.project,
+          fd), 'No permission to update certain fields with labels.'
+  for label_remove in labels_remove:
+    fd = fds_by_name.get(label_remove.split('-')[0].lower())
+    if fd:
+      assert permissions.CanEditValueForFieldDef(
+          mr.auth.effective_ids, mr.perms, mr.project,
+          fd), 'No permission to remove certain fields with labels.'
+
+
 def FormatUrlFieldValue(url_str):
   """Check for and add 'https://' to a url string"""
   if not url_str.startswith('http'):
