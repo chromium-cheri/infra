@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af97b3b8_db34218c",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-25T21:02:58Z",
+      "side": 1,
+      "message": "nit: enum_fds_by_name",
+      "revId": "e1bc576e5a430a3f934916a382bbd4bd7121c2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5616c92_7f8b6baf",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-25T21:02:58Z",
+      "side": 1,
+      "message": "the second label loop be replaced with a \n```\nfor label in itertools.chain(labels, labels_remove):\n```",
+      "range": {
+        "startLine": 344,
+        "startChar": 15,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "e1bc576e5a430a3f934916a382bbd4bd7121c2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57765102_b27bb010",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-25T21:02:58Z",
+      "side": 1,
+      "message": "nit: \u0027field_name\u0027 seems more clear since this is the field_name this label is masked by.",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 345,
+        "endChar": 9
+      },
+      "revId": "e1bc576e5a430a3f934916a382bbd4bd7121c2f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
