@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1ca175e8_3e4e898e",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-03-25T08:16:03Z",
+      "side": 1,
+      "message": "OncallOverview is for whomever wants to find the current and next shift information. Updating the oncall overview of a rotation doesn\u0027t really makes sense.\n\nIf RotationExporter needs to update the current shift info, it implies that RotationProxy has already failed to provide oncall information to users. Having to update the current shift should never happen.\n\nIn Chrome Ops, most trooper teams are operated within the business hours in a single timezone only. e.g., mtv hours. If it\u0027s out of trooper hours, some tools, like Arquebus, may auto-cc the troopers of the next shift to new ticket alerts, when an alert fires out of the trooper hours. However, if RotationExporter needs to update the next shift info, RotationProxy is probably failing to provide the next oncall information to such applications.\n\nAnother reason why RotationProxy should never have to update the current and next shift is to reduce impact of external outages. It\u0027s possible that RotationExporter is left broken for a long period, like 3 or 4 days. If RotationProxy accepts the current and next shift only in updating API, then it can cache up to 2 shifts. That\u0027s probably not long enough to cover most outages. For example, let\u0027s say that RotationExporter started failing on Friday night. I don\u0027t expect that RotationExporter will be supported by 24x7 rotations. At the worst case, RotationExporter will be left being broken for 2.5 days. What if the following Monday was a statutory holiday? The outage could last even longer.\nDuring the outage period, RotationProxy will not get any updates. However, if RotationProxy always keep shifts for the upcoming 5 or 6 days, then it can probably continue serving traffic to its users during the external outage period.\n\nOncallator and gRotations generates shifts for the upcoming week period. Ideally, RotationExporter should send the upcoming shift schedules to RotationProxy at least 5 or 6 days before the scheduled starting time.\n\nI don\u0027t think it makes sense to have an API for OncallOverview, which can only express the current and next shift. OncallOverview is for read APIs.",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86ac2dfa_149d07a9",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -48,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "6e6e6be0_ae6d4df1",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-03-25T08:16:03Z",
+      "side": 1,
+      "message": "What should the status be, if only a portion of the given rotations were successfully updated?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4968072_4d7cc136",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -64,6 +110,29 @@
         "startChar": 56,
         "endLine": 36,
         "endChar": 62
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e392c1e8_5cf8a0a2",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-03-25T08:16:03Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/proto/rpc/v1/test_result.proto;l\u003d68;drc\u003d0b06bcf1aa3f98a67490aad018f9feda534f9b3f",
+      "range": {
+        "startLine": 41,
+        "startChar": 65,
+        "endLine": 41,
+        "endChar": 75
       },
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -110,6 +179,29 @@
         "startChar": 5,
         "endLine": 75,
         "endChar": 9
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7535bb96_b9879156",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-03-25T08:16:03Z",
+      "side": 1,
+      "message": "Please provide a description of the possible input values for this field.\nIt doesn\u0027t seem clear what position -1 means.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 30
       },
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
