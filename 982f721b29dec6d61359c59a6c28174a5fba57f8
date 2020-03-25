@@ -49,6 +49,53 @@
     },
     {
       "key": {
+        "uuid": "444e7f4f_d5ffc364",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-25T15:21:32Z",
+      "side": 1,
+      "message": "\u003e RotationExporter should send the upcoming shift schedules to RotationProxy at least 5 or 6 days before the scheduled starting time.\n\ndoesn\u0027t this contradict \"Updating the oncall overview of a rotation doesn\u0027t really makes sense.\"\n\n------\n\nsending more shifts than only \"next\" makes sense to me. I interpret this as AI: change OncallOverview message to have a list of Shifts. Is this what you mean, Scott?",
+      "parentUuid": "17e328a9_edb16755",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84bc41d_193f09dc",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-25T15:21:32Z",
+      "side": 1,
+      "message": "this is not how a \"batch update\" response should look like, see https://aip.dev/234",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86ac2dfa_149d07a9",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -118,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "5023c88a_63cc4488",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-25T15:21:32Z",
+      "side": 1,
+      "message": "aip.dev/234 prescribed that this must be atomic \n\n\u003e The operation must be atomic: it must fail for all resources or succeed for all resources (no partial success).\n\nwe don\u0027t need non-atomic updates here, right?\n\n--\n\nevery RPC implicitly already has response status https://github.com/googleapis/googleapis/blob/master/google/rpc/status.proto\nthere is no need to dupe it here",
+      "parentUuid": "6e6e6be0_ae6d4df1",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4968072_4d7cc136",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -164,6 +235,76 @@
     },
     {
       "key": {
+        "uuid": "8155dfee_f39cec12",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-25T15:21:32Z",
+      "side": 1,
+      "message": "correct link: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/proto/rpc/v1/test_result.proto;l\u003d68;src\u003d0b06bcf1aa3f98a67490aad018f9feda534f9b3f\n\nthat is https://aip.dev/203. let me know if proto compilation fails",
+      "parentUuid": "e392c1e8_5cf8a0a2",
+      "range": {
+        "startLine": 41,
+        "startChar": 65,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d747d7_803314b8",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-25T15:21:32Z",
+      "side": 1,
+      "message": "nit: to be completely honest, this adjective does not look right to me. In this model, we have an overview version of oncall, but we don\u0027t have non-overview oncall, so why have this suffix? Also, even if we had non-overview, we probably wouldn\u0027t want a separate message. Instead we\u0027d adopt something like https://aip.dev/157\n\nbut feel free to ignore me here, not a big deal",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fad30ab2_e94e4785",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-25T15:21:32Z",
+      "side": 1,
+      "message": "what\u0027s the format of this string?",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42196ddd_055b2c89",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -203,6 +344,29 @@
         "startChar": 5,
         "endLine": 75,
         "endChar": 9
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b060e30d_ee24be5c",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-25T15:21:32Z",
+      "side": 1,
+      "message": "email",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 15
       },
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
