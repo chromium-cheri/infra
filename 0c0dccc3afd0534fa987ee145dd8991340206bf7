@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0845c1f_94f17944",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-25T22:52:56Z",
+      "side": 1,
+      "message": "Why separate? Move it up with the other infra/... imports?",
+      "revId": "0c0dccc3afd0534fa987ee145dd8991340206bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba9df69_76924916",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/save.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-25T22:52:56Z",
+      "side": 1,
+      "message": "Move up with the other infra/... imports.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "0c0dccc3afd0534fa987ee145dd8991340206bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27d96e4_d1576ca4",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/location/location.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-03-25T22:52:56Z",
+      "side": 1,
+      "message": "GS is an acronym. I know GSURL() looks weird, but is the recommended way to name this: https://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "0c0dccc3afd0534fa987ee145dd8991340206bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
