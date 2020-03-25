@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab27bedc_1e69141d",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-25T19:43:32Z",
+      "side": 1,
+      "message": "I think that would be functionally equivalent to using \u003d\u003d, which converts to a string anyway.",
+      "parentUuid": "867ea3e6_fe6caf56",
+      "revId": "67d461ab9735b8b047fed6bb2df1b1529e57b129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e56ea1df_a2e339cc",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.test.js",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-03-24T22:33:17Z",
       "side": 1,
       "message": "Good call, we should probably be doing this in more of our test code so that we don\u0027t have test setup that never gets torn down when test fails.",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 15
+      },
+      "revId": "67d461ab9735b8b047fed6bb2df1b1529e57b129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1914da1_ef3e3a39",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-25T19:43:32Z",
+      "side": 1,
+      "message": "I just wish there\u0027s a way to do it with less boilerplate.",
+      "parentUuid": "e56ea1df_a2e339cc",
       "range": {
         "startLine": 169,
         "startChar": 4,
