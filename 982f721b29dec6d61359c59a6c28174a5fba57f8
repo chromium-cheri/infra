@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86ac2dfa_149d07a9",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-25T06:15:50Z",
+      "side": 1,
+      "message": "nit: s/is/was/",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5be746_4836c603",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-25T06:15:50Z",
+      "side": 1,
+      "message": "nit: Add a fullstop",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4968072_4d7cc136",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-25T06:15:50Z",
+      "side": 1,
+      "message": "nit: s/update/updated./",
+      "range": {
+        "startLine": 36,
+        "startChar": 56,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42196ddd_055b2c89",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-25T06:15:50Z",
+      "side": 1,
+      "message": "it might be best if we make this a timestamp type as per https://aip.dev/142",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09eacfa_30ed6275",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-25T06:15:50Z",
+      "side": 1,
+      "message": "This should be the email address as per go/chops-rotation-proxy",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efdaea76_6bb7fd3f",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-25T06:15:50Z",
+      "side": 1,
+      "message": "Do we need this? Can we just encode it in the ordering of the \"oncalls\" list?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 21
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
