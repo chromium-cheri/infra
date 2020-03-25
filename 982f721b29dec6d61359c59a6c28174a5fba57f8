@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17e328a9_edb16755",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-03-25T08:47:52Z",
+      "side": 1,
+      "message": "err, I don\u0027t think it makes sense to have an *update* API for OncallOverview.",
+      "parentUuid": "1ca175e8_3e4e898e",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86ac2dfa_149d07a9",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
