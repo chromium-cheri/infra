@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cec75a3a_051e416e",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "p \u003d\u003d patch.\n\nChange to c.",
+      "parentUuid": "cdc29661_a5e749ce",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67138ced_f1c130bb",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e58b61_baee4014",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "\u003e if it is not determined when accepting the job, then it can be different at different points of time? this is not a very precise spec.\n\nGood point.\n\n\u003e looking at the call site, i don\u0027t see a reason to allow patchset\u003d0 in the new API\n\nAdded validation and made the Patchset required when being called in this API.",
+      "parentUuid": "67138ced_f1c130bb",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 19
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b8610890_c3c104cf",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b58e7492_5762e94e",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5f4fca5_34061584",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 10
@@ -85,6 +157,24 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "611ba527_b1ad17a9",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f4fca5_34061584",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9fcbce5e_4f36723f",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5392f09c_7123eb46",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "686ea06e_a3011a6c",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 10
@@ -125,6 +239,24 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9338e2_9f577178",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "In the future, when we move to the workflows+tasks back-end, then yes we can support different comparison modes.\n\nThis is expressly a limitation right now of the legacy implementation.\n\nThe proto design is the ideal state which supports all the following:\n\n{ functional, performance }\nx { bisection, experiment }\nx { telemetry benchmark, gtest benchmark }",
+      "parentUuid": "686ea06e_a3011a6c",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "5060eced_1e0bdba2",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Actually, we\u0027re asking them to provide the gitiles specifics twice, and the gerrit specifics twice.\n\nIn the normal case, they\u0027d provide the gilites specifics once and gerrit specifics once.\n\nNote only Experiment.BaseCommit and Experiment.ExperimentPatch are required. If we wanted to apply a patch on BaseCommit, we need to specify a BasePatch -- and as far as I can tell, we don\u0027t have a 1:1 mapping between the Gerrit repo and the Gitiles repo, no?\n\nIt might make sense to use the concept of a commit range from a single repo directly. Let me think about it a little more.",
+      "parentUuid": "12c47273_ecd3696e",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "432f3b3c_2fdc05fb",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 10
@@ -159,6 +309,24 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ee01d8_2c0919c0",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Ah, this is a missing test-case. Good catch.",
+      "parentUuid": "432f3b3c_2fdc05fb",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "ee1139fa_d6600092",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64b81ac_3c76fa9d",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6563c164_81329a4f",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 10
@@ -205,6 +397,30 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b17cb95_19c7fab3",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6563c164_81329a4f",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "117c10d4_4cb6ac8d",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c1e153_19a3b009",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d044fbf8_13202f71",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 10
@@ -254,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "b857043a_0da66db4",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d044fbf8_13202f71",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb7cf307_f7626eaa",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 10
@@ -268,6 +532,24 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc02523_bfcdacaa",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb7cf307_f7626eaa",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -288,6 +570,24 @@
     },
     {
       "key": {
+        "uuid": "af0dff64_bec5c659",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "We already use luci-auth in the legacy API, and in the future we\u0027ll do the explicit check for luci-auth here as well (just not right now).\n\nIn Cloud Endpoints v2 we specify authentication and require that callers identify themselves. The authorization checks will be explicit based on what kinds of operations they\u0027re trying to do.\n\nToday, job information is public. Future work allows us to handle the unauthenticated calls differently from the authenticated calls. Right now we don\u0027t have ACLs associated with jobs, and adding that will need a more thorough review. But not today. 😊",
+      "parentUuid": "96f1325f_c3368dd8",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b37f519_c3b97da4",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 10
@@ -299,6 +599,42 @@
       "writtenOn": "2020-03-24T18:32:18Z",
       "side": 1,
       "message": "missing exhaustive request validation before starting to interpret it below",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffabc35_14dc3045",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "The conversion does the request validation. Do you mean checking whether we have required fields? Are the annotations in the proto not enough to be handled by gRPC to validate that required fields are actually required?",
+      "parentUuid": "5b37f519_c3b97da4",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac818d95_fba0936f",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "The conversion does the request validation. Do you mean checking whether we have required fields?\n\nWe could be adding middleware in the gRPC server instead:\n\nhttps://github.com/grpc-ecosystem/go-grpc-middleware\n\nBut we don\u0027t need those yet, and we can\u0027t even generate the HTTP mappings at this time either. 😐",
+      "parentUuid": "5b37f519_c3b97da4",
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -319,6 +655,24 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50b75d36_ac0cb91d",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Good point. Migrated to using url.Values directly.",
+      "parentUuid": "ef919812_7e378e8a",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -345,6 +699,30 @@
     },
     {
       "key": {
+        "uuid": "6418befb_64bcee3e",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a2c4ef_79d9c222",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 47
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802b2890_33ea3f07",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 10
@@ -365,6 +743,30 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c869e21f_d4857a26",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-25T04:26:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802b2890_33ea3f07",
+      "range": {
+        "startLine": 158,
+        "startChar": 20,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
