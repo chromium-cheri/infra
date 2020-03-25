@@ -22,6 +22,7 @@ import (
 	"infra/libs/skylab/dutstate"
 	"infra/libs/skylab/inventory"
 	"infra/libs/skylab/inventory/autotest/labels"
+	"infra/libs/skylab/location"
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
@@ -126,7 +127,7 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 
 	hostInfo := getFullHostInfo(dut, dutState)
 
-	resultsDir := dutstate.ResultsDir(request.Config.AutotestDir, request.RunId)
+	resultsDir := location.ResultsDir(request.Config.AutotestDir, request.RunId)
 
 	if err := writeHostInfo(resultsDir, request.DutName, hostInfo); err != nil {
 		return err
