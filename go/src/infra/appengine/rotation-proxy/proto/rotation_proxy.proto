@@ -1,0 +1,80 @@
+// Copyright 2020 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+
+syntax = "proto3";
+
+package rotation_proxy;
+
+service RotationProxyService {
+  rpc BatchUpdateOncallOverviews(BatchUpdateOncallOverviewsRequest)
+      returns (BatchUpdateOncallOverviewsResponse);
+  rpc BatchGetOncallOverviews(BatchGetOncallOverviewsRequest)
+      returns (BatchGetOncallOverviewsResponse);
+}
+
+// Updates the current oncall overviews for the given rotations.
+message BatchUpdateOncallOverviewsRequest {
+  // The request message specifying the oncall overviews to update.
+  repeated UpdateOncallOverviewRequest requests = 1;
+}
+
+message UpdateOncallOverviewRequest {
+  // The oncall overview to create or update.
+  OncallOverview oncall_overview = 1;
+}
+
+message BatchUpdateOncallOverviewsResponse {
+  // Whether the update is successful
+  enum Status {
+    SUCCESSFUL = 0;
+    FAILED = 1;
+  }
+  Status status = 1;
+
+  // Names of the rotations that have been sucessfully update
+  repeated string successful_rotations = 2;
+}
+
+message BatchGetOncallOverviewsRequest {
+  // The names of the rotations to fetch the current oncalls for. Required.
+  repeated string names = 1;
+}
+
+message BatchGetOncallOverviewsResponse {
+  // Oncall overviews requested.
+  repeated OncallOverview oncall_overviews = 1;
+}
+
+// Contains information about the current and next oncalls for a given rotation.
+message OncallOverview {
+  // The unique name of the rotation.
+  string name = 1;
+  
+  // Details of the current shift.
+  Shift current = 2;
+
+  // Details of the next shift.
+  Shift next = 3;
+}
+
+message Shift {
+  // The list of oncall users for this shift.
+  repeated OncallPerson oncalls = 1;
+
+  // Unix timestamp of the next oncall change e.g. 1245231581.
+  //
+  // This field may not be returned e.g. in the case where there are no
+  // subsequent shift changes (i.e. the current oncall is technically oncall
+  // forever)
+  int64 until = 2;
+}
+
+message OncallPerson {
+  // LDAP of oncall person
+  string person = 1;
+
+  // Position of oncall person
+  int32 position = 2;
+}
