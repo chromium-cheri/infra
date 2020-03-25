@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "800c6344_ee94990e",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-25T23:11:20Z",
+      "side": 1,
+      "message": "Yeah, it does make sense to send more than just \u0027next\u0027. For context, though, I told Tuan to do it this way for now so that we could ship the simplest thing possible at first.\n\nIs it really a big deal if the rotation updates lag by a few minutes? I think for the use cases, it\u0027s not that important.\n\nI\u0027d rather have the thing up and running, and then later implement the code for shift rollover after we\u0027ve unblocked the sheriff migrations.\n\nWe can make the protos allow for this now, though. I guess that means making oncall_overview \"repeated\", restructuring OncallOverview, and Shift needs to have a start time.",
+      "parentUuid": "444e7f4f_d5ffc364",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f84bc41d_193f09dc",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
