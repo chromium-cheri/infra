@@ -24,6 +24,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 
 	"infra/cros/cmd/skylab_local_state/internal/location"
 )
@@ -136,6 +137,10 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 	response := skylab_local_state.LoadResponse{
 		ProvisionableLabels: dutState.ProvisionableLabels,
 		ResultsDir:          resultsDir,
+		AsyncResults: &skylab_test_runner.AsyncResults{
+			GsUrl:   location.GsURL(request.RunId),
+			LogsUrl: location.LogsURL(request.RunId),
+		},
 	}
 
 	return writeJSONPb(c.outputPath, &response)
