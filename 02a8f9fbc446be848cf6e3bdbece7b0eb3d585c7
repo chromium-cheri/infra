@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d41c2b2_bce62e45",
+        "filename": "go/src/infra/libs/skylab/location/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-25T20:25:22Z",
+      "side": 1,
+      "message": "The whole point of keeping GsURL and ResultsDir in the same package is that there\u0027s an implicit contract between gs_offloader and the results directory layout.\n\nInitially when I added the dutstate library, I envisioned it to become the source of truth for all dut state related things. Its only current user is skylab_local_state, so perhaps it should live inside there.",
+      "parentUuid": "c65ec1d9_98a31a68",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "02a8f9fbc446be848cf6e3bdbece7b0eb3d585c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0a96b35_f2cd24a5",
         "filename": "go/src/infra/libs/skylab/location/location.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "02a8f9fbc446be848cf6e3bdbece7b0eb3d585c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93c072c_d7bb94aa",
+        "filename": "go/src/infra/libs/skylab/location/location.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-03-25T20:25:22Z",
+      "side": 1,
+      "message": "IMO GsURL is more readable .",
+      "parentUuid": "d0a96b35_f2cd24a5",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "02a8f9fbc446be848cf6e3bdbece7b0eb3d585c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
