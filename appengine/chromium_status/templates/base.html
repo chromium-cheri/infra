@@ -4,7 +4,29 @@
     <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
     <title>{{ title }}</title>
     <link href="/stylesheets/style.css" type="text/css" rel="stylesheet"/>
-    {% block extra_head %}{% endblock %}
+     <style>
+      .alert {
+        padding: 20px;
+        background-color: #ff9800;
+        color: white;
+      }
+
+      .closebtn {
+        margin-left: 15px;
+        color: white;
+        font-weight: bold;
+        float: right;
+        font-size: 22px;
+        line-height: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .closebtn:hover {
+        color: black;
+      }
+     </style>
+      {% block extra_head %}{% endblock %}
   </head>
   <body>
     <center>
@@ -17,12 +39,8 @@
           </td>
           <td valign="middle" align="center" width="100%" style="font-size:smaller">
             <a href="https://chromium.googlesource.com/infra/infra/+/master/appengine/chromium_status/">source</a> |
-            <a href="https://bugs.chromium.org/p/chromium/issues/entry?template=Build%20Infrastructure">bug</a> |
-            <a href="https://chrome.google.com/webstore/detail/chrome-os-tree-status/ebdinlbmpcdebianielhijhbalinlahg">extension</a> |
             <a href="/allstatus">allstatus</a> |
             <a href="/current?format=raw">current</a> |
-            <a href="/lkgr">lkgr</a> |
-            <a href="/commits">commits</a> |
             <a href="/status_viewer">status_viewer</a>
           </td>
           <td valign="top" align="right">
@@ -30,7 +48,19 @@
             <br /><span name="date.datetz">{{current_UTC_time|date:"D, d M Y H:i:s T" }}</span>
           </td>
         </tr>
+        <tr>
+          <td>
+          </td>
+          <td valign="middle" align="center">
+      <div class="alert">
+      <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
+  <strong>Warning!</strong> This is a public facing website. Avoid using any internal code-names.
+      </div>
+          </td>
+          <td>
+        </tr>
       </table>
+
     </center>
     {% block content %}{% endblock %}
 
