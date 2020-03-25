@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "990a7bee_1c78c433",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-25T23:14:01Z",
+      "side": 1,
+      "message": "This service was meant for the borgcron job RotationExporter to send rotation information to RotationProxy. The name \"Update\" because it was intended for RotationExporter to \"update\" the current and next shift as time goes by.\n\nI think it may make sense to send more than 2 shifts in case of outage. But I think the name \"BatchUpdateOncall\" still OK. WDYT, Scoot?",
+      "parentUuid": "444e7f4f_d5ffc364",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f84bc41d_193f09dc",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -108,6 +132,30 @@
       "writtenOn": "2020-03-25T15:21:32Z",
       "side": 1,
       "message": "this is not how a \"batch update\" response should look like, see https://aip.dev/234",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c02a3e6_8fe70025",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-25T23:14:01Z",
+      "side": 1,
+      "message": "Cool, I will update this.",
+      "parentUuid": "f84bc41d_193f09dc",
       "range": {
         "startLine": 28,
         "startChar": 8,
@@ -329,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "db17ab8a_39360428",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-25T23:14:01Z",
+      "side": 1,
+      "message": "This is a free form string to identify the rotation, specified in https://source.corp.google.com/piper///depot/google3/googleclient/chrome/infra/rotation_exporter/rotation_config.proto;l\u003d16\n\nThe data is from https://source.corp.google.com/piper///depot/google3/googleclient/chrome/infra/rotation_exporter/rotation_config.gcl",
+      "parentUuid": "fad30ab2_e94e4785",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42196ddd_055b2c89",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -352,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "07535344_13736cdf",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-25T23:14:01Z",
+      "side": 1,
+      "message": "I will change it",
+      "parentUuid": "42196ddd_055b2c89",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c09eacfa_30ed6275",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -363,6 +459,30 @@
       "writtenOn": "2020-03-25T06:15:50Z",
       "side": 1,
       "message": "This should be the email address as per go/chops-rotation-proxy",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f23f7be_96a65a97",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-25T23:14:01Z",
+      "side": 1,
+      "message": "I put LDAP here because both GRotation and rotationProxy both seemed to return LDAP. But I just read the discussion about this field in the design doc. So I will change it to email",
+      "parentUuid": "c09eacfa_30ed6275",
       "range": {
         "startLine": 75,
         "startChar": 5,
@@ -409,6 +529,30 @@
       "writtenOn": "2020-03-25T08:16:03Z",
       "side": 1,
       "message": "Please provide a description of the possible input values for this field.\nIt doesn\u0027t seem clear what position -1 means.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a94f9bd_881b28b5",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-25T23:14:01Z",
+      "side": 1,
+      "message": "Perhaps I will drop this field.",
+      "parentUuid": "7535bb96_b9879156",
       "range": {
         "startLine": 78,
         "startChar": 2,
