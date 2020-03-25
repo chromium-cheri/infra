@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "786b9a42_9cd3b96d",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-25T19:36:53Z",
+      "side": 1,
+      "message": "just double checking that we already know where in each of the servlets this is going to be called?\nAnd that we\u0027re know we have or can get FieldValue objects to pass into this method not FieldValueView objects of field value strings or something?",
+      "range": {
+        "startLine": 326,
+        "startChar": 16,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "58a4912a4852f1774defe0172402e5acb0a0e471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bdb5675_e4e14614",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-25T19:36:53Z",
+      "side": 1,
+      "message": "We can make this code more simple.\nAll of these loops just need the field_id to call CanEditValueForFieldDef.\n\nSo I would first create a list of field_ids from field_vals, field_vals_remove, fields_clear, labels etc.\ne.g\n```\nfield_ids.extend([fv.field_id for fv in field_vals+field_vals_remove])\nfield_ids.extend(fields_clear)\n...\n# obtain field_ids from field_names of LabelIsMaskedByField()\nfield_ids.extend(masked_label_field_ids)\n```\n\nthen loop through that list of field_ids and call CanEditValueForFieldDef()",
+      "revId": "58a4912a4852f1774defe0172402e5acb0a0e471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a5fc7e7_e9034189",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-25T19:36:53Z",
+      "side": 1,
+      "message": "We have a method: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_bizobj.py;l\u003d205?q\u003dmasked\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nI would use that here\ne.g call LabelIsMaskedByField on each label to fine the matching field_name",
+      "revId": "58a4912a4852f1774defe0172402e5acb0a0e471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
