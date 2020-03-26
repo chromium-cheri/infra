@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60462a01_e120bcfd",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-26T20:50:30Z",
+      "side": 1,
+      "message": "I think this comment should be in the message returned if the panic is ever triggered. It\u0027s not obvious why testspec.Get returning nil is a panickable problem.",
+      "range": {
+        "startLine": 261,
+        "startChar": 15,
+        "endLine": 263,
+        "endChar": 63
+      },
+      "revId": "0c412ef4cb83d544a255dd273a682ba72a016ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
