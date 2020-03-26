@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "db3b2f0f_c622de18",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb7e31d_a3ff76de",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed975bbe_71b43722",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -263,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "4ee6fe1c_c30ec8d4",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c02a3e6_8fe70025",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86ac2dfa_149d07a9",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -306,6 +354,54 @@
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5c4a1e_8c3b1260",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86ac2dfa_149d07a9",
+      "range": {
+        "startLine": 29,
+        "startChar": 24,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e89bffa_3fde84da",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5be746_4836c603",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -356,6 +452,30 @@
     },
     {
       "key": {
+        "uuid": "82985a0c_69cb6f8a",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5023c88a_63cc4488",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4968072_4d7cc136",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -376,6 +496,30 @@
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df84888b_fb3c8127",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4968072_4d7cc136",
+      "range": {
+        "startLine": 36,
+        "startChar": 56,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -426,6 +570,30 @@
     },
     {
       "key": {
+        "uuid": "6097da95_8c404a3b",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8155dfee_f39cec12",
+      "range": {
+        "startLine": 41,
+        "startChar": 65,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02d747d7_803314b8",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -437,6 +605,30 @@
       "writtenOn": "2020-03-25T15:21:32Z",
       "side": 1,
       "message": "nit: to be completely honest, this adjective does not look right to me. In this model, we have an overview version of oncall, but we don\u0027t have non-overview oncall, so why have this suffix? Also, even if we had non-overview, we probably wouldn\u0027t want a separate message. Instead we\u0027d adopt something like https://aip.dev/157\n\nbut feel free to ignore me here, not a big deal",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 22
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8c3ba65_5234b7eb",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "I changed it to Rotation",
+      "parentUuid": "02d747d7_803314b8",
       "range": {
         "startLine": 51,
         "startChar": 14,
@@ -496,6 +688,30 @@
     },
     {
       "key": {
+        "uuid": "a9ad2a29_45a6fa5f",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db17ab8a_39360428",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42196ddd_055b2c89",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -540,6 +756,30 @@
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e2c7b87_3eef1ae1",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07535344_13736cdf",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -590,6 +830,30 @@
     },
     {
       "key": {
+        "uuid": "412bd974_206d400a",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f23f7be_96a65a97",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b060e30d_ee24be5c",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -610,6 +874,30 @@
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb5daf0_84dfc68c",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b060e30d_ee24be5c",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -660,6 +948,30 @@
     },
     {
       "key": {
+        "uuid": "857dc971_d07cb611",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a94f9bd_881b28b5",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efdaea76_6bb7fd3f",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
@@ -680,6 +992,30 @@
       "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329fee4d_29e85496",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T00:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efdaea76_6bb7fd3f",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 21
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
