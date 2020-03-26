@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8811ec11_e8943c20",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-26T16:53:40Z",
+      "side": 1,
+      "message": "I\u0027d guess the go linter did it. I rarely understand its opinions on import order.",
+      "parentUuid": "b0845c1f_94f17944",
+      "revId": "0c0dccc3afd0534fa987ee145dd8991340206bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ba9df69_76924916",
         "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/save.go",
         "patchSetId": 7
