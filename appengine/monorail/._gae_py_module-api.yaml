@@ -1,0 +1,48 @@
+{
+  "api_version": 1,
+  "handlers": [
+    {
+      "script": "monorailapp.app",
+      "secure": "always",
+      "url": "/prpc/.*"
+    },
+    {
+      "login": "admin",
+      "script": "monorailapp.app",
+      "url": "/_ah/warmup"
+    }
+  ],
+  "inbound_services": null,
+  "includes": [
+    "gae_ts_mon"
+  ],
+  "libraries": [
+    {
+      "name": "endpoints",
+      "version": 1.0
+    },
+    {
+      "name": "MySQLdb",
+      "version": "latest"
+    },
+    {
+      "name": "pycrypto",
+      "version": "2.6"
+    }
+  ],
+  "runtime": "python27",
+  "service": "api",
+  "skip_files": [
+    "^(.*/)?#.*#$",
+    "^(.*/)?.*~$",
+    "^(.*/)?.*\\.py[co]$",
+    "^(.*/)?.*/RCS/.*$",
+    "^(.*/)?\\..*$",
+    "node_modules/",
+    "static/",
+    "schema/",
+    "doc/",
+    "tools/"
+  ],
+  "threadsafe": false
+}
