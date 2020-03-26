@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "706f356c_651997cf",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T00:00:42Z",
+      "side": 1,
+      "message": "It\u0027s like this because we\u0027re trying to follow https://aip.dev/234.",
+      "parentUuid": "ed975bbe_71b43722",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "982f721b29dec6d61359c59a6c28174a5fba57f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f84bc41d_193f09dc",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 2
