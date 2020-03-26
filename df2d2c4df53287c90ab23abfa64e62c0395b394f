@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9cc44e8_c001c40a",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-03-26T01:18:12Z",
+      "side": 1,
+      "message": "Is this a required field? Then, please add an annotation to mark it as required.\n\nJFYI, I believe that a shift is called \"inactive shift\", if there is no oncall.\nnit - field `start_time` could be removed, if field `oncalls` is optional.\n\ne.g.,\nShift{until: \"2001-01-01 12:00\", oncalls: [\"foo@\", \"bar@\"]} # active shift\nShift{until: \"2001-01-02 12:00\", oncalls: []} # inactive shift\nShift{until: \"2001-01-03 12:00\", oncalls: [\"foo@\", \"bar@\"]} # active shift",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
