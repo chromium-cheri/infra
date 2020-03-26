@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a034493d_1c55b46f",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T03:25:19Z",
+      "side": 1,
+      "message": "Actually I thought about it and I didn\u0027t see a lot of reasons for having a new message for this. Having one message type will make the API simpler. From the client side, if they only want the current shift, they can just take the first element, with one line of code.\n\nOne advantage I can think of is the payload will be smaller, but given the small number of clients we have, and the small number of requests, I don\u0027t think it will be a lot.",
+      "parentUuid": "1cd65259_42ddcb6b",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9cc44e8_c001c40a",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f14af296_743e45ff",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T03:25:19Z",
+      "side": 1,
+      "message": "I actually prefer the object to be self-contained (i.e. we don\u0027t need to look at the shift before and after it to find out where it begins/ends). And also, like jsca@ mentioned, we may have some holes in the data as well, so I prefer keeping it start_time and end_time",
+      "parentUuid": "002b39ad_6a0e78fb",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad4d2904_e1e6da62",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 3
@@ -83,6 +131,30 @@
       "writtenOn": "2020-03-26T01:48:28Z",
       "side": 1,
       "message": "Nit: add fullstop",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e64dda_8ead2421",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T03:25:19Z",
+      "side": 1,
+      "message": "Somehow I always forgot the fullstop.",
+      "parentUuid": "ad4d2904_e1e6da62",
       "range": {
         "startLine": 60,
         "startChar": 44,
@@ -129,6 +201,30 @@
       "writtenOn": "2020-03-26T01:48:28Z",
       "side": 1,
       "message": "Should this also be required?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6b9950_411445fc",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T03:25:19Z",
+      "side": 1,
+      "message": "I believe that we may have shifts that never ends, so I think it shouldn\u0027t be required.",
+      "parentUuid": "644c8bc8_8dad3b9b",
       "range": {
         "startLine": 64,
         "startChar": 2,
