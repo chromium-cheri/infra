@@ -295,6 +295,24 @@
     },
     {
       "key": {
+        "uuid": "6d3d0a5d_52f28fed",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-26T16:20:19Z",
+      "side": 1,
+      "message": "\u003e Actually, we\u0027re asking them to provide the gitiles specifics twice, and the gerrit specifics twice.\n\u003e \n\u003e In the normal case, they\u0027d provide the gilites specifics once and gerrit specifics once.\n\u003e \n\u003e Note only Experiment.BaseCommit and Experiment.ExperimentPatch are required. If we wanted to apply a patch on BaseCommit, we need to specify a BasePatch -- and as far as I can tell, we don\u0027t have a 1:1 mapping between the Gerrit repo and the Gitiles repo, no?\n\nWe do. For any \"foobar.googlesource.com\" there is \"foobar-review.googlesource.com\" and vice-versa.\n\nEven if it wasn\u0027t the case, would our code work if patch was on a different server?\n\n\u003e \n\u003e It might make sense to use the concept of a commit range from a single repo directly. Let me think about it a little more.\n\ndoes not have to be done in this CL, but could record this AI as TODO in the proto file?",
+      "parentUuid": "5060eced_1e0bdba2",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "432f3b3c_2fdc05fb",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 10
@@ -588,6 +606,24 @@
     },
     {
       "key": {
+        "uuid": "2bbdf977_21d5c858",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-26T16:20:19Z",
+      "side": 1,
+      "message": "\u003e We already use luci-auth in the legacy API\n\nbut this request does not forward any credentials. If you planned to do it, it is unclear (no TODO).\n\n\u003e , and in the future we\u0027ll do the explicit check for luci-auth here as well (just not right now).\n\u003e \n\u003e In Cloud Endpoints v2 we specify authentication and require that callers identify themselves. The authorization checks will be explicit based on what kinds of operations they\u0027re trying to do.\n\u003e \n\u003e Today, job information is public. Future work allows us to handle the unauthenticated calls differently from the authenticated calls. Right now we don\u0027t have ACLs associated with jobs, and adding that will need a more thorough review. But not today. 😊\n\nsgtm",
+      "parentUuid": "af0dff64_bec5c659",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b37f519_c3b97da4",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 10
@@ -638,6 +674,24 @@
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4af30c_01374cb3",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-26T16:20:19Z",
+      "side": 1,
+      "message": "conversion code 1) interprets only some fields, not all 2) does not actually validate various strings, but forwards them further.\n\ni meant something robust like this https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/internal/services/recorder/create_test_result.go;l\u003d49;drc\u003d2b0e914f8f207a563cbbc5d374283d39b1d9b648\n\ni don\u0027t see a need for grpc middlewhere for that. This is not something horizontal like auth, logging, retries, etc. (that\u0027s what middleware is for usually).\n\nnote that you will have to have comprehensive validation anyway when this server is more than just a proxy. Of course, this is CL is not the right place for it. This CL is already pretty large.",
+      "parentUuid": "ac818d95_fba0936f",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
