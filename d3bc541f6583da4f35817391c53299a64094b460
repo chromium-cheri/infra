@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68841c4c_5a69f5d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-26T21:14:42Z",
+      "side": 1,
+      "message": "I understand what this CL does, but not how this description applies to it. AFAICT this doesn\u0027t give any user-visible indication that this type of error is distinct from a failure of the infrastructure. The description made me expect that this would treat user error differently from infra error. In HTTP parlance (or, TBH, in the parlance of https://pbs.twimg.com/media/B50dCAKIEAAP0NQ.jpg), this doesn\u0027t distinguish 400 errors from 500 errors.",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "d3bc541f6583da4f35817391c53299a64094b460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
