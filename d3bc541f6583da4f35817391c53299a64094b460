@@ -22,6 +22,30 @@
       "revId": "d3bc541f6583da4f35817391c53299a64094b460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa80680_bd5fbf89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-03-26T21:19:43Z",
+      "side": 1,
+      "message": "Wait, no, it does. It switches from returning `nil, err` to `{empty_response}, nil`. However, neither that fact nor its significance is all that clear from reading the code. I suggest adding a comment, either near the sites of the (empty, nil) returns or in the function description at line 110.\n\nSuggested wording for the latter:\n// All errors from this function should be treated as infrastructure failure in\n// the enumerate step.\n// User/caller errors will receive an empty enumeration with errors described in its body, rather than an infrastructure error.",
+      "parentUuid": "68841c4c_5a69f5d2",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "d3bc541f6583da4f35817391c53299a64094b460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
