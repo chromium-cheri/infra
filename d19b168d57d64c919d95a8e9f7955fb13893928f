@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3a518ba_41b8d783",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-26T15:39:06Z",
+      "side": 1,
+      "message": "nit:datastore",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fbf8aad_6e9f6909",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-26T15:39:06Z",
+      "side": 1,
+      "message": "nit:Failed",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2502ec6d_88047cea",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-26T15:39:06Z",
+      "side": 1,
+      "message": "nit:returns all entities in table.",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3639449_58ed5b50",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-26T15:39:06Z",
+      "side": 1,
+      "message": "nit:list of entities",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0282e3_0bb8245e",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-26T15:39:06Z",
+      "side": 1,
+      "message": "nit:list of entites",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
