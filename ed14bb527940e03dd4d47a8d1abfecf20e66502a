@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5be11a89_a5a86e7c",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-26T23:58:36Z",
+      "side": 1,
+      "message": "OK, then we can clarify:\n\"Default enum value. This value is unused.\"\nIOW,\nThis is the default value for the enum. We do not use it. If you do not specify another value we will set it to w/e we want the default to be.",
+      "parentUuid": "119d50e0_611f8a3d",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "ed14bb527940e03dd4d47a8d1abfecf20e66502a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0ac69cd_e34754d0",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "31783afd_f3efcb7a",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-26T23:58:36Z",
+      "side": 1,
+      "message": "wrong line",
+      "parentUuid": "4f9d0d74_b072999d",
+      "range": {
+        "startLine": 139,
+        "startChar": 25,
+        "endLine": 139,
+        "endChar": 26
+      },
+      "revId": "ed14bb527940e03dd4d47a8d1abfecf20e66502a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "829d5fd5_a4043c40",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
@@ -375,6 +423,30 @@
       "revId": "ed14bb527940e03dd4d47a8d1abfecf20e66502a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfbcb390_1733e2e2",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-26T23:58:36Z",
+      "side": 1,
+      "message": "Did you mean to remove the entire config?\nMy comment was only regarding the highlighted lines.",
+      "parentUuid": "35691eb3_3040110b",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 54
+      },
+      "revId": "ed14bb527940e03dd4d47a8d1abfecf20e66502a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
