@@ -140,6 +140,30 @@
       "revId": "d515368738bbde24d2c4f2c0cb05873203ad8537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c90c4a_fc346dd2",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-26T22:27:02Z",
+      "side": 1,
+      "message": "\u003e Did you mean the \"start_time of the next shift\"?\n\nah yes\n\n\n\u003e \n\u003e I prefer we should have it for the cases where we have holes in shifts.\n\u003e \n\u003e Another reason is that I want shifts to be self-contained (i.e. We don\u0027t need to look at other shifts to find out the information about this shift.\n\nalright. I wasn\u0027t sure about the need for holes.\n\nnote that this also allows overlaps, but i guess that\u0027s ok because we already support multiple people per shift. so if multiple shifts overlap, we can take their union",
+      "parentUuid": "7ac8b5c1_5aca88a9",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "d515368738bbde24d2c4f2c0cb05873203ad8537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
