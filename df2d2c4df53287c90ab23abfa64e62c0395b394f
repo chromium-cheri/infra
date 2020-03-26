@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1cd65259_42ddcb6b",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T01:48:28Z",
+      "side": 1,
+      "message": "I think for the Get API we just want to return the current shifts for the given rotations, not the entire rotation info.\n\nI suggest having a different resource type for this named e.g. RotationOverview, which has current_shift instead of a list of all shifts.\n\nThoughts?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9cc44e8_c001c40a",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 3
@@ -18,6 +41,122 @@
         "startChar": 2,
         "endLine": 58,
         "endChar": 36
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002b39ad_6a0e78fb",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T01:48:28Z",
+      "side": 1,
+      "message": "We do need a way to represent shifts with no oncall, so an empty \"oncalls\" list seems like a fine way to do that.\n\nI think it probably makes sense to keep \u0027start_time\u0027 here though; otherwise we need to plug any holes that come with our upstream data. It seems easier to me to just send through the start_time. Will leave that decision up to you Tuan.",
+      "parentUuid": "b9cc44e8_c001c40a",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad4d2904_e1e6da62",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T01:48:28Z",
+      "side": 1,
+      "message": "Nit: add fullstop",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81183bd7_fe4df3b1",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T01:48:28Z",
+      "side": 1,
+      "message": "Nit: add fullstop",
+      "range": {
+        "startLine": 63,
+        "startChar": 42,
+        "endLine": 63,
+        "endChar": 43
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644c8bc8_8dad3b9b",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T01:48:28Z",
+      "side": 1,
+      "message": "Should this also be required?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a4292b_2cddac59",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T01:48:28Z",
+      "side": 1,
+      "message": "Nit: add fullstop.",
+      "range": {
+        "startLine": 68,
+        "startChar": 26,
+        "endLine": 68,
+        "endChar": 27
       },
       "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
