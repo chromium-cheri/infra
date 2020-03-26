@@ -177,10 +177,8 @@ func (client *inventoryClientV2) batchUpdateDUTs(ctx context.Context, req *fleet
 		DeviceProperties: properties,
 	})
 	if err != nil {
-		return errors.Annotate(err, "[v2] fail to update Duts").Err()
+		return errors.Annotate(err, "fail to update Duts").Err()
 	}
-	fmt.Fprintln(writer, "== Inventory v2: output begin ==")
-	fmt.Fprintln(writer, "[v2] Successfully batch updated.")
-	fmt.Fprintln(writer, "== Inventory v2: output end ==")
+	fmt.Fprintln(writer, "Successfully batch updated.")
 	return nil
 }
