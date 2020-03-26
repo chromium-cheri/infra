@@ -178,7 +178,7 @@ class AST2ASTTest(unittest.TestCase):
       with self.assertRaises(ValueError) as cm:
         ast2ast._PreprocessBlockedOnCond(
             self.cnxn, cond, [1, 2], self.services, None, True)
-      self.assertEquals(
+      self.assertEqual(
           'Searching for issues accross multiple/all projects without '
           'project prefixes is ambiguous and is currently not supported.',
           cm.exception.message)
@@ -318,10 +318,10 @@ class AST2ASTTest(unittest.TestCase):
       with self.assertRaises(ValueError) as cm:
         ast2ast._PreprocessBlockingCond(
             self.cnxn, cond, [1, 2], self.services, None, True)
-      self.assertEquals(
-        'Searching for issues accross multiple/all projects without '
-        'project prefixes is ambiguous and is currently not supported.',
-        cm.exception.message)
+      self.assertEqual(
+          'Searching for issues accross multiple/all projects without '
+          'project prefixes is ambiguous and is currently not supported.',
+          cm.exception.message)
 
   def testPreprocessBlockingCond_WithExternalIssues(self):
     blocking_field = BUILTIN_ISSUE_FIELDS['blocking']
@@ -451,8 +451,8 @@ class AST2ASTTest(unittest.TestCase):
         ast_pb2.QueryOp.IS_DEFINED, [BUILTIN_ISSUE_FIELDS['label']],
         ['Priority', 'Severity'], [])
     regex = ast2ast._MakePrefixRegex(cond)
-    self.assertRegexpMatches('Priority-1', regex)
-    self.assertRegexpMatches('Severity-3', regex)
+    self.assertRegex('Priority-1', regex)
+    self.assertRegex('Severity-3', regex)
     self.assertNotRegexpMatches('My-Priority', regex)
 
   def testKeyValueRegex(self):
@@ -460,8 +460,8 @@ class AST2ASTTest(unittest.TestCase):
         ast_pb2.QueryOp.KEY_HAS, [BUILTIN_ISSUE_FIELDS['label']],
         ['Type-Feature', 'Type-Security'], [])
     regex = ast2ast._MakeKeyValueRegex(cond)
-    self.assertRegexpMatches('Type-Feature', regex)
-    self.assertRegexpMatches('Type-Bug-Security', regex)
+    self.assertRegex('Type-Feature', regex)
+    self.assertRegex('Type-Bug-Security', regex)
     self.assertNotRegexpMatches('Type-Bug', regex)
     self.assertNotRegexpMatches('Security-Feature', regex)
 
@@ -477,7 +477,7 @@ class AST2ASTTest(unittest.TestCase):
         ast_pb2.QueryOp.TEXT_HAS, [BUILTIN_ISSUE_FIELDS['label']],
         ['Type-Bug'], [])
     regex = ast2ast._MakeKeyValueRegex(cond)
-    self.assertRegexpMatches('Type-Bug-Security', regex)
+    self.assertRegex('Type-Bug-Security', regex)
     self.assertNotRegexpMatches('Type-BugSecurity', regex)
 
   def testPreprocessLabelCond(self):
