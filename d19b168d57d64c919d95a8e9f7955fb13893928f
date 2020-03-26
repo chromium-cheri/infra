@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "85073c4e_94ba0ca1",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-26T22:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a518ba_41b8d783",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fbf8aad_6e9f6909",
         "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aec09cb4_811b474c",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-26T22:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fbf8aad_6e9f6909",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c328e53c_1456b267",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-26T22:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2502ec6d_88047cea",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3639449_58ed5b50",
         "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
         "patchSetId": 2
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "537b2c05_5c19e9d3",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-26T22:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3639449_58ed5b50",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df0282e3_0bb8245e",
         "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
         "patchSetId": 2
@@ -84,6 +156,24 @@
       "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f599d3_adc64b8a",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-26T22:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df0282e3_0bb8245e",
+      "revId": "d19b168d57d64c919d95a8e9f7955fb13893928f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
