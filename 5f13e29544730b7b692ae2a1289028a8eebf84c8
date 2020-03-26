@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "957f3621_74d4a3f6",
+        "filename": "appengine/monorail/search/test/frontendsearchpipeline_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-03-26T18:12:49Z",
+      "side": 1,
+      "message": "Nit: the + for line continuation/concatenation in these cases is optional. There is a small performance consideration, as + is handled at runtime (copy/append due to immutability of string type) where continuations are compile time: go/pystyle#strings https://docs.python.org/3/reference/lexical_analysis.html#string-literal-concatenation\n\nThe performance consideration might be unimportant, considering it is test code. If you choose to use explicit + in this case, my personal preference is to add whitespace after the + for readability.",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 813,
+        "endChar": 56
+      },
+      "revId": "5f13e29544730b7b692ae2a1289028a8eebf84c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
