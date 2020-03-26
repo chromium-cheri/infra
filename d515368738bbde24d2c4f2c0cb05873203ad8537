@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e95d2ce_b7ff0655",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T22:21:46Z",
+      "side": 1,
+      "message": "As the CL was submitted, I will change it in my next CL.",
+      "parentUuid": "681dbe91_c65d9beb",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "d515368738bbde24d2c4f2c0cb05873203ad8537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4eeb648e_63ea0c79",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ef1c667b_bcd5da5e",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T22:21:46Z",
+      "side": 1,
+      "message": "As the CL was submitted, I will change it in my next CL.",
+      "parentUuid": "4eeb648e_63ea0c79",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "d515368738bbde24d2c4f2c0cb05873203ad8537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fc3e09b_8752ac46",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2020-03-26T15:11:07Z",
       "side": 1,
       "message": "isn\u0027t this redundant with start_time of the prev shift?\n\nif this is the last shift we have at the moment, we better reuse it than assign noone?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "d515368738bbde24d2c4f2c0cb05873203ad8537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac8b5c1_5aca88a9",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-03-26T22:21:46Z",
+      "side": 1,
+      "message": "Did you mean the \"start_time of the next shift\"?\n\nI prefer we should have it for the cases where we have holes in shifts.\n\nAnother reason is that I want shifts to be self-contained (i.e. We don\u0027t need to look at other shifts to find out the information about this shift.",
+      "parentUuid": "4fc3e09b_8752ac46",
       "range": {
         "startLine": 62,
         "startChar": 0,
