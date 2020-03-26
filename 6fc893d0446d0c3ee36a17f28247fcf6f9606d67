@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d397d31_27a33da7",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T04:11:26Z",
+      "side": 1,
+      "message": "I just realised that (google.api.field_behavior) \u003d REQUIRED only applies to requests, so please remove it from all response-only messages and sub-messages.\n\nSee https://github.com/googleapis/googleapis/blob/master/google/api/field_behavior.proto#L60",
+      "revId": "6fc893d0446d0c3ee36a17f28247fcf6f9606d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

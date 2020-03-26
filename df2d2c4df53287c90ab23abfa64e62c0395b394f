@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cc8b61c0_a2cac651",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-03-26T04:11:26Z",
+      "side": 1,
+      "message": "Yeah, fair enough. Actually, that sounds simple to implement too. When responding to this message, we just have to remove shifts from the start of the list where the end time has already passed. SGTM",
+      "parentUuid": "a034493d_1c55b46f",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "df2d2c4df53287c90ab23abfa64e62c0395b394f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9cc44e8_c001c40a",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/rotation_proxy.proto",
         "patchSetId": 3
