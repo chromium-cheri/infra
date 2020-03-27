@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "78541d99_2aa82b2b",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-27T23:47:11Z",
+      "side": 1,
+      "message": "yes we have \"filter queries\" like \"open issues\" and \"all issues\" show up as dropdowns for every user and project saved query. \n\nwhy can we not represent the based_on \"filter query\" with an enum?\n\ngoing further, why does the API need to know about based_on at all? These \"filter queries\" are a frontend feature. so it seems like it\u0027s some mapping SPA should keep somewhere of {\"All issues: \"\u003cactual query string\u003e\"} and when passing to the API just \"\u003cfilter query\u0027s actual query string\u003e + \u003csaved query\u0027s query string\u003e\"\n\n\nThe new SearchIssues will only accept a single \u0027query\u0027 string so to actually use a saved query, the based_on filter query would need to be extracted anyways.",
+      "parentUuid": "e3dbbf33_fec573f6",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
