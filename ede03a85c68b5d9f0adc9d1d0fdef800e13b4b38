@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05920067_c214ff08",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-27T17:01:04Z",
+      "side": 1,
+      "message": "Good call. Changed this to _save. Changed _savedOnKeyDown to _saveOnCtrlEnter as well.",
+      "parentUuid": "06d7cbd3_efd1e729",
+      "range": {
+        "startLine": 180,
+        "startChar": 23,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "revId": "ede03a85c68b5d9f0adc9d1d0fdef800e13b4b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1c9e97a_0f252ba1",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ede03a85c68b5d9f0adc9d1d0fdef800e13b4b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3358390_a2b4f38c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-27T17:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c9e97a_0f252ba1",
+      "range": {
+        "startLine": 851,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 23
+      },
+      "revId": "ede03a85c68b5d9f0adc9d1d0fdef800e13b4b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
