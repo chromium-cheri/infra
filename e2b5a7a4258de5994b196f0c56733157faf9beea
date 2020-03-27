@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed2d26a5_bcf36580",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/examples/discover.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-03-27T03:58:39Z",
+      "side": 1,
+      "message": "given assert above, you can also drop expectations.\n\nThat said, as Yiwei and Robbie remind me all the time, such asserts aren\u0027t in the spirit of recipes.",
+      "revId": "e2b5a7a4258de5994b196f0c56733157faf9beea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489a064a_bca3ee0e",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/examples/roll.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-03-27T03:58:39Z",
+      "side": 1,
+      "message": "drop expectation in both, but assert that \u0027git cl upload\u0027 step is not executed in first and the opposite in the second.",
+      "revId": "e2b5a7a4258de5994b196f0c56733157faf9beea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91453a1_0d87f2f5",
+        "filename": "recipes/recipes/gae_tarball_uploader.expected/ci-infra-internal.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-03-27T03:58:39Z",
+      "side": 1,
+      "message": "ah, this is why it works. bot_update always emits fake \"cp\" 😞",
+      "revId": "e2b5a7a4258de5994b196f0c56733157faf9beea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5949c7d9_21357f42",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-03-27T03:58:39Z",
+      "side": 1,
+      "message": "we don\u0027t have git-numberer enabled for infra-internal",
+      "revId": "e2b5a7a4258de5994b196f0c56733157faf9beea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
