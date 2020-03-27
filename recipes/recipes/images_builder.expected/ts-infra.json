@@ -107,7 +107,6 @@
     "infra_step": true,
     "name": "list infra/build/images/daily",
     "~followup_annotations": [
-      "@@@STEP_LOG_LINE@listdir@[CACHE]/infra_gclient_with_go/infra/build/images/daily/something_else.md@@@",
       "@@@STEP_LOG_LINE@listdir@[CACHE]/infra_gclient_with_go/infra/build/images/daily/target.yaml@@@",
       "@@@STEP_LOG_END@listdir@@@"
     ]

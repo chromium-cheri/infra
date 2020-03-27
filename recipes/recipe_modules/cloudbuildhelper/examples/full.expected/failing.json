@@ -284,6 +284,44 @@
     ]
   },
   {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "listdir",
+      "None/1",
+      "--recursive"
+    ],
+    "infra_step": true,
+    "name": "list 1",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@listdir@None/1/target.yaml@@@",
+      "@@@STEP_LOG_LINE@listdir@None/1/zzz.md@@@",
+      "@@@STEP_LOG_END@listdir@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "listdir",
+      "None/2",
+      "--recursive"
+    ],
+    "infra_step": true,
+    "name": "list 2",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@listdir@None/2/target.yaml@@@",
+      "@@@STEP_LOG_LINE@listdir@None/2/zzz.md@@@",
+      "@@@STEP_LOG_END@listdir@@@"
+    ]
+  },
+  {
     "name": "$result"
   }
 ]

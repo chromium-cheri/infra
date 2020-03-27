@@ -107,7 +107,6 @@
     "infra_step": true,
     "name": "list infra/build/images/deterministic",
     "~followup_annotations": [
-      "@@@STEP_LOG_LINE@listdir@[CACHE]/infra_gclient_with_go/infra/build/images/deterministic/something_else.md@@@",
       "@@@STEP_LOG_LINE@listdir@[CACHE]/infra_gclient_with_go/infra/build/images/deterministic/target.yaml@@@",
       "@@@STEP_LOG_END@listdir@@@"
     ]
@@ -213,7 +212,7 @@
     "cmd": [],
     "name": "upload roll CL",
     "~followup_annotations": [
-      "@@@STEP_LINK@Issue 123456789@https://chromium-review.googlesource.com/c/123456789@@@"
+      "@@@STEP_LINK@Issue 123456789@https://chromium-review.googlesource.com/c/1234567@@@"
     ]
   },
   {
@@ -313,7 +312,7 @@
       "-t",
       "origin/master",
       "-b",
-      "roll-images"
+      "roll-attempt"
     ],
     "cwd": "[CACHE]/builder/roll",
     "infra_step": true,
@@ -459,10 +458,10 @@
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"issue\": 123456789, @@@",
-      "@@@STEP_LOG_LINE@json.output@  \"issue_url\": \"https://chromium-review.googlesource.com/c/123456789\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"issue_url\": \"https://chromium-review.googlesource.com/c/1234567\"@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@",
-      "@@@STEP_LINK@Issue 123456789@https://chromium-review.googlesource.com/c/123456789@@@"
+      "@@@STEP_LINK@Issue 123456789@https://chromium-review.googlesource.com/c/1234567@@@"
     ]
   },
   {

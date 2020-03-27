@@ -5,6 +5,7 @@
 DEPS = [
   'cloudbuildhelper',
   'recipe_engine/json',
+  'recipe_engine/path',
   'recipe_engine/step',
 ]
 
@@ -21,6 +22,14 @@ def RunSteps(api):
   api.cloudbuildhelper.command = 'custom_cloudbuildhelper'
   # Updating pins.
   assert api.cloudbuildhelper.update_pins('some/pins.yaml')
+
+  # discover_manifests works too.
+  paths = api.cloudbuildhelper.discover_manifests(
+      api.path['checkout'], ['1', '2'], test_data=['target.yaml', 'zzz.md'])
+  assert paths == [
+      api.path['checkout'].join('1', 'target.yaml'),
+      api.path['checkout'].join('2', 'target.yaml'),
+  ], paths
 
 
 def build(api):
