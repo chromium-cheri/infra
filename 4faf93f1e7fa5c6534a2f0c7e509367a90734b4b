@@ -22,6 +22,53 @@
       "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c8bca8_3d80978d",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-27T23:02:27Z",
+      "side": 1,
+      "message": "This also allows for potential divergence between User saved query and project saved query needs in the future.",
+      "parentUuid": "70575950_b9a9e6ba",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e29727f6_fd8ebb77",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-27T23:02:27Z",
+      "side": 1,
+      "message": "how exactly does each of these map to what we see in the saved queries feature? https://bugs-dev.chromium.org/p/chromium/adminViews?saved\u003d1\u0026ts\u003d1585349788\n\nis value the display name?\n\nis based_on the query \nand query is the actually query string?\n\nI don\u0027t think based_on should be a ProjectSavedQuery. the \"Open issues\" \"All issues\" options are not project specific. If theyre saved in our DB at all they might be saved w/out a project or user owner and referred to in our backend with just the query_id. \nSo this should probably be an enum.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 4
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
