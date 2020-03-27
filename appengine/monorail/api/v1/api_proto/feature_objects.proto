@@ -81,3 +81,29 @@ message HotlistItem {
   // User-provided additional details about this item.
   string note = 6;
 }
+
+// Defines saved queries that may belong to projects and
+// may be based on another saved query.
+//
+// Next available tag: 6
+message SavedQuery {
+  option (google.api.resource) ={
+    type: "api.crbug.com/SavedQuery"
+    pattern: "savedQuerys/{savedQuery}"
+  };
+
+  // Resource name of this saved query.
+  string name = 1;
+  // String identifier of this saved query, ie 'open issues'.
+  string value = 2;
+  // Search term of this saved query.
+  string query = 3;
+  // SavedQuery that this is based on.
+  string based_on = 4 [
+      (google.api.resource_reference) = { type: "api.crbug.com/SavedQuery" }
+  ];
+  // Project that this saved query belongs to.
+  string project = 5 [
+      (google.api.resource_reference) = { type: "api.crbug.com/Project" }
+  ];
+}
