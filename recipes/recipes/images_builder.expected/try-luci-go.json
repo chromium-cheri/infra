@@ -217,7 +217,6 @@
     "infra_step": true,
     "name": "list infra/build/images/deterministic",
     "~followup_annotations": [
-      "@@@STEP_LOG_LINE@listdir@[CACHE]/infra_gclient_with_go/infra/build/images/deterministic/something_else.md@@@",
       "@@@STEP_LOG_LINE@listdir@[CACHE]/infra_gclient_with_go/infra/build/images/deterministic/target.yaml@@@",
       "@@@STEP_LOG_END@listdir@@@"
     ]
