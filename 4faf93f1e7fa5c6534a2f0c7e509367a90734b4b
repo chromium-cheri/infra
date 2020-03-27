@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "06f184f7_a12ba0ae",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-03-27T23:20:52Z",
+      "side": 1,
+      "message": "I thought about this for a long time, and the issue is that some saved queries don\u0027t belong to projects. Example:\nselect * from SavedQuery where id in (1,2,3,4,5,6,7,8);\nBasically we have monorail (product not project) specific saved queries. Every project gets them, every project can define other saved queries based on them. The UI currently only allow project-saved queries to be based on one of those (1 through 8).\n\nAnd since we need to represent based_on, we need a unique identifier, and \"projects/monorail/savedQueries/open issues\" is not a good identifier. So the best option I\u0027ve come up with is using the database id, which is exactly how the SPA and EZT referenced the saved queries.\n\nHere based_on and project are both optional.\n\nThis is is not representing project-saved or user-saved queries, this is simply representing saved queries.\n\nWe need based_on to be future proof when we SPA-ify the admin page: https://screenshot.googleplex.com/jfZi9yBzwKt and https://screenshot.googleplex.com/a8Beov6JeMY\n\nI probably should add a user resource_reference so that this proto can also be used for user-saved queries.\n\nHow would project-saved queries or user-saved queries use this?\nI imagine something like:\nGetProjectConfig would return a list of SavedQuery (as defined by this proto), each having the project field filled.\nTo list user saved query, we can implement one of 2 things:\n1) ListSavedQueries with filter ie api.monorail.org/api/monorail.v1.Features/ListSavedQueries?filter[user]\u003dkweng@google.com\n2) Custom ListUserSavedQueries method.\nEither would return a list of SavedQuery as defined by this proto, each having the user field filled.",
+      "parentUuid": "70575950_b9a9e6ba",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
