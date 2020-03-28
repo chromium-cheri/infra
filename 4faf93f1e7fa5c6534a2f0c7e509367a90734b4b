@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "5b96354c_fe7102d9",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-28T00:37:47Z",
+      "side": 1,
+      "message": "Do we have a solution to the problem of concatenated queries not behaving the same way as canned query + query?\n\nI\u0027m a bit worried about that because if we roll this change as is without fixing this problem, then it\u0027d make queries with \"OR\" statements effectively unusable. (it\u0027d break any existing OR queries and would introduce a lot of hassle for users to edit their OR queries to work appropriately). \n\nOne possible solution would be to add support for parentheses in queries. ie: so users could do \u003cAll issues query\u003e (\u003cquery part 1\u003e OR \u003cquery part 2\u003e). If we did that, it\u0027d be reasonable for the SPA to concatenate, if everything the user typed was put in a set of parentheses by default.",
+      "parentUuid": "cf6071ae_ca6f15a2",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
