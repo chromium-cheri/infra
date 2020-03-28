@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1862e0f_32be2e74",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-28T03:59:20Z",
+      "side": 1,
+      "message": "using RepairTags directly make it simple? as the object is already naemed as creator",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "ab6e3d96ada03842279afe81944091f9d8f36d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32651b9a_8ac6b2e4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/repair.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-28T03:59:20Z",
+      "side": 1,
+      "message": "make it a const",
+      "range": {
+        "startLine": 79,
+        "startChar": 44,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "ab6e3d96ada03842279afe81944091f9d8f36d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5830ef_c5ab10c0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-28T03:59:20Z",
+      "side": 1,
+      "message": "contains .. helps",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "ab6e3d96ada03842279afe81944091f9d8f36d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31cf72c2_b2eb0e72",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-28T03:59:20Z",
+      "side": 1,
+      "message": "creates",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "ab6e3d96ada03842279afe81944091f9d8f36d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14ae2b86_c2112e58",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-28T03:59:20Z",
+      "side": 1,
+      "message": "use RepairTask()?",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "ab6e3d96ada03842279afe81944091f9d8f36d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
