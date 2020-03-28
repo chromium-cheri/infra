@@ -241,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "a6caae20_821aaa9e",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-28T01:22:14Z",
+      "side": 1,
+      "message": "sorry zhantiff, i just reread the second half of your comment. looks like we\u0027re on the same page, but just had reversed ideas of how we would want to use the ()\u0027s. \n\nHowever my preference is for \"(scope) query\" only because i think \"scope (query)\" is just slightly more likely to imply that we accept ()\u0027s in general and that we can process them in any traditional way that a user might expect like \"scope1(query1 OR query2) OR scope2(query3 OR query4)\", when we cannot.",
+      "parentUuid": "f744173a_e415f2cd",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
