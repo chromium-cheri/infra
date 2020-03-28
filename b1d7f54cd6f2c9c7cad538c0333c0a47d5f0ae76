@@ -16,6 +16,24 @@
       "revId": "b1d7f54cd6f2c9c7cad538c0333c0a47d5f0ae76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee5e63d_8fa1498a",
+        "filename": "go/src/infra/libs/fleet/configuration/chrome_configs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-28T04:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b27199_4ea8cde3",
+      "revId": "b1d7f54cd6f2c9c7cad538c0333c0a47d5f0ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
