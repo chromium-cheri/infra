@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "cf6071ae_ca6f15a2",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-28T00:27:18Z",
+      "side": 1,
+      "message": "Yup, canned queries will not be a thing in SearchIssues. There will only be a `query` field \n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/issues.proto;l\u003d55?q\u003dsearchissues\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nIt is a concept that the API doesn\u0027t really need to know about because it can be expressed already with the `query`",
+      "parentUuid": "93180404_87c021b9",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
