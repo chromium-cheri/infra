@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "13478c87_3d4b4afb",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-28T01:01:11Z",
+      "side": 1,
+      "message": "allowing ()\u0027s in any part of the query string would be difficult to process and a big change.\n\nAlso I actually want to use \"()\" to replace canned_queries.\nWhere scope \u003d previously canned_queries\u003din v3 any query string that we want applied to the entire rest of the query string, not limited to predefined \"canned_queries\"\n\nwe would do query \u003d \"(scope) type\u003dFLT-Launch\"",
+      "parentUuid": "5b96354c_fe7102d9",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
