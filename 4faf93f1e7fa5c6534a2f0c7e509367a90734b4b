@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "93180404_87c021b9",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-28T00:11:35Z",
+      "side": 1,
+      "message": "(Drive by thoughts) Filter queries like \"Open issues\" and \"All issues\" are currently managed in Monorail by having ListIssues receive a cannedQuery parameter. This is the first I\u0027ve heard of SearchIssues planning to eliminate this feature - does this change imply that the new API will expect the frontend to map can\u003d\"Open issues\" -\u003e q\u003d\"is:open\" or similar? \n\nIf that\u0027s the case, then it probably does make sense to remove the \"based_on\" segment from the saved query object. Though, that seems like a bigger change that implies some changes to the UX of search, IIUC. I\u0027m supportive and planned on proposing something similar with my Q2 OKR to propose changes to the saved query UX, but I wanted to understand if that was what was being suggested here. \n\nOtherwise, if canned queries in SearchIssues works similarly to how they worked in ListIssues, then based_on is still needed. It\u0027s worth noting also that \"\u003cOpen issues query\u003e + \u003cuser\u0027s query\u003e\" does not behave identically to how cans currently work because, for example, if you use \"OR\" statements in your query, you would need to add the \"\u003cOpen issues query\u003e\" segment to each segment of the \"OR\". So it\u0027s not an obvious straight swap in that we could do without a good amount of extra work.",
+      "parentUuid": "78541d99_2aa82b2b",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
