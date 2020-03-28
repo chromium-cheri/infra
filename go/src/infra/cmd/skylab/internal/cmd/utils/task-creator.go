@@ -1,0 +1,73 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package utils
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"infra/cmd/skylab/internal/site"
+	"infra/libs/skylab/swarming"
+	"infra/libs/skylab/worker"
+
+	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/errors"
+)
+
+// TaskCreator contain static links for dependencies and help to create required tasks
+type TaskCreator struct {
+	Context     context.Context
+	Client      *swarming.Client
+	Environment site.Environment
+}
+
+// RepairTaskForDUT Create AdminTask for particular DUT
+func (tc *TaskCreator) RepairTaskForDUT(host string, priotity int, customTags []string, expirationMins int) (taskID string, err error) {
+	c := worker.Command{
+		TaskName: "admin_repair",
+	}
+	c.Config(tc.Environment.Wrapped())
+	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
+		ExpirationSecs: int64(expirationMins * 60),
+		Properties: &swarming_api.SwarmingRpcsTaskProperties{
+			Command: c.Args(),
+			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
+				{Key: "pool", Value: "ChromeOSSkylab"},
+				{Key: "dut_name", Value: host},
+			},
+			ExecutionTimeoutSecs: 5400,
+		},
+		WaitForCapacity: true,
+	}}
+	tags := []string{
+		fmt.Sprintf("log_location:%s", c.LogDogAnnotationURL),
+		fmt.Sprintf("luci_project:%s", tc.Environment.LUCIProject),
+		"pool:ChromeOSSkylab",
+		"skylab-tool:repair",
+	}
+	tags = append(tags, customTags...)
+	r := &swarming_api.SwarmingRpcsNewTaskRequest{
+		Name:           "admin_repair",
+		Tags:           tags,
+		TaskSlices:     slices,
+		Priority:       int64(priotity),
+		ServiceAccount: tc.Environment.ServiceAccount,
+	}
+	ctx, cf := context.WithTimeout(tc.Context, 60*time.Second)
+	defer cf()
+	resp, err := tc.Client.CreateTask(ctx, r)
+	if err != nil {
+		return "", errors.Annotate(err, "failed to create task").Err()
+	}
+	return resp.TaskId, nil
+}
+
+// CreateRepairTags create tags for repair tasks
+func (tc *TaskCreator) CreateRepairTags(attemptID string) []string {
+	return []string{
+		fmt.Sprintf("repairAttemptID:%s", attemptID),
+	}
+}
