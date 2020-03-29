@@ -20,6 +20,9 @@ import (
 // RepairTaskPriority default priority value for admin_repair tasks
 const RepairTaskPriority int = 25
 
+// LeaseTaskPriority default priority value for lease_tasks
+const LeaseTaskPriority int = 15
+
 // TaskCreator contains static links for dependencies to create create required tasks
 type TaskCreator struct {
 	Context     context.Context
@@ -73,4 +76,44 @@ func (tc *TaskCreator) RepairTags(attemptID string) []string {
 	return []string{
 		fmt.Sprintf("repairAttemptID:%s", attemptID),
 	}
+}
+
+// LeaseTask creates lease_task for particular DUT
+func (tc *TaskCreator) LeaseTask(host string, priotity int, duration time.Duration, reason string) (taskID string, err error) {
+	c := []string{"/bin/sh", "-c", `while true; do sleep 60; echo Zzz...; done`}
+	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
+		ExpirationSecs: int64(10 * 60),
+		Properties: &swarming_api.SwarmingRpcsTaskProperties{
+			Command: c,
+			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
+				{Key: "pool", Value: "ChromeOSSkylab"},
+				{Key: "dut_name", Value: host},
+			},
+			// lt.duration.Seconds() is guaranteed to be much less than -1 + 2^63
+			ExecutionTimeoutSecs: int64(duration.Seconds()),
+		},
+	}}
+	r := &swarming_api.SwarmingRpcsNewTaskRequest{
+		Name: "lease task",
+		Tags: []string{
+			"pool:ChromeOSSkylab",
+			"skylab-tool:lease",
+			// This quota account specifier is only relevant for DUTs that are
+			// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
+			// harmless otherwise.
+			"qs_account:leases",
+			fmt.Sprintf("dut-name:%s", host),
+			fmt.Sprintf("lease-reason:%s", reason),
+		},
+		TaskSlices:     slices,
+		Priority:       int64(priotity),
+		ServiceAccount: tc.Environment.ServiceAccount,
+	}
+	ctx, cf := context.WithTimeout(tc.Context, 60*time.Second)
+	defer cf()
+	resp, err := tc.Client.CreateTask(ctx, r)
+	if err != nil {
+		return "", errors.Annotate(err, "failed to create task").Err()
+	}
+	return resp.TaskId, nil
 }
