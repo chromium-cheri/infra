@@ -292,9 +292,10 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
     build.output.properties.items.return_value = [
         ('coverage_is_presubmit', True),
         ('coverage_gs_bucket', 'code-coverage-data'),
-        ('coverage_metadata_gs_path',
-         ('presubmit/chromium-review.googlesource.com/138000/4/try/'
-          'linux-rel/123456789/metadata'))
+        ('coverage_metadata_gs_paths', [
+            'presubmit/chromium-review.googlesource.com/138000/4/try/'
+            'linux-rel/123456789/metadata'
+        ])
     ]
     build.input.gerrit_changes = [
         mock.Mock(
@@ -378,9 +379,10 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
     build.output.properties.items.return_value = [
         ('coverage_is_presubmit', True),
         ('coverage_gs_bucket', 'code-coverage-data'),
-        ('coverage_metadata_gs_path',
-         ('presubmit/chromium-review.googlesource.com/138000/4/try/'
-          'linux-rel/123456789/metadata'))
+        ('coverage_metadata_gs_paths', [
+            'presubmit/chromium-review.googlesource.com/138000/4/try/'
+            'linux-rel/123456789/metadata'
+        ])
     ]
     build.input.gerrit_changes = [
         mock.Mock(
@@ -479,9 +481,12 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
     build.output.properties.items.return_value = [
         ('coverage_is_presubmit', False),
         ('coverage_gs_bucket', 'code-coverage-data'),
-        ('coverage_metadata_gs_path',
-         ('postsubmit/chromium.googlesource.com/chromium/src/'
-          'aaaaa/coverage/linux-code-coverage/123456789/metadata'))
+        ('coverage_metadata_gs_paths', [
+            'postsubmit/chromium.googlesource.com/chromium/src/'
+            'aaaaa/coverage/linux-code-coverage/123456789/metadata',
+            'postsubmit/chromium.googlesource.com/chromium/src/'
+            'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata'
+        ])
     ]
     build.input.gitiles_commit = mock.Mock(
         host='chromium.googlesource.com',
