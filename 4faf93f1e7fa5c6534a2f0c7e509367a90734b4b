@@ -265,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "92041c17_78d82eed",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-03-30T17:25:13Z",
+      "side": 1,
+      "message": "Thanks for the discussion, Joanna! Some sort of identifier for queries to behave similarly to scope SGTM. I do think we should try to pick something that\u0027s as standard as possible because it\u0027s hard to change our search syntax without breaking existing queries. \n\nMy preference is still for \"scope (query)\" because the format is consistent with how parentheses work in other contexts, including Google\u0027s search syntax, which Monorail\u0027s search is heavily based on. Even if we don\u0027t plan on supporting multiple layers of nesting right now, this syntax would gracefully transition without breaking anything if we did decide to support more general parentheses down the road. (I\u0027m personally in favor of eventually supporting parentheses usage eventually even if I don\u0027t think it\u0027s priority right now - adding some quality of life search enhancements might make a great intern project someday, perhaps)\n\nOtherwise, if we\u0027d rather not use that style, my other thought is that we should try to pick something that\u0027s as conventional as possible. I\u0027m probably against scope\u003d??? since I think it wouldn\u0027t be obvious how a query like \"query 1 OR scope\u003d??? query 2\" is supposed to behave.",
+      "parentUuid": "a6caae20_821aaa9e",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
