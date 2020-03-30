@@ -3,8 +3,7 @@
 // found in the LICENSE file.
 
 // package main implements the App Engine based HTTP server
-// behind test-results.appspot.com.
-
+// to handle request to Rotation Proxy
 package main
 
 import (
