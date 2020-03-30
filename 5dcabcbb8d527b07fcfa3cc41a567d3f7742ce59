@@ -313,6 +313,24 @@
     },
     {
       "key": {
+        "uuid": "116063f6_6e928f26",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "\u003e \u003e Actually, we\u0027re asking them to provide the gitiles specifics twice, and the gerrit specifics twice.\n\u003e \u003e \n\u003e \u003e In the normal case, they\u0027d provide the gilites specifics once and gerrit specifics once.\n\u003e \u003e \n\u003e \u003e Note only Experiment.BaseCommit and Experiment.ExperimentPatch are required. If we wanted to apply a patch on BaseCommit, we need to specify a BasePatch -- and as far as I can tell, we don\u0027t have a 1:1 mapping between the Gerrit repo and the Gitiles repo, no?\n\u003e \n\u003e We do. For any \"foobar.googlesource.com\" there is \"foobar-review.googlesource.com\" and vice-versa.\n\nIs that by convention or enforced by the systems as some policy?\n\n\u003e \n\u003e Even if it wasn\u0027t the case, would our code work if patch was on a different server?\n\u003e \n\nTurns out, yes -- we can apply a v8 patch on top of a Chromium checkout. This is already supported today.\n\nAdded a TODO for formalising the CommitRange as a message type.",
+      "parentUuid": "6d3d0a5d_52f28fed",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "432f3b3c_2fdc05fb",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 10
@@ -624,6 +642,24 @@
     },
     {
       "key": {
+        "uuid": "4b326dff_0dea4aff",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "\u003e \u003e We already use luci-auth in the legacy API\n\u003e \n\u003e but this request does not forward any credentials. If you planned to do it, it is unclear (no TODO).\n\u003e \n\nAh, right -- no we don\u0027t forward the credentials except for the email address. This will require cooperation on the legacy API side of things to check that the service account making the request is authenticated and authorized.\n\nIndeed there is now a TODO in setting up the credentials for the HTTP requests via oauth2.",
+      "parentUuid": "2bbdf977_21d5c858",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b37f519_c3b97da4",
         "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
         "patchSetId": 10
@@ -689,6 +725,24 @@
       "side": 1,
       "message": "conversion code 1) interprets only some fields, not all 2) does not actually validate various strings, but forwards them further.\n\ni meant something robust like this https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/internal/services/recorder/create_test_result.go;l\u003d49;drc\u003d2b0e914f8f207a563cbbc5d374283d39b1d9b648\n\ni don\u0027t see a need for grpc middlewhere for that. This is not something horizontal like auth, logging, retries, etc. (that\u0027s what middleware is for usually).\n\nnote that you will have to have comprehensive validation anyway when this server is more than just a proxy. Of course, this is CL is not the right place for it. This CL is already pretty large.",
       "parentUuid": "ac818d95_fba0936f",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b65579b_030302b9",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "Yes, although middleware for validating inputs is a \"solved problem\" now, where we can put the constraints for the API in the proto definition instead of in code. Of course there will be business-logic things for validation, which I agree need to exist. Definitely for a follow-up.",
+      "parentUuid": "8b4af30c_01374cb3",
       "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

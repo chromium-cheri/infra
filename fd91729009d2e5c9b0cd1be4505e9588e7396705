@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "494d8792_ad3712e0",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "Good point. Reverted to return an error instead.",
+      "parentUuid": "c652046d_d71b7157",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "899b2216_0877487a",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c49abdc6_64a6c4ec",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "Ooh, nice. Nope, #TIL.\n\nChanged all fmt usage to use luci common errors.\n\nThough I wonder, for errors propagating to callers, do they see the stack traces as well -- and is that desirable?",
+      "parentUuid": "899b2216_0877487a",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f1ae8534_d11dbece",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30441e7a_ce1e30f7",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "702316a0_357ce23e",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 11
@@ -82,6 +154,24 @@
       "writtenOn": "2020-03-26T16:20:19Z",
       "side": 1,
       "message": "its interesting that the legacy API accepts a single comma-separated parameter instead of multiple values for the parameter.",
+      "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8203f8f_cdbfc25c",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "Yep. It\u0027s more interesting that it\u0027s then split and treated as a list. 😊",
+      "parentUuid": "702316a0_357ce23e",
       "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -102,6 +192,24 @@
       "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278c676a_f6300e9a",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-30T08:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "630bb9ac_c8834eff",
+      "revId": "fd91729009d2e5c9b0cd1be4505e9588e7396705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
