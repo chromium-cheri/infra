@@ -289,6 +289,30 @@
     },
     {
       "key": {
+        "uuid": "c2f440be_6e65a7e2",
+        "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-03-30T19:57:08Z",
+      "side": 1,
+      "message": "OK, those are good points. I\u0027m still concerned that this syntax will definitely cause a lot of people confusion, since not only do we not support multi-layers of ()\u0027s we don\u0027t even support more than one pair of ()s. And I\u0027m not optimistic about any timeline for adding parentheses support, meaning this confusion would be around for awhile.\n\nWe can make sure it\u0027s clearly documented in the search tips page.\nI know very few people are aware of it or able to find it. So we\u0027ll still get bugs asking why their query strings aren\u0027t working. But we can just deal with it or find some way to make that page more obvious.\n\nI\u0027d personally prefer using \"[]\" like\n\"[\u003cscope\u003e] \u003cquery string\u003e\" and we can add () support in the \u003cquery string\u003e portion in the future w/out breaking this syntax. but i understand if that\u0027s not conventional.\n\nSo \"scope (query)\" is fine w/ me.",
+      "parentUuid": "92041c17_78d82eed",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 38
+      },
+      "revId": "4faf93f1e7fa5c6534a2f0c7e509367a90734b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e29727f6_fd8ebb77",
         "filename": "appengine/monorail/api/v1/api_proto/feature_objects.proto",
         "patchSetId": 2
