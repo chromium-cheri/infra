@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09190191_2b83f564",
+        "filename": "go/src/infra/libs/cros/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-30T18:02:44Z",
+      "side": 1,
+      "message": "it should be the client to (choose to) log the failure",
+      "parentUuid": "00b3251a_b51fdd4c",
+      "revId": "634a3b62ccedb2b7d6a263508edd316177437d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1bd081c_36136c23",
         "filename": "go/src/infra/libs/cros/git/git.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "734d26b6_f0166c3c",
+        "filename": "go/src/infra/libs/cros/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-30T18:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1bd081c_36136c23",
+      "revId": "634a3b62ccedb2b7d6a263508edd316177437d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21488fe3_9ccb0715",
         "filename": "go/src/infra/libs/cros/git/git.go",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "634a3b62ccedb2b7d6a263508edd316177437d2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850271f7_112c7ac4",
+        "filename": "go/src/infra/libs/cros/git/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-30T18:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21488fe3_9ccb0715",
+      "revId": "634a3b62ccedb2b7d6a263508edd316177437d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
