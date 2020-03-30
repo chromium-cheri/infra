@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2659bc7_6476e5fc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-30T19:53:47Z",
+      "side": 1,
+      "message": "Don\u0027t use dash - in Go file names.\n\nlease-dut.go and the other files in cmd/ are exceptions since it matches the name of the command that the file defines.",
+      "revId": "aeaac9cb6edcf0b4eac2e69fb0009d3c197df411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b0052e4_a4f744c4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-30T19:53:47Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "aeaac9cb6edcf0b4eac2e69fb0009d3c197df411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0d842a9_aed734eb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-30T19:53:47Z",
+      "side": 1,
+      "message": "Avoid adding type to constants",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "aeaac9cb6edcf0b4eac2e69fb0009d3c197df411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b847fe84_a5cc6b40",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-30T19:53:47Z",
+      "side": 1,
+      "message": "Comment should describe what this does if it\u0027s an object with methods and not a dumb data structure.  For example:\n\n// A TaskCreator creates Swarming tasks.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 85
+      },
+      "revId": "aeaac9cb6edcf0b4eac2e69fb0009d3c197df411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91c07af_ff7c9acb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-30T19:53:47Z",
+      "side": 1,
+      "message": "Don\u0027t store context in structs\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#contexts",
+      "revId": "aeaac9cb6edcf0b4eac2e69fb0009d3c197df411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21d711b3_ac9dc499",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task-creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-03-30T19:53:47Z",
+      "side": 1,
+      "message": "Why is this method here?  It doesn\u0027t use anything about TaskCreator.  It can just be a standalone function.",
+      "revId": "aeaac9cb6edcf0b4eac2e69fb0009d3c197df411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
