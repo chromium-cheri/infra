@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "000b5856_573adac1",
+        "filename": "build/images/deterministic/chromeperf/pinpoint_server.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-03-30T19:47:04Z",
+      "side": 1,
+      "message": "You\u0027ll need to rebase this CL on top of https://chromium.googlesource.com/infra/infra/+/496a519772e828a155b8a536f03cb226ad66e0d5\n\nThis line would become \"${contextdir}/bin/pinpoint_server\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "17742b106d0a76e8b4a04381a08095e2d3a4f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
