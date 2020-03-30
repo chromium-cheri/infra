@@ -54,11 +54,12 @@ func (c *Client) Init(ctx context.Context, hc *http.Client, gerritHost string, g
 	c.project = project
 	c.branch = branch
 	c.gerritHost = gerritHost
-	c.gerritC, err = gerritapi.NewRESTClient(hc, gerritHost, true)
-	if err != nil {
-		return errors.Annotate(err, "initialize gerrit").Err()
+	if gerritHost != "" {
+		c.gerritC, err = gerritapi.NewRESTClient(hc, gerritHost, true)
+		if err != nil {
+			return errors.Annotate(err, "initialize gerrit").Err()
+		}
 	}
-
 	c.gitilesC, err = gitilesapi.NewRESTClient(hc, gitilesHost, true)
 	if err != nil {
 		return errors.Annotate(err, "initialize gitiles").Err()
@@ -181,10 +182,6 @@ func (c *Client) fetchLatestSHA1(ctx context.Context) (string, error) {
 }
 
 func validateNewClientParams(gerritHost string, gitilesHost string, project string, branch string) error {
-	if gerritHost == "" {
-		return fmt.Errorf("gerritHost cannot be empty")
-	}
-
 	if gitilesHost == "" {
 		return fmt.Errorf("gitilesHost cannot be empty")
 	}
