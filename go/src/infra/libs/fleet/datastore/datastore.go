@@ -29,8 +29,21 @@ type NewFunc func(context.Context, proto.Message, time.Time) (FleetEntity, error
 // QueryAllFunc queries all entities for a given table.
 type QueryAllFunc func(context.Context) ([]FleetEntity, error)
 
+// QueryByIDFunc queries entities in a table for given Ids.
+type QueryByIDFunc func(context.Context, []string) ([]FleetEntity, error)
+
+// ConstructByIDFunc constructs a new fleet entity with given ID.
+type ConstructByIDFunc func(context.Context, string) FleetEntity
+
+// FakeAncestorKey returns a fake datastore key
+// A query in transaction requires to have Ancestor filter, see
+// https://cloud.google.com/appengine/docs/standard/python/datastore/query-restrictions#queries_inside_transactions_must_include_ancestor_filters
+func FakeAncestorKey(ctx context.Context, entityName string) *datastore.Key {
+	return datastore.MakeKey(ctx, entityName, "key")
+}
+
 // Insert inserts the fleet objects.
-func Insert(ctx context.Context, es []proto.Message, nf NewFunc, ef ExistsFunc) (*OpResults, error) {
+func Insert(ctx context.Context, es []proto.Message, nf NewFunc, ef ExistsFunc, update bool) (*OpResults, error) {
 	allRes := make(OpResults, len(es))
 	checkEntities := make([]FleetEntity, 0, len(es))
 	checkRes := make(OpResults, 0, len(es))
@@ -55,7 +68,11 @@ func Insert(ctx context.Context, es []proto.Message, nf NewFunc, ef ExistsFunc) 
 		exists, err := ef(ctx, checkEntities)
 		if err == nil {
 			for i, e := range checkEntities {
-				if exists[i] {
+				if !exists[i] && update {
+					checkRes[i].LogError(errors.Reason("No such Object in the datastore").Err())
+					continue
+				}
+				if exists[i] && !update {
 					checkRes[i].LogError(errors.Reason("Object exists in the datastore").Err())
 					continue
 				}
@@ -99,6 +116,64 @@ func GetAll(ctx context.Context, qf QueryAllFunc) (*OpResults, error) {
 		}
 	}
 	return &res, nil
+}
+
+// GetByID returns all entities in table for given IDs.
+func GetByID(ctx context.Context, ids []string, qf QueryByIDFunc) (*OpResults, error) {
+	entities, err := qf(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	res := make(OpResults, len(entities))
+	for i, e := range entities {
+		pm, err := e.GetProto()
+		if err != nil {
+			res[i].LogError(err)
+		}
+		res[i] = &OpResult{
+			Data:      pm,
+			Timestamp: e.GetUpdated(),
+		}
+	}
+	return &res, nil
+}
+
+// Delete removes the entities for given IDs from the datastore
+func Delete(ctx context.Context, ids []string, cf ConstructByIDFunc, ef ExistsFunc) *OpResults {
+	allRes := make(OpResults, len(ids))
+	entities := make([]FleetEntity, len(ids))
+	updated := time.Now().UTC()
+	for i, id := range ids {
+		entities[i] = cf(ctx, id)
+		pm, err := entities[i].GetProto()
+		if err != nil {
+			allRes[i].LogError(err)
+			continue
+		}
+		req := &OpResult{
+			Data:      pm,
+			Timestamp: updated,
+		}
+		allRes[i] = req
+	}
+	// Datastore doesn't throw an error if the record doesn't exist.
+	// Check and return err if there is no such asset in the datastore.
+	exists, err := ef(ctx, entities)
+	if err == nil {
+		for i := range entities {
+			if !exists[i] {
+				allRes[i].LogError(errors.Reason("Entity not found").Err())
+			}
+		}
+	}
+	if err := datastore.Delete(ctx, entities); err != nil {
+		for i, e := range err.(errors.MultiError) {
+			if e != nil {
+				allRes[i].LogError(e)
+			}
+		}
+	}
+	return &allRes
 }
 
 // OpResult records the result of datastore operations
