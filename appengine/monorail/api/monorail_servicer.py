@@ -12,8 +12,14 @@ import functools
 import logging
 import sys
 import time
-from google.appengine.api import oauth
+import urllib
+import urllib2
 
+from google.oauth2 import id_token
+from third_party import requests
+from google.auth.transport import requests as google_requests
+
+from google.appengine.api import oauth
 from google.appengine.api import users
 from google.protobuf import json_format
 from components.prpc import codes
@@ -172,6 +178,15 @@ class MonorailServicer(object):
       logging.info('oauth.Error for monorail scope: %s' % ex)
     return None
 
+  def CheckOpenIDAuth(self, metadata):
+    logging.info(metadata)
+    # todo: take out the bear.
+    token = metadata.get('Authorization')
+    request = google_requests.Request()
+    idinfo = id_token.verify_oauth2_token(token, request)
+    logging.info(idinfo)
+    logging.info('pig')
+
   def GetAndAssertRequesterAuth(self, cnxn, metadata, services):
     """Gets the requester identity and checks if the user has permission
        to make the request.
@@ -195,6 +210,7 @@ class MonorailServicer(object):
       permissions.PermissionException: If the user is not authorized with the
         Monorail scope, is not whitelisted, and has an invalid token.
     """
+    self.CheckOpenIDAuth(metadata)
     # TODO(monorail:6538): Move different authentication methods into separate
     # functions.
     requester_auth = None
