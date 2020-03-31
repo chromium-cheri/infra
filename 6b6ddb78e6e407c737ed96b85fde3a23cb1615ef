@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3698a04d_d2c53d10",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-31T22:40:21Z",
+      "side": 1,
+      "message": "why it\u0027s a duration, not a int as second?",
+      "range": {
+        "startLine": 81,
+        "startChar": 81,
+        "endLine": 81,
+        "endChar": 103
+      },
+      "revId": "6b6ddb78e6e407c737ed96b85fde3a23cb1615ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
