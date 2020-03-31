@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bcb7e9fc_33aa6e40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-03-31T20:31:25Z",
+      "side": 1,
+      "message": "Done. Added TODO in mr-hotlist-settings-page.js.",
+      "parentUuid": "fc0886ab_01797ebe",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e6069d2_531f2601",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d8a91fda_8ab358df",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-03-31T20:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6069d2_531f2601",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be5ab7ce_1a9dafba",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 4
@@ -56,6 +98,24 @@
       "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24e3a641_37724a3f",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-03-31T20:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5ab7ce_1a9dafba",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "0ca9bea8_10f8a190",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-03-31T20:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55ee93af_9c9f6c08",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff9c0a12_ca997dd4",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
         "patchSetId": 4
@@ -90,6 +168,24 @@
       "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7a73d17_03927717",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-03-31T20:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9c0a12_ca997dd4",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "969220b3_e968c746",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-03-31T20:31:25Z",
+      "side": 1,
+      "message": "Done.\n\nState ended up being a bit difficult to initialize (it started throwing errors about accessing `hotlists` from an unknown object, so I stubbed out stateChanged instead)",
+      "parentUuid": "47f343d2_94fc68ed",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59625d7c_b03a70cb",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 4
@@ -121,6 +235,24 @@
       "writtenOn": "2020-03-31T18:46:49Z",
       "side": 1,
       "message": "nit: \"Hotlist\" in the name is redundant.",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f29ff9_58ad3d74",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-03-31T20:31:25Z",
+      "side": 1,
+      "message": "It is, but I can\u0027t name it delete because it\u0027s a keyword in JS. 😐 I\u0027m open to suggestions though!",
+      "parentUuid": "59625d7c_b03a70cb",
       "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
