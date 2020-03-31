@@ -6,6 +6,7 @@ package frontend
 
 import (
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 
 	api "infra/appengine/unified-fleet/api/v1"
@@ -15,8 +16,47 @@ import (
 type RegistrationServerImpl struct {
 }
 
-// RegisterMachines registers...
-func (fs *RegistrationServerImpl) RegisterMachines(ctx context.Context, req *api.RegisterMachinesRequest) (response *api.RegisterMachinesResponse, err error) {
-	logging.Debugf(ctx, "enter RegisterMachines")
-	return &api.RegisterMachinesResponse{}, err
+// CreateMachines creates machines in datastore
+func (fs *RegistrationServerImpl) CreateMachines(ctx context.Context, req *api.MachineList) (response *api.MachineResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	logging.Debugf(ctx, "enter CreateMachines")
+	return &api.MachineResponse{}, err
+}
+
+// GetMachines gets the machines information from datastore.
+func (fs *RegistrationServerImpl) GetMachines(ctx context.Context, req *api.EntityIDList) (response *api.MachineResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	logging.Debugf(ctx, "enter GetMachines")
+	return &api.MachineResponse{}, err
+}
+
+// ListMachines gets all the machines information from datastore.
+func (fs *RegistrationServerImpl) ListMachines(ctx context.Context, req *api.ListMachinesRequest) (response *api.MachineResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	logging.Debugf(ctx, "enter ListMachines")
+	return &api.MachineResponse{}, err
+}
+
+// UpdateMachines updates the machines information in datastore.
+func (fs *RegistrationServerImpl) UpdateMachines(ctx context.Context, req *api.MachineList) (response *api.MachineResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	logging.Debugf(ctx, "enter UpdateMachines")
+	return &api.MachineResponse{}, err
+}
+
+// DeleteMachines deletes the machines from datastore.
+func (fs *RegistrationServerImpl) DeleteMachines(ctx context.Context, req *api.EntityIDList) (response *api.EntityIDResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	logging.Debugf(ctx, "enter DeleteMachines")
+	return &api.EntityIDResponse{}, err
 }
