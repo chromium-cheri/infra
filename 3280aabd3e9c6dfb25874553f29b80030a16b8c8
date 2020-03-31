@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a833db8a_bb540d4a",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-03-31T19:41:46Z",
+      "side": 1,
+      "message": "Why are these required?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "3280aabd3e9c6dfb25874553f29b80030a16b8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
