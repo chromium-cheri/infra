@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc0886ab_01797ebe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T18:46:49Z",
+      "side": 1,
+      "message": "I think the page() call will work the same regardless of if it\u0027s SPA or EZT. Maybe we just need a TODO for the snackbar.",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e6069d2_531f2601",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T18:46:49Z",
+      "side": 1,
+      "message": "nit: class is unused.",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5ab7ce_1a9dafba",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T18:46:49Z",
+      "side": 1,
+      "message": "nit: should be an id, not a class. You can use `shadowRoot.getElementById()`.",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ee93af_9c9f6c08",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T18:46:49Z",
+      "side": 1,
+      "message": "Maybe this should be a TODO.",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff9c0a12_ca997dd4",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T18:46:49Z",
+      "side": 1,
+      "message": "Since this test doesn\u0027t need to customize the hotlist\u0027s displayName, just using example.HOTLIST should be fine.",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f343d2_94fc68ed",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T18:46:49Z",
+      "side": 1,
+      "message": "Can you also assert the URL?",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59625d7c_b03a70cb",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T18:46:49Z",
+      "side": 1,
+      "message": "nit: \"Hotlist\" in the name is redundant.",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
