@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b252296_684e53c2",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-03-31T22:32:25Z",
+      "side": 1,
+      "message": "can you add a test to verify nothing except servo_type will be changed?",
+      "revId": "dccded190d04eb434bdece500c6cb62361bae8cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
