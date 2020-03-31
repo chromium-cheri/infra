@@ -22,6 +22,30 @@
       "revId": "17742b106d0a76e8b4a04381a08095e2d3a4f1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6758115_7358b6e4",
+        "filename": "build/images/deterministic/chromeperf/pinpoint_server.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2020-03-31T05:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "000b5856_573adac1",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "17742b106d0a76e8b4a04381a08095e2d3a4f1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
