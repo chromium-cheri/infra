@@ -81,3 +81,20 @@ message HotlistItem {
   // User-provided additional details about this item.
   string note = 6;
 }
+
+// Defines saved queries
+//
+// Next available tag: 6
+message SavedQuery {
+  option (google.api.resource) = {
+    type: "api.crbug.com/SavedQuery"
+    pattern: "savedQuerys/{savedQuery}"
+  };
+
+  // Resource name of this saved query.
+  string name = 1;
+  // Display name of this saved query, ie 'open issues'.
+  string value = 2;
+  // Search term of this saved query.
+  string query = 3;
+}
