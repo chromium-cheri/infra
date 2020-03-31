@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "852c26b9_032a538f",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T01:28:38Z",
+      "side": 1,
+      "message": "Should be Collection[features_pb2.HotlistItem]",
+      "revId": "4ce24f6b6b29d145b773ee67f2c455c076f7b3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4c535ac_d78d8fd7",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 2792,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T01:28:38Z",
+      "side": 1,
+      "message": "collection of HotlistItems",
+      "revId": "4ce24f6b6b29d145b773ee67f2c455c076f7b3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
