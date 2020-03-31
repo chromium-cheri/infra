@@ -331,6 +331,24 @@
     },
     {
       "key": {
+        "uuid": "41b7699d_1a2242ed",
+        "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-03-31T06:09:50Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e Actually, we\u0027re asking them to provide the gitiles specifics twice, and the gerrit specifics twice.\n\u003e \u003e \u003e \n\u003e \u003e \u003e In the normal case, they\u0027d provide the gilites specifics once and gerrit specifics once.\n\u003e \u003e \u003e \n\u003e \u003e \u003e Note only Experiment.BaseCommit and Experiment.ExperimentPatch are required. If we wanted to apply a patch on BaseCommit, we need to specify a BasePatch -- and as far as I can tell, we don\u0027t have a 1:1 mapping between the Gerrit repo and the Gitiles repo, no?\n\u003e \u003e \n\u003e \u003e We do. For any \"foobar.googlesource.com\" there is \"foobar-review.googlesource.com\" and vice-versa.\n\u003e \n\u003e Is that by convention or enforced by the systems as some policy?\n\nI believe this is enforced by the system architecture.",
+      "parentUuid": "116063f6_6e928f26",
+      "revId": "5dcabcbb8d527b07fcfa3cc41a567d3f7742ce59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "432f3b3c_2fdc05fb",
         "filename": "go/src/infra/chromeperf/pinpoint_server/conversion/conversion.go",
         "patchSetId": 10
