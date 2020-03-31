@@ -22,6 +22,30 @@
       "revId": "3280aabd3e9c6dfb25874553f29b80030a16b8c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7756cf01_b1b7a42f",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-03-31T19:55:35Z",
+      "side": 1,
+      "message": "Im using QueryByIDFunc in GetByID func and ConstructByIDFunc in Delete func. \nI have abstracted major part of the Delete and GetByID code in this file. These methods can be used by any entity(machine/rack/configuration etc..) and they only need to pass the QueryByIDFunc and ConstructByIDFunc. In QueryByIDFunc/ConstructByIDFunc each entity will create their specific entities and pass them to the generic GetByID/Delete func. This is similar to NewFunc/QueryAllFunc/ExistsFunc.",
+      "parentUuid": "a833db8a_bb540d4a",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "3280aabd3e9c6dfb25874553f29b80030a16b8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
