@@ -305,28 +305,28 @@ func TestRenderPath(t *testing.T) {
 	t.Parallel()
 
 	Convey("Works", t, func() {
-		out, err := renderPath("${a}", map[string]string{"a": "zzz"})
+		out, err := renderPath("var", "${a}", map[string]string{"a": "zzz"})
 		So(err, ShouldBeNil)
 		So(out, ShouldEqual, "zzz")
 
-		out, err = renderPath("${a}/", map[string]string{"a": "zzz"})
+		out, err = renderPath("var", "${a}/", map[string]string{"a": "zzz"})
 		So(err, ShouldBeNil)
 		So(out, ShouldEqual, "zzz")
 
-		out, err = renderPath("${a}/.", map[string]string{"a": "zzz"})
+		out, err = renderPath("var", "${a}/.", map[string]string{"a": "zzz"})
 		So(err, ShouldBeNil)
 		So(out, ShouldEqual, "zzz")
 
-		out, err = renderPath("${a}/b/c", map[string]string{"a": "zzz"})
+		out, err = renderPath("var", "${a}/b/c", map[string]string{"a": "zzz"})
 		So(err, ShouldBeNil)
 		So(out, ShouldEqual, filepath.FromSlash("zzz/b/c"))
 	})
 
 	Convey("Errors", t, func() {
-		_, err := renderPath(".", map[string]string{"a": "zzz", "b": "yyy"})
+		_, err := renderPath("var", ".", map[string]string{"a": "zzz", "b": "yyy"})
 		So(err, ShouldErrLike, "must start with ${a} or ${b}")
 
-		_, err = renderPath("${c}", map[string]string{"a": "zzz", "b": "yyy"})
+		_, err = renderPath("var", "${c}", map[string]string{"a": "zzz", "b": "yyy"})
 		So(err, ShouldErrLike, "unknown dir variable ${c}, expecting ${a} or ${b}")
 	})
 }
