@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d468a0e_075f79b5",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-01T04:40:15Z",
+      "side": 1,
+      "message": "nit: maybe say how here or in script contents itself?\nDo you have \"go test ./... \u0026\u0026 go build ./...\" in mind?",
+      "range": {
+        "startLine": 131,
+        "startChar": 65,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8d0adb1_ebf5c179",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-01T04:40:15Z",
+      "side": 1,
+      "message": "tbh, I don\u0027t grok this 😞 can you give me an example?",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c95133cf_bbc2f36d",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-01T04:40:15Z",
+      "side": 1,
+      "message": "which one is this? the L181? Consider adding a comment to L181 then:\n// Simplistic first check for stdlib.",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 68
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db30334_f7348182",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-01T04:40:15Z",
+      "side": 1,
+      "message": "Btw, when is strong check even necessary? Is this about stdlib set potentially missing some libs?",
+      "range": {
+        "startLine": 204,
+        "startChar": 18,
+        "endLine": 204,
+        "endChar": 39
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
