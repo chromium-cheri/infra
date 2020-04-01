@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93a4955d_4385c621",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-01T20:55:32Z",
+      "side": 0,
+      "message": "i forgot to include in go/jessan-not-found but we decided that these bring no value in the pRPC world\n\n\nfrom https://aip.dev/127 \"APIs that follow resource-oriented design are defined using RPCs, but the resource-oriented design framework allows them to also be presented as APIs that largely follow REST/JSON conventions. This is important in order to help developers use their existing knowledge: over 80% of the public APIs available follow most REST conventions, and developers are accustomed to that pattern.\"\n\ni.e. the point of HTTP/GRPC transcoding is to enable REST conventions and \"/prpc/\u003cservice\u003e/\u003cmethod\u003e\" is sort of an opposite of REST convention. I think, when we actually switch to gRPC, we\u0027d want to have more natural paths, e.g. GET /api/v1/projects/chromium/issues/1234\nDoing this mapping now without being able to try it out (or use it), might be flying blind, and it does not add value (pRPC works without these annotations).\n\nI\u0027ve only been bothering to remove these whenever i touch nearby code.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "f9de6f8e4f616bcd771dc3fdadaeee0b82d5d8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
