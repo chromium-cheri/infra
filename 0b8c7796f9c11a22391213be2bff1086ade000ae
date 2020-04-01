@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "303391d6_50804627",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-01T21:37:43Z",
+      "side": 1,
+      "message": "Looks like the button isn\u0027t aligned with the page. A `margin: 16px 24px` would be consistent with the \u003csection\u003e tags.",
+      "revId": "0b8c7796f9c11a22391213be2bff1086ade000ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57531c06_131bbe53",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-01T21:37:43Z",
+      "side": 1,
+      "message": "style nit: Prefer putting the entire tag on one line if it fits, similar to a function call.",
+      "revId": "0b8c7796f9c11a22391213be2bff1086ade000ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8225caf_dfbc04bc",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-01T21:37:43Z",
+      "side": 1,
+      "message": "If you stub out stateChanged, you need this dispatches anymore. You can just set element._hotlist directly rather than modifying the Redux store.",
+      "revId": "0b8c7796f9c11a22391213be2bff1086ade000ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
