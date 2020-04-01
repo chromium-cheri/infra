@@ -22,6 +22,29 @@
       "revId": "29937a1c1cb62752c8aab80476f85759ebe9afcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b38b2c1_2be22b88",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-01T21:26:42Z",
+      "side": 1,
+      "message": "Probably won\u0027t help much. I\u0027d consider removing these. Don\u0027t want to over load log messages with every function call.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "29937a1c1cb62752c8aab80476f85759ebe9afcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
