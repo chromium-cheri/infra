@@ -22,6 +22,30 @@
       "revId": "f9de6f8e4f616bcd771dc3fdadaeee0b82d5d8a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c36e58_a2cbd401",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-01T23:05:38Z",
+      "side": 0,
+      "message": "LGTM",
+      "parentUuid": "93a4955d_4385c621",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "f9de6f8e4f616bcd771dc3fdadaeee0b82d5d8a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
