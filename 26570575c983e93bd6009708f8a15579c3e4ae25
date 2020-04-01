@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0465de1_43d0d3a1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-01T00:07:59Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like anything passes a different priority value to RepairTask, so there\u0027s no reason to make a parameter and constant for it.  What if RepairTask just used repairTaskPriority internally?\n\nhttps://engdoc.corp.google.com/eng/doc/tott/episodes/438.md?cl\u003dhead\n\n\"Parameters, variables, or flags that always have the same value\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "26570575c983e93bd6009708f8a15579c3e4ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98d10f6_dca6ff16",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-01T00:07:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 30,
+        "startChar": 68,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "26570575c983e93bd6009708f8a15579c3e4ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "461770b7_94801929",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-01T00:07:59Z",
+      "side": 1,
+      "message": "I think this could be merged into RepairTask and you can get rid of the customTags parameter. \n\nhttps://engdoc.corp.google.com/eng/doc/tott/episodes/438.md?cl\u003dhead\n\nRepairTask would look like\n\n func RepairTask(ctx context.Context, host string, attemptID string, expirationMins int) (taskID string, err error)",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "26570575c983e93bd6009708f8a15579c3e4ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
