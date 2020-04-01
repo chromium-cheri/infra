@@ -44,7 +44,14 @@ func (fs *RegistrationServerImpl) GetMachines(ctx context.Context, req *api.Enti
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 	logging.Debugf(ctx, "enter GetMachines")
-	return &api.MachineResponse{}, err
+	res, err := registration.GetMachinesByID(ctx, req.Id)
+	if err != nil {
+		return nil, err
+	}
+	return &api.MachineResponse{
+		Passed: toMachineResult(res.Passed()),
+		Failed: toMachineResult(res.Failed()),
+	}, err
 }
 
 // ListMachines gets all the machines information from datastore.
