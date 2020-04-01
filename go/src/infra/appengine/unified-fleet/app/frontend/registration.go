@@ -95,7 +95,11 @@ func (fs *RegistrationServerImpl) DeleteMachines(ctx context.Context, req *api.E
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 	logging.Debugf(ctx, "enter DeleteMachines")
-	return &api.EntityIDResponse{}, err
+	res := registration.DeleteMachines(ctx, req.Id)
+	return &api.EntityIDResponse{
+		Passed: toEntityIDResult(res.Passed()),
+		Failed: toEntityIDResult(res.Failed()),
+	}, err
 }
 
 func toMachineResult(res datastore.OpResults) []*api.MachineResult {
@@ -107,6 +111,22 @@ func toMachineResult(res datastore.OpResults) []*api.MachineResult {
 		}
 		cpRes[i] = &api.MachineResult{
 			Machine:  r.Data.(*fleet.Machine),
+			ErrorMsg: errMsg,
+		}
+	}
+	return cpRes
+}
+
+func toEntityIDResult(res datastore.OpResults) []*api.EntityIDResult {
+	cpRes := make([]*api.EntityIDResult, len(res))
+	for i, r := range res {
+		errMsg := ""
+		if r.Err != nil {
+			errMsg = r.Err.Error()
+		}
+		machine := r.Data.(*fleet.Machine)
+		cpRes[i] = &api.EntityIDResult{
+			Id:       machine.GetId().GetValue(),
 			ErrorMsg: errMsg,
 		}
 	}
