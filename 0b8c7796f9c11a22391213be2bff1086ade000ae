@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3316ed18_f8a87557",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-01T21:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303391d6_50804627",
+      "revId": "0b8c7796f9c11a22391213be2bff1086ade000ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57531c06_131bbe53",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 7
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "f45005f1_0a548918",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-01T21:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57531c06_131bbe53",
+      "revId": "0b8c7796f9c11a22391213be2bff1086ade000ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8225caf_dfbc04bc",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
         "patchSetId": 7
@@ -50,6 +86,24 @@
       "revId": "0b8c7796f9c11a22391213be2bff1086ade000ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fad560a_4e89a436",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-01T21:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8225caf_dfbc04bc",
+      "revId": "0b8c7796f9c11a22391213be2bff1086ade000ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

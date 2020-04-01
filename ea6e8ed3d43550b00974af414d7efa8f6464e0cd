@@ -256,6 +256,24 @@
       "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae3e672_23c90da4",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-01T21:55:28Z",
+      "side": 1,
+      "message": "We chatted online about this and settled for deleteHotlist despite the bulky name. Added a comment.",
+      "parentUuid": "d4f29ff9_58ad3d74",
+      "revId": "ea6e8ed3d43550b00974af414d7efa8f6464e0cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
