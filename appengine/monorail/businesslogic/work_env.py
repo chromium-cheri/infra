@@ -2546,7 +2546,8 @@ class WorkEnv(object):
     if not (set(remove_issue_ids).issubset(item_issue_ids)):
       raise exceptions.InputException('item(s) not found in hotlist.')
 
-    # TODO(crbug/monorail/7318): Check user has permission to view every issue
+    # Raise exception if user cannot view all item_issue_ids
+    self.GetIssuesDict(item_issue_ids)
 
     self.services.features.UpdateHotlistIssues(
         self.mc.cnxn, hotlist_id, [], remove_issue_ids, self.services.issue,
@@ -2579,7 +2580,8 @@ class WorkEnv(object):
     item_issue_ids = {item.issue_id for item in hotlist.items}
     confirmed_new_issue_ids = set(new_issue_ids).difference(item_issue_ids)
 
-    # TODO(crbug/monorail/7318): Check user has permission to view every issue
+    # Raise exception if user cannot view all item_issue_ids
+    self.GetIssuesDict(item_issue_ids)
 
     if confirmed_new_issue_ids:
       changed_items = self._GetChangedHotlistItems(
@@ -2622,7 +2624,8 @@ class WorkEnv(object):
     if not (set(moved_issue_ids).issubset(item_issue_ids)):
       raise exceptions.InputException('item(s) not found in hotlist.')
 
-    # TODO(crbug/monorail/7318): Check user has permission to view every issue
+    # Raise exception if user cannot view all item_issue_ids
+    self.GetIssuesDict(item_issue_ids)
     changed_items = self._GetChangedHotlistItems(
         hotlist, moved_issue_ids, target_position)
 
