@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee9728f2_cf59b2f1",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-02T23:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4ccf89d_11528dfe",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "ef26081d99eba02dcaf03daafc3f727dcd5028de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fe9c4e0_0d038b86",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
         "patchSetId": 1
@@ -68,6 +92,54 @@
       "revId": "ef26081d99eba02dcaf03daafc3f727dcd5028de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07fe6229_cbcebdae",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-02T23:34:46Z",
+      "side": 1,
+      "message": "Done. Added https://crbug.com/monorail/7440 and a TODO",
+      "parentUuid": "9fe9c4e0_0d038b86",
+      "range": {
+        "startLine": 181,
+        "startChar": 20,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "ef26081d99eba02dcaf03daafc3f727dcd5028de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77ad8df9_062bd124",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-02T23:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b6eb01_dbfac2df",
+      "range": {
+        "startLine": 181,
+        "startChar": 20,
+        "endLine": 181,
+        "endChar": 21
+      },
+      "revId": "ef26081d99eba02dcaf03daafc3f727dcd5028de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
