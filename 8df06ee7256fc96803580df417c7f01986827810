@@ -22,6 +22,30 @@
       "revId": "8df06ee7256fc96803580df417c7f01986827810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d9e106_106f9bcf",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T19:56:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922800b5_820572e0",
+      "range": {
+        "startLine": 384,
+        "startChar": 65,
+        "endLine": 384,
+        "endChar": 66
+      },
+      "revId": "8df06ee7256fc96803580df417c7f01986827810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
