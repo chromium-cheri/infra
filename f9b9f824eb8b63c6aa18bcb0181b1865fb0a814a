@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63024f0d_0d29ba4f",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "i think this is a more SPA-centric comment.\n\n\"Statuses used to indicate an issues is a duplicate of another and should be merged.\"",
+      "range": {
+        "startLine": 285,
+        "startChar": 5,
+        "endLine": 285,
+        "endChar": 62
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a6ef31_6c22b16e",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "These should be string resource name references to StatusDefs, not the StatusDef itself.",
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfa7c6f5_8a2b5a81",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "A ProjectQuery is its owner resource under the projects/\u003cproject\u003e/ name space\nlike labeldef, statusdef. \nI would not put this under ProjectConfig, but it should be part of GetProjectEnvironmentResponse.",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 47
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e563bdc1_614d957f",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "These should be references to templates, not a copy of the template objects themselves.\n\ne.g\nstring member_default_template \u003d 9 [ (google.api.resource_reference) \u003d {type: \"api.crbug.com/ProjectTemplate\"} ]",
+      "range": {
+        "startLine": 304,
+        "startChar": 1,
+        "endLine": 307,
+        "endChar": 50
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c3bf1e_1650e644",
+        "filename": "appengine/monorail/api/v1/api_proto/spa.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "Jessan made a good point in the design doc that GatherProjectEnvironment would be more descriptive rather than Get",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbb42fe_f0ebb138",
+        "filename": "appengine/monorail/api/v1/api_proto/spa.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece90c0c_4bdad375",
+        "filename": "appengine/monorail/api/v1/api_proto/spa.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "nit: i think this should be `project_config`\n\u0027configurations\u0027 is not something we\u0027ve used in code var names when referring to a ProjectConfig object.",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdbc04f2_01978ce3",
+        "filename": "appengine/monorail/api/v1/api_proto/spa.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:44:53Z",
+      "side": 1,
+      "message": "rm",
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
