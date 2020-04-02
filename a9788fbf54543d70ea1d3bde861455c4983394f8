@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "7293ca38_3ed2f3ed",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T20:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4757a708_717beaa6",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9286d9d9_56a40716",
         "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd14341b_b471e302",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T20:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9286d9d9_56a40716",
+      "range": {
+        "startLine": 64,
+        "startChar": 32,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "a10b6294_08e18136",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T20:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fab441d2_d8f79fb5",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c95133cf_bbc2f36d",
         "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
         "patchSetId": 1
@@ -257,6 +329,30 @@
       "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e015b9_c8d6da6d",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T20:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c95133cf_bbc2f36d",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 68
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
