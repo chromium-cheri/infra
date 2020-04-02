@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a8b3097b_aa50836b",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-02T00:48:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "254752e8_48fdf6a5",
+      "range": {
+        "startLine": 131,
+        "startChar": 65,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8d0adb1_ebf5c179",
         "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6d4c0c_a4a003a0",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-02T00:48:30Z",
+      "side": 1,
+      "message": "TIL! COnsider adding a link for folks like me.",
+      "parentUuid": "4c877142_632477cc",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -154,6 +202,30 @@
       "side": 1,
       "message": "The simplistic first check is kind of halfassed (doesn\u0027t use go/build machinery since I couldn\u0027t easily find how to enumerate packages). Since the second check is essentially free, I used it as a guard against halfassery of the first check.",
       "parentUuid": "5db30334_f7348182",
+      "range": {
+        "startLine": 204,
+        "startChar": 18,
+        "endLine": 204,
+        "endChar": 39
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac427ef_f62c9986",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-02T00:48:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c983b2f_139dc5f3",
       "range": {
         "startLine": 204,
         "startChar": 18,
