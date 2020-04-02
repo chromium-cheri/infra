@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "eea04058_45ce0084",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-02T01:06:16Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4757a708_717beaa6",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-02T01:06:16Z",
+      "side": 1,
+      "message": "I like to concatenate the impossible error at least to get a hint.",
+      "range": {
+        "startLine": 56,
+        "startChar": 19,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9286d9d9_56a40716",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-02T01:06:16Z",
+      "side": 1,
+      "message": "nit: non-go files recursively",
+      "range": {
+        "startLine": 64,
+        "startChar": 32,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d468a0e_075f79b5",
         "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
         "patchSetId": 1
@@ -141,6 +210,30 @@
       "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fab441d2_d8f79fb5",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-02T01:06:16Z",
+      "side": 1,
+      "message": "barf... this makes sense to me. Can you elaborate in the comment a bit though, for the next poor schmuck?",
+      "parentUuid": "4c877142_632477cc",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
