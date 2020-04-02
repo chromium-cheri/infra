@@ -25,8 +25,12 @@ import tq
 
 
 @ndb.tasklet
-def create_invocations_async(builds):
-  """Creates resultdb invocations for each build if globally enabled."""
+def create_invocations_async(to_create):
+  """Creates resultdb invocations for each NewBuild.
+
+  Only create invocations if ResultDB hostname is globally set, and only if
+  ResultDB integration is enabled in each build's builder config.
+  """
   settings = yield config.get_settings_async()
   resultdb_host = settings.resultdb.hostname
   if not resultdb_host:
@@ -36,26 +40,31 @@ def create_invocations_async(builds):
 
   # TODO(crbug.com/1064829): Accept only one value (ret) from this call.
   # Expect resp.update_tokens to contain the tokens for the invocations.
-  resp, tokens = yield _create_invocations_async(builds, resultdb_host)
-  assert len(resp.invocations) == len(tokens) == len(builds)
-  for inv, tok, build in zip(resp.invocations, tokens, builds):
-    build.proto.infra.resultdb.invocation = inv.name
-    build.resultdb_update_token = tok
+  to_sync = [nb for nb in to_create if nb.builder_cfg.resultdb.enable]
+  resp, tokens = yield _create_invocations_async(to_sync, resultdb_host)
+  assert len(resp.invocations) == len(tokens) == len(to_sync)
+  for inv, tok, nb in zip(resp.invocations, tokens, to_sync):
+    nb.build.proto.infra.resultdb.invocation = inv.name
+    nb.build.resultdb_update_token = tok
 
 
 @ndb.tasklet
-def _create_invocations_async(builds, hostname):
-  """Creates a batch of invocations in resultdb for the given builds."""
-  # TODO(crbug.com/1056006): Populate bigquery_exports
+def _create_invocations_async(to_sync, hostname):
+  """Creates a batch of invocations in resultdb for the given NewBuilds."""
   # TODO(crbug.com/1056007): Create an invocation like
   #     "build:<project>/<bucket>/<builder>/<number>" if number is available,
   #     and make it include the "build:<id>" inv.
 
   # build:<first build id>+<number of other builds in the batch>
-  request_id = 'build:%d+%d' % (builds[0].proto.id, len(builds) - 1)
+  request_id = 'build:%d+%d' % (to_sync[0].build.proto.id, len(to_sync) - 1)
   req = recorder_pb2.BatchCreateInvocationsRequest(request_id=request_id)
-  for build in builds:
-    req.requests.add(invocation_id='build:%d' % build.proto.id)
+  for nb in to_sync:
+    req.requests.add(
+        invocation_id='build:%d' % nb.build.proto.id,
+        invocation=invocation_pb2.Invocation(
+            bigquery_exports=nb.builder_cfg.resultdb.bq_exports,
+        ),
+    )
   response_metadata = {}
   recorder = client.Client(
       hostname,

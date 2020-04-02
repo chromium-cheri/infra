@@ -17,17 +17,37 @@ from testing_utils import testing
 import mock
 
 from go.chromium.org.luci.buildbucket.proto import common_pb2
+from go.chromium.org.luci.buildbucket.proto import project_config_pb2
+from go.chromium.org.luci.buildbucket.proto import rpc_pb2
 from go.chromium.org.luci.buildbucket.proto import service_config_pb2
 from go.chromium.org.luci.resultdb.proto.rpc.v1 import invocation_pb2
 from go.chromium.org.luci.resultdb.proto.rpc.v1 import recorder_pb2
 from test.test_util import build_bundle, future, future_exception
+import creation
 import main
 import model
 import resultdb
 import tq
 
 
-def _make_build(build_id, hostname='rdb.dev', invocation=None):
+def _make_builder_cfg(enable=True):
+  ret = project_config_pb2.Builder(
+      resultdb=project_config_pb2.Builder.ResultDB(enable=enable,)
+  )
+  if enable:
+    ret.resultdb.bq_exports.extend([
+        invocation_pb2.BigQueryExport(
+            project='luci-resultdb',
+            dataset='chromium',
+            table='all_test_results',
+        )
+    ])
+  return ret
+
+
+def _make_build(
+    build_id, hostname='rdb.dev', invocation=None, builder_cfg=None
+):
   bundle = build_bundle(
       id=build_id,
       for_creation=True,
@@ -39,7 +59,12 @@ def _make_build(build_id, hostname='rdb.dev', invocation=None):
       )
   )
   bundle.put()
-  return bundle.build
+  ret = creation.NewBuild(
+      creation.BuildRequest(rpc_pb2.ScheduleBuildRequest()), builder_cfg or
+      _make_builder_cfg()
+  )
+  ret.build = bundle.build
+  return ret
 
 
 def _mock_create_request_async(
@@ -80,6 +105,16 @@ class ResultDBTest(testing.AppengineTestCase):
     resultdb.create_invocations_async(self.builds).get_result()
     self.assertFalse(net.request_async.called)
 
+  def test_integration_disabled(self):
+    self.builds = [
+        _make_build(
+            1, hostname=None, builder_cfg=_make_builder_cfg(enable=False)
+        )
+    ]
+    self.settings.resultdb.hostname = ''
+    resultdb.create_invocations_async(self.builds).get_result()
+    self.assertFalse(net.request_async.called)
+
   def test_cannot_create_invocation(self):
     self.builds = [_make_build(3)]
     net.request_async.side_effect = [
@@ -104,9 +139,12 @@ class ResultDBTest(testing.AppengineTestCase):
         response, ['FakeUpdateToken']
     )
     resultdb.create_invocations_async(self.builds).get_result()
-    self.assertEqual(self.builds[0].resultdb_update_token, 'FakeUpdateToken')
     self.assertEqual(
-        self.builds[0].proto.infra.resultdb.invocation, 'invocations/build:4'
+        self.builds[0].build.resultdb_update_token, 'FakeUpdateToken'
+    )
+    self.assertEqual(
+        self.builds[0].build.proto.infra.resultdb.invocation,
+        'invocations/build:4'
     )
 
   def test_invocations_created_metadata_update_tokens(self):
@@ -122,13 +160,19 @@ class ResultDBTest(testing.AppengineTestCase):
         metadata_update_tokens=['FakeUpdateToken', 'FakeUpdateToken2']
     )
     resultdb.create_invocations_async(self.builds).get_result()
-    self.assertEqual(self.builds[0].resultdb_update_token, 'FakeUpdateToken')
     self.assertEqual(
-        self.builds[0].proto.infra.resultdb.invocation, 'invocations/build:5'
+        self.builds[0].build.resultdb_update_token, 'FakeUpdateToken'
     )
-    self.assertEqual(self.builds[1].resultdb_update_token, 'FakeUpdateToken2')
     self.assertEqual(
-        self.builds[1].proto.infra.resultdb.invocation, 'invocations/build:6'
+        self.builds[0].build.proto.infra.resultdb.invocation,
+        'invocations/build:5'
+    )
+    self.assertEqual(
+        self.builds[1].build.resultdb_update_token, 'FakeUpdateToken2'
+    )
+    self.assertEqual(
+        self.builds[1].build.proto.infra.resultdb.invocation,
+        'invocations/build:6'
     )
 
   def test_invocations_created_protobuf_update_tokens(self):
@@ -143,13 +187,19 @@ class ResultDBTest(testing.AppengineTestCase):
         response, pb_update_tokens=['FakeUpdateToken', 'FakeUpdateToken2']
     )
     resultdb.create_invocations_async(self.builds).get_result()
-    self.assertEqual(self.builds[0].resultdb_update_token, 'FakeUpdateToken')
     self.assertEqual(
-        self.builds[0].proto.infra.resultdb.invocation, 'invocations/build:15'
+        self.builds[0].build.resultdb_update_token, 'FakeUpdateToken'
     )
-    self.assertEqual(self.builds[1].resultdb_update_token, 'FakeUpdateToken2')
     self.assertEqual(
-        self.builds[1].proto.infra.resultdb.invocation, 'invocations/build:16'
+        self.builds[0].build.proto.infra.resultdb.invocation,
+        'invocations/build:15'
+    )
+    self.assertEqual(
+        self.builds[1].build.resultdb_update_token, 'FakeUpdateToken2'
+    )
+    self.assertEqual(
+        self.builds[1].build.proto.infra.resultdb.invocation,
+        'invocations/build:16'
     )
 
 
@@ -158,7 +208,7 @@ class ResultDBEnqueueFinalizeTaskTest(testing.AppengineTestCase):
   def setUp(self):
     super(ResultDBEnqueueFinalizeTaskTest, self).setUp()
     self.patch('tq.enqueue_async', autospec=True, return_value=future(None))
-    self.build = _make_build(1)
+    self.build = _make_build(1).build
 
   @ndb.transactional
   def txn(self):
