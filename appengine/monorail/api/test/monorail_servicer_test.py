@@ -445,7 +445,7 @@ class MonorailServicerTest(unittest.TestCase):
     self.CheckExceptionStatus(
         permissions.PermissionException(), codes.StatusCode.PERMISSION_DENIED)
     self.CheckExceptionStatus(
-        exceptions.GroupExistsException(), codes.StatusCode.INVALID_ARGUMENT)
+        exceptions.GroupExistsException(), codes.StatusCode.ALREADY_EXISTS)
     self.CheckExceptionStatus(
         exceptions.InvalidComponentNameException(),
         codes.StatusCode.INVALID_ARGUMENT)
@@ -457,7 +457,7 @@ class MonorailServicerTest(unittest.TestCase):
         ratelimiter.ApiRateLimitExceeded('client_id', 'email'),
         codes.StatusCode.PERMISSION_DENIED)
     self.CheckExceptionStatus(
-        features_svc.HotlistAlreadyExists(), codes.StatusCode.INVALID_ARGUMENT)
+        features_svc.HotlistAlreadyExists(), codes.StatusCode.ALREADY_EXISTS)
     self.CheckExceptionStatus(NotImplementedError(), None)
 
   def testProcessException_ErrorMessageEscaped(self):
