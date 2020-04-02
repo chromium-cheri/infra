@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a052011_3bd22413",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T03:59:23Z",
+      "side": 1,
+      "message": "alternatives considered for handling this weirdness:\n1) only accept requests where \u0027owner\u0027 is set to requester or owner is empty and raise permission_denied if not\n   - requires checking owner matches requester\n2) ignore given owner altogether and just create new hotlist with requester as owner\n   - misleading, if people don\u0027t read documentation carefully. This does not have an FieldMask, so if we accept any owner value it should result in us setting owner to the given value no matter what it is\n\nwhy i chose current method:\n+ unambiguous. We raise error so user can immediately know what the issue is.",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 26
+      },
+      "revId": "7ca1af38143ae48cdd6d6f62adc07eb9c034fb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
