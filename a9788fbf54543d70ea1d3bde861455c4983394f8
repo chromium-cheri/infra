@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "254752e8_48fdf6a5",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T00:23:41Z",
+      "side": 1,
+      "message": "\"go build .\" to build a binary. We don\u0027t copy test files into the tarball.",
+      "parentUuid": "6d468a0e_075f79b5",
+      "range": {
+        "startLine": 131,
+        "startChar": 65,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8d0adb1_ebf5c179",
         "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-01T04:40:15Z",
       "side": 1,
       "message": "tbh, I don\u0027t grok this 😞 can you give me an example?",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 46
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c877142_632477cc",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T00:23:41Z",
+      "side": 1,
+      "message": "https://blog.gopheracademy.com/advent-2015/vendor-folder/\n\nMeaning of `import \"a/b/c\"` (with seemingly absolute paths) depends on the path of the file that has this line. Example on our code base is https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/starlark/starlarkproto/message.go which actually uses https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/starlark/vendor/google.golang.org/protobuf and not the real upstream library.",
+      "parentUuid": "f8d0adb1_ebf5c179",
       "range": {
         "startLine": 171,
         "startChar": 1,
@@ -82,6 +130,30 @@
       "writtenOn": "2020-04-01T04:40:15Z",
       "side": 1,
       "message": "Btw, when is strong check even necessary? Is this about stdlib set potentially missing some libs?",
+      "range": {
+        "startLine": 204,
+        "startChar": 18,
+        "endLine": 204,
+        "endChar": 39
+      },
+      "revId": "a9788fbf54543d70ea1d3bde861455c4983394f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c983b2f_139dc5f3",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-02T00:23:41Z",
+      "side": 1,
+      "message": "The simplistic first check is kind of halfassed (doesn\u0027t use go/build machinery since I couldn\u0027t easily find how to enumerate packages). Since the second check is essentially free, I used it as a guard against halfassery of the first check.",
+      "parentUuid": "5db30334_f7348182",
       "range": {
         "startLine": 204,
         "startChar": 18,
