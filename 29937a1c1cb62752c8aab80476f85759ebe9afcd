@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1b212b10_b5c94bd8",
+        "filename": "go/src/infra/appengine/unified-fleet/api/v1/registration.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-02T09:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6243a607_12a663ed",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "29937a1c1cb62752c8aab80476f85759ebe9afcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b38b2c1_2be22b88",
         "filename": "go/src/infra/appengine/unified-fleet/app/frontend/registration.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "29937a1c1cb62752c8aab80476f85759ebe9afcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78a7bb6_57ba7c1a",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-02T09:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b38b2c1_2be22b88",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "29937a1c1cb62752c8aab80476f85759ebe9afcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
