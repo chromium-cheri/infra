@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d38b68e_48737f8d",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-02T23:43:02Z",
+      "side": 1,
+      "message": "nit: could you put it on the \u003cdiv\u003e instead? This will allow the margin to collapse with the previous \u003csection\u003e element.\n\nhttps://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Box_Model/Mastering_margin_collapsing",
+      "revId": "ba4f650c75f0b39e517146cdc2ff5abd38d02d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
