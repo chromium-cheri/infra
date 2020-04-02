@@ -203,6 +203,10 @@ class GitilesPoller(Poller):
     maxentries = 1000 if self.with_paths else 3000
     # Check for changes to watched branches.
     for key in refs.iterkeys():
+      # TODO(machenbach): Hack for https://crbug.com/1067248#c6
+      # Remove again after bugdroid has updated the data.
+      if self.last_commits[key] == 'f952b84f9b72a9d25e200e697048d873d2193533':
+        self.last_commits[key] = '1f8a266e906519743a0b09f98036d636d6a255da'
       if refs[key] == self.last_commits[key]:
         continue
       self.logger.debug('"%s" branch changed: %s -> %s', key,
