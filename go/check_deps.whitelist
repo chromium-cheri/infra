@@ -33,11 +33,8 @@ gopkg.in/src-d/go-git.v4/plumbing/format/gitignore
 gopkg.in/yaml.v2
 
 # Other github packages
-github.com/DATA-DOG/go-sqlmock
-github.com/Masterminds/squirrel
-github.com/StackExchange/wmi
-github.com/VividCortex/mysqlerr
 github.com/andygrunwald/go-gerrit
+github.com/DATA-DOG/go-sqlmock
 github.com/dustin/go-humanize
 github.com/go-sql-driver/mysql
 github.com/gomodule/redigo/redis
@@ -47,7 +44,9 @@ github.com/julienschmidt/httprouter
 github.com/klauspost/compress/zstd
 github.com/kr/pretty
 github.com/kylelemons/godebug/pretty
+github.com/Masterminds/squirrel
 github.com/mattes/migrate
+github.com/mattn/go-tty
 github.com/mgutz/ansi
 github.com/mitchellh/go-homedir
 github.com/op/go-logging
@@ -55,6 +54,8 @@ github.com/pmezard/go-difflib/difflib
 github.com/sergi/go-diff/diffmatchpatch
 github.com/shirou/gopsutil/
 github.com/smartystreets/
+github.com/StackExchange/wmi
+github.com/VividCortex/mysqlerr
 github.com/waigani/diffparser
 github.com/xtgo/set
 github.com/yosuke-furukawa/json5/encoding/json5
