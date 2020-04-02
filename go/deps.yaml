@@ -512,6 +512,9 @@ import:
 - package: github.com/mattn/go-isatty
   version: master
   repo: https://chromium.googlesource.com/external/github.com/mattn/go-isatty.git
+- package: github.com/mattn/go-tty
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/mattn/go-tty.git
 - package: github.com/google/pprof
   version: master
   repo: https://chromium.googlesource.com/external/github.com/google/pprof.git
