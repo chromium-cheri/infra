@@ -106,6 +106,24 @@ func queryByID(ctx context.Context, ids []string) ([]fleetds.FleetEntity, error)
 	return fe, nil
 }
 
+func constructEntityByID(ctx context.Context, id string) (fleetds.FleetEntity, error) {
+	p := &fleet.Machine{
+		Id: &fleet.MachineID{
+			Value: id,
+		},
+	}
+	machine, err := proto.Marshal(p)
+	if err != nil {
+		return nil, errors.Annotate(err, "fail to marshal Machine %s", p).Err()
+	}
+	parent := fleetds.FakeAncestorKey(ctx, MachineKind)
+	return &MachineEntity{
+		ID:      id,
+		Machine: machine,
+		Parent:  parent,
+	}, nil
+}
+
 // CreateMachines inserts machines to datastore.
 func CreateMachines(ctx context.Context, machines []*fleet.Machine) (*fleetds.OpResults, error) {
 	return putMachines(ctx, machines, false)
@@ -124,6 +142,11 @@ func GetAllMachines(ctx context.Context) (*fleetds.OpResults, error) {
 // GetMachinesByID returns machines for the given ids from datastore.
 func GetMachinesByID(ctx context.Context, ids []string) (*fleetds.OpResults, error) {
 	return fleetds.GetByID(ctx, ids, queryByID)
+}
+
+// DeleteMachines returns the deleted machines
+func DeleteMachines(ctx context.Context, ids []string) *fleetds.OpResults {
+	return fleetds.Delete(ctx, ids, constructEntityByID, exists)
 }
 
 func putMachines(ctx context.Context, machines []*fleet.Machine, update bool) (*fleetds.OpResults, error) {
