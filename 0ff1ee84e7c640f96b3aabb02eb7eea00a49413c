@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a358d79e_33b56ab8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-02T22:14:17Z",
+      "side": 1,
+      "message": "tbh, i\u0027m uneasy at adding such (relatively) simple dependencies, \nbut at least this one doesn\u0027t depend on other stuff and we are already using colorable.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "0ff1ee84e7c640f96b3aabb02eb7eea00a49413c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
