@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d2fb967_af2b788c",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-02T23:49:42Z",
+      "side": 1,
+      "message": "no sorry \u0027should be merged\u0027 part is wrong. if an issue has this status, it is already merged.\n\nsomething like\n\"Statuses used to indicate the issue was merged into another.\"",
+      "parentUuid": "63024f0d_0d29ba4f",
+      "range": {
+        "startLine": 285,
+        "startChar": 5,
+        "endLine": 285,
+        "endChar": 62
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "88a6ef31_6c22b16e",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 2
