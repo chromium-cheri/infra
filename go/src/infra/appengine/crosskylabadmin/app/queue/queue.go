@@ -54,13 +54,15 @@ func runRepairQueueHandler(c *router.Context) (err error) {
 	}()
 
 	dutName := c.Request.FormValue("dutName")
-	taskURL, err := frontend.CreateRepairTask(c.Context, dutName)
+	botID := c.Request.FormValue("botID")
+	taskURL, err := frontend.CreateRepairTask(c.Context, dutName, botID)
+	name := getDutPresentation(dutName, botID)
 	if err != nil {
-		logging.Infof(c.Context, "fail to run repair job in queue for %s: %s", dutName, err.Error())
+		logging.Infof(c.Context, "fail to run repair job in queue for %s: %s", name, err.Error())
 		return err
 	}
 
-	logging.Infof(c.Context, "Successfully run repair job for %s: %s", dutName, taskURL)
+	logging.Infof(c.Context, "Successfully run repair job for %s: %s", name, taskURL)
 	return nil
 }
 
@@ -70,12 +72,21 @@ func runResetQueueHandler(c *router.Context) (err error) {
 	}()
 
 	dutName := c.Request.FormValue("dutName")
-	taskURL, err := frontend.CreateResetTask(c.Context, dutName)
+	botID := c.Request.FormValue("botID")
+	taskURL, err := frontend.CreateResetTask(c.Context, dutName, botID)
 	if err != nil {
 		return err
 	}
-	logging.Infof(c.Context, "Successfully run reset job for %s: %s", dutName, taskURL)
+	name := getDutPresentation(dutName, botID)
+	logging.Infof(c.Context, "Successfully run reset job for %s: %s", name, taskURL)
 	return nil
+}
+
+func getDutPresentation(dutName, botID string) string {
+	if dutName == "" {
+		return botID
+	}
+	return dutName
 }
 
 func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
