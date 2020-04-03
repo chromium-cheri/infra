@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e88de265_b7f75f50",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:32:23Z",
+      "side": 1,
+      "message": "move \"net/url\" back with \"fmt\"",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c14dadd5_f82bfc30",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:32:23Z",
+      "side": 1,
+      "message": "do we want to change the labstations to use id/botID or not?",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92116f1_e108d0c1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:32:23Z",
+      "side": 1,
+      "message": "Is the value here supposed to be `botID` or the name of the swarming dimension, which is just `id`?\n\nI don\u0027t know which is right.",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86c1675_266bb9c2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:32:23Z",
+      "side": 1,
+      "message": "why not call this variable `botIDs`?",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a26941_dcfffd91",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:32:23Z",
+      "side": 1,
+      "message": "can we rename the return variables\n\nrepairBots\n\nand\n\nresetBots\n\nsince they don\u0027t refer to duts anymore.",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44bb9b0c_5c2f6332",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:32:23Z",
+      "side": 1,
+      "message": "can we fall back to \"crossk-\" + the dut name if the BotIDDimensionKey doesn\u0027t exist?\n\nWe should log if we fall back.",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
