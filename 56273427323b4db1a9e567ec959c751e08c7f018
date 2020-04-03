@@ -22,6 +22,30 @@
       "revId": "56273427323b4db1a9e567ec959c751e08c7f018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18eb02ef_6e3da6f8",
+        "filename": "go/src/infra/libs/fleet/registration/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-03T21:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88451bef_1ea95120",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "56273427323b4db1a9e567ec959c751e08c7f018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
