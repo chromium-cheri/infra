@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9aee32da_58808095",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T21:08:57Z",
+      "side": 1,
+      "message": "\u003e \"Exctract\" is a possible misspelling of \"Extract\".\n\nPlease fix.",
+      "parentUuid": "60eb4386_7adf940d",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "d1dff8ce93cd2a9770de3290022edc724405a3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb25a292_100ca397",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T21:08:57Z",
+      "side": 1,
+      "message": "Do we need both the DUT name and the botID or should we use only one?",
+      "revId": "d1dff8ce93cd2a9770de3290022edc724405a3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f71bf33_21f8e092",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T21:08:57Z",
+      "side": 1,
+      "message": "Do we need both the DUT name and the botID or should we use only one?",
+      "revId": "d1dff8ce93cd2a9770de3290022edc724405a3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c4e0ef_2186a70c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T21:08:57Z",
+      "side": 1,
+      "message": "Do we need both the DUT name and the botID or should we use only one?",
+      "revId": "d1dff8ce93cd2a9770de3290022edc724405a3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97f7c04_2c509f39",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T21:08:57Z",
+      "side": 1,
+      "message": "typo anme -\u003e name",
+      "revId": "d1dff8ce93cd2a9770de3290022edc724405a3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
