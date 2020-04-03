@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9b1ac7e7_dfc98d67",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T20:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e88de265_b7f75f50",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c14dadd5_f82bfc30",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "1205950c_d81915a1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T20:09:59Z",
+      "side": 1,
+      "message": "I will do it, DUTs were priority. it is next next CL. try to make CL smaller 😊",
+      "parentUuid": "c14dadd5_f82bfc30",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c92116f1_e108d0c1",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-04-03T00:32:23Z",
       "side": 1,
       "message": "Is the value here supposed to be `botID` or the name of the swarming dimension, which is just `id`?\n\nI don\u0027t know which is right.",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddd9f930_ed0961b4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T20:09:59Z",
+      "side": 1,
+      "message": "dimension is \"id\" but it is very abstract and confused name in this context. \"botID\" is more clear to explain which id we are passing.",
+      "parentUuid": "c92116f1_e108d0c1",
       "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c04b6709_0309b8e0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T20:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86c1675_266bb9c2",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08a26941_dcfffd91",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 1
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1b8d4ac5_7fa14f1d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T20:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a26941_dcfffd91",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44bb9b0c_5c2f6332",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2020-04-03T00:32:23Z",
       "side": 1,
       "message": "can we fall back to \"crossk-\" + the dut name if the BotIDDimensionKey doesn\u0027t exist?\n\nWe should log if we fall back.",
+      "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5133f5_70cf9957",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T20:09:59Z",
+      "side": 1,
+      "message": "Do not see it valuable - id is primary dimension in the bot and provided by swarming. if we cannot get it then we have issue on swarming side. \n\nI though to apply \"crossk-\" in skylab tool",
+      "parentUuid": "44bb9b0c_5c2f6332",
       "revId": "ef4d80b7481bd31e9bffc13dd16eca1eeb3cab25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
