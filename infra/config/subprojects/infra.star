@@ -101,7 +101,7 @@ try_builder(name = 'infra-try-xenial-arm64', os = 'Ubuntu-16.04', cpu = 'arm64',
             experiment_percentage=100)
 try_builder(name = 'infra-try-trusty-64', os = 'Ubuntu-14.04')
 try_builder(name = 'infra-try-mac', os = 'Mac-10.13')
-try_builder(name = 'infra-try-win', os = 'Windows')
+try_builder(name = 'infra-try-win', os = 'Windows-10')
 try_builder(name = 'infra-try-frontend', os = 'Ubuntu-16.04', recipe = 'infra_frontend_tester')
 
 # Experimental trybot for building docker images out of infra.git CLs.
