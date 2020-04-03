@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65ecbd52_8d2135cb",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-03T22:59:39Z",
+      "side": 1,
+      "message": "This is a very interesting thing that we\u0027re doing so I think warrants more description.\n\nmy interpretation is that it\u0027s adding the default values of a template\u0027s fields/labels that the user cannot edit into the field_vals and labels list before we proceed with saving?\n\nI think \"Apply\" rather than \"Enforce\" gets the idea across more.\nand this is a good time to do a full python doc string.\nExample of a python doc string. add your own adjustments where you see fit. \n```\n\"\"\"Add back default values of template fields that the user cannot edit.\n\n  This method can be called by servlets where restricted field values\n  that a user cannot edit are displayed but do not get returned when\n  the user submits the form. These missing default values still need to\n  be passed to the services layer when a \u0027write\u0027 is done so that these\n  default values do not get removed.\n\n  Args:\n    mr: MonorailRequest Object to hold info about the request and user.\n    config: ProjectIssueConfig Object for the project.\n    field_vals: list of FieldValues that the user wants to save.\n    labels: list of labels that the user wants to save.\n    template_field_vals: list FieldValues belonging to the template.\n    tempalte_labels: list of labels belonging to the template.\n\n  Side Effect: \n    The default values of a template are added to `field_vals` and `labels`.\n\"\"\"\n```",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 66
+      },
+      "revId": "d296136133d1a79c7dc98f40237d6f296520819d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98740e52_0ed60294",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-03T22:59:39Z",
+      "side": 1,
+      "message": "For my own understanding and to make sure we don\u0027t forget,\n\nfor here and issueentry, if i remember correctly, \nwe decided to display all restricted field values but only grey them out if the user cannot edit them?\nAnd the assumption is that any greyed out values will not get returned in the post_data and those greyed out values are added back in this method?\n\nSo when we get to the ezt changes, it\u0027s important that we implement the \"greyed out values will not get returned in the post_data\" part.\nDoes this all sound correct?",
+      "range": {
+        "startLine": 337,
+        "startChar": 20,
+        "endLine": 337,
+        "endChar": 41
+      },
+      "revId": "d296136133d1a79c7dc98f40237d6f296520819d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
