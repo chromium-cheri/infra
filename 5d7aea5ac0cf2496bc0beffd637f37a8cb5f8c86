@@ -22,6 +22,30 @@
       "revId": "5d7aea5ac0cf2496bc0beffd637f37a8cb5f8c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "058e1b58_d530b5e9",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2020-04-03T16:54:37Z",
+      "side": 1,
+      "message": "Yes, it\u0027s actually os.listdir() that has its behavior changed.",
+      "parentUuid": "ad4cfd90_1fe38c7a",
+      "range": {
+        "startLine": 451,
+        "startChar": 9,
+        "endLine": 451,
+        "endChar": 15
+      },
+      "revId": "5d7aea5ac0cf2496bc0beffd637f37a8cb5f8c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
