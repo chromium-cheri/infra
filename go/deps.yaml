@@ -473,9 +473,6 @@ import:
 - package: github.com/hashicorp/errwrap
   version: master
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/errwrap.git
-
-# Freeze all prometheus packages since future versions are incompatible with
-# Glide-based vendoring and will require switching to go modules.
 - package: github.com/prometheus/client_golang
   version: 9a37535b1ba53f6216e9c8557559a714e0dbb84a
   repo: https://chromium.googlesource.com/external/github.com/prometheus/client_golang.git
@@ -488,7 +485,6 @@ import:
 - package: github.com/prometheus/procfs
   version: de25ac347ef9305868b04dc42425c973b863b18c
   repo: https://chromium.googlesource.com/external/github.com/prometheus/procfs.git
-
 - package: github.com/beorn7/perks
   version: master
   repo: https://chromium.googlesource.com/external/github.com/beorn7/perks.git
@@ -531,3 +527,9 @@ import:
   repo: https://chromium.googlesource.com/external/github.com/gomodule/redigo.git
   subpackages:
   - redis
+- package: github.com/mattn/go-tty
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/mattn/go-tty.git
+- package: golang.org/x/mod
+  repo: https://go.googlesource.com/mod.git
+  version: master
