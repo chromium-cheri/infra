@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c95e100d_9a413055",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-04-03T18:52:42Z",
+      "side": 1,
+      "message": "There is some very helpful context here, but phasing has a sort of \"passive voice\"-esque quality that makes it a bit unclear that you\u0027re referring to the field immediately following. Something like this might be clearer:\n\n\"Set of label prefixes which must not be defined multiple times. eg. priority, since no issue can be both Priority-High and Priority-Low\"",
+      "range": {
+        "startLine": 282,
+        "startChar": 23,
+        "endLine": 282,
+        "endChar": 27
+      },
+      "revId": "632afe88aa3eae3061c392391390fa6a8c933b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
