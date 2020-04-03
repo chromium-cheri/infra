@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6f98261_86f2ced6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-03T00:05:56Z",
+      "side": 1,
+      "message": "Cool. I didn\u0027t know it exists.",
+      "parentUuid": "f09479de_90223cf5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "dc3b87e090e12ee62345bb9ac8abb3f0d844fc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc559278_d1edb7c6",
         "filename": "go/src/infra/appengine/rotation-proxy/app.yaml",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "dc3b87e090e12ee62345bb9ac8abb3f0d844fc51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1add7a_157f696d",
+        "filename": "go/src/infra/appengine/rotation-proxy/app.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-03T00:05:56Z",
+      "side": 1,
+      "message": "Actually this line is 76 chars, so I think this is wrapped correctly",
+      "parentUuid": "bc559278_d1edb7c6",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "dc3b87e090e12ee62345bb9ac8abb3f0d844fc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "716f9a6a_23e774a1",
+        "filename": "go/src/infra/appengine/rotation-proxy/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-03T00:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4ad7c8_c25c7159",
+      "range": {
+        "startLine": 6,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "dc3b87e090e12ee62345bb9ac8abb3f0d844fc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0b4f66e_439068ab",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "dc3b87e090e12ee62345bb9ac8abb3f0d844fc51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168a0060_6fa8d60c",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-03T00:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0b4f66e_439068ab",
+      "range": {
+        "startLine": 13,
+        "startChar": 34,
+        "endLine": 13,
+        "endChar": 73
+      },
+      "revId": "dc3b87e090e12ee62345bb9ac8abb3f0d844fc51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
