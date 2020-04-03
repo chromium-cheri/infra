@@ -531,3 +531,12 @@ import:
   repo: https://chromium.googlesource.com/external/github.com/gomodule/redigo.git
   subpackages:
   - redis
+- package: github.com/mattn/go-tty
+  version: master
+  repo: https://chromium.googlesource.com/external/github.com/mattn/go-tty.git
+- package: golang.org/x/mod
+  repo: https://go.googlesource.com/mod.git
+  version: master
+- package: golang.org/x/xerrors
+  repo: https://go.googlesource.com/xerrors.git
+  version: master
