@@ -319,6 +319,30 @@
     },
     {
       "key": {
+        "uuid": "f24fd278_5c71cb64",
+        "filename": "appengine/monorail/api/v1/api_proto/spa.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-03T00:50:56Z",
+      "side": 1,
+      "message": "no, it was more of a desire for consistency between the terms we use across our code base. If there was something we didn\u0027t like about how we named things in the backend, now is a great opportunity to make sure we don\u0027t expose that less desirable name in the API or SPA. But if there\u0027s nothing we don\u0027t like about how we named it in the backend i would err on the side of keeping as is.\ne.g. if a backend person were to jump into some SPA work and see \u0027configurations\u0027 they might wonder \u0027wth is that?\u0027 or \u0027this is likely a ProjectConfig object, but I\u0027m not sure\u0027.\nI understand it\u0027s an extremely small thing and may just take a few extra seconds for a person to get to the bottom of, but i also want to avoid any slow build-up of divergence in patterns/naming.\n\nthat said, i think this comment has officially reached bikeshedding. If SPA wants to use `configurations` as the name lets go with that",
+      "parentUuid": "11b3f71b_c4d3c364",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "f9b9f824eb8b63c6aa18bcb0181b1865fb0a814a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdbc04f2_01978ce3",
         "filename": "appengine/monorail/api/v1/api_proto/spa.proto",
         "patchSetId": 2
