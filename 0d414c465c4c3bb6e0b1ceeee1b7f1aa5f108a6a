@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "585aa223_47019862",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T18:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6c7055_22aac36b",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83871e8e_357f555d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9784d933_7ee68b19",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T18:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83871e8e_357f555d",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "19782369_a67c6b1b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T18:53:32Z",
+      "side": 1,
+      "message": "Agree if we already have high level id then we do not need the followed one.",
+      "parentUuid": "d66fe506_4f36aa57",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a1b090_ce24a64b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f9ab5f_67283eee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T18:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2a1b090_ce24a64b",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
