@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6c7055_22aac36b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:41:56Z",
+      "side": 1,
+      "message": "please add a comment explaining this field.",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83871e8e_357f555d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:41:56Z",
+      "side": 1,
+      "message": "please add a comment explaining what this function does.",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d66fe506_4f36aa57",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:41:56Z",
+      "side": 1,
+      "message": "This is more of a general question.\n\nDo we want to get add the DutID AND the DutName AND the BotID as dimensions, or do we just want to pick the \"best\" one? (botId \u003e dutId \u003e dutName (maybe))\n\nIf the botID is provided, then the botID by itself should be enough to ensure that the task is scheduled against the right bot.\n\nWe\u0027re always going to need the dut_state if it\u0027s present.",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a1b090_ce24a64b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-03T00:41:56Z",
+      "side": 1,
+      "message": "use cmp.Diff instead of reflect.DeepEqual .",
+      "revId": "0d414c465c4c3bb6e0b1ceeee1b7f1aa5f108a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
