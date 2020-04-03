@@ -22,6 +22,30 @@
       "revId": "7ca1af38143ae48cdd6d6f62adc07eb9c034fb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "833bcc0c_ac14207f",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-04-03T18:56:28Z",
+      "side": 1,
+      "message": "This seems like a reasonable approach. Could you document in the CreateHotlist RPC as well that we will raise an exception when owner/requester don\u0027t match?",
+      "parentUuid": "8a052011_3bd22413",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 26
+      },
+      "revId": "7ca1af38143ae48cdd6d6f62adc07eb9c034fb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
