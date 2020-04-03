@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88451bef_1ea95120",
+        "filename": "go/src/infra/libs/fleet/registration/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-03T17:58:01Z",
+      "side": 1,
+      "message": "this can be merged to newEntity if id is passed in?",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "56273427323b4db1a9e567ec959c751e08c7f018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
