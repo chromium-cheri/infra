@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4cfd90_1fe38c7a",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-03T16:53:20Z",
+      "side": 1,
+      "message": "So the theory is that rmtree will just take whatever its given and that its type will be \u0027sticky\u0027? e.g. give it unicode and it will stay unicode?",
+      "range": {
+        "startLine": 451,
+        "startChar": 9,
+        "endLine": 451,
+        "endChar": 15
+      },
+      "revId": "5d7aea5ac0cf2496bc0beffd637f37a8cb5f8c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
