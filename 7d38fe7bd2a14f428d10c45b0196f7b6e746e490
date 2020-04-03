@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db0a7151_ef3d29d5",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-03T15:05:11Z",
+      "side": 1,
+      "message": "this essentially creates a circular dep between creation.py and resultdb.py via NewBuild type. We should try to avoid this.\n\nalso, why this isn\u0027t just\n\n  resultdb.create_invocations_async([nb.build for nb in to_create if nb.builder_cfg.resultdb.enable])\n\nif the goal is to pass resultdb settings downstream, then please pass settings explicitly, e.g. pass tuples (build, resultdb_settings)\n\n?",
+      "range": {
+        "startLine": 475,
+        "startChar": 42,
+        "endLine": 475,
+        "endChar": 51
+      },
+      "revId": "7d38fe7bd2a14f428d10c45b0196f7b6e746e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
