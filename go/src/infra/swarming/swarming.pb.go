@@ -5,6 +5,10 @@ package swarming
 
 import prpc "go.chromium.org/luci/grpc/prpc"
 
+import prpc "go.chromium.org/luci/grpc/prpc"
+
+import prpc "go.chromium.org/luci/grpc/prpc"
+
 import (
 	context "context"
 	fmt "fmt"
@@ -3016,6 +3020,40 @@ type BotAPIClient interface {
 	// Events returns events relating to one bot.
 	Events(ctx context.Context, in *BotEventsRequest, opts ...grpc.CallOption) (*BotEventsResponse, error)
 }
+type botAPIPRPCClient struct {
+	client *prpc.Client
+}
+
+func NewBotAPIPRPCClient(client *prpc.Client) BotAPIClient {
+	return &botAPIPRPCClient{client}
+}
+
+func (c *botAPIPRPCClient) Events(ctx context.Context, in *BotEventsRequest, opts ...grpc.CallOption) (*BotEventsResponse, error) {
+	out := new(BotEventsResponse)
+	err := c.client.Call(ctx, "swarming.v1.BotAPI", "Events", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+type botAPIPRPCClient struct {
+	client *prpc.Client
+}
+
+func NewBotAPIPRPCClient(client *prpc.Client) BotAPIClient {
+	return &botAPIPRPCClient{client}
+}
+
+func (c *botAPIPRPCClient) Events(ctx context.Context, in *BotEventsRequest, opts ...grpc.CallOption) (*BotEventsResponse, error) {
+	out := new(BotEventsResponse)
+	err := c.client.Call(ctx, "swarming.v1.BotAPI", "Events", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 type botAPIPRPCClient struct {
 	client *prpc.Client
 }

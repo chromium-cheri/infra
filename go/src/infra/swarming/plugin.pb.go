@@ -5,6 +5,10 @@ package swarming
 
 import prpc "go.chromium.org/luci/grpc/prpc"
 
+import prpc "go.chromium.org/luci/grpc/prpc"
+
+import prpc "go.chromium.org/luci/grpc/prpc"
+
 import (
 	context "context"
 	fmt "fmt"
@@ -876,6 +880,94 @@ type ExternalSchedulerClient interface {
 	// external scheduler wants to receive callback NotifyTasks calls about.
 	GetCallbacks(ctx context.Context, in *GetCallbacksRequest, opts ...grpc.CallOption) (*GetCallbacksResponse, error)
 }
+type externalSchedulerPRPCClient struct {
+	client *prpc.Client
+}
+
+func NewExternalSchedulerPRPCClient(client *prpc.Client) ExternalSchedulerClient {
+	return &externalSchedulerPRPCClient{client}
+}
+
+func (c *externalSchedulerPRPCClient) AssignTasks(ctx context.Context, in *AssignTasksRequest, opts ...grpc.CallOption) (*AssignTasksResponse, error) {
+	out := new(AssignTasksResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "AssignTasks", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *externalSchedulerPRPCClient) GetCancellations(ctx context.Context, in *GetCancellationsRequest, opts ...grpc.CallOption) (*GetCancellationsResponse, error) {
+	out := new(GetCancellationsResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "GetCancellations", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *externalSchedulerPRPCClient) NotifyTasks(ctx context.Context, in *NotifyTasksRequest, opts ...grpc.CallOption) (*NotifyTasksResponse, error) {
+	out := new(NotifyTasksResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "NotifyTasks", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *externalSchedulerPRPCClient) GetCallbacks(ctx context.Context, in *GetCallbacksRequest, opts ...grpc.CallOption) (*GetCallbacksResponse, error) {
+	out := new(GetCallbacksResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "GetCallbacks", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+type externalSchedulerPRPCClient struct {
+	client *prpc.Client
+}
+
+func NewExternalSchedulerPRPCClient(client *prpc.Client) ExternalSchedulerClient {
+	return &externalSchedulerPRPCClient{client}
+}
+
+func (c *externalSchedulerPRPCClient) AssignTasks(ctx context.Context, in *AssignTasksRequest, opts ...grpc.CallOption) (*AssignTasksResponse, error) {
+	out := new(AssignTasksResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "AssignTasks", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *externalSchedulerPRPCClient) GetCancellations(ctx context.Context, in *GetCancellationsRequest, opts ...grpc.CallOption) (*GetCancellationsResponse, error) {
+	out := new(GetCancellationsResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "GetCancellations", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *externalSchedulerPRPCClient) NotifyTasks(ctx context.Context, in *NotifyTasksRequest, opts ...grpc.CallOption) (*NotifyTasksResponse, error) {
+	out := new(NotifyTasksResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "NotifyTasks", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *externalSchedulerPRPCClient) GetCallbacks(ctx context.Context, in *GetCallbacksRequest, opts ...grpc.CallOption) (*GetCallbacksResponse, error) {
+	out := new(GetCallbacksResponse)
+	err := c.client.Call(ctx, "swarming.v1.ExternalScheduler", "GetCallbacks", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 type externalSchedulerPRPCClient struct {
 	client *prpc.Client
 }
