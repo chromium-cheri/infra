@@ -35,20 +35,20 @@ func PushRepairLabstations(ctx context.Context, dutNames []string) error {
 
 // PushRepairDUTs pushes duts to taskqueue repairBotsQueue for upcoming repair
 // jobs.
-func PushRepairDUTs(ctx context.Context, dutNames []string) error {
-	return pushDUTs(ctx, dutNames, repairBotsQueue, crosRepairTask)
+func PushRepairDUTs(ctx context.Context, botIDs []string) error {
+	return pushDUTs(ctx, botIDs, repairBotsQueue, crosRepairTask)
 }
 
 // PushResetDUTs pushes duts to taskqueue resetBotsQueue for upcoming reset
 // jobs.
-func PushResetDUTs(ctx context.Context, dutNames []string) error {
-	return pushDUTs(ctx, dutNames, resetBotsQueue, resetTask)
+func PushResetDUTs(ctx context.Context, botIDs []string) error {
+	return pushDUTs(ctx, botIDs, resetBotsQueue, resetTask)
 }
 
-func crosRepairTask(dn string) *taskqueue.Task {
+func crosRepairTask(botID string) *taskqueue.Task {
 	values := url.Values{}
-	values.Set("dutName", dn)
-	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/cros_repair/%s", dn), values)
+	values.Set("botID", botID)
+	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/cros_repair/%s", botID), values)
 }
 
 func labstationRepairTask(dn string) *taskqueue.Task {
@@ -57,16 +57,16 @@ func labstationRepairTask(dn string) *taskqueue.Task {
 	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/labstation_repair/%s", dn), values)
 }
 
-func resetTask(dn string) *taskqueue.Task {
+func resetTask(botID string) *taskqueue.Task {
 	values := url.Values{}
-	values.Set("dutName", dn)
-	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/reset/%s", dn), values)
+	values.Set("botID", botID)
+	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/reset/%s", botID), values)
 }
 
-func pushDUTs(ctx context.Context, dutNames []string, queueName string, taskGenerator func(string) *taskqueue.Task) error {
-	tasks := make([]*taskqueue.Task, 0, len(dutNames))
-	for _, dn := range dutNames {
-		tasks = append(tasks, taskGenerator(dn))
+func pushDUTs(ctx context.Context, botIDs []string, queueName string, taskGenerator func(string) *taskqueue.Task) error {
+	tasks := make([]*taskqueue.Task, 0, len(botIDs))
+	for _, id := range botIDs {
+		tasks = append(tasks, taskGenerator(id))
 	}
 	if err := taskqueue.Add(ctx, queueName, tasks...); err != nil {
 		return err
