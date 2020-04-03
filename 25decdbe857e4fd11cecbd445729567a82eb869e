@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84a2bfdd_f02de758",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcleanup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-03T05:23:29Z",
+      "side": 1,
+      "message": "cryptic :(",
+      "range": {
+        "startLine": 132,
+        "startChar": 26,
+        "endLine": 132,
+        "endChar": 35
+      },
+      "revId": "25decdbe857e4fd11cecbd445729567a82eb869e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76406bc6_d818e4b2",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdmodule.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-04-03T05:23:29Z",
+      "side": 1,
+      "message": "if",
+      "range": {
+        "startLine": 212,
+        "startChar": 46,
+        "endLine": 212,
+        "endChar": 48
+      },
+      "revId": "25decdbe857e4fd11cecbd445729567a82eb869e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
