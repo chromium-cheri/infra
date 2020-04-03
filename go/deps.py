@@ -440,7 +440,7 @@ def remove_directory(p):
   # (.git/* in particular) need special treatment.
   def onerror(func, path, _exc_info):
     if not os.access(path, os.W_OK):
-      os.chmod(path, stat.S_IWUSR)
+      os.chmod(path.decode('utf-8'), stat.S_IWUSR)
       func(path)
     else:
       raise
