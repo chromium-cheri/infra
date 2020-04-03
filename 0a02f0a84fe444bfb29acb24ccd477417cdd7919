@@ -16,6 +16,24 @@
       "revId": "0a02f0a84fe444bfb29acb24ccd477417cdd7919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61624f3e_bd8adbb2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-03T20:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcb041e_18a36633",
+      "revId": "0a02f0a84fe444bfb29acb24ccd477417cdd7919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
