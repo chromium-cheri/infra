@@ -229,11 +229,12 @@ func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) (re
 	for _, b := range bots {
 		dims := swarming_utils.DimensionsMap(b.Dimensions)
 		os, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
-		n, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutNameDimensionKey)
-		if err != nil {
-			logging.Warningf(ctx, "failed to obtain DUT name for bot %q", b.BotId)
+		if err != nil || os == "OS_TYPE_LABSTATION" {
 			continue
-		} else if os == "OS_TYPE_LABSTATION" {
+		}
+		n, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.BotIDDimensionKey)
+		if err != nil {
+			logging.Warningf(ctx, "failed to obtain BOT id for bot %q", b.BotId)
 			continue
 		}
 
