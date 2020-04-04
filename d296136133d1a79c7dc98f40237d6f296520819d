@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df7add2d_7e3e85e0",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-04T01:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65ecbd52_8d2135cb",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 66
+      },
+      "revId": "d296136133d1a79c7dc98f40237d6f296520819d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98740e52_0ed60294",
         "filename": "appengine/monorail/tracker/issueentry.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d296136133d1a79c7dc98f40237d6f296520819d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da61471f_2ef1469c",
+        "filename": "appengine/monorail/tracker/issueentry.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-04T01:00:05Z",
+      "side": 1,
+      "message": "Correct (I will include use cases of this situation in the documentation of this project).\n\nJust to clarify:\n\nSituation: A project has 2 restricted fields (resfd1, resfd2). A user can only edit resfd1.\n1) The frontend greys out resfd2, and allows an input for resfd1.\n2) The user submits the form. Post_data should only include changes for resfd1, otherwise method on line 334 would reject the request.\n3) The new method will enforce a default value only on resfd2, not on resfd1 (enforcement on default values only happen for resfds that the user has no permission to edit).\n4) Everything continues as usual.",
+      "parentUuid": "98740e52_0ed60294",
+      "range": {
+        "startLine": 337,
+        "startChar": 20,
+        "endLine": 337,
+        "endChar": 41
+      },
+      "revId": "d296136133d1a79c7dc98f40237d6f296520819d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
