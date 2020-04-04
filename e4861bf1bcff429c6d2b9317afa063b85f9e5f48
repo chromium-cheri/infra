@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cacedbca_50a6587f",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-04T07:00:26Z",
+      "side": 0,
+      "message": "maybe leave a comment saying why we don\u0027t do this (in case someone decides to \u0027optimize\u0027 this behavior later)",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 14
+      },
+      "revId": "e4861bf1bcff429c6d2b9317afa063b85f9e5f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
