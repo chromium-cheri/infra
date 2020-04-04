@@ -8,6 +8,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import unittest
+import logging
 
 from google.protobuf import timestamp_pb2
 
@@ -224,6 +225,26 @@ class ConverterFunctionsTest(unittest.TestCase):
         self.cnxn, self.user_1, self.services)
     self.assertEqual(
         expected_api_hotlist, self.converter.ConvertHotlist(hotlist))
+
+  def testIngestHotlistPrivacy_Private(self):
+    """We can ingest a 'PRIVATE' HotlistPrivacy."""
+    hotlist_privacy = feature_objects_pb2.Hotlist.HotlistPrivacy.Value(
+        'PRIVATE')
+    is_private = self.converter.IngestHotlistPrivacy(hotlist_privacy)
+    self.assertTrue(is_private)
+
+  def testIngestHotlistPrivacy_Public(self):
+    """We can ingest a 'PUBLIC' HotlistPrivacy."""
+    hotlist_privacy = feature_objects_pb2.Hotlist.HotlistPrivacy.Value(
+        'PUBLIC')
+    is_private = self.converter.IngestHotlistPrivacy(hotlist_privacy)
+    self.assertFalse(is_private)
+
+  def testIngestHotlistPrivacy_DefaultValue(self):
+    """We correctly return the default privacy for an empty HotlistPrivacy."""
+    hotlist = feature_objects_pb2.Hotlist()
+    is_private = self.converter.IngestHotlistPrivacy(hotlist.hotlist_privacy)
+    self.assertTrue(is_private)
 
   def testConvertHotlistItems(self):
     """We can convert HotlistItems."""
