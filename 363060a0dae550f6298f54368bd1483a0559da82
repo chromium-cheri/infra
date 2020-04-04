@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e858e7a_387b51b4",
+        "filename": "go/src/infra/appengine/unified-fleet/cmd/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-04T07:17:09Z",
+      "side": 1,
+      "message": "does nobody have enough permission to run the binary?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "363060a0dae550f6298f54368bd1483a0559da82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
