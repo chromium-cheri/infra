@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47b11028_daeb68d3",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-04T01:11:35Z",
+      "side": 1,
+      "message": "nit: indent two spaces rather than 1",
+      "range": {
+        "startLine": 372,
+        "startChar": 6,
+        "endLine": 377,
+        "endChar": 8
+      },
+      "revId": "7d81de385916771ddbf439f11907a6c602c5647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
