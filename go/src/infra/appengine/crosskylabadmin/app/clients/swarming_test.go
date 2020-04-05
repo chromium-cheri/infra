@@ -15,6 +15,7 @@
 package clients
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -34,14 +35,45 @@ func TestValidate(t *testing.T) {
 		{
 			name: "no dimension",
 			args: SwarmingCreateTaskArgs{},
-			err:  "no dimension in {DutID, DutName} given",
+			err:  "[no dimension in {DutID, DutName} given]",
+		},
+		{
+			name: "Just DUT ID",
+			args: SwarmingCreateTaskArgs{
+				DutID: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+			},
+			err: "",
+		},
+		{
+			name: "Just DUT ID",
+			args: SwarmingCreateTaskArgs{
+				DutID: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+			},
+			err: "",
+		},
+
+		{
+			name: "Just DUT Name",
+			args: SwarmingCreateTaskArgs{
+				DutName: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+			},
+			err: "",
+		},
+		{
+			name: "Both DutID and DutName",
+			args: SwarmingCreateTaskArgs{
+				DutID: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+                DutName: "18bbfc20-9a46-4fc4-bad2-67168e75096c",
+			},
+			err: `[too many a priori unique dimensions (2) ("13bcf9c4-32cb-4e6b-9c21-2c86950dbd80", "18bbfc20-9a46-4fc4-bad2-67168e75096c")]`,
 		},
 	}
 	for _, c := range cases {
+		c := c
 		t.Run(c.name, func(t *testing.T) {
 			t.Parallel()
 			expected := c.err
-			actual := c.args.Validate().Error()
+			actual := extractError(c.args.Validate())
 			if actual != expected {
 				t.Errorf("wanted: %q, got: %q", expected, actual)
 			}
@@ -209,4 +241,12 @@ func TestTaskDoneTime(t *testing.T) {
 			}
 		})
 	}
+}
+
+// extractError sends an error to "[message]" and nil to "".
+func extractError(e error) string {
+	if e == nil {
+		return ""
+	}
+	return fmt.Sprintf("[%s]", e.Error())
 }
