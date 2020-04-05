@@ -19,6 +19,7 @@ import (
 	"infra/cmd/labtool/meta"
 	"infra/cmd/labtool/query"
 	"infra/cmd/labtool/site"
+	"infra/cmd/labtool/ufs/cmds"
 )
 
 func getApplication() *cli.Application {
@@ -40,6 +41,12 @@ func getApplication() *cli.Application {
 			subcommands.Section("Asset Management"),
 			audit.AuditCmd,
 			query.GetAssetsCmd,
+			subcommands.Section("Unified Fleet Management"),
+			cmds.CreateCmd,
+			cmds.UpdateCmd,
+			cmds.GetCmd,
+			cmds.ListCmd,
+			cmds.DeleteCmd,
 		},
 	}
 }
