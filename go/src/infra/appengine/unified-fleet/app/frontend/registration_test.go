@@ -349,3 +349,45 @@ func TestCreateRacks(t *testing.T) {
 		})
 	})
 }
+
+func TestUpdateRacks(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+	chromeOSRack2 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-2")
+	chromeOSRack3 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-3")
+	chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+	Convey("UpdateRacks", t, func() {
+		Convey("Update existing Racks", func() {
+			req := &api.RackList{
+				Rack: []*fleet.Rack{chromeOSRack1},
+			}
+			resp, err := tf.Registration.CreateRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+			So(resp.GetPassed(), ShouldHaveLength, 1)
+
+			req = &api.RackList{
+				Rack: []*fleet.Rack{chromeOSRack2},
+			}
+			resp, err = tf.Registration.UpdateRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 1)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.GetPassed()[0].Rack, chromeOSRack2)
+		})
+		Convey("Update non-existing Racks", func() {
+			req := &api.RackList{
+				Rack: []*fleet.Rack{chromeRack1, chromeOSRack3},
+			}
+			resp, err := tf.Registration.UpdateRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 1)
+			So(resp.GetFailed(), ShouldHaveLength, 1)
+			assertRackEqual(resp.GetPassed()[0].Rack, chromeOSRack3)
+			assertRackEqual(resp.GetFailed()[0].Rack, chromeRack1)
+		})
+	})
+}

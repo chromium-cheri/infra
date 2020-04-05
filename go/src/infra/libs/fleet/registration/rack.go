@@ -67,6 +67,11 @@ func CreateRacks(ctx context.Context, racks []*fleet.Rack) (*fleetds.OpResults, 
 	return putRacks(ctx, racks, false)
 }
 
+// UpdateRacks updates Racks to datastore.
+func UpdateRacks(ctx context.Context, racks []*fleet.Rack) (*fleetds.OpResults, error) {
+	return putRacks(ctx, racks, true)
+}
+
 func putRacks(ctx context.Context, racks []*fleet.Rack, update bool) (*fleetds.OpResults, error) {
 	protos := make([]proto.Message, len(racks))
 	for i, p := range racks {

@@ -79,3 +79,37 @@ func TestCreateRacks(t *testing.T) {
 		})
 	})
 }
+
+func TestUpdateRacks(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+	chromeOSRack2 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-2")
+	chromeOSRack3 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-3")
+	chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+	Convey("UpdateRacks", t, func() {
+		Convey("Update existing Racks", func() {
+			req := []*fleet.Rack{chromeOSRack1}
+			resp, err := CreateRacks(ctx, req)
+			So(err, ShouldBeNil)
+			So(resp.Failed(), ShouldHaveLength, 0)
+			So(resp.Passed(), ShouldHaveLength, 1)
+
+			req = []*fleet.Rack{chromeOSRack2}
+			resp, err = UpdateRacks(ctx, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed(), ShouldHaveLength, 1)
+			So(resp.Failed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.Passed()[0].Data.(*fleet.Rack), chromeOSRack2)
+		})
+		Convey("Update non-existing Racks", func() {
+			req := []*fleet.Rack{chromeRack1, chromeOSRack3}
+			resp, err := UpdateRacks(ctx, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed(), ShouldHaveLength, 1)
+			So(resp.Failed(), ShouldHaveLength, 1)
+			assertRackEqual(resp.Passed()[0].Data.(*fleet.Rack), chromeOSRack3)
+			assertRackEqual(resp.Failed()[0].Data.(*fleet.Rack), chromeRack1)
+		})
+	})
+}

@@ -132,7 +132,14 @@ func (fs *RegistrationServerImpl) UpdateRacks(ctx context.Context, req *api.Rack
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return &api.RackResponse{}, err
+	res, err := registration.UpdateRacks(ctx, req.Rack)
+	if err != nil {
+		return nil, err
+	}
+	return &api.RackResponse{
+		Passed: toRackResult(res.Passed()),
+		Failed: toRackResult(res.Failed()),
+	}, err
 }
 
 // DeleteRacks deletes the Racks from datastore.
