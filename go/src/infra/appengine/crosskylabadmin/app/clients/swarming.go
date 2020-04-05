@@ -33,7 +33,6 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/google"
 	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
@@ -194,13 +193,8 @@ func (sc *swarmingClientImpl) ListAliveBotsInPool(c context.Context, pool string
 //
 // On success, CreateTask returns the opaque task ID returned by Swarming.
 func (sc *swarmingClientImpl) CreateTask(c context.Context, name string, args *SwarmingCreateTaskArgs) (string, error) {
-	if args.DutID == "" && args.DutName == "" {
-		return "", errors.Reason("invalid argument: one of (DutID, DutName) need to be specified").Err()
-	}
-
-	// TODO(gregorynisbet): use args.Validate() as the sole check of argument wellformed-ness
 	if err := args.Validate(); args != nil {
-		logging.Infof(c, "bad args (%s)", err.Error())
+		return "", err
 	}
 
 	dims := []*swarming.SwarmingRpcsStringPair{
