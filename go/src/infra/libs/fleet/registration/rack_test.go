@@ -196,3 +196,46 @@ func TestGetAllRacks(t *testing.T) {
 		})
 	})
 }
+
+func TestDeleteRacks(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	Convey("DeleteRacks", t, func() {
+		chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rach-1")
+		chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+		chromeRack2 := mockChromeRack("chrome-asset-2", "chromelab", "Rack-2")
+		req := []*fleet.Rack{chromeOSRack1, chromeRack1}
+		resp, err := CreateRacks(ctx, req)
+		So(err, ShouldBeNil)
+		So(resp.Passed(), ShouldHaveLength, 2)
+		So(resp.Failed(), ShouldHaveLength, 0)
+		assertRackEqual(resp.Passed()[0].Data.(*fleet.Rack), chromeOSRack1)
+		assertRackEqual(resp.Passed()[1].Data.(*fleet.Rack), chromeRack1)
+
+		Convey("Delete Racks by existing ID", func() {
+			req := []string{
+				chromeOSRack1.GetId().GetValue(),
+				chromeRack1.GetId().GetValue(),
+			}
+			resp := DeleteRacks(ctx, req)
+			So(resp.Passed(), ShouldHaveLength, 2)
+			So(resp.Failed(), ShouldHaveLength, 0)
+			So(resp.Passed()[0].Data.(*fleet.Rack).Id.GetValue(), ShouldEqual, "chromeos-asset-1")
+			So(resp.Passed()[1].Data.(*fleet.Rack).Id.GetValue(), ShouldEqual, "chrome-asset-1")
+
+			res, err := GetAllRacks(ctx)
+			So(err, ShouldBeNil)
+			So(res.Passed(), ShouldHaveLength, 0)
+			So(res.Failed(), ShouldHaveLength, 0)
+		})
+		Convey("Delete Racks by non-existing ID", func() {
+			req := []string{
+				chromeRack2.GetId().GetValue(),
+			}
+			res := DeleteRacks(ctx, req)
+			So(res.Passed(), ShouldHaveLength, 0)
+			So(res.Failed(), ShouldHaveLength, 1)
+			So(res.Failed()[0].Err.Error(), ShouldContainSubstring, "Entity not found")
+		})
+	})
+}

@@ -486,3 +486,56 @@ func TestListRacks(t *testing.T) {
 		})
 	})
 }
+
+func TestDeleteRacks(t *testing.T) {
+	t.Parallel()
+	Convey("DeleteRacks", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+		chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+		chromeRack2 := mockChromeRack("chrome-asset-2", "chromelab", "Rack-2")
+		req := &api.RackList{
+			Rack: []*fleet.Rack{chromeOSRack1, chromeRack1},
+		}
+		resp, err := tf.Registration.CreateRacks(tf.C, req)
+		So(err, ShouldBeNil)
+		So(resp.GetPassed(), ShouldHaveLength, 2)
+		So(resp.GetFailed(), ShouldHaveLength, 0)
+		assertRackEqual(resp.GetPassed()[0].Rack, chromeOSRack1)
+		assertRackEqual(resp.GetPassed()[1].Rack, chromeRack1)
+		Convey("Delete Racks by existing ID", func() {
+			req := &api.EntityIDList{
+				Id: []string{
+					chromeOSRack1.GetId().GetValue(),
+					chromeRack1.GetId().GetValue(),
+				},
+			}
+			resp, err := tf.Registration.DeleteRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 2)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+			So(resp.GetPassed()[0].Id, ShouldEqual, "chromeos-asset-1")
+			So(resp.GetPassed()[1].Id, ShouldEqual, "chrome-asset-1")
+
+			listReq := &api.ListRacksRequest{}
+			res, err := tf.Registration.ListRacks(tf.C, listReq)
+			So(err, ShouldBeNil)
+			So(res.GetPassed(), ShouldHaveLength, 0)
+			So(res.GetFailed(), ShouldHaveLength, 0)
+		})
+		Convey("Delete Racks by non-existing ID", func() {
+			req := &api.EntityIDList{
+				Id: []string{
+					chromeRack2.GetId().GetValue(),
+				},
+			}
+			res, err := tf.Registration.DeleteRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(res.GetPassed(), ShouldHaveLength, 0)
+			So(res.GetFailed(), ShouldHaveLength, 1)
+			So(res.GetFailed()[0].ErrorMsg, ShouldContainSubstring, "Entity not found")
+		})
+	})
+}

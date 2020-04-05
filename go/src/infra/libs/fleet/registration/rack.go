@@ -103,6 +103,19 @@ func GetAllRacks(ctx context.Context) (*fleetds.OpResults, error) {
 	return fleetds.GetAll(ctx, queryAllRacks)
 }
 
+// DeleteRacks returns the deleted Racks
+func DeleteRacks(ctx context.Context, ids []string) *fleetds.OpResults {
+	protos := make([]proto.Message, len(ids))
+	for i, id := range ids {
+		protos[i] = &fleet.Rack{
+			Id: &fleet.RackID{
+				Value: id,
+			},
+		}
+	}
+	return fleetds.Delete(ctx, protos, newRackEntity)
+}
+
 func putRacks(ctx context.Context, racks []*fleet.Rack, update bool) (*fleetds.OpResults, error) {
 	protos := make([]proto.Message, len(racks))
 	for i, p := range racks {

@@ -88,8 +88,8 @@ func (fs *RegistrationServerImpl) DeleteMachines(ctx context.Context, req *api.E
 	}()
 	res := registration.DeleteMachines(ctx, req.Id)
 	return &api.EntityIDResponse{
-		Passed: toEntityIDResult(res.Passed()),
-		Failed: toEntityIDResult(res.Failed()),
+		Passed: toMachineEntityIDResult(res.Passed()),
+		Failed: toMachineEntityIDResult(res.Failed()),
 	}, err
 }
 
@@ -158,7 +158,11 @@ func (fs *RegistrationServerImpl) DeleteRacks(ctx context.Context, req *api.Enti
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return &api.EntityIDResponse{}, err
+	res := registration.DeleteRacks(ctx, req.Id)
+	return &api.EntityIDResponse{
+		Passed: toRackEntityIDResult(res.Passed()),
+		Failed: toRackEntityIDResult(res.Failed()),
+	}, err
 }
 
 func toMachineResult(res datastore.OpResults) []*api.MachineResult {
@@ -199,7 +203,7 @@ func toRackResult(res datastore.OpResults) []*api.RackResult {
 	return cpRes
 }
 
-func toEntityIDResult(res datastore.OpResults) []*api.EntityIDResult {
+func toMachineEntityIDResult(res datastore.OpResults) []*api.EntityIDResult {
 	cpRes := make([]*api.EntityIDResult, len(res))
 	for i, r := range res {
 		errMsg := ""
@@ -212,6 +216,25 @@ func toEntityIDResult(res datastore.OpResults) []*api.EntityIDResult {
 		}
 		cpRes[i] = &api.EntityIDResult{
 			Id:       machine.Id.GetValue(),
+			ErrorMsg: errMsg,
+		}
+	}
+	return cpRes
+}
+
+func toRackEntityIDResult(res datastore.OpResults) []*api.EntityIDResult {
+	cpRes := make([]*api.EntityIDResult, len(res))
+	for i, r := range res {
+		errMsg := ""
+		rack := &fleet.Rack{}
+		if r.Err != nil {
+			errMsg = r.Err.Error()
+		}
+		if r.Data != nil {
+			rack = r.Data.(*fleet.Rack)
+		}
+		cpRes[i] = &api.EntityIDResult{
+			Id:       rack.Id.GetValue(),
 			ErrorMsg: errMsg,
 		}
 	}
