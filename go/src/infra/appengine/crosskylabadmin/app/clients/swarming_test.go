@@ -36,6 +36,35 @@ func TestValidate(t *testing.T) {
 			args: SwarmingCreateTaskArgs{},
 			err:  "no dimension in {DutID, DutName} given",
 		},
+		{
+			name: "Just DUT ID",
+			args: SwarmingCreateTaskArgs{
+				DutID: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+			},
+			err: "",
+		},
+		{
+			name: "Just DUT ID",
+			args: SwarmingCreateTaskArgs{
+				DutID: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+			},
+			err: "",
+		},
+
+		{
+			name: "Just DUT Name",
+			args: SwarmingCreateTaskArgs{
+				DutName: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+			},
+			err: "",
+		},
+		{
+			name: "Both DutID and DutName",
+			args: SwarmingCreateTaskArgs{
+				DutID: "13bcf9c4-32cb-4e6b-9c21-2c86950dbd80",
+			},
+			err: "unexpected DutID",
+		},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
