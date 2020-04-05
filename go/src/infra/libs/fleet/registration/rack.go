@@ -62,6 +62,19 @@ func newRackEntity(ctx context.Context, pm proto.Message, updateTime time.Time) 
 	}, nil
 }
 
+func queryAllRacks(ctx context.Context) ([]fleetds.FleetEntity, error) {
+	var entities []*RackEntity
+	q := datastore.NewQuery(RackKind).Ancestor(fleetds.FakeAncestorKey(ctx, RackKind))
+	if err := datastore.GetAll(ctx, q, &entities); err != nil {
+		return nil, err
+	}
+	fe := make([]fleetds.FleetEntity, len(entities))
+	for i, e := range entities {
+		fe[i] = e
+	}
+	return fe, nil
+}
+
 // CreateRacks inserts Racks to datastore.
 func CreateRacks(ctx context.Context, racks []*fleet.Rack) (*fleetds.OpResults, error) {
 	return putRacks(ctx, racks, false)
@@ -83,6 +96,11 @@ func GetRacksByID(ctx context.Context, ids []string) *fleetds.OpResults {
 		}
 	}
 	return fleetds.GetByID(ctx, protos, newRackEntity)
+}
+
+// GetAllRacks returns all Racks in datastore.
+func GetAllRacks(ctx context.Context) (*fleetds.OpResults, error) {
+	return fleetds.GetAll(ctx, queryAllRacks)
 }
 
 func putRacks(ctx context.Context, racks []*fleet.Rack, update bool) (*fleetds.OpResults, error) {

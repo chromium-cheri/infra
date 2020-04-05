@@ -128,7 +128,14 @@ func (fs *RegistrationServerImpl) ListRacks(ctx context.Context, req *api.ListRa
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return &api.RackResponse{}, err
+	res, err := registration.GetAllRacks(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return &api.RackResponse{
+		Passed: toRackResult(res.Passed()),
+		Failed: toRackResult(res.Failed()),
+	}, err
 }
 
 // UpdateRacks updates the Racks information in datastore.

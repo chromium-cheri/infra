@@ -100,6 +100,14 @@ func assertRackEqual(a, b *fleet.Rack) {
 	So(a.GetName(), ShouldEqual, b.GetName())
 }
 
+func getRackNames(racks []*fleet.Rack) []string {
+	names := make([]string, len(racks))
+	for i, p := range racks {
+		names[i] = p.GetId().GetValue()
+	}
+	return names
+}
+
 func TestCreateMachines(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
@@ -435,6 +443,46 @@ func TestGetRacks(t *testing.T) {
 			So(resp.GetPassed(), ShouldHaveLength, 0)
 			So(resp.GetFailed(), ShouldHaveLength, 1)
 			So(resp.GetFailed()[0].ErrorMsg, ShouldContainSubstring, "datastore: no such entity")
+		})
+	})
+}
+
+func TestListRacks(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	Convey("ListRacks", t, func() {
+		Convey("List empty Racks", func() {
+			req := &api.ListRacksRequest{}
+			resp, err := tf.Registration.ListRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 0)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+		})
+		Convey("List all the Racks", func() {
+			chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+			chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+			input := []*fleet.Rack{chromeRack1, chromeOSRack1}
+			req := &api.RackList{
+				Rack: input,
+			}
+			resp, err := tf.Registration.CreateRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 2)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.GetPassed()[0].Rack, chromeRack1)
+			assertRackEqual(resp.GetPassed()[1].Rack, chromeOSRack1)
+
+			listReq := &api.ListRacksRequest{}
+			resp, err = tf.Registration.ListRacks(tf.C, listReq)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 2)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+			output := []*fleet.Rack{resp.GetPassed()[0].Rack, resp.GetPassed()[1].Rack}
+			wants := getRackNames(input)
+			gets := getRackNames(output)
+			So(wants, ShouldResemble, gets)
 		})
 	})
 }
