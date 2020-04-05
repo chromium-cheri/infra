@@ -110,6 +110,24 @@ type SwarmingCreateTaskArgs struct {
 
 type swarmingClientImpl swarming.Service
 
+// Validate checks that the arguments passed to the swarming service are well-formed.
+func (a *SwarmingCreateTaskArgs) Validate() error {
+	var uniqueKeys []string
+	if a.DutID != "" {
+		uniqueKeys = append(uniqueKeys, "DutID")
+	}
+	if a.DutName != "" {
+		uniqueKeys = append(uniqueKeys, "DutName")
+	}
+	if len(uniqueKeys) == 0 {
+		return fmt.Errorf("no dimension in {DutID, DutName} given")
+	}
+	if len(uniqueKeys) > 1 {
+		return fmt.Errorf("too many a priori unique dimensions (%d) (%q)", len(uniqueKeys), uniqueKeys)
+	}
+	return nil
+}
+
 // NewSwarmingClient returns a SwarmingClient for interaction with the Swarming
 // service.
 func NewSwarmingClient(c context.Context, host string) (SwarmingClient, error) {
