@@ -391,3 +391,50 @@ func TestUpdateRacks(t *testing.T) {
 		})
 	})
 }
+
+func TestGetRacks(t *testing.T) {
+	t.Parallel()
+	Convey("GetRacks", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+		chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+		chromeRack2 := mockChromeRack("chrome-asset-2", "chromelab", "Rack-2")
+		req := &api.RackList{
+			Rack: []*fleet.Rack{chromeOSRack1, chromeRack1},
+		}
+		resp, err := tf.Registration.CreateRacks(tf.C, req)
+		So(err, ShouldBeNil)
+		So(resp.GetPassed(), ShouldHaveLength, 2)
+		So(resp.GetFailed(), ShouldHaveLength, 0)
+		assertRackEqual(resp.GetPassed()[0].Rack, chromeOSRack1)
+		assertRackEqual(resp.GetPassed()[1].Rack, chromeRack1)
+		Convey("Get Racks by existing ID", func() {
+			req := &api.EntityIDList{
+				Id: []string{
+					chromeOSRack1.GetId().GetValue(),
+					chromeRack1.GetId().GetValue(),
+				},
+			}
+			resp, err := tf.Registration.GetRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 2)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.GetPassed()[0].Rack, chromeOSRack1)
+			assertRackEqual(resp.GetPassed()[1].Rack, chromeRack1)
+		})
+		Convey("Get Racks by non-existing ID", func() {
+			req := &api.EntityIDList{
+				Id: []string{
+					chromeRack2.GetId().GetValue(),
+				},
+			}
+			resp, err := tf.Registration.GetRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 0)
+			So(resp.GetFailed(), ShouldHaveLength, 1)
+			So(resp.GetFailed()[0].ErrorMsg, ShouldContainSubstring, "datastore: no such entity")
+		})
+	})
+}

@@ -72,6 +72,19 @@ func UpdateRacks(ctx context.Context, racks []*fleet.Rack) (*fleetds.OpResults, 
 	return putRacks(ctx, racks, true)
 }
 
+// GetRacksByID returns Racks for the given ids from datastore.
+func GetRacksByID(ctx context.Context, ids []string) *fleetds.OpResults {
+	protos := make([]proto.Message, len(ids))
+	for i, id := range ids {
+		protos[i] = &fleet.Rack{
+			Id: &fleet.RackID{
+				Value: id,
+			},
+		}
+	}
+	return fleetds.GetByID(ctx, protos, newRackEntity)
+}
+
 func putRacks(ctx context.Context, racks []*fleet.Rack, update bool) (*fleetds.OpResults, error) {
 	protos := make([]proto.Message, len(racks))
 	for i, p := range racks {

@@ -116,7 +116,11 @@ func (fs *RegistrationServerImpl) GetRacks(ctx context.Context, req *api.EntityI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return &api.RackResponse{}, err
+	res := registration.GetRacksByID(ctx, req.Id)
+	return &api.RackResponse{
+		Passed: toRackResult(res.Passed()),
+		Failed: toRackResult(res.Failed()),
+	}, err
 }
 
 // ListRacks gets all the Racks information from datastore.

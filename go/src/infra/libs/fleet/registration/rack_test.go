@@ -113,3 +113,42 @@ func TestUpdateRacks(t *testing.T) {
 		})
 	})
 }
+
+func TestGetRacksByID(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+	chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+	chromeRack2 := mockChromeRack("chrome-asset-2", "chromelab", "Rack-2")
+	Convey("GetRacksByID", t, func() {
+		Convey("Get Racks by existing ID", func() {
+			req := []*fleet.Rack{chromeOSRack1, chromeRack1}
+			resp, err := CreateRacks(ctx, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed(), ShouldHaveLength, 2)
+			So(resp.Failed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.Passed()[0].Data.(*fleet.Rack), chromeOSRack1)
+			assertRackEqual(resp.Passed()[1].Data.(*fleet.Rack), chromeRack1)
+
+			ids := []string{
+				chromeOSRack1.GetId().GetValue(),
+				chromeRack1.GetId().GetValue(),
+			}
+			resp = GetRacksByID(ctx, ids)
+			So(err, ShouldBeNil)
+			So(resp.Passed(), ShouldHaveLength, 2)
+			So(resp.Failed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.Passed()[0].Data.(*fleet.Rack), chromeOSRack1)
+			assertRackEqual(resp.Passed()[1].Data.(*fleet.Rack), chromeRack1)
+		})
+		Convey("Get Racks by non-existing ID", func() {
+			ids := []string{
+				chromeRack2.GetId().GetValue(),
+			}
+			resp := GetRacksByID(ctx, ids)
+			So(resp.Passed(), ShouldHaveLength, 0)
+			So(resp.Failed(), ShouldHaveLength, 1)
+			So(resp.Failed()[0].Err.Error(), ShouldContainSubstring, "datastore: no such entity")
+		})
+	})
+}
