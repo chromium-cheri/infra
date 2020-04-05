@@ -62,6 +62,44 @@ func getMachineNames(machines []*fleet.Machine) []string {
 	return names
 }
 
+func mockChromeOSRack(id, lab, name string) *fleet.Rack {
+	return &fleet.Rack{
+		Id: &fleet.RackID{
+			Value: id,
+		},
+		Location: &fleet.Location{
+			Lab: lab,
+		},
+		Name: name,
+		// [TODO](eshwarn) : Add new fields in the future
+		Rack: &fleet.Rack_ChromeosRack{
+			ChromeosRack: &fleet.ChromeOSRack{},
+		},
+	}
+}
+
+func mockChromeRack(id, lab, name string) *fleet.Rack {
+	return &fleet.Rack{
+		Id: &fleet.RackID{
+			Value: id,
+		},
+		Location: &fleet.Location{
+			Lab: lab,
+		},
+		Name: name,
+		// [TODO](eshwarn) : Add new fields in the future
+		Rack: &fleet.Rack_ChromeRack{
+			ChromeRack: &fleet.ChromeRack{},
+		},
+	}
+}
+
+func assertRackEqual(a, b *fleet.Rack) {
+	So(a.GetId().GetValue(), ShouldEqual, b.GetId().GetValue())
+	So(a.GetLocation().GetLab(), ShouldEqual, b.GetLocation().GetLab())
+	So(a.GetName(), ShouldEqual, b.GetName())
+}
+
 func TestCreateMachines(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
@@ -274,6 +312,40 @@ func TestDeleteMachines(t *testing.T) {
 			So(res.GetPassed(), ShouldHaveLength, 0)
 			So(res.GetFailed(), ShouldHaveLength, 1)
 			So(res.GetFailed()[0].ErrorMsg, ShouldContainSubstring, "Entity not found")
+		})
+	})
+}
+
+func TestCreateRacks(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+	chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+	Convey("CreateRacks", t, func() {
+		Convey("Create new Racks", func() {
+			req := &api.RackList{
+				Rack: []*fleet.Rack{chromeOSRack1, chromeRack1},
+			}
+			resp, err := tf.Registration.CreateRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 2)
+			So(resp.GetFailed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.GetPassed()[0].Rack, chromeOSRack1)
+			assertRackEqual(resp.GetPassed()[1].Rack, chromeRack1)
+		})
+		Convey("Create existing Racks", func() {
+			chromeRack2 := mockChromeRack("chrome-asset-2", "chromelab", "Rack-2")
+			req := &api.RackList{
+				Rack: []*fleet.Rack{chromeOSRack1, chromeRack2},
+			}
+			resp, err := tf.Registration.CreateRacks(tf.C, req)
+			So(err, ShouldBeNil)
+			So(resp.GetPassed(), ShouldHaveLength, 1)
+			So(resp.GetFailed(), ShouldHaveLength, 1)
+			assertRackEqual(resp.GetFailed()[0].Rack, chromeOSRack1)
+			assertRackEqual(resp.GetPassed()[0].Rack, chromeRack2)
 		})
 	})
 }

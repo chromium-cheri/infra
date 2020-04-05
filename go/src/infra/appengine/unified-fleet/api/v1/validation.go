@@ -16,3 +16,11 @@ func (r *MachineList) Validate() error {
 	}
 	return nil
 }
+
+// Validate validates input requests of CreateRacks and UpdateRacks.
+func (r *RackList) Validate() error {
+	if r.Rack == nil || len(r.Rack) == 0 {
+		return status.Errorf(codes.InvalidArgument, "no Rack to add/update")
+	}
+	return nil
+}

@@ -98,7 +98,17 @@ func (fs *RegistrationServerImpl) CreateRacks(ctx context.Context, req *api.Rack
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return &api.RackResponse{}, err
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	res, err := registration.CreateRacks(ctx, req.Rack)
+	if err != nil {
+		return nil, err
+	}
+	return &api.RackResponse{
+		Passed: toRackResult(res.Passed()),
+		Failed: toRackResult(res.Failed()),
+	}, err
 }
 
 // GetRacks gets the Racks information from datastore.
@@ -146,6 +156,25 @@ func toMachineResult(res datastore.OpResults) []*api.MachineResult {
 		}
 		cpRes[i] = &api.MachineResult{
 			Machine:  machine,
+			ErrorMsg: errMsg,
+		}
+	}
+	return cpRes
+}
+
+func toRackResult(res datastore.OpResults) []*api.RackResult {
+	cpRes := make([]*api.RackResult, len(res))
+	for i, r := range res {
+		errMsg := ""
+		rack := &fleet.Rack{}
+		if r.Err != nil {
+			errMsg = r.Err.Error()
+		}
+		if r.Data != nil {
+			rack = r.Data.(*fleet.Rack)
+		}
+		cpRes[i] = &api.RackResult{
+			Rack:     rack,
 			ErrorMsg: errMsg,
 		}
 	}

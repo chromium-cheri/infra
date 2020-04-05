@@ -1,0 +1,81 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package registration
+
+import (
+	fleet "infra/libs/fleet/protos/go"
+	"testing"
+
+	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/appengine/gaetesting"
+)
+
+func mockChromeOSRack(id, lab, name string) *fleet.Rack {
+	return &fleet.Rack{
+		Id: &fleet.RackID{
+			Value: id,
+		},
+		Location: &fleet.Location{
+			Lab: lab,
+		},
+		Name: name,
+		// [TODO](eshwarn) : Add new fields in the future
+		Rack: &fleet.Rack_ChromeosRack{
+			ChromeosRack: &fleet.ChromeOSRack{},
+		},
+	}
+}
+
+func mockChromeRack(id, lab, name string) *fleet.Rack {
+	return &fleet.Rack{
+		Id: &fleet.RackID{
+			Value: id,
+		},
+		Location: &fleet.Location{
+			Lab: lab,
+		},
+		Name: name,
+		// [TODO](eshwarn) : Add new fields in the future
+		Rack: &fleet.Rack_ChromeRack{
+			ChromeRack: &fleet.ChromeRack{},
+		},
+	}
+}
+
+func assertRackEqual(a, b *fleet.Rack) {
+	So(a.GetId().GetValue(), ShouldEqual, b.GetId().GetValue())
+	So(a.GetLocation().GetLab(), ShouldEqual, b.GetLocation().GetLab())
+	So(a.GetName(), ShouldEqual, b.GetName())
+}
+
+func TestCreateRacks(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
+	chromeOSRack1 := mockChromeOSRack("chromeos-asset-1", "chromeoslab", "Rack-1")
+	chromeRack1 := mockChromeRack("chrome-asset-1", "chromelab", "Rack-1")
+	Convey("CreateRacks", t, func() {
+		Convey("Create 2 new Racks", func() {
+			req := []*fleet.Rack{chromeOSRack1, chromeRack1}
+			resp, err := CreateRacks(ctx, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed(), ShouldHaveLength, 2)
+			So(resp.Failed(), ShouldHaveLength, 0)
+			assertRackEqual(resp.Passed()[0].Data.(*fleet.Rack), chromeOSRack1)
+			assertRackEqual(resp.Passed()[1].Data.(*fleet.Rack), chromeRack1)
+		})
+		Convey("Create existing Racks", func() {
+			chromeRack2 := mockChromeRack("chrome-asset-2", "chromelab", "Rack-2")
+			req := []*fleet.Rack{chromeOSRack1, chromeRack2}
+			resp, err := CreateRacks(ctx, req)
+			So(err, ShouldBeNil)
+			So(resp.Passed(), ShouldHaveLength, 1)
+			So(resp.Failed(), ShouldHaveLength, 1)
+			assertRackEqual(resp.Failed()[0].Data.(*fleet.Rack), chromeOSRack1)
+			assertRackEqual(resp.Passed()[0].Data.(*fleet.Rack), chromeRack2)
+		})
+	})
+}

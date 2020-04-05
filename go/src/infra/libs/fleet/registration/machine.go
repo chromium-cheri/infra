@@ -44,7 +44,7 @@ func (e *MachineEntity) GetUpdated() time.Time {
 	return e.Updated
 }
 
-func newEntity(ctx context.Context, pm proto.Message, updateTime time.Time) (fleetds.FleetEntity, error) {
+func newMachineEntity(ctx context.Context, pm proto.Message, updateTime time.Time) (fleetds.FleetEntity, error) {
 	p := pm.(*fleet.Machine)
 	if p.GetId().GetValue() == "" {
 		return nil, errors.Reason("Empty Machine ID").Err()
@@ -62,7 +62,7 @@ func newEntity(ctx context.Context, pm proto.Message, updateTime time.Time) (fle
 	}, nil
 }
 
-func queryAll(ctx context.Context) ([]fleetds.FleetEntity, error) {
+func queryAllMachines(ctx context.Context) ([]fleetds.FleetEntity, error) {
 	var entities []*MachineEntity
 	q := datastore.NewQuery(MachineKind).Ancestor(fleetds.FakeAncestorKey(ctx, MachineKind))
 	if err := datastore.GetAll(ctx, q, &entities); err != nil {
@@ -87,7 +87,7 @@ func UpdateMachines(ctx context.Context, machines []*fleet.Machine) (*fleetds.Op
 
 // GetAllMachines returns all machines in datastore.
 func GetAllMachines(ctx context.Context) (*fleetds.OpResults, error) {
-	return fleetds.GetAll(ctx, queryAll)
+	return fleetds.GetAll(ctx, queryAllMachines)
 }
 
 // GetMachinesByID returns machines for the given ids from datastore.
@@ -100,7 +100,7 @@ func GetMachinesByID(ctx context.Context, ids []string) *fleetds.OpResults {
 			},
 		}
 	}
-	return fleetds.GetByID(ctx, protos, newEntity)
+	return fleetds.GetByID(ctx, protos, newMachineEntity)
 }
 
 // DeleteMachines returns the deleted machines
@@ -113,7 +113,7 @@ func DeleteMachines(ctx context.Context, ids []string) *fleetds.OpResults {
 			},
 		}
 	}
-	return fleetds.Delete(ctx, protos, newEntity)
+	return fleetds.Delete(ctx, protos, newMachineEntity)
 }
 
 func putMachines(ctx context.Context, machines []*fleet.Machine, update bool) (*fleetds.OpResults, error) {
@@ -121,5 +121,5 @@ func putMachines(ctx context.Context, machines []*fleet.Machine, update bool) (*
 	for i, p := range machines {
 		protos[i] = p
 	}
-	return fleetds.Insert(ctx, protos, newEntity, update)
+	return fleetds.Insert(ctx, protos, newMachineEntity, update)
 }
