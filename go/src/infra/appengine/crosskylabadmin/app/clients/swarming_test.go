@@ -15,6 +15,7 @@
 package clients
 
 import (
+	"context"
 	"fmt"
 	"testing"
 	"time"
@@ -76,6 +77,36 @@ func TestValidate(t *testing.T) {
 			actual := extractError(c.args.Validate())
 			if actual != expected {
 				t.Errorf("wanted: %q, got: %q", expected, actual)
+			}
+		})
+	}
+}
+
+func TestCreateTask(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name     string
+		receiver *swarmingClientImpl
+		args     SwarmingCreateTaskArgs
+		err      string
+	}{
+		{
+			name:     "no dimension",
+			receiver: nil,
+			args:     SwarmingCreateTaskArgs{},
+			err:      "no dimension in {DutID, DutName} given",
+		},
+	}
+	for _, c := range cases {
+		c := c
+		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
+			bg := context.Background()
+			expected := c.err
+			_, a := c.receiver.CreateTask(bg, "some task name", &c.args)
+			actual := a.Error()
+			if actual != expected {
+				t.Errorf("wanted: %q, got %q", expected, actual)
 			}
 		})
 	}
