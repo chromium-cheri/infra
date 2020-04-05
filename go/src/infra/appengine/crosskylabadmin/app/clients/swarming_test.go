@@ -24,6 +24,31 @@ import (
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 )
 
+func TestValidate(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name string
+		args SwarmingCreateTaskArgs
+		err  string
+	}{
+		{
+			name: "no dimension",
+			args: SwarmingCreateTaskArgs{},
+			err:  "no dimension in {DutID, DutName} given",
+		},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
+			expected := c.err
+			actual := c.args.Validate().Error()
+			if actual != expected {
+				t.Errorf("wanted: %q, got: %q", expected, actual)
+			}
+		})
+	}
+}
+
 func TestGetStateDimension(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
