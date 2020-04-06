@@ -22,6 +22,30 @@
       "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4daecf64_5dd7f254",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-06T19:31:45Z",
+      "side": 1,
+      "message": "It works. We are initializing/assign the FleetEntities with concrete objects(MachineEntity or ChromePlatformEntity) in newEntity method. When fleetentities is passed in exists func, the objects are already initialized as either MachineEntity or ChromePlatformEntity.",
+      "parentUuid": "9af1f55e_f51ac9fb",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
