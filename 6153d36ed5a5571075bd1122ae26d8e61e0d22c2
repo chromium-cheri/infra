@@ -70,6 +70,30 @@
       "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31073d7c_b0c97c78",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-06T20:00:57Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense to use exists without knowing/initializing what to check. And someone using exists will know what they want to check. So they will have to assign or initialize some concrete object to check if it exists. If they dont pass anything, they get an error.\n\nexists() is a private func or unexported here. It is just a helper function within datastore package.\n\nThe whole idea was to move datastore operations to datastore package. QueryAll is the one we cannot move because datastore.getAll initializes the object and its specific to each Entity object(MachineEntity/ChromePlatformEntity).",
+      "parentUuid": "aab56975_227d777c",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
