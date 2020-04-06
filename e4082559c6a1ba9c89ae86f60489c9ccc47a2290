@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6de316ce_93f196f1",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-06T19:00:32Z",
+      "side": 1,
+      "message": "Thanks for the refactor, this is easier to read",
+      "range": {
+        "startLine": 579,
+        "startChar": 4,
+        "endLine": 579,
+        "endChar": 16
+      },
+      "revId": "e4082559c6a1ba9c89ae86f60489c9ccc47a2290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a59e036_5bec433b",
         "filename": "appengine/monorail/api/v1/test/converters_test.py",
         "patchSetId": 1
@@ -22,6 +45,47 @@
       "revId": "e4082559c6a1ba9c89ae86f60489c9ccc47a2290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c4c72b9_5be8b285",
+        "filename": "appengine/monorail/api/v1/test/converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-06T19:00:32Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "7a59e036_5bec433b",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "e4082559c6a1ba9c89ae86f60489c9ccc47a2290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "485022c6_6a548dd4",
+        "filename": "appengine/monorail/api/v1/test/converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-06T19:00:32Z",
+      "side": 1,
+      "message": "Thanks for reducing the copy-pasta",
+      "revId": "e4082559c6a1ba9c89ae86f60489c9ccc47a2290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
