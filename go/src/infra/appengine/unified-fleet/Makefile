@@ -20,7 +20,7 @@ test:
 # Build and run service locally
 .PHONY: dev
 dev:
-	go build -o ufs-service && ./ufs-service
+	go build ./cmd/ufs-service/ && ./ufs-service
 
 
 # Uploading & Switching
@@ -28,3 +28,24 @@ dev:
 up-dev:
 	gae.py upload -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH) -f
 	gae.py switch -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH) -f
+
+####################### For GKE ########################
+
+BIN_PATH := $(PROJECT_PATH)/bin
+SERVERCMD := $(BIN_PATH)/ufs-service
+
+.setup-bindir:
+	rm -rf $(BIN_PATH)
+	mkdir -p $(BIN_PATH)
+
+build-server-binary: .setup-bindir
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -v \
+		-o $(SERVERCMD) \
+		$(PROJECT_PATH)/cmd/ufs-service \
+
+build-docker-image-dev: build-server-binary
+	cp $(PROJECT_PATH)/cmd/ufs-service/Dockerfile $(BIN_PATH)/
+	gcloud builds submit \
+		--tag gcr.io/$(GCP_PROJECT_DEV)/ufs-service \
+		--project $(GCP_PROJECT_DEV) \
+		$(BIN_PATH)
