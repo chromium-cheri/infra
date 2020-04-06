@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b9d73166_e6b717ee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-04-06T17:52:08Z",
+      "side": 1,
+      "message": "Okay. but the botID has a `crossk-` prefix. Is it going to cause a problem is earlier tasks had  tags like `AdminRepair:chromeos6-row14-rack7-host10` and later ones have tasks like `AdminRepair:crossk-chromeos6-row14-rack7-host10`?",
+      "parentUuid": "8fc72f7f_c6a37dd0",
+      "revId": "d774acf78445c69c76a50a4456eb6039e42aba3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8dc4d39_5a1b5de1",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
         "patchSetId": 7
