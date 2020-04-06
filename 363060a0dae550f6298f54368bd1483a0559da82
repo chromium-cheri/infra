@@ -118,6 +118,30 @@
       "revId": "363060a0dae550f6298f54368bd1483a0559da82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f19de3ca_07e537d0",
+        "filename": "go/src/infra/appengine/unified-fleet/cmd/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-06T22:35:38Z",
+      "side": 1,
+      "message": "Yes, cloudbuildhelper sets permissions flags a+x.",
+      "parentUuid": "94128638_ab2fcacc",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "363060a0dae550f6298f54368bd1483a0559da82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
