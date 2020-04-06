@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af1a22ef_f3c4848e",
+        "filename": "build/images/deterministic/ufs.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-06T20:25:21Z",
+      "side": 1,
+      "message": "This should match the filename, \"ufs\". Or rename the file to unified-fleet-system.yaml.",
+      "revId": "62091d303f5d73ffb4fcf271fe42a8e09ea25b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb647520_7eb6e913",
+        "filename": "build/images/deterministic/ufs.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-06T20:25:21Z",
+      "side": 1,
+      "message": "This doesn\u0027t look correct, it should start with ${contextdir} (and based on Dockerfile, should be \"${contextdir}/ufs-service\" since this is what is referenced in COPY). You probably have outdated version of cloudbuildhelper, run \"gclient runhooks\" to update it. \"cloudbuildhelper version\" should be \"v1.1.1\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "62091d303f5d73ffb4fcf271fe42a8e09ea25b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
