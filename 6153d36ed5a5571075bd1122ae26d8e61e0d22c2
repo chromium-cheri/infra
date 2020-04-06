@@ -118,6 +118,30 @@
       "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6fed55_9ce6404c",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-06T21:33:02Z",
+      "side": 1,
+      "message": "instead of moving I should have specified it as abstracting as many functions to datastore package as possible so that there wont be redundant code in entities. \n\nPreviously exists() was doing the same functionality. \nIt expected fleetentites with underneath implementation of the concrete entity. Convert it to the concrete entity and then check for exists. Converting it to the concrete entity step was not required as the underneath implementation was already the concrete entity and datastore.exists works without the convert step. I just removed the convert step, which left code in exists referencing only fleetentities. Keeping it in each entity would have repeated same code in all entities. Made sense to move it to datastore.",
+      "parentUuid": "be406b96_d135ae47",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
