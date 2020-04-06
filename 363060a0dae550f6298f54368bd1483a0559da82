@@ -46,6 +46,30 @@
       "revId": "363060a0dae550f6298f54368bd1483a0559da82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ba29e8f_172eb77b",
+        "filename": "go/src/infra/appengine/unified-fleet/cmd/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T19:26:31Z",
+      "side": 1,
+      "message": "I copy it from qscheduler\u0027s dockerfile, build it locally and deploy it to UFS-dev (https://pantheon.corp.google.com/kubernetes/node/us-central1-c/ufs-dev/gke-ufs-dev-default-pool-c0d8e9e3-r18q?project\u003dunified-fleet-system-dev\u0026tab\u003dsummary\u0026duration\u003dPT1H\u0026pod_summary_list_tablesize\u003d20) manually, but it fails due to \"standard_init_linux.go:211: exec user process caused \"permission denied\"",
+      "parentUuid": "2faaba99_d1dc5edd",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "363060a0dae550f6298f54368bd1483a0559da82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
