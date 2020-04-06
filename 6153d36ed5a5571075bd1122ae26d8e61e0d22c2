@@ -142,6 +142,30 @@
       "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14517996_92c61cae",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T21:42:48Z",
+      "side": 1,
+      "message": "Ack. I feel the main idea include 1) exists is private and we ensure the entity is initialized before calling it. 2) datastore.exists work well with abstract entity type.",
+      "parentUuid": "8a6fed55_9ce6404c",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
