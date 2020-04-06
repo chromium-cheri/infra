@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92ea9519_5c7d8626",
+        "filename": "build/images/deterministic/ufs.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T22:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1a22ef_f3c4848e",
+      "revId": "62091d303f5d73ffb4fcf271fe42a8e09ea25b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb647520_7eb6e913",
         "filename": "build/images/deterministic/ufs.yaml",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-06T20:25:21Z",
       "side": 1,
       "message": "This doesn\u0027t look correct, it should start with ${contextdir} (and based on Dockerfile, should be \"${contextdir}/ufs-service\" since this is what is referenced in COPY). You probably have outdated version of cloudbuildhelper, run \"gclient runhooks\" to update it. \"cloudbuildhelper version\" should be \"v1.1.1\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "62091d303f5d73ffb4fcf271fe42a8e09ea25b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40ef4c7_b47e6c27",
+        "filename": "build/images/deterministic/ufs.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T22:24:09Z",
+      "side": 1,
+      "message": "Yeah I have cloudbuildhelper version as v1.0.2. Done",
+      "parentUuid": "bb647520_7eb6e913",
       "range": {
         "startLine": 9,
         "startChar": 10,
