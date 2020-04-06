@@ -1,5 +1,6 @@
 runtime: go113
 
+instance_class: F4
 
 # Note: this is interpreted by gae.py, it maps the app ID being deployed to
 # values of ${...} vars.
@@ -9,5 +10,4 @@ luci_gae_vars:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
 
 entrypoint: >
-  /usr/local/bin/start
-  -auth-service-host ${AUTH_SERVICE_HOST}
+  main -auth-service-host ${AUTH_SERVICE_HOST}
