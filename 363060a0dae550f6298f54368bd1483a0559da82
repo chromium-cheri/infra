@@ -94,6 +94,30 @@
       "revId": "363060a0dae550f6298f54368bd1483a0559da82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94128638_ab2fcacc",
+        "filename": "go/src/infra/appengine/unified-fleet/cmd/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T22:19:08Z",
+      "side": 1,
+      "message": "oh if I do it locally I need to locally grant it the permission? cloudbuildhelper will set it up instead if it\u0027s built via cloudbuildhelper?",
+      "parentUuid": "47791f81_ad05e0d3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "363060a0dae550f6298f54368bd1483a0559da82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

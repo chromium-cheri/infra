@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d5b7eb14_a98f530f",
+        "filename": "go/src/infra/appengine/unified-fleet/Dockerfile",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T22:19:08Z",
+      "side": 1,
+      "message": "Ack, Done",
+      "parentUuid": "2fbff1cd_9a781d35",
+      "revId": "c8fc341bce44261ce02c020638317485e6f2264e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14b8b50e_acaa4067",
         "filename": "go/src/infra/appengine/unified-fleet/Makefile",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-06T20:21:28Z",
       "side": 1,
       "message": "I advice against this and just using cloudbuildhelper to build images locally same way they are built on CI. If you follow https://chrome-internal.googlesource.com/infradata/k8s/+/refs/heads/master/README.md#dev-images-and-dev-namespaces you won\u0027t even have to build images manually locally at all.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 13
+      },
+      "revId": "c8fc341bce44261ce02c020638317485e6f2264e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63513b1a_fd2d6b1a",
+        "filename": "go/src/infra/appengine/unified-fleet/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T22:19:08Z",
+      "side": 1,
+      "message": "Ack, removed.",
+      "parentUuid": "14b8b50e_acaa4067",
       "range": {
         "startLine": 31,
         "startChar": 0,
