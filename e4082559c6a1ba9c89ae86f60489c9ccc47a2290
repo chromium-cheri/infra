@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a59e036_5bec433b",
+        "filename": "appengine/monorail/api/v1/test/converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-06T18:50:17Z",
+      "side": 1,
+      "message": "I thought this introduced some readability improvements. Open to feedback.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "e4082559c6a1ba9c89ae86f60489c9ccc47a2290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
