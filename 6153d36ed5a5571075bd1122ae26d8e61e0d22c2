@@ -94,6 +94,30 @@
       "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be406b96_d135ae47",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-06T20:35:03Z",
+      "side": 1,
+      "message": "as exists() is a private func, it\u0027s good to go. I\u0027m not fully convinced that we need to \"move datastore operations to datastore package\"...",
+      "parentUuid": "31073d7c_b0c97c78",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "6153d36ed5a5571075bd1122ae26d8e61e0d22c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
