@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9280c096_91ff22d1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-06T19:13:35Z",
+      "side": 1,
+      "message": "Can we add BotID?",
+      "revId": "68a64fade23b93215783d7c5c5bcb2639f38365c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
