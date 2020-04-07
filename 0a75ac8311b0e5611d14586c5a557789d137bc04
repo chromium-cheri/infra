@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cdb196a_cd445eb3",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-07T17:31:48Z",
+      "side": 0,
+      "message": "I think it should still say somewhere that for a regular weekly release we should use empty `BUILD_ID` and `ENV` \u003d \"dev\"",
+      "revId": "0a75ac8311b0e5611d14586c5a557789d137bc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
