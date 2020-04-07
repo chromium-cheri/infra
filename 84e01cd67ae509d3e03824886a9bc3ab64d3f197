@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0482a7be_425f55d7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-04-07T18:04:14Z",
+      "side": 1,
+      "message": "These are not hard-coded, and instead, they\u0027re set by the builders, so they could literally be anything.",
+      "range": {
+        "startLine": 900,
+        "startChar": 48,
+        "endLine": 900,
+        "endChar": 60
+      },
+      "revId": "84e01cd67ae509d3e03824886a9bc3ab64d3f197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2a7572_7402b2fe",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-04-07T18:04:14Z",
+      "side": 1,
+      "message": "Please avoid hard-coding, this is very fragile, for example, for projects whose names don\u0027t have a \u0027/\u0027, this will be completely broken.",
+      "range": {
+        "startLine": 905,
+        "startChar": 56,
+        "endLine": 905,
+        "endChar": 57
+      },
+      "revId": "84e01cd67ae509d3e03824886a9bc3ab64d3f197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
