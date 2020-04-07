@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0d19e7e4_256cde53",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-04-07T21:09:15Z",
+      "side": 1,
+      "message": "HEAD~ should be the non-submoduled branch head, since we just did a commit a few lines above\n\nHEAD is \"real repo + synthetic submodule checkin\".\n\nthat said I think log cache only works on the master branch right now",
+      "parentUuid": "09cbcc2d_578e26a8",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 65
+      },
+      "revId": "4d89ebea89289884dc28d428a23b9492532ec812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc603ea_a5ddcf27",
         "filename": "recipes/recipes/update_submodules_mirror.py",
         "patchSetId": 3
