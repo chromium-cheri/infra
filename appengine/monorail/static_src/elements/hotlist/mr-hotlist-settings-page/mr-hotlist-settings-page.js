@@ -5,8 +5,11 @@
 import {LitElement, html, css} from 'lit-element';
 
 import page from 'page';
+import {userNameToId} from 'shared/converters.js';
+import 'shared/typedef.js';
 import {store, connectStore} from 'reducers/base.js';
 import * as hotlist from 'reducers/hotlist.js';
+import * as ui from 'reducers/ui.js';
 import * as sitewide from 'reducers/sitewide.js';
 import * as userV0 from 'reducers/userV0.js';
 
@@ -27,6 +30,17 @@ class _MrHotlistSettingsPage extends LitElement {
       h2 {
         font-weight: normal;
       }
+      label {
+        display: flex;
+        flex-direction: column;
+      }
+      label input,
+      label select {
+        max-width: 30%;
+      }
+      label textarea {
+        max-width: 40%;
+      }
       dt {
         font-weight: bold;
       }
@@ -35,6 +49,10 @@ class _MrHotlistSettingsPage extends LitElement {
       }
       div {
         margin: 16px 24px;
+      }
+      #save-hotlist {
+        background: var(--chops-primary-button-bg);
+        color: var(--chops-primary-button-color);
       }
     `;
   }
@@ -53,6 +71,85 @@ class _MrHotlistSettingsPage extends LitElement {
   _renderPage() {
     const defaultColumns = this._hotlist.defaultColumns
         .map((col) => col.column).join(' ');
+    // TODO(https://crbug.com/monorail/7451): use `===`.
+    if (this._currentUser &&
+        userNameToId(this._hotlist.owner.name) == this._currentUser.userId) {
+      return this._renderEditableForm(defaultColumns);
+    }
+    return this._renderViewOnly(defaultColumns);
+  }
+
+  /**
+   * Render the editable form Settings page.
+   * @param {Array<string>} defaultColumns The default columns to be shown.
+   * @return {TemplateResult}
+   */
+  _renderEditableForm(defaultColumns) {
+    return html`
+      <form id="settingsForm">
+        <section>
+          <h2>Hotlist Settings</h2>
+          <label>Name
+            <input id="displayName" size="75"
+              value="${this._hotlist.displayName}">
+           </label>
+          <label>Summary
+            <input id="summary" size="75" value="${this._hotlist.summary}">
+          </label>
+          <label>Description
+            <textarea
+              id="description"
+              rows="20"
+              cols="90">${this._hotlist.description}</textarea>
+          </label>
+        </section>
+        <section>
+          <h2>Hotlist Defaults</h2>
+          <label>Default columns shown in list view
+            <input id="defaultColumns" size="75" value="${defaultColumns}">
+          </label>
+        </section>
+        <section>
+          <h2>Hotlist Access</h2>
+          <label>Who can view this hotlist
+            <select id="hotlistPrivacy">
+              <option disabled="disabled">Select an access level</option>
+              <option
+                value="PUBLIC"
+                ?selected="${this._hotlist.hotlistPrivacy}">
+                Anyone on the Internet
+              </option>
+              <option
+                value="PRIVATE"
+                ?selected="${!this._hotlist.hotlistPrivacy}">
+                Members only
+              </option>
+            </select>
+          </label>
+          <p>
+            Individual issues in the list can only be seen by users who can
+            normally see them. The privacy status of an issue is considered
+            when it is being displayed (or not displayed) in a hotlist.
+          </p>
+        </section>
+        <div>
+          <chops-button @click=${this._save} id="save-hotlist">
+            Save hotlist
+          </chops-button>
+          <chops-button @click=${this._delete} id="delete-hotlist">
+            Delete hotlist
+          </chops-button>
+        </div>
+      </form>
+    `;
+  }
+
+  /**
+   * Render the view-only Settings page.
+   * @param {Array<string>} defaultColumns The default columns to be shown.
+   * @return {TemplateResult}
+   */
+  _renderViewOnly(defaultColumns) {
     return html`
       <section>
         <h2>Hotlist Settings</h2>
@@ -65,7 +162,6 @@ class _MrHotlistSettingsPage extends LitElement {
           <dd>${this._hotlist.description}</dd>
         </dl>
       </section>
-
       <section>
         <h2>Hotlist Defaults</h2>
         <dl>
@@ -73,14 +169,13 @@ class _MrHotlistSettingsPage extends LitElement {
           <dd>${defaultColumns}</dd>
         </dl>
       </section>
-
       <section>
         <h2>Hotlist Access</h2>
         <dl>
           <dt>Who can view this hotlist</dt>
           <dd>
             ${this._hotlist.hotlistPrivacy ?
-              'Anyone on the internet' : 'Members only'}
+              'Anyone on the Internet' : 'Members only'}
           </dd>
         </dl>
         <p>
@@ -88,12 +183,6 @@ class _MrHotlistSettingsPage extends LitElement {
           normally see them. The privacy status of an issue is considered
           when it is being displayed (or not displayed) in a hotlist.
       </section>
-
-      <div>
-        <chops-button @click=${this._delete} id="delete-hotlist">
-          Delete hotlist
-        </chops-button>
-      </div>
     `;
   }
 
@@ -102,6 +191,15 @@ class _MrHotlistSettingsPage extends LitElement {
     return {
       _currentUser: {type: Object},
       _hotlist: {type: Object},
+
+      /**
+       * Whether the hotlist is currently being updated.
+       */
+      _updatingHotlist: {type: Boolean},
+      /**
+       * An error response, if one exists.
+       */
+      _updateError: {type: String},
     };
   }
 
@@ -113,7 +211,19 @@ class _MrHotlistSettingsPage extends LitElement {
 
     // Expose page.js for test stubbing.
     this.page = page;
+
+    /** @type {UserRef} */
+    this._currentUser = null;
+
+    /** @type {Boolean} */
+    this._updatingHotlist = false;
+
+    /** @type {string} */
+    this._updateError = '';
   }
+
+  /** Saves the hotlist, dispatching an action to Redux. */
+  async _save() {}
 
   /** Deletes the hotlist, dispatching an action to Redux. */
   async _delete() {}
@@ -126,6 +236,10 @@ export class MrHotlistSettingsPage
   stateChanged(state) {
     this._hotlist = hotlist.viewedHotlist(state);
     this._currentUser = userV0.currentUser(state);
+    this._updatingHotlist = hotlist.requests(state).update.requesting;
+
+    const error = hotlist.requests(state).update.error;
+    this._updateError = error && (error.description || error.message);
   }
 
   /** @override */
@@ -137,6 +251,85 @@ export class MrHotlistSettingsPage
       store.dispatch(sitewide.setPageTitle(pageTitle));
       const headerTitle = 'Hotlist ' + this._hotlist.displayName;
       store.dispatch(sitewide.setHeaderTitle(headerTitle));
+    }
+
+    // Show a snackbar once an update completes.
+    const isUpdating = this._updatingHotlist;
+    const wasUpdating = changedProperties.get('_updatingHotlist');
+    if (!isUpdating && wasUpdating) {
+      if (!this._updateError) {
+        this._showHotlistUpdatedSnackbar();
+      }
+    }
+  }
+
+  // TODO(https://crbug.com/monorail/6933): Remove the need for this wrapper.
+  /**
+   * Snows a snackbar telling the user they updated the hotlist.
+   */
+  _showHotlistUpdatedSnackbar() {
+    store.dispatch(ui.showSnackbar(
+        ui.snackbarNames.HOTLIST_SETTINGS_UPDATED, 'Hotlist Updated.'));
+  }
+
+  /** @override */
+  async _save() {
+    const form = this.shadowRoot.getElementById('settingsForm');
+    if (!form) return;
+
+    const updatedHotlist = {...this._hotlist};
+    const paths = [];
+    const labels = form.querySelectorAll('label');
+    labels.forEach((label) => {
+      // This is an input, textarea or select.
+      const input = /** @type {HTMLInputElement} */ (label.firstElementChild);
+      const path = input.id;
+      const value = input.value;
+      switch (path) {
+        case 'displayName':
+          updatedHotlist.displayName = value;
+          if (value !== this._hotlist.displayName) {
+            paths.push(path);
+          }
+          break;
+        case 'summary':
+          updatedHotlist.summary = value;
+          if (value !== this._hotlist.summary) {
+            paths.push(path);
+          }
+          break;
+        case 'description':
+          updatedHotlist.description = value;
+          if (value !== this._hotlist.description) {
+            paths.push(path);
+          }
+          break;
+        case 'defaultColumns':
+          const columnsValue = [];
+          value.trim().split(' ').forEach((column) => {
+            if (column) columnsValue.push({column});
+          });
+          updatedHotlist.defaultColumns = columnsValue;
+          if (JSON.stringify(columnsValue) !==
+              JSON.stringify(this._hotlist.defaultColumns)) {
+            paths.push(path);
+          }
+          break;
+        case 'hotlistPrivacy':
+          updatedHotlist.hotlistPrivacy = value;
+          if (value !== this._hotlist.hotlistPrivacy) {
+            paths.push(path);
+          }
+          break;
+      };
+    });
+    if (paths.length > 0) {
+      const action = hotlist.update(
+          /** @type {Hotlist} */(updatedHotlist), paths.join(','));
+      await store.dispatch(action);
+    } else {
+      console.log('no changes');
+      // TODO(andrewjc): add a chops-snackbar?
     }
   }
 
