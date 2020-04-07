@@ -187,7 +187,12 @@ func runRules(ctx context.Context, rc *RelevantCommit, ap AuditParams, wp *worke
 				default:
 					previousResult := PreviousResult(ctx, rc, r.GetName())
 					if previousResult == nil || previousResult.RuleResultStatus == rulePending {
-						currentRuleResult := *r.Run(ctx, &ap, rc, wp.clients)
+						pCurrentRuleResult, err := r.Run(ctx, &ap, rc, wp.clients)
+						if err != nil {
+							panic(err)
+						}
+
+						currentRuleResult := *pCurrentRuleResult
 						currentRuleResult.RuleName = r.GetName()
 						updated := rc.SetResult(currentRuleResult)
 						if updated && (currentRuleResult.RuleResultStatus == ruleFailed || currentRuleResult.RuleResultStatus == notificationRequired) {
