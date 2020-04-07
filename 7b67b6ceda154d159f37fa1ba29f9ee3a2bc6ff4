@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35892eac_6a71ea3f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-07T21:15:13Z",
+      "side": 1,
+      "message": "I leave this panic here since I would like to first submit a CL to see whether altering the Run method\u0027s return value would be working to solve the problem? I believe the actual code we should have here is what in Line 159 to 173, which is under a defer function. The reason I didn\u0027t put that code here in this if clause is because I haven\u0027t removed every panics in the Run methods yet, so I\u0027m thinking these panics need a defer to handle them.",
+      "parentUuid": "18b789ed_137ffd7b",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63625061_65f1a8ab",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-07T20:48:34Z",
       "side": 1,
       "message": "In this case, I don\u0027t see a way that anything can get an error return so I think we can not have an error return type.",
+      "range": {
+        "startLine": 131,
+        "startChar": 14,
+        "endLine": 131,
+        "endChar": 19
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9cfc9b6_8961917e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-07T21:15:13Z",
+      "side": 1,
+      "message": "It\u0027s because I altered the Rule interface so lots of functions also need to be changed though they don\u0027t have to return an error. Should I choose another way to solve this problem?",
+      "parentUuid": "63625061_65f1a8ab",
       "range": {
         "startLine": 131,
         "startChar": 14,
