@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "562ee8b9_24e1ffb3",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-07T22:26:09Z",
+      "side": 1,
+      "message": "it was decided that these don\u0027t make sense in the prpc world.\n\nThe point of http annotations is to enable REST conventions and /prpc/service/method is the opposite of that\n\nSo we shouldn\u0027t add them in new rpcs and remove them wherever we encounter them.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "3e04125f2fe1d4e41d47c90e161e011d832e7de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "915fa834_bec6f0f6",
+        "filename": "appengine/monorail/api/v1/api_proto/projects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-07T22:26:09Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "3e04125f2fe1d4e41d47c90e161e011d832e7de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
