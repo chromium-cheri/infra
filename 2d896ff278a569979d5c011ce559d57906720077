@@ -46,6 +46,30 @@
       "revId": "2d896ff278a569979d5c011ce559d57906720077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d3d641_6020db4e",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-07T19:58:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f851cac1_78217bfb",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "2d896ff278a569979d5c011ce559d57906720077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
