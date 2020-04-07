@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "48319983_ed76b0bd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-04-07T21:39:46Z",
+      "side": 1,
+      "message": "thought: move the code inside the for _, rs... line at 175 into a subfunction taht works on a single rs value, and can return a err, then make the defer code a the meat of this function:\n\nfor _, rs :\u003d range wp.rules {\n  err :\u003d DoSomething(rs)  // name intentionally bad\n  if err !\u003d nil {\n     // defer code here\n  }\n}\n// continue at 206 here I think",
+      "parentUuid": "35892eac_6a71ea3f",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63625061_65f1a8ab",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "It\u0027s because I altered the Rule interface so lots of functions also need to be changed though they don\u0027t have to return an error. Should I choose another way to solve this problem?",
       "parentUuid": "63625061_65f1a8ab",
+      "range": {
+        "startLine": 131,
+        "startChar": 14,
+        "endLine": 131,
+        "endChar": 19
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0b6735_7af1c0f7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1367760
+      },
+      "writtenOn": "2020-04-07T21:39:46Z",
+      "side": 1,
+      "message": "+1 to Xinyu\u0027s comment.  We want all rules to be able to error, seems right to me (but I\u0027m only a pretend go developer)",
+      "parentUuid": "f9cfc9b6_8961917e",
       "range": {
         "startLine": 131,
         "startChar": 14,
