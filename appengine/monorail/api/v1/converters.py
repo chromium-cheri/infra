@@ -266,7 +266,6 @@ class Converter(object):
           summary=issue.summary,
           state=content_state,
           status=status,
-          description='TODO(jessan): Pull description from comments',
           reporter=rnc.ConvertUserName(issue.reporter_id),
           owner=owner,
           cc_users=cc_users,

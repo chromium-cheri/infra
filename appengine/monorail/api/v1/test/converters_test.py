@@ -388,7 +388,6 @@ class ConverterFunctionsTest(unittest.TestCase):
                     value='mac',
                 )
             ],
-            description='TODO(jessan): Pull description from comments',
             merged_into_issue_ref=issue_objects_pb2.IssueRef(
                 ext_identifier='b/1'),
             blocked_on_issue_refs=[
@@ -440,7 +439,6 @@ class ConverterFunctionsTest(unittest.TestCase):
         status=issue_objects_pb2.Issue.StatusValue(
             derivation=EXPLICIT_DERIVATION, status='New'),
         reporter='users/111',
-        description='TODO(jessan): Pull description from comments',
     )
     self.assertEqual(self.converter.ConvertIssues([issue]), [expected_issue])
 
