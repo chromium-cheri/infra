@@ -41,6 +41,10 @@ describe('hotlist reducers', () => {
           error: null,
           requesting: false,
         },
+        update: {
+          error: null,
+          requesting: false,
+        },
       },
     };
     assert.deepEqual(actual, expected);
@@ -325,6 +329,41 @@ describe('hotlist action creators', () => {
 
       const action = {
         type: hotlist.RERANK_ITEMS_FAILURE,
+        error: sinon.match.any,
+      };
+      sinon.assert.calledWith(dispatch, action);
+    });
+  });
+
+  describe('update', () => {
+    it('success', async () => {
+      const updatedHotlist = {
+        ...example.HOTLIST,
+        summary: example.HOTLIST.summary + 'abc',
+        description: example.HOTLIST.description + 'foo',
+      };
+      const paths = 'summary,description';
+      prpcClient.call.returns(Promise.resolve(updatedHotlist));
+
+      await hotlist.update(updatedHotlist, paths)(dispatch);
+
+      sinon.assert.calledWith(dispatch, {type: hotlist.UPDATE_START});
+
+      const args = {hotlist: updatedHotlist, updateMask: paths};
+      sinon.assert.calledWith(
+          prpcClient.call, 'monorail.v1.Hotlists', 'UpdateHotlist', args);
+
+      const action = {type: hotlist.UPDATE_SUCCESS, hotlist: updatedHotlist};
+      sinon.assert.calledWith(dispatch, action);
+    });
+
+    it('failure', async () => {
+      prpcClient.call.throws();
+
+      await hotlist.update(example.HOTLIST, 'summary')(dispatch);
+
+      const action = {
+        type: hotlist.UPDATE_FAILURE,
         error: sinon.match.any,
       };
       sinon.assert.calledWith(dispatch, action);

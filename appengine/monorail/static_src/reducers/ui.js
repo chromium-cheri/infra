@@ -23,6 +23,9 @@ export const snackbarNames = Object.freeze({
 
   // Issue detail page snackbars.
   ISSUE_COMMENT_ADDED: 'ISSUE_COMMENT_ADDED',
+
+  // Hotlist setting page snackbars.
+  HOTLIST_SETTINGS_UPDATED: 'HOTLIST_SETTINGS_UPDATED',
 });
 
 // Actions

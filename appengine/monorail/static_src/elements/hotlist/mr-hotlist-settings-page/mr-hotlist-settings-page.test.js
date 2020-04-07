@@ -11,6 +11,7 @@ import * as hotlist from 'reducers/hotlist.js';
 import * as sitewide from 'reducers/sitewide.js';
 
 import * as example from 'shared/test/constants-hotlist.js';
+import * as exampleUser from 'shared/test/constants-user.js';
 
 import {MrHotlistSettingsPage} from './mr-hotlist-settings-page.js';
 
@@ -36,6 +37,12 @@ describe('mr-hotlist-settings-page (unconnected)', () => {
   it('renders hotlist', async () => {
     element._hotlist = example.HOTLIST;
     await element.updateComplete;
+  });
+
+  it('renders a view only hotlist', async () => {
+    element._hotlist = {...example.HOTLIST};
+    await element.updateComplete;
+    assert.notInclude(element.shadowRoot.innerHTML, 'form');
   });
 
   it('renders private hotlist', async () => {
@@ -72,38 +79,121 @@ describe('mr-hotlist-settings-page (connected)', () => {
     assert.deepEqual(sitewide.headerTitle(state), 'Hotlist Hotlist-Name');
   });
 
-  it('deletes hotlist', async () => {
-    const stateChangedStub = sinon.stub(element, 'stateChanged');
-    element._currentUser = example.HOTLIST.owner;
-    element._hotlist = example.HOTLIST;
+  it('shows snackbar when updating succeeds', async () => {
+    sinon.stub(element, '_showHotlistUpdatedSnackbar');
+
+    element._updatingHotlist = true;
     await element.updateComplete;
 
-    const deleteButton = element.shadowRoot.getElementById('delete-hotlist');
-    assert.isNotNull(deleteButton);
+    sinon.assert.notCalled(element._showHotlistUpdatedSnackbar);
 
-    // Auto confirm deletion of hotlist.
-    const confirmStub = sinon.stub(window, 'confirm');
-    confirmStub.returns(true);
-    const callStub = sinon.stub(prpcClient, 'call');
-    const pageStub = sinon.stub(element, 'page');
-    // Stop Redux from overriding values being tested.
+    element._updatingHotlist = false;
+    await element.updateComplete;
 
-    try {
-      const args = {name: example.NAME};
+    sinon.assert.calledOnce(element._showHotlistUpdatedSnackbar);
+  });
 
-      await element._delete();
+  it('does not show snackbar on update error', async () => {
+    sinon.stub(element, '_showHotlistUpdatedSnackbar');
 
-      // We can't stub hotlist.deleteHotlist(), so stub prpcClient.call()
-      // instead. https://github.com/sinonjs/sinon/issues/562
-      sinon.assert.calledWith(
-          prpcClient.call, 'monorail.v1.Hotlists', 'DeleteHotlist', args);
-      sinon.assert.calledWith(
-          element.page, `/u/${example.HOTLIST.owner.displayName}/hotlists`);
-    } finally {
-      pageStub.restore();
-      callStub.restore();
-      confirmStub.restore();
+    element._updatingHotlist = true;
+    await element.updateComplete;
+
+    element._updateError = 'The update failed';
+    element._updatingHotlist = false;
+    await element.updateComplete;
+
+    sinon.assert.notCalled(element._showHotlistUpdatedSnackbar);
+  });
+
+  describe('hotlist owner logged in', () => {
+    let stateChangedStub;
+    beforeEach(async () => {
+      // Stop Redux from overriding values being tested.
+      stateChangedStub = sinon.stub(element, 'stateChanged');
+
+      element._currentUser = exampleUser.USER_REF;
+      element._hotlist = {...example.HOTLIST};
+      await element.updateComplete;
+    });
+
+    afterEach(() => {
       stateChangedStub.restore();
-    }
+    });
+
+    it('renders a hotlist with an editable form', () => {
+      assert.include(element.shadowRoot.innerHTML, 'form');
+    });
+
+    describe('it makes a reducer call', () => {
+      let callStub;
+      beforeEach(() => {
+        // We can't stub reducers/hotlist methods so stub prpcClient.call()
+        // instead. https://github.com/sinonjs/sinon/issues/562
+        callStub = sinon.stub(prpcClient, 'call');
+      });
+
+      afterEach(() => {
+        callStub.restore();
+      });
+
+      it('deletes hotlist', async () => {
+        const deleteButton = element.shadowRoot.getElementById(
+            'delete-hotlist');
+        assert.isNotNull(deleteButton);
+
+        // Auto confirm deletion of hotlist.
+        const confirmStub = sinon.stub(window, 'confirm');
+        confirmStub.returns(true);
+
+        const pageStub = sinon.stub(element, 'page');
+
+        try {
+          const args = {name: example.NAME};
+
+          await element._delete();
+
+          sinon.assert.calledWith(
+              prpcClient.call, 'monorail.v1.Hotlists', 'DeleteHotlist', args);
+          sinon.assert.calledWith(
+              element.page, `/u/${example.HOTLIST.owner.displayName}/hotlists`);
+        } finally {
+          pageStub.restore();
+          confirmStub.restore();
+        }
+      });
+
+      it('updates hotlist when there are changes', async () => {
+        const saveButton = element.shadowRoot.getElementById('save-hotlist');
+        assert.isNotNull(saveButton);
+
+        const hotlist = {
+          ...element._hotlist,
+          summary: element._hotlist.summary + 'abc',
+          description: element._hotlist.description + 'foo',
+        };
+        const args = {hotlist, updateMask: 'summary,description'};
+
+        const summaryInput = element.shadowRoot.getElementById('summary');
+        /** @type {HTMLInputElement} */ (summaryInput).value += 'abc';
+        const descriptionInput =
+            element.shadowRoot.getElementById('description');
+        /** @type {HTMLInputElement} */ (descriptionInput).value += 'foo';
+
+        await element._save();
+
+        sinon.assert.calledWith(
+            prpcClient.call, 'monorail.v1.Hotlists', 'UpdateHotlist', args);
+      });
+
+      it('does not update hotlist when there are no changes', () => {
+        const saveButton = element.shadowRoot.getElementById('save-hotlist');
+        assert.isNotNull(saveButton);
+
+        element._save();
+
+        sinon.assert.notCalled(callStub);
+      });
+    });
   });
 });
