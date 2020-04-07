@@ -46,6 +46,30 @@
       "revId": "b270475b6d34e5e4b45fd2c8f965f10bc6a11784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270bfeb3_e7cafdb8",
+        "filename": "appengine/monorail/tools/ml/trainer2/dataset.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-07T17:48:49Z",
+      "side": 1,
+      "message": "Cool, thanks for explaining. That SGTM.",
+      "parentUuid": "78e7af59_154d8e3e",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "b270475b6d34e5e4b45fd2c8f965f10bc6a11784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
