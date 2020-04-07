@@ -592,7 +592,9 @@ func init() {
 	proto.RegisterType((*DracID)(nil), "fleet.DracID")
 }
 
-func init() { proto.RegisterFile("peripherals.proto", fileDescriptor_05b5e8be34da00cd) }
+func init() {
+	proto.RegisterFile("peripherals.proto", fileDescriptor_05b5e8be34da00cd)
+}
 
 var fileDescriptor_05b5e8be34da00cd = []byte{
 	// 416 bytes of a gzipped FileDescriptorProto
