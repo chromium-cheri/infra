@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18b789ed_137ffd7b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "Should we do something like this at the top level, instead? https://github.com/GoogleCloudPlatform/golang-samples/blob/master/errorreporting/errorreporting_quickstart/main.go#L59 . Here and below (in top-level handlers).",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63625061_65f1a8ab",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "In this case, I don\u0027t see a way that anything can get an error return so I think we can not have an error return type.",
+      "range": {
+        "startLine": 131,
+        "startChar": 14,
+        "endLine": 131,
+        "endChar": 19
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3721642_10787473",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 157,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 19
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0be22b4_6e3dcbd0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "Let\u0027s replace these with return _, fmt.Errorf... (here and below)",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 7
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e6af8f_c0fcc4b4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 235,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 7
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e815dba_926ebc1c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 7
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f0e682f_b3d6067c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/only_modifies_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "Don\u0027t see any errors that can return from this function",
+      "range": {
+        "startLine": 52,
+        "startChar": 59,
+        "endLine": 52,
+        "endChar": 62
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3e2fe88_7f5031bb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-07T20:48:34Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
