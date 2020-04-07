@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "931c3565_a4bc77a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-07T23:05:08Z",
+      "side": 1,
+      "message": "\u003e \"beacuse\" is a possible misspelling of \"because\".\n\nPlease fix.",
+      "parentUuid": "5ff4c3f7_dbfeb79a",
+      "range": {
+        "startLine": 13,
+        "startChar": 41,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "466202fac1fb8ea999c663a0063068ca7194800a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
