@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "930011f2_3bf36616",
+        "filename": "appengine/monorail/api/v1/monorail_spa_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-07T21:32:32Z",
+      "side": 1,
+      "message": "# type: (\u003c\u003e, \u003c\u003e) -\u003e \u003c\u003e\n\nand we should fix formats that don\u0027t follow this whenever we encounter them",
+      "revId": "08f8947cfdeefba2815a1313719ef14688d2bc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "174f5fcf_b6b61120",
+        "filename": "appengine/monorail/api/v1/monorail_spa_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-07T21:32:32Z",
+      "side": 1,
+      "message": "https://www.python.org/dev/peps/pep-0008/#documentation-strings\n\n\"For one liner docstrings, please keep the closing \"\"\" on the same line.\"",
+      "revId": "08f8947cfdeefba2815a1313719ef14688d2bc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24de82b3_2b6da9ac",
+        "filename": "appengine/monorail/api/v1/test/monorail_spa_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-07T21:32:32Z",
+      "side": 1,
+      "message": "I missed that the MonorailSPA service file had been named spa.proto in the previous review.\n\nour other service defining proto files are names to match the service and match the *_servicer file name. I think we should do the same here as in monorail_spa.proto, in a followup CL.",
+      "range": {
+        "startLine": 13,
+        "startChar": 29,
+        "endLine": 13,
+        "endChar": 36
+      },
+      "revId": "08f8947cfdeefba2815a1313719ef14688d2bc2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
