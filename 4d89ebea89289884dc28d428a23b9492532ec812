@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d27ca7f7_1ce03c22",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-04-07T21:03:23Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean?\nThis recipe adds a commit on top of each branch with all git submodules for grimoire.\nbranch-original has HEAD of each branch without the submodules.",
+      "parentUuid": "09cbcc2d_578e26a8",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 65
+      },
+      "revId": "4d89ebea89289884dc28d428a23b9492532ec812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc603ea_a5ddcf27",
         "filename": "recipes/recipes/update_submodules_mirror.py",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2020-04-07T20:56:15Z",
       "side": 1,
       "message": "Check is force push enabled for all branch_name + \u0027-original\u0027 or just \u0027master-original\u0027",
+      "revId": "4d89ebea89289884dc28d428a23b9492532ec812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "146f44b1_3a51a08e",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-04-07T21:03:23Z",
+      "side": 1,
+      "message": "All.",
+      "parentUuid": "afc603ea_a5ddcf27",
       "revId": "4d89ebea89289884dc28d428a23b9492532ec812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
