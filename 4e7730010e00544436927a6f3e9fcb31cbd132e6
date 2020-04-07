@@ -16,6 +16,24 @@
       "revId": "4e7730010e00544436927a6f3e9fcb31cbd132e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99b39ad_e230b4b0",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-07T22:12:51Z",
+      "side": 1,
+      "message": "good catch\nI added to the \"Update or create a monorail release branch\" section",
+      "parentUuid": "861e4c17_24c6d6fd",
+      "revId": "4e7730010e00544436927a6f3e9fcb31cbd132e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
