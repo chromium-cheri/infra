@@ -46,7 +46,9 @@ func init() {
 	proto.RegisterEnum("fleet.EventType", EventType_name, EventType_value)
 }
 
-func init() { proto.RegisterFile("event_type.proto", fileDescriptor_18d70212c2f073dc) }
+func init() {
+	proto.RegisterFile("event_type.proto", fileDescriptor_18d70212c2f073dc)
+}
 
 var fileDescriptor_18d70212c2f073dc = []byte{
 	// 108 bytes of a gzipped FileDescriptorProto
