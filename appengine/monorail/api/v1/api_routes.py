@@ -23,9 +23,9 @@ from __future__ import absolute_import
 
 from api.v1 import issues_servicer
 from api.v1 import hotlists_servicer
+from api.v1 import monorail_spa_servicer
 from api.v1 import projects_servicer
 from api.v1 import permissions_servicer
-
 from api.v1 import users_servicer
 
 
@@ -39,3 +39,4 @@ def RegisterApiHandlers(prpc_server, services):
   prpc_server.add_service(projects_servicer.ProjectsServicer(services))
   prpc_server.add_service(permissions_servicer.PermissionsServicer(services))
   prpc_server.add_service(users_servicer.UsersServicer(services))
+  prpc_server.add_service(monorail_spa_servicer.MonorailSPAServicer(services))
