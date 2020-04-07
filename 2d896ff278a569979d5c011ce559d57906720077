@@ -22,6 +22,30 @@
       "revId": "2d896ff278a569979d5c011ce559d57906720077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f851cac1_78217bfb",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-07T19:57:07Z",
+      "side": 1,
+      "message": "I\u0027m bumping the version of cloudbuildhelper tool itself because I\u0027m changing it (fixing a bug) and going to release the new version as a CIPD package.",
+      "parentUuid": "47f10f93_9af4b2a8",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "2d896ff278a569979d5c011ce559d57906720077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
