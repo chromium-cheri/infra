@@ -6,7 +6,9 @@ package main
 
 import (
 	"context"
+	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/logging"
+	ds "infra/appengine/rotation-proxy/datastore"
 	rpb "infra/appengine/rotation-proxy/proto"
 )
 
@@ -22,5 +24,29 @@ func (rps *RotationProxyServer) BatchGetRotations(ctx context.Context, request *
 // BatchUpdateRotations updates rotation information in Rotation Proxy.
 func (rps *RotationProxyServer) BatchUpdateRotations(ctx context.Context, request *rpb.BatchUpdateRotationsRequest) (*rpb.BatchUpdateRotationsResponse, error) {
 	logging.Infof(ctx, "Batch Update Rotations")
-	return &rpb.BatchUpdateRotationsResponse{}, nil
+	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		for _, req := range request.Requests {
+			rotation := req.Rotation
+			logging.Infof(ctx, "Updating rotation %s", rotation.Name)
+
+			if err := ds.AddOrUpdateRotation(ctx, rotation); err != nil {
+				return err
+			}
+		}
+		return nil
+	}, nil)
+
+	if err != nil {
+		logging.Errorf(ctx, "Got error: %v", err)
+		return nil, err
+	}
+
+	// Construct the response
+	var rotations []*rpb.Rotation
+	for _, req := range request.Requests {
+		rotations = append(rotations, req.Rotation)
+	}
+	return &rpb.BatchUpdateRotationsResponse{
+		Rotations: rotations,
+	}, nil
 }
