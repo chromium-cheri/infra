@@ -19,6 +19,176 @@
     },
     {
       "key": {
+        "uuid": "18824429_1b027698",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "nit: 24px from the left edge to be consistent with the other hotlist pages.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec69f01_756ca9b5",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "For followup work: we should use the Permissions API instead. Previously, we decided that reproducing the permissions logic on the front-end is error-prone and hard to keep in sync, so we should always delegate permissions checking to the backend. (Also hotlist Editors also have permission to edit. 😉)",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad97f8cc_7f32fd07",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "nit: prefer to set the size in css rather than the old html attributes.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c7f33b0_89104181",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "My observation is that most hotlists leave Description blank. And those that do have a description just write a longer version of the Summary. So I want to see if we can get away with launching the SPA rewrite without the Description field.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7fbc83_cfbbdf2e",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "nit: Delete unused option. A hotlist should always have a privacy set (or the default is private).",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4908a8_d0c30891",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "nit: extra spans?",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254dce50_d2fc2fef",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "The \u003cdt\u003es should be right-aligned like the \u003clabel\u003es.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7c6a4c_49a3adda",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "Looks like the \u003cdd\u003e has an extra left margin (especially when shrinking the page). I think it\u0027s from the browser default stylesheet.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3fe3f8b_1641d9c1",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "nit: lowercase for type annotations",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d704092e_7393f18e",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "Question for Tiffany: Should the action creator trigger the snackbar if it\u0027s in response to a prpc request? Using await there would be cleaner than trying to unpack the state here.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad3853c3_7807fc98",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -145,6 +315,40 @@
     },
     {
       "key": {
+        "uuid": "a70e6fcf_67e3002d",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "Maybe adding an UPDATE_HOTLIST action would decouple updating the request state from updating the hotlist state and allow us to merge this duplicate code. @zhangtiff I know I brought up this idea a week or two ago, but more in the context of unit testing. Not sure if it\u0027s a pattern we\u0027d want to adopt more broadly. If not, then we probably shouldn\u0027t do it here either.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d39b3b02_5c0296a0",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "nit: please alphabetize with the other PRPC action creators 😎",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33e98b45_22ef181c",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 3
@@ -162,6 +366,57 @@
         "endLine": 322,
         "endChar": 50
       },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502b7b4c_c302a183",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "nit: I find the name paths a little confusing in this context. Maybe \"fieldMask\"?",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e159f7d6_e955cc0d",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "This list encourages tighter coupling between individual pages and this file, and I could see it growing in size in the future. Maybe we should discourage its use.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396a183b_f200091c",
+        "filename": "appengine/monorail/static_src/shared/test/constants-hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:16:52Z",
+      "side": 1,
+      "message": "Thanks! Could you also update typedef.js to make it a string?",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
