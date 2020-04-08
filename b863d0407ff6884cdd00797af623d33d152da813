@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee6f5e7d_36859f1f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-08T17:40:09Z",
+      "side": 1,
+      "message": "Agreed. I think we can make these situations caught in next assert. If \u0027len(gs_metadata_dirs) \u003d\u003d 1\u0027 is checked here then mimic_builder_names can be None when we accesse the length in assertion.",
+      "parentUuid": "f232d9d8_c540fa7c",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 75
+      },
+      "revId": "b863d0407ff6884cdd00797af623d33d152da813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3dcd64b9_c1dc38f2",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 4
@@ -68,6 +92,54 @@
       "revId": "b863d0407ff6884cdd00797af623d33d152da813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bacbccbe_9154e2ce",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-08T17:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7008d309_5aeb90ce",
+      "range": {
+        "startLine": 881,
+        "startChar": 57,
+        "endLine": 881,
+        "endChar": 59
+      },
+      "revId": "b863d0407ff6884cdd00797af623d33d152da813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "595f99cb_89a3e6df",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-08T17:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dcd64b9_c1dc38f2",
+      "range": {
+        "startLine": 881,
+        "startChar": 15,
+        "endLine": 881,
+        "endChar": 19
+      },
+      "revId": "b863d0407ff6884cdd00797af623d33d152da813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
