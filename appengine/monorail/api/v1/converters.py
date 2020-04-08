@@ -190,7 +190,6 @@ class Converter(object):
     issue_ids = [issue.issue_id for issue in issues]
     issue_names_dict = rnc.ConvertIssueNames(
         self.cnxn, issue_ids, self.services)
-    # TODO(jessan): Assert that all issues are for the same project (config).
     found_issues = [
         issue for issue in issues if issue.issue_id in issue_names_dict
     ]
@@ -207,14 +206,15 @@ class Converter(object):
         content_state = issue_objects_pb2.IssueContentState.Value('ACTIVE')
 
       owner = None
-      if issue.owner_id:
-        owner = issue_objects_pb2.Issue.UserValue(
-            derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICIT'),
-            user=rnc.ConvertUserName(issue.owner_id))
       if issue.derived_owner_id:
         owner = issue_objects_pb2.Issue.UserValue(
             derivation=issue_objects_pb2.Issue.Derivation.Value('RULE'),
             user=rnc.ConvertUserName(issue.derived_owner_id))
+      # Explicit values override values derived from rules.
+      if issue.owner_id:
+        owner = issue_objects_pb2.Issue.UserValue(
+            derivation=issue_objects_pb2.Issue.Derivation.Value('EXPLICIT'),
+            user=rnc.ConvertUserName(issue.owner_id))
       cc_users = []
       for cc_user_id in issue.cc_ids:
         cc_users.append(
