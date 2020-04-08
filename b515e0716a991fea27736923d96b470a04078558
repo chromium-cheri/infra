@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1de8053b_dd7ad68e",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "Thanks for filing this issue and linking it!",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad3853c3_7807fc98",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "Nit: Is this meant to be @override? It seems that this method isn\u0027t inherited.",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 18
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc91888_e559e926",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "When I tried to save, I got this error: \n\n\"TypeError: Cannot read property \u0027id\u0027 of null\"",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114e09d0_c295523a",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "Out of the scope of this CL, but I wonder if we should eventually look into trying to create some sort of generalized edit form component that determines which fields changed and suggests edits accordingly. Could potentially be useful when we get to rewriting the UI for editing project config since there\u0027s a lot of boilerplate-ish forms there.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63b1ed60_3e28d7bf",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "Nit: space after?",
+      "range": {
+        "startLine": 316,
+        "startChar": 30,
+        "endLine": 316,
+        "endChar": 32
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2296f22_337e6fb5",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "This is for building a FieldMask, right? Two thoughts: \n\n1. Should we make a helper function for building a FieldMask string since it\u0027s something that will likely show up in the code more? Although the code is relatively trivial, a helper would ensure that we consistently build FieldMasks. \n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/shared/converters.js could be a reasonable home for such a helper. \n\n2. Should we consider moving the FieldMask building into the action creator itself rather than the client code, since the conversion of an Array to a FieldMask is an API implementation detail? \n\nAre the path names 1 to 1 with JSON key names? If so, could we get away with having hotlist.update() build the FieldMask from the keys present in the updatedHotlist parameter?",
+      "range": {
+        "startLine": 316,
+        "startChar": 50,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e7c63d_d25bb618",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "Should we consider disabling the Save button when there are no changes rather than adding a snackbar for no changes saved?",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 320,
+        "endChar": 46
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e98b45_22ef181c",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T00:09:55Z",
+      "side": 1,
+      "message": "Nit: It\u0027s probably worth specifying that this object represents the updated version of the hotlist, with only the fields that are meant to be updated populated.",
+      "range": {
+        "startLine": 322,
+        "startChar": 28,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
