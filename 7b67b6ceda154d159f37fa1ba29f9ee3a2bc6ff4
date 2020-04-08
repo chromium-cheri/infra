@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "592ff136_3f0a8f2b",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-08T20:48:17Z",
+      "side": 1,
+      "message": "In the patchset 2 I followed Anthony\u0027s idea and made the subfunction while still keeping the defer func.",
+      "parentUuid": "80378842_104d1933",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "7b67b6ceda154d159f37fa1ba29f9ee3a2bc6ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63625061_65f1a8ab",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
         "patchSetId": 1
