@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f232d9d8_c540fa7c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-04-08T17:09:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure this makes sense when someone sets multiple dirs, but forgot to set mimic_builder_names, should this only be executed when len(gs_metadata_dirs) \u003d\u003d 1?",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 75
+      },
+      "revId": "b863d0407ff6884cdd00797af623d33d152da813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dcd64b9_c1dc38f2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-04-08T17:09:00Z",
+      "side": 1,
+      "message": "typo: mimic",
+      "range": {
+        "startLine": 881,
+        "startChar": 15,
+        "endLine": 881,
+        "endChar": 19
+      },
+      "revId": "b863d0407ff6884cdd00797af623d33d152da813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7008d309_5aeb90ce",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-04-08T17:09:00Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 881,
+        "startChar": 57,
+        "endLine": 881,
+        "endChar": 59
+      },
+      "revId": "b863d0407ff6884cdd00797af623d33d152da813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
