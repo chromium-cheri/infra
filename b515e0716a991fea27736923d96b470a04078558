@@ -189,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "b80684bb_e171c8cc",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T17:38:39Z",
+      "side": 1,
+      "message": "Yes, awaiting the action creator dispatch is simpler and less prone to breakage than checking state changes in booleans. We should refactor existing instances of code that use the \"isUpdating \u0026\u0026 wasUpdating\" pattern.",
+      "parentUuid": "d704092e_7393f18e",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad3853c3_7807fc98",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -233,6 +251,30 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa806147_64f590aa",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-08T17:38:39Z",
+      "side": 1,
+      "message": "Thanks for explaining. Going by separation of concerns and the idea that presentational components should (in theory) be usable components on their own, I think I would expect that in a case like this, rather than subclassing we might do something like: \n\n- The element dispatches a native custom event on save. \n- The container component listens to the \"save\" event and runs logic accordingly. \n\nNative events, including custom ones, are the non-Redux version of dispatched actions, so in my mind it would make sense to have Redux dispatches live on a boundary on top of native events.",
+      "parentUuid": "fb29eae3_29fc5c4f",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 18
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
