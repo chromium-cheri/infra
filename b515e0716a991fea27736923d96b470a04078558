@@ -212,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "fb29eae3_29fc5c4f",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-08T01:20:12Z",
+      "side": 1,
+      "message": "It\u0027s defined as an empty method in the presentation component. This is a consequence of the presentation/container pattern, since the HTML templates in the presentation component reference methods that only exist in the container component.",
+      "parentUuid": "ad3853c3_7807fc98",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 18
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bc91888_e559e926",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
