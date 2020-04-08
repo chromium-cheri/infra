@@ -22,6 +22,30 @@
       "revId": "a103e383d2e3042ab50742293c95538841eaaef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbed830_076454a0",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-04-08T17:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c26b6f03_b76878ef",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 39
+      },
+      "revId": "a103e383d2e3042ab50742293c95538841eaaef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
