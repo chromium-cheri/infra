@@ -22,6 +22,30 @@
       "revId": "13c5321d807f79e6bc0a4d83991f590ef2cde039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e562f3_1c0fbb33",
+        "filename": "appengine/monorail/project/test/project_helpers_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-09T23:46:45Z",
+      "side": 1,
+      "message": "Ah yes, we don\u0027t need this anymore",
+      "parentUuid": "f9806858_779b5d86",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "13c5321d807f79e6bc0a4d83991f590ef2cde039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
