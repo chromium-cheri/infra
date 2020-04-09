@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e120a3d7_665a56f8",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-09T22:27:40Z",
+      "side": 1,
+      "message": "as long as we\u0027ll need\n1) BatchGetProject or ListProject (which we will def need) \n2) and as long as the task of converting a project will eventually require a connection to the DB (which i\u0027m pretty sure will be the case)\n\nwe\u0027d want to do a ConvertProjects(). and if we want a ConvertProject() because we don\u0027t want to \nalways do `ConvertProjects([id])[0]` then ConvertProject should be implemented to call ConvertProjects, not vice-versa, in light of (2) above.\n\nI would turn this into a ConvertProjects now while it\u0027s still easy, before it gets complicated as we add more fields to convert.",
+      "parentUuid": "4e850e12_2279f2f6",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80971b1d_a1d73edc",
         "filename": "appengine/monorail/api/v1/projects_helpers.py",
         "patchSetId": 1
@@ -30,6 +48,47 @@
       "writtenOn": "2020-04-09T21:54:47Z",
       "side": 1,
       "message": "Chose to name this file projects_helpers instead of project_helpers to match the name of projects_servicer",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadc3d19_424105f5",
+        "filename": "appengine/monorail/api/v1/projects_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-09T22:27:40Z",
+      "side": 1,
+      "message": "We have a pattern of /monorail/{project|tracker|notify|etc.}/{project|tracker|notify|etc.}_helpers.py files\n\ni found an already existing project_helpers.py\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/project/project_helpers.py;l\u003d171\n\nThey are historically files that hold \"helper\" methods we\u0027ve called in many random places, from servlets to work_env to services. \n\nI think this ComputeProjectThumbnailUrl should go in the existing project_helpers.py linked above. \n\nI\u0027d want to avoid crowding anything under api/ with stuff that\u0027s not directly related to api logic.",
+      "parentUuid": "80971b1d_a1d73edc",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341cacd6_a4eec88b",
+        "filename": "appengine/monorail/api/v1/projects_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-09T22:27:40Z",
+      "side": 1,
+      "message": "do we need the entire project, it looks like we\u0027re only using \u0027logo_gcs_id\u0027",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 38
+      },
       "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
