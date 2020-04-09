@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e850e12_2279f2f6",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-09T21:54:47Z",
+      "side": 1,
+      "message": "I chose to name this method singluar instead of plural, aka returning protoc instead of dict of id to protoc because I believe most use cases will be rooted in a singular project.",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80971b1d_a1d73edc",
+        "filename": "appengine/monorail/api/v1/projects_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-09T21:54:47Z",
+      "side": 1,
+      "message": "Chose to name this file projects_helpers instead of project_helpers to match the name of projects_servicer",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0769cf08_f7948ede",
+        "filename": "appengine/monorail/api/v1/projects_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-09T21:54:47Z",
+      "side": 1,
+      "message": "This is copied from tracker_view.py\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_views.py;l\u003d252?q\u003dtracker_views.py\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
