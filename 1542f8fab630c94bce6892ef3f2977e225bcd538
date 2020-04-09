@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "cc9bd739_eea816c9",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-09T23:28:41Z",
+      "side": 1,
+      "message": "Resolved offline",
+      "parentUuid": "e120a3d7_665a56f8",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80971b1d_a1d73edc",
         "filename": "appengine/monorail/api/v1/projects_helpers.py",
         "patchSetId": 1
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "10e42edf_cbcfa910",
+        "filename": "appengine/monorail/api/v1/projects_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-09T23:28:41Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "aadc3d19_424105f5",
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "341cacd6_a4eec88b",
         "filename": "appengine/monorail/api/v1/projects_helpers.py",
         "patchSetId": 1
@@ -92,6 +128,30 @@
       "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4486e659_5b6c18b6",
+        "filename": "appengine/monorail/api/v1/projects_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-09T23:28:41Z",
+      "side": 1,
+      "message": "Resolved offline",
+      "parentUuid": "341cacd6_a4eec88b",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "1542f8fab630c94bce6892ef3f2977e225bcd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
