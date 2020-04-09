@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95ab0387_1c42a101",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-09T00:25:11Z",
+      "side": 1,
+      "message": "thx for fixing\nunless i\u0027m missing something,\nwe could also use \u0027elif\u0027 to get the point across or make more readable in addition to the comment",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 8
+      },
+      "revId": "dcb786618c479522f66d9f8a6213b84b20fd14bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
