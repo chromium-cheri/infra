@@ -85,11 +85,11 @@ class RedirectHandlerBase(auth.AuthenticatingHandler):  # pragma: no cover
 
     if not can_view:
       if auth.get_current_identity().is_anonymous:
-        return self.redirect(self.create_login_url(self.request.url))
+        return None, self.redirect(self.create_login_url(self.request.url))
       self.response.write('build %d not found' % build_id)
       self.abort(404)
 
-    return build
+    return build, None
 
 
 class ViewBuildHandler(RedirectHandlerBase):  # pragma: no cover
@@ -97,7 +97,9 @@ class ViewBuildHandler(RedirectHandlerBase):  # pragma: no cover
 
   @auth.public
   def get(self, build_id):
-    build = self._get_build(build_id)
+    build, res = self._get_build(build_id)
+    if res:
+      return res
     return self.redirect(str(api_common.get_build_url(build)))
 
 
@@ -117,7 +119,9 @@ class ViewLogHandler(RedirectHandlerBase):  # pragma: no cover
   @auth.public
   def get(self, build_id, step_name):
     log_name = self.request.params.get('log') or 'stdout'
-    build = self._get_build(build_id)
+    build, res = self._get_build(build_id)
+    if not res:
+      return res
     bundle = model.BuildBundle.get(build, steps=True)
     bundle.to_proto(build.proto, load_tags=False)
     log = self._find_log(build.proto, step_name, log_name)
