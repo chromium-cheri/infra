@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "215ecb0a_490f42a2",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "I originally had this set to 24px but zhangtiff@ pointed out that it might be nice to also make these consistent with those on the issue detail page for issue editing https://30319-8c7d194-andrewjc-add-settings-form-dot-monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d908024#makechanges.\n\nI can go either way on 12px or 24px. Thoughts from either of you?",
+      "parentUuid": "18824429_1b027698",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ec69f01_756ca9b5",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -50,6 +68,24 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "533d9d0c_bff665d4",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done. Updated comment and bug. Added method to verify whether the user is an owner or editor. Good catch!",
+      "parentUuid": "3ec69f01_756ca9b5",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7cd193ca_55d16dd0",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad97f8cc_7f32fd07",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c7f33b0_89104181",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -84,6 +138,24 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e084954_66d13351",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7f33b0_89104181",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "347406f6_25603201",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7a7fbc83_cfbbdf2e",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee4908a8_d0c30891",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -118,6 +208,24 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14a447a_461d5363",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "These are to keep the grid happy. Added a comment.",
+      "parentUuid": "ee4908a8_d0c30891",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "5042f42f_e5d1828a",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254dce50_d2fc2fef",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7c6a4c_49a3adda",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "842428c4_c1a438f0",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done.\nI considered placing these dt and dd CSS changes under shared-style.js .input-grid entry but decided that because I\u0027m using the grid on a read-only grid without any inputs, it seems like it would be better to silo the styles to the settings page. zhangtiff@ mentioned that we should generally look into refactoring shared-styles.",
+      "parentUuid": "9e7c6a4c_49a3adda",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3fe3f8b_1641d9c1",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -169,6 +313,24 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6094a235_4171d0bc",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fe3f8b_1641d9c1",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +363,24 @@
       "side": 1,
       "message": "Yes, awaiting the action creator dispatch is simpler and less prone to breakage than checking state changes in booleans. We should refactor existing instances of code that use the \"isUpdating \u0026\u0026 wasUpdating\" pattern.",
       "parentUuid": "d704092e_7393f18e",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17fb34e5_068c170a",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t even know that was an option. That is a way easier implementation. Except for the test, I could not yet verify that we are dispatching a snackbar from hotlist.js :(",
+      "parentUuid": "b80684bb_e171c8cc",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -278,6 +458,30 @@
     },
     {
       "key": {
+        "uuid": "d6df048b_02ddbef2",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "This sounds like it might be out of scope of this CL?",
+      "parentUuid": "aa806147_64f590aa",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 18
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bc91888_e559e926",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -295,6 +499,24 @@
     },
     {
       "key": {
+        "uuid": "107420a2_05d01820",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bc91888_e559e926",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "114e09d0_c295523a",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -306,6 +528,24 @@
       "writtenOn": "2020-04-08T00:09:55Z",
       "side": 1,
       "message": "Out of the scope of this CL, but I wonder if we should eventually look into trying to create some sort of generalized edit form component that determines which fields changed and suggests edits accordingly. Could potentially be useful when we get to rewriting the UI for editing project config since there\u0027s a lot of boilerplate-ish forms there.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db0ee4c3_93435e2b",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Added a comment and filed bug.",
+      "parentUuid": "114e09d0_c295523a",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -358,6 +598,54 @@
     },
     {
       "key": {
+        "uuid": "0c1bdd04_df3e19ca",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "I didn\u0027t bother with a space because the updateMask (paths) CSV gets processed by our python and doesn\u0027t seem to care?",
+      "parentUuid": "63b1ed60_3e28d7bf",
+      "range": {
+        "startLine": 316,
+        "startChar": 30,
+        "endLine": 316,
+        "endChar": 32
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "301868f5_a6977c75",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "\u003e This is for building a FieldMask, right? Two thoughts: \n\u003e \n\u003e 1. Should we make a helper function for building a FieldMask string since it\u0027s something that will likely show up in the code more? Although the code is relatively trivial, a helper would ensure that we consistently build FieldMasks. \n\u003e \n\u003e https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/shared/converters.js could be a reasonable home for such a helper. \n\nDone.\n\n\u003e \n\u003e 2. Should we consider moving the FieldMask building into the action creator itself rather than the client code, since the conversion of an Array to a FieldMask is an API implementation detail? \n\u003e \nDone.\n\u003e Are the path names 1 to 1 with JSON key names? If so, could we get away with having hotlist.update() build the FieldMask from the keys present in the updatedHotlist parameter?\n\nOhhh, clever! Done.",
+      "parentUuid": "e2296f22_337e6fb5",
+      "range": {
+        "startLine": 316,
+        "startChar": 50,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4e7c63d_d25bb618",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -381,6 +669,30 @@
     },
     {
       "key": {
+        "uuid": "f9f56e2b_3eebbacc",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e7c63d_d25bb618",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 320,
+        "endChar": 46
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a70e6fcf_67e3002d",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 3
@@ -392,6 +704,24 @@
       "writtenOn": "2020-04-08T01:16:52Z",
       "side": 1,
       "message": "Maybe adding an UPDATE_HOTLIST action would decouple updating the request state from updating the hotlist state and allow us to merge this duplicate code. @zhangtiff I know I brought up this idea a week or two ago, but more in the context of unit testing. Not sure if it\u0027s a pattern we\u0027d want to adopt more broadly. If not, then we probably shouldn\u0027t do it here either.",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646f61a8_767b5682",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if there was an action I should take here or not? Sounds like you want zhangtiff@ to respond?",
+      "parentUuid": "a70e6fcf_67e3002d",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -412,6 +742,24 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7e85c4e_829d7851",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d39b3b02_5c0296a0",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -438,6 +786,30 @@
     },
     {
       "key": {
+        "uuid": "82fe28c2_e6718d90",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e98b45_22ef181c",
+      "range": {
+        "startLine": 322,
+        "startChar": 28,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "502b7b4c_c302a183",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 3
@@ -452,6 +824,24 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57247118_056b4913",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502b7b4c_c302a183",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -472,6 +862,24 @@
     },
     {
       "key": {
+        "uuid": "a81bd2aa_aa7f05b2",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e159f7d6_e955cc0d",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "396a183b_f200091c",
         "filename": "appengine/monorail/static_src/shared/test/constants-hotlist.js",
         "patchSetId": 3
@@ -486,6 +894,24 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5374dc40_33700160",
+        "filename": "appengine/monorail/static_src/shared/test/constants-hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-09T00:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "396a183b_f200091c",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
