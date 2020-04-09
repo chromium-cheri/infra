@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "421fda43_1ef89044",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-09T22:28:16Z",
+      "side": 1,
+      "message": "did you consider simply putting pb.Rotation in here using https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/gae/tools/proto-gae/?q\u003dproto-gae\n\nalso I noticed that proto dir is missing gen.go, like this\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/buildbucket/proto/gen.go?q\u003dproto-gae\n\nthen we wouldn\u0027t need L38-98",
+      "revId": "c391649f4156e14fbced287893b0a92e5413a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e034a55d_4bcba402",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-09T22:28:16Z",
+      "side": 1,
+      "message": "this must happen in a transaction, either declared here using https://godoc.org/go.chromium.org/gae/service/datastore#RunInTransaction\nor it must assert that it is already in a txn using https://godoc.org/go.chromium.org/gae/service/datastore#CurrentTransaction",
+      "revId": "c391649f4156e14fbced287893b0a92e5413a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bc7d249_427a1754",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-09T22:28:16Z",
+      "side": 1,
+      "message": "this unnecessarily loads contents of entities, although all it needs is keys\nhttps://godoc.org/go.chromium.org/gae/service/datastore#Query.KeysOnly",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "c391649f4156e14fbced287893b0a92e5413a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64521ab4_ea331697",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-09T22:28:16Z",
+      "side": 1,
+      "message": "in go, error messages must not start with an upper case letter because errors often get appended to other errors",
+      "range": {
+        "startLine": 57,
+        "startChar": 31,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "c391649f4156e14fbced287893b0a92e5413a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "961bc56e_6abeff6e",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-09T22:28:16Z",
+      "side": 1,
+      "message": "any reason we aren\u0027t using http://godoc.org/go.chromium.org/gae/service/datastore ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "c391649f4156e14fbced287893b0a92e5413a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d409462_cbc50aa5",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-09T22:28:16Z",
+      "side": 1,
+      "message": "note that XG txns are ineffective and limited to 20 entity groups in vanilla Datastore, but the limitation is removed in \"Firestore in Datastore mode\". Did we try that?",
+      "revId": "c391649f4156e14fbced287893b0a92e5413a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee427031_ababe366",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-09T22:28:16Z",
+      "side": 1,
+      "message": "anti-pattern of double handling of the error. See \"Only handle errors once\" in https://dave.cheney.net/2016/04/27/dont-just-check-errors-handle-them-gracefully\nresults in double logging because the callsite logs the error",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "c391649f4156e14fbced287893b0a92e5413a894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
