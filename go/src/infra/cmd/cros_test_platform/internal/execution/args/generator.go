@@ -389,12 +389,12 @@ func (g *Generator) swarmingTags(cmd *worker.Command) []string {
 		"log_location:" + cmd.LogDogAnnotationURL,
 	}
 	if qa := g.params.GetScheduling().GetQsAccount(); qa != "" {
-		tags = append(tags, "qs_account:"+qa)
+		tags = append(tags, "qs_account:"+qa, "qs_enabled:true")
 	} else {
 		// TODO(crbug/1059076) Drop this after migration, as
 		// Scheduling.QsAccount should be the only field for quota account.
 		if qa := g.params.GetScheduling().GetQuotaAccount(); qa != "" {
-			tags = append(tags, "qs_account:"+qa)
+			tags = append(tags, "qs_account:"+qa, "qs_enabled:true")
 		}
 	}
 	tags = append(tags, removeReservedTags(g.params.GetDecorations().GetTags())...)
