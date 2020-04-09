@@ -24,6 +24,7 @@ import 'elements/framework/mr-header/mr-header.js';
 import 'elements/help/mr-cue/mr-cue.js';
 import {cueNames} from 'elements/help/mr-cue/cue-helpers.js';
 import 'elements/chops/chops-snackbar/chops-snackbar.js';
+import loadGapi from 'shared/gapi-loader.js';
 
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 
@@ -71,9 +72,6 @@ export class MrApp extends connectStore(LitElement) {
   render() {
     return html`
       <mr-header
-        .userDisplayName=${this.userDisplayName}
-        .loginUrl=${this.loginUrl}
-        .logoutUrl=${this.logoutUrl}
       ></mr-header>
       <mr-site-banner></mr-site-banner>
       <mr-cue
@@ -95,6 +93,14 @@ export class MrApp extends connectStore(LitElement) {
         `)}
       </div>
     `;
+  }
+
+  async logInHandler() {
+    await store.dispatch(userV0.initGapiLogin());
+  }
+
+  async logOutHandler() {
+    await store.dispatch(userV0.initGapiLogout());
   }
 
   /**
@@ -149,6 +155,11 @@ export class MrApp extends connectStore(LitElement) {
       default:
         return;
     }
+  }
+
+  async firstUpdated(changedProperties) {
+    await loadGapi();
+    await store.dispatch(userV0.initGapiEmail());
   }
 
   /** @override */
@@ -208,6 +219,9 @@ export class MrApp extends connectStore(LitElement) {
      * because we don't want to re-render when updating this.
      */
     this._lastContext = undefined;
+
+    this.addEventListener('logIn', this.logInHandler);
+    this.addEventListener('logOut', this.logOutHandler);
   }
 
   /** @override */

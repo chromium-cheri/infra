@@ -66,6 +66,9 @@ const USER_DEFAULT = {
 };
 
 const gapiEmailReducer = (user, action) => {
+  console.log('ITS HAPPENING');
+  console.log(user);
+  console.log(action);
   return {
     ...user,
     gapiEmail: action.email || '',
@@ -353,3 +356,10 @@ export const initGapiLogout = () => async (dispatch) => {
     dispatch({type: GAPI_LOGOUT_FAILURE, error});
   }
 };
+
+export const initGapiEmail = () => async (dispatch) => {
+  dispatch({type: GAPI_LOGIN_START});
+  fetchGapiEmail().then((email) => {
+    dispatch({type: GAPI_LOGIN_SUCCESS, email: email});
+  });
+}

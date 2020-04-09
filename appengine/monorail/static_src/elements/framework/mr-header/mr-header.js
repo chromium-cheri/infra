@@ -4,10 +4,11 @@
 
 import {LitElement, html, css} from 'lit-element';
 
-import {connectStore} from 'reducers/base.js';
+import {store, connectStore} from 'reducers/base.js';
 import * as userV0 from 'reducers/userV0.js';
 import * as project from 'reducers/project.js';
 import * as sitewide from 'reducers/sitewide.js';
+import {fetchGapiEmail} from 'shared/gapi-loader.js';
 
 import {prpcClient} from 'prpc-client-instance.js';
 import 'elements/framework/mr-keystrokes/mr-keystrokes.js';
@@ -206,16 +207,10 @@ export class MrHeader extends connectStore(LitElement) {
    * @return {TemplateResult}
    */
   _renderAccount() {
-    if (!this.userDisplayName) {
-      return html`<a href=${this.loginUrl}>Sign in</a>`;
-    }
-
     return html`
       <mr-account-dropdown
-        .userDisplayName=${this.userDisplayName}
-        .logoutUrl=${this.logoutUrl}
-        .loginUrl=${this.loginUrl}
-      ></mr-account-dropdown>
+        .userDisplayName=${this.displayName}
+      </mr-account-dropdown>
     `;
   }
 
@@ -229,6 +224,7 @@ export class MrHeader extends connectStore(LitElement) {
       // "flashing" logo when navigating EZT pages.
       projectThumbnailUrl: {type: String},
       userDisplayName: {type: String},
+      displayName: {type: String},
       isSiteAdmin: {type: Boolean},
       userProjects: {type: Object},
       presentationConfig: {type: Object},
@@ -249,6 +245,8 @@ export class MrHeader extends connectStore(LitElement) {
 
     this.presentationConfig = {};
     this.userProjects = {};
+    this.currentUser = {};
+    this.displayName = '';
     this.isSiteAdmin = false;
 
     this.clientLogger = new ClientLogger('mr-header');
@@ -263,6 +261,8 @@ export class MrHeader extends connectStore(LitElement) {
     this.userProjects = userV0.projects(state);
 
     const currentUser = userV0.currentUser(state);
+    this.currentUser = currentUser;
+    this.displayName = currentUser.gapiEmail;
     this.isSiteAdmin = currentUser ? currentUser.isSiteAdmin : false;
 
     const presentationConfig = project.viewedPresentationConfig(state);

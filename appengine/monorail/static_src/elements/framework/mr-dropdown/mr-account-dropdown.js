@@ -4,6 +4,8 @@
 
 import {LitElement, html, css} from 'lit-element';
 
+import {SHARED_STYLES} from 'shared/shared-styles.js';
+
 import './mr-dropdown.js';
 
 /**
@@ -22,17 +24,32 @@ export class MrAccountDropdown extends LitElement {
           height: 100%;
           font-size: inherit;
         }
+        a {
+          font-size: inherit;
+          color: var(--chops-link-color);
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          padding: 0 4px;
+          flex-grow: 0;
+          flex-shrink: 0;
+        }
     `;
   }
 
   /** @override */
   render() {
     return html`
-      <mr-dropdown
-        .text=${this.userDisplayName}
-        .items=${this.items}
-        .icon="arrow_drop_down"
-      ></mr-dropdown>
+      ${!this.userDisplayName ?
+          html`<a href="#" @click=${this._logInUser}>Sign in</a>` :
+          html`
+	    <mr-dropdown
+              .text=${this.userDisplayName}
+              .items=${this.items}
+              .icon="arrow_drop_down"
+            ></mr-dropdown>`}
     `;
   }
 
@@ -40,14 +57,26 @@ export class MrAccountDropdown extends LitElement {
   static get properties() {
     return {
       userDisplayName: String,
-      logoutUrl: String,
-      loginUrl: String,
     };
+  }
+
+  _logInUser() {
+    this.dispatchEvent(new CustomEvent('logIn', {
+      bubbles: true,
+      composed:	true,
+    }));
+  }
+
+  _logOutUser() {
+    this.dispatchEvent(new CustomEvent('logOut', {
+      bubbles: true,
+      composed:	true,
+    }));
   }
 
   get items() {
     return [
-      {text: 'Switch accounts', url: this.loginUrl},
+      {text: 'Switch accounts', url: `#`, handler: () => this._logInUser()},
       {separator: true},
       {text: 'Profile', url: `/u/${this.userDisplayName}`},
       {text: 'Updates', url: `/u/${this.userDisplayName}/updates`},
@@ -55,7 +84,7 @@ export class MrAccountDropdown extends LitElement {
       {text: 'Saved queries', url: `/u/${this.userDisplayName}/queries`},
       {text: 'Hotlists', url: `/u/${this.userDisplayName}/hotlists`},
       {separator: true},
-      {text: 'Sign out', url: this.logoutUrl},
+      {text: 'Sign out', url: `#`, handler: () => this._logOutUser()},
     ];
   }
 }
