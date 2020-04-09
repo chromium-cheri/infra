@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e576facc_bb4ced33",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085a534b_bb1be250",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e770825_b0a6becd",
         "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c0e63c_601ec5be",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e770825_b0a6becd",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a98c3e49_87fc0fb3",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51524eb_91f06d48",
+      "range": {
+        "startLine": 39,
+        "startChar": 58,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e74e08e3_b2417bd2",
         "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
         "patchSetId": 11
@@ -91,6 +163,30 @@
       "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67941b0_a00b401d",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74e08e3_b2417bd2",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 72
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2b66597d_e4e1489b",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "840db45e_daf27dbe",
+      "range": {
+        "startLine": 57,
+        "startChar": 43,
+        "endLine": 57,
+        "endChar": 91
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbc18d62_1ca52732",
         "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
         "patchSetId": 11
@@ -137,6 +257,30 @@
       "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f4683c_1fbac3e8",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc18d62_1ca52732",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 61
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "33e44636_fa295ca8",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32fef263_9fe79446",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0d8345c_92abf400",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 11
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "f4393c65_22f12e62",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d8345c_92abf400",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99bb0a5d_b45848b9",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 11
@@ -197,6 +389,30 @@
       "writtenOn": "2020-04-08T07:07:01Z",
       "side": 1,
       "message": "Personally I\u0027d remove this log - I think it\u0027s likely to be more spammy than useful.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f249fb66_2f04d4ad",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99bb0a5d_b45848b9",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "80cc82db_1b38adb3",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dafa4b0_7a3735ee",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 45
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10693df4_f347f953",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
         "patchSetId": 11
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "13d21031_2f682df7",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10693df4_f347f953",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92e88df0_dbd9a6ba",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
         "patchSetId": 11
@@ -275,6 +539,30 @@
       "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efbcf5db_051fa263",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-09T01:25:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e88df0_dbd9a6ba",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 16
+      },
+      "revId": "c897dc1cd61f0452e836dd37be90c2639c071de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
