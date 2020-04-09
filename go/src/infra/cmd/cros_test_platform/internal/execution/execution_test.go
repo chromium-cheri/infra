@@ -1040,6 +1040,7 @@ func TestQuotaSchedulerAccount(t *testing.T) {
 			So(skylab.launchCalls, ShouldHaveLength, 1)
 			launchArgs := skylab.launchCalls[0]
 			So(launchArgs.SwarmingTags, ShouldContain, "qs_account:foo-account")
+			So(launchArgs.SwarmingTags, ShouldContain, "qs_enabled:true")
 			So(launchArgs.SchedulableLabels.GetSelfServePools(), ShouldHaveLength, 0)
 			So(launchArgs.SchedulableLabels.GetCriticalPools(), ShouldHaveLength, 1)
 			So(launchArgs.SchedulableLabels.GetCriticalPools()[0], ShouldEqual, inventory.SchedulableLabels_DUT_POOL_QUOTA)
@@ -1069,6 +1070,7 @@ func TestQuotaSchedulerAccountOnQSAccount(t *testing.T) {
 			So(skylab.launchCalls, ShouldHaveLength, 1)
 			launchArgs := skylab.launchCalls[0]
 			So(launchArgs.SwarmingTags, ShouldContain, "qs_account:foo-account")
+			So(launchArgs.SwarmingTags, ShouldContain, "qs_enabled:true")
 			So(launchArgs.SchedulableLabels.GetSelfServePools(), ShouldHaveLength, 1)
 			So(launchArgs.SchedulableLabels.GetCriticalPools(), ShouldHaveLength, 0)
 			So(launchArgs.SchedulableLabels.GetSelfServePools()[0], ShouldEqual, "foo-pool")
