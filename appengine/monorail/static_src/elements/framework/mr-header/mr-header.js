@@ -4,10 +4,11 @@
 
 import {LitElement, html, css} from 'lit-element';
 
-import {connectStore} from 'reducers/base.js';
+import {store, connectStore} from 'reducers/base.js';
 import * as userV0 from 'reducers/userV0.js';
 import * as project from 'reducers/project.js';
 import * as sitewide from 'reducers/sitewide.js';
+import {fetchGapiEmail} from 'shared/gapi-loader.js';
 
 import {prpcClient} from 'prpc-client-instance.js';
 import 'elements/framework/mr-keystrokes/mr-keystrokes.js';
@@ -206,17 +207,22 @@ export class MrHeader extends connectStore(LitElement) {
    * @return {TemplateResult}
    */
   _renderAccount() {
-    if (!this.userDisplayName) {
-      return html`<a href=${this.loginUrl}>Sign in</a>`;
-    }
-
     return html`
-      <mr-account-dropdown
-        .userDisplayName=${this.userDisplayName}
-        .logoutUrl=${this.logoutUrl}
-        .loginUrl=${this.loginUrl}
-      ></mr-account-dropdown>
+      ${(this.currentUser && this.currentUser.gapiEmail) ?
+          html`<mr-account-dropdown
+                 .userDisplayName=${this.currentUser.gapiEmail}
+                 .logoutUrl=${this.logoutUrl}
+                 .loginUrl=${this.loginUrl}
+               ></mr-account-dropdown>` :
+          html`<a href="#" @click=${this._logInUser}>Sign in</a>`}
     `;
+  }
+
+  _logInUser() {
+    this.dispatchEvent(new CustomEvent('log-in', {
+      bubbles: true,
+      composed: true,
+    }));
   }
 
   /** @override */
@@ -249,6 +255,8 @@ export class MrHeader extends connectStore(LitElement) {
 
     this.presentationConfig = {};
     this.userProjects = {};
+    this.currentUser = {};
+    this.displayName = '';
     this.isSiteAdmin = false;
 
     this.clientLogger = new ClientLogger('mr-header');
@@ -262,8 +270,10 @@ export class MrHeader extends connectStore(LitElement) {
 
     this.userProjects = userV0.projects(state);
 
-    const currentUser = userV0.currentUser(state);
-    this.isSiteAdmin = currentUser ? currentUser.isSiteAdmin : false;
+    this.currentUser = userV0.currentUser(state);
+    this.displayName = this.currentUser.gapiEmail;
+    this.requestUpdate();
+    this.isSiteAdmin = this.currentUser ? this.currentUser.isSiteAdmin : false;
 
     const presentationConfig = project.viewedPresentationConfig(state);
     this.presentationConfig = presentationConfig;

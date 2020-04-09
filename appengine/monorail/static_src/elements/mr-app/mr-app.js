@@ -69,11 +69,11 @@ export class MrApp extends connectStore(LitElement) {
 
   /** @override */
   render() {
+    console.log('rendering');
     return html`
       <mr-header
-        .userDisplayName=${this.userDisplayName}
-        .loginUrl=${this.loginUrl}
-        .logoutUrl=${this.logoutUrl}
+        @log-in=${this._logIn}
+        @log-out=${this._logOut}
       ></mr-header>
       <mr-site-banner></mr-site-banner>
       <mr-cue
@@ -95,6 +95,14 @@ export class MrApp extends connectStore(LitElement) {
         `)}
       </div>
     `;
+  }
+
+  async _logIn() {
+    await store.dispatch(userV0.initGapiLogin());
+  }
+
+  async _logOut() {
+    await store.dispatch(userV0.initGapiLogout());
   }
 
   /**
@@ -149,6 +157,11 @@ export class MrApp extends connectStore(LitElement) {
       default:
         return;
     }
+  }
+
+  async firstUpdated(changedProperties) {
+    await loadGapi();
+    await store.dispatch(userV0.initGapiEmail());
   }
 
   /** @override */

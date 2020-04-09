@@ -40,14 +40,26 @@ export class MrAccountDropdown extends LitElement {
   static get properties() {
     return {
       userDisplayName: String,
-      logoutUrl: String,
-      loginUrl: String,
     };
+  }
+
+  _logInUser() {
+    this.dispatchEvent(new CustomEvent('log-in', {
+      bubbles: true,
+      composed:	true,
+    }));
+  }
+
+  _logOutUser() {
+    this.dispatchEvent(new CustomEvent('log-out', {
+      bubbles: true,
+      composed:	true,
+    }));
   }
 
   get items() {
     return [
-      {text: 'Switch accounts', url: this.loginUrl},
+      {text: 'Switch accounts', url: `#`, handler: () => this._logInUser()},
       {separator: true},
       {text: 'Profile', url: `/u/${this.userDisplayName}`},
       {text: 'Updates', url: `/u/${this.userDisplayName}/updates`},
@@ -55,7 +67,7 @@ export class MrAccountDropdown extends LitElement {
       {text: 'Saved queries', url: `/u/${this.userDisplayName}/queries`},
       {text: 'Hotlists', url: `/u/${this.userDisplayName}/hotlists`},
       {separator: true},
-      {text: 'Sign out', url: this.logoutUrl},
+      {text: 'Sign out', url: `#`, handler: () => this._logOutUser()},
     ];
   }
 }
