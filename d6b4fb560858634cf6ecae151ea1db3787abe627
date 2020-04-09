@@ -70,6 +70,30 @@
       "revId": "d6b4fb560858634cf6ecae151ea1db3787abe627",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73d27bdc_69634cac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-04-09T21:01:24Z",
+      "side": 1,
+      "message": "On coming back to this, I have figured out what I was mixing up last month. The plan (ca. early December) for use of synchronous offloads was to add the functionality to listen for task completion, conveyed by Pubsub messages, into wait-task(s). If that\u0027s still a good idea, it can be added to a new subcommand in /tasks rather than integrated with this.",
+      "parentUuid": "c97d960a_ceccafc0",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "d6b4fb560858634cf6ecae151ea1db3787abe627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
