@@ -34,6 +34,24 @@
       "revId": "830c13729eee57a5311426d91a72b112a45845f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23105ca0_3b211a59",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-10T18:11:40Z",
+      "side": 1,
+      "message": "Discussed offline, will remove dependency on membership status",
+      "parentUuid": "27fcc542_ffc91099",
+      "revId": "830c13729eee57a5311426d91a72b112a45845f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
