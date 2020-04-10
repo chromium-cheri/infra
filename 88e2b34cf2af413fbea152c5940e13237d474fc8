@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2a1008e_26cea1bf",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-10T22:17:21Z",
+      "side": 1,
+      "message": "\u0027project_config\u0027 to be consistent with everything else",
+      "range": {
+        "startLine": 749,
+        "startChar": 33,
+        "endLine": 749,
+        "endChar": 46
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c1b1cce_12e4e132",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-10T22:17:21Z",
+      "side": 1,
+      "message": "my mistake for not catching earlier, but this should be named \nConvertProjectConfigName",
+      "range": {
+        "startLine": 759,
+        "startChar": 17,
+        "endLine": 759,
+        "endChar": 37
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac28146_cb64fe69",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-10T22:17:21Z",
+      "side": 1,
+      "message": "I thought we were changing this to member_default_query?",
+      "range": {
+        "startLine": 767,
+        "startChar": 7,
+        "endLine": 767,
+        "endChar": 21
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de51f38b_0ba93724",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-10T22:17:21Z",
+      "side": 1,
+      "message": "i missed this as well\nfor col_spec fields we created an IssuesListColumn\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/issue_objects.proto;l\u003d249?q\u003dissue_obj\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\nto hold them in\n\nas per:\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/api.md?cl\u003dhead##19-make-repeated-fields-messages-not-scalar-types\n\nWe should use that here.\n\nIt might also makes sense to create some IssuesListSort or something to hold the default_sort_spec\n\nOr we could use IssuesListColumn for both and we can add an optional \u0027sort_reverse\u0027 to the IssuesListColumn message. e.g. \u0027-priority\u0027 would be IssuesListColumn{column\u003d\u0027priority\u0027, sort_reverse\u003dTrue}\nor something.",
+      "range": {
+        "startLine": 769,
+        "startChar": 20,
+        "endLine": 769,
+        "endChar": 56
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ebe97b3_e39dacc2",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-10T22:17:21Z",
+      "side": 1,
+      "message": "Since ConvertTemplateNames returns a dict, these can be fetch before hand and here we can just call:\n```template_names_dict.get(projectConfig.default_template_for_developers)```",
+      "range": {
+        "startLine": 771,
+        "startChar": 7,
+        "endLine": 778,
+        "endChar": 58
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
