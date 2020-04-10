@@ -51,6 +51,8 @@ class ConverterFunctionsTest(unittest.TestCase):
     self.user_1 = self.services.user.TestAddUser('one@example.com', 111)
     self.user_2 = self.services.user.TestAddUser('two@example.com', 222)
     self.user_3 = self.services.user.TestAddUser('three@example.com', 333)
+    self.services.project.TestAddProjectMembers(
+        [self.user_1.user_id], self.project_1, 'CONTRIBUTOR_ROLE')
 
     self.field_def_1_name = 'test_field_1'
     self.field_def_1 = self._CreateFieldDef(
@@ -156,6 +158,14 @@ class ConverterFunctionsTest(unittest.TestCase):
     )
     self.dne_template = tracker_pb2.TemplateDef(
         name='dne_template_name', template_id=11114)
+    self.services.config.UpdateConfig(
+        self.cnxn,
+        self.project_1,
+        statuses_offer_merge=['Duplicate'],
+        excl_label_prefixes=['type', 'priority'],
+        default_template_for_developers=self.template_2.template_id,
+        default_template_for_users=self.template_1.template_id,
+        list_prefs=('ID Summary', 'ID', 'status', 'owner', 'owner:me'))
 
   def _CreateFieldDef(self, project_id, field_name, field_type_str):
     """Calls CreateFieldDef with reasonable defaults, returns the ID."""
@@ -1003,3 +1013,55 @@ class ConverterFunctionsTest(unittest.TestCase):
         thumbnail_url='xyz')
     self.assertEqual(
         expected_api_project, self.converter.ConvertProject(self.project_1))
+
+  def testConvertProjectConfig(self):
+    """We can convert a projectConfig"""
+    projectConfig = self.services.config.GetProjectConfig(
+        self.cnxn, self.project_1.project_id)
+    expected_grid_config = project_objects_pb2.ProjectConfig.GridViewConfig(
+        default_x_attr=projectConfig.default_x_attr,
+        default_y_attr=projectConfig.default_y_attr)
+    expected_api_config = project_objects_pb2.ProjectConfig(
+        name=rnc.ConvertProjectConfig(
+            self.cnxn, self.project_1.project_id, self.services),
+        exclusive_label_prefixes=projectConfig.exclusive_label_prefixes,
+        merged_statuses=[
+            rnc.ConvertStatusDefName(
+                self.cnxn, status, projectConfig.project_id, self.services)
+            for status in projectConfig.statuses_offer_merge
+        ],
+        default_query=projectConfig.member_default_query,
+        default_sort=projectConfig.default_sort_spec,
+        default_col_spec=projectConfig.default_col_spec,
+        project_grid_config=expected_grid_config,
+        member_default_template=rnc.ConvertTemplateNames(
+            self.cnxn, projectConfig.project_id,
+            [projectConfig.default_template_for_developers], self.services).get(
+                projectConfig.default_template_for_developers),
+        non_members_default_template=rnc.ConvertTemplateNames(
+            self.cnxn, projectConfig.project_id,
+            [projectConfig.default_template_for_users], self.services).get(
+                projectConfig.default_template_for_users),
+        revision_url_format=self.project_1.revision_url_format,
+        custom_issue_entry_url=projectConfig.custom_issue_entry_url)
+    self.converter.user_auth = authdata.AuthData.FromUser(
+        self.cnxn, self.user_1, self.services)
+    self.assertEqual(
+        expected_api_config, self.converter.ConvertProjectConfig(projectConfig))
+
+  def testConvertProjectConfig_NonMembers(self):
+    self.converter.user_auth = authdata.AuthData.FromUser(
+        self.cnxn, self.user_2, self.services)
+    projectConfig = self.services.config.GetProjectConfig(
+        self.cnxn, self.project_1.project_id)
+    api_config = self.converter.ConvertProjectConfig(projectConfig)
+
+    expected_default_query = projectConfig.member_default_query
+    self.assertEqual(expected_default_query, api_config.default_query)
+
+    expected_member_default_template = rnc.ConvertTemplateNames(
+        self.cnxn, projectConfig.project_id,
+        [projectConfig.default_template_for_developers], self.services).get(
+            projectConfig.default_template_for_developers)
+    self.assertEqual(
+        expected_member_default_template, api_config.member_default_template)
