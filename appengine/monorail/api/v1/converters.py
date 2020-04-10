@@ -745,3 +745,43 @@ class Converter(object):
         display_name=project.project_name,
         summary=project.summary,
         thumbnail_url=project_helpers.GetThumbnailUrl(project.logo_gcs_id))
+
+  def ConvertProjectConfig(self, projectConfig):
+    # type: (proto.tracker_pb2.ProjectIssueConfig) ->
+    #     api_proto.project_objects_pb2.ProjectConfig
+    """Convert protorpc ProjectIssueConfig to protoc ProjectConfig."""
+    project = self.services.project.GetProject(
+        self.cnxn, projectConfig.project_id)
+    project_grid_config = project_objects_pb2.ProjectConfig.GridViewConfig(
+        default_x_attr=projectConfig.default_x_attr,
+        default_y_attr=projectConfig.default_y_attr)
+    api_config = project_objects_pb2.ProjectConfig(
+        name=rnc.ConvertProjectConfig(
+            self.cnxn, projectConfig.project_id, self.services),
+        exclusive_label_prefixes=projectConfig.exclusive_label_prefixes,
+        merged_statuses=[
+            rnc.ConvertStatusDefName(
+                self.cnxn, status, projectConfig.project_id, self.services)
+            for status in projectConfig.statuses_offer_merge
+        ],
+        default_sort=projectConfig.default_sort_spec,
+        default_col_spec=projectConfig.default_col_spec,
+        project_grid_config=project_grid_config,
+        non_members_default_template=rnc.ConvertTemplateNames(
+            self.cnxn, projectConfig.project_id,
+            [projectConfig.default_template_for_users], self.services).get(
+                projectConfig.default_template_for_users),
+        revision_url_format=project.revision_url_format,
+        custom_issue_entry_url=projectConfig.custom_issue_entry_url)
+
+    is_member = framework_bizobj.UserIsInProject(
+        project, self.user_auth.effective_ids)
+    if is_member:
+      # Only show member_default_query for project members
+      api_config.default_query = projectConfig.member_default_query
+      api_config.member_default_template = rnc.ConvertTemplateNames(
+          self.cnxn, projectConfig.project_id,
+          [projectConfig.default_template_for_developers], self.services).get(
+              projectConfig.default_template_for_developers)
+
+    return api_config
