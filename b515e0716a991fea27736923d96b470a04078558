@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e2a4889b_1b933377",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-10T17:31:56Z",
+      "side": 1,
+      "message": "Either way is fine. I think it\u0027s reasonable for hotlist settings to have a bit more whitespace since it\u0027s a less dense form than the issue detail page.",
+      "parentUuid": "215ecb0a_490f42a2",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ec69f01_756ca9b5",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -387,6 +405,24 @@
     },
     {
       "key": {
+        "uuid": "b7f28ac0_3edc4c6e",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-10T17:31:56Z",
+      "side": 1,
+      "message": "We could do this while still keeping the snackbar dispatch in \u003cmr-hotlist-settings-page\u003e as well. ie: you could do:\n\n```\nawait store.dispatch(hotlist.update(...));\nthis._showHotlistUpdatedSnackbar();\n```",
+      "parentUuid": "17fb34e5_068c170a",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad3853c3_7807fc98",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -479,6 +515,30 @@
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9a735cf_e527b188",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-10T17:31:56Z",
+      "side": 1,
+      "message": "SGTM, I think we should try to flesh out our patterns for presentational / container a bit more before adding a bunch of new presentational /container components though.",
+      "parentUuid": "d6df048b_02ddbef2",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 18
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -728,6 +788,24 @@
     },
     {
       "key": {
+        "uuid": "b92ddd1e_5a579537",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-10T17:31:56Z",
+      "side": 1,
+      "message": "In this case UPDATE_SUCCESS seems to refer to the update hotlist settings request finishing, so I think it\u0027s unrelated to the point of a general update_foo Redux pattern. \n\nI\u0027m probably a bit cold still on the general idea of adding a separate way to update hotlist (or any other fetched data) through Redux actions outside of what API calls use. Tests with connected components that use Redux actions are already closer to integration tests than unit tests, so I think we should try to test them with APIs that are as close to what the actual connected components are doing if possible.",
+      "parentUuid": "646f61a8_767b5682",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d39b3b02_5c0296a0",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 3
@@ -874,6 +952,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e159f7d6_e955cc0d",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "225a9946_6fe09ad2",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-10T17:31:56Z",
+      "side": 1,
+      "message": "Unrelated to this CL, but if we\u0027re planning on discouraging the use of this, we should probably  follow up and actually remove this code, so that we don\u0027t leave a trail of inconsistent patterns. Could we consider filing an issue to do one of: \n\n1) Moving these constants to a separate file? \n2) Creating a specific pattern for defining snackbar names that we\u0027re sure won\u0027t cause collisions.\n\nCollisions between snackbar names are still a relevant issue.",
+      "parentUuid": "a81bd2aa_aa7f05b2",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
