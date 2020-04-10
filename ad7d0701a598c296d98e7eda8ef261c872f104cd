@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59bcf29e_1d94a93b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-10T22:00:53Z",
+      "side": 1,
+      "message": "Please include in the type documentation that it is the user\u0027s responsibility\nto ensure that the HumanReadable field and the Minutes field are in sync and that this isn\u0027t checked anywhere.\n\nalternatively:\n\nPlease change this to use an interface with a HumanReadable and Minutes method.\nYou could have two structs implementing this interface like `Hours` and `Days`.",
+      "revId": "ad7d0701a598c296d98e7eda8ef261c872f104cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
