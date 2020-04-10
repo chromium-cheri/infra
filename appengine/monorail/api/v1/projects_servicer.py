@@ -39,3 +39,20 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
 
     return projects_pb2.ListIssueTemplatesResponse(
         templates=self.converter.ConvertIssueTemplates(project_id, templates))
+
+  @monorail_servicer.PRPCMethod
+  def ListProjects(self, mc):
+    # MonorailConnection, ListProjectsRequest ->
+    # ListProjectsResponse
+    """pRPC API method that implements ListProjects.
+
+      Raises:
+        InputException if the request.parent is invalid.
+    """
+    with work_env.WorkEnv(mc, self.services) as we:
+      allowed_project_ids = we.ListProjects()
+      projects_dict = we.GetProjects(allowed_project_ids)
+      projects = [projects_dict[proj_id] for proj_id in allowed_project_ids]
+
+    return projects_pb2.ListProjectsResponse(
+        projects=self.converter.ConvertProjects(projects))
