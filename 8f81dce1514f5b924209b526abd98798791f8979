@@ -16,6 +16,24 @@
       "revId": "8f81dce1514f5b924209b526abd98798791f8979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16c41760_3c845591",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2020-04-10T16:39:12Z",
+      "side": 1,
+      "message": "\u003e are we going to update this list every 6w?\nYes, that\u0027s the plan for now. We\u0027d like to look into automating it and integrating it with the release process later.\n \n\u003e unless we indent to index constant number of branches, did we consider a regex?\nWe only want to index the last 2 or 3 branches.",
+      "parentUuid": "b0690910_cbed0188",
+      "revId": "8f81dce1514f5b924209b526abd98798791f8979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
