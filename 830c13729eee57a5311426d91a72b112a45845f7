@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8cc94cbc_e3d0e2e1",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-10T01:47:33Z",
+      "side": 1,
+      "message": "@jojwang what do you think of renaming the proto field to member_default_query?",
+      "revId": "830c13729eee57a5311426d91a72b112a45845f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
