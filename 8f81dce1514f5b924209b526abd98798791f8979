@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0690910_cbed0188",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-10T16:20:03Z",
+      "side": 1,
+      "message": "are we going to update this list every 6w?\n\nunless we indent to index constant number of branches, did we consider a regex?",
+      "revId": "8f81dce1514f5b924209b526abd98798791f8979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
