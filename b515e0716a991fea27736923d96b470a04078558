@@ -441,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "3c5b45b2_d0611221",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-10T18:54:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure if making the snackbar to be part of the hostlist update action feels like the right logical grouping to me. \n\nA snackbar is a UI-centric concept whereas the update action can exist independently of the UI that causes that action to happen. \n\nPattern-wise, I don\u0027t think we can assume all action creators should have their snackbars shown during async action creators. ie: the issue list loading UI uses either a snackbar or not a snackbar depending on whether an existing issue list already shows on the page.",
+      "parentUuid": "a7df9387_c72f57cb",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad3853c3_7807fc98",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -1024,6 +1042,24 @@
       "side": 1,
       "message": "Crazy idea: what if we use the action names? Snackbars are always triggered in response to a PRPC request, so it might make sense to associate the two.\n\nIt\u0027s a little awkward with the v0 API since, for example, `UpdateIssue` does both modify the issue and add comments, but we\u0027ll have cleaner separation between those calls in the v3 API.",
       "parentUuid": "225a9946_6fe09ad2",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "928a09f0_4855945e",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-10T18:54:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure we can assume snackbars will always be triggered in response to a pRPC request. There are some cases I could imagine where we might want snackbars outside of pRPC usage: \n\n- Configuring local settings that aren\u0027t saved anywhere. ie: In theory, we could show a snackbar when a user updates their issue list columns. \n- Similar to the above, updating grid view settings or similar. \n\nThey feel like a close but imperfect approximation. I feel like directly using action names for snackbar dispatches would also give the impression that the snackbars are always triggered on certain actions, but this is not necessarily true either.",
+      "parentUuid": "56f70417_95280c1d",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
