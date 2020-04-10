@@ -45,6 +45,7 @@ func NewSchedulableLabels() *SchedulableLabels {
 			AudioBox:               new(bool),
 			AudioLoopbackDongle:    new(bool),
 			Camerabox:              new(bool),
+			CameraboxFacing:        nil,
 			Chameleon:              new(bool),
 			Conductive:             new(bool),
 			Huddly:                 new(bool),
