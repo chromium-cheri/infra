@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "aa2dd011_d8bf96fc",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-10T22:21:09Z",
+      "side": 1,
+      "message": "Done. 24px.",
+      "parentUuid": "e2a4889b_1b933377",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ec69f01_756ca9b5",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -459,6 +477,24 @@
     },
     {
       "key": {
+        "uuid": "dba5fafc_ac630e76",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-10T22:21:09Z",
+      "side": 1,
+      "message": "Done.\n\nI think I understand both of your points but would rather keep the snackbar tied with the Hotlist Settings UI for now. It will not cost too much to add this back into the Action Creator if we change our mind in the future and this keeps us away from unintended user-visible side effects.",
+      "parentUuid": "3c5b45b2_d0611221",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad3853c3_7807fc98",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -566,6 +602,30 @@
       "side": 1,
       "message": "SGTM, I think we should try to flesh out our patterns for presentational / container a bit more before adding a bunch of new presentational /container components though.",
       "parentUuid": "d6df048b_02ddbef2",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 18
+      },
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db25b19_7302b03a",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-10T22:21:09Z",
+      "side": 1,
+      "message": "Wrote http://doc/112p44i1hJkb72JSWC4OHFA3gZoP1sRgH0o3o7w6wLlE to capture our discussion and expand upon it.",
+      "parentUuid": "a9a735cf_e527b188",
       "range": {
         "startLine": 263,
         "startChar": 2,
@@ -1060,6 +1120,24 @@
       "side": 1,
       "message": "I\u0027m not sure we can assume snackbars will always be triggered in response to a pRPC request. There are some cases I could imagine where we might want snackbars outside of pRPC usage: \n\n- Configuring local settings that aren\u0027t saved anywhere. ie: In theory, we could show a snackbar when a user updates their issue list columns. \n- Similar to the above, updating grid view settings or similar. \n\nThey feel like a close but imperfect approximation. I feel like directly using action names for snackbar dispatches would also give the impression that the snackbars are always triggered on certain actions, but this is not necessarily true either.",
       "parentUuid": "56f70417_95280c1d",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "899a8292_3fe32c98",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-10T22:21:09Z",
+      "side": 1,
+      "message": "Done. Added a TODO.",
+      "parentUuid": "928a09f0_4855945e",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
