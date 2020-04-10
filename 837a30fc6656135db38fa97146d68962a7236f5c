@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59aebcb6_a1c9e6cc",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-10T18:40:20Z",
+      "side": 1,
+      "message": "We could deduplicate these with a parameterized default clause\n  default:\n    if (value !\u003d\u003d this._hotlist[path]) updatedHotlist[path] \u003d value;\n    break;",
+      "revId": "837a30fc6656135db38fa97146d68962a7236f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

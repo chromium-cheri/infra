@@ -423,6 +423,24 @@
     },
     {
       "key": {
+        "uuid": "a7df9387_c72f57cb",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-10T18:40:20Z",
+      "side": 1,
+      "message": "I still prefer it in the action creator, because it should always show whenever we call `UpdateHotlist`, regardless of what component triggered it.",
+      "parentUuid": "b7f28ac0_3edc4c6e",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad3853c3_7807fc98",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -806,6 +824,24 @@
     },
     {
       "key": {
+        "uuid": "1f6b7725_59c818d4",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-10T18:40:20Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "b92ddd1e_5a579537",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d39b3b02_5c0296a0",
         "filename": "appengine/monorail/static_src/reducers/hotlist.js",
         "patchSetId": 3
@@ -970,6 +1006,24 @@
       "side": 1,
       "message": "Unrelated to this CL, but if we\u0027re planning on discouraging the use of this, we should probably  follow up and actually remove this code, so that we don\u0027t leave a trail of inconsistent patterns. Could we consider filing an issue to do one of: \n\n1) Moving these constants to a separate file? \n2) Creating a specific pattern for defining snackbar names that we\u0027re sure won\u0027t cause collisions.\n\nCollisions between snackbar names are still a relevant issue.",
       "parentUuid": "a81bd2aa_aa7f05b2",
+      "revId": "b515e0716a991fea27736923d96b470a04078558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56f70417_95280c1d",
+        "filename": "appengine/monorail/static_src/reducers/ui.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-10T18:40:20Z",
+      "side": 1,
+      "message": "Crazy idea: what if we use the action names? Snackbars are always triggered in response to a PRPC request, so it might make sense to associate the two.\n\nIt\u0027s a little awkward with the v0 API since, for example, `UpdateIssue` does both modify the issue and add comments, but we\u0027ll have cleaner separation between those calls in the v3 API.",
+      "parentUuid": "225a9946_6fe09ad2",
       "revId": "b515e0716a991fea27736923d96b470a04078558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
