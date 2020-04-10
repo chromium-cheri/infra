@@ -2,12 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package tasks
+package internalcmds
 
 import (
 	"context"
 	"fmt"
-	"infra/cmd/skylab/internal/cmd/utils"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -16,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
+	"infra/cmd/skylab/internal/cmd/utils"
 	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab/internal/userinput"
 	"infra/cmdsupport/cmdlib"
@@ -24,39 +24,60 @@ import (
 
 const dayInMinutes = 24 * 60
 
+// A MaxMinutes is a struct which stores a duration and a human-readable form of it
+//  These MUST be in sync, no checking is performed. Creating new instances is discouraged.
+type MaxMinutes struct {
+	HumanReadable string
+	Minutes       int64
+}
+
 // LeaseDut subcommand: Lease a DUT for debugging.
 var LeaseDut = &subcommands.Command{
 	UsageLine: "lease-dut HOST\n\tskylab lease-dut -model MODEL",
-	ShortDesc: "lease DUT for debugging",
-	LongDesc: `Lease DUT for debugging.
+	ShortDesc: "lease DUT for debugging. Internal use only.",
+	LongDesc: `Lease DUT for debugging. Internal use only;
 
-This subcommand's behavior is subject to change without notice.
-Do not build automation around this subcommand.`,
+This subcommand's behavior is subject to change without notice. Do not use this
+subcommand in automation, or use it at all without signoff from the
+infrastructure team. Use by users outside the infrastructure team is
+deprecated.`,
 	CommandRun: func() subcommands.CommandRun {
-		c := &leaseDutRun{}
-		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
-		c.envFlags.Register(&c.Flags)
-		// use a float so that large values passed on the command line are NOT wrapped.
-		c.Flags.Float64Var(&c.leaseMinutes, "minutes", 60, "Duration of lease.")
-		c.Flags.StringVar(&c.leaseReason, "reason", "", "The reason to perform this lease, it must match crbug.com/NNNN or b/NNNN.")
-		// TODO(gregorynisbet):
-		// if a model is provided, then we necessarily target DUT_POOL_QUOTA and only repair-failed DUTs until
-		// a better policy can be implemented.
-		c.Flags.StringVar(&c.model, "model", "", "Leases may optionally target a model instead of a hostname")
+		// This will not be checked for equivalence. Beware.
+		oneDay := MaxMinutes{
+			HumanReadable: "1 day",
+			Minutes:       dayInMinutes,
+		}
+		c := &LeaseDutRun{MaxDuration: oneDay}
+		c.RegisterFlags()
 		return c
 	},
 }
 
-type leaseDutRun struct {
+// Lease task run, either for the ugly lease-dut path or the cleaner but shorter
+//  get-dut path
+type LeaseDutRun struct {
 	subcommands.CommandRunBase
 	authFlags    authcli.Flags
 	envFlags     skycmdlib.EnvFlags
 	leaseMinutes float64
 	leaseReason  string
 	model        string
+	MaxDuration  MaxMinutes
 }
 
-func (c *leaseDutRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+func (c *LeaseDutRun) RegisterFlags() {
+	c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+	c.envFlags.Register(&c.Flags)
+	// use a float so that large values passed on the command line are NOT wrapped.
+	c.Flags.Float64Var(&c.leaseMinutes, "minutes", 60, "Duration of lease.")
+	c.Flags.StringVar(&c.leaseReason, "reason", "", "The reason to perform this lease, it must match crbug.com/NNNN or b/NNNN.")
+	// TODO(gregorynisbet):
+	// if a model is provided, then we necessarily target DUT_POOL_QUOTA and only repair-failed DUTs until
+	// a better policy can be implemented.
+	c.Flags.StringVar(&c.model, "model", "", "Leases may optionally target a model instead of a hostname")
+}
+
+func (c *LeaseDutRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
 		return 1
@@ -64,7 +85,7 @@ func (c *leaseDutRun) Run(a subcommands.Application, args []string, env subcomma
 	return 0
 }
 
-func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
+func (c *LeaseDutRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	hasOneHostname := len(args) == 1
 	hasModel := c.model != ""
 	if !hasOneHostname && !hasModel {
@@ -73,8 +94,11 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 	if c.leaseMinutes < 0 {
 		return cmdlib.NewUsageError(c.Flags, fmt.Sprintf("minutes to lease (%d) cannot be negative", int64(c.leaseMinutes)))
 	}
-	if c.leaseMinutes >= dayInMinutes {
-		return cmdlib.NewUsageError(c.Flags, "Lease duration (%d minutes) cannot exceed 1 day [%d minutes]", int64(c.leaseMinutes), dayInMinutes)
+	if c.leaseMinutes >= float64(c.MaxDuration.Minutes) {
+		return cmdlib.NewUsageError(
+			c.Flags, "Lease duration (%d minutes) cannot exceed %s [%d minutes]",
+			int64(c.leaseMinutes), c.MaxDuration.HumanReadable, c.MaxDuration.Minutes,
+		)
 	}
 	if len(c.leaseReason) > 30 {
 		return cmdlib.NewUsageError(c.Flags, "the lease reason is limited in 30 characters")
@@ -82,6 +106,7 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 	if userinput.ValidBug(c.leaseReason) {
 		return cmdlib.NewUsageError(c.Flags, "the lease reason must match crbug.com/NNNN or b/NNNN")
 	}
+
 	host := skycmdlib.FixSuspiciousHostname(args[0])
 	if host != args[0] {
 		fmt.Fprintf(a.GetErr(), "correcting (%s) to (%s)\n", args[0], host)
