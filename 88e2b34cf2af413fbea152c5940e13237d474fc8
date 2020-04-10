@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "23428d82_4251a014",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-10T23:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2a1008e_26cea1bf",
+      "range": {
+        "startLine": 749,
+        "startChar": 33,
+        "endLine": 749,
+        "endChar": 46
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c1b1cce_12e4e132",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "69143293_a331ecc2",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-10T23:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1b1cce_12e4e132",
+      "range": {
+        "startLine": 759,
+        "startChar": 17,
+        "endLine": 759,
+        "endChar": 37
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ac28146_cb64fe69",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-10T22:17:21Z",
       "side": 1,
       "message": "I thought we were changing this to member_default_query?",
+      "range": {
+        "startLine": 767,
+        "startChar": 7,
+        "endLine": 767,
+        "endChar": 21
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4e4fcb_8405b460",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-10T23:56:24Z",
+      "side": 1,
+      "message": "Yes, but I was going to do that in a separate CL and rebase this on top. Helps keep each CL within their main purpose without side-effect.",
+      "parentUuid": "4ac28146_cb64fe69",
       "range": {
         "startLine": 767,
         "startChar": 7,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4f15930a_30136fad",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-10T23:56:24Z",
+      "side": 1,
+      "message": "Your comment suggests two changes:\n1) Update ProjectConfig proto definition to use IssuesListColumn and refactor the converter as necessary\n2) Consider creating IssuesListSort message \n\nEither changes should live in a separate CL.\n\nThese suggested changes, while I agree with, is why I didn\u0027t advocate for making ProjectEnvironment a composition of Project and Project.\nFollowing the engdoc you linked, I think it\u0027s not appropriate to have exclusive_label_prefixes and merged_statuses. These should be fields inside the repeated labeldef message and repeated statusdef message.",
+      "parentUuid": "de51f38b_0ba93724",
+      "range": {
+        "startLine": 769,
+        "startChar": 20,
+        "endLine": 769,
+        "endChar": 56
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ebe97b3_e39dacc2",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45cee0c8_4c04a3ea",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-10T23:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ebe97b3_e39dacc2",
+      "range": {
+        "startLine": 771,
+        "startChar": 7,
+        "endLine": 778,
+        "endChar": 58
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
