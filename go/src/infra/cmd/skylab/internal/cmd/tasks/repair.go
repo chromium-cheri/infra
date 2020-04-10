@@ -20,6 +20,8 @@ import (
 	"infra/libs/skylab/swarming"
 )
 
+const dayInMinutes = 24 * 60
+
 // Repair subcommand: Repair hosts.
 var Repair = &subcommands.Command{
 	UsageLine: "repair [HOST...]",
