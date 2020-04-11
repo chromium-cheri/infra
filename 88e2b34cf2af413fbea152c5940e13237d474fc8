@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "fc93f024_61c82b75",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-11T01:03:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df4e4fcb_8405b460",
+      "range": {
+        "startLine": 767,
+        "startChar": 7,
+        "endLine": 767,
+        "endChar": 21
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de51f38b_0ba93724",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Your comment suggests two changes:\n1) Update ProjectConfig proto definition to use IssuesListColumn and refactor the converter as necessary\n2) Consider creating IssuesListSort message \n\nEither changes should live in a separate CL.\n\nThese suggested changes, while I agree with, is why I didn\u0027t advocate for making ProjectEnvironment a composition of Project and Project.\nFollowing the engdoc you linked, I think it\u0027s not appropriate to have exclusive_label_prefixes and merged_statuses. These should be fields inside the repeated labeldef message and repeated statusdef message.",
       "parentUuid": "de51f38b_0ba93724",
+      "range": {
+        "startLine": 769,
+        "startChar": 20,
+        "endLine": 769,
+        "endChar": 56
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea26a1f5_2dfa58b2",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-11T01:03:13Z",
+      "side": 1,
+      "message": "agree they should be in a separate CL\n\nEven if ProjectEnvironnment were not a composition of Project and ProjectConfig, wouldn\u0027t we still have had to make the same decisions for such ProjectEnvironmentRequest.exclusive_label_prefixes and ProjectEnvironmentRequest.default_sort_spec fields?\n\nI agree, given the guidelines in go/apidosdonts, we can also consider not having exclusive_label_prefixes as a repeated scalar.\n\nBut I don\u0027t know if that means they should be represented with LabelDef messages and returned in ListLabelDefs. They are not \u0027resources\u0027 on their own. And LabelDef should hold the full label. how would we convey exclusivity of a certain prefix? It seems like a separate message type would be more appropriate for this case.\n\nI agree with merged_statuses. it seems like that information should be conveyed in StatusDef.\n \ncurrently a Status that means \u0027merged\u0027 can technically be a type \u0027open\u0027 or \u0027closed\u0027. https://screenshot.googleplex.com/qjKZecdE0vJ\n\nIf we were to add the \u0027merge\u0027 behavior to the StatusDef message, it seems to make the most sense to add it to the StatusDefType enum. \nBut this would change the behavior slightly in that a status could only be open, closed, or merged and not, as it currently is, (open and merged) or (closed and merged). \n\nSo a query for open issues only, would not return issues with closed or merged statuses. Despite this and considering that all projects I\u0027ve looked at have their merge statuses as statuses that are also closed anyways, this behavior change seems fine to me. \nIt seems everyone considers merged issues as \u0027not open\u0027 issues despite our tool never forcing them to define it like that. So this behavior change that removes the (open and merged) option won\u0027t affect our users AFAICT.\n\nThere are other things I haven\u0027t thought deeply about though, like how open/closed issues are visually represented in the SPA. If an issue is merged, I assume it\u0027s fine that SPA would cross it out would like it would cross out a closed issue when it\u0027s referenced in a comment.",
+      "parentUuid": "4f15930a_30136fad",
       "range": {
         "startLine": 769,
         "startChar": 20,
