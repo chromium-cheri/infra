@@ -15,6 +15,7 @@ _sym_db = _symbol_database.Default()
 from google_proto.google.api import field_behavior_pb2 as google__proto_dot_google_dot_api_dot_field__behavior__pb2
 from google_proto.google.api import resource_pb2 as google__proto_dot_google_dot_api_dot_resource__pb2
 from api.v1.api_proto import user_objects_pb2 as api_dot_v1_dot_api__proto_dot_user__objects__pb2
+from api.v1.api_proto import project_objects_pb2 as api_dot_v1_dot_api__proto_dot_project__objects__pb2
 
 
 DESCRIPTOR = _descriptor.FileDescriptor(
@@ -22,9 +23,9 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='monorail.v1',
   syntax='proto3',
   serialized_options=None,
-  serialized_pb=_b('\n\x1c\x61pi/v1/api_proto/users.proto\x12\x0bmonorail.v1\x1a,google_proto/google/api/field_behavior.proto\x1a&google_proto/google/api/resource.proto\x1a#api/v1/api_proto/user_objects.proto\":\n\x0eGetUserRequest\x12(\n\x04name\x18\x01 \x01(\tB\x1a\xfa\x41\x14\n\x12\x61pi.crbug.com/User\xe0\x41\x02\"A\n\x14\x42\x61tchGetUsersRequest\x12)\n\x05names\x18\x01 \x03(\tB\x1a\xfa\x41\x14\n\x12\x61pi.crbug.com/User\xe0\x41\x02\"9\n\x15\x42\x61tchGetUsersResponse\x12 \n\x05users\x18\x01 \x03(\x0b\x32\x11.monorail.v1.User2\x9e\x01\n\x05Users\x12;\n\x07GetUser\x12\x1b.monorail.v1.GetUserRequest\x1a\x11.monorail.v1.User\"\x00\x12X\n\rBatchGetUsers\x12!.monorail.v1.BatchGetUsersRequest\x1a\".monorail.v1.BatchGetUsersResponse\"\x00\x62\x06proto3')
+  serialized_pb=_b('\n\x1c\x61pi/v1/api_proto/users.proto\x12\x0bmonorail.v1\x1a,google_proto/google/api/field_behavior.proto\x1a&google_proto/google/api/resource.proto\x1a#api/v1/api_proto/user_objects.proto\x1a&api/v1/api_proto/project_objects.proto\":\n\x0eGetUserRequest\x12(\n\x04name\x18\x01 \x01(\tB\x1a\xfa\x41\x14\n\x12\x61pi.crbug.com/User\xe0\x41\x02\"A\n\x14\x42\x61tchGetUsersRequest\x12)\n\x05names\x18\x01 \x03(\tB\x1a\xfa\x41\x14\n\x12\x61pi.crbug.com/User\xe0\x41\x02\"9\n\x15\x42\x61tchGetUsersResponse\x12 \n\x05users\x18\x01 \x03(\x0b\x32\x11.monorail.v1.User\"G\n\x1e\x46\x65tchUserProjectMembersRequest\x12%\n\x04user\x18\x01 \x01(\tB\x17\xfa\x41\x14\n\x12\x61pi.crbug.com/User\"Z\n\x1f\x46\x65tchUserProjectMembersResponse\x12\x37\n\x13project_memberships\x18\x01 \x03(\x0b\x32\x1a.monorail.v1.ProjectMember2\x96\x02\n\x05Users\x12;\n\x07GetUser\x12\x1b.monorail.v1.GetUserRequest\x1a\x11.monorail.v1.User\"\x00\x12X\n\rBatchGetUsers\x12!.monorail.v1.BatchGetUsersRequest\x1a\".monorail.v1.BatchGetUsersResponse\"\x00\x12v\n\x17\x46\x65tchUserProjectMembers\x12+.monorail.v1.FetchUserProjectMembersRequest\x1a,.monorail.v1.FetchUserProjectMembersResponse\"\x00\x62\x06proto3')
   ,
-  dependencies=[google__proto_dot_google_dot_api_dot_field__behavior__pb2.DESCRIPTOR,google__proto_dot_google_dot_api_dot_resource__pb2.DESCRIPTOR,api_dot_v1_dot_api__proto_dot_user__objects__pb2.DESCRIPTOR,])
+  dependencies=[google__proto_dot_google_dot_api_dot_field__behavior__pb2.DESCRIPTOR,google__proto_dot_google_dot_api_dot_resource__pb2.DESCRIPTOR,api_dot_v1_dot_api__proto_dot_user__objects__pb2.DESCRIPTOR,api_dot_v1_dot_api__proto_dot_project__objects__pb2.DESCRIPTOR,])
 
 
 
@@ -55,8 +56,8 @@ _GETUSERREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=168,
-  serialized_end=226,
+  serialized_start=208,
+  serialized_end=266,
 )
 
 
@@ -86,8 +87,8 @@ _BATCHGETUSERSREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=228,
-  serialized_end=293,
+  serialized_start=268,
+  serialized_end=333,
 )
 
 
@@ -117,14 +118,79 @@ _BATCHGETUSERSRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=295,
-  serialized_end=352,
+  serialized_start=335,
+  serialized_end=392,
+)
+
+
+_FETCHUSERPROJECTMEMBERSREQUEST = _descriptor.Descriptor(
+  name='FetchUserProjectMembersRequest',
+  full_name='monorail.v1.FetchUserProjectMembersRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='user', full_name='monorail.v1.FetchUserProjectMembersRequest.user', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=_b("").decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=_b('\372A\024\n\022api.crbug.com/User'), file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=394,
+  serialized_end=465,
+)
+
+
+_FETCHUSERPROJECTMEMBERSRESPONSE = _descriptor.Descriptor(
+  name='FetchUserProjectMembersResponse',
+  full_name='monorail.v1.FetchUserProjectMembersResponse',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='project_memberships', full_name='monorail.v1.FetchUserProjectMembersResponse.project_memberships', index=0,
+      number=1, type=11, cpp_type=10, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=467,
+  serialized_end=557,
 )
 
 _BATCHGETUSERSRESPONSE.fields_by_name['users'].message_type = api_dot_v1_dot_api__proto_dot_user__objects__pb2._USER
+_FETCHUSERPROJECTMEMBERSRESPONSE.fields_by_name['project_memberships'].message_type = api_dot_v1_dot_api__proto_dot_project__objects__pb2._PROJECTMEMBER
 DESCRIPTOR.message_types_by_name['GetUserRequest'] = _GETUSERREQUEST
 DESCRIPTOR.message_types_by_name['BatchGetUsersRequest'] = _BATCHGETUSERSREQUEST
 DESCRIPTOR.message_types_by_name['BatchGetUsersResponse'] = _BATCHGETUSERSRESPONSE
+DESCRIPTOR.message_types_by_name['FetchUserProjectMembersRequest'] = _FETCHUSERPROJECTMEMBERSREQUEST
+DESCRIPTOR.message_types_by_name['FetchUserProjectMembersResponse'] = _FETCHUSERPROJECTMEMBERSRESPONSE
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
 GetUserRequest = _reflection.GeneratedProtocolMessageType('GetUserRequest', (_message.Message,), dict(
@@ -148,9 +214,24 @@ BatchGetUsersResponse = _reflection.GeneratedProtocolMessageType('BatchGetUsersR
   ))
 _sym_db.RegisterMessage(BatchGetUsersResponse)
 
+FetchUserProjectMembersRequest = _reflection.GeneratedProtocolMessageType('FetchUserProjectMembersRequest', (_message.Message,), dict(
+  DESCRIPTOR = _FETCHUSERPROJECTMEMBERSREQUEST,
+  __module__ = 'api.v1.api_proto.users_pb2'
+  # @@protoc_insertion_point(class_scope:monorail.v1.FetchUserProjectMembersRequest)
+  ))
+_sym_db.RegisterMessage(FetchUserProjectMembersRequest)
+
+FetchUserProjectMembersResponse = _reflection.GeneratedProtocolMessageType('FetchUserProjectMembersResponse', (_message.Message,), dict(
+  DESCRIPTOR = _FETCHUSERPROJECTMEMBERSRESPONSE,
+  __module__ = 'api.v1.api_proto.users_pb2'
+  # @@protoc_insertion_point(class_scope:monorail.v1.FetchUserProjectMembersResponse)
+  ))
+_sym_db.RegisterMessage(FetchUserProjectMembersResponse)
+
 
 _GETUSERREQUEST.fields_by_name['name']._options = None
 _BATCHGETUSERSREQUEST.fields_by_name['names']._options = None
+_FETCHUSERPROJECTMEMBERSREQUEST.fields_by_name['user']._options = None
 
 _USERS = _descriptor.ServiceDescriptor(
   name='Users',
@@ -158,8 +239,8 @@ _USERS = _descriptor.ServiceDescriptor(
   file=DESCRIPTOR,
   index=0,
   serialized_options=None,
-  serialized_start=355,
-  serialized_end=513,
+  serialized_start=560,
+  serialized_end=838,
   methods=[
   _descriptor.MethodDescriptor(
     name='GetUser',
@@ -177,6 +258,15 @@ _USERS = _descriptor.ServiceDescriptor(
     containing_service=None,
     input_type=_BATCHGETUSERSREQUEST,
     output_type=_BATCHGETUSERSRESPONSE,
+    serialized_options=None,
+  ),
+  _descriptor.MethodDescriptor(
+    name='FetchUserProjectMembers',
+    full_name='monorail.v1.Users.FetchUserProjectMembers',
+    index=2,
+    containing_service=None,
+    input_type=_FETCHUSERPROJECTMEMBERSREQUEST,
+    output_type=_FETCHUSERPROJECTMEMBERSRESPONSE,
     serialized_options=None,
   ),
 ])
