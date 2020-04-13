@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ac71f77a_54993455",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T23:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1a7c0f_7c1a15da",
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ea0e68c_798131d1",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf117d5f_7ddfd743",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T23:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea0e68c_798131d1",
+      "range": {
+        "startLine": 339,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 42
+      },
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -74,6 +116,24 @@
       "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f386adb0_8bec3499",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T23:04:56Z",
+      "side": 1,
+      "message": "Yup, what Joanna said. Autocomplete visible is also (separately from this boolean) affected by obscured usernames. (ie: you can\u0027t autocomplete a user you can\u0027t see the full name of) But that\u0027s different from this boolean which offers a more explicit way for a given user to be removed from autocomplete.",
+      "parentUuid": "debe2dc9_c614c182",
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -124,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "f5dadb49_35a4a809",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T23:04:56Z",
+      "side": 1,
+      "message": "Done. Would appreciate a second look at how I converted this boolean into an enum since I\u0027m not super familiar with recommended patterns for that.",
+      "parentUuid": "a991d087_98d571cb",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 6
+      },
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff0ea17e_950169e3",
         "filename": "appengine/monorail/api/v1/api_proto/users.proto",
         "patchSetId": 2
@@ -171,6 +255,30 @@
     },
     {
       "key": {
+        "uuid": "bcc64ef5_b94c3f97",
+        "filename": "appengine/monorail/api/v1/api_proto/users.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T23:04:56Z",
+      "side": 1,
+      "message": "Going with Gather for consistency, per jessan@\u0027s comment.",
+      "parentUuid": "62354083_9c323fa7",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "777bea8f_83f7d2b6",
         "filename": "appengine/monorail/api/v1/api_proto/users.proto",
         "patchSetId": 2
@@ -203,6 +311,24 @@
       "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4571deb6_cd2c3315",
+        "filename": "appengine/monorail/api/v1/api_proto/users.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T23:04:56Z",
+      "side": 1,
+      "message": "Done. I appreciate the more readable name suggestion!",
+      "parentUuid": "29718a85_6e012ccb",
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
