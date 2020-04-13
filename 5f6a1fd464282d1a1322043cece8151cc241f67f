@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fb5aab8_8ee25fea",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-13T23:54:13Z",
+      "side": 1,
+      "message": "nit: had",
+      "range": {
+        "startLine": 166,
+        "startChar": 17,
+        "endLine": 166,
+        "endChar": 18
+      },
+      "revId": "5f6a1fd464282d1a1322043cece8151cc241f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1805a04c_fe5b4a32",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-13T23:54:13Z",
+      "side": 1,
+      "message": "I\u0027m concerned that this will short-circuit some rules that would have been working before because one rule had an error. What do you think?",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 9
+      },
+      "revId": "5f6a1fd464282d1a1322043cece8151cc241f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
