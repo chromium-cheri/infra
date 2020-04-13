@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "16c36cfa_fb75a3fc",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T20:02:17Z",
+      "side": 1,
+      "message": "SGTM. Yes, I meant to say \"meansOpen\", not \"isOpen\". \n\n\u003e I still could not figure out where merged gets treated as closed in the backend though. \n\u003e calculations of \u0027means_open\" never seem to take into account \u0027merged\u0027 in the backend. Perhaps \n\u003e I\u0027m looking in the wrong places?\n\nI\u0027m not sure Monorail forces merged issues to be closed at all. ie: here, on dev, I configured a \"Merged\" status that has meansOpen\u003dtrue: https://monorail-dev.appspot.com/p/monorail/adminStatuses I think it\u0027s supposed to be up to the project owners whether a duplicate issue should be closed or open, based on status type.",
+      "parentUuid": "3fa958cb_17f8bff0",
+      "range": {
+        "startLine": 769,
+        "startChar": 20,
+        "endLine": 769,
+        "endChar": 56
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ebe97b3_e39dacc2",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
