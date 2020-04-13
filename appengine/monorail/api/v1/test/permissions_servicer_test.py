@@ -34,8 +34,11 @@ class PermissionsServicerTest(unittest.TestCase):
     self.permissions_svcr = permissions_servicer.PermissionsServicer(
         self.services, make_rate_limiter=False)
     self.user_1 = self.services.user.TestAddUser('goose_1@example.com', 111)
+    self.user_2 = self.services.user.TestAddUser(
+        'groundskeeper_1@example.com', 112)
     self.hotlist_1 = self.services.features.TestAddHotlist(
-        'ThingsToBreak', owner_ids=[self.user_1.user_id])
+        'ThingsToBreak',
+        owner_ids=[self.user_1.user_id])
 
   def CallWrapped(self, wrapped_handler, *args, **kwargs):
     return wrapped_handler.wrapped(self.permissions_svcr, *args, **kwargs)
@@ -58,6 +61,26 @@ class PermissionsServicerTest(unittest.TestCase):
                 permission_objects_pb2.Permission.Value('HOTLIST_ADMINISTER'),
                 permission_objects_pb2.Permission.Value('HOTLIST_EDIT'),
             ])
+    ]
+    self.assertEqual(
+        response,
+        permissions_pb2.BatchGetPermissionSetsResponse(
+            permission_sets=expected_permission_sets))
+
+  def testGetPermissionSet_UserHasNoAccess(self):
+    """We return empty PermissionSets for a user without access."""
+    hotlist_1_name = 'hotlists/%s' % self.hotlist_1.hotlist_id
+    request = permissions_pb2.BatchGetPermissionSetsRequest(
+        names=[hotlist_1_name])
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_2.email)
+    mc.LookupLoggedInUserPerms(None)
+    response = self.CallWrapped(
+        self.permissions_svcr.BatchGetPermissionSets, mc, request)
+
+    expected_permission_sets = [
+        permission_objects_pb2.PermissionSet(
+            resource=hotlist_1_name)
     ]
     self.assertEqual(
         response,
