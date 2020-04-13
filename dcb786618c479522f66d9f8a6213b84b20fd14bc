@@ -22,6 +22,30 @@
       "revId": "dcb786618c479522f66d9f8a6213b84b20fd14bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a31525_3ced0a0b",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-13T16:25:26Z",
+      "side": 1,
+      "message": "good suggestion, thank you. Also updated the code for status to be clearer now",
+      "parentUuid": "95ab0387_1c42a101",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 8
+      },
+      "revId": "dcb786618c479522f66d9f8a6213b84b20fd14bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
