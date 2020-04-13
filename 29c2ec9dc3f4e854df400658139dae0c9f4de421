@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1a7c0f_7c1a15da",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-13T20:21:15Z",
+      "side": 1,
+      "message": "comment per each value in the enum",
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea0e68c_798131d1",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-13T20:21:15Z",
+      "side": 1,
+      "message": "Could you add a little more context about where this comes from and who can see it?",
+      "range": {
+        "startLine": 339,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 42
+      },
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0d2257f_47ad28d4",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-13T20:21:15Z",
+      "side": 1,
+      "message": "Is this global or related to the user who is issuing the request?",
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "777bea8f_83f7d2b6",
+        "filename": "appengine/monorail/api/v1/api_proto/users.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-13T20:21:15Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t see this in the design doc before\n\n1. This probably should live in frontend.proto\n2. I\u0027d recommend we name this Gather* rather than Fetch (per my comment that applied to Kevin\u0027s method also)\n2.1. I\u0027m not 100% sure on best naming conventions for custom methods, but I\u0027d personally find GatherProjectMembersForUser more readable (or Memberships rather than Members)",
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
