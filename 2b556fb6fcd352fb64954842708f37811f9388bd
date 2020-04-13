@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c9beece_23ba4c0a",
+        "filename": "appengine/monorail/api/v1/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-13T18:55:39Z",
+      "side": 1,
+      "message": "We didn\u0027t realize until later but these should be of the form\n```\n# type: (\u003carg1\u003e, \u003carg2\u003e) -\u003e \u003creturns\u003e\n```\nhttps://mypy.readthedocs.io/en/stable/python2.html\n\nwe\u0027re following it for all new code and changing whenever we touch old code",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "2b556fb6fcd352fb64954842708f37811f9388bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e9d99fb_41d9709c",
+        "filename": "appengine/monorail/api/v1/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-13T18:55:39Z",
+      "side": 1,
+      "message": "please remove since `parent` is not a thing in the ListProjectsRequest\n\n(FYI could also add in the page_token exception cases in now since we already know the errors and make sure it\u0027s not forgotten later. up to you.\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/hotlists_servicer.py;l\u003d40?q\u003dListHotlistI\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F)",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "2b556fb6fcd352fb64954842708f37811f9388bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64aac629_1fe363a3",
+        "filename": "appengine/monorail/api/v1/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-13T18:55:39Z",
+      "side": 1,
+      "message": "Could you add a TODO in ListProjects here:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d244?q\u003dListProjects\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nattached to the following bug:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d7508\n\nabout how permission checking should be done directly in ListProjects, following the pattern mentioned in the bug.",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "2b556fb6fcd352fb64954842708f37811f9388bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
