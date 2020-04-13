@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "3fa958cb_17f8bff0",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-13T19:55:35Z",
+      "side": 1,
+      "message": "confirmed with Tiff offline that \"isOpen\" was meant to be \"means_open\". \nI still could not figure out where merged gets treated as closed in the backend though. calculations of \u0027means_open\" never seem to take into account \u0027merged\u0027 in the backend. Perhaps I\u0027m looking in the wrong places?\nBut it sounds like this change of moving \u0027merged\u0027 stated into the StatusDef message would either have zero or unnoticeable-given-current-use-cases disruptions.\n\nIf no one objects, these two changes can be made in follow-up CLs with TODOs in this one",
+      "parentUuid": "73c65a9f_c5391a07",
+      "range": {
+        "startLine": 769,
+        "startChar": 20,
+        "endLine": 769,
+        "endChar": 56
+      },
+      "revId": "88e2b34cf2af413fbea152c5940e13237d474fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ebe97b3_e39dacc2",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
