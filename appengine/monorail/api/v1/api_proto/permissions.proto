@@ -29,7 +29,7 @@ service Permissions {
 }
 
 
-// Request message for the GetPermissionSet emthod.
+// Request message for the GetPermissionSet method.
 // Next available tag: 2
 message GetPermissionSetRequest {
   // The resource name of the resource permissions to retrieve.
