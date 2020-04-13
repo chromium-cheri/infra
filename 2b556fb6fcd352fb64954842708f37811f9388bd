@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a273761_0d923d3f",
+        "filename": "appengine/monorail/api/v1/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T20:03:36Z",
+      "side": 1,
+      "message": "Done, edited ListIssueTemplates as well since that\u0027s where I copied this from.",
+      "parentUuid": "4c9beece_23ba4c0a",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "2b556fb6fcd352fb64954842708f37811f9388bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e9d99fb_41d9709c",
         "filename": "appengine/monorail/api/v1/projects_servicer.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7b70b9ee_ecd45bd4",
+        "filename": "appengine/monorail/api/v1/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T20:03:36Z",
+      "side": 1,
+      "message": "Done, added the token exception as well.",
+      "parentUuid": "7e9d99fb_41d9709c",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "2b556fb6fcd352fb64954842708f37811f9388bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64aac629_1fe363a3",
         "filename": "appengine/monorail/api/v1/projects_servicer.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "2b556fb6fcd352fb64954842708f37811f9388bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1158bae7_ed127249",
+        "filename": "appengine/monorail/api/v1/projects_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-13T20:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64aac629_1fe363a3",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 53,
+        "endChar": 45
+      },
+      "revId": "2b556fb6fcd352fb64954842708f37811f9388bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
