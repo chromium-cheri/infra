@@ -82,6 +82,29 @@
     },
     {
       "key": {
+        "uuid": "ff0ea17e_950169e3",
+        "filename": "appengine/monorail/api/v1/api_proto/users.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-04-13T21:26:20Z",
+      "side": 1,
+      "message": "Would it make sense to use \"Get\" instead of \"Fetch\" here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "29c2ec9dc3f4e854df400658139dae0c9f4de421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "777bea8f_83f7d2b6",
         "filename": "appengine/monorail/api/v1/api_proto/users.proto",
         "patchSetId": 2
