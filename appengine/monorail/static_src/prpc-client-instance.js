@@ -8,9 +8,11 @@
  */
 
 import AutoRefreshPrpcClient from 'prpc.js';
+import {openIdToken} from 'shared/current-user.js';
 
 // TODO(crbug.com/monorail/5049): Remove usage of window.CS_env here.
 export const prpcClient = new AutoRefreshPrpcClient(
   window.CS_env ? window.CS_env.token : '',
   window.CS_env ? window.CS_env.tokenExpiresSec : 0,
+  openIdToken,
 );

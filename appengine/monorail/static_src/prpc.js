@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import '@chopsui/prpc-client/prpc-client.js';
+import {openIdToken} from 'shared/current-user.js';
 
 /**
  * @fileoverview pRPC-related helper functions.
@@ -49,8 +50,11 @@ export default class AutoRefreshPrpcClient {
    * @return {Object} The pRPC API response.
    */
   call(service, method, message) {
+    console.log(openIdToken);
+    console.log(this.openIdToken);
+    console.log('in call');
     return this.ensureTokenIsValid().then(() => {
-      const headers = {'X-Xsrf-Token': this.token};
+      const headers = {'X-Xsrf-Token': this.token, 'Authourization': `Bearer ${openIdToken}`};
       return this.prpcClient.call(service, method, message, headers);
     });
   }

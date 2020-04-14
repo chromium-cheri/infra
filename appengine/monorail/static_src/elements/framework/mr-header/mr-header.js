@@ -206,29 +206,32 @@ export class MrHeader extends connectStore(LitElement) {
    * @return {TemplateResult}
    */
   _renderAccount() {
-    if (!this.userDisplayName) {
-      return html`<a href=${this.loginUrl}>Sign in</a>`;
+     if (!this.displayName) {
+       return html`<a href="#" @click=${this._logInUser}>Sign in</a>`;
     }
-
     return html`
       <mr-account-dropdown
-        .userDisplayName=${this.userDisplayName}
-        .logoutUrl=${this.logoutUrl}
-        .loginUrl=${this.loginUrl}
+        .userDisplayName=${this.displayName}
       ></mr-account-dropdown>
     `;
+  }
+
+  _logInUser() {
+    this.dispatchEvent(new CustomEvent('logIn', {
+      bubbles: true,
+      composed: true,
+    }));
   }
 
   /** @override */
   static get properties() {
     return {
-      loginUrl: {type: String},
-      logoutUrl: {type: String},
       projectName: {type: String},
       // Project thumbnail is set separately from presentationConfig to prevent
       // "flashing" logo when navigating EZT pages.
       projectThumbnailUrl: {type: String},
       userDisplayName: {type: String},
+      displayName: {type: String},
       isSiteAdmin: {type: Boolean},
       userProjects: {type: Object},
       presentationConfig: {type: Object},
@@ -249,6 +252,8 @@ export class MrHeader extends connectStore(LitElement) {
 
     this.presentationConfig = {};
     this.userProjects = {};
+    this.currentUser = {};
+    this.displayName = '';
     this.isSiteAdmin = false;
 
     this.clientLogger = new ClientLogger('mr-header');
@@ -263,6 +268,8 @@ export class MrHeader extends connectStore(LitElement) {
     this.userProjects = userV0.projects(state);
 
     const currentUser = userV0.currentUser(state);
+    this.currentUser = currentUser;
+    this.displayName = currentUser.gapiEmail;
     this.isSiteAdmin = currentUser ? currentUser.isSiteAdmin : false;
 
     const presentationConfig = project.viewedPresentationConfig(state);
@@ -352,9 +359,9 @@ export class MrHeader extends connectStore(LitElement) {
    *   showing which projects a user can switch to.
    */
   get _projectDropdownItems() {
-    const {userProjects, loginUrl} = this;
-    if (!this.userDisplayName) {
-      return [{text: 'Sign in to see your projects', url: loginUrl}];
+    const {userProjects} = this;
+    if (!this.displayName) {
+      return [{text: 'Sign in to see your projects', url: "#", handler: () => this._logInUser()}];
     }
 
     const items = [];

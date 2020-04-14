@@ -25,6 +25,7 @@ import 'elements/help/mr-cue/mr-cue.js';
 import {cueNames} from 'elements/help/mr-cue/cue-helpers.js';
 import 'elements/chops/chops-snackbar/chops-snackbar.js';
 
+import * as currentUser from 'shared/current-user.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 
 const QUERY_PARAMS_THAT_RESET_SCROLL = ['q', 'mode', 'id'];
@@ -71,9 +72,6 @@ export class MrApp extends connectStore(LitElement) {
   render() {
     return html`
       <mr-header
-        .userDisplayName=${this.userDisplayName}
-        .loginUrl=${this.loginUrl}
-        .logoutUrl=${this.logoutUrl}
       ></mr-header>
       <mr-site-banner></mr-site-banner>
       <mr-cue
@@ -95,6 +93,18 @@ export class MrApp extends connectStore(LitElement) {
         `)}
       </div>
     `;
+  }
+
+  async logInHandler() {
+    const userProfile = await currentUser.logInUser();
+    if (userProfile && userProfile.getEmail instanceof Function && userProfile.getEmail()) {
+      await store.dispatch(userV0.fetch(userProfile.getEmail()));
+    }
+  }
+
+  async logOutHandler() {
+    const userProfile = await currentUser.logOutUser();
+    await store.dispatch(userV0.fetch(''));
   }
 
   /**
@@ -148,6 +158,14 @@ export class MrApp extends connectStore(LitElement) {
         return html`<mr-hotlist-settings-page></mr-hotlist-settings-page>`;
       default:
         return;
+    }
+  }
+
+  async firstUpdated(changedProperties) {
+    const userProfile = await currentUser.fetchLoggedInUserProfile()
+    if (userProfile && userProfile.getEmail instanceof Function && userProfile.getEmail()) {
+      console.log(userProfile.getEmail());
+      await store.dispatch(userV0.fetch(userProfile.getEmail()));
     }
   }
 
@@ -208,6 +226,9 @@ export class MrApp extends connectStore(LitElement) {
      * because we don't want to re-render when updating this.
      */
     this._lastContext = undefined;
+
+    this.addEventListener('logIn', this.logInHandler);
+    this.addEventListener('logOut', this.logOutHandler);
   }
 
   /** @override */
