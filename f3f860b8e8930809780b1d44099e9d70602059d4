@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a82f3f5c_2b309541",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-14T04:57:28Z",
+      "side": 1,
+      "message": "This code doesn\u0027t add a scope, it points the auth to the \"system\" LUCI account.\n\nThe \"https://www.googleapis.com/auth/cloud-platform\" scope still needs to be added before that. IMO it\u0027s best to add the scope upfront in main.go together with gs.ReadWriteScopes, see crrev.com/c/1959455.\n\nNote on crrev.com/c/1959455: `authOpts.Method \u003d auth.UserCredentialsMethod` is only needed to be able to upload to gs during local development - it\u0027s not needed for running on the drone. Keep it only if you find it useful.",
+      "range": {
+        "startLine": 134,
+        "startChar": 36,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "f3f860b8e8930809780b1d44099e9d70602059d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5cda40_3ea45096",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/upload-to-gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-14T04:57:28Z",
+      "side": 1,
+      "message": "nit: I find it easier to reason about errors if all annotations from the same function are the same. In particular, in this case annotations from inside useSystemAuth and NewAuthedClient  already tell us that the error is about auth - this annotation can focus on just the dir writer.",
+      "range": {
+        "startLine": 151,
+        "startChar": 36,
+        "endLine": 151,
+        "endChar": 61
+      },
+      "revId": "f3f860b8e8930809780b1d44099e9d70602059d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9def5f99_035924e2",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/gs/gs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-14T04:57:28Z",
+      "side": 1,
+      "message": "It looks to me like MakePath wants a bucket name, not a GS URL: https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/common/gcloud/gs/path.go;l\u003d32;drc\u003dd5c725f3c7d52310973c4debe63f11d06264a6a7?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nI expect the outcome of this MakePath to start with \"gs://gs://\". I recommend validating that this arcane functionality does what you expect it to do in a dummy go binary.",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "f3f860b8e8930809780b1d44099e9d70602059d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
