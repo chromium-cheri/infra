@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1ac271f7_68732168",
+        "filename": "appengine/monorail/api/v1/api_proto/frontend.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-14T19:37:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f4b676_c8e070dc",
+      "revId": "a5eaa48fe373ec6c2e453f2a99da4892f5890c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ec55638_f1f0f0bd",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6cf9df93_a776f1f4",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-14T19:37:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec55638_f1f0f0bd",
+      "range": {
+        "startLine": 329,
+        "startChar": 17,
+        "endLine": 329,
+        "endChar": 26
+      },
+      "revId": "a5eaa48fe373ec6c2e453f2a99da4892f5890c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7bcadac_cb1ca851",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 3
@@ -62,6 +104,30 @@
       "revId": "a5eaa48fe373ec6c2e453f2a99da4892f5890c44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012fc5a3_b6bf8570",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-14T19:37:12Z",
+      "side": 1,
+      "message": "Done, I renamed this enum to \"AutocompleteVisibility\". I also changed EXCLUDE and INCLUDE to HIDDEN and SHOWN to try to match the new name better.",
+      "parentUuid": "c7bcadac_cb1ca851",
+      "range": {
+        "startLine": 348,
+        "startChar": 7,
+        "endLine": 348,
+        "endChar": 28
+      },
+      "revId": "a5eaa48fe373ec6c2e453f2a99da4892f5890c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
