@@ -17,8 +17,22 @@ type RotationProxyServer struct{}
 
 // BatchGetRotations returns rotation information for a request.
 func (rps *RotationProxyServer) BatchGetRotations(ctx context.Context, request *rpb.BatchGetRotationsRequest) (*rpb.BatchGetRotationsResponse, error) {
-	logging.Infof(ctx, "Batch Get Rotations")
-	return &rpb.BatchGetRotationsResponse{}, nil
+	rotations := []*rpb.Rotation{}
+	for _, rotationName := range request.Names {
+		rotation := &rpb.Rotation{}
+		err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+			var err error
+			rotation, err = ds.GetRotation(ctx, rotationName)
+			return err
+		}, nil)
+		if err != nil {
+			return nil, err
+		}
+		rotations = append(rotations, rotation)
+	}
+	return &rpb.BatchGetRotationsResponse{
+		Rotations: rotations,
+	}, nil
 }
 
 // BatchUpdateRotations updates rotation information in Rotation Proxy.
