@@ -23,19 +23,18 @@ func (rps *RotationProxyServer) BatchGetRotations(ctx context.Context, request *
 
 // BatchUpdateRotations updates rotation information in Rotation Proxy.
 func (rps *RotationProxyServer) BatchUpdateRotations(ctx context.Context, request *rpb.BatchUpdateRotationsRequest) (*rpb.BatchUpdateRotationsResponse, error) {
-	// TODO(nqmtuan): Figure out how to make the whole thing transactional.
-	// Cross-group transactions seem to be not supported somehow.
-	// https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/gae/impl/cloud/datastore.go;l=84
-	for _, req := range request.Requests {
-		rotation := req.Rotation
-		err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-			return ds.AddOrUpdateRotation(ctx, rotation)
-		}, nil)
-
-		if err != nil {
-			logging.Errorf(ctx, "Got error: %v", err)
-			return nil, err
+	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		for _, req := range request.Requests {
+			rotation := req.Rotation
+			if err := ds.AddOrUpdateRotation(ctx, rotation); err != nil {
+				return err
+			}
 		}
+		return nil
+	}, nil)
+
+	if err != nil {
+		return nil, err
 	}
 
 	// Construct the response
