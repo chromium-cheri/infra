@@ -22,6 +22,30 @@
       "revId": "d28dc7c8d3c885e8ac92e6426a06abf4c50038a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f67d69f_7a3fbf8d",
+        "filename": "appengine/monorail/api/v1/test/permissions_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-14T18:52:50Z",
+      "side": 1,
+      "message": "Thank you for all of the helpful links! Per our chat, I agree that placing these kinds of in the work_env testListHotlistPermissions is right and looking through them, I see that my use case is already covered. I\u0027ll abandon this CL",
+      "parentUuid": "2be1ec1f_34090d91",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "d28dc7c8d3c885e8ac92e6426a06abf4c50038a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
