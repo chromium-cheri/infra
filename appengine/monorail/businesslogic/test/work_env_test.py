@@ -2385,8 +2385,8 @@ class WorkEnvTest(unittest.TestCase):
 
   # FUTURE: CreateComment()
 
-  def testGetIssueComments_Normal(self):
-    """We can get an existing issue by project_id and local_id."""
+  def testListIssueComments_Normal(self):
+    """We can list comments for an issue."""
     issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111, issue_id=78901)
     self.services.issue.TestAddIssue(issue)
     comment = tracker_pb2.IssueComment(
@@ -2400,6 +2400,9 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual(2, len(actual_comments))
     self.assertEqual('sum', actual_comments[0].content)
     self.assertEqual('more info', actual_comments[1].content)
+
+  def testSafeListIssueComments_Normal(self):
+    pass
 
   # FUTURE: UpdateComment()
 
