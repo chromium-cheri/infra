@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d713b0f0_f3e7882e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T20:59:25Z",
+      "side": 1,
+      "message": "I think rather than add an entire UpdateIssue test, we can add a testAssertUserCanEditAllFieldValues()\n\nAssertUserCanEditAllFieldValues() is not like other _AssertUser...() methods in work_env.py\nand there\u0027s a good amount of logic in it that warrants its own test.",
+      "range": {
+        "startLine": 1658,
+        "startChar": 2,
+        "endLine": 1658,
+        "endChar": 80
+      },
+      "revId": "e60e5b91eb2375453dace446588af4aeaf4cb89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf858d7d_66534688",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T20:59:25Z",
+      "side": 1,
+      "message": "nit: _AssertUserCanEditValueForFieldDef()\nThe unofficial naming convention has been `_AssertUser\u003cpermissions method name\u003e`\nSame applies here and makes sense since we\u0027re passing in a fielddef, not a fieldvalue object.",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "e60e5b91eb2375453dace446588af4aeaf4cb89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f8c5e48_4cd6a84b",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T20:59:25Z",
+      "side": 1,
+      "message": "nit: _AssertUserCanEditAllFieldValues()\nthe name is long and I think we can lose the \u0027custom\u0027 w/out losing clarity\nor _AssertUserCanEditFieldsAndLabels\n\nI would be hesitant to name this the plural version of \"_AssertUserCanEditValueForFieldDef\" because we\u0027re passing in labels.",
+      "range": {
+        "startLine": 194,
+        "startChar": 27,
+        "endLine": 194,
+        "endChar": 33
+      },
+      "revId": "e60e5b91eb2375453dace446588af4aeaf4cb89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388844e5_5f01a7a7",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T20:59:25Z",
+      "side": 1,
+      "message": "_AssertUserCan....() doesn\u0027t need to know what\u0027s being removed/added/cleared. To pass these in here limits how/where this method can be used.\n\nI\u0027d change to\n```\ndef _AssertUserCanEditAllCustomFieldValues(self, config, field_ids, possible_masked_enum_labels)\n```\nI\u0027m sure there\u0027s a better name  out there than \"possible_masked_enum_labels\". Maybe just \u0027labels\u0027 is fine. up to you.",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 196,
+        "endChar": 19
+      },
+      "revId": "e60e5b91eb2375453dace446588af4aeaf4cb89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10719d27_cdb052ee",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T20:59:25Z",
+      "side": 1,
+      "message": "optional nit: when you move this code UpdateIssue below, consider using `extend` instead.\n\n```\nfield_ids \u003d [fv.field_id for fv in field_vals]\nfield_ids.extend([fv.field_id for fv in field_vals_remove])\nfield_ids.extend(fields_clear)\n\n_AssertUserCanEdito....(..., set(field_ids), ..)\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 26
+      },
+      "revId": "e60e5b91eb2375453dace446588af4aeaf4cb89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51e48e11_45b35e90",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T20:59:25Z",
+      "side": 1,
+      "message": "nit:\n```\nenum_fds_by_name \u003d {\n        fd.field_name.lower(): fd.field_id \n        for fd in config.field_defs\n        if fd.field_type is tracker_pb2.FieldTypes.ENUM_TYPE and not fd.is_deleted\n}\n```\n\nhttps://g3doc.corp.google.com/eng/doc/devguide/py/style/index.md?cl\u003dhead#comprehensions-decision\n\n\"Each portion must fit on one line: mapping expression, for clause, filter expression.\"",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 5
+      },
+      "revId": "e60e5b91eb2375453dace446588af4aeaf4cb89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
