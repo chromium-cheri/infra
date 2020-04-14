@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2be1ec1f_34090d91",
+        "filename": "appengine/monorail/api/v1/test/permissions_servicer_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T00:14:01Z",
+      "side": 1,
+      "message": "1)The current behavior is:\nif a user cannot view the Hotlist, a permission exception will be raised.\nif a user can view the Hotlist, but can do nothing else an empty [] is returned\nif the user can do other stuff beyond view, that should be returned e.g. [EDIT, ADMINISTER]\n\n2) I believe my comment here:https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d2772?q\u003dListHotlistP\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\nmay be badly written and misleading. \nThe plan is for \u0027VIEW\u0027 to never be returned as a permission (http://shortn/_FCalsy1Iwh)\nWe don\u0027t want to return [] for Hotlists that the user cannot view. attackers could use this to sniff for existing resources. (e.g. look at which requests return empty PermissionSets and which requests result in \"NOT_FOUND\" exceptions)\nI\u0027ll send a CL to reword the comment\n\n3) I believe the current test is passing and returning an empty PermissionSet, rather than raising a permission exception, because self.hotlist_1 is public. So the user has permission to view it.\n\n\n4) Regarding current behavior mentioned above, I believe GetPermissionSet SHOULD raise permission exceptions for trying to get permissions of something the user cannot even view.\nHowever, I happen to be rethinking BatchGetPermissionSet. For all our other BatchGetFoo rpcs, the plan is we\u0027re ignoring resources that the user cannot view or don\u0027t exist and returning the rest. I think it makes sense to have BatchGetPermissionSet follow the same pattern. IOW, we should add a try-except here:https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/permissions_servicer.py;l\u003d45?q\u003dBatchGetPermissions\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\nto ignore not found or permission exceptions.\n\n\n5) Finally, monorail has many layers e.g. api, work_env, services. In an effort to simplify our tests and remove the need for time consuming small decision making that SWEs need to repeatedly make, we want to do true unit tests, rather than any integration tests. So, even if we did want to return an empty PermissionSet when the user has no permissions, I don\u0027t think we\u0027d want that to be tested with a BatchGetPermissionSets test. It seems this \"check correct outcome for when user has no access\" test would belong in a work_env testListHotlistPermissions.\n\nWe would would want to test the proposed try-except behavior proposed in (4) via a testBatchGetPermissionSets",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 49
+      },
+      "revId": "d28dc7c8d3c885e8ac92e6426a06abf4c50038a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
