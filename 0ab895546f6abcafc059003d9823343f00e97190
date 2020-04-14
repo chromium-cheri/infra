@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5254db9_9374dcbf",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-14T06:58:00Z",
+      "side": 1,
+      "message": "I tested in RPCExplorer and the batch update went well with multiple rotations, with Firestore in Datastore mode. However, while testing with multiple rotations, it is complaining about cross-group transaction needs to enable XG (which is not neccessary). Maybe there is some options in datastore test mode that we need to enable for transactions involving multiple entity groups?",
+      "revId": "0ab895546f6abcafc059003d9823343f00e97190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
