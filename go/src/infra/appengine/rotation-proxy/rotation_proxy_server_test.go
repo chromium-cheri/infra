@@ -11,6 +11,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/appengine/gaetesting"
+	ds "infra/appengine/rotation-proxy/datastore"
 	rpb "infra/appengine/rotation-proxy/proto"
 )
 
@@ -72,7 +73,7 @@ func TestBatchUpdateRotations(t *testing.T) {
 
 		// Checking data in datastore
 		q := datastore.NewQuery("Rotation")
-		dsRotations := []*Rotation{}
+		dsRotations := []*ds.Rotation{}
 		err = datastore.GetAll(ctx, q, &dsRotations)
 		So(err, ShouldBeNil)
 		So(len(dsRotations), ShouldEqual, 1)
@@ -99,7 +100,7 @@ func TestBatchUpdateRotations(t *testing.T) {
 		datastore.GetTestable(ctx).CatchupIndexes()
 		So(err, ShouldBeNil)
 		q := datastore.NewQuery("Rotation")
-		dsRotations := []*Rotation{}
+		dsRotations := []*ds.Rotation{}
 		err = datastore.GetAll(ctx, q, &dsRotations)
 		So(err, ShouldBeNil)
 		So(len(dsRotations), ShouldEqual, 1)

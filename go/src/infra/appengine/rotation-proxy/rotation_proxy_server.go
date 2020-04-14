@@ -7,36 +7,43 @@ package main
 import (
 	"context"
 	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/luci/common/logging"
+	ds "infra/appengine/rotation-proxy/datastore"
 	rpb "infra/appengine/rotation-proxy/proto"
 )
-
-// Rotation is used to store rpb.Rotation in Datastore.
-type Rotation struct {
-	Name  string       `gae:"$id"`
-	Proto rpb.Rotation `gae:"proto,noindex"`
-}
 
 // RotationProxyServer implements the proto service RotationProxyService.
 type RotationProxyServer struct{}
 
 // BatchGetRotations returns rotation information for a request.
 func (rps *RotationProxyServer) BatchGetRotations(ctx context.Context, request *rpb.BatchGetRotationsRequest) (*rpb.BatchGetRotationsResponse, error) {
-	logging.Infof(ctx, "Batch Get Rotations")
-	return &rpb.BatchGetRotationsResponse{}, nil
+	rotations := []*rpb.Rotation{}
+	for _, rotationName := range request.Names {
+		rotation := &rpb.Rotation{}
+		err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+			var err error
+			rotation, err = ds.GetRotation(ctx, rotationName)
+			return err
+		}, nil)
+		if err != nil {
+			return nil, err
+		}
+		rotations = append(rotations, rotation)
+	}
+	return &rpb.BatchGetRotationsResponse{
+		Rotations: rotations,
+	}, nil
 }
 
 // BatchUpdateRotations updates rotation information in Rotation Proxy.
 func (rps *RotationProxyServer) BatchUpdateRotations(ctx context.Context, request *rpb.BatchUpdateRotationsRequest) (*rpb.BatchUpdateRotationsResponse, error) {
-	entities := make([]*Rotation, len(request.Requests))
-	for i, req := range request.Requests {
-		entities[i] = &Rotation{
-			Name:  req.Rotation.Name,
-			Proto: *req.Rotation,
-		}
-	}
 	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		return datastore.Put(ctx, entities)
+		for _, req := range request.Requests {
+			rotation := req.Rotation
+			if err := ds.AddOrUpdateRotation(ctx, rotation); err != nil {
+				return err
+			}
+		}
+		return nil
 	}, nil)
 
 	if err != nil {
