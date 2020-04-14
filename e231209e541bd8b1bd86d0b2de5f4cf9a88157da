@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "53b0140f_cdaa35bd",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T22:38:49Z",
+      "side": 1,
+      "message": "Just making sure we\u0027re on the same page that when v0 paths get removed, this should be changed to ListIssueComments? IOW, i don\u0027t want the \u0027Safe\u0027 quality of it to be marked as special since it should be assumed, as part of a work_env method.",
+      "range": {
+        "startLine": 1449,
+        "startChar": 6,
+        "endLine": 1449,
+        "endChar": 27
+      },
+      "revId": "e231209e541bd8b1bd86d0b2de5f4cf9a88157da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7aaea17_07488ec3",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 2
