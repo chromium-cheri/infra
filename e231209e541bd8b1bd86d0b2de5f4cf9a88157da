@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7aaea17_07488ec3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T22:36:55Z",
+      "side": 1,
+      "message": "OK. SPA still needs to show existence of hidden (deleted or spam) issues and would need to know where in the page to display it. Normal section or under an approval.",
+      "range": {
+        "startLine": 1490,
+        "startChar": 40,
+        "endLine": 1490,
+        "endChar": 73
+      },
+      "revId": "e231209e541bd8b1bd86d0b2de5f4cf9a88157da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5fec4b_8ab16c0e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T22:36:55Z",
+      "side": 1,
+      "message": "Yeah this seems not ideal but I don\u0027t know any alternative, as long as our Comment PB does not have an \u0027is_deleted\u0027 field.\n\nI\u0027m OK with it though, since this is only intended to be called by the API layer, which will always pass this through the ConvertComment(), which would only turn this into Comment.state regardless of whether or not the viewer can view this comment.",
+      "range": {
+        "startLine": 1492,
+        "startChar": 76,
+        "endLine": 1492,
+        "endChar": 79
+      },
+      "revId": "e231209e541bd8b1bd86d0b2de5f4cf9a88157da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34628af_3d2f452a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-14T22:36:55Z",
+      "side": 1,
+      "message": "I looked into what the importer_id was used for since I didn\u0027t know this was added.\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d3074\n\nIt seems like, if we hide user_id we should also hide this.",
+      "range": {
+        "startLine": 1497,
+        "startChar": 41,
+        "endLine": 1497,
+        "endChar": 73
+      },
+      "revId": "e231209e541bd8b1bd86d0b2de5f4cf9a88157da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
