@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/lucictx"
 )
 
 // UploadToGS subcommand: Upload selected directory to Google Storage.
@@ -127,13 +128,37 @@ func runGSUploadStep(ctx context.Context, authFlags authcli.Flags, r phosphorus.
 	return r.GetGsDirectory(), nil
 }
 
+func useSystemAuth(ctx context.Context, authFlags *authcli.Flags) (context.Context, error) {
+	authOpts, err := authFlags.Options()
+	if err != nil {
+		return nil, errors.Annotate(err, "adding auth scopes").Err()
+	}
+
+	authCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
+	if err == nil {
+		// If there's a system account use it (the case of running on Swarming).
+		// Otherwise default to user credentials (the local development case).
+		authOpts.Method = auth.LUCIContextMethod
+		return authCtx, nil
+	}
+	return ctx, nil
+}
+
 // createDirWriter creates a DirWriter for the given paths, first producing an authed client with the given context and flags
 func createDirWriter(ctx context.Context, localPath string, gsPath gs.Path, authFlags *authcli.Flags) (gs.DirWriter, error) {
+	ctx, err := useSystemAuth(ctx, authFlags)
+	if err != nil {
+		return nil, errors.Annotate(err, "authenticating dir writer").Err()
+	}
 	cli, err := gs.NewAuthedClient(ctx, authFlags)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "authenticating dir writer").Err()
 	}
-	return gs.NewDirWriter(localPath, gsPath, cli)
+	dw, err := gs.NewDirWriter(localPath, gsPath, cli)
+	if err != nil {
+		return nil, errors.Annotate(err, "creating dir writer").Err()
+	}
+	return dw, nil
 }
 
 // Gives a list of files and directories under the given path. Intended for
