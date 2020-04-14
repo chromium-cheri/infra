@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c55e386b_6e99ee8e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-14T00:13:21Z",
+      "side": 1,
+      "message": "Fixed in patchset 2.",
+      "parentUuid": "1fb5aab8_8ee25fea",
+      "range": {
+        "startLine": 166,
+        "startChar": 17,
+        "endLine": 166,
+        "endChar": 18
+      },
+      "revId": "5f6a1fd464282d1a1322043cece8151cc241f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1805a04c_fe5b4a32",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
         "patchSetId": 1
