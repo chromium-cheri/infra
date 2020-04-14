@@ -45,6 +45,30 @@
       "revId": "5f6a1fd464282d1a1322043cece8151cc241f67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59704ef4_4caac672",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-14T00:11:01Z",
+      "side": 1,
+      "message": "Yes I think the strategy here is to stop checking left rules when there is one error. I add this `return` here because I was wondering what would happen while we were using the defer function. My understanding is that when one rule panicked, the whole commit would stop checking any rules and will retry all the rules next time.",
+      "parentUuid": "1805a04c_fe5b4a32",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 9
+      },
+      "revId": "5f6a1fd464282d1a1322043cece8151cc241f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
