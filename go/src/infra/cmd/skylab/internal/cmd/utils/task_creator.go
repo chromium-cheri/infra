@@ -23,6 +23,56 @@ type TaskCreator struct {
 	Environment site.Environment
 }
 
+// CommandTaskBuilder builds a command task.
+type CommandTaskBuilder struct {
+	Client              *swarming.Client
+	Environment         *site.Environment
+	TaskName            string
+	CustomTags          []string
+	Args                []string
+	ExpirationSec       int
+	Dimensions          map[string]string
+	ExecutionTimeoutSec int
+}
+
+// convertDimensions converts a string into a form that can be embedded
+// in a swarming task slice.
+func convertDimensions(d map[string]string) []*swarming_api.SwarmingRpcsStringPair {
+	var out []*swarming_api.SwarmingRpcsStringPair
+	for k, v := range d {
+		out = append(out, &swarming_api.SwarmingRpcsStringPair{
+			Key: k, Value: v,
+		})
+	}
+	return out
+}
+
+// Run invokes a command task.
+func (b *CommandTaskBuilder) Run(ctx context.Context) (taskID string, err error) {
+	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
+		ExpirationSecs: int64(b.ExpirationSec),
+		Properties: &swarming_api.SwarmingRpcsTaskProperties{
+			Command:              b.Args,
+			Dimensions:           convertDimensions(b.Dimensions),
+			ExecutionTimeoutSecs: int64(b.ExecutionTimeoutSec),
+		},
+	}}
+	r := &swarming_api.SwarmingRpcsNewTaskRequest{
+		Name:           b.TaskName,
+		Tags:           b.CustomTags,
+		TaskSlices:     slices,
+		Priority:       15,
+		ServiceAccount: b.Environment.ServiceAccount,
+	}
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	resp, err := b.Client.CreateTask(ctx, r)
+	if err != nil {
+		return "", errors.Annotate(err, "failed to create task").Err()
+	}
+	return resp.TaskId, nil
+}
+
 // RepairTask creates admin_repair task for particular DUT
 func (tc *TaskCreator) RepairTask(ctx context.Context, host string, customTags []string, expirationSec int) (taskID string, err error) {
 	c := worker.Command{
