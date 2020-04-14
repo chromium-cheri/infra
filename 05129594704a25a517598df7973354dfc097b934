@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "c25a83f0_153d3915",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-14T15:30:54Z",
+      "side": 1,
+      "message": "datastore.CurrentTransaction(ctx) \u003d\u003d nil",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "05129594704a25a517598df7973354dfc097b934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e485c7_baeb0336",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-14T15:30:54Z",
+      "side": 1,
+      "message": "this whole thing can be just\n\n\tentities :\u003d make([]*Rotation, len(request.Requests))\n\tfor i, req :\u003d range request.Requests {\n\t\tentities[i] \u003d \u0026Rotation{\n\t\t\tName:  rotation.Name,\n\t\t\tProto: *req.Rotation,\n\t\t}\n\t}\n\terr :\u003d datastore.RunInTransaction(ctx, func(ctx context.Context) error {\n\t\treturn datastore.Put(ctx, entities)\n\t}, nil)\n\nwouldn\u0027t it be simpler?",
+      "revId": "05129594704a25a517598df7973354dfc097b934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "651e79b2_727fdf69",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
         "patchSetId": 3
