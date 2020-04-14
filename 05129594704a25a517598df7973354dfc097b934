@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66d09300_638cd05f",
+        "filename": "go/src/infra/appengine/rotation-proxy/datastore/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-14T23:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c25a83f0_153d3915",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "05129594704a25a517598df7973354dfc097b934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30e485c7_baeb0336",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "05129594704a25a517598df7973354dfc097b934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4c07509_6931e214",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-14T23:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30e485c7_baeb0336",
+      "revId": "05129594704a25a517598df7973354dfc097b934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
