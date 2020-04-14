@@ -157,6 +157,83 @@ func TestBatchUpdateRotations(t *testing.T) {
 	})
 }
 
+
+func TestBatchGetRotations(t *testing.T) {
+	ctx := gaetesting.TestingContext()
+
+	person1 := &rpb.OncallPerson{Email: "person1@google.com"}
+	person2 := &rpb.OncallPerson{Email: "person2@google.com"}
+	person3 := &rpb.OncallPerson{Email: "person3@google.com"}
+	person4 := &rpb.OncallPerson{Email: "person4@google.com"}
+	person5 := &rpb.OncallPerson{Email: "person5@google.com"}
+	person6 := &rpb.OncallPerson{Email: "person6@google.com"}
+
+	oncallsShift1 := []*rpb.OncallPerson{person1, person2}
+	startTimeShift1 := &timestamp.Timestamp{Seconds: 111, Nanos: 0}
+	endTimeShift1 := &timestamp.Timestamp{Seconds: 222, Nanos: 0}
+	oncallsShift2 := []*rpb.OncallPerson{person3, person4}
+	startTimeShift2 := &timestamp.Timestamp{Seconds: 333, Nanos: 0}
+	endTimeShift2 := &timestamp.Timestamp{Seconds: 444, Nanos: 0}
+	oncallsShift3 := []*rpb.OncallPerson{person5}
+	startTimeShift3 := &timestamp.Timestamp{Seconds: 555, Nanos: 0}
+	endTimeShift3 := &timestamp.Timestamp{Seconds: 666, Nanos: 0}
+	oncallsShift4 := []*rpb.OncallPerson{person6}
+	startTimeShift4 := &timestamp.Timestamp{Seconds: 777, Nanos: 0}
+	endTimeShift4 := &timestamp.Timestamp{Seconds: 888, Nanos: 0}
+
+	rotation1 := &rpb.Rotation{
+		Name: "rotation1",
+		Shifts: []*rpb.Shift{
+			{
+				Oncalls:   oncallsShift1,
+				StartTime: startTimeShift1,
+				EndTime:   endTimeShift1,
+			},
+			{
+				Oncalls:   oncallsShift3,
+				StartTime: startTimeShift3,
+				EndTime:   endTimeShift3,
+			},
+			{
+				Oncalls:   oncallsShift2,
+				StartTime: startTimeShift2,
+				EndTime:   endTimeShift2,
+			},
+		},
+	}
+
+	rotation2 := &rpb.Rotation{
+		Name: "rotation2",
+		Shifts: []*rpb.Shift{
+			{
+				Oncalls:   oncallsShift4,
+				StartTime: startTimeShift4,
+				EndTime:   endTimeShift4,
+			},
+		},
+	}
+	server := &RotationProxyServer{}
+
+	Convey("batch uget rotations", t, func() {
+		// Insert data
+		updateRequest := &rpb.BatchUpdateRotationsRequest{
+			Requests: []*rpb.UpdateRotationRequest{
+				{Rotation: rotation1},
+				{Rotation: rotation2},
+			},
+		}
+		_, err := server.BatchUpdateRotations(ctx, updateRequest)
+		So(err, ShouldBeNil)
+		datastore.GetTestable(ctx).CatchupIndexes()
+
+		// Get data
+		getRequest := &rpb.BatchGetRotationsRequest{
+			Names: []string{"rotation1", "rotation2"},
+		}
+		_, err = server.BatchGetRotations(ctx, getRequest)
+		So(err, ShouldBeNil)
+	})
+}
 // Compare shift without ID
 func assertShiftsEqual(shift1 *ds.Shift, shift2 *ds.Shift) {
 	So(shift1.StartTime, ShouldResemble, shift2.StartTime)

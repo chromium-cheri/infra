@@ -7,7 +7,9 @@ package datastore
 
 import (
 	"context"
+	"sort"
 
+	ptypes "github.com/golang/protobuf/ptypes"
 	timestamp "github.com/golang/protobuf/ptypes/timestamp"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
@@ -94,4 +96,53 @@ func addShiftsForRotation(ctx context.Context, rotation *Rotation, shifts []*rpb
 		return errors.Annotate(err, "Could not add shifts for rotation %q", rotation.Name).Err()
 	}
 	return nil
+}
+
+// GetRotation retrieves rotation information together with its shifts from datastore.
+func GetRotation(ctx context.Context, rotationName string) (*rpb.Rotation, error) {
+	// Check if the rotation exists.
+	rotation := &Rotation{
+		Name: rotationName,
+	}
+
+	if err := datastore.Get(ctx, rotation); err != nil {
+		return nil, errors.Annotate(err, "Could not find rotation %q", rotationName).Err()
+	}
+
+	// Get shifts for the rotation.
+	q := datastore.NewQuery("Shift").Ancestor(datastore.KeyForObj(ctx, rotation))
+	shifts := []*Shift{}
+	if err := datastore.GetAll(ctx, q, &shifts); err != nil {
+		return nil, errors.Annotate(err, "Could not get current shifts for rotation %q", rotation.Name).Err()
+	}
+
+	sort.Slice(shifts, func(i, j int) bool {
+		return shifts[i].StartTime.Seconds < shifts[j].StartTime.Seconds
+	})
+
+	rpbShifts := []*rpb.Shift{}
+	now := ptypes.TimestampNow()
+
+	for _, shift := range shifts {
+		if shift.EndTime.Seconds < now.Seconds {
+			continue
+		}
+
+		oncalls := []*rpb.OncallPerson{}
+		// We don't use "range" here because we want to get pointers for each element.
+		for i := 0; i < len(shift.Oncalls); i++ {
+			oncalls = append(oncalls, &shift.Oncalls[i])
+		}
+
+		rpbShifts = append(rpbShifts, &rpb.Shift{
+			StartTime: &shift.StartTime,
+			EndTime:   &shift.EndTime,
+			Oncalls:   oncalls,
+		})
+	}
+
+	return &rpb.Rotation{
+		Name:   rotationName,
+		Shifts: rpbShifts,
+	}, nil
 }
