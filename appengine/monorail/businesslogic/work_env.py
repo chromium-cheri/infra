@@ -1445,6 +1445,51 @@ class WorkEnv(object):
 
     return comments
 
+
+  def SafeListIssueComments(self, issue):
+    """Return comments on the viewable issue, removing non-viewable content."""
+    self._AssertUserCanViewIssue(issue)
+
+    with self.mc.profiler.Phase('getting comments for %r' % issue.issue_id):
+      comments = self.services.issue.GetCommentsForIssue(
+          self.mc.cnxn, issue.issue_id)
+    filtered_comments = []
+    for comment in comments:
+      # This code copied from converters.... needs cleanup for work_env context.
+      commenter = users_by_id[comment.user_id]
+
+      _can_flag, is_flagged = permissions.CanFlagComment(
+          comment, commenter, comment_reporters, user_id, perms)
+      can_view = permissions.CanViewComment(
+          comment, commenter, user_id, perms)
+      can_view_inbound_message = permissions.CanViewInboundMessage(
+          comment, user_id, perms)
+      #....end
+
+      # By default, all fields should get filtered out.
+      # i.e. this is a whitelist rather than blacklist to reduce leaking info.
+      filtered_comment = tracker_pb2.IssueComment(
+        id=comment.id,
+        issue_id=comment.issue_id,
+        project_id=comment.project_id,
+        approval_id=comment.approval_id, #ok?
+        timestamp=comment.timestamp,
+        deleted_by=comment.deleted_by, # Need for setting state to deleted. Ok?
+        sequence=comment.sequence,
+        is_spam=is_flagged,
+        is_description=comment.is_description,
+        description_num=comment.description_num,
+        importer_id=comment.importer_id, #ok?
+      )
+      if can_view:
+        filtered_comment.content = comment.content
+        filtered_comment.user_id = comment.user_id
+        filtered_comment.amendments.extend(comment.amendments)
+        filtered_comment.attachments.extend(comment.attachments)
+      if can_view_inbound_message:
+        filtered_comment.inbound_message = comment.inbound_message
+    return filtered_comments
+
   # FUTURE: UpdateComment()
 
   def DeleteComment(self, issue, comment, delete):
