@@ -93,6 +93,30 @@
       "revId": "5f6a1fd464282d1a1322043cece8151cc241f67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ab7e77_aeb950e0",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-14T00:13:28Z",
+      "side": 1,
+      "message": "Okay, maybe that\u0027s okay but I was thinking about those warning that we see in the StackDriver logs repeated over and over: I wonder if those warnings will prevent any progress from being made? Or are those warnings logged somewhere else?",
+      "parentUuid": "59704ef4_4caac672",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 9
+      },
+      "revId": "5f6a1fd464282d1a1322043cece8151cc241f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
