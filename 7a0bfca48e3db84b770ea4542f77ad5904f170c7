@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "22113ed3_8ee67ccc",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-14T16:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31c28913_764138ee",
+      "range": {
+        "startLine": 189,
+        "startChar": 72,
+        "endLine": 189,
+        "endChar": 75
+      },
+      "revId": "7a0bfca48e3db84b770ea4542f77ad5904f170c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "195c813b_e0e71cd0",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-14T16:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b1c1f5_bd983f7d",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 11
+      },
+      "revId": "7a0bfca48e3db84b770ea4542f77ad5904f170c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d022f896_69c791b4",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 2
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "de4114ba_956f7827",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-14T16:08:25Z",
+      "side": 1,
+      "message": "Thanks. I originally implemented this with comment ID and forgot to update this comment.",
+      "parentUuid": "d022f896_69c791b4",
+      "range": {
+        "startLine": 200,
+        "startChar": 19,
+        "endLine": 200,
+        "endChar": 30
+      },
+      "revId": "7a0bfca48e3db84b770ea4542f77ad5904f170c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36cc0c00_638c912a",
         "filename": "appengine/monorail/proto/tracker_pb2.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2020-04-14T00:32:39Z",
       "side": 1,
       "message": "it\u0027s not set in https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/services/issue_svc.py;l\u003d2047?q\u003ddeserializec\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nmaybe switch \u0027always\u0027 with \u0027usually\u0027\nor specify \u0027always set for GetCommentsForIssue\u0027 since it seems likely that we\u0027ll eventually not have a need for the other GetComment* methods.",
+      "range": {
+        "startLine": 309,
+        "startChar": 27,
+        "endLine": 309,
+        "endChar": 44
+      },
+      "revId": "7a0bfca48e3db84b770ea4542f77ad5904f170c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d203df_be9db74c",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-14T16:08:25Z",
+      "side": 1,
+      "message": "Thank you! I missed that case.",
+      "parentUuid": "36cc0c00_638c912a",
       "range": {
         "startLine": 309,
         "startChar": 27,
