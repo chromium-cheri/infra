@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ec7a20e_8ac5df09",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T16:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6240a7e_d520a085",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 7
+      },
+      "revId": "cde24a4531a1f42496b2e6a7a9cb6cfa075ce930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adbd35e8_d05d40c3",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "cde24a4531a1f42496b2e6a7a9cb6cfa075ce930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef180e81_667e30b2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T16:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbd35e8_d05d40c3",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 14
+      },
+      "revId": "cde24a4531a1f42496b2e6a7a9cb6cfa075ce930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
