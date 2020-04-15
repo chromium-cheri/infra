@@ -22,6 +22,30 @@
       "revId": "4b9a7e219dbcc189166589df0ec818228affb35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8ffe64_e78ffcde",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-15T23:23:10Z",
+      "side": 1,
+      "message": "Dope\n\nI\u0027m pulling this work into a separate bug/CL.\n\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d7529\n\nAlso I think this would be useful in *_servicer.py files with all the checking for \u0027REQUIRED\u0027 params etc. \n\nWe have a framework/validate.py file, that I think this could go in: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/validate.py",
+      "parentUuid": "23e12c5d_661791d6",
+      "range": {
+        "startLine": 3602,
+        "startChar": 0,
+        "endLine": 3602,
+        "endChar": 49
+      },
+      "revId": "4b9a7e219dbcc189166589df0ec818228affb35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
