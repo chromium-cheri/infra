@@ -53,6 +53,9 @@ import (
 
 const repairTaskName = "repair"
 const deployTaskName = "deploy"
+const setStateNeedsRepairTaskName = "set_needs_repair"
+
+const gcpProject = "chromeos-skylab"
 
 func main() {
 	log.SetPrefix(fmt.Sprintf("%s: ", filepath.Base(os.Args[0])))
@@ -111,8 +114,6 @@ func parseArgs() *args {
 	return a
 }
 
-const gcpProject = "chromeos-skylab"
-
 func mainInner(a *args) error {
 	ctx := context.Background()
 	// Set up Go logger for LUCI libraries.
@@ -130,11 +131,47 @@ func mainInner(a *args) error {
 		return err
 	}
 	defer i.Close()
+
+	var luciferErr error
+	if needLucifer(a) {
+		luciferErr = luciferFlow(ctx, a, i, annotWriter)
+
+	} else if isSetStateNeedsRepairTask(a) {
+		i.BotInfo.HostState = swmbot.HostNeedsRepair
+	}
+
+	if err := i.Close(); err != nil {
+		return err
+	}
+
+	return luciferErr
+}
+
+func harnessOptions(a *args) []harness.Option {
+	var ho []harness.Option
+	if updatesInventory(a) {
+		ho = append(ho, harness.UpdateInventory(getTaskName(a)))
+	}
+	if a.forceFreshInventory {
+		ho = append(ho, harness.WaitForFreshInventory)
+	}
+	return ho
+}
+
+func needLucifer(a *args) bool {
+	if isSetStateNeedsRepairTask(a) {
+		return false
+	}
+	return true
+}
+
+func luciferFlow(ctx context.Context, a *args, i *harness.Info, annotWriter writeCloser) error {
 	ta := lucifer.TaskArgs{
 		AbortSock:  filepath.Join(i.ResultsDir, "abort_sock"),
 		GCPProject: gcpProject,
 		ResultsDir: i.ResultsDir,
 	}
+
 	if a.logdogAnnotationURL != "" {
 		// Set up FIFO, pipe, and goroutines like so:
 		//
@@ -180,6 +217,7 @@ func mainInner(a *args) error {
 		annotations.BuildStep(annotWriter, "Epilog")
 		annotations.StepLink(annotWriter, "Task results (Stainless)", i.Info.Task.StainlessURL())
 		annotations.StepClosed(annotWriter)
+
 	} else {
 		pa := i.ParserArgs()
 		pa.Failed = luciferErr != nil
@@ -199,22 +237,8 @@ func mainInner(a *args) error {
 			return errors.Wrap(err, "writing results to isolated output file")
 		}
 	}
-	if err := i.Close(); err != nil {
-		return err
-	}
 
 	return luciferErr
-}
-
-func harnessOptions(a *args) []harness.Option {
-	var ho []harness.Option
-	if updatesInventory(a) {
-		ho = append(ho, harness.UpdateInventory(getTaskName(a)))
-	}
-	if a.forceFreshInventory {
-		ho = append(ho, harness.WaitForFreshInventory)
-	}
-	return ho
 }
 
 // updatesInventory returns true if the task(repair/deploy)
@@ -286,6 +310,12 @@ func isDeployTask(a *args) bool {
 func isRepairTask(a *args) bool {
 	task, _ := getAdminTask(a.taskName)
 	return task == repairTaskName
+}
+
+// isStateUpdateTask determines if the given task name corresponds to a repair task.
+func isSetStateNeedsRepairTask(a *args) bool {
+	task, _ := getAdminTask(a.taskName)
+	return task == setStateNeedsRepairTaskName
 }
 
 // runTest runs a test.
