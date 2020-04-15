@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "b41b636a_586853cf",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-15T01:58:23Z",
+      "side": 1,
+      "message": "why do we need a txn in this case?",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849f58bc_d8c79426",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-15T01:58:23Z",
+      "side": 1,
+      "message": "this will cause an internal error if any of the rotations does not exist. It should return a NOT_FOUND error instead.",
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966fad53_3ea3ab7d",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-15T01:58:23Z",
+      "side": 1,
+      "message": "most likely, it will grown to len(rotation.Shifts) elements. Consider prealocating: make([]*rpb.Shift, 0, len(rotation.Shifts))\n\nalso consider https://github.com/golang/go/wiki/SliceTricks#filter-in-place",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6376350b_213a86c5",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 1
@@ -42,6 +105,23 @@
         "endLine": 95,
         "endChar": 45
       },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24b65033_ff11c936",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-15T01:58:23Z",
+      "side": 1,
+      "message": "this mutates a global variable. normally we propagate mutable state via context.\nfortunately, there is already a package for that: https://godoc.org/github.com/luci/luci-go/common/clock/testclock\n\nuse https://godoc.org/github.com/luci/luci-go/common/clock#Now to get the current time",
       "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
