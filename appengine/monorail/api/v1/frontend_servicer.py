@@ -7,9 +7,12 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+from api import resource_name_converters as rnc
 from api.v1 import monorail_servicer
 from api.v1.api_proto import frontend_pb2
+from api.v1.api_proto import project_objects_pb2
 from api.v1.api_proto import frontend_prpc_pb2
+from businesslogic import work_env
 
 
 class FrontendServicer(monorail_servicer.MonorailServicer):
@@ -27,3 +30,43 @@ class FrontendServicer(monorail_servicer.MonorailServicer):
     #     GatherProjectEnvironmentResponse
     """pRPC API method that implements GatherProjectEnvironment."""
     return frontend_pb2.GatherProjectEnvironmentResponse()
+
+  @monorail_servicer.PRPCMethod
+  def GatherProjectMembersForUser(self, mc, request):
+    # type: (MonorailConnection, GatherProjectMembersForUserRequest) ->
+    #     GatherProjectMembersForUserResponse
+    """pRPC API method that implements GatherProjectMembersForUser."""
+
+    user_id = rnc.IngestUserName(mc, request.user, self.services)
+
+    project_memberships = []
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      owner, committer, contributor = we.GatherProjectMembersForUser(user_id)
+
+      for project_id in owner:
+        project_member = self._ProjectMemberForUserRole(
+            mc.cnxn, project_id, user_id, 'OWNER')
+        project_memberships.append(project_member)
+
+      for project_id in committer:
+        project_member = self._ProjectMemberForUserRole(
+            mc.cnxn, project_id, user_id, 'COMITTER')
+        project_memberships.append(project_member)
+
+      for project_id in contributor:
+        project_member = self._ProjectMemberForUserRole(
+            mc.cnxn, project_id, user_id, 'CONTRIBUTOR')
+        project_memberships.append(project_member)
+
+    return frontend_pb2.GatherProjectMembersForUserResponse(
+        project_memberships=project_memberships)
+
+  def _ProjectMemberForUserRole(self, cnxn, project_id, user_id, role):
+    # type: (int, int, str) -> ProjectMember
+    """Private helper for creating ProjectMember objects for roles."""
+    name = rnc.ConvertProjectMemberName(
+        cnxn, project_id, user_id, self.services)
+    return project_objects_pb2.ProjectMember(
+        name=name,
+        role=project_objects_pb2.ProjectMember.ProjectRole.Value(role))

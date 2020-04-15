@@ -320,7 +320,7 @@ message ProjectConfig {
 // Next available tag: 7
 message ProjectMember {
   // Resource name of the Project Member.
-  // project/{project}/members/{user_id}
+  // projects/{project}/members/{user_id}
   string name = 1;
   // The role the user has in the project.
   // Next available tag: 4
