@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58e92174_92b804f2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:07:23Z",
+      "side": 1,
+      "message": "Make this entire if chain a switch case",
+      "revId": "e4e4e295f7272a7644bf20148d9a9a524dfc9edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0336a6_62bd11a7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:07:23Z",
+      "side": 1,
+      "message": "update the comment",
+      "range": {
+        "startLine": 233,
+        "startChar": 36,
+        "endLine": 233,
+        "endChar": 51
+      },
+      "revId": "e4e4e295f7272a7644bf20148d9a9a524dfc9edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f504d897_3bcfdf92",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:07:23Z",
+      "side": 1,
+      "message": "Make these if statements a switch case",
+      "revId": "e4e4e295f7272a7644bf20148d9a9a524dfc9edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e840cbe7_a73c8fee",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:07:23Z",
+      "side": 1,
+      "message": "Make these if statements a switch case",
+      "revId": "e4e4e295f7272a7644bf20148d9a9a524dfc9edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
