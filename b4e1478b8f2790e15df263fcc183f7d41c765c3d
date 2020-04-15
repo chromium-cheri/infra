@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "21da0545_623d19c7",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T21:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee25b08e_3b2ff9fb",
+      "range": {
+        "startLine": 355,
+        "startChar": 5,
+        "endLine": 355,
+        "endChar": 21
+      },
+      "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccbed985_e1fb00c0",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcef898_b73b3f2e",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T21:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbed985_e1fb00c0",
+      "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e529d45e_84e34238",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T21:39:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06589dba_af987d13",
+      "range": {
+        "startLine": 468,
+        "startChar": 5,
+        "endLine": 468,
+        "endChar": 13
+      },
+      "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
