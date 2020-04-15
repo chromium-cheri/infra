@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37784e19_78f933cb",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-15T06:29:25Z",
+      "side": 1,
+      "message": "nit: here we have only one condition. An if-statement would be less code\n\n  if first :\u003d err.(errors.MultiError); first \u003d\u003d NoSuchEntity {\n    return ...\n  }\n  return ...",
+      "revId": "3c07d7d20328d5e9a96784dcdc0f99e154ec5f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

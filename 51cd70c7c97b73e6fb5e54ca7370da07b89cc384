@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8b295268_885aca03",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-04-15T06:29:25Z",
+      "side": 1,
+      "message": "they wouldn\u0027t get corrupted, but txn helps if you want to see a consistent state across entity groups.",
+      "parentUuid": "d772b583_9c7b2040",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "849f58bc_d8c79426",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 1
