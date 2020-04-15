@@ -15,6 +15,7 @@ from api.v1.api_proto import feature_objects_pb2
 from api.v1.api_proto import hotlists_pb2
 from api.v1.api_proto import hotlists_prpc_pb2
 from businesslogic import work_env
+from features import features_constants
 from framework import exceptions
 from tracker import tracker_constants
 
@@ -37,9 +38,17 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
       Raises:
         NoSuchHotlistException if the hotlist is not found.
         PermissionException if the user is not allowed to view the hotlist.
-        InputException if the request.page_token is invalid or the request does
-          not match the previous request that provided the given page_token.
+        InputException if the request.page_token is invalid, the request does
+          not match the previous request that provided the given page_token, or
+          the page_size is a negative value.
     """
+    if request.page_size < 0:
+      raise exceptions.InputException('`page_size` cannot be negative.')
+    page_size = request.page_size
+    if (not request.page_size or
+        request.page_size > features_constants.DEFAULT_RESULTS_PER_PAGE):
+      page_size = features_constants.DEFAULT_RESULTS_PER_PAGE
+
     hotlist_id = rnc.IngestHotlistName(request.parent)
 
     # TODO(crbug/monorail/7104): take start from request.page_token
@@ -47,16 +56,15 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
     sort_spec = request.order_by.replace(',', ' ')
 
     with work_env.WorkEnv(mc, self.services) as we:
-      visible_hotlist_items, _harmonized_config = we.ListHotlistItems(
-          hotlist_id, request.page_size, start,
-          tracker_constants.ALL_ISSUES_CAN, sort_spec, '')
+      list_result = we.ListHotlistItems(
+          hotlist_id, page_size, start, tracker_constants.ALL_ISSUES_CAN,
+          sort_spec, '')
 
     # TODO(crbug/monorail/7104): plug in next_page_token when it's been
     # implemented.
     next_page_token = ''
     return hotlists_pb2.ListHotlistItemsResponse(
-        items=self.converter.ConvertHotlistItems(
-            hotlist_id, visible_hotlist_items),
+        items=self.converter.ConvertHotlistItems(hotlist_id, list_result.items),
         next_page_token=next_page_token)
 
 
