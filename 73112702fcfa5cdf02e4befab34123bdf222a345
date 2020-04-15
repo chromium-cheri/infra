@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "d8959123_45b0f2a3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-15T19:17:01Z",
+      "side": 1,
+      "message": "I think it\u0027s most likely that issues_servicer.ListIssueComment() will only have the `issue_id`.\nUnless I\u0027m missing something, it\u0027s going to have\n```\nissue_id \u003d IngestIssueName(request.parent)\n```\nAnd since we have this ~pattern~ of also using WorkEnv.GetFoo() to check for View permissions,\nwe can save issues_servicer from extra code to get and pass the full Issue object, and just pass in `issue_id` here.",
+      "range": {
+        "startLine": 1451,
+        "startChar": 34,
+        "endLine": 1451,
+        "endChar": 39
+      },
+      "revId": "73112702fcfa5cdf02e4befab34123bdf222a345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4d25206_6bc67e99",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 3
@@ -64,6 +87,29 @@
         "startChar": 0,
         "endLine": 1467,
         "endChar": 62
+      },
+      "revId": "73112702fcfa5cdf02e4befab34123bdf222a345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "420f0971_97a5df9b",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-15T19:17:01Z",
+      "side": 1,
+      "message": "I happened to have been thinking about this. I made a micro-decision and wanted your feedback in this CL: https://chromium-review.googlesource.com/c/infra/infra/+/2150889/1#message-961f965f2009a255dfab35e7fce2b35d95115bcb",
+      "range": {
+        "startLine": 1498,
+        "startChar": 1,
+        "endLine": 1499,
+        "endChar": 61
       },
       "revId": "73112702fcfa5cdf02e4befab34123bdf222a345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
