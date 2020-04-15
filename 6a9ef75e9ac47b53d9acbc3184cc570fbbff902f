@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "bac444eb_4376d1fc",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-15T21:56:03Z",
+      "side": 1,
+      "message": "I think your analysis here is good and I support the conclusions!\n\nBecause it\u0027s an essential class, I\u0027d like to recommend we plan a mini-project for post python 3 to do a review of work_env to ensure consistent defensiveness (and to fully add type annotations)",
+      "parentUuid": "dc60b143_a66639a4",
+      "range": {
+        "startLine": 2155,
+        "startChar": 7,
+        "endLine": 2155,
+        "endChar": 16
+      },
+      "revId": "6a9ef75e9ac47b53d9acbc3184cc570fbbff902f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b962f223_780738fb",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 9

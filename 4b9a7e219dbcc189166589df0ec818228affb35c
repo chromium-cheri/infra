@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23e12c5d_661791d6",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-15T21:56:03Z",
+      "side": 1,
+      "message": "We can potentially cut down on our test code if we make a helper method in work_env that will check multiple preconditions before throwing the exception.\n\nThis also helps callers find out about multiple issues at once, rather than fixing one before finding out about the second.\n\ne.g something very roughly like\n_Validate(*args):\n  # assume a pattern of args being pairs of boolean, string error message\n  errors \u003d []\n  for arg in args: \n    if not arg[0]:\n      errors.append(arg[1])\n  if errors: \n     #...combine strings, raise exception\n     # or make InputException take an optional list of error strings, to make it easier for tests to verify that a certain number of errors were found.",
+      "range": {
+        "startLine": 3602,
+        "startChar": 0,
+        "endLine": 3602,
+        "endChar": 49
+      },
+      "revId": "4b9a7e219dbcc189166589df0ec818228affb35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
