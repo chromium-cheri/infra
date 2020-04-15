@@ -29,123 +29,148 @@ func (tc *TaskCreator) RepairTask(ctx context.Context, host string, customTags [
 		TaskName: "admin_repair",
 	}
 	c.Config(tc.Environment.Wrapped())
-	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
-		ExpirationSecs: int64(expirationSec),
-		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: c.Args(),
-			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
-				{Key: "dut_name", Value: host},
-			},
-			ExecutionTimeoutSecs: 5400,
+	command := c.Args()
+
+	taskID, err = createTaskParams{
+		name: "admin_repair",
+		dims: map[string]string{
+			"pool":     "ChromeOSSkylab",
+			"dut_name": host,
 		},
-		WaitForCapacity: true,
-	}}
-	tags := []string{
-		fmt.Sprintf("log_location:%s", c.LogDogAnnotationURL),
-		fmt.Sprintf("luci_project:%s", tc.Environment.LUCIProject),
-		"pool:ChromeOSSkylab",
-		"skylab-tool:repair",
-	}
-	tags = append(tags, customTags...)
-	r := &swarming_api.SwarmingRpcsNewTaskRequest{
-		Name:           "admin_repair",
-		Tags:           tags,
-		TaskSlices:     slices,
-		Priority:       25,
-		ServiceAccount: tc.Environment.ServiceAccount,
-	}
-	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
-	defer cf()
-	resp, err := tc.Client.CreateTask(ctx, r)
-	if err != nil {
-		return "", errors.Annotate(err, "failed to create task").Err()
-	}
-	return resp.TaskId, nil
+		command:         command,
+		durationSec:     5400,
+		waitForCapacity: true,
+		tags: map[string]string{
+			"log_location": c.LogDogAnnotationURL,
+			"luci_project": tc.Environment.LUCIProject,
+			"pool":         "ChromeOSSkylab",
+			"skylab-tool":  "repair",
+		},
+		priority: 25,
+	}.createTask(ctx, tc)
+	return
 }
 
 // LeaseByHostnameTask creates lease_task for particular DUT
 func (tc *TaskCreator) LeaseByHostnameTask(ctx context.Context, host string, durationSec int, reason string) (taskID string, err error) {
-	c := []string{"/bin/sh", "-c", `while true; do sleep 60; echo Zzz...; done`}
-	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
-		ExpirationSecs: int64(10 * 60),
-		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: c,
-			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
-				{Key: "dut_name", Value: host},
-			},
-			ExecutionTimeoutSecs: int64(durationSec),
+	taskID, err = createTaskParams{
+		name: "lease task",
+		dims: map[string]string{
+			"pool":     "ChromeOSSkylab",
+			"dut_name": host,
 		},
-	}}
-	r := &swarming_api.SwarmingRpcsNewTaskRequest{
-		Name: "lease task",
-		Tags: []string{
-			"pool:ChromeOSSkylab",
-			"skylab-tool:lease",
+		// TODO(gregorynisbet): investigate removing entries in
+		// tags that are redundant given dimensions.
+		tags: map[string]string{
+			"pool":        "ChromeOSSkylab",
+			"skylab-tool": "lease",
 			// This quota account specifier is only relevant for DUTs that are
 			// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
 			// harmless otherwise.
-			"qs_account:leases",
-			"lease-by:hostname",
-			fmt.Sprintf("dut-name:%s", host),
-			fmt.Sprintf("lease-reason:%s", reason),
+			"qs_account":   "leases",
+			"lease-by":     "hostname",
+			"dut-name":     host,
+			"lease-reason": reason,
 		},
+	}.createTask(ctx, tc)
+	return
+}
+
+// LeaseByModelTask creates a lease_task targeted at a particular model
+func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, durationSec int, reason string) (taskID string, err error) {
+	taskID, err = createTaskParams{
+		name: "lease task",
+		dims: map[string]string{
+			"pool":        "ChromeOSSkylab",
+			"label-model": model,
+			// We need to make sure we don't disturb DUT_POOL_CTS, so for now by-model leases
+			// can only target DUT_POOL_QUOTA.
+			"label-pool": "DUT_POOL_QUOTA",
+			// Getting an unhealthy DUT is a horrible user experience, so we make sure
+			// that only ready DUTs are leasable by model.
+			"dut_state": "READY",
+		},
+		tags: map[string]string{
+			// TODO(gregorynisbet): I think this label is redundant, but it
+			// was present in the original.
+			"pool":        "ChromeOSSkylab",
+			"skylab-tool": "lease",
+			// This quota account specifier is only relevant for DUTs that are
+			// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
+			// harmless otherwise.
+			"qs_account":   "leases",
+			"lease-by":     "model",
+			"lease-reason": reason,
+		},
+		command: []string{
+			"/bin/sh", "-c", `while true; do sleep 60; echo "(model): Zzz..."; done`,
+		},
+	}.createTask(ctx, tc)
+	return
+}
+
+// createTaskParams is a bundle of configuration parameters for a swarming task.
+type createTaskParams struct {
+	name            string
+	dims            map[string]string
+	tags            map[string]string
+	command         []string
+	durationSec     int
+	waitForCapacity bool
+	priority        int
+}
+
+func (p createTaskParams) getPriority() int64 {
+	if p.priority == 0 {
+		return 15
+	}
+	return int64(p.priority)
+}
+
+// createTask takes a context, and a swarming client/environment pair, creates a task, and
+// runs it. createTask returns a TaskID if task creation was successful, and an error otherwise.
+func (p createTaskParams) createTask(ctx context.Context, tc *TaskCreator) (string, error) {
+	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
+		// TODO(gregorynisbet): revisit hardcoded constants
+		ExpirationSecs: int64(10 * 60),
+		Properties: &swarming_api.SwarmingRpcsTaskProperties{
+			Command:              p.command,
+			Dimensions:           convertDimensions(p.dims),
+			ExecutionTimeoutSecs: int64(p.durationSec),
+		},
+		WaitForCapacity: p.waitForCapacity,
+	}}
+	req := &swarming_api.SwarmingRpcsNewTaskRequest{
+		Name:           p.name,
+		Tags:           convertTags(p.tags),
 		TaskSlices:     slices,
-		Priority:       15,
+		Priority:       p.getPriority(),
 		ServiceAccount: tc.Environment.ServiceAccount,
 	}
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := tc.Client.CreateTask(ctx, r)
+	resp, err := tc.Client.CreateTask(ctx, req)
 	if err != nil {
 		return "", errors.Annotate(err, "failed to create task").Err()
 	}
 	return resp.TaskId, nil
 }
 
-// LeaseByModelTask creates a lease_task targeted at a particular model
-func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, durationSec int, reason string) (taskID string, err error) {
-	c := []string{"/bin/sh", "-c", `while true; do sleep 60; echo "(model): Zzz..."; done`}
-	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
-		ExpirationSecs: int64(10 * 60),
-		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: c,
-			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
-				{Key: "label-model", Value: model},
-				// We need to make sure we don't disturb DUT_POOL_CTS, so for now by-model leases
-				// can only target DUT_POOL_QUOTA.
-				{Key: "label-pool", Value: "DUT_POOL_QUOTA"},
-				// Getting an unhealthy DUT is a horrible user experience, so we make sure
-				// that only ready DUTs are leasable by model.
-				{Key: "dut_state", Value: "ready"},
-			},
-			ExecutionTimeoutSecs: int64(durationSec),
-		},
-	}}
-	r := &swarming_api.SwarmingRpcsNewTaskRequest{
-		Name: "lease task",
-		Tags: []string{
-			"pool:ChromeOSSkylab",
-			"skylab-tool:lease",
-			// This quota account specifier is only relevant for DUTs that are
-			// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
-			// harmless otherwise.
-			"qs_account:leases",
-			"lease-by:model",
-			fmt.Sprintf("model:%s", model),
-			fmt.Sprintf("lease-reason:%s", reason),
-		},
-		TaskSlices:     slices,
-		Priority:       15,
-		ServiceAccount: tc.Environment.ServiceAccount,
+// convertDimensions takes a map and converts it into a string pair.
+func convertDimensions(m map[string]string) []*swarming_api.SwarmingRpcsStringPair {
+	var out []*swarming_api.SwarmingRpcsStringPair
+	for k, v := range m {
+		out = append(out, &swarming_api.SwarmingRpcsStringPair{Key: k, Value: v})
 	}
-	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
-	defer cf()
-	resp, err := tc.Client.CreateTask(ctx, r)
-	if err != nil {
-		return "", errors.Annotate(err, "failed to create task").Err()
+	return out
+}
+
+// convertTags takes a map and converts it to a slice of strings in
+// swarming dimension format.
+func convertTags(m map[string]string) []string {
+	var out []string
+	for k, v := range m {
+		out = append(out, fmt.Sprintf("%s:%s", k, v))
 	}
-	return resp.TaskId, nil
+	return out
 }
