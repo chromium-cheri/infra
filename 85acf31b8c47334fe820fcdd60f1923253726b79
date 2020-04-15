@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aa297a1_a2b1812c",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-15T01:27:42Z",
+      "side": 1,
+      "message": "I think it can left getActiveLeaseTasksForDimensions or rename getActiveLeaseTasksForDimensions to describe as not belong to lease",
+      "revId": "85acf31b8c47334fe820fcdd60f1923253726b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
