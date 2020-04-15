@@ -39,6 +39,53 @@
       "revId": "2dbbd76185d6188ef13da0ec7693dbb82dd0a53b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df4163e3_b46da761",
+        "filename": "appengine/monorail/api/v1/paginator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-15T17:08:54Z",
+      "side": 1,
+      "message": "Yes, I think work_env will need to return the next_start.\n\nIn general I prefer to avoid non-private functions that return tuples. I like to use namedtuples if it\u0027s something that\u0027s going to be passed between modules. (https://stackoverflow.com/questions/354883/how-do-i-return-multiple-values-from-a-function)\n\nHowever, I see that in our codebase we generally just return tuples so I\u0027m OK continuing this pattern for consistency.",
+      "parentUuid": "4f3081f9_8b82e04c",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "2dbbd76185d6188ef13da0ec7693dbb82dd0a53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "147f06ed_ec28266c",
+        "filename": "appengine/monorail/api/v1/test/paginator_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-15T17:08:54Z",
+      "side": 1,
+      "message": "I think this will normally be None in request protos where it wasn\u0027t set.\n\nBased on your implementation, that should work OK as well. You might want to add a test to indicate it\u0027s expected behavior.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 62
+      },
+      "revId": "2dbbd76185d6188ef13da0ec7693dbb82dd0a53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
