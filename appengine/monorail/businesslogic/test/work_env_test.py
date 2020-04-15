@@ -3551,7 +3551,7 @@ class WorkEnvTest(unittest.TestCase):
     self.SignIn(user_id=self.user_1.user_id)
     with self.work_env as we:
       max_items = 2
-      start = 1
+      start = 0
       can = 1
       sort_spec = 'rank'
       group_by_spec = ''
@@ -3601,7 +3601,7 @@ class WorkEnvTest(unittest.TestCase):
     self.SignIn(user_id=self.user_1.user_id)
     with self.work_env as we:
       max_items = -2
-      start = -1
+      start = 0
       can = 1
       sort_spec = 'rank'
       group_by_spec = ''

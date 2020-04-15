@@ -37,9 +37,12 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
       Raises:
         NoSuchHotlistException if the hotlist is not found.
         PermissionException if the user is not allowed to view the hotlist.
-        InputException if the request.page_token is invalid or the request does
-          not match the previous request that provided the given page_token.
+        InputException if the request.page_token is invalid, the request does
+          not match the previous request that provided the given page_token, or
+          the page_size is a negative value.
     """
+    if request.page_size < 0:
+      raise exceptions.InputException('`page_size` cannot be negative.')
     hotlist_id = rnc.IngestHotlistName(request.parent)
 
     # TODO(crbug/monorail/7104): take start from request.page_token
