@@ -6,10 +6,14 @@ package main
 
 import (
 	"context"
+	"sort"
+
+	ptypes "github.com/golang/protobuf/ptypes"
 	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/luci/common/logging"
 	rpb "infra/appengine/rotation-proxy/proto"
 )
+
+var timestampNow = ptypes.TimestampNow
 
 // Rotation is used to store rpb.Rotation in Datastore.
 type Rotation struct {
@@ -22,8 +26,31 @@ type RotationProxyServer struct{}
 
 // BatchGetRotations returns rotation information for a request.
 func (rps *RotationProxyServer) BatchGetRotations(ctx context.Context, request *rpb.BatchGetRotationsRequest) (*rpb.BatchGetRotationsResponse, error) {
-	logging.Infof(ctx, "Batch Get Rotations")
-	return &rpb.BatchGetRotationsResponse{}, nil
+	rotations := make([]*Rotation, len(request.Names))
+	for i, rotationName := range request.Names {
+		rotations[i] = &Rotation{
+			Name: rotationName,
+		}
+	}
+	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		return datastore.Get(ctx, rotations)
+	}, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	for _, rotation := range rotations {
+		processShiftsForRotation(&rotation.Proto)
+	}
+
+	// Compose the response
+	rots := make([]*rpb.Rotation, len(rotations))
+	for i, rotation := range rotations {
+		rots[i] = &rotation.Proto
+	}
+	return &rpb.BatchGetRotationsResponse{
+		Rotations: rots,
+	}, nil
 }
 
 // BatchUpdateRotations updates rotation information in Rotation Proxy.
@@ -50,4 +77,21 @@ func (rps *RotationProxyServer) BatchUpdateRotations(ctx context.Context, reques
 	return &rpb.BatchUpdateRotationsResponse{
 		Rotations: rotations,
 	}, nil
+}
+
+// processShiftsForRotation filters out past shifts and sort shifts based on start time.
+func processShiftsForRotation(rotation *rpb.Rotation) {
+	shifts := []*rpb.Shift{}
+	now := timestampNow()
+	for _, shift := range rotation.Shifts {
+		if shift.EndTime.Seconds < now.Seconds {
+			continue
+		}
+		shifts = append(shifts, shift)
+	}
+	rotation.Shifts = shifts
+
+	sort.Slice(rotation.Shifts, func(i, j int) bool {
+		return rotation.Shifts[i].StartTime.Seconds < rotation.Shifts[j].StartTime.Seconds
+	})
 }
