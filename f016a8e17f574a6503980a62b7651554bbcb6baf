@@ -16,6 +16,24 @@
       "revId": "f016a8e17f574a6503980a62b7651554bbcb6baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8a98993_bdfd3d70",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T01:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1005eb07_3525793f",
+      "revId": "f016a8e17f574a6503980a62b7651554bbcb6baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
