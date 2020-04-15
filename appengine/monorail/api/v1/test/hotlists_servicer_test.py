@@ -147,6 +147,15 @@ class HotlistsServicerTest(unittest.TestCase):
         self.hotlists_svcr.ListHotlistItems, mc, request)
     self.assertEqual(response, hotlists_pb2.ListHotlistItemsResponse(items=[]))
 
+  def testListHotlistItems_InvalidPageSize(self):
+    """We can return a response if the Hotlist has no items"""
+    request = hotlists_pb2.ListHotlistItemsRequest(parent='', page_size=-1)
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_1.email)
+    with self.assertRaises(exceptions.InputException):
+      self.CallWrapped(
+          self.hotlists_svcr.ListHotlistItems, mc, request)
+
   def testRerankHotlistItems(self):
     """We can rerank a Hotlist."""
     item_names_dict = rnc.ConvertHotlistItemNames(
