@@ -1,3 +1,4 @@
+.PHONY: skylab_swarming_worker
 skylab_swarming_worker: ssw
 
 .PHONY: ssw
