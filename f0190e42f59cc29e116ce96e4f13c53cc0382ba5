@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c8d118a_1ff3a8a6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:41:10Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need the type cast I believe, as consts are untyped (unless explicitly typed) so they can be assigned to any type",
+      "range": {
+        "startLine": 111,
+        "startChar": 18,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "f0190e42f59cc29e116ce96e4f13c53cc0382ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a65d62_34a6a8ac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:41:10Z",
+      "side": 1,
+      "message": "annotations should be adding context, e.g. \"lease by model task\"\n\nCreateTask should be returning an error like \"create task: some error\", so your error will look like \"failed to create task: create task: some error\" which is not helpful compared to \"lease by model tasK: create task: some error\"",
+      "range": {
+        "startLine": 148,
+        "startChar": 35,
+        "endLine": 148,
+        "endChar": 56
+      },
+      "revId": "f0190e42f59cc29e116ce96e4f13c53cc0382ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
