@@ -120,7 +120,7 @@ func (c *Client) getActiveLeaseTasksForDimensions(ctx context.Context, dims map[
 		return nil
 	}
 	if err := callWithRetries(ctx, "get result", getResult); err != nil {
-		return nil, errors.Annotate(err, fmt.Sprintf("get active leases tasks for dims (%s)", formatDims(dims))).Err()
+		return nil, errors.Annotate(err, fmt.Sprintf("get active leases tasks for dims (%s)", showDims(dims))).Err()
 	}
 	return tr, nil
 }
@@ -475,8 +475,8 @@ func parseSwarmingHost(s string) string {
 	return u.Host
 }
 
-// formatDims converts dimensions stored in a map into a human-readable format.
-func formatDims(m map[string]string) string {
+// showDims converts dimensions stored in a map into a human-readable format.
+func showDims(m map[string]string) string {
 	var out []string
 	for k, v := range m {
 		out = append(out, fmt.Sprintf("%s:%s", k, v))
