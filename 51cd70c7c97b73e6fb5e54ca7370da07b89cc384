@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6376350b_213a86c5",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-04-15T01:51:10Z",
+      "side": 1,
+      "message": "Is there a particular reason to compare based on seconds here, rather than using https://golang.org/pkg/time/#Time.Before ?",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924cfe5d_fec1bc60",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-04-15T01:51:10Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 45
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
