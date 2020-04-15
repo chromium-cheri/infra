@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee25b08e_3b2ff9fb",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T19:49:47Z",
+      "side": 1,
+      "message": "function name doesn\u0027t directly describe how this is used.\n\ne.g. dimsToTags",
+      "range": {
+        "startLine": 355,
+        "startChar": 5,
+        "endLine": 355,
+        "endChar": 21
+      },
+      "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbed985_e1fb00c0",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T19:49:47Z",
+      "side": 1,
+      "message": "i var is redundant, the length of a slice basically does this already, if you make([]string, 0, len(m)) and then append items.",
+      "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06589dba_af987d13",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T19:49:47Z",
+      "side": 1,
+      "message": "Prefer formatDims as in \"format as string\"",
+      "range": {
+        "startLine": 468,
+        "startChar": 5,
+        "endLine": 468,
+        "endChar": 13
+      },
+      "revId": "b4e1478b8f2790e15df263fcc183f7d41c765c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
