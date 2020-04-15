@@ -53,6 +53,7 @@ import (
 
 const repairTaskName = "repair"
 const deployTaskName = "deploy"
+const setStateNeedsRepairTaskName = "set_needs_repair"
 
 func main() {
 	log.SetPrefix(fmt.Sprintf("%s: ", filepath.Base(os.Args[0])))
@@ -180,6 +181,9 @@ func mainInner(a *args) error {
 		annotations.BuildStep(annotWriter, "Epilog")
 		annotations.StepLink(annotWriter, "Task results (Stainless)", i.Info.Task.StainlessURL())
 		annotations.StepClosed(annotWriter)
+
+	} else if isSetStateNeedsRepairTask(a) {
+		// not logs for that task
 	} else {
 		pa := i.ParserArgs()
 		pa.Failed = luciferErr != nil
@@ -234,6 +238,9 @@ func getTaskName(a *args) string {
 	if isDeployTask(a) {
 		return deployTaskName
 	}
+	if isSetStateNeedsRepairTask(a) {
+		return setStateNeedsRepairTaskName
+	}
 	return ""
 }
 
@@ -252,6 +259,8 @@ func runLuciferTask(ctx context.Context, i *harness.Info, a *args, ta lucifer.Ta
 		if err := runDeployTask(ctx, i, a.deployActions, ta); err != nil {
 			return errors.Wrap(err, "run deploy task")
 		}
+	} else if isSetStateNeedsRepairTask(a) {
+		i.BotInfo.HostState = swmbot.HostNeedsRepair
 	} else {
 		if err := runTest(ctx, i, a, ta); err != nil {
 
@@ -286,6 +295,12 @@ func isDeployTask(a *args) bool {
 func isRepairTask(a *args) bool {
 	task, _ := getAdminTask(a.taskName)
 	return task == repairTaskName
+}
+
+// isStateUpdateTask determines if the given task name corresponds to a repair task.
+func isSetStateNeedsRepairTask(a *args) bool {
+	task, _ := getAdminTask(a.taskName)
+	return task == setStateNeedsRepairTaskName
 }
 
 // runTest runs a test.
