@@ -53,6 +53,9 @@ import (
 
 const repairTaskName = "repair"
 const deployTaskName = "deploy"
+const setStateNeedsRepairTaskName = "set_needs_repair"
+
+const gcpProject = "chromeos-skylab"
 
 func main() {
 	log.SetPrefix(fmt.Sprintf("%s: ", filepath.Base(os.Args[0])))
@@ -111,8 +114,6 @@ func parseArgs() *args {
 	return a
 }
 
-const gcpProject = "chromeos-skylab"
-
 func mainInner(a *args) error {
 	ctx := context.Background()
 	// Set up Go logger for LUCI libraries.
@@ -130,11 +131,35 @@ func mainInner(a *args) error {
 		return err
 	}
 	defer i.Close()
+
+	var luciferErr error
+
+	switch {
+	case needLucifer(a):
+		luciferErr := luciferFlow(ctx, a, i, annotWriter)
+
+	case isSetStateNeedsRepairTask(a):
+		i.BotInfo.HostState = swmbot.HostNeedsRepair
+	}
+
+	if err := i.Close(); err != nil {
+		return err
+	}
+
+	return luciferErr
+}
+
+func needLucifer(a *args) bool {
+	return !isSetStateNeedsRepairTask(a)
+}
+
+func luciferFlow(ctx context.Context, a *args, i *harness.Info, annotWriter writeCloser) error {
 	ta := lucifer.TaskArgs{
 		AbortSock:  filepath.Join(i.ResultsDir, "abort_sock"),
 		GCPProject: gcpProject,
 		ResultsDir: i.ResultsDir,
 	}
+
 	if a.logdogAnnotationURL != "" {
 		// Set up FIFO, pipe, and goroutines like so:
 		//
@@ -174,19 +199,21 @@ func mainInner(a *args) error {
 			"Error: %s", luciferErr)
 	}
 
-	if isAdminTask(a) || isDeployTask(a) {
+	switch {
+	case isAdminTask(a) || isDeployTask(a):
 		// Show Stainless links here for admin tasks.
 		// For test tasks they are bundled with results.json.
 		annotations.BuildStep(annotWriter, "Epilog")
 		annotations.StepLink(annotWriter, "Task results (Stainless)", i.Info.Task.StainlessURL())
 		annotations.StepClosed(annotWriter)
-	} else {
+
+	default:
 		pa := i.ParserArgs()
 		pa.Failed = luciferErr != nil
 
 		r, err := parser.GetResults(pa, annotWriter)
 		if err != nil {
-			return errors.Wrap(err, "results parsing")
+			luciferErr = errors.Wrap(err, "results parsing")
 		}
 
 		r.LogData = &protoCommon.TaskLogData{
@@ -196,11 +223,8 @@ func mainInner(a *args) error {
 		err = writeResultsFile(a.isolatedOutdir, r, annotWriter)
 
 		if err != nil {
-			return errors.Wrap(err, "writing results to isolated output file")
+			luciferErr = errors.Wrap(err, "writing results to isolated output file")
 		}
-	}
-	if err := i.Close(); err != nil {
-		return err
 	}
 
 	return luciferErr
@@ -228,13 +252,16 @@ func updatesInventory(a *args) bool {
 
 // getTaskName returns the task name(repair/deploy) for the task.
 func getTaskName(a *args) string {
-	if isRepairTask(a) {
+	switch {
+	case isRepairTask(a):
 		return repairTaskName
-	}
-	if isDeployTask(a) {
+
+	case isDeployTask(a):
 		return deployTaskName
+
+	default:
+		return ""
 	}
-	return ""
 }
 
 func runLuciferTask(ctx context.Context, i *harness.Info, a *args, ta lucifer.TaskArgs) error {
@@ -244,17 +271,20 @@ func runLuciferTask(ctx context.Context, i *harness.Info, a *args, ta lucifer.Ta
 		defer c()
 	}
 
-	if n, ok := getAdminTask(a.taskName); ok {
+	switch {
+	case isAdminTask(a):
+		n, _ := getAdminTask(a.taskName)
 		if err := runAdminTask(ctx, i, n, ta); err != nil {
 			return errors.Wrap(err, "run admin task")
 		}
-	} else if isDeployTask(a) {
+
+	case isDeployTask(a):
 		if err := runDeployTask(ctx, i, a.deployActions, ta); err != nil {
 			return errors.Wrap(err, "run deploy task")
 		}
-	} else {
-		if err := runTest(ctx, i, a, ta); err != nil {
 
+	default:
+		if err := runTest(ctx, i, a, ta); err != nil {
 			return errors.Wrap(err, "run test")
 		}
 	}
@@ -286,6 +316,11 @@ func isDeployTask(a *args) bool {
 func isRepairTask(a *args) bool {
 	task, _ := getAdminTask(a.taskName)
 	return task == repairTaskName
+}
+
+// isStateUpdateTask determines if the given task name corresponds to a repair task.
+func isSetStateNeedsRepairTask(a *args) bool {
+	return a.taskName == setStateNeedsRepairTaskName
 }
 
 // runTest runs a test.
