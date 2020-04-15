@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d772b583_9c7b2040",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-15T06:21:24Z",
+      "side": 1,
+      "message": "I used transaction here for the \"data lock\" purpose, i.e. the data will not get corrupted when there is an update happening when we are reading the data.",
+      "parentUuid": "b41b636a_586853cf",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "849f58bc_d8c79426",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adb9c1da_3b6c4cd5",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-15T06:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "849f58bc_d8c79426",
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "241feb21_4b9a1b9a",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-15T06:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966fad53_3ea3ab7d",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6376350b_213a86c5",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1140be7d_f27f252a",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-15T06:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6376350b_213a86c5",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "32bdda5f_530014a8",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-15T06:21:24Z",
+      "side": 1,
+      "message": "For the sorting, I actually prefer doing this way. Using Time.Before will require us to convert from ptypes.Timestamp to time.Time, resulting in 2 possible errors. Handling all of those will make the code longer and harder to read.",
+      "parentUuid": "924cfe5d_fec1bc60",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 45
+      },
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24b65033_ff11c936",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
         "patchSetId": 1
@@ -125,6 +239,24 @@
       "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b5f218_620ae455",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-15T06:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b65033_ff11c936",
+      "revId": "51cd70c7c97b73e6fb5e54ca7370da07b89cc384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
