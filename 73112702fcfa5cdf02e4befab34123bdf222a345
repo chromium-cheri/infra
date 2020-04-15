@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "5de5c419_0558b35c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-15T19:24:57Z",
+      "side": 1,
+      "message": "I think I prefer to just assume we\u0027re working with indices starting from 0.\nI had made this decision while implementing hotlist reranking (e.g. in proto documentation the example new rank the user should gives us is calculated starting from 0)\n\nBut work_env.ListHotlistItems was implemented before we started v3 and so i forgot to update that when I added a call to it in v3.",
+      "range": {
+        "startLine": 1496,
+        "startChar": 3,
+        "endLine": 1497,
+        "endChar": 15
+      },
+      "revId": "73112702fcfa5cdf02e4befab34123bdf222a345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "420f0971_97a5df9b",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 3
