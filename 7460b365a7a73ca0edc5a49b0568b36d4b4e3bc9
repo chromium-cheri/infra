@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d839d975_87b35811",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-15T07:53:54Z",
+      "side": 1,
+      "message": "can a non-existing step be closed correctly?\n\nhttps://source.corp.google.com/github/luci/luci-go/logdog/client/annotee/annotation/annotation.go;l\u003d289?q\u003dstep_closed\u0026ss\u003dpiper%2FGoogle%2Fgithub:luci%2Fluci-go%2Flogdog%2F\n\nI guess the step will be nil and may cause some problems then.",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 37
+      },
+      "revId": "7460b365a7a73ca0edc5a49b0568b36d4b4e3bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb4711df_38822981",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 5
