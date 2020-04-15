@@ -89,7 +89,7 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 		host = skycmdlib.FixSuspiciousHostname(oldhost)
 	}
 	if host != oldhost {
-		fmt.Fprintf(a.GetErr(), "correcting (%s) to (%s)\n", args[0], host)
+		fmt.Fprintf(a.GetErr(), "correcting (%s) to (%s)\n", oldhost, host)
 	}
 	ctx := cli.GetContext(a, c, env)
 
