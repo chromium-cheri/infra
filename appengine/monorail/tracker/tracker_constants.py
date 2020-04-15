@@ -57,6 +57,10 @@ NOT_USED_IN_GRID_AXES = [
 # Issues per page in the issue list
 DEFAULT_RESULTS_PER_PAGE = 100
 
+# Used in v3 API, when we introduce pagination of comments.
+DEFAULT_COMMENTS_PER_PAGE = 1000
+MAX_COMMENTS_PER_PAGE = 1000
+
 # Search field input indicating that the user wants to
 # jump to the specified issue.
 JUMP_RE = re.compile(r'^\d+$')
