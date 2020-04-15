@@ -113,7 +113,7 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, durat
 			Command: c,
 			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
 				{Key: "pool", Value: "ChromeOSSkylab"},
-				{Key: "label-model:", Value: model},
+				{Key: "label-model", Value: model},
 			},
 			ExecutionTimeoutSecs: int64(durationSec),
 		},
