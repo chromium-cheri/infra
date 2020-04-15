@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fb9412f_b22560c7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:57:54Z",
+      "side": 1,
+      "message": "It\u0027s simpler if there are only two forks for the hostname/model path, without having it in this weird forking and merging and forking again control flow.\n\nhttps://engdoc.corp.google.com/eng/doc/tott/episodes/602.md?cl\u003dhead",
+      "revId": "2d6e61a1450355181652994e52ec958211ae9c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec6f63e0_1d51f12a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-15T20:57:54Z",
+      "side": 1,
+      "message": "I think you can refactor to dedupe some of the shared parts, since these don\u0027t depend on any model/hostname specific inputs.",
+      "revId": "2d6e61a1450355181652994e52ec958211ae9c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
