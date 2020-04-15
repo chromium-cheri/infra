@@ -21,6 +21,43 @@ import "google/protobuf/timestamp.proto";
 // by the user even if these methods were made available.
 // Next available tag: 8.
 message Comment {
+
+  // add comments
+  enum Type {
+    UNSPECIFIED = 0;
+    COMMENT = 1; // better name?
+    DESCRIPTION = 2;
+  }
+
+  // Next available tag: 9
+  message Attachment {
+    // HACKING
+    uint64 attachment_id = 1; // Can we cut this?
+    string filename = 2;
+    uint64 size = 3;  // Size in bytes.
+    string content_type = 4; // I need to look more into this
+    IssueContentState state
+    string thumbnail_url = 6; // call these URI? https://aip.dev/apps/2716
+    string view_url = 7;
+    string download_url = 8;
+  }
+
+  // This message is only suitable for displaying the amendment to users.
+  // We don't currently offer structured amendments that client code can
+  // reason about, field names can be ambiguous, and we don't have
+  // old_value for most changes.
+  // Next available tag: 4
+  message Amendment {
+    // This may be the name of a built-in or custom field, or relative to
+    // an approval field name.
+    string field_name = 1;
+    // This may be a new value that overwrote the old value, e.g., "Assigned",
+    // or it may be a space-separated list of changes, e.g., "Size-L -Size-S".
+    string new_or_delta_value = 2;
+    // old_value is only used when the user changes the summary.
+    string old_value = 3;
+  }
+
   option (google.api.resource) = {
     type: "api.crbug.com/IssueComment"
     pattern: "projects/{project}/issues/{issue}/comments/{comment}"
@@ -45,7 +82,9 @@ message Comment {
   // The approval this comment is associated with, if applicable.
   string approval = 7
       [(google.api.resource_reference) = { type: "api.crbug.com/ApprovalDef" }];
-  // TODO(monorail:7186): add remaining fields for comment.
+  Type type;
+  repeated Amendment amendments;
+  repeated Attachment attachments
 }
 
 // Documents and tracks a bug, task, or feature request within a Project.
