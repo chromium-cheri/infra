@@ -97,6 +97,7 @@ type Annotation struct {
 	KeyDigest        string         `gae:"$id"`
 	Key              string         `gae:",noindex" json:"key"`
 	Bugs             []MonorailBug  `gae:",noindex" json:"bugs"`
+	InternalBugs     []string       `gae:",noindex" json:"internal_bugs"`
 	Comments         []Comment      `gae:",noindex" json:"comments"`
 	SnoozeTime       int            `json:"snoozeTime"`
 	GroupID          string         `gae:",noindex" json:"group_id"`
@@ -117,17 +118,19 @@ type Comment struct {
 }
 
 type annotationAdd struct {
-	Time     int           `json:"snoozeTime"`
-	Bugs     []MonorailBug `json:"bugs"`
-	Comments []string      `json:"comments"`
-	GroupID  string        `json:"group_id"`
+	Time         int           `json:"snoozeTime"`
+	Bugs         []MonorailBug `json:"bugs"`
+	InternalBugs []string      `json:"internal_bugs"`
+	Comments     []string      `json:"comments"`
+	GroupID      string        `json:"group_id"`
 }
 
 type annotationRemove struct {
-	Time     bool          `json:"snoozeTime"`
-	Bugs     []MonorailBug `json:"bugs"`
-	Comments []int         `json:"comments"`
-	GroupID  bool          `json:"group_id"`
+	Time         bool          `json:"snoozeTime"`
+	Bugs         []MonorailBug `json:"bugs"`
+	InternalBugs []string      `json:"internal_bugs"`
+	Comments     []int         `json:"comments"`
+	GroupID      bool          `json:"group_id"`
 }
 
 func appendToBugList(knownBugs []MonorailBug, newBug MonorailBug) []MonorailBug {
@@ -146,6 +149,24 @@ func removeFromBugList(knownBugs []MonorailBug, bugToRemove MonorailBug) []Monor
 		}
 	}
 	return knownBugs
+}
+
+func addStringIfNotPresent(list []string, value string) []string {
+	for _, existing := list {
+		if existing == value {
+			return list
+		}
+	}
+	return append(list, value)
+}
+
+func removeString(list []string, value string) []string {
+	for _, existing := list {
+		if existing == value {
+			return append(list[:i], list[i+1:]...)
+		}
+	}
+	return list
 }
 
 // Add adds some data to an annotation. Returns true if a refresh of annotation
@@ -174,6 +195,16 @@ func (a *Annotation) Add(c context.Context, r io.Reader) (bool, error) {
 		}
 		if oldBugsCount != len(a.Bugs) {
 			needRefresh = true
+			modified = true
+		}
+	}
+
+	if change.InternalBugs != nil {
+		oldBugsCount := len(a.InternalBugs)
+		for _, newBug := range change.InternalBugs {
+			a.InternalBugs = addStringIfNotPresent(newBug)
+		}
+		if oldBugsCount != len(a.InternalBugs) {
 			modified = true
 		}
 	}
@@ -208,6 +239,9 @@ func (a *Annotation) Add(c context.Context, r io.Reader) (bool, error) {
 			BugId:     changedBug.BugID,
 			ProjectId: changedBug.ProjectID,
 		})
+	}
+	for _, changedInternalBugId := range change.InternalBugs {
+		evt.InternalBugIds = append(evt.InternalBugIds, changedInternalBugId)
 	}
 	if ts, err := intToTimestamp(a.SnoozeTime); err != nil {
 		evt.SnoozeTime = ts
@@ -266,6 +300,12 @@ func (a *Annotation) Remove(c context.Context, r io.Reader) (bool, error) {
 	if change.Bugs != nil {
 		for _, bug := range change.Bugs {
 			a.Bugs = removeFromBugList(a.Bugs, bug)
+		}
+		modified = true
+	}
+	if change.InternalBugs != nil {
+		for _, bug := range change.InternalBugs {
+			a.InternalBugs = removeString(a.InternalBugs, bug)
 		}
 		modified = true
 	}

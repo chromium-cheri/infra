@@ -136,6 +136,9 @@ message SOMAnnotationEvent {
   // bug_list is the list of MonorailBugs attached to the alert.
   repeated MonorailBug bug_list = 13;
 
+  // The list of Buganizer bug IDs attached to the alert.
+  repeated string internal_bug_ds = 14;
+
   // Comment is a user comment attached to an alert.
   message Comment {
     // Text is the text of the comment.
