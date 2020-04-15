@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ebc5e605_714b520f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T23:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0db4bb53_b52f2e45",
+      "revId": "0b3a2a6a50d7d27692cac902c4c8fe6bc7a60c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71acf801_702a09e3",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 3
@@ -50,6 +68,24 @@
       "revId": "0b3a2a6a50d7d27692cac902c4c8fe6bc7a60c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239820de_c3cc0b33",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-15T23:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e52a7b_ae42f968",
+      "revId": "0b3a2a6a50d7d27692cac902c4c8fe6bc7a60c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
