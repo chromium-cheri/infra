@@ -278,3 +278,7 @@ func inventoryBytesFromServers(servers []testInventoryServer) []byte {
 	}
 	return []byte(proto.MarshalTextString(infra))
 }
+
+func mockValidateDeviceconfig(ctx context.Context, ic inventoryClient, nds []*inventory.CommonDeviceSpecs) error {
+	return nil
+}
