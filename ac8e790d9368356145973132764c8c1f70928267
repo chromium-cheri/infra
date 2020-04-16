@@ -33,6 +33,24 @@
       "revId": "ac8e790d9368356145973132764c8c1f70928267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3479073c_2982bf7d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-16T22:39:13Z",
+      "side": 1,
+      "message": "I mentioned in a comment on the CL below that I would implement the requested deduplication in a subsequent CL.\n\nGiven that lease by hostname and lease by model are somewhat different, I\u0027m not sure what other approaches would achieve the intended result.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2149862",
+      "parentUuid": "9d7ff182_23504b96",
+      "revId": "ac8e790d9368356145973132764c8c1f70928267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
