@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "824fdd71_63b86c3e",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-16T23:49:26Z",
+      "side": 1,
+      "message": "Nit: Should we say \"resource name\" to be specific? name seems like it could become ambiguous.",
+      "range": {
+        "startLine": 278,
+        "startChar": 28,
+        "endLine": 278,
+        "endChar": 32
+      },
+      "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a66bba7_c547f0c1",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-16T23:49:26Z",
+      "side": 1,
+      "message": "Should we start making all async action creators return their response messages instead of void to support eg. `let hotlist \u003d await store.dispatch(removeEditors(name, editors))`?",
+      "range": {
+        "startLine": 280,
+        "startChar": 40,
+        "endLine": 280,
+        "endChar": 44
+      },
+      "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
