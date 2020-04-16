@@ -51,6 +51,24 @@
       "revId": "ac8e790d9368356145973132764c8c1f70928267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2c3965_9708b155",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-16T22:43:26Z",
+      "side": 1,
+      "message": "Does simplification the methods responsible for one flow will have benefits to see difference of tags used for this flow. is it?",
+      "parentUuid": "3479073c_2982bf7d",
+      "revId": "ac8e790d9368356145973132764c8c1f70928267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
