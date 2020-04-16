@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08225c52_94340a15",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-16T20:19:30Z",
+      "side": 1,
+      "message": "Good point. I made the check stricter.",
+      "parentUuid": "aec01c65_50b09517",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "4b51877fb342f031f8fab9035d925e49b144018d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df5779dd_00299e86",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "4b51877fb342f031f8fab9035d925e49b144018d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c11571d_55d3de91",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-16T20:19:30Z",
+      "side": 1,
+      "message": "replaced with more targeted helper function.",
+      "parentUuid": "df5779dd_00299e86",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "4b51877fb342f031f8fab9035d925e49b144018d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
