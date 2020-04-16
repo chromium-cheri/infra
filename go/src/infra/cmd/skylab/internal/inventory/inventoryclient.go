@@ -23,8 +23,8 @@ import (
 // various command line tools.
 type Client interface {
 	GetDutInfo(context.Context, string, bool) (*inventory.DeviceUnderTest, error)
-	deleteDUTs(context.Context, []string, *authcli.Flags, skycmdlib.RemovalReason, io.Writer) (bool, error)
-	batchUpdateDUTs(context.Context, *invV1Api.BatchUpdateDutsRequest, io.Writer) error
+	DeleteDUTs(context.Context, []string, *authcli.Flags, skycmdlib.RemovalReason, io.Writer) (bool, error)
+	BatchUpdateDUTs(context.Context, *invV1Api.BatchUpdateDutsRequest, io.Writer) error
 }
 
 type inventoryClientV2 struct {
