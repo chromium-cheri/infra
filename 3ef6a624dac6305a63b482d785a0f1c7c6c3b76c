@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4242b34_ffb23cbd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-16T22:55:48Z",
+      "side": 1,
+      "message": "Don\u0027t need label since you can just return now",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 4
+      },
+      "revId": "3ef6a624dac6305a63b482d785a0f1c7c6c3b76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d679c1b_4429a509",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-16T22:55:48Z",
+      "side": 1,
+      "message": "Don\u0027t need type cast",
+      "range": {
+        "startLine": 204,
+        "startChar": 14,
+        "endLine": 204,
+        "endChar": 31
+      },
+      "revId": "3ef6a624dac6305a63b482d785a0f1c7c6c3b76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
