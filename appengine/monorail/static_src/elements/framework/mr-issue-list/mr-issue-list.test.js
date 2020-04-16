@@ -445,34 +445,6 @@ describe('mr-issue-list', () => {
     sinon.assert.calledWith(element.reloadColspec, ['Summary']);
   });
 
-  it('clicking sort up column header sets sort spec', async () => {
-    element.columns = ['ID', 'Summary'];
-
-    sinon.stub(element, 'updateSortSpec');
-
-    await element.updateComplete;
-
-    const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
-
-    dropdown.clickItem(0); // Sort up.
-
-    sinon.assert.calledWith(element.updateSortSpec, 'Summary');
-  });
-
-  it('clicking sort down column header sets sort spec', async () => {
-    element.columns = ['ID', 'Summary'];
-
-    sinon.stub(element, 'updateSortSpec');
-
-    await element.updateComplete;
-
-    const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
-
-    dropdown.clickItem(1); // Sort down.
-
-    sinon.assert.calledWith(element.updateSortSpec, 'Summary', true);
-  });
-
   it('clicking hide column in column header removes column', async () => {
     element.columns = ['ID', 'Summary'];
 
@@ -482,7 +454,7 @@ describe('mr-issue-list', () => {
 
     const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
 
-    dropdown.clickItem(2); // Hide column.
+    dropdown.clickItem(0); // Hide column.
 
     sinon.assert.calledWith(element.removeColumn, 1);
   });
@@ -504,6 +476,40 @@ describe('mr-issue-list', () => {
 
     stars = element.shadowRoot.querySelectorAll('mr-star-button');
     assert.equal(stars.length, 2);
+  });
+
+  describe('issue sorting', () => {
+    beforeEach(() => {
+      element.sortingEnabled = true;
+    });
+
+    it('clicking sort up column header sets sort spec', async () => {
+      element.columns = ['ID', 'Summary'];
+
+      sinon.stub(element, 'updateSortSpec');
+
+      await element.updateComplete;
+
+      const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
+
+      dropdown.clickItem(0); // Sort up.
+
+      sinon.assert.calledWith(element.updateSortSpec, 'Summary');
+    });
+
+    it('clicking sort down column header sets sort spec', async () => {
+      element.columns = ['ID', 'Summary'];
+
+      sinon.stub(element, 'updateSortSpec');
+
+      await element.updateComplete;
+
+      const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
+
+      dropdown.clickItem(1); // Sort down.
+
+      sinon.assert.calledWith(element.updateSortSpec, 'Summary', true);
+    });
   });
 
   describe('issue selection', () => {

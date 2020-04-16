@@ -327,7 +327,7 @@ export class MrIssueList extends connectStore(LitElement) {
         }];
       }
     }
-    const actions = [
+    const sortingActions = this.sortingEnabled ? [
       {
         text: 'Sort up',
         handler: () => this.updateSortSpec(column),
@@ -336,6 +336,9 @@ export class MrIssueList extends connectStore(LitElement) {
         text: 'Sort down',
         handler: () => this.updateSortSpec(column, true),
       },
+    ] : [];
+    const actions = [
+      ...sortingActions,
       ...showOnly,
       {
         text: 'Hide column',
@@ -573,6 +576,11 @@ export class MrIssueList extends connectStore(LitElement) {
        */
       selectionEnabled: {type: Boolean},
       /**
+       * Whether issues should be sortable or not. This will change how the
+       * column headers will be displayed.
+       */
+      sortingEnabled: {type: Boolean},
+      /**
        * Whether to show issue starring or not.
        */
       starringEnabled: {type: Boolean},
@@ -670,6 +678,8 @@ export class MrIssueList extends connectStore(LitElement) {
     this.rerank = null;
     /** @type {boolean} */
     this.selectionEnabled = false;
+    /** @type {boolean} */
+    this.sortingEnabled = false;
     /** @type {boolean} */
     this.starringEnabled = false;
     /** @type {Array} */
