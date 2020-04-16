@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60cb6c5e_4fc84dc0",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-16T17:31:07Z",
+      "side": 1,
+      "message": "Could you pull this and this: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/converters.py;l\u003d56?q\u003dIssuesListColumn\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\ninto a separate method?\n\nIt could just be a private helper one since there would never be a GetColSpecs rpc AFAIK",
+      "range": {
+        "startLine": 792,
+        "startChar": 24,
+        "endLine": 795,
+        "endChar": 9
+      },
+      "revId": "ca2593d31822f4ed1c8c770d23c986ad6520a45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
