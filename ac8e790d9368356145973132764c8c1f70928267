@@ -69,6 +69,24 @@
       "revId": "ac8e790d9368356145973132764c8c1f70928267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a27ec49_5b222aa5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-16T23:02:58Z",
+      "side": 1,
+      "message": "I was talking about the\n\n\th, err :\u003d cmdlib.NewHTTPClient(ctx, \u0026c.authFlags)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"failed to create http client\").Err()\n\t}\n\te :\u003d c.envFlags.Env()\n\tclient, err :\u003d swarming.New(ctx, h, e.SwarmingService)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"failed to creat Swarming client\").Err()\n\t}\n\nwhich can be pushed into a NewTaskCreator function or some such",
+      "parentUuid": "ed2c3965_9708b155",
+      "revId": "ac8e790d9368356145973132764c8c1f70928267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
