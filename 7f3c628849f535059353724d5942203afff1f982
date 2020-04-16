@@ -22,6 +22,30 @@
       "revId": "7f3c628849f535059353724d5942203afff1f982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5522b8c_ea5d2ec3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-16T00:09:30Z",
+      "side": 1,
+      "message": "No I haven\u0027t. I don\u0027t think it\u0027s necessary to do that in this case.",
+      "parentUuid": "61ad3846_92c9174d",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "7f3c628849f535059353724d5942203afff1f982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
