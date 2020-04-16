@@ -78,11 +78,11 @@ func (tc *TaskCreator) LeaseByHostnameTask(ctx context.Context, host string, dur
 	return
 }
 
-// LeaseByModelTask creates a lease_task targeted at a particular model
-func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, durationSec int, reason string) (taskID string, err error) {
+// LeaseByModelTask creates a lease_task targeted at a particular model, with optional additional dimensions
+func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, dims map[string]string, durationSec int, reason string) (taskID string, err error) {
 	taskID, err = createTaskParams{
 		name: "lease task",
-		dims: map[string]string{
+		dims: rightUnion(dims, map[string]string{
 			"pool":        "ChromeOSSkylab",
 			"label-model": model,
 			// We need to make sure we don't disturb DUT_POOL_CTS, so for now by-model leases
@@ -91,7 +91,7 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, durat
 			// Getting an unhealthy DUT is a horrible user experience, so we make sure
 			// that only ready DUTs are leasable by model.
 			"dut_state": "READY",
-		},
+		}),
 		tags: map[string]string{
 			// TODO(gregorynisbet): I think this label is redundant, but it
 			// was present in the original.
@@ -174,6 +174,18 @@ func convertTags(m map[string]string) []string {
 	var out []string
 	for k, v := range m {
 		out = append(out, fmt.Sprintf("%s:%s", k, v))
+	}
+	return out
+}
+
+// rightUnion performs a right-biased union of maps.
+// If the same key appears multiple times, the rightmost value wins.
+func rightUnion(maps ...map[string]string) map[string]string {
+	var out = make(map[string]string)
+	for _, m := range maps {
+		for k, v := range m {
+			out[k] = v
+		}
 	}
 	return out
 }
