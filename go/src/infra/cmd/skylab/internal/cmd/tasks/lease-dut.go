@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"infra/cmd/skylab/internal/cmd/utils"
+	"strings"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -47,6 +48,9 @@ Do not build automation around this subcommand.`,
 		// if a model is provided, then we necessarily target DUT_POOL_QUOTA and only repair-failed DUTs until
 		// a better policy can be implemented.
 		c.Flags.StringVar(&c.model, "model", "", "Leases may optionally target a model instead of a hostname")
+		// We allow arbitrary dimensions to be passed in via the -dims flag.
+		// e.g. -dims a=4,b=7
+		c.Flags.Var(dimsVar{data: c}, "dims", "List of additional dimensions")
 		return c
 	},
 }
@@ -58,6 +62,38 @@ type leaseDutRun struct {
 	leaseMinutes float64
 	leaseReason  string
 	model        string
+	dims         map[string]string
+}
+
+// dimsVar is a handle to leaseDutRun that implements the Value interface
+// and allows the dims map to be modified.
+type dimsVar struct {
+	data *leaseDutRun
+}
+
+// String returns the default value for dimensions represented as a string.
+// The default value is an empty map, which stringifies to an empty string.
+func (d dimsVar) String() string {
+	return ""
+}
+
+// Set populates the dims map with comma-delimited key-value pairs.
+// Setting the dims map always succeeds, regardless of what string is given.
+func (d dimsVar) Set(newval string) error {
+	if len(d.data.dims) == 0 {
+		d.data.dims = make(map[string]string)
+	}
+	// strings.Split, if given an empty string, will produce a
+	// slice containing a single string.
+	for _, entry := range strings.Split(newval, ",") {
+		pair := strictlySplitN(entry, "=", 2)
+		key := pair[0]
+		val := pair[1]
+		if key != "" || val != "" {
+			d.data.dims[key] = val
+		}
+	}
+	return nil
 }
 
 func (c *leaseDutRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -209,4 +245,20 @@ poll:
 		}
 	}
 	return nil
+}
+
+// strictlySplitN splits a string into n pieces, and pads the output slice
+// as necessary with empty strings. The resulting slice always have length n.
+// The behavior of this function is undefined if n is negative.
+func strictlySplitN(s string, sep string, n int) []string {
+	if n < 0 {
+		panic("strictlySplitN: n cannot be negative")
+	}
+	out := strings.SplitN(s, sep, n)
+	remaining := n - len(out)
+	out = append(out, make([]string, remaining)...)
+	if out == nil {
+		return []string{}
+	}
+	return out
 }
