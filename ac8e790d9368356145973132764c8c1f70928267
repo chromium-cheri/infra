@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02940a03_da2c3710",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-16T22:29:07Z",
+      "side": 1,
+      "message": "Don\u0027t use bare returns.",
+      "revId": "ac8e790d9368356145973132764c8c1f70928267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d7ff182_23504b96",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-16T22:29:07Z",
+      "side": 1,
+      "message": "I don\u0027t remember requesting this refactor; hopefully I did not, because I don\u0027t see too much value in this.  The lines added/deleted provides a basic measure: this isn\u0027t significantly saving lines of code.\n\nThere\u0027s a couple of possible goals where refactoring provides value:\n\n1. Makes functions/data structures smaller and easier to understand by abstracting out operations, e.g., instead of 20 lines of code with a comment that says \"Do X\", those lines can be made a helper function named DoX.\n2. Reduces duplication, so if a specific logic needs to be changed for all cases you only make the change at one place (i.e., DRY principle).\n\nThis refactor doesn\u0027t do the first (most of the lines of code is just marshalling arguments into structs which isn\u0027t significantly simplified).\n\nThis refactor doesn\u0027t do too much of the second either; the only logic you\u0027re deduplicating beside marshalling arguments into structs is the timeout context and the CreateTask call.  There are a few constants that you\u0027re deduplicating, but it would be better to just define those constants rather than add a factory abstraction layer.\n\nSo this refactor doesn\u0027t seem to me to provide value, but it\u0027s adding the cost of additional abstraction overhead for a reader.  I don\u0027t think the reader really benefits from having to go through the createTaskParams layer.\n\nP.S. A useful abstraction is to wrap the Swarming API with our own API.  This enables us to control the API (vs the Swarming API being controlled by Swarming team) as well as to stub out the interface for testing more easily, as we only need to implement the API that suites our needs.  To really pay off, such an abstraction should be global to the project (i.e., internal package with exported API for all other packages in the project), so that the constant cost of the extra abstraction layer is paid off by the scaling value from being reused in many places.  To do this: define an interface that is our desired Swarming API, define a wrapper type that adapts the third party Swarming client to said interface, and put these in their own internal package for reuse.\n\nBasically, the TaskCreator type already fulfills this role.",
+      "revId": "ac8e790d9368356145973132764c8c1f70928267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
