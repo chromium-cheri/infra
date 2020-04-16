@@ -22,6 +22,30 @@
       "revId": "9f0f5fc090ead8eaacb5201f7ef2fae1d992208d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e39742e_aa409357",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-16T17:03:44Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4b871f64_de046a89",
+      "range": {
+        "startLine": 168,
+        "startChar": 27,
+        "endLine": 168,
+        "endChar": 32
+      },
+      "revId": "9f0f5fc090ead8eaacb5201f7ef2fae1d992208d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
