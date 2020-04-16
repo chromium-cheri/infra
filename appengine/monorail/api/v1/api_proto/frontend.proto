@@ -9,7 +9,6 @@ package monorail.v1;
 
 import "google_proto/google/api/field_behavior.proto";
 import "google_proto/google/api/resource.proto";
-import "google_proto/google/api/annotations.proto";
 import "api/v1/api_proto/project_objects.proto";
 
 

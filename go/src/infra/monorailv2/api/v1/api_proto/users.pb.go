@@ -9,6 +9,7 @@ import (
 	context "context"
 	fmt "fmt"
 	proto "github.com/golang/protobuf/proto"
+	empty "github.com/golang/protobuf/ptypes/empty"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
@@ -152,10 +153,216 @@ func (m *BatchGetUsersResponse) GetUsers() []*User {
 	return nil
 }
 
+// The request message for Users.CreateProjectStar.
+// Next available tag: 2
+type CreateProjectStarRequest struct {
+	// The resource name for this ProjectStar.
+	Parent               string   `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *CreateProjectStarRequest) Reset()         { *m = CreateProjectStarRequest{} }
+func (m *CreateProjectStarRequest) String() string { return proto.CompactTextString(m) }
+func (*CreateProjectStarRequest) ProtoMessage()    {}
+func (*CreateProjectStarRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_2c2dd4221542a287, []int{3}
+}
+
+func (m *CreateProjectStarRequest) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_CreateProjectStarRequest.Unmarshal(m, b)
+}
+func (m *CreateProjectStarRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_CreateProjectStarRequest.Marshal(b, m, deterministic)
+}
+func (m *CreateProjectStarRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_CreateProjectStarRequest.Merge(m, src)
+}
+func (m *CreateProjectStarRequest) XXX_Size() int {
+	return xxx_messageInfo_CreateProjectStarRequest.Size(m)
+}
+func (m *CreateProjectStarRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_CreateProjectStarRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_CreateProjectStarRequest proto.InternalMessageInfo
+
+func (m *CreateProjectStarRequest) GetParent() string {
+	if m != nil {
+		return m.Parent
+	}
+	return ""
+}
+
+// The request message for Users.DeleteProjectStar.
+// Next available tag: 2
+type DeleteProjectStarRequest struct {
+	// The resource name for this ProjectStar.
+	Name                 string   `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *DeleteProjectStarRequest) Reset()         { *m = DeleteProjectStarRequest{} }
+func (m *DeleteProjectStarRequest) String() string { return proto.CompactTextString(m) }
+func (*DeleteProjectStarRequest) ProtoMessage()    {}
+func (*DeleteProjectStarRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_2c2dd4221542a287, []int{4}
+}
+
+func (m *DeleteProjectStarRequest) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_DeleteProjectStarRequest.Unmarshal(m, b)
+}
+func (m *DeleteProjectStarRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_DeleteProjectStarRequest.Marshal(b, m, deterministic)
+}
+func (m *DeleteProjectStarRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DeleteProjectStarRequest.Merge(m, src)
+}
+func (m *DeleteProjectStarRequest) XXX_Size() int {
+	return xxx_messageInfo_DeleteProjectStarRequest.Size(m)
+}
+func (m *DeleteProjectStarRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_DeleteProjectStarRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_DeleteProjectStarRequest proto.InternalMessageInfo
+
+func (m *DeleteProjectStarRequest) GetName() string {
+	if m != nil {
+		return m.Name
+	}
+	return ""
+}
+
+// The request message for Users.ListProjectStars.
+// Next available tag: 4
+type ListProjectStarsRequest struct {
+	// The resource name for the user having stars listed.
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// The maximum number of items to return. The service may return fewer than
+	// this value.
+	// If unspecified, at most 1000 items will be returned.
+	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// A page token, received from a previous `ListProjectStars` call.
+	// Provide this to retrieve the subsequent page.
+	//
+	// When paginating, all other parameters provided to `ListProjectStars` must
+	// match the call that provided the page token.
+	PageToken            string   `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *ListProjectStarsRequest) Reset()         { *m = ListProjectStarsRequest{} }
+func (m *ListProjectStarsRequest) String() string { return proto.CompactTextString(m) }
+func (*ListProjectStarsRequest) ProtoMessage()    {}
+func (*ListProjectStarsRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_2c2dd4221542a287, []int{5}
+}
+
+func (m *ListProjectStarsRequest) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_ListProjectStarsRequest.Unmarshal(m, b)
+}
+func (m *ListProjectStarsRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_ListProjectStarsRequest.Marshal(b, m, deterministic)
+}
+func (m *ListProjectStarsRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_ListProjectStarsRequest.Merge(m, src)
+}
+func (m *ListProjectStarsRequest) XXX_Size() int {
+	return xxx_messageInfo_ListProjectStarsRequest.Size(m)
+}
+func (m *ListProjectStarsRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_ListProjectStarsRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_ListProjectStarsRequest proto.InternalMessageInfo
+
+func (m *ListProjectStarsRequest) GetParent() string {
+	if m != nil {
+		return m.Parent
+	}
+	return ""
+}
+
+func (m *ListProjectStarsRequest) GetPageSize() int32 {
+	if m != nil {
+		return m.PageSize
+	}
+	return 0
+}
+
+func (m *ListProjectStarsRequest) GetPageToken() string {
+	if m != nil {
+		return m.PageToken
+	}
+	return ""
+}
+
+// The response message for Users.ListProjectStars.
+// Next available tag: 3
+type ListProjectStarsResponse struct {
+	// Data for each starred project.
+	ProjectStars []*ProjectStar `protobuf:"bytes,1,rep,name=project_stars,json=projectStars,proto3" json:"project_stars,omitempty"`
+	// A token, which can be sent as `page_token` to retrieve the next page.
+	// If this field is omitted, there are no subsequent pages.
+	NextPageToken        string   `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *ListProjectStarsResponse) Reset()         { *m = ListProjectStarsResponse{} }
+func (m *ListProjectStarsResponse) String() string { return proto.CompactTextString(m) }
+func (*ListProjectStarsResponse) ProtoMessage()    {}
+func (*ListProjectStarsResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_2c2dd4221542a287, []int{6}
+}
+
+func (m *ListProjectStarsResponse) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_ListProjectStarsResponse.Unmarshal(m, b)
+}
+func (m *ListProjectStarsResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_ListProjectStarsResponse.Marshal(b, m, deterministic)
+}
+func (m *ListProjectStarsResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_ListProjectStarsResponse.Merge(m, src)
+}
+func (m *ListProjectStarsResponse) XXX_Size() int {
+	return xxx_messageInfo_ListProjectStarsResponse.Size(m)
+}
+func (m *ListProjectStarsResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_ListProjectStarsResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_ListProjectStarsResponse proto.InternalMessageInfo
+
+func (m *ListProjectStarsResponse) GetProjectStars() []*ProjectStar {
+	if m != nil {
+		return m.ProjectStars
+	}
+	return nil
+}
+
+func (m *ListProjectStarsResponse) GetNextPageToken() string {
+	if m != nil {
+		return m.NextPageToken
+	}
+	return ""
+}
+
 func init() {
 	proto.RegisterType((*GetUserRequest)(nil), "monorail.v1.GetUserRequest")
 	proto.RegisterType((*BatchGetUsersRequest)(nil), "monorail.v1.BatchGetUsersRequest")
 	proto.RegisterType((*BatchGetUsersResponse)(nil), "monorail.v1.BatchGetUsersResponse")
+	proto.RegisterType((*CreateProjectStarRequest)(nil), "monorail.v1.CreateProjectStarRequest")
+	proto.RegisterType((*DeleteProjectStarRequest)(nil), "monorail.v1.DeleteProjectStarRequest")
+	proto.RegisterType((*ListProjectStarsRequest)(nil), "monorail.v1.ListProjectStarsRequest")
+	proto.RegisterType((*ListProjectStarsResponse)(nil), "monorail.v1.ListProjectStarsResponse")
 }
 
 func init() {
@@ -163,25 +370,41 @@ func init() {
 }
 
 var fileDescriptor_2c2dd4221542a287 = []byte{
-	// 287 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x84, 0x90, 0xc1, 0x4a, 0xc3, 0x40,
-	0x10, 0x86, 0x1b, 0x35, 0x8a, 0x53, 0x14, 0x5c, 0x2a, 0x94, 0xe8, 0xa1, 0xae, 0xa0, 0x1e, 0x64,
-	0x63, 0xeb, 0xd1, 0x4b, 0xdb, 0x8b, 0x9e, 0x05, 0xc1, 0x5b, 0xd8, 0xc4, 0x31, 0x5d, 0x49, 0x32,
-	0x71, 0x37, 0xc9, 0xe3, 0xf8, 0x6c, 0x3e, 0x87, 0x27, 0xe9, 0x66, 0x05, 0xa3, 0xd5, 0xde, 0x76,
-	0x99, 0xef, 0xff, 0x98, 0xf9, 0xe1, 0x58, 0x96, 0x2a, 0x6c, 0xc6, 0xa1, 0x2c, 0x55, 0x54, 0x6a,
-	0xaa, 0x28, 0xac, 0x0d, 0x6a, 0x23, 0xec, 0x9b, 0xf5, 0x73, 0x2a, 0x48, 0x4b, 0x95, 0x89, 0x66,
-	0x1c, 0x5c, 0xa6, 0x44, 0x69, 0x86, 0x0e, 0x6b, 0x3f, 0xcb, 0x5c, 0xf8, 0xac, 0x30, 0x7b, 0x8a,
-	0x62, 0x5c, 0xc8, 0x46, 0x91, 0x6e, 0xa3, 0xc1, 0xd9, 0x5f, 0xb4, 0x46, 0x43, 0xb5, 0x4e, 0xd0,
-	0x71, 0xa7, 0x2b, 0x17, 0x88, 0x28, 0x7e, 0xc1, 0xa4, 0x72, 0x7b, 0xf0, 0x29, 0xec, 0xdf, 0x62,
-	0xf5, 0x60, 0x50, 0xdf, 0xe3, 0x6b, 0x8d, 0xa6, 0x62, 0x02, 0xb6, 0x0a, 0x99, 0xe3, 0xd0, 0x1b,
-	0x79, 0x17, 0xbb, 0xf3, 0xe0, 0x7d, 0xb6, 0xf1, 0x31, 0x1b, 0x00, 0x93, 0xa5, 0x12, 0x89, 0x8e,
-	0xeb, 0x54, 0x24, 0x94, 0x87, 0x36, 0x60, 0x39, 0x7e, 0x07, 0x83, 0xb9, 0xac, 0x92, 0x85, 0xd3,
-	0x98, 0x2f, 0xcf, 0x15, 0xf8, 0xcb, 0xb9, 0x19, 0x7a, 0xa3, 0xcd, 0x35, 0xa2, 0x16, 0xe4, 0x53,
-	0x38, 0xfc, 0x61, 0x32, 0x25, 0x15, 0x06, 0xd9, 0x39, 0xf8, 0xb6, 0x3b, 0xab, 0xea, 0x4f, 0x0e,
-	0xc4, 0xb7, 0xf2, 0x44, 0x6b, 0xb0, 0xf3, 0xc9, 0x9b, 0x07, 0xbe, 0x8d, 0xb2, 0x1b, 0xd8, 0x71,
-	0x1a, 0x76, 0xd4, 0xc1, 0xbb, 0xd7, 0x06, 0xbf, 0x5d, 0xbc, 0xc7, 0x1e, 0x61, 0xaf, 0xb3, 0x08,
-	0x3b, 0xe9, 0x50, 0xab, 0xce, 0x0d, 0xf8, 0x7f, 0x48, 0x7b, 0x07, 0xef, 0xc5, 0xdb, 0xb6, 0xf5,
-	0xeb, 0xcf, 0x00, 0x00, 0x00, 0xff, 0xff, 0x78, 0x58, 0xf1, 0x57, 0x1d, 0x02, 0x00, 0x00,
+	// 531 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x8c, 0x53, 0x41, 0x6f, 0xd3, 0x4c,
+	0x10, 0x8d, 0x93, 0x2f, 0xfd, 0xe8, 0x94, 0x00, 0x59, 0x15, 0x30, 0x0e, 0x48, 0xe9, 0x42, 0x4b,
+	0x0f, 0x68, 0x4d, 0x83, 0x38, 0x20, 0x84, 0xd4, 0x16, 0x10, 0x1c, 0x38, 0x94, 0xb4, 0x45, 0xdc,
+	0xac, 0x4d, 0x98, 0xa6, 0x86, 0xc4, 0xbb, 0xec, 0xae, 0x23, 0xe8, 0x8d, 0x23, 0xbf, 0x86, 0xbf,
+	0xc4, 0xef, 0xe0, 0x84, 0xbc, 0xde, 0x54, 0x76, 0x12, 0xb7, 0xdc, 0xec, 0x9d, 0x37, 0x6f, 0xde,
+	0xbe, 0x79, 0x0b, 0x77, 0xb9, 0x8c, 0xc3, 0xe9, 0x4e, 0xc8, 0x65, 0x1c, 0x49, 0x25, 0x8c, 0x08,
+	0x53, 0x8d, 0x4a, 0x33, 0xfb, 0x4d, 0xd6, 0x26, 0x22, 0x11, 0x8a, 0xc7, 0x63, 0x36, 0xdd, 0x09,
+	0x1e, 0x8d, 0x84, 0x18, 0x8d, 0xd1, 0xc1, 0xf2, 0x9f, 0xac, 0x2f, 0x3c, 0x89, 0x71, 0xfc, 0x29,
+	0x1a, 0xe0, 0x29, 0x9f, 0xc6, 0x42, 0xe5, 0xad, 0xc1, 0x56, 0x15, 0x5a, 0xa1, 0x16, 0xa9, 0x1a,
+	0xa2, 0xc3, 0xdd, 0x5f, 0x2a, 0x20, 0x12, 0x83, 0xcf, 0x38, 0x34, 0x4e, 0x47, 0xd0, 0x71, 0xfd,
+	0xf6, 0x6f, 0x90, 0x9e, 0x84, 0x38, 0x91, 0xe6, 0x7b, 0x5e, 0xa4, 0xbb, 0x70, 0xed, 0x0d, 0x9a,
+	0x63, 0x8d, 0xaa, 0x8f, 0x5f, 0x53, 0xd4, 0x86, 0x30, 0xf8, 0x2f, 0xe1, 0x13, 0xf4, 0xbd, 0xae,
+	0xb7, 0xbd, 0xba, 0x1f, 0xfc, 0xde, 0xab, 0xff, 0xd9, 0x5b, 0x07, 0xc2, 0x65, 0xcc, 0x86, 0x6a,
+	0x90, 0x8e, 0xd8, 0x50, 0x4c, 0x42, 0xdb, 0x60, 0x71, 0xf4, 0x2d, 0xac, 0xef, 0x73, 0x33, 0x3c,
+	0x75, 0x34, 0x7a, 0xc6, 0xf3, 0x18, 0x9a, 0x59, 0x5d, 0xfb, 0x5e, 0xb7, 0x71, 0x09, 0x51, 0x0e,
+	0xa4, 0xbb, 0x70, 0x73, 0x8e, 0x49, 0x4b, 0x91, 0x68, 0x24, 0x0f, 0xa1, 0x69, 0x8d, 0xb5, 0x54,
+	0x6b, 0xbd, 0x36, 0x2b, 0x38, 0xcb, 0x72, 0x06, 0x5b, 0xa7, 0xc7, 0xe0, 0xbf, 0x54, 0xc8, 0x0d,
+	0x1e, 0x28, 0x91, 0x59, 0x70, 0x68, 0xf8, 0xf9, 0xbd, 0x9e, 0xc1, 0x8a, 0xe4, 0x0a, 0x13, 0xe3,
+	0x6e, 0xb6, 0x61, 0x05, 0x75, 0xe0, 0x4e, 0x59, 0x50, 0xb1, 0xd3, 0x35, 0xd0, 0xf7, 0xe0, 0xbf,
+	0xc2, 0x31, 0x2e, 0xa5, 0x7d, 0x5a, 0xb2, 0xeb, 0x1f, 0x48, 0x73, 0xd7, 0x7e, 0x7a, 0x70, 0xfb,
+	0x5d, 0xac, 0x4d, 0xa1, 0x72, 0xee, 0x5c, 0x6f, 0x4e, 0xe9, 0x45, 0xd6, 0x39, 0x24, 0xe9, 0xc0,
+	0xaa, 0xe4, 0x23, 0x8c, 0x74, 0x7c, 0x86, 0x7e, 0xbd, 0xeb, 0x6d, 0x37, 0xfb, 0x57, 0xb2, 0x83,
+	0xc3, 0xf8, 0x0c, 0xc9, 0x3d, 0x00, 0x5b, 0x34, 0xe2, 0x0b, 0x26, 0x7e, 0x23, 0x23, 0xed, 0x5b,
+	0xf8, 0x51, 0x76, 0x40, 0x7f, 0x78, 0xe0, 0x2f, 0x6a, 0x71, 0xde, 0xbf, 0x80, 0x96, 0xcc, 0xcf,
+	0x23, 0x9d, 0x15, 0xdc, 0x0e, 0xfc, 0xd2, 0x0e, 0x8a, 0xf7, 0xbb, 0x2a, 0x0b, 0x34, 0x64, 0x0b,
+	0xae, 0x27, 0xf8, 0xcd, 0x44, 0x85, 0xf9, 0x75, 0x3b, 0xbf, 0x95, 0x1d, 0x1f, 0xcc, 0x34, 0xf4,
+	0x7e, 0x35, 0xa0, 0x69, 0x97, 0x4e, 0x9e, 0xc3, 0xff, 0x2e, 0x00, 0xa4, 0x53, 0x1a, 0x52, 0xce,
+	0x69, 0xb0, 0x98, 0x02, 0x5a, 0x23, 0x1f, 0xa1, 0x55, 0x8a, 0x10, 0xd9, 0x28, 0xa1, 0x96, 0x05,
+	0x35, 0xa0, 0x17, 0x41, 0x72, 0x17, 0x68, 0x8d, 0x7c, 0x80, 0xf6, 0x42, 0xb4, 0xc8, 0x66, 0xa9,
+	0xb5, 0x2a, 0x7a, 0x41, 0xa5, 0x59, 0xb4, 0x46, 0x8e, 0xa0, 0xbd, 0x90, 0xad, 0x39, 0xde, 0xaa,
+	0xec, 0x05, 0xb7, 0x58, 0xfe, 0xb4, 0xd9, 0xec, 0x69, 0xb3, 0xd7, 0xd9, 0xd3, 0xa6, 0x35, 0xc2,
+	0xe1, 0xc6, 0xfc, 0x46, 0xc9, 0x83, 0x12, 0x69, 0x45, 0xf8, 0x82, 0xcd, 0x4b, 0x50, 0x33, 0x43,
+	0x06, 0x2b, 0x76, 0xe8, 0x93, 0xbf, 0x01, 0x00, 0x00, 0xff, 0xff, 0x7c, 0x50, 0x0f, 0x7f, 0x05,
+	0x05, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -202,6 +425,15 @@ type UsersClient interface {
 	// Returns all of the requested Users.
 	// TODO(crbug/monorail/7238): Document possible errors when implemented.
 	BatchGetUsers(ctx context.Context, in *BatchGetUsersRequest, opts ...grpc.CallOption) (*BatchGetUsersResponse, error)
+	// Stars a given project for a given user.
+	// TODO(crbug/monorail/7238): Document possible errors when implemented.
+	CreateProjectStar(ctx context.Context, in *CreateProjectStarRequest, opts ...grpc.CallOption) (*ProjectStar, error)
+	// Unstars a given project for a given user.
+	// TODO(crbug/monorail/7238): Document possible errors when implemented.
+	DeleteProjectStar(ctx context.Context, in *DeleteProjectStarRequest, opts ...grpc.CallOption) (*empty.Empty, error)
+	// Lists all of a user's starred projects.
+	// TODO(crbug/monorail/7238): Document possible errors when implemented.
+	ListProjectStars(ctx context.Context, in *ListProjectStarsRequest, opts ...grpc.CallOption) (*ListProjectStarsResponse, error)
 }
 type usersPRPCClient struct {
 	client *prpc.Client
@@ -223,6 +455,33 @@ func (c *usersPRPCClient) GetUser(ctx context.Context, in *GetUserRequest, opts 
 func (c *usersPRPCClient) BatchGetUsers(ctx context.Context, in *BatchGetUsersRequest, opts ...grpc.CallOption) (*BatchGetUsersResponse, error) {
 	out := new(BatchGetUsersResponse)
 	err := c.client.Call(ctx, "monorail.v1.Users", "BatchGetUsers", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *usersPRPCClient) CreateProjectStar(ctx context.Context, in *CreateProjectStarRequest, opts ...grpc.CallOption) (*ProjectStar, error) {
+	out := new(ProjectStar)
+	err := c.client.Call(ctx, "monorail.v1.Users", "CreateProjectStar", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *usersPRPCClient) DeleteProjectStar(ctx context.Context, in *DeleteProjectStarRequest, opts ...grpc.CallOption) (*empty.Empty, error) {
+	out := new(empty.Empty)
+	err := c.client.Call(ctx, "monorail.v1.Users", "DeleteProjectStar", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *usersPRPCClient) ListProjectStars(ctx context.Context, in *ListProjectStarsRequest, opts ...grpc.CallOption) (*ListProjectStarsResponse, error) {
+	out := new(ListProjectStarsResponse)
+	err := c.client.Call(ctx, "monorail.v1.Users", "ListProjectStars", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -255,6 +514,33 @@ func (c *usersClient) BatchGetUsers(ctx context.Context, in *BatchGetUsersReques
 	return out, nil
 }
 
+func (c *usersClient) CreateProjectStar(ctx context.Context, in *CreateProjectStarRequest, opts ...grpc.CallOption) (*ProjectStar, error) {
+	out := new(ProjectStar)
+	err := c.cc.Invoke(ctx, "/monorail.v1.Users/CreateProjectStar", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *usersClient) DeleteProjectStar(ctx context.Context, in *DeleteProjectStarRequest, opts ...grpc.CallOption) (*empty.Empty, error) {
+	out := new(empty.Empty)
+	err := c.cc.Invoke(ctx, "/monorail.v1.Users/DeleteProjectStar", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *usersClient) ListProjectStars(ctx context.Context, in *ListProjectStarsRequest, opts ...grpc.CallOption) (*ListProjectStarsResponse, error) {
+	out := new(ListProjectStarsResponse)
+	err := c.cc.Invoke(ctx, "/monorail.v1.Users/ListProjectStars", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UsersServer is the server API for Users service.
 type UsersServer interface {
 	// Returns the requested User.
@@ -263,6 +549,15 @@ type UsersServer interface {
 	// Returns all of the requested Users.
 	// TODO(crbug/monorail/7238): Document possible errors when implemented.
 	BatchGetUsers(context.Context, *BatchGetUsersRequest) (*BatchGetUsersResponse, error)
+	// Stars a given project for a given user.
+	// TODO(crbug/monorail/7238): Document possible errors when implemented.
+	CreateProjectStar(context.Context, *CreateProjectStarRequest) (*ProjectStar, error)
+	// Unstars a given project for a given user.
+	// TODO(crbug/monorail/7238): Document possible errors when implemented.
+	DeleteProjectStar(context.Context, *DeleteProjectStarRequest) (*empty.Empty, error)
+	// Lists all of a user's starred projects.
+	// TODO(crbug/monorail/7238): Document possible errors when implemented.
+	ListProjectStars(context.Context, *ListProjectStarsRequest) (*ListProjectStarsResponse, error)
 }
 
 // UnimplementedUsersServer can be embedded to have forward compatible implementations.
@@ -274,6 +569,15 @@ func (*UnimplementedUsersServer) GetUser(ctx context.Context, req *GetUserReques
 }
 func (*UnimplementedUsersServer) BatchGetUsers(ctx context.Context, req *BatchGetUsersRequest) (*BatchGetUsersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method BatchGetUsers not implemented")
+}
+func (*UnimplementedUsersServer) CreateProjectStar(ctx context.Context, req *CreateProjectStarRequest) (*ProjectStar, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateProjectStar not implemented")
+}
+func (*UnimplementedUsersServer) DeleteProjectStar(ctx context.Context, req *DeleteProjectStarRequest) (*empty.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteProjectStar not implemented")
+}
+func (*UnimplementedUsersServer) ListProjectStars(ctx context.Context, req *ListProjectStarsRequest) (*ListProjectStarsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListProjectStars not implemented")
 }
 
 func RegisterUsersServer(s prpc.Registrar, srv UsersServer) {
@@ -316,6 +620,60 @@ func _Users_BatchGetUsers_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Users_CreateProjectStar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateProjectStarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UsersServer).CreateProjectStar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/monorail.v1.Users/CreateProjectStar",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UsersServer).CreateProjectStar(ctx, req.(*CreateProjectStarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Users_DeleteProjectStar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteProjectStarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UsersServer).DeleteProjectStar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/monorail.v1.Users/DeleteProjectStar",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UsersServer).DeleteProjectStar(ctx, req.(*DeleteProjectStarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Users_ListProjectStars_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListProjectStarsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UsersServer).ListProjectStars(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/monorail.v1.Users/ListProjectStars",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UsersServer).ListProjectStars(ctx, req.(*ListProjectStarsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _Users_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "monorail.v1.Users",
 	HandlerType: (*UsersServer)(nil),
@@ -327,6 +685,18 @@ var _Users_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchGetUsers",
 			Handler:    _Users_BatchGetUsers_Handler,
+		},
+		{
+			MethodName: "CreateProjectStar",
+			Handler:    _Users_CreateProjectStar_Handler,
+		},
+		{
+			MethodName: "DeleteProjectStar",
+			Handler:    _Users_DeleteProjectStar_Handler,
+		},
+		{
+			MethodName: "ListProjectStars",
+			Handler:    _Users_ListProjectStars_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
