@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b7dcfeb_43ec8225",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T04:35:10Z",
+      "side": 1,
+      "message": "what\u0027s int32 here? is it possible to make device.ConfigID as key?\n\nif not, could you add comments of this int32?",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 11
+      },
+      "revId": "00b432e57ba0254dc49afc2ad3a7436599124610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df1e25e_62d1e2a2",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T04:35:10Z",
+      "side": 1,
+      "message": "oops, you convert it here, why not just pass in a correct one?",
+      "range": {
+        "startLine": 620,
+        "startChar": 17,
+        "endLine": 620,
+        "endChar": 59
+      },
+      "revId": "00b432e57ba0254dc49afc2ad3a7436599124610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
