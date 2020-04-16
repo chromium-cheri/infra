@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "286b1421_2cb81ea6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-16T06:38:03Z",
+      "side": 1,
+      "message": "Ack. Doing it in inventoryv2 code.",
+      "parentUuid": "04b38e1b_f774e889",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 3
+      },
+      "revId": "048ec97ea5ce01accb10aab1cb03d951cd6c760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c4c310f_5e1b242e",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "975c8127_4170054f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-16T06:38:03Z",
+      "side": 1,
+      "message": "Followed the same pattern as other checks. Egs. Hostname check.",
+      "parentUuid": "6c4c310f_5e1b242e",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "048ec97ea5ce01accb10aab1cb03d951cd6c760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5747cc2b_b40248a4",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "048ec97ea5ce01accb10aab1cb03d951cd6c760b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "626e6b24_da0198ff",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-16T06:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5747cc2b_b40248a4",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 1
+      },
+      "revId": "048ec97ea5ce01accb10aab1cb03d951cd6c760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
