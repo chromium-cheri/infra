@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86cfa385_f1591e47",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T18:38:44Z",
+      "side": 1,
+      "message": "I don\u0027t get it then... before you said you don\u0027t want arbitrary dimensions as it may break the limit per model? Why it\u0027s needed now?",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "dc06d8ef2331111e29d3fd5734bfd2ced718ffb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
