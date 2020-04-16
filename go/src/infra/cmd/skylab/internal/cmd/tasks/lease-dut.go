@@ -136,7 +136,7 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 		}
 		return c.leaseDutByHostname(ctx, a, leaseDuration, host)
 	}
-	return c.leaseDUTByModel(ctx, a, leaseDuration, c.model)
+	return c.leaseDUTByModel(ctx, a, leaseDuration)
 }
 
 // leaseDutByHostname leases a DUT by hostname and schedules a follow-up repair task
@@ -167,7 +167,8 @@ func (c *leaseDutRun) leaseDutByHostname(ctx context.Context, a subcommands.Appl
 	return nil
 }
 
-func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Application, leaseDuration time.Duration, model string) error {
+func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Application, leaseDuration time.Duration) error {
+	model := c.model
 	client, err := c.newSwarmingClient(ctx)
 	if err != nil {
 		return errors.Annotate(err, "failed to creat Swarming client").Err()
