@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04b38e1b_f774e889",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T04:30:20Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chromium_infra/go/src/infra/libs/cros/lab_inventory/deviceconfig/id_converter.go;l\u003d1?q\u003did_conv\u0026sq\u003dpackage:%5Echromium_infra$\n\nuse the common id generator, device config id\u0027s platform \u0026 model is actually not uniform...(board may not equal to platform)",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 3
+      },
+      "revId": "048ec97ea5ce01accb10aab1cb03d951cd6c760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c4c310f_5e1b242e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T04:30:20Z",
+      "side": 1,
+      "message": "we reject all deployment if there\u0027s one invalid config? seems not right..\n\nbut not a big deal though as for other cases seems we also reject them all...",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 23
+      },
+      "revId": "048ec97ea5ce01accb10aab1cb03d951cd6c760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5747cc2b_b40248a4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T04:30:20Z",
+      "side": 1,
+      "message": "you can move it to deploy_test.go as it\u0027s not a commonly-used helper functions for all tests.",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 1
+      },
+      "revId": "048ec97ea5ce01accb10aab1cb03d951cd6c760b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
