@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d4f353f_039bc75a",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-16T00:17:13Z",
+      "side": 1,
+      "message": "nit: singular",
+      "range": {
+        "startLine": 649,
+        "startChar": 30,
+        "endLine": 649,
+        "endChar": 31
+      },
+      "revId": "1bbfbf5760d384202cc9c365cfe3644bf4cb0556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69794c1c_4fb0ac51",
+        "filename": "appengine/monorail/api/v1/frontend_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-16T00:17:13Z",
+      "side": 1,
+      "message": "This seems like a method that should go in converters.py\nas other *_servicers would need something like this. e.g. ListProjectMembers, GetProjectMember, UpdateProjectMember\n\nor w/e they end up, using, it should all be shared code.\n\n\nWith current name or \u0027CreateProjectMember\u0027, (just not ConvertProjectMember, cause it\u0027s not a traditional ConvertFoo method)",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "1bbfbf5760d384202cc9c365cfe3644bf4cb0556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
