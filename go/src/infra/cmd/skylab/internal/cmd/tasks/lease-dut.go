@@ -161,7 +161,7 @@ func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Applica
 		fmt.Fprintf(a.GetErr(), "failed to compute total number of existing leases (%s)\n", err.Error())
 	} else {
 		// TODO(gregorynisbet): Enforce per-model cap instead of just printing stuff.
-		fmt.Fprintf(a.GetErr(), "(%d) active leases for model (%s)\n", len(tasks), model)
+		fmt.Fprintf(a.GetErr(), "%d active leases for model (%s)\n", len(tasks), model)
 	}
 
 	creator := utils.TaskCreator{
