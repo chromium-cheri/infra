@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aec01c65_50b09517",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T19:07:14Z",
+      "side": 1,
+      "message": "Looks like if someone pass in an unformatted dim, they will pass a weird dim to lease task instead of a warning message to tell the dim is invalid? like someone pass in \"a\u003db\u003dc,d\u003de\", the dim will be a:b\u003dc, users won\u0027t get warning logging or rejected, but can only find this is wrong when they look at the triggered swarming task\u0027s dims?",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "4b51877fb342f031f8fab9035d925e49b144018d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df5779dd_00299e86",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-16T19:07:14Z",
+      "side": 1,
+      "message": "I understand it\u0027s for generic purpose, but it\u0027s over complicated for this simple case as I don\u0027t see other users.",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "4b51877fb342f031f8fab9035d925e49b144018d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
