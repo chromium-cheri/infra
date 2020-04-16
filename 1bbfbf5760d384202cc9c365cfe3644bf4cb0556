@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "178d6781_51fbf25e",
+        "filename": "appengine/monorail/api/v1/frontend_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-16T00:30:24Z",
+      "side": 1,
+      "message": "If any exceptions can be raised please include that here and include it in the proto",
+      "revId": "1bbfbf5760d384202cc9c365cfe3644bf4cb0556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69794c1c_4fb0ac51",
         "filename": "appengine/monorail/api/v1/frontend_servicer.py",
         "patchSetId": 3
