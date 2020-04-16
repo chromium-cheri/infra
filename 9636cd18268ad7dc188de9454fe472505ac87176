@@ -22,6 +22,30 @@
       "revId": "9636cd18268ad7dc188de9454fe472505ac87176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78c80cc5_af123252",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-16T06:30:26Z",
+      "side": 1,
+      "message": "it has error wrapper inside function. line 376",
+      "parentUuid": "bdfedc9f_175092c1",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 36
+      },
+      "revId": "9636cd18268ad7dc188de9454fe472505ac87176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
