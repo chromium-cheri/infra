@@ -51,6 +51,24 @@
       "revId": "2d6e61a1450355181652994e52ec958211ae9c36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "573d99b0_22acaeac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-16T16:57:26Z",
+      "side": 1,
+      "message": "\u003e I think you can refactor to dedupe some of the shared parts, since these don\u0027t depend on any model/hostname specific inputs.\n\nI want to do this in a subsequent CL.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2152966",
+      "parentUuid": "ec6f63e0_1d51f12a",
+      "revId": "2d6e61a1450355181652994e52ec958211ae9c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
