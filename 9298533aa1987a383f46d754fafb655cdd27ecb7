@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d41941d_e980eea8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-17T04:48:35Z",
+      "side": 1,
+      "message": "I know (99.99%) model is impossible to be empty, but if it\u0027s empty, empty tag won\u0027t be accepted by swarming then, I guess what I\u0027m going to say is the error will be weird...\n\nso an empty check of model is probably needed.",
+      "range": {
+        "startLine": 160,
+        "startChar": 41,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "9298533aa1987a383f46d754fafb655cdd27ecb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
