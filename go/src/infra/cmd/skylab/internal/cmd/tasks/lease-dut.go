@@ -53,6 +53,7 @@ Do not build automation around this subcommand.`,
 		// We allow arbitrary dimensions to be passed in via the -dims flag.
 		// e.g. -dims a=4,b=7
 		c.Flags.Var(dimsVar{data: c}, "dims", "List of additional dimensions in format key1=value1,key2=value2,... .")
+		c.Flags.BoolVar(&c.evilLease, "evil-lease", false, "Evil lease should only be used for maintenance or in emergencies. It bypasses the per-model limits on the number of leasable DUTs.")
 		return c
 	},
 }
@@ -66,6 +67,7 @@ type leaseDutRun struct {
 	model        string
 	board        string
 	dims         map[string]string
+	evilLease    bool
 }
 
 // dimsVar is a handle to leaseDutRun that implements the Value interface
@@ -197,7 +199,7 @@ func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Applica
 	if err != nil {
 		return errors.Annotate(err, "computing existing leases").Err()
 	}
-	if len(tasks) > maxTasksPerModel {
+	if !c.evilLease && len(tasks) > maxTasksPerModel {
 		return fmt.Errorf("number of active tasks %d for model (%s) exceeds cap %d", len(tasks), c.model, maxTasksPerModel)
 	}
 
