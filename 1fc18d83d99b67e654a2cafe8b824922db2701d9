@@ -34,6 +34,24 @@
       "revId": "1fc18d83d99b67e654a2cafe8b824922db2701d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "141b8b1b_b595c7bc",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T16:57:10Z",
+      "side": 1,
+      "message": "Dave can make the final call on whether grouping should be disabled for hotlists as well, but it seems to me that if sorting is disabled then grouping should be too since the behavior of grouping is a superset of the behavior of sorting.",
+      "parentUuid": "cb0ab37b_028c70cc",
+      "revId": "1fc18d83d99b67e654a2cafe8b824922db2701d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
