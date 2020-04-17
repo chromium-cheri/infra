@@ -22,6 +22,29 @@
       "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f30e819_4f3045cb",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-17T22:22:59Z",
+      "side": 1,
+      "message": "For my edification, when we refer to a resource name, is this a specific property of all resources like Issue.name or Hotlist.name or can this sometimes refer to a display name?",
+      "range": {
+        "startLine": 316,
+        "startChar": 22,
+        "endLine": 316,
+        "endChar": 30
+      },
+      "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
