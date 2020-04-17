@@ -45,6 +45,30 @@
       "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d897bd4b_76d3aa66",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T22:26:53Z",
+      "side": 1,
+      "message": "For our API design, we use a resource-oriented approach, where resource names are a very specific concept. See: https://aip.dev/122\n\nie: The resource name for a user is something like \"users/123\". \n\nOne interesting Monorail-specific note is that because of some odd cases with users specifically (ie: you can CC a user who doesn\u0027t exist on the site yet), display names can also be used in User resource names as well. eg. \"users/dtu@chromium.org\" is a valid user resource name in Monorail\u0027s v3 API.",
+      "parentUuid": "7f30e819_4f3045cb",
+      "range": {
+        "startLine": 316,
+        "startChar": 22,
+        "endLine": 316,
+        "endChar": 30
+      },
+      "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
