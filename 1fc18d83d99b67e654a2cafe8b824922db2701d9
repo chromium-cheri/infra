@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c31281e_7e36e871",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T00:13:08Z",
+      "side": 1,
+      "message": "Optional comment for consideration: Should we consider also using this to disable grouping? On the backend, issue grouping uses the same code path as sorting (just with the grouped by columns moved to the top of the sortSpec), so it seems like it could be reasonable to disable them jointly. Or we could make separate booleans for each.",
+      "revId": "1fc18d83d99b67e654a2cafe8b824922db2701d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
