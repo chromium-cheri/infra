@@ -23,6 +23,30 @@
       "revId": "ee7dd4225aa1879f46f52a55fb1bfc1cd9ae2871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31868be1_4d486697",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T17:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54519f94_7d2647e8",
+      "range": {
+        "startLine": 421,
+        "startChar": 45,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "ee7dd4225aa1879f46f52a55fb1bfc1cd9ae2871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

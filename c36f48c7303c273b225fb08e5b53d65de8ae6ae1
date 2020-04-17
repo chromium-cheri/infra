@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68a06b9e_c8797ec1",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T17:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc00ab0_8df19a3b",
+      "range": {
+        "startLine": 249,
+        "startChar": 43,
+        "endLine": 249,
+        "endChar": 51
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "addd94eb_531030a8",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84283db8_67f6d38b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T17:11:17Z",
+      "side": 1,
+      "message": "It\u0027s always a string containing a number. I wanted to either consistently make it always a string or always a number, and I made a call to go with string since the values returned by the Monorail API are always strings. ie: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/api_proto/issue_objects.proto;l\u003d95?q\u003dFieldValue\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2Fapi%2F\n\nAdded a comment explaining the format.",
+      "parentUuid": "addd94eb_531030a8",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 30
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "23c81798_1569a641",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T17:11:17Z",
+      "side": 1,
+      "message": "Yup, the underscore is meant to mark that the methods are private. This is mentioned in: http://go/monorail-frontend-practices#exceptions \n\nI added a @private tag as well. I think that\u0027s a good idea - I\u0027ve been inconsistent about using them.",
+      "parentUuid": "2dc499dd_baa3384b",
+      "range": {
+        "startLine": 404,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 5
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5eacb133_d12fe6f8",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
         "patchSetId": 2
@@ -92,6 +164,30 @@
       "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "468692b7_494d4f97",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T17:11:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eacb133_d12fe6f8",
+      "range": {
+        "startLine": 421,
+        "startChar": 45,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
