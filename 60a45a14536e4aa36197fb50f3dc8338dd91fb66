@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02e52871_945c8868",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-17T19:25:27Z",
+      "side": 1,
+      "message": "Comments should be full sentences, with periods at end.",
+      "revId": "60a45a14536e4aa36197fb50f3dc8338dd91fb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4820f6_157aaba6",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-17T19:25:27Z",
+      "side": 1,
+      "message": "Use uppercase for ID.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 273,
+        "startChar": 17,
+        "endLine": 273,
+        "endChar": 26
+      },
+      "revId": "60a45a14536e4aa36197fb50f3dc8338dd91fb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e71bff5f_15424275",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-17T19:25:27Z",
+      "side": 1,
+      "message": "You might want to return the error here, since bots should always have IDs.  If not, there\u0027s something pretty wrong.",
+      "revId": "60a45a14536e4aa36197fb50f3dc8338dd91fb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
