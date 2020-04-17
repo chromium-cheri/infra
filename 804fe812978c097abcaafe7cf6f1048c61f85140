@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d999802_a3a9b0ef",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-17T21:30:20Z",
+      "side": 1,
+      "message": "Nit: string? Also perhaps might be useful to document what format the permissions (ie: lowercase, etc) are in or examples of permission strings.",
+      "range": {
+        "startLine": 307,
+        "startChar": 16,
+        "endLine": 307,
+        "endChar": 22
+      },
+      "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
