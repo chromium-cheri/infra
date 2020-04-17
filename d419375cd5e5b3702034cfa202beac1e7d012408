@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2838b6ab_965b5867",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-17T23:00:38Z",
+      "side": 1,
+      "message": "You can add that this is a blocking call",
+      "revId": "d419375cd5e5b3702034cfa202beac1e7d012408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c125fe6_07ff8707",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 1
@@ -47,6 +64,74 @@
       "revId": "d419375cd5e5b3702034cfa202beac1e7d012408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66c36d64_8103dfca",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-17T23:00:38Z",
+      "side": 1,
+      "message": "You have already checked len(resIDs) \u003d\u003d len(ids). Do we need to check len(ids) \u003e idx again?",
+      "revId": "d419375cd5e5b3702034cfa202beac1e7d012408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c807d109_c820fa7e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-17T23:00:38Z",
+      "side": 1,
+      "message": "We can break out off for loop here?",
+      "revId": "d419375cd5e5b3702034cfa202beac1e7d012408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ba350c_73487ea5",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-17T23:00:38Z",
+      "side": 1,
+      "message": "Not sure using a mutex here is helping. \nEvery thread is creating a publisher and a subscriber. \nIf there are 2 calls(2 threads) to GetAssetMacAddresses - There will be 2 publishers(pb1 and pb2) and 2 subscribers(sub1 and sub2). \nEach publisher will publish 1 request, so there will be 2 requests(req1 and req2). Now HaRT pub/sub has 2 responses(resp1 and resp2) in the Topic(assetInfoRequest).\n\nhttps://godoc.org/cloud.google.com/go/pubsub#Subscription.Receive\nEach Subscription(assetInfo) may have only one invocation of Receive active at a time.\n\nAccording to above documentation only one Receive(sub1 or sub2) will be active at a time on SubID(assetInfo). If sub1 Receive is active - It will span 2 goroutines of func Callback in sub1. One goroutine with resp1 and another goroutine with resp2. Each goRoutine of func Callback is going to process the responses and ack it. You ll end up with sub1 shared res variable having response of both resp1 and resp2. \n\nOnce sub1 Receive gets cancelled/terminated.\n\nsub2 Receive will become active, but there are no responses/messages to deliver as sub1 Callbacks have already ack both the responses. sub2 res variable will be empty. \n\nLet me know if my above understanding is wrong.\n\nSuggestion: \nSince the same single thread is publishing and subscribing we can use MessageID/ServerId from Get call in publish and pass it to the subscriber. \n\nWe can use a Mutex or Conditional variable to block all goRoutine Func Callback until the exact response is processed and ack.\n\nThe subscriber Receive method can check if the response received in the func Callback corresponds to the MessageID received from the publisher. If yes, process it and turn the boolean flag done\u003dtrue or the conditional variable. If No, Do Nothing and just get blocked on the mutex/conditional variable.\n\nMutex/Conditional Variable blocks all the goroutines func Callback until(Done\u003dtrue). Once the condition is satisfied -  you can call cancel the context and terminate the Receive.\n\nhttps://godoc.org/cloud.google.com/go/pubsub#PublishResult.Get\nhttps://godoc.org/cloud.google.com/go/pubsub#Message\n\n\nThis will guarantee that we process response for the exact request.\n\nWe can discuss more on a call.",
+      "revId": "d419375cd5e5b3702034cfa202beac1e7d012408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10987fb0_7c1bfbdb",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-17T23:00:38Z",
+      "side": 1,
+      "message": "When you say blocking it is the publish method get result call which is a blocking call right?",
+      "revId": "d419375cd5e5b3702034cfa202beac1e7d012408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
