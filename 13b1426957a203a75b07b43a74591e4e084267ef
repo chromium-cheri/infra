@@ -45,6 +45,30 @@
       "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd75bee_598ae70b",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-17T00:11:33Z",
+      "side": 1,
+      "message": "I would like it if we returned response messages instead of void, but I don\u0027t care enough to block the CL on this. I think the typing would help clarify what I can do with the response.",
+      "parentUuid": "9a66bba7_c547f0c1",
+      "range": {
+        "startLine": 280,
+        "startChar": 40,
+        "endLine": 280,
+        "endChar": 44
+      },
+      "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
