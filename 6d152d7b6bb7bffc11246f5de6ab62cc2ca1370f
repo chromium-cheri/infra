@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d57dd60c_d836a87d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-17T18:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3e76a8_cd8b909a",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "6d152d7b6bb7bffc11246f5de6ab62cc2ca1370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aabf03f9_8bfb5ce6",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6d152d7b6bb7bffc11246f5de6ab62cc2ca1370f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf913a60_91f80fbe",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-17T18:03:42Z",
+      "side": 1,
+      "message": "Done.\n\nI performed the requested change here:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2154975",
+      "parentUuid": "aabf03f9_8bfb5ce6",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 2
+      },
+      "revId": "6d152d7b6bb7bffc11246f5de6ab62cc2ca1370f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
