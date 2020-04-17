@@ -16,6 +16,24 @@
       "revId": "1fc18d83d99b67e654a2cafe8b824922db2701d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb0ab37b_028c70cc",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-17T15:31:05Z",
+      "side": 1,
+      "message": "I\u0027m not familiar enough with how we use grouping to make that call. If we never have a use case in which sorting and grouping are available independently, then it makes sense to couple them for now. That would mean that grouping actions would also be hidden from Hotlists. If that is desired, I\u0027d be happy to update this and update the bug with our decision.",
+      "parentUuid": "8c31281e_7e36e871",
+      "revId": "1fc18d83d99b67e654a2cafe8b824922db2701d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
