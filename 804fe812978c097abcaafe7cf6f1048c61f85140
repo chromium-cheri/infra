@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8aaeb03_beb99e87",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-17T23:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d999802_a3a9b0ef",
+      "range": {
+        "startLine": 307,
+        "startChar": 16,
+        "endLine": 307,
+        "endChar": 22
+      },
+      "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f30e819_4f3045cb",
         "filename": "appengine/monorail/static_src/shared/typedef.js",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "002e05da_de63988b",
+        "filename": "appengine/monorail/static_src/shared/typedef.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-17T23:41:36Z",
+      "side": 1,
+      "message": "In the v3 API, `name` always refers to the unique resource identifier.",
+      "parentUuid": "d897bd4b_76d3aa66",
+      "range": {
+        "startLine": 316,
+        "startChar": 22,
+        "endLine": 316,
+        "endChar": 30
+      },
+      "revId": "804fe812978c097abcaafe7cf6f1048c61f85140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
