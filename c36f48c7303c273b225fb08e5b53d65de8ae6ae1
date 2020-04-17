@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edc00ab0_8df19a3b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-17T16:15:29Z",
+      "side": 1,
+      "message": "arep lanned/are planned",
+      "range": {
+        "startLine": 249,
+        "startChar": 43,
+        "endLine": 249,
+        "endChar": 51
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "addd94eb_531030a8",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-17T16:15:29Z",
+      "side": 1,
+      "message": "Can this be an arbitrary string?",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 30
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc499dd_baa3384b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-17T16:15:29Z",
+      "side": 1,
+      "message": "For my understanding, I\u0027ve seen this pattern in our codebase and was wondering if we consider these to be private field names? And if they are, should we be marking them with \"@private\"?",
+      "range": {
+        "startLine": 404,
+        "startChar": 2,
+        "endLine": 407,
+        "endChar": 5
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5eacb133_d12fe6f8",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-17T16:15:29Z",
+      "side": 1,
+      "message": "\u003e \"targetting\" is a possible misspelling of \"targeting\".\n\nPlease fix.",
+      "parentUuid": "6cedf4fa_c3fa5517",
+      "range": {
+        "startLine": 421,
+        "startChar": 45,
+        "endLine": 421,
+        "endChar": 55
+      },
+      "revId": "c36f48c7303c273b225fb08e5b53d65de8ae6ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
