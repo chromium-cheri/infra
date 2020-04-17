@@ -47,6 +47,7 @@ Do not build automation around this subcommand.`,
 		// if a model is provided, then we necessarily target DUT_POOL_QUOTA and only repair-failed DUTs until
 		// a better policy can be implemented.
 		c.Flags.StringVar(&c.model, "model", "", "Leases may optionally target a model instead of a hostname")
+		c.Flags.BoolVar(&c.override, "override", false, "Override allows the user to bypass the lease per model limit if there's an emergency.")
 		return c
 	},
 }
@@ -58,6 +59,7 @@ type leaseDutRun struct {
 	leaseMinutes float64
 	leaseReason  string
 	model        string
+	override     bool
 }
 
 func (c *leaseDutRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -140,7 +142,7 @@ func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Applica
 	if err != nil {
 		return errors.Annotate(err, "computing existing leases").Err()
 	}
-	if len(tasks) > maxTasksPerModel {
+	if !c.override && len(tasks) > maxTasksPerModel {
 		return fmt.Errorf("number of active tasks %d for model (%s) exceeds cap %d", len(tasks), model, maxTasksPerModel)
 	}
 
