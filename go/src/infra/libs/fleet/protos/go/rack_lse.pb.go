@@ -283,7 +283,9 @@ func init() {
 	proto.RegisterType((*PeripheralHost)(nil), "fleet.PeripheralHost")
 }
 
-func init() { proto.RegisterFile("rack_lse.proto", fileDescriptor_ec346d1065a5819f) }
+func init() {
+	proto.RegisterFile("rack_lse.proto", fileDescriptor_ec346d1065a5819f)
+}
 
 var fileDescriptor_ec346d1065a5819f = []byte{
 	// 413 bytes of a gzipped FileDescriptorProto

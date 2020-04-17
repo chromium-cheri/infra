@@ -103,7 +103,9 @@ func init() {
 	proto.RegisterType((*MachineLSEPrototypeID)(nil), "fleet.MachineLSEPrototypeID")
 }
 
-func init() { proto.RegisterFile("lse_prototype.proto", fileDescriptor_4844cac9ae81b3e2) }
+func init() {
+	proto.RegisterFile("lse_prototype.proto", fileDescriptor_4844cac9ae81b3e2)
+}
 
 var fileDescriptor_4844cac9ae81b3e2 = []byte{
 	// 125 bytes of a gzipped FileDescriptorProto
