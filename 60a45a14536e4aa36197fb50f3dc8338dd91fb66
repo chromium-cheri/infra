@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "848e9294_889ce706",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-18T02:10:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "02e52871_945c8868",
+      "revId": "60a45a14536e4aa36197fb50f3dc8338dd91fb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c4820f6_157aaba6",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "93c5ed04_47da46cc",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-18T02:10:03Z",
+      "side": 1,
+      "message": "Ack, Thanks for the link",
+      "parentUuid": "8c4820f6_157aaba6",
+      "range": {
+        "startLine": 273,
+        "startChar": 17,
+        "endLine": 273,
+        "endChar": 26
+      },
+      "revId": "60a45a14536e4aa36197fb50f3dc8338dd91fb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e71bff5f_15424275",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "60a45a14536e4aa36197fb50f3dc8338dd91fb66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943cd86f_36d83d35",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-18T02:10:03Z",
+      "side": 1,
+      "message": "yes, right.",
+      "parentUuid": "e71bff5f_15424275",
+      "revId": "60a45a14536e4aa36197fb50f3dc8338dd91fb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
