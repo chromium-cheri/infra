@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "097f1b09_92d4259e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-18T01:00:05Z",
+      "side": 1,
+      "message": "Place the variables at the top for easy reference.",
+      "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763e7259_c160ed2a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-18T01:00:05Z",
+      "side": 1,
+      "message": "Maybe extract out the creation of client as a different method?",
+      "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
