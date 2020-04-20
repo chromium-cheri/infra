@@ -226,7 +226,9 @@ func init() {
 	proto.RegisterType((*ChromeOSRack)(nil), "fleet.ChromeOSRack")
 }
 
-func init() { proto.RegisterFile("rack.proto", fileDescriptor_c01fa598ce731cfc) }
+func init() {
+	proto.RegisterFile("rack.proto", fileDescriptor_c01fa598ce731cfc)
+}
 
 var fileDescriptor_c01fa598ce731cfc = []byte{
 	// 313 bytes of a gzipped FileDescriptorProto
