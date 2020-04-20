@@ -7,6 +7,7 @@ package utils
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
 	"infra/cmd/skylab/internal/site"
@@ -119,7 +120,7 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, dims 
 		ExpirationSecs: 10 * 60,
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
 			Command: c,
-			Dimensions: append([]*swarming_api.SwarmingRpcsStringPair{
+			Dimensions: deduplicateDimensions(append([]*swarming_api.SwarmingRpcsStringPair{
 				{Key: "pool", Value: "ChromeOSSkylab"},
 				{Key: "label-model", Value: model},
 				// We need to make sure we don't disturb DUT_POOL_CTS, so for now by-model leases
@@ -128,13 +129,13 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, dims 
 				// Getting an unhealthy DUT is a horrible user experience, so we make sure
 				// that only ready DUTs are leasable by model.
 				{Key: "dut_state", Value: "ready"},
-			}, convertDimensions(dims)...),
+			}, convertDimensions(dims)...)),
 			ExecutionTimeoutSecs: int64(durationSec),
 		},
 	}}
 	r := &swarming_api.SwarmingRpcsNewTaskRequest{
 		Name: "lease task",
-		Tags: append([]string{
+		Tags: deduplicateTags(append([]string{
 			"pool:ChromeOSSkylab",
 			"skylab-tool:lease",
 			// This quota account specifier is only relevant for DUTs that are
@@ -144,7 +145,7 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, dims 
 			"lease-by:model",
 			fmt.Sprintf("model:%s", model),
 			fmt.Sprintf("lease-reason:%s", reason),
-		}, convertTags(dims)...),
+		}, convertTags(dims)...)),
 		TaskSlices:     slices,
 		Priority:       15,
 		ServiceAccount: tc.Environment.ServiceAccount,
@@ -163,6 +164,20 @@ func convertDimensions(m map[string]string) []*swarming_api.SwarmingRpcsStringPa
 	var out []*swarming_api.SwarmingRpcsStringPair
 	for k, v := range m {
 		out = append(out, &swarming_api.SwarmingRpcsStringPair{Key: k, Value: v})
+	}
+	return out
+}
+
+// deduplicateDimensions takes a []*swarming_api.SwarmingRpcsStringPair and returns
+// an instance of the same type with all duplicate keys removed.
+func deduplicateDimensions(in []*swarming_api.SwarmingRpcsStringPair) []*swarming_api.SwarmingRpcsStringPair {
+	var out []*swarming_api.SwarmingRpcsStringPair
+	seen := make(map[string]bool)
+	for _, item := range in {
+		if !seen[item.Key] {
+			out = append(out, item)
+		}
+		seen[item.Key] = true
 	}
 	return out
 }
@@ -192,4 +207,28 @@ func (tc *TaskCreator) dutNameToBotID(ctx context.Context, host string) (string,
 		return "", errors.Reason("more that one bot with dut_name: %v", host).Err()
 	}
 	return ids[0], nil
+}
+
+// deduplicateTags takes a []string and returns an instance of the same
+// type with all duplicates removed
+func deduplicateTags(in []string) []string {
+	var out []string
+	seen := make(map[string]bool)
+	for _, item := range in {
+		key := getTagPrefix(item)
+		if !seen[key] {
+			out = append(out, item)
+		}
+		seen[key] = true
+	}
+	return out
+}
+
+// getTagPrefix gets the key in a string of the form key:value.
+func getTagPrefix(s string) string {
+	segments := strings.Split(s, ":")
+	if len(segments) == 0 {
+		return ""
+	}
+	return segments[0]
 }
