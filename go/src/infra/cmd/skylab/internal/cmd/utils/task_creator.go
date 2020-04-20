@@ -79,11 +79,10 @@ func (tc *TaskCreator) RepairTask(ctx context.Context, host string, customTags [
 
 // LeaseByHostnameTask creates lease_task for particular DUT
 func (tc *TaskCreator) LeaseByHostnameTask(ctx context.Context, host string, durationSec int, reason string) (taskID string, err error) {
-	c := []string{"/bin/sh", "-c", `while true; do sleep 60; echo Zzz...; done`}
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: 10 * 60,
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: c,
+			Command: getLeaseCommand(),
 			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
 				{Key: "pool", Value: "ChromeOSSkylab"},
 				{Key: "dut_name", Value: host},
@@ -119,11 +118,10 @@ func (tc *TaskCreator) LeaseByHostnameTask(ctx context.Context, host string, dur
 
 // LeaseByModelTask creates a lease_task targeted at a particular model
 func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, durationSec int, reason string) (taskID string, err error) {
-	c := []string{"/bin/sh", "-c", `while true; do sleep 60; echo "(model): Zzz..."; done`}
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: 10 * 60,
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: c,
+			Command: getLeaseCommand(),
 			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
 				{Key: "pool", Value: "ChromeOSSkylab"},
 				{Key: "label-model", Value: model},
@@ -161,4 +159,8 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, durat
 		return "", errors.Annotate(err, "lease by model task").Err()
 	}
 	return resp.TaskId, nil
+}
+
+func getLeaseCommand() []string {
+	return []string{"/bin/sh", "-c", `/opt/infra-tools/skylab_swarming_worker -task-name set_needs_repair; while true; do sleep 60; echo Zzz...; done`}
 }
