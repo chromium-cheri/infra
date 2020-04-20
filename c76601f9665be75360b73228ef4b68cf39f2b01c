@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "fbdad378_d44edc28",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T17:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18ee9449_fc3ffc9d",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e114c976_be7bff2b",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 2
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "db58daca_14e3a300",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T17:34:55Z",
+      "side": 1,
+      "message": "Looked into it further. There are a huge number of potential types even though we only use a few. Sticking with string",
+      "parentUuid": "7f68b939_acdc6fa7",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbbb4313_fed8c42d",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 2
@@ -163,6 +211,30 @@
       "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf4eee9_2d7c24d6",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T17:34:55Z",
+      "side": 1,
+      "message": "Left as is.",
+      "parentUuid": "fbbb4313_fed8c42d",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "f3a124e4_c50724dd",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T17:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e5b47f4_f7372d17",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 73
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "961dc02a_e02d5c52",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 2
@@ -209,6 +305,30 @@
       "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03f8404_e3d79cf7",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T17:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961dc02a_e02d5c52",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
