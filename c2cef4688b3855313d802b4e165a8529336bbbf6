@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87517466_dcd820fe",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-20T17:26:15Z",
+      "side": 1,
+      "message": "nit: `api_proto.project_objects_pb2.ProjectMember`",
+      "range": {
+        "startLine": 831,
+        "startChar": 51,
+        "endLine": 831,
+        "endChar": 64
+      },
+      "revId": "c2cef4688b3855313d802b4e165a8529336bbbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
