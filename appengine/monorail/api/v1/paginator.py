@@ -6,8 +6,36 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+from framework import exceptions
 from framework import paginate
 from proto import secrets_pb2
+
+
+def CoercePageSize(page_size, max_size, default_size=None):
+  # type: (int, int, Optional[int]) -> int
+  """Validates page_size and coerces it to max_size if needed.
+
+  Args:
+    page_size: The page_size requested by the user.
+    max_size: the maximum page size allowed.
+    default_size: the page size to use if. If not provided, max_size is used.
+  Returns:
+    page_size if not greater than max_size. Otherwise returns the default size
+    (max_size if no default_size provided).
+  Raises:
+    InputException: if page_size is negative.
+  """
+  if page_size and page_size < 0:
+    raise exceptions.InputException('`page_size` must be negative.')
+  if max_size < 1:
+    raise exceptions.InputException('`max_size` must be positive.')
+  if default_size is not None and default_size < 1:
+    raise exceptions.InputException('`default_size` must be positive.')
+  if not page_size:
+    return default_size or max_size
+  if page_size > max_size:
+    return max_size
+  return page_size
 
 
 class Paginator(object):

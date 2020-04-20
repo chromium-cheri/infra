@@ -8,13 +8,16 @@ from __future__ import division
 from __future__ import absolute_import
 
 from api import resource_name_converters as rnc
-from api.v1 import monorail_servicer
 from api.v1 import converters
+from api.v1 import monorail_servicer
+from api.v1 import paginator
 from api.v1.api_proto import issues_pb2
 from api.v1.api_proto import issue_objects_pb2
 from api.v1.api_proto import issues_prpc_pb2
 from businesslogic import work_env
 from framework import exceptions
+from tracker import tracker_constants
+
 
 class IssuesServicer(monorail_servicer.MonorailServicer):
   """Handle API requests related to Issue objects.
@@ -39,3 +42,24 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       issue = we.GetIssue(issue_id, allow_viewing_deleted=True)
     return self.converter.ConvertIssue(issue)
+
+
+  @monorail_servicer.PRPCMethod
+  def ListComments(self, mc, request):
+    # type: (MonorailConnection, ListCommentsRequest) -> ListCommentsResponse
+    """pRPC API method that implements ListComments."""
+    issue_id = rnc.IngestIssueName(mc.cnxn, request.parent, self.services)
+    page_size = paginator.CoercePageSize(
+        request.page_size, tracker_constants.MAX_COMMENTS_PER_PAGE)
+    pager = paginator.Paginator(parent=request.parent, page_size=page_size)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      comments = we.SafeListIssueComments(
+          issue_id, page_size, pager.GetStart(request.page_token))
+      # TODO(crbug.com/monorail/7143): Rewrite ConvertComments to take issue_id.
+      issue = we.GetIssue(issue_id, allow_viewing_deleted=True)
+    # TODO(crbug.com/monorail/7143): Return next_start from work_env.
+    next_page_token = ''
+    return issues_pb2.ListCommentsResponse(
+        comments=self.converter.ConvertComments(issue, comments),
+        next_page_token=next_page_token)
