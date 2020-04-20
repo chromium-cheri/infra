@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b6b08b7_8e836a62",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-20T21:02:14Z",
+      "side": 1,
+      "message": "I\u0027ll upload this change separately.",
+      "range": {
+        "startLine": 1732,
+        "startChar": 4,
+        "endLine": 1732,
+        "endChar": 9
+      },
+      "revId": "6fc366d0484fe694707a6d4385aa59099d2bdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4906c40e_b4e5782c",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-20T21:02:14Z",
+      "side": 1,
+      "message": "I don\u0027t think you wanted to duplicate this one?",
+      "range": {
+        "startLine": 640,
+        "startChar": 8,
+        "endLine": 640,
+        "endChar": 17
+      },
+      "revId": "6fc366d0484fe694707a6d4385aa59099d2bdb00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
