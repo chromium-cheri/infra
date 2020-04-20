@@ -70,6 +70,24 @@
       "revId": "1fc18d83d99b67e654a2cafe8b824922db2701d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda6bc30_949b6165",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-20T23:21:42Z",
+      "side": 1,
+      "message": "That all sounds right to me. We should disable both.",
+      "parentUuid": "9ade04e1_192d8d5f",
+      "revId": "1fc18d83d99b67e654a2cafe8b824922db2701d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
