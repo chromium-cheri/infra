@@ -16,6 +16,24 @@
       "revId": "e69cf44d802fa4c04803e3b5cc77e71f1a6d72f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e78f5883_3107bb31",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-20T23:42:19Z",
+      "side": 1,
+      "message": "added flavor",
+      "parentUuid": "79c005bb_06abf5ee",
+      "revId": "e69cf44d802fa4c04803e3b5cc77e71f1a6d72f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
