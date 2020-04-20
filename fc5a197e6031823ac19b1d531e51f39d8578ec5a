@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8792afc0_27f0874f",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-20T18:13:48Z",
+      "side": 1,
+      "message": "projects.projects() is normalized data whereas allProjects preserves the order that the API returned project data in. \n\nWe could get away with just projects if we\u0027re willing resort projects on the frontend, but this format comes directly from Redux\u0027s normalization examples, which suggest having separate \"byId\" and \"allIds\" variables for this case: https://redux.js.org/recipes/structuring-reducers/normalizing-state-shape#relationships-and-tables",
+      "parentUuid": "ac7b3f20_e9260eeb",
+      "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2051ea96_7900030c",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-20T18:04:42Z",
       "side": 1,
       "message": "It\u0027s kind of confusing that state.project.allProjects is an array of strings, whereas the selector with the same name, allProjects, is an array of Project objects.\n\nIf state.project.allProjects is solely used for this mapping purpose, I would recommend removing that state entirely and iterate over enumerable keys of state.project.projects. Something like: Object.values(projects)",
+      "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d04ef25e_f2aa1223",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-20T18:13:48Z",
+      "side": 1,
+      "message": "See the above comment on allProjects. \n\nThe selector pulls the denormalized version of allProjects. I\u0027m open to suggestions for naming conventions, but this is something that will happen a lot with various pieces of normalized data because the components will generally want to use denormalized forms of normalized data. \n\nIt\u0027s not recommended to directly pull data from the Redux state without selectors, so components needn\u0027t know the difference between state.project.allProjects and project.pallProjects(state).",
+      "parentUuid": "2051ea96_7900030c",
       "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
