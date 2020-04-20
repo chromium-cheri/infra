@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "089c0df9_1419ad89",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-20T18:51:21Z",
+      "side": 1,
+      "message": "did you whitelist the service account for the chromeos-admin repo?",
+      "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "097f1b09_92d4259e",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
         "patchSetId": 1
@@ -13,6 +30,29 @@
       "writtenOn": "2020-04-18T01:00:05Z",
       "side": 1,
       "message": "Place the variables at the top for easy reference.",
+      "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9548d7_e9f72a83",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-20T18:51:21Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chromium_infra/go/src/infra/libs/cros/git/git.go\n\nplease use the common git lib for us, you can pass in an empty gerrit client as you don\u0027t make change to it.",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 34
+      },
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
