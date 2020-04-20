@@ -114,6 +114,30 @@
       "revId": "854ccad96c0fb51993cd236ed6f60312990b807f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37800d0c_9cc59a0f",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-20T21:49:52Z",
+      "side": 1,
+      "message": "I think before (after the most recent change to dockerbuild ~30m ago) we would have grabbed the py2 wheel for enum34 and pretended that it was py2.py3, even though it\u0027s not: https://pypi.org/project/enum34/1.1.6/#files\n\nI noticed this when I tried to regenerate wheels.md without any other changes.\n\nNote that \"py2.py3\" is VERY different than \"py3\" (the former is really python2 code which also works on python3, the latter is python3-only code and likely won\u0027t even parse in python2). \u0027py2\u0027 code is similarly different.\n\nThe choice of \"which interpreters are supported?\" is entirely up to the author of the wheel; dockerbuild has no say in this.",
+      "parentUuid": "7734416f_8cc7e738",
+      "range": {
+        "startLine": 556,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 57
+      },
+      "revId": "854ccad96c0fb51993cd236ed6f60312990b807f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
