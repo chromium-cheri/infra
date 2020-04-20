@@ -209,6 +209,7 @@ import:
   version: master
   repo: https://go.googlesource.com/tools.git
   subpackages:
+  - gopls
   - cmd/callgraph
   - cmd/fiximports
   - cmd/godex
