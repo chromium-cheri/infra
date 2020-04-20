@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b547f38_cdbd8bb9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-20T21:10:26Z",
+      "side": 1,
+      "message": "This method should be private.\n\nThe semantics of this method is poor; a method called Get* should not be changing state.\n\nOverall I question the API implemented here, because you\u0027re changing TaskCreator from a stateless object to a stateful object.\n\nI recommend adding a NewTaskCreator function that generates and sets the session when creating the TaskCreator object.",
+      "revId": "6afa6c51b5c404c17348afc9704d6787848181b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bb84312_af6daafc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-20T21:10:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to return a slice, there\u0027s only one string.  It will simplify the code above too since you won\u0027t need an append\n\nThis method should be private",
+      "revId": "6afa6c51b5c404c17348afc9704d6787848181b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
