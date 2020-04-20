@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "57b47314_6553ad4e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-20T19:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae38dda6_8126d800",
+      "revId": "a5c28920754dc0a0f110790b2f430f6021383d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeb76613_f5d0b058",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-20T18:48:00Z",
       "side": 1,
       "message": "why we only get mac addresses from the subscription? I thought we get everything that hart gives us, board, model, sku, ...",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "a5c28920754dc0a0f110790b2f430f6021383d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281f359b_39c2053a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-20T19:10:51Z",
+      "side": 1,
+      "message": "We do get everything, This function will just extract mac addresses. Can modify the function to return everything, but we currently are not using anything else from HaRT",
+      "parentUuid": "eeb76613_f5d0b058",
       "range": {
         "startLine": 112,
         "startChar": 15,
