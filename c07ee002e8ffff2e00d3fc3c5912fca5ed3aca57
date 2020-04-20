@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a51d6212_b7cdc8a2",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T18:51:42Z",
+      "side": 1,
+      "message": "good catch, thanks",
+      "parentUuid": "82e6e77c_2b8260de",
+      "revId": "c07ee002e8ffff2e00d3fc3c5912fca5ed3aca57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d89be64_b44d79c5",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-20T18:20:34Z",
       "side": 1,
       "message": "thought more on this. I believe the reason we could not find a more appropriate name than \"COMMENT\" was because \"COMMENT\" is actually a good name and it\u0027s the message name \"Comment\" that does not fit well. If we had the luxury of establishing the concept today, maybe the message would be \u0027IssueChange\u0027 which would hold the comment, content, and changes made. \nNot saying we should do this today, it may be too big of a concept change right now. But just sharing thoughts because I know several of us have thought about how we should one day change how issue changes/comments are made. e.g. idempotent or field changes not attached to comments.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "c07ee002e8ffff2e00d3fc3c5912fca5ed3aca57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd14f88d_bc17aae3",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T18:51:42Z",
+      "side": 1,
+      "message": "Ah, yes this makes sense as a bigger picture change.",
+      "parentUuid": "3d89be64_b44d79c5",
       "range": {
         "startLine": 30,
         "startChar": 4,
@@ -62,6 +104,30 @@
       "revId": "c07ee002e8ffff2e00d3fc3c5912fca5ed3aca57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5fe2c47_c15b2196",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-20T18:51:42Z",
+      "side": 1,
+      "message": "This plan SGTM",
+      "parentUuid": "5a0d4134_eac0bf5b",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "c07ee002e8ffff2e00d3fc3c5912fca5ed3aca57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
