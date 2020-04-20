@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0343dfa8_d0bbb23e",
+        "filename": "go/src/infra/appengine/unified-fleet/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-20T22:31:26Z",
+      "side": 1,
+      "message": "align ./ufs-service with build.\n\ndev: build\n\t./ufs-service\n\ndev: build\n     ./ufs-service",
+      "parentUuid": "ea27c2ac_57b94a9b",
+      "revId": "2642b8b55e7dc8a20f87514f5f4ab843f98f4c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "404e4887_3aaa9dc3",
         "filename": "go/src/infra/appengine/unified-fleet/app.yaml",
         "patchSetId": 1
