@@ -218,6 +218,7 @@ import:
   - cmd/guru
   - cmd/oracle
   - cmd/stringer
+  - gopls
 - package: golang.org/x/sync
   version: master
   repo: https://go.googlesource.com/sync.git

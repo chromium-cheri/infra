@@ -468,6 +468,7 @@ imports:
   - cmd/guru
   - cmd/oracle
   - cmd/stringer
+  - gopls
 - name: golang.org/x/xerrors
   version: 9bdfabe68543c54f90421aeb9a60ef8061b5b544
   repo: https://go.googlesource.com/xerrors.git
