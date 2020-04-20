@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96aff230_36d648be",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-20T21:41:34Z",
+      "side": 1,
+      "message": "these, in fact, only work on py2, but this was hidden(ish) before.",
+      "range": {
+        "startLine": 515,
+        "startChar": 24,
+        "endLine": 515,
+        "endChar": 27
+      },
+      "revId": "854ccad96c0fb51993cd236ed6f60312990b807f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e83c3b7_99438780",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-20T21:41:34Z",
+      "side": 1,
+      "message": "enum34 has two different wheels; one for py2 and one for py3.",
+      "range": {
+        "startLine": 980,
+        "startChar": 12,
+        "endLine": 980,
+        "endChar": 15
+      },
+      "revId": "854ccad96c0fb51993cd236ed6f60312990b807f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1c304a9_1ffb62a6",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-20T21:41:34Z",
+      "side": 1,
+      "message": "which we can correctly express here, now",
+      "range": {
+        "startLine": 557,
+        "startChar": 50,
+        "endLine": 557,
+        "endChar": 53
+      },
+      "revId": "854ccad96c0fb51993cd236ed6f60312990b807f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
