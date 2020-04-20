@@ -87,7 +87,9 @@ class Builder(object):
   def wheel(self, system, plat):
     # If the wheel is only for python3, make sure to use newer version.
     if self._spec.universal and self._spec.universal.pyversions == ['py3']:
-      pyversion = '3'
+      # 3.8 is the oldest version of python supported by chromium. Setting this
+      # to 3 will fail on a lot of wheels which only support e.g. >=3.5.
+      pyversion = '38'
     else:
       pyversion = '27'
 
