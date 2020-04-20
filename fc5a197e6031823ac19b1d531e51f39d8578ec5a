@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ce51ca88_01787711",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-20T22:03:01Z",
+      "side": 1,
+      "message": "state.projects.projects is the same as byIds and allProjects is the same as allIds, but just with different names and using resource names instead of IDs. I chose these names to follow the conventions that were used in the user.js and hotlist.js v3 Ducks. \n\nI like the idea of changing the names to just \"byName\" and \"allNames\" to be more clear and less verbose. I did the \"allNames\" change here, but I\u0027d like to do the \"byName\" change in a followup CL, so that I can change other existing Ducks at the same time.",
+      "parentUuid": "95a6270d_e850be90",
+      "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2051ea96_7900030c",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 1
