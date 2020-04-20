@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79c005bb_06abf5ee",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-20T23:32:13Z",
+      "side": 1,
+      "message": "does this make it 3.8-only, or 3.8+ ?  would be good to clarify.",
+      "revId": "e69cf44d802fa4c04803e3b5cc77e71f1a6d72f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
