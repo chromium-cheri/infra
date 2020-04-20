@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac7b3f20_e9260eeb",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-20T18:04:42Z",
+      "side": 1,
+      "message": "Do you mind explaining why we need both projects and allProjects?",
+      "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2051ea96_7900030c",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-20T18:04:42Z",
+      "side": 1,
+      "message": "It\u0027s kind of confusing that state.project.allProjects is an array of strings, whereas the selector with the same name, allProjects, is an array of Project objects.\n\nIf state.project.allProjects is solely used for this mapping purpose, I would recommend removing that state entirely and iterate over enumerable keys of state.project.projects. Something like: Object.values(projects)",
+      "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
