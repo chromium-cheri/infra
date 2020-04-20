@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bdc039db_1586bcf1",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-20T01:15:39Z",
+      "side": 1,
+      "message": "I prefer enum",
+      "parentUuid": "605aaa9e_3c6c2d50",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "669f6107_e30753d0",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-15T23:37:51Z",
       "side": 1,
       "message": "doesn\u0027t seem like clients need this?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ee9449_fc3ffc9d",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-20T01:15:39Z",
+      "side": 1,
+      "message": "yes, I don\u0027t see a need for this. I think we can leave out for now",
+      "parentUuid": "669f6107_e30753d0",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7f68b939_acdc6fa7",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-20T01:15:39Z",
+      "side": 1,
+      "message": "I believe we only base this on the name of the file uploaded by the user.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/framework/filecontent.py;l\u003d41?q\u003dGuessContentTypeFromFilename\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nUse enums here?",
+      "parentUuid": "e114c976_be7bff2b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 61
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbbb4313_fed8c42d",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 2
@@ -87,6 +159,29 @@
         "startChar": 0,
         "endLine": 39,
         "endChar": 27
+      },
+      "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e5b47f4_f7372d17",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-20T01:15:39Z",
+      "side": 1,
+      "message": "sgtm",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 73
       },
       "revId": "c76601f9665be75360b73228ef4b68cf39f2b01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
