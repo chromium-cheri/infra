@@ -545,3 +545,6 @@ import:
 - package: golang.org/x/xerrors
   repo: https://go.googlesource.com/xerrors.git
   version: master
+- package: github.com/bazelbuild/remote-apis
+  version: upstream/master
+  repo: https://chromium.googlesource.com/external/github.com/bazelbuild/remote-apis.git
