@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad287d5a_c493a4a7",
+        "filename": "infra/tools/dockerbuild/build_types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2020-04-20T23:43:38Z",
+      "side": 1,
+      "message": "what\u0027s with the \"or ()\" ?  if we hit that case, we\u0027ll append a single \u0027-\u0027 here.  is that what we want ?",
+      "revId": "5511263bdddbc7f819190806d41dc15de222b4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
