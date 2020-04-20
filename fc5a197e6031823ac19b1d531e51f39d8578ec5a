@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "95a6270d_e850be90",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-20T19:56:27Z",
+      "side": 1,
+      "message": "Maybe I\u0027m not getting the same reading as you of that doc; I would imagine that recommendation would make the state shape look like:\n{ projects: byId: {}, allIds: [] }\nBut since we\u0027re using resource names as identifiers, we might name it byResourceName or byRN, allRNs.",
+      "parentUuid": "8792afc0_27f0874f",
+      "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2051ea96_7900030c",
         "filename": "appengine/monorail/static_src/reducers/project.js",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I think renaming state.project.allProjectNames would help but will await your thoughts on whether we should keep the allProjects state key in light of this pattern being recommended by Redux\u0027s docs.",
       "parentUuid": "d04ef25e_f2aa1223",
+      "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ac36c5_5eb56206",
+        "filename": "appengine/monorail/static_src/reducers/project.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-20T19:56:27Z",
+      "side": 1,
+      "message": "Okay that makes sense. I mostly don\u0027t like the fact that the state and selector are named the same but contain different data.\nMaybe the selector can be orderedProjects?",
+      "parentUuid": "8c9fef66_294c56fc",
       "revId": "fc5a197e6031823ac19b1d531e51f39d8578ec5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
