@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a250b177_3f8c244e",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-21T18:56:18Z",
+      "side": 1,
+      "message": "Without the ability to stub out `issueV0.fetchIssues` or `user.batchGet`, testing this is super annoying. Maybe we should consider using proxyquire as suggested in https://github.com/sinonjs/sinon/issues/562 .",
+      "revId": "4365ce7dc9577879dcbad3693e91200c20d2fef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
