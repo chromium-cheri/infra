@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f704d851_c6d04bac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/verify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T20:16:49Z",
+      "side": 1,
+      "message": "comment: This is perfectly fine.\n\nBut this is actually a case that it\u0027s not as important to use switch/case instead of two if blocks since what they are checking is not as closely related as some of the previous times I commented (one rule of thumb is that if all of the if blocks contain common values it should be a switch.)",
+      "revId": "b8915bb4e59a2664d8d96b5e16cbd21575c4c8d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
