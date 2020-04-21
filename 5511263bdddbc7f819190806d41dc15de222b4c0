@@ -16,6 +16,24 @@
       "revId": "5511263bdddbc7f819190806d41dc15de222b4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b4dcf3b_011b608f",
+        "filename": "infra/tools/dockerbuild/build_types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-21T00:08:55Z",
+      "side": 1,
+      "message": "oh, heh, you\u0027re right; this tag is \"just\" cosmetic, but I\u0027ll fix this.",
+      "parentUuid": "ad287d5a_c493a4a7",
+      "revId": "5511263bdddbc7f819190806d41dc15de222b4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
