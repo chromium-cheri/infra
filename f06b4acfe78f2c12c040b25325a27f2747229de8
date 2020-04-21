@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ac386c3_57d923a5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:43:42Z",
+      "side": 1,
+      "message": "You should be annotating errors with the context of the current function\n\n func DoThing(arg string) error {\n    ...\n    return fmt.Errorf(\"do thing %s: %s\", arg, err)  # with fmt\n    return errors.Annotate(err, \"do thing %s\", arg).Err()  # with annotate",
+      "revId": "f06b4acfe78f2c12c040b25325a27f2747229de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ad44876_6a317989",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:43:42Z",
+      "side": 1,
+      "message": "Not part of this CL, but commenting since I noticed it.\n\nI think this is redundant.  All of our bots are cros-\u003cdut-name\u003e, so we\u0027re adding an extra RPC call for no reason.\n\nThis can be used to check that the bot actually exists, but then the method should be called checkBotExists",
+      "revId": "f06b4acfe78f2c12c040b25325a27f2747229de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
