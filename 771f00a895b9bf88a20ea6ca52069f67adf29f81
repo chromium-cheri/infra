@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95f6db35_a3e18ae5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:29:32Z",
+      "side": 1,
+      "message": "seems like this function should be appendUnique.  It simplifies your actual use cases here and can be used as deduplicate as well\n\n appendUniqueDims(nil, mySlice...)",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82ca86d_ffd42476",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:29:32Z",
+      "side": 1,
+      "message": "better as a guard clause\n\n if seen { continue }\n normal code path\n\nIn particular, the seen \u003d true outside the if block here is redundant.",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1acd5f8d_3f1ced2b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:29:32Z",
+      "side": 1,
+      "message": "Better to make these structs single line including the field names as they are short and inflate vertically too much",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6004d8c_ec0100d6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:29:32Z",
+      "side": 1,
+      "message": "prefer got vs actual since it\u0027s short.\n\nFor tests I suggest got and want as they\u0027re short and clear",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61339798_9dfb2867",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:29:32Z",
+      "side": 1,
+      "message": "can be run in parallel",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c126547_5aa55757",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:29:32Z",
+      "side": 1,
+      "message": "There\u0027s a standard format for these\n\n if diff :\u003d cmp.Diff(want, got); diff !\u003d \"\" {\n    t.Errorf(\"output mismatch (-want +got):\\n%s\", diff)\n }",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
