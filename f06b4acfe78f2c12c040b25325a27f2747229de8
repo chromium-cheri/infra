@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3de39991_5d488992",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-21T22:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac386c3_57d923a5",
+      "revId": "f06b4acfe78f2c12c040b25325a27f2747229de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ad44876_6a317989",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "f06b4acfe78f2c12c040b25325a27f2747229de8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1447ae7_68515c3b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-21T22:20:29Z",
+      "side": 1,
+      "message": "Yes the rule \"crossk-\"+hostname works for 99%\n\nWe have some duts which is not fit to the rule time to time. For now it is 10 lab-stations in chromeos1.",
+      "parentUuid": "4ad44876_6a317989",
+      "revId": "f06b4acfe78f2c12c040b25325a27f2747229de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
