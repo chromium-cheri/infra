@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58df68ee_944b7f01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-21T23:05:34Z",
+      "side": 1,
+      "message": "\u003e \"entitiy\" is a possible misspelling of \"entity\".\n\nPlease fix.",
+      "parentUuid": "c21ddf01_c4b01e13",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "2fff0ee1d57af790442cbb39a233105bc07929f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
