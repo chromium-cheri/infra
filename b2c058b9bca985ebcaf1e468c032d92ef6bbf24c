@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f8231b6_2e17f66a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:58:27Z",
+      "side": 1,
+      "message": "Don\u0027t add interfaces if you don\u0027t need them (and it looks like you don\u0027t need them.)",
+      "revId": "b2c058b9bca985ebcaf1e468c032d92ef6bbf24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bf3844_b74c088f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:58:27Z",
+      "side": 1,
+      "message": "Since there\u0027s only two parameters, please pass them directly rather than defining a new struct type.",
+      "revId": "b2c058b9bca985ebcaf1e468c032d92ef6bbf24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bfa448e_48be82dc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:58:27Z",
+      "side": 1,
+      "message": "You should be annotating errors with the context of the current function\n\n func DoThing(arg string) error {\n    ...\n    return fmt.Errorf(\"do thing %s: %s\", arg, err)  # with fmt\n    return errors.Annotate(err, \"do thing %s\", arg).Err()  # with annotate",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "b2c058b9bca985ebcaf1e468c032d92ef6bbf24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c7df2f3_e884e787",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:58:27Z",
+      "side": 1,
+      "message": "It looks like swarming.New doesn\u0027t actually use the context.  I\u0027d like to ask you to do a refactor/cleanup in a separate CL deleting this ctx parameter on swarming.New.",
+      "range": {
+        "startLine": 58,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "b2c058b9bca985ebcaf1e468c032d92ef6bbf24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
