@@ -34,6 +34,24 @@
       "revId": "5511263bdddbc7f819190806d41dc15de222b4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50a7f00_3db64fd0",
+        "filename": "infra/tools/dockerbuild/build_types.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-21T00:13:35Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/2157722",
+      "parentUuid": "9b4dcf3b_011b608f",
+      "revId": "5511263bdddbc7f819190806d41dc15de222b4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
