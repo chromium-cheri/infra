@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "746c1c5a_863ca6d7",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-21T18:08:41Z",
+      "side": 1,
+      "message": "COuld you please make a comment noting that exampleUser.USER_2 is an editor of example.HOTLIST?",
+      "revId": "c8044e0d5a6e5dbc05c19673c2b3bc92b2e3120d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "675e16db_88cbf6fd",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-21T18:08:41Z",
+      "side": 1,
+      "message": "Can you also test the negative ie non-editor? And perhaps scope the test to just _userMayEdit?\nI see that most of the tests above make assertions on rendered dom instead of unit testing each function; I am in favor of it, but also think unit testing at more granular level is needed.",
+      "revId": "c8044e0d5a6e5dbc05c19673c2b3bc92b2e3120d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
