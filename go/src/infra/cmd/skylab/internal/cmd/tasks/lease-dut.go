@@ -111,8 +111,10 @@ func (c *leaseDutRun) Run(a subcommands.Application, args []string, env subcomma
 func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	hasOneHostname := len(args) == 1
 	hasModel := c.model != ""
-	if !hasOneHostname && !hasModel {
-		return cmdlib.NewUsageError(c.Flags, "exactly one host or one model required")
+	hasBoard := c.board != ""
+
+	if countTrue(hasOneHostname, hasModel, hasBoard) != 1 {
+		return cmdlib.NewUsageError(c.Flags, "exactly one hostname or model or board required.")
 	}
 	if c.leaseMinutes < 0 {
 		return cmdlib.NewUsageError(c.Flags, fmt.Sprintf("minutes to lease (%d) cannot be negative", int64(c.leaseMinutes)))
@@ -136,13 +138,16 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 		return err
 	}
 
-	if hasOneHostname {
+	switch {
+	case hasOneHostname:
 		oldhost := args[0]
 		host := skycmdlib.FixSuspiciousHostname(oldhost)
 		if host != oldhost {
 			fmt.Fprintf(a.GetErr(), "correcting (%s) to (%s)\n", oldhost, host)
 		}
 		return c.leaseDutByHostname(ctx, a, sc, leaseDuration, host)
+	case hasBoard:
+		return c.leaseDUTByBoard(ctx, a)
 	}
 
 	return c.leaseDUTByModel(ctx, a, sc, leaseDuration)
@@ -213,6 +218,11 @@ func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Applica
 	// TODO(ayatane): The time printed here may be off by the poll interval above.
 	fmt.Fprintf(a.GetOut(), "DUT leased until %s\n", time.Now().Add(leaseDuration).Format(time.RFC1123))
 	return nil
+}
+
+// leaseDUTbyBoard leases a DUT by board.
+func (c *leaseDutRun) leaseDUTByBoard(ctx context.Context, a subcommands.Application) error {
+	return fmt.Errorf("leaseDUTByBoard is not yet implemented")
 }
 
 func scheduleRepairTaskForLater(ctx context.Context, creator *utils.TaskCreator, a subcommands.Application, leaseDuration time.Duration, host string) {
@@ -293,4 +303,15 @@ func getModelForHost(ctx context.Context, ic inv.Client, host string) (string, e
 		return "", err
 	}
 	return dut.GetCommon().GetLabels().GetModel(), nil
+}
+
+// countTrue counts the number of true booleans.
+func countTrue(bools ...bool) int {
+	count := 0
+	for _, b := range bools {
+		if b {
+			count++
+		}
+	}
+	return count
 }
