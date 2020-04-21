@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "2aae1443_8a9a71ee",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T20:12:22Z",
+      "side": 1,
+      "message": "It looks like you can use this to deduplicate some other code, for example https://chromium.googlesource.com/infra/infra/+/c1e416a8ffbda887cb5999e353a39d0f1068437e/go/src/infra/cmd/skylab/internal/cmd/tasks/repair.go#71\n\nCan you do that in separate CLs?",
+      "revId": "b2c058b9bca985ebcaf1e468c032d92ef6bbf24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bfa448e_48be82dc",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 6
