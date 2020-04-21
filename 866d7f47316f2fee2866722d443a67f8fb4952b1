@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cc635274_fb7a624e",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T19:24:30Z",
+      "side": 1,
+      "message": "users_by_id is expected to be {user_id: UserView,...} in AmendmentString\nand we should move away from using any of the FooView objects that were created only for ezt since they do a lot of unnecessary stuff and would just add noise if we kept them around.\n\nI added a CreateUserDisplayNames, used here: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/converters.py;l\u003d388?q\u003dConvertUser\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2Fapi%2Fv1%2F\n\nUnfortunately, I think this would mean some other version of AmendmentString_New() which we would need now, and should eventually be called only by the notification generating path, while also keeping around the old AmendmentString() until we delete calling it from:\n\nclass AmendmentView()\nsend_notifications.py -\u003e cloud switch to AmendmentString_New() now, i think\nv0 converters\nendpoints API",
+      "revId": "866d7f47316f2fee2866722d443a67f8fb4952b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e36ad8a_78601866",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 1
