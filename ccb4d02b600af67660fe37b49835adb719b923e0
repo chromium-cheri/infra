@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad70444e_6f1b2ecf",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/verify.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T20:12:39Z",
+      "side": 1,
+      "message": "no need to declare a temporary variable for this?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 14
+      },
+      "revId": "ccb4d02b600af67660fe37b49835adb719b923e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
