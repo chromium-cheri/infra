@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e33049e_97f74ff2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T20:19:01Z",
+      "side": 1,
+      "message": "Should add a comment for session to explain what it does/how it\u0027s used",
+      "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdda3d83_c63ad6d8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T20:19:01Z",
+      "side": 1,
+      "message": "You don\u0027t need to append it, you can just include it above",
+      "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b58411a_99da8671",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T20:19:01Z",
+      "side": 1,
+      "message": "I still don\u0027t get why this is public.  It\u0027s only used above where it can be private.",
+      "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
