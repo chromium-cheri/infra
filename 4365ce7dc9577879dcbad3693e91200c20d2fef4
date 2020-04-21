@@ -16,6 +16,42 @@
       "revId": "4365ce7dc9577879dcbad3693e91200c20d2fef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa249126_932b7dec",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-21T19:14:32Z",
+      "side": 1,
+      "message": "Seems reasonable. Feel free to try it and see if we like it.",
+      "parentUuid": "a250b177_3f8c244e",
+      "revId": "4365ce7dc9577879dcbad3693e91200c20d2fef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d6095e_ab1fc7a5",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-21T19:14:32Z",
+      "side": 1,
+      "message": "Seems reasonable - I hadn\u0027t heard of proxyquire, but it sounds useful. This is something that\u0027s been a recurring pain point. Here\u0027s a tracking bug for this: https://crbug.com/monorail/6933 \n\nWe can update that issue when we find something we like. Feel free to experiment and/or not down any other ideas you run into as well.",
+      "parentUuid": "a250b177_3f8c244e",
+      "revId": "4365ce7dc9577879dcbad3693e91200c20d2fef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
