@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ea14f1d_06e6a47e",
+        "filename": "appengine/monorail/api/v1/test/paginator_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-21T00:04:42Z",
+      "side": 1,
+      "message": "I don\u0027t think we really need tests for assertions, but I already had these written so I left them. Happy to remove.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "d66dafddfe7f3ac8627c67b7a52e2767eb5dd684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

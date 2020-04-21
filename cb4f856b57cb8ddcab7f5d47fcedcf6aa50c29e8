@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b7810e8_e194dae2",
+        "filename": "appengine/monorail/api/v1/issues_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-21T00:04:42Z",
+      "side": 1,
+      "message": "wasn\u0027t sure best name to use given we can\u0027t use paginator :)",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "cb4f856b57cb8ddcab7f5d47fcedcf6aa50c29e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d22747e8_950bb42b",
+        "filename": "appengine/monorail/api/v1/issues_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-21T00:04:42Z",
+      "side": 1,
+      "message": "When writing convertcomments I was following v0\u0027s convertcommentlist, which took an issue.\n\nThe new work_env method now takes an issue_id rather than an issue, which leads to the extra call below.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 80
+      },
+      "revId": "cb4f856b57cb8ddcab7f5d47fcedcf6aa50c29e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7823007b_bb7ddf53",
+        "filename": "appengine/monorail/api/v1/paginator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-21T00:04:42Z",
+      "side": 1,
+      "message": "I\u0027d like to centralize the page_size coercion logic so we don\u0027t have to duplicate it and test it in each list method. Thoughts?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 59
+      },
+      "revId": "cb4f856b57cb8ddcab7f5d47fcedcf6aa50c29e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
