@@ -16,6 +16,24 @@
       "revId": "c6ab5b188e9ec06c34d9284c65fd44188219b66a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d370e1ec_97f18965",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-21T01:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176de13f_c95ffec4",
+      "revId": "c6ab5b188e9ec06c34d9284c65fd44188219b66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
