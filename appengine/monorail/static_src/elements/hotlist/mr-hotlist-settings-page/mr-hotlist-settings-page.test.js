@@ -167,4 +167,24 @@ describe('mr-hotlist-settings-page (connected)', () => {
       });
     });
   });
+
+  describe('hotlist editor logged in', () => {
+    let stateChangedStub;
+    beforeEach(async () => {
+      // Stop Redux from overriding values being tested.
+      stateChangedStub = sinon.stub(element, 'stateChanged');
+
+      element._currentUser = exampleUser.USER_2;
+      element._hotlist = {...example.HOTLIST};
+      await element.updateComplete;
+    });
+
+    it('renders a hotlist with an editable form', () => {
+      assert.include(element.shadowRoot.innerHTML, 'form');
+    });
+
+    afterEach(() => {
+      stateChangedStub.restore();
+    });
+  });
 });
