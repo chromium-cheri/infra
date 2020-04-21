@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50bed4dd_117db98a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/verify.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T20:05:10Z",
+      "side": 1,
+      "message": "tasks plural to match the previous sentence.",
+      "range": {
+        "startLine": 24,
+        "startChar": 35,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "88800810144e24f8534b9ba2e026f52a37794bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
