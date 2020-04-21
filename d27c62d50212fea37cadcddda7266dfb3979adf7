@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0868ecb_942c2943",
+        "filename": "appengine/monorail/api/v1/permission_converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "can you add a TODO here:\n```\nTODO(crbug/monorail/7339): Create a common _convertPermissions(permissions, permissions_map)\nto be called by each ConvertFooPermissions to handle conversion and exception raising\n```",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec87e8ac_9cdac3b5",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5126,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "docstring",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb13371_bff5e610",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "add a docstring for test",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7af9182_a875b20e",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5215,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "i think it\u0027s fine that the field admin and project owner case gets covered by the field editor case. So we can remove this test.",
+      "range": {
+        "startLine": 5215,
+        "startChar": 2,
+        "endLine": 5215,
+        "endChar": 51
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc72a5db_f4e17404",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "nit: add online docstring for this test.",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d10cd994_4c85e525",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "lets remove this.\nI know other methods do this.\nBut since we\u0027re now moving towards Python 3 and type enforcement, we can soon very safely assume that this could never happen. To decrease code noisiness, we should follow the guideline  of doing thorough sanity checks but assuming we can trust the type is what we expect it to be, in this case an int and not None.\n\nfor more info (https://bugs.chromium.org/p/monorail/issues/detail?id\u003d7528)",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 59
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4e7f139_63ebf116",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "While it\u0027s fine (and makes sense even) for a logged in non-field-editor user to have the \"EDIT_FIELD_DEF_VALUE\" field, even though they could be blocked because of lacking some ISSUE_EDIT permission in a specific issue\n\nwe should be systematically enforcing that anonymous users cannot edit anything. \n\nPlease think of it as\nListFieldDefPermissions should return the permissions a user has for a particular field in general. \nIn general, a logged-in user should be able to edit non-restricted fields if they have the \u0027edit_issues\" permission within the project. (They may get blocked on particular issues, but it\u0027s not necessary for this method to take a particular issue into account).\n\nHowever, an anonymous user, should never be able to edit anything, regardless of which of the resource. So we need a pattern to enforce this.\n\nSo I think we should add some check for anonymous users somewhere. It seems like the the CanEditFoos are the best place to do this.\n\ncan you please add a TODO in line 2968 to make sure this is done, and remove the anonymous tests for now.",
+      "range": {
+        "startLine": 2988,
+        "startChar": 48,
+        "endLine": 2988,
+        "endChar": 61
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41abb5e4_f913db24",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T21:04:14Z",
+      "side": 1,
+      "message": "nit \"custom fields\"\n\n\"user hotlists\" was because hotlists belongs to users.",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
