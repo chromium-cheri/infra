@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "990c0619_4f69df95",
+        "filename": "appengine/monorail/api/v1/issues_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-21T00:41:57Z",
+      "side": 1,
+      "message": "Forgot to include:\n\n\"I was reading http://google.github.io/styleguide/pyguide.html#doc-function-raises\nand can\u0027t understand what they\u0027re saying.\n\nDo you have a better idea?\n\"",
+      "parentUuid": "620a6eef_f2812f1a",
+      "revId": "d66dafddfe7f3ac8627c67b7a52e2767eb5dd684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eab730d8_3d6a6049",
         "filename": "appengine/monorail/api/v1/paginator.py",
         "patchSetId": 2
