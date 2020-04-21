@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ffd3e6_130bc7a0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-21T19:15:01Z",
+      "side": 1,
+      "message": "Seems like these two rules should be reversed, as this is just an alias.",
+      "revId": "18fc4deb2d41a53e8511979157f5ff3a29a3c82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
