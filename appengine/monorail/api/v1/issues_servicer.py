@@ -62,10 +62,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       comments = we.SafeListIssueComments(
           issue_id, page_size, pager.GetStart(request.page_token))
-      # TODO(crbug.com/monorail/7143): Rewrite ConvertComments to take issue_id.
-      issue = we.GetIssue(issue_id, allow_viewing_deleted=True)
     # TODO(crbug.com/monorail/7143): Return next_start from work_env.
     next_page_token = ''
     return issues_pb2.ListCommentsResponse(
-        comments=self.converter.ConvertComments(issue, comments),
+        comments=self.converter.ConvertComments(issue_id, comments),
         next_page_token=next_page_token)
