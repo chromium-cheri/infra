@@ -141,6 +141,30 @@
       "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "361718da_056b6a88",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-22T16:55:58Z",
+      "side": 1,
+      "message": "Discouraging return value use SGTM.\n\nRe: `RerankHotlistItems`, `RemoveHotlistEditors`, etc. I agree with this idea. I\u0027ve wanted to do this for cases like starring and the code font buttons as well. \n\nThat said, rather than depending on return values for action creators for this, would it be better to update Redux with the expected updated data? That would allow us to implement this pattern while maintaining data consistency (ie: not having multiple sources of data for the same values). We could potentially start making some of our UPDATE_FOO_START actions set values as well.\n\nI filed an issue with some of my thoughts on this pattern, so that we have that on-hand: https://crbug.com/monorail/7575",
+      "parentUuid": "b0c38376_81bbe109",
+      "range": {
+        "startLine": 280,
+        "startChar": 40,
+        "endLine": 280,
+        "endChar": 44
+      },
+      "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
