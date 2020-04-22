@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c09e47b2_ec029c2a",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T17:44:11Z",
+      "side": 1,
+      "message": "since each Custom field type has it\u0027s own unique settings\ne.g. string -\u003e regex\n     int -\u003e min/max\n     user -\u003e permissions, notifications, validation etc.\n\nI think we should have messages within FieldDef: IntTypeSettings, UserTypeSettings, FieldTypeSettings, etc. to hold these settings. Then only one of these settings fields would be filled depending on the field.type.\n\n\nNote that Enum-types cannot belong to Issue Gates, unlike the other fields. Which makes me want to put the \u0027is phase field\u0027 data in the *Settings spaces rather than in the commeon FieldDef space.",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 16
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "419863f8_c3f50f33",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
@@ -19,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "49af1a5d_b7c9e949",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T17:44:11Z",
+      "side": 1,
+      "message": "no alternative I can think of. I would just document that\n\"The issue Type is indicated by the value of any \"Type-\u003cvalue\u003e\" label or \"Type\" Enum field found in the issue.\"",
+      "parentUuid": "419863f8_c3f50f33",
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfde21a2_cf5344fa",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
@@ -30,6 +71,30 @@
       "writtenOn": "2020-04-22T02:43:09Z",
       "side": 1,
       "message": "This is how I *would* define user_choices if it had to be here, but I think it\u0027s best if we omit this.",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 37
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bf14c1_56ef8fba",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T17:44:11Z",
+      "side": 1,
+      "message": "This would go in the EnumTypeSettings mentioned in earlier comment.\nsince the choices have values and docstring, we should probably create an EnumChoice message in EnumTypeSettings.",
+      "parentUuid": "dfde21a2_cf5344fa",
       "range": {
         "startLine": 171,
         "startChar": 5,
