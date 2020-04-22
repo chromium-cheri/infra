@@ -46,6 +46,30 @@
       "revId": "9ec49d1d69b98159deeec24bf8b934c4445854dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70117719_0cd61b39",
+        "filename": "go/src/infra/libs/fleet/configuration/chrome_platform.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-22T22:55:46Z",
+      "side": 0,
+      "message": "Its used q :\u003d datastore.NewQuery(ChromePlatformKind) here as well.",
+      "parentUuid": "fc1d46d8_5f5bb817",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "9ec49d1d69b98159deeec24bf8b934c4445854dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
