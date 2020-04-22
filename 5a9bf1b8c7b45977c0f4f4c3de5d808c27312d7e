@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42ae48b0_45aeb0af",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-chip-input/chops-chip-input.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-22T23:08:58Z",
+      "side": 1,
+      "message": "Sometimes we refer to this as chip-input and sometimes \"chip input\". We should probably pick one way?",
+      "range": {
+        "startLine": 267,
+        "startChar": 44,
+        "endLine": 267,
+        "endChar": 54
+      },
+      "revId": "5a9bf1b8c7b45977c0f4f4c3de5d808c27312d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
