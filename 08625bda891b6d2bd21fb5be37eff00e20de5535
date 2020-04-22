@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef5be666_6431d3e0",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:40:49Z",
+      "side": 1,
+      "message": "We can rename it to GetAssetInfo, the existing function names are not that aligned to the right naming of aip.dev already..",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 21
+      },
+      "revId": "08625bda891b6d2bd21fb5be37eff00e20de5535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2df5b4d_0857341b",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:40:49Z",
+      "side": 1,
+      "message": "this\u0027s not needed anymore",
+      "range": {
+        "startLine": 337,
+        "startChar": 1,
+        "endLine": 337,
+        "endChar": 35
+      },
+      "revId": "08625bda891b6d2bd21fb5be37eff00e20de5535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
