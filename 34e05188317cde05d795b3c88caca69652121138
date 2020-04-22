@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "dfb0536a_e4df62b9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:36:37Z",
+      "side": 1,
+      "message": "this\u0027s not needed anymore, luci lib is change to allow unittests of cross-group operations without setting parent",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 24
+      },
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38989cef_98b83b25",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:36:37Z",
+      "side": 1,
+      "message": "assetInfo",
+      "range": {
+        "startLine": 299,
+        "startChar": 39,
+        "endLine": 299,
+        "endChar": 44
+      },
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ec48e41_7523e13d",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
         "patchSetId": 3
@@ -13,6 +59,47 @@
       "writtenOn": "2020-04-22T17:16:00Z",
       "side": 1,
       "message": "AssetInfoOpRes will not have AssetInfo for successful aiEntities. AssetInfo will be nil for them just like Err. You should add AssetInfo for all the AssetInfoOpRes.\n\nThe order of res will be all error entities first and then other entities after that. It wont follow the order of aInfo. Not sure if this matters a lot, but all other api\u0027s follow the order of input.",
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dafa6a9c_f1b9277a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:36:37Z",
+      "side": 1,
+      "message": "yeah, 1) the res is not ordered, 2) the res is not homogenized, they either don\u0027t have assetInfo, either don\u0027t have entity. we should make it clear (by comments) that all res will have assetInfo set, some of them which are trying to datastore have entity set. the failed ones have error set.",
+      "parentUuid": "3ec48e41_7523e13d",
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d4f76b5_0f8f007f",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:36:37Z",
+      "side": 1,
+      "message": "more tests about\n1. \"adding multiple assetInfo (partial fail, partial succeed)\"\n2. \"adding duplicated assetInfo\"",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 7
+      },
       "revId": "34e05188317cde05d795b3c88caca69652121138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
