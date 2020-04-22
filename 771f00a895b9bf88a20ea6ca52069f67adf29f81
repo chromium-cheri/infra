@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1068ace3_c918c4c0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T05:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95f6db35_a3e18ae5",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d82ca86d_ffd42476",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "86beb809_a592d2d4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T05:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d82ca86d_ffd42476",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1acd5f8d_3f1ced2b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
         "patchSetId": 11
@@ -50,6 +86,24 @@
       "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5ad6a8_dc456e84",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T05:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1acd5f8d_3f1ced2b",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +147,48 @@
     },
     {
       "key": {
+        "uuid": "5d756c6d_757f4ac6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T05:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6004d8c_ec0100d6",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35f84f5c_a61585a6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T05:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61339798_9dfb2867",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c126547_5aa55757",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
         "patchSetId": 11
@@ -107,6 +203,24 @@
       "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a078cc3_fcff7bf6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T05:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c126547_5aa55757",
+      "revId": "771f00a895b9bf88a20ea6ca52069f67adf29f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
