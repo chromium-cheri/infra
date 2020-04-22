@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dcc5555d_638ee6bc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-22T00:36:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e33049e_97f74ff2",
+      "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdda3d83_c63ad6d8",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3ed6d63b_f7a8b57d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-22T00:36:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdda3d83_c63ad6d8",
+      "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b58411a_99da8671",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2020-04-21T20:19:01Z",
       "side": 1,
       "message": "I still don\u0027t get why this is public.  It\u0027s only used above where it can be private.",
+      "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa982b82_5d0c3757",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-22T00:36:58Z",
+      "side": 1,
+      "message": "it used in verity.go and will be used in repair.go later",
+      "parentUuid": "8b58411a_99da8671",
       "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
