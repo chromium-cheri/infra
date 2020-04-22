@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	fleet "infra/libs/fleet/protos"
+	ufs "infra/libs/fleet/protos/go"
 )
 
 // AssetOpResult is for use in Datastore to RPC conversions
@@ -53,6 +54,13 @@ func (device *AssetOpResult) ToAsset() *fleet.ChopsAsset {
 		return a
 	}
 	return nil
+}
+
+// AssetInfoOpRes is return type for AssetInfo related operations
+type AssetInfoOpRes struct {
+	AssetInfo *ufs.AssetInfo
+	Entity    *AssetInfoEntity
+	Err       error
 }
 
 // AddAssets creates a new Asset datastore entity
@@ -258,6 +266,10 @@ func fakeStateAncestorKey(ctx context.Context) *datastore.Key {
 	return datastore.MakeKey(ctx, AssetStateEntityName, "key")
 }
 
+func fakeInfoAncestorKey(ctx context.Context) *datastore.Key {
+	return datastore.MakeKey(ctx, AssetInfoEntityName, "key")
+}
+
 // Checks if the Asset record exists in the database
 func assetRecordExists(ctx context.Context, entity *AssetEntity) (bool, error) {
 	res, err := datastore.Exists(ctx, entity)
@@ -280,4 +292,49 @@ func assetRecordsExists(ctx context.Context, entities []*AssetEntity) (map[int]b
 		}
 	}
 	return m, err
+}
+
+// AddAssetInfo adds the AssetInfo from HaRT to datastore. Does not return an
+// error if the AssetInfo entity already exists in the datastore.
+func AddAssetInfo(ctx context.Context, aInfo []*ufs.AssetInfo) ([]*AssetInfoOpRes, error) {
+	var aiEntities []*AssetInfoEntity
+	var res []*AssetInfoOpRes
+	var err error
+	for _, a := range aInfo {
+		ent, err := NewAssetInfo(a, fakeInfoAncestorKey(ctx))
+		if err != nil {
+			res = append(res, &AssetInfoOpRes{
+				AssetInfo: a,
+				Err:       err,
+			})
+			continue
+		}
+		aiEntities = append(aiEntities, ent)
+	}
+	if len(aiEntities) > 0 {
+		f := func(ctx context.Context) error {
+			err = datastore.Put(ctx, aiEntities)
+			// If more than one entity is given then MultiError is returned
+			if err != nil && len(aiEntities) > 1 {
+				for i, e := range err.(errors.MultiError) {
+					res = append(res, &AssetInfoOpRes{
+						Entity: aiEntities[i],
+						Err:    e,
+					})
+				}
+			} else {
+				// Add same error to all the entities before return
+				for _, a := range aiEntities {
+					res = append(res, &AssetInfoOpRes{
+						Entity: a,
+						Err:    err,
+					})
+				}
+			}
+			return nil
+		}
+		err = datastore.RunInTransaction(ctx, f, nil)
+	}
+
+	return res, err
 }
