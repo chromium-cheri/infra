@@ -63,7 +63,9 @@ func init() {
 	proto.RegisterType((*VlanID)(nil), "fleet.VlanID")
 }
 
-func init() { proto.RegisterFile("network_id.proto", fileDescriptor_b6badc17a8489ad7) }
+func init() {
+	proto.RegisterFile("network_id.proto", fileDescriptor_b6badc17a8489ad7)
+}
 
 var fileDescriptor_b6badc17a8489ad7 = []byte{
 	// 106 bytes of a gzipped FileDescriptorProto
