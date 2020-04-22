@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2eb8b696_8bc53119",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-22T20:33:50Z",
+      "side": 1,
+      "message": "this multiply is kind of pointless",
+      "range": {
+        "startLine": 207,
+        "startChar": 18,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "b91deb45bbc9f32f0ba0ef08b6a8a3eea56af1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfdf038_b548f900",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-22T20:33:50Z",
+      "side": 1,
+      "message": "Just use add \"board:\" + board",
+      "revId": "b91deb45bbc9f32f0ba0ef08b6a8a3eea56af1d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
