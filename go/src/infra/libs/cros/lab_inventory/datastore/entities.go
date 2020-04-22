@@ -181,3 +181,44 @@ func (e *AssetEntity) ToChopsAsset() (*fleet.ChopsAsset, error) {
 }
 
 /* Asset Entity and helper functions end */
+
+/* Asset Info and helper funtions */
+
+// AssetInfoEntityName is the datastore entity kind for Asset Info entities.
+const AssetInfoEntityName string = "AssetInfo"
+
+// AssetInfoEntity is a datastore entity that tracks the asset info from HaRT.
+type AssetInfoEntity struct {
+	_kind              string `gae:"$kind,AssetInfo"`
+	ID                 string `gae:"$id"`
+	SerialNumber       string
+	CostCenter         string
+	GoogleCodeName     string
+	Model              string
+	BuildTarget        string
+	ReferenceBoard     string
+	EthernetMacAddress string
+	Sku                string
+	Parent             *datastore.Key `gae:"$parent"`
+}
+
+// NewAssetInfo creates an AssetInfoEntity object from AssetInfo object
+func NewAssetInfo(a *ufs.AssetInfo, parent *datastore.Key) (*AssetInfoEntity, error) {
+	if a.GetAssetTag() == "" {
+		return nil, errors.Reason("Missing asset tag").Err()
+	}
+	return &AssetInfoEntity{
+		ID:                 a.GetAssetTag(),
+		SerialNumber:       a.GetSerialNumber(),
+		CostCenter:         a.GetCostCenter(),
+		GoogleCodeName:     a.GetGoogleCodeName(),
+		Model:              a.GetModel(),
+		BuildTarget:        a.GetBuildTarget(),
+		ReferenceBoard:     a.GetReferenceBoard(),
+		EthernetMacAddress: a.GetEthernetMacAddress(),
+		Sku:                a.GetSku(),
+		Parent:             parent,
+	}, nil
+}
+
+/* Asset Info and helper functions end */
