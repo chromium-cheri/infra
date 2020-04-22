@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bfa7153b_3a5fdb4d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T23:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccda6ddb_34ec0b8a",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 214,
+        "endChar": 45
+      },
+      "revId": "17f4ccf6b2573d8e1fffef6da9b337e1ea9e6689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b82c9097_5742db26",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 16
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5c16e93a_aee5726f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T23:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b82c9097_5742db26",
+      "range": {
+        "startLine": 285,
+        "startChar": 21,
+        "endLine": 285,
+        "endChar": 26
+      },
+      "revId": "17f4ccf6b2573d8e1fffef6da9b337e1ea9e6689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9b7aed6_66f2db8f",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
         "patchSetId": 16
@@ -62,6 +110,24 @@
       "revId": "17f4ccf6b2573d8e1fffef6da9b337e1ea9e6689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1e0324e_acc20353",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-22T23:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b7aed6_66f2db8f",
+      "revId": "17f4ccf6b2573d8e1fffef6da9b337e1ea9e6689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
