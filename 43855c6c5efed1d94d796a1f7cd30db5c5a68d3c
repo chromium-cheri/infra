@@ -142,6 +142,30 @@
       "revId": "43855c6c5efed1d94d796a1f7cd30db5c5a68d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf9ab2ac_5862c771",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T22:00:59Z",
+      "side": 1,
+      "message": "NP 👍",
+      "parentUuid": "af006bb4_958f72b5",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "43855c6c5efed1d94d796a1f7cd30db5c5a68d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
