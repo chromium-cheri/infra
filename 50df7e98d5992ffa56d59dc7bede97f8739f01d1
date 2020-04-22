@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "959ae460_8db89475",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T03:37:46Z",
+      "side": 1,
+      "message": "Removed all hart references. Package changed to fleet",
+      "parentUuid": "70b6e0c0_f65d7be2",
+      "revId": "50df7e98d5992ffa56d59dc7bede97f8739f01d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad91f95_a0b7c297",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
         "patchSetId": 6
@@ -70,6 +88,30 @@
       "writtenOn": "2020-04-20T18:21:41Z",
       "side": 1,
       "message": "use sth like \"go.chromium.org/chromiumos/infra/proto/go/fleet/v1\", this path is not importable later.",
+      "range": {
+        "startLine": 6,
+        "startChar": 21,
+        "endLine": 6,
+        "endChar": 48
+      },
+      "revId": "50df7e98d5992ffa56d59dc7bede97f8739f01d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dfbb76b_0aa29efd",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T03:37:46Z",
+      "side": 1,
+      "message": "What would it be here?",
+      "parentUuid": "3ad91f95_a0b7c297",
       "range": {
         "startLine": 6,
         "startChar": 21,
@@ -99,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "73bd1ba3_09f6b38b",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ddb7ff_8db068ea",
+      "revId": "50df7e98d5992ffa56d59dc7bede97f8739f01d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ee5bffd_030d739e",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
         "patchSetId": 6
@@ -113,6 +173,24 @@
       "revId": "50df7e98d5992ffa56d59dc7bede97f8739f01d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed43c15_093133e4",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ee5bffd_030d739e",
+      "revId": "50df7e98d5992ffa56d59dc7bede97f8739f01d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
