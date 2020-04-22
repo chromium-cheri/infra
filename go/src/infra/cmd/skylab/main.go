@@ -64,6 +64,7 @@ func getApplication() *cli.Application {
 			tasks.LeaseDut,
 			tasks.ReleaseDuts,
 			tasks.Repair,
+			tasks.Audit,
 			tasks.RerunTasks,
 			subcommands.Section("Drone Queen Inspection"),
 			queen.InspectDuts,
