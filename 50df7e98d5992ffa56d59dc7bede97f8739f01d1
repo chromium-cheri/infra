@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a207fb25_2e6fd640",
+        "filename": "go/src/infra/libs/fleet/protos/go/peripherals.pb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T03:41:37Z",
+      "side": 1,
+      "message": "I am using the protoc from infra/cipd/protoc. I\u0027m pretty sure that it is the latest version. I\u0027ll see if the result is same for others\n\n\nProtoc Version: libprotoc 3.6.1\nGo Version: go1.14.2 linux/amd64",
+      "parentUuid": "39ee8f6a_ae2c85a0",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 1
+      },
+      "revId": "50df7e98d5992ffa56d59dc7bede97f8739f01d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "859fe4dd_3601fcc8",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
         "patchSetId": 6
