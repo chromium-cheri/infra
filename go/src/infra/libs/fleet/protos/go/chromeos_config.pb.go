@@ -55,7 +55,9 @@ func init() {
 	proto.RegisterEnum("fleet.ChromeOSDeviceType", ChromeOSDeviceType_name, ChromeOSDeviceType_value)
 }
 
-func init() { proto.RegisterFile("chromeos_config.proto", fileDescriptor_423e98b76c637751) }
+func init() {
+	proto.RegisterFile("chromeos_config.proto", fileDescriptor_423e98b76c637751)
+}
 
 var fileDescriptor_423e98b76c637751 = []byte{
 	// 167 bytes of a gzipped FileDescriptorProto

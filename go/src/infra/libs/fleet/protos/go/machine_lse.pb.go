@@ -473,7 +473,9 @@ func init() {
 	proto.RegisterType((*ChromeOSServerLSE)(nil), "fleet.ChromeOSServerLSE")
 }
 
-func init() { proto.RegisterFile("machine_lse.proto", fileDescriptor_6f342dc1a43117d0) }
+func init() {
+	proto.RegisterFile("machine_lse.proto", fileDescriptor_6f342dc1a43117d0)
+}
 
 var fileDescriptor_6f342dc1a43117d0 = []byte{
 	// 617 bytes of a gzipped FileDescriptorProto
