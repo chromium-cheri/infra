@@ -165,6 +165,30 @@
       "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6408287a_085e738a",
+        "filename": "appengine/monorail/static_src/reducers/hotlist.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-22T17:10:09Z",
+      "side": 1,
+      "message": "I think we\u0027re talking about different things, but I do like your idea.\n\nI was saying that we do one round trip of update the object, then another round trip to fetch the updated object. If the update call also returns the updated object, we\u0027d reduce from 2 round trips to 1 round trip. You\u0027re saying that we should update the UI before the API call completes, so we\u0027d reduce to 0 round trips (if there\u0027s no error). I think we should do both, and in both cases they should update through the Redux store. Maybe we should just not have the return value at all? Lol",
+      "parentUuid": "361718da_056b6a88",
+      "range": {
+        "startLine": 280,
+        "startChar": 40,
+        "endLine": 280,
+        "endChar": 44
+      },
+      "revId": "13b1426957a203a75b07b43a74591e4e084267ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
