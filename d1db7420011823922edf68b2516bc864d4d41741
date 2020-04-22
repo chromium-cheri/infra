@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a60682cf_d49909ad",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T20:24:47Z",
+      "side": 1,
+      "message": "One idea (not confident this is better) would be to have a Trait enum, and FieldDef would have repeated Trait traits\n\nTraits could be things like phased, required, etc.\n\nThis would then imply that they are not the \u0027standard\u0027, and clean up the need for so many enums.",
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c09e47b2_ec029c2a",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
@@ -18,6 +35,29 @@
         "startChar": 8,
         "endLine": 128,
         "endChar": 16
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3267bd4c_d509d8a7",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T20:24:47Z",
+      "side": 1,
+      "message": "I believe you don\u0027t need FieldDef in front of all of these names. They\u0027re all already scoped within it.",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 19
       },
       "revId": "d1db7420011823922edf68b2516bc864d4d41741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -100,6 +140,98 @@
         "startChar": 5,
         "endLine": 171,
         "endChar": 37
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1146093_d5739fdf",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T20:24:47Z",
+      "side": 1,
+      "message": "I believe that you can use Issue.FieldValue here (although I\u0027m not clear whether this is a FieldValue in the same sense).",
+      "range": {
+        "startLine": 176,
+        "startChar": 134,
+        "endLine": 176,
+        "endChar": 172
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5671d024_5b321ed0",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T20:24:47Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 192,
+        "startChar": 39,
+        "endLine": 192,
+        "endChar": 47
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84086368_52880a45",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T20:24:47Z",
+      "side": 1,
+      "message": "\u0027standard\u0027?\n\ngiven that we use enums for everything above, we may as well use it here too for consistency (even though the naming is a little ugly)",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 21
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc0779f_c86c47bf",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T20:24:47Z",
+      "side": 1,
+      "message": "(if applicable).\n\nAssuming I understand correctly",
+      "range": {
+        "startLine": 232,
+        "startChar": 51,
+        "endLine": 232,
+        "endChar": 52
       },
       "revId": "d1db7420011823922edf68b2516bc864d4d41741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
