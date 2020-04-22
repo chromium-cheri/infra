@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "246869a6_165e2259",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:00:13Z",
+      "side": 1,
+      "message": "you can directly save an AssetInfo object, sth like\n\nassetInfo   ufs.AssetInfo `gae:\",noindex\"`",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 26
+      },
+      "revId": "9d18a556e430bff34b2193e39da79220bd570670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30036443_9cb3cb0e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/entities.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T19:00:13Z",
+      "side": 1,
+      "message": "it\u0027s not needed actually",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 50
+      },
+      "revId": "9d18a556e430bff34b2193e39da79220bd570670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
