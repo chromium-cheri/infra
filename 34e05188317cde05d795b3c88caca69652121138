@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "552171c6_9c8aabd5",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T21:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb0536a_e4df62b9",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 24
+      },
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38989cef_98b83b25",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "34e05188317cde05d795b3c88caca69652121138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138eb719_6c168ba1",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T21:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38989cef_98b83b25",
+      "range": {
+        "startLine": 299,
+        "startChar": 39,
+        "endLine": 299,
+        "endChar": 44
+      },
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "c5c9bb52_cb0bc2b6",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T21:41:21Z",
+      "side": 1,
+      "message": "Changed to preserve the order of inputs on return. Returned AssetInfoOpRes has the following characteristics\n1. If Err !\u003d nil, then there was an error for that asset info \n2. If any two assetInfo have same AssetTag, only one of them is used (the last in the slice), no error is returned for both and the response contains entity and assetinfo pertaining to the inserted asset info for both.\n3. All inputs get corresponding response\n4. Some responses with Err !\u003d nil may have Entity !\u003d nil",
+      "parentUuid": "dafa6a9c_f1b9277a",
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d4f76b5_0f8f007f",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
         "patchSetId": 3
@@ -94,6 +160,30 @@
       "writtenOn": "2020-04-22T19:36:37Z",
       "side": 1,
       "message": "more tests about\n1. \"adding multiple assetInfo (partial fail, partial succeed)\"\n2. \"adding duplicated assetInfo\"",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 7
+      },
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa48079_7ee8c327",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-22T21:41:21Z",
+      "side": 1,
+      "message": "Added tests for multiple assetInfo, duplicates and partial failures",
+      "parentUuid": "8d4f76b5_0f8f007f",
       "range": {
         "startLine": 126,
         "startChar": 1,
