@@ -22,6 +22,30 @@
       "revId": "9ec49d1d69b98159deeec24bf8b934c4445854dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc1d46d8_5f5bb817",
+        "filename": "go/src/infra/libs/fleet/configuration/chrome_platform.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T22:54:20Z",
+      "side": 0,
+      "message": "it\u0027s actually kind of used in a non-explicit way, ChromePlatformEntity\u0027s _kind is using its value directly \"ChromePlatform\".",
+      "parentUuid": "58dadf88_502d2318",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "9ec49d1d69b98159deeec24bf8b934c4445854dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
