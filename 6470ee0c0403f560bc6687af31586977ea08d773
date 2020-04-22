@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "09318ca6_00ccf9ad",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T17:18:28Z",
+      "side": 1,
+      "message": "```# type: () -\u003e ``` comment, especially for specifying what `user_display_names` is",
+      "revId": "6470ee0c0403f560bc6687af31586977ea08d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab70b434_5a8d8394",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T17:18:28Z",
+      "side": 1,
+      "message": "```# type: () -\u003e``` comment",
+      "revId": "6470ee0c0403f560bc6687af31586977ea08d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14815a7b_d0782575",
         "filename": "appengine/monorail/tracker/test/tracker_bizobj_test.py",
         "patchSetId": 2
