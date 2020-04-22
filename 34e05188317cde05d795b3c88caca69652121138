@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec48e41_7523e13d",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-22T17:16:00Z",
+      "side": 1,
+      "message": "AssetInfoOpRes will not have AssetInfo for successful aiEntities. AssetInfo will be nil for them just like Err. You should add AssetInfo for all the AssetInfoOpRes.\n\nThe order of res will be all error entities first and then other entities after that. It wont follow the order of aInfo. Not sure if this matters a lot, but all other api\u0027s follow the order of input.",
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
