@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a007e211_209f1820",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5215,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T00:51:54Z",
+      "side": 1,
+      "message": "Yes, more accurately, to test field admin, project owner, field editor separately here would be more testing the CanEditFieldValue() rather than testing ListFieldDefPermissions.",
+      "parentUuid": "d18a7d65_17e9bd09",
+      "range": {
+        "startLine": 5215,
+        "startChar": 2,
+        "endLine": 5215,
+        "endChar": 51
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc72a5db_f4e17404",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 4
@@ -236,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "963e4e35_4cfbcbec",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T00:51:54Z",
+      "side": 1,
+      "message": "yes, we should remove that test case",
+      "parentUuid": "e77f9cbf_9c3b3ad5",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 59
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4e7f139_63ebf116",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 4
@@ -271,6 +319,30 @@
       "side": 1,
       "message": "Done (I\u0027ll work on this soon)",
       "parentUuid": "c4e7f139_63ebf116",
+      "range": {
+        "startLine": 2988,
+        "startChar": 48,
+        "endLine": 2988,
+        "endChar": 61
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21296f5c_067c3d69",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-22T00:51:54Z",
+      "side": 1,
+      "message": "(Please limit to the methods you need, don\u0027t worry about other AssertFoos)",
+      "parentUuid": "5c16c8b0_e495457a",
       "range": {
         "startLine": 2988,
         "startChar": 48,
