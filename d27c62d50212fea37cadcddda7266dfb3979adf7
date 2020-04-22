@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a708c86a_0616a028",
+        "filename": "appengine/monorail/api/v1/permission_converters.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "(I could help with the implementation of this if necessary.)",
+      "parentUuid": "a0868ecb_942c2943",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec87e8ac_9cdac3b5",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4c996c_4108026c",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5126,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec87e8ac_9cdac3b5",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8a1f3033_fb2705a4",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb13371_bff5e610",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7af9182_a875b20e",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 4
@@ -64,6 +118,30 @@
       "writtenOn": "2020-04-21T21:04:14Z",
       "side": 1,
       "message": "i think it\u0027s fine that the field admin and project owner case gets covered by the field editor case. So we can remove this test.",
+      "range": {
+        "startLine": 5215,
+        "startChar": 2,
+        "endLine": 5215,
+        "endChar": 51
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18a7d65_17e9bd09",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5215,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "I agree that project owner case is covered. But field admins get more permissions than editors, should I still remove this test?",
+      "parentUuid": "e7af9182_a875b20e",
       "range": {
         "startLine": 5215,
         "startChar": 2,
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "78ccd870_6a447fb6",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc72a5db_f4e17404",
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d10cd994_4c85e525",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 4
@@ -104,6 +200,30 @@
       "writtenOn": "2020-04-21T21:04:14Z",
       "side": 1,
       "message": "lets remove this.\nI know other methods do this.\nBut since we\u0027re now moving towards Python 3 and type enforcement, we can soon very safely assume that this could never happen. To decrease code noisiness, we should follow the guideline  of doing thorough sanity checks but assuming we can trust the type is what we expect it to be, in this case an int and not None.\n\nfor more info (https://bugs.chromium.org/p/monorail/issues/detail?id\u003d7528)",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 59
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e77f9cbf_9c3b3ad5",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "Done. But one question: Other methods also had a test for None inputs, and thus I made one for GetFieldDef. Should I remove it too, I\u0027m not sure if it counts as the sanity test that you mentioned? (I currently left the test only changing that is raised now from InputException to NoSuchFieldDefException)",
+      "parentUuid": "d10cd994_4c85e525",
       "range": {
         "startLine": 784,
         "startChar": 0,
@@ -139,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "5c16c8b0_e495457a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "Done (I\u0027ll work on this soon)",
+      "parentUuid": "c4e7f139_63ebf116",
+      "range": {
+        "startLine": 2988,
+        "startChar": 48,
+        "endLine": 2988,
+        "endChar": 61
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41abb5e4_f913db24",
         "filename": "appengine/monorail/framework/permissions.py",
         "patchSetId": 4
@@ -159,6 +303,30 @@
       "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2664d5be_b603a5d5",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-04-22T00:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41abb5e4_f913db24",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "d27c62d50212fea37cadcddda7266dfb3979adf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
