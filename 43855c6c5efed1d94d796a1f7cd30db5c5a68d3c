@@ -46,6 +46,30 @@
       "revId": "43855c6c5efed1d94d796a1f7cd30db5c5a68d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe26492_22609f63",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-22T21:48:14Z",
+      "side": 1,
+      "message": "There\u0027s no service defined. why need request and response here?",
+      "parentUuid": "0768242d_f230b523",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "43855c6c5efed1d94d796a1f7cd30db5c5a68d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
