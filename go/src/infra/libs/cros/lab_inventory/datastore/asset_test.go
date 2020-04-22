@@ -23,6 +23,20 @@ func mockAsset(id, lab string) *fleet.ChopsAsset {
 	}
 }
 
+func mockAssetInfo(id string) *ufs.AssetInfo {
+	return &ufs.AssetInfo{
+		AssetTag:           id,
+		SerialNumber:       "1998A%26AT...15..249U",
+		CostCenter:         "Mimas",
+		GoogleCodeName:     "Lapetus",
+		Model:              "Titan",
+		BuildTarget:        "Rhea",
+		ReferenceBoard:     "Enceladus",
+		EthernetMacAddress: "DE:AD:BE:EF:00:FF",
+		Sku:                "OrionArm",
+	}
+}
+
 func assertLocationEqual(a, b *ufs.Location) {
 	So(a.GetLab(), ShouldEqual, b.GetLab())
 	So(a.GetRow(), ShouldEqual, b.GetRow())
@@ -98,6 +112,27 @@ func TestAddAsset(t *testing.T) {
 			req := []*fleet.ChopsAsset{asset4}
 			res, err := AddAssets(ctx, req)
 			So(err, ShouldBeNil)
+			So(res, ShouldHaveLength, 1)
+			So(res[0].Err, ShouldNotBeNil)
+		})
+	})
+}
+
+func TestAddAssetInfo(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	assetInfo1 := mockAssetInfo("45673456237895")
+	assetInfo2 := mockAssetInfo("")
+	Convey("Add AssetInfo to datastore", t, func() {
+		Convey("Add AssetInfo to datastore", func() {
+			req := []*ufs.AssetInfo{assetInfo1}
+			res := AddAssetInfo(ctx, req)
+			So(res, ShouldHaveLength, 1)
+			So(res[0].Err, ShouldBeNil)
+		})
+		Convey("Add AssetInfo without ID to datastore", func() {
+			req := []*ufs.AssetInfo{assetInfo2}
+			res := AddAssetInfo(ctx, req)
 			So(res, ShouldHaveLength, 1)
 			So(res[0].Err, ShouldNotBeNil)
 		})
