@@ -139,6 +139,39 @@ func TestAddAssetInfo(t *testing.T) {
 	})
 }
 
+func TestGetAssetInfoById(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	ids1 := []string{"45673456237895", "45673456237896",
+		"45673456237897", "45673456237898"}
+	req1 := []*ufs.AssetInfo{mockAssetInfo(ids1[0]),
+		mockAssetInfo(ids1[1]),
+		mockAssetInfo(ids1[2]),
+		mockAssetInfo(ids1[3])}
+	ids2 := []string{"45673456237899"}
+	Convey("Get AssetInfo from datastore", t, func() {
+		Convey("Get existing AssetInfo from datastore", func() {
+			res := AddAssetInfo(ctx, req1)
+			So(res, ShouldHaveLength, 4)
+			So(res[0].Err, ShouldBeNil)
+			So(res[1].Err, ShouldBeNil)
+			So(res[2].Err, ShouldBeNil)
+			So(res[3].Err, ShouldBeNil)
+			ai := GetAssetInfoByID(ctx, ids1)
+			So(ai, ShouldHaveLength, 4)
+			So(ai[0].Entity.ID, ShouldEqual, ids1[0])
+			So(ai[1].Entity.ID, ShouldEqual, ids1[1])
+			So(ai[2].Entity.ID, ShouldEqual, ids1[2])
+			So(ai[3].Entity.ID, ShouldEqual, ids1[3])
+		})
+		Convey("Get non existing AssetInfo from datastore", func() {
+			ai := GetAssetInfoByID(ctx, ids2)
+			So(ai, ShouldHaveLength, 1)
+			So(ai[0].Err, ShouldNotBeNil)
+		})
+	})
+}
+
 func TestUpdateAsset(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")

@@ -329,3 +329,28 @@ func AddAssetInfo(ctx context.Context, aInfo []*ufs.AssetInfo) []*AssetInfoOpRes
 	}
 	return res
 }
+
+// GetAssetInfoByID returns the AssetInfo matching the AssetID
+func GetAssetInfoByID(ctx context.Context, ids []string) []*AssetInfoOpRes {
+	queryResults := make([]*AssetInfoOpRes, len(ids))
+	entities := make([]AssetInfoEntity, len(ids))
+	parent := fakeInfoAncestorKey(ctx)
+	for i, assetID := range ids {
+		res := &AssetInfoOpRes{
+			Entity: &entities[i],
+		}
+		queryResults[i] = res
+		entities[i].ID = assetID
+		entities[i].Parent = parent
+	}
+	if err := datastore.Get(ctx, entities); err != nil {
+		if len(ids) > 1 {
+			for i, e := range err.(errors.MultiError) {
+				queryResults[i].Err = e
+			}
+		} else {
+			queryResults[0].Err = err
+		}
+	}
+	return queryResults
+}
