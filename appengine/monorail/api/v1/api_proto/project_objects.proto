@@ -124,7 +124,7 @@ message LabelDef {
 // Custom fields defined for the project.
 //
 // See monorail/doc/userguide/concepts.md#issue-fields-and-labels.
-// Next available tag: 2
+// Next available tag: 13
 message FieldDef {
   option (google.api.resource) = {
     type: "api.crbug.com/FieldDef"
@@ -133,6 +133,108 @@ message FieldDef {
 
   // Resource name of the field.
   string name = 1;
+  // Display name of the field.
+  string display_name = 2;
+  // Brief explanation of this field.
+  string docstring = 3;
+  // Type of this field.
+  // Next available tag: 8
+  enum FieldDefType {
+    // Default enum value. This value is unused.
+    FIELD_DEF_TYPE_UNSPECIFIED = 0;
+    // This field can be filled only with enumerated option(s).
+    ENUM = 1;
+    // This field can be filled with integer(s).
+    INT = 2;
+    // This field can be filled with string(s).
+    STR = 3;
+    // This field can be filled with users(s).
+    USER = 4;
+    // This field can be filled with date(s).
+    DATE = 5;
+    // This field can be filled with URL(s).
+    URL = 6;
+    // This field can be filled with approval(s).
+    APPROVAL = 7;
+  }
+  FieldDefType type = 4;
+  // Type of issue this field applies: ie Bug or Enhancement.
+  // Caveat: type is stored as field values as well as labels.
+  string applicable_type = 5;
+  // Administrators of this field.
+  repeated string admins = 6 [
+      (google.api.resource_reference) = { type: "api.crbug.com/User" }
+  ];
+
+  // TODO implement v0's equivalent of user_choices only if needed.
+  // AFAIK user_choices is not used in the SPA client, and in v0 only shows up when a fieldDef has "needs_perm", but no field_defs in prod DB has that field populated. I propose we remove this field entirely. If it turns out to be needed later we can always add it back. But for now omitting.
+  // repeated string user_choices = 7 [
+  //     (google.api.resource_reference) = { type: "api.crbug.com/User" }
+  // ];
+
+  // FieldValue options if this field's type is ENUM.
+  // v0 returned these as labels, but that doesn't seem 'right' to me. However making this a repeated FieldValue requires refactoring FieldValue out of issue_objects.Issue, then there's the question of where it should live since project_objects.proto depends on issue_objects and we don't want to create a circular dependency.
+  repeated FieldValue enum_choices = 7;
+  
+  // Specifies whether this field is required.
+  // This was previously defined as is_required
+  // Next available tag: 3
+  enum FieldDefRequirement {
+    // Default enum value. This value is unused.
+    FIELD_DEF_REQUIREMENT_UNSPECIFIED = 0;
+    // This field must be filled.
+    REQUIRED = 1;
+    // This field is optional.
+    OPTIONAL = 2;
+  }
+  FieldDefRequirement requirement = 8;
+
+  // Specifies this field's default UI visibily.
+  // This was previously defined as is_niche. AFAIK is_niche was used to hide fields by default.
+  // Next available tag: 3
+  enum FieldDefVisibility {
+    // Default enum value. This value is unused.
+    FIELD_DEF_VISIBILITY_UNSPECIFIED = 0;
+    // This field defaults to being visible.
+    VISIBLE = 1;
+    // This field defaults to being hidden.
+    HIDDEN = 2;
+  }
+  FieldDefVisibility visibility = 9;
+
+  // Specifies whether this field can have multiple values.
+  // This was previously defined as is_multivalued
+  // Next available tag: 3
+  enum FieldDefMultiValues {
+    // Default enum value. This value is unused.
+    FIELD_DEF_MULTI_VALUES_UNSPECIFIED = 0;
+    // This field can have only one value.
+    SINGLE = 1;
+    // This field can have multiple values.
+    MULTIPLE = 2;
+  }
+  FieldDefMultiValues multi_values = 10;
+
+  // I'm not fond of this enum. While it is NOT clear that no further flexibility will be needed for is_phase_field, these enum option names leave more to be desired.
+  // // Specifies if this field is an phase field.
+  // // Next available tag: 3
+  // enum FieldDefPhaseType {
+  //   FIELD_DEF_PHASE_TYPE_UNSPECIFIED = 0;
+  //   // This is a phase field.
+  //   PHASE = 1;
+  //   // This is not a phase field.
+  //   NOT_PHASE = 2;
+  // }
+  // Whether this field is a phase field.
+  bool is_phased_field = 11;
+  
+  // v0 uses approval_name to reference the approval field's field_name while protorpc uses approval_id. Neither seem fitting for this use case.
+  // APPROVAL type field that this field belongs to.
+  string approval_field = 12 [
+      (google.api.resource_reference) = { type: "api.crbug.com/FieldDef" }
+  ]
+
+  // TODO implement is_restricted_field.
 }
 
 // A high level definition of the part of the software affected by an issue.
