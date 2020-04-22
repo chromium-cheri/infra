@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14815a7b_d0782575",
+        "filename": "appengine/monorail/tracker/test/tracker_bizobj_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T16:46:18Z",
+      "side": 1,
+      "message": "I considered using the values from the old test, but decided it was better to instead ensure the functionality doesn\u0027t get out of sync",
+      "range": {
+        "startLine": 1897,
+        "startChar": 6,
+        "endLine": 1897,
+        "endChar": 29
+      },
+      "revId": "6470ee0c0403f560bc6687af31586977ea08d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "530469ee_d453b811",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-22T16:46:18Z",
+      "side": 1,
+      "message": "no changes other than renaming to user_views_by_id to be clearer why these methods are different",
+      "range": {
+        "startLine": 1518,
+        "startChar": 4,
+        "endLine": 1518,
+        "endChar": 19
+      },
+      "revId": "6470ee0c0403f560bc6687af31586977ea08d773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
