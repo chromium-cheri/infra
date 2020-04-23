@@ -39,6 +39,30 @@
       "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c038da_bbad469e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-23T23:21:14Z",
+      "side": 1,
+      "message": "Nevermind, I forgot that Response.json() returns a promise.",
+      "parentUuid": "28631030_da63115d",
+      "range": {
+        "startLine": 268,
+        "startChar": 26,
+        "endLine": 268,
+        "endChar": 31
+      },
+      "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
