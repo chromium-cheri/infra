@@ -131,31 +131,15 @@ func TestSet(t *testing.T) {
 	Convey("Reading memfile", t, func(c C) {
 		s := &Set{}
 		So(s.AddFromMemory("mem", []byte("123456"), &File{
-			Writable:   true,
 			Executable: true,
 		}), ShouldBeNil)
 		files := s.Files()
 		So(files, ShouldHaveLength, 1)
-		So(files[0].Writable, ShouldBeTrue)
 		So(files[0].Executable, ShouldBeTrue)
 		So(read(files[0]), ShouldEqual, "123456")
 	})
 
 	if runtime.GOOS != "windows" {
-		Convey("Recognizes read-only", t, func(c C) {
-			s := &Set{}
-
-			dir := newTempDir(c)
-			dir.put("ro", "", 0444)
-			dir.put("rw", "", 0666)
-			So(s.AddFromDisk(dir.join(""), "", nil), ShouldBeNil)
-
-			files := s.Files()
-			So(files, ShouldHaveLength, 2)
-			So(files[0].Writable, ShouldBeFalse)
-			So(files[1].Writable, ShouldBeTrue)
-		})
-
 		Convey("Recognizes executable", t, func(c C) {
 			s := &Set{}
 
@@ -226,7 +210,6 @@ func TestSet(t *testing.T) {
 
 			f := memFile(hdr.Name, string(body.Bytes()))
 			if runtime.GOOS != "windows" {
-				f.Writable = (hdr.Mode & 0222) != 0
 				f.Executable = (hdr.Mode & 0111) != 0
 			}
 			scan.Add(f)
@@ -280,10 +263,6 @@ func prepSet() *Set {
 	s.Add(memFile("dir/f", "another"))
 	s.AddSymlink("dir/link", "f")
 
-	rw := memFile("rw", "read-write")
-	rw.Writable = true
-	s.Add(rw)
-
 	exe := memFile("exe", "executable")
 	exe.Executable = runtime.GOOS != "windows"
 	s.Add(exe)
@@ -293,9 +272,8 @@ func prepSet() *Set {
 
 func memFile(path, body string) File {
 	return File{
-		Path:     path,
-		Size:     int64(len(body)),
-		Writable: runtime.GOOS == "windows", // FileMode perms don't work on windows
+		Path: path,
+		Size: int64(len(body)),
 		Body: func() (io.ReadCloser, error) {
 			return ioutil.NopCloser(strings.NewReader(body)), nil
 		},

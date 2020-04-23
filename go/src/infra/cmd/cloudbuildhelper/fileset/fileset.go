@@ -29,7 +29,6 @@ type File struct {
 	SymlinkTarget string // non-empty if this is a symlink
 
 	Size       int64 // size of the file, only for regular files
-	Writable   bool  // true if the file is writable, only for regular files
 	Executable bool  // true if the file is executable, only for regular files
 
 	Body func() (io.ReadCloser, error) // emits the body, only for regular files
@@ -47,7 +46,6 @@ func (f *File) normalize() error {
 	case f.Directory:
 		f.SymlinkTarget = ""
 		f.Size = 0
-		f.Writable = false
 		f.Executable = false
 		f.Body = nil
 	case f.SymlinkTarget != "":
@@ -57,7 +55,6 @@ func (f *File) normalize() error {
 			return errors.Reason("bad symlink %q, its target %q is not in the set", f.Path, f.SymlinkTarget).Err()
 		}
 		f.Size = 0
-		f.Writable = false
 		f.Executable = false
 		f.Body = nil
 	}
@@ -66,10 +63,7 @@ func (f *File) normalize() error {
 
 // filePerm returns FileMode with file permissions.
 func (f *File) filePerm() os.FileMode {
-	var mode os.FileMode = 0444
-	if f.Writable {
-		mode |= 0200
-	}
+	var mode os.FileMode = 0644
 	if f.Executable {
 		mode |= 0111
 	}
@@ -217,7 +211,7 @@ func (s *Set) ToTar(w *tar.Writer) error {
 				Typeflag: tar.TypeSymlink,
 				Name:     f.Path,
 				Linkname: f.SymlinkTarget,
-				Mode:     0444,
+				Mode:     0644,
 			})
 		}
 
@@ -314,7 +308,6 @@ func (s *Set) addReg(fsPath, setPath string, fi os.FileInfo) error {
 	return s.Add(File{
 		Path:       setPath,
 		Size:       fi.Size(),
-		Writable:   (fi.Mode() & 0222) != 0,
 		Executable: (fi.Mode() & 0111) != 0,
 		Body:       func() (io.ReadCloser, error) { return os.Open(fsPath) },
 	})
