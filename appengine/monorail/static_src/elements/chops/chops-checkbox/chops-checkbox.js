@@ -7,9 +7,11 @@ import {LitElement, html, css} from 'lit-element';
 /**
  * `<chops-checkbox>`
  *
- * A checkbox component. This component is primarily a wrapper
- * around a native checkbox to allow easy sharing of styles.
+ * A checkbox component. This component is primarily a wrapper around a native
+ * checkbox to allow easy sharing of styles.
  *
+ * The checkbox supports a "partially checked" state in addition to the typical
+ * checked and unchecked state. The partiality is handled by the parent.
  */
 export class ChopsCheckbox extends LitElement {
   /** @override */
@@ -64,6 +66,9 @@ export class ChopsCheckbox extends LitElement {
         border-color: var(--chops-checkbox-color);
         color: #fff;
       }
+      label[partiality]::before {
+        content: "\\2012";
+      }
     `;
   }
 
@@ -72,7 +77,8 @@ export class ChopsCheckbox extends LitElement {
     return html`
       <!-- Note: Avoiding 2-way data binding to futureproof this code
         for LitElement. -->
-      <input id="checkbox" type="checkbox" ?checked=${this.checked} @change=${this._checkedChangeHandler}>
+      <input id="checkbox" type="checkbox"
+        ?checked=${this.checked} @change=${this._checkedChangeHandler}>
       <label for="checkbox">
         <slot></slot>
       </label>
@@ -83,6 +89,7 @@ export class ChopsCheckbox extends LitElement {
   static get properties() {
     return {
       label: {type: String},
+
       /**
        * Note: At the moment, this component does not manage its own
        * internal checked state. It expects its checked state to come
@@ -93,12 +100,22 @@ export class ChopsCheckbox extends LitElement {
        * ways of managing checked state if needed.
        **/
       checked: {type: Boolean},
+
+      /**
+       * Specifies whether or not the checkbox has "partiality", i.e. whether
+       * all of its sub-items are selected.
+       **/
+      partiality: {
+        type: Boolean,
+        value: false,
+      },
     };
   }
 
   click() {
     super.click();
-    this.shadowRoot.querySelector('#checkbox').click();
+    /** @type {HTMLInputElement} */ (
+      this.shadowRoot.querySelector('#checkbox')).click();
   }
 
   _checkedChangeHandler(evt) {

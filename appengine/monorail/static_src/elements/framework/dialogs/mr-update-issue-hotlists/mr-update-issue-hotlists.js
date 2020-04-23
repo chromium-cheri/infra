@@ -4,10 +4,12 @@
 
 import {LitElement, html, css} from 'lit-element';
 
+import 'elements/chops/chops-checkbox/chops-checkbox.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {store, connectStore} from 'reducers/base.js';
 import * as issueV0 from 'reducers/issueV0.js';
 import * as userV0 from 'reducers/userV0.js';
+import {setEqual} from 'shared/helpers.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 import {prpcClient} from 'prpc-client-instance.js';
 
@@ -50,7 +52,7 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
           cursor: pointer;
           text-decoration: underline;
         }
-        label {
+        label, chops-checkbox {
           display: flex;
           line-height: 200%;
           align-items: center;
@@ -89,22 +91,20 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
 
   /** @override */
   render() {
+    console.log('render');
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <chops-dialog closeOnOutsideClick>
         <h3 class="medium-heading">Add issue to hotlists</h3>
         <form id="issueHotlistsForm">
           ${this.userHotlists.length ? this.userHotlists.map((hotlist) => html`
-            <label title="${hotlist.name}: ${hotlist.summary}">
-              <input
-                title=${this._checkboxTitle(hotlist, this.issueHotlists)}
-                type="checkbox"
-                id=${hotlist.name}
-                ?checked=${this._issueInHotlist(hotlist, this.issueHotlists)}
-                @click=${this._updateCheckboxTitle}
-              >
+            <chops-checkbox
+              title=${this._checkboxTitle(hotlist, this.issueHotlists)}
+              data-hotlist-name="${hotlist.name}"
+              ?checked=${this.hotlistsToAdd.has(hotlist.name)}
+              @checked-change=${this._targetHotlistChecked}>
               ${hotlist.name}
-            </label>
+            </chops-checkbox>
           `) : ''}
           <h3 class="medium-heading">Create new hotlist</h3>
           <div class="input-grid">
@@ -145,6 +145,25 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
       userHotlists: {type: Array},
       user: {type: Object},
       error: {type: String},
+
+      /** Set of Hotlist names that the Issue will be added to. */
+      hotlistsToAdd: {
+        type: Object,
+        hasChanged(newVal, oldVal) {
+          console.log('hotlistsToAdd hasChanged?', !setEqual(newVal, oldVal));
+          return !setEqual(newVal, oldVal);
+        },
+      },
+
+      // Probably don't need this property since we can derive this from the
+      // user's Hotlists minus the hotlistsToAdd.
+      // /** Set of Hotlist names that the Issue will be removed from. */
+      // hotlistsToRemove: {
+      //   type: Object,
+      //   hasChanged(newVal, oldVal) {
+      //     return !setEqual(newVal, oldVal);
+      //   },
+      // },
     };
   }
 
@@ -161,8 +180,13 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
 
     /** @type {Array<IssueRef>} */
     this.issueRefs = [];
+
+    /** The list of Hotlists attached to the issueRefs. */
     this.issueHotlists = [];
     this.userHotlists = [];
+    this.hotlistsToAdd = new Set(
+        this.issueHotlists.map((hotlist) => hotlist.name));
+    // this.hotlistsToRemove = new Set();
   }
 
   /**
@@ -177,7 +201,30 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
    * Resets any changes to the form and error.
    */
   reset() {
-    this.shadowRoot.querySelector('#issueHotlistsForm').reset();
+    console.log('reset');
+    const form = this.shadowRoot.querySelector('#issueHotlistsForm');
+    form.reset();
+    /**
+     * TODO(andrewjc): CONTINUE HERE
+     * - The hasChanged method seems to work, but it requires an assignment
+     * operation to get it to verify that the Set object has changed. Reset
+     * initializes the checked values correctly, but subsequent calls to Reset
+     * correclty update the inner input, but the CSS is stale.
+     */
+    // Assigning this property calls the hasChanged method.
+    this.hotlistsToAdd = new Set(
+        this.issueHotlists.map((hotlist) => hotlist.name));
+    // this.hotlistsToRemove.clear();
+    // Lit-element's default hasChanged check does not notice when Sets mutate.
+    // this.requestUpdate();
+    // if (this.userHotlists.length > 0 &&
+    //   form.querySelectorAll('chops-checkbox').length > 0) {
+    //   this.userHotlists.forEach((hotlist) => {
+    //     const checkbox = form.querySelector(
+    //         `chops-checkbox[data-hotlist-name="${hotlist.name}"]`);
+    //     checkbox.checked = this._issueInHotlist(hotlist, this.issueHotlists);
+    //   });
+    // }
     this.error = '';
   }
 
@@ -287,11 +334,30 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
   }
 
   /**
-   * Updates the checkbox title once the input has been checked.
+   * Handles when the target Hotlist chops-checkbox has been checked.
    * @param {Event} e
    */
-  _updateCheckboxTitle(e) {
+  _targetHotlistChecked(e) {
+    const hotlistName = e.target.dataset.hotlistName;
+    const currentHotlistsToAdd = new Set(this.hotlistsToAdd);
+    if (hotlistName && e.detail.checked) {
+      currentHotlistsToAdd.add(hotlistName);
+      // this.hotlistsToAdd.add(hotlistName);
+      // this.hotlistsToRemove.delete(hotlistName);
+    } else {
+      currentHotlistsToAdd.delete(hotlistName);
+      // this.hotlistsToAdd.delete(hotlistName);
+      // this.hotlistsToRemove.add(hotlistName);
+    }
+    // Lit-element's hasChanged needs an assignment to verify Set objects.
+    // https://lit-element.polymer-project.org/guide/properties#haschanged
+    this.hotlistsToAdd = currentHotlistsToAdd;
     e.target.title = this._getCheckboxTitle(e.target.checked);
+    /**
+     * TODO(andrewjc):
+     * what if we keep a list of the hotlists that should be added or not
+     * and initialize it to the current hotlist?
+     */
   }
 
   /**
@@ -302,10 +368,16 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
       added: [],
       removed: [],
     };
+    /**
+     * TODO(andrewjc): Continue here and verify our logic still works or update
+     * logic to work with chops-checkboxes
+     */
     const form = this.shadowRoot.querySelector('#issueHotlistsForm');
     this.userHotlists.forEach((hotlist) => {
       const issueInHotlist = this._issueInHotlist(hotlist, this.issueHotlists);
-      const hotlistIsChecked = form[hotlist.name].checked;
+      const hotlistIsChecked = /** @type {HTMLInputElement} */ (
+        form.querySelector(
+            `chops-checkbox[data-hotlist-name="${hotlist.name}"]`)).checked;
       if (issueInHotlist && !hotlistIsChecked) {
         changes.removed.push({
           name: hotlist.name,

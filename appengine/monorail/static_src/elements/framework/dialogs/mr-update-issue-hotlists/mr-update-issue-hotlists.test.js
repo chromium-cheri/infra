@@ -48,8 +48,9 @@ describe('mr-update-issue-hotlists', () => {
 
     await element.updateComplete;
 
-    form['Hotlist-1'].checked = false;
-    form['Hotlist-2'].checked = true;
+    const chopsCheckboxes = form.querySelectorAll('chops-checkbox');
+    chopsCheckboxes[0].checked = false;
+    chopsCheckboxes[1].checked = true;
     assert.deepEqual(element.changes, {
       added: [{name: 'Hotlist-2', owner: {userId: 67890}}],
       removed: [{name: 'Hotlist-1', owner: {userId: 67890}}],
@@ -83,12 +84,15 @@ describe('mr-update-issue-hotlists', () => {
 
     await element.updateComplete;
 
-    form['Hotlist-1'].checked = false;
-    form['Hotlist-2'].checked = true;
+    const chopsCheckboxes = form.querySelectorAll('chops-checkbox');
+    const checkbox1 = chopsCheckboxes[0];
+    const checkbox2 = chopsCheckboxes[1];
+    checkbox1.checked = false;
+    checkbox2.checked = true;
     form.newHotlisName = 'New-Hotlist';
     element.reset();
-    assert.isTrue(form['Hotlist-1'].checked);
-    assert.isFalse(form['Hotlist-2'].checked);
+    assert.isTrue(checkbox1.checked);
+    assert.isFalse(checkbox2.checked);
     assert.equal(form.newHotlistName.value, '');
   });
 
