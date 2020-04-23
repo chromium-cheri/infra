@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd1a7c74_edd29c36",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-23T16:17:41Z",
+      "side": 0,
+      "message": "If we remove the repairAttemptID here, then there is no longer a concept of a repair attempt. I don\u0027t think an admin session is equivalent.\n\nDo we want to get rid of the repair attempt tag entirely?",
+      "revId": "83b85e1ab937dc5d0155a5bd6ec20170f3630c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
