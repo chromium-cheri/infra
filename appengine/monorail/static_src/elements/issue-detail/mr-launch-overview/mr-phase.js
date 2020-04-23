@@ -193,6 +193,7 @@ export class MrPhase extends connectStore(LitElement) {
       _fieldValueMap: {type: Object},
       _milestoneData: {type: Object},
       _isFetchingMilestone: {type: Boolean},
+      _fetchedMilestone: {type: String},
     };
   }
 
@@ -213,6 +214,7 @@ export class MrPhase extends connectStore(LitElement) {
     // https://chromiumdash.appspot.com/fetch_milestone_schedule?mstone=xx
     this._milestoneData = {};
     this._isFetchingMilestone = false;
+    this._fetchedMilestone = undefined;
   }
 
   /** @override */
@@ -252,13 +254,13 @@ export class MrPhase extends connectStore(LitElement) {
    */
   fetchMilestoneData(milestone) {
     this._isFetchingMilestone = true;
+    this._fetchedMilestone = milestone;
 
     window.fetch(
         `https://chromiumdash.appspot.com/fetch_milestone_schedule?mstone=${
           milestone}`,
     ).then((resp) => resp.json()).then((resp) => {
       this._milestoneData = resp;
-
       this._isFetchingMilestone = false;
     });
   }
@@ -445,16 +447,6 @@ export class MrPhase extends connectStore(LitElement) {
 
     const latestMilestone = Math.max(target, approved, launched);
     return latestMilestone > 0 ? `${latestMilestone}` : '';
-  }
-
-  /**
-   * The Chrome Milestone returned by Chromium Dash.
-   * @return {string}
-   * @private
-   */
-  get _fetchedMilestone() {
-    if (!this._milestoneData) return '';
-    return `${this._milestoneData.mstone}`;
   }
 }
 

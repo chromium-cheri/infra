@@ -59,7 +59,14 @@ describe('mr-phase', () => {
 
   describe('milestone fetching', () => {
     beforeEach(() => {
-      sinon.stub(element, 'fetchMilestoneData');
+      sinon.stub(window, 'fetch');
+      window.fetch.returns(Promise.resolve({}));
+
+      sinon.spy(element, 'fetchMilestoneData');
+    });
+
+    afterEach(() => {
+      window.fetch.restore();
     });
 
     it('_launchedMilestone extracts M-Launched for phase', () => {
@@ -115,7 +122,7 @@ describe('mr-phase', () => {
     });
 
     it('does not fetch when milestone to fetch is unchanged', async () => {
-      element._milestoneData = {mstone: 86};
+      element._fetchedMilestone = '86';
       element._fieldValueMap = new Map([['m-target beta', ['86']]]);
       element.phaseName = 'Beta';
 
@@ -125,7 +132,7 @@ describe('mr-phase', () => {
     });
 
     it('fetches when milestone found', async () => {
-      element._milestoneData = {};
+      element._fetchedMilestone = undefined;
       element._fieldValueMap = new Map([['m-target beta', ['86']]]);
       element.phaseName = 'Beta';
 
@@ -135,7 +142,7 @@ describe('mr-phase', () => {
     });
 
     it('re-fetches when new milestone found', async () => {
-      element._milestoneData = {mstone: 86};
+      element._fetchedMilestone = '86';
       element._fieldValueMap = new Map([
         ['m-target beta', ['86']],
         ['m-launched beta', ['87']]]);
@@ -147,7 +154,7 @@ describe('mr-phase', () => {
     });
 
     it('re-fetches only after last stale fetch finishes', async () => {
-      element._milestoneData = {mstone: 84};
+      element._fetchedMilestone = '84';
       element._fieldValueMap = new Map([['m-target beta', ['86']]]);
       element.phaseName = 'Beta';
       element._isFetchingMilestone = true;
@@ -157,12 +164,40 @@ describe('mr-phase', () => {
       sinon.assert.notCalled(element.fetchMilestoneData);
 
       // Previous in flight fetch finishes.
-      element._milestoneData = {mstone: 85};
+      element._fetchedMilestone = '85';
       element._isFetchingMilestone = false;
 
       await element.updateComplete;
 
       sinon.assert.calledWith(element.fetchMilestoneData, '86');
+    });
+
+    it('does not refetch when server response finishes', async () => {
+      const response = new window.Response(JSON.stringify('{"mstone": 86}'), {
+        status: 200,
+        headers: {
+          'Content-type': 'application/json',
+        },
+      });
+
+      window.fetch.returns(Promise.resolve(response));
+
+      element._fieldValueMap = new Map([['m-target beta', ['86']]]);
+      element.phaseName = 'Beta';
+
+      await element.updateComplete;
+
+      sinon.assert.calledWith(element.fetchMilestoneData, '86');
+
+      assert.equal(element._fetchedMilestone, '86');
+      assert.isTrue(element._isFetchingMilestone);
+
+      assert.deepEqual(element._milestoneData, {mstone: 86});
+      assert.isFalse(element._isFetchingMilestone);
+
+      await element.updateComplete;
+
+      sinon.assert.calledOnce(element.fetchMilestoneData);
     });
   });
 });
