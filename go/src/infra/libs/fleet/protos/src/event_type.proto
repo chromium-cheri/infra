@@ -4,12 +4,13 @@
 
 syntax = "proto3";
 
-package fleet;
+package fleet.v1;
 
 // Required by protoc-gen-go
-option go_package = "infra/libs/fleet/protos/go";
+option go_package = "infra/libs/fleet/protos/go;ufspb";
 
+// represents different types of events
 enum EventType {
-    EVENT_INVALID = 0;
+    EVENT_TYPE_UNSPECIFIED = 0;
     // TBD
 }

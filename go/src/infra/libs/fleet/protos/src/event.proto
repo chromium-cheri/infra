@@ -1,34 +1,58 @@
+
 // Copyright 2020 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 syntax = "proto3";
 
-package fleet;
+package fleet.v1;
 
-// Required by protoc-gen-go
-option go_package = "infra/libs/fleet/protos/go";
+option go_package = "infra/libs/fleet/protos/go;ufspb";
 
 import "google/protobuf/timestamp.proto";
-import "event_id.proto";
-import "event_type.proto";
-import "machine_id.proto";
-import "rack_id.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
+import "infra/libs/fleet/protos/src/event_type.proto";
 
+// represents the Event generated when there is any change for the asset
 message Event {
-    EventID id = 1;
+    option (google.api.resource) = {
+        type: "unified-fleet-system.appspot.com/Event"
+        pattern: "events/{event}"
+    };
+    // Unique event name randomly generated when event occurs.
+    string name = 1;
+    // represents the asset for which the event was generated.
     oneof asset {
-        RackID rack_id = 2;
-        MachineID machine_id = 3;
+        string rack = 2 [(google.api.resource_reference) = {
+            type: "unified-fleet-system.appspot.com/Rack"
+        }];
+        string machine = 3 [(google.api.resource_reference) = {
+            type: "unified-fleet-system.appspot.com/Machine"
+        }];
     }
-    EventType event_label = 4;
+    // represents the type of event
+    EventType event_type = 4;
+    // represents the old value of the asset before the change event
     string old_value = 5;
+    // represents the new value of the asset caused by the change event
     string new_value = 6;
-    google.protobuf.Timestamp updated_time = 7;
+    // time of the event
+    google.protobuf.Timestamp update_time = 7;
+    // User represents the user creating the change event
     message User {
+        // name of the user 
         string name = 1;
+        // email address of the user
         string email = 2;
     }
+    // User creating the event
     User user = 8;
+    // comment/reason for the event
     string comment = 9;
 }
+
+/*
+// represents different types of events
+enum EventType {
+    EVENT_TYPE_UNSPECIFIED = 0;
+    // TBD
+}*/
