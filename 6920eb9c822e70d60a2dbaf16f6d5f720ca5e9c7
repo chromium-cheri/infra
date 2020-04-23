@@ -122,6 +122,24 @@
       "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76a7748_aff28c33",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-23T01:27:33Z",
+      "side": 1,
+      "message": "GetSessionTag private - to keep tag creating in one place to avoid duplication tagname everywhere.\nGetSessionTasksURL public - to use in task files",
+      "parentUuid": "81685354_963b0633",
+      "revId": "6920eb9c822e70d60a2dbaf16f6d5f720ca5e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
