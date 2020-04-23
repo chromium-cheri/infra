@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b910b37_a2fbcdec",
+        "filename": "go/src/infra/libs/fleet/protos/generate.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-23T06:55:00Z",
+      "side": 1,
+      "message": "let\u0027s places .pb.go files along with .proto files, to align to the rest of chops, then use cproto to generate the bindings",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e7736c_499c4339",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-23T06:55:00Z",
+      "side": 1,
+      "message": "it\u0027s not 100% aligned to the message ChangeEvent in the go/ufs-protos? e.g. miss comments, user is changed, the message name is also changed",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
