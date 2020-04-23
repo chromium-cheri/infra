@@ -778,6 +778,8 @@ class FieldHelpersTest(unittest.TestCase):
 
   def testApplyRestrictedDefaultValues(self):
     self.mr.perms = permissions.PermissionSet([])
+    self.services.user.TestAddUser('user@example.com', 111)
+    self.mr.auth.effective_ids = {111}
     fd_int = tracker_bizobj.MakeFieldDef(
         11111,
         1,
