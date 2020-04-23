@@ -193,6 +193,7 @@ export class MrPhase extends connectStore(LitElement) {
       _fieldValueMap: {type: Object},
       _milestoneData: {type: Object},
       _isFetchingMilestone: {type: Boolean},
+      _fetchedMilestone: {type: String},
     };
   }
 
@@ -213,6 +214,12 @@ export class MrPhase extends connectStore(LitElement) {
     // https://chromiumdash.appspot.com/fetch_milestone_schedule?mstone=xx
     this._milestoneData = {};
     this._isFetchingMilestone = false;
+    this._fetchedMilestone = undefined;
+    /**
+     * @type {Promise} Used for testing to allow waiting for milestone
+     *   fetch operations to finish.
+     */
+    this._fetchMilestoneComplete = undefined;
   }
 
   /** @override */
@@ -240,7 +247,8 @@ export class MrPhase extends connectStore(LitElement) {
     if (!this._isFetchingMilestone) {
       const milestoneToFetch = this._milestoneToFetch;
       if (milestoneToFetch && this._fetchedMilestone !== milestoneToFetch) {
-        this.fetchMilestoneData(milestoneToFetch);
+        this._fetchMilestoneComplete = this.fetchMilestoneData(
+            milestoneToFetch);
       }
     }
   }
@@ -250,17 +258,15 @@ export class MrPhase extends connectStore(LitElement) {
    * eg. when certain Chrome milestones are planned for release.
    * @param {string} milestone A string containing a Chrome milestone number.
    */
-  fetchMilestoneData(milestone) {
+  async fetchMilestoneData(milestone) {
     this._isFetchingMilestone = true;
+    this._fetchedMilestone = milestone;
 
-    window.fetch(
+    const resp = await window.fetch(
         `https://chromiumdash.appspot.com/fetch_milestone_schedule?mstone=${
-          milestone}`,
-    ).then((resp) => resp.json()).then((resp) => {
-      this._milestoneData = resp;
-
-      this._isFetchingMilestone = false;
-    });
+          milestone}`);
+    this._milestoneData = await resp.json();
+    this._isFetchingMilestone = false;
   }
 
   /**
@@ -445,16 +451,6 @@ export class MrPhase extends connectStore(LitElement) {
 
     const latestMilestone = Math.max(target, approved, launched);
     return latestMilestone > 0 ? `${latestMilestone}` : '';
-  }
-
-  /**
-   * The Chrome Milestone returned by Chromium Dash.
-   * @return {string}
-   * @private
-   */
-  get _fetchedMilestone() {
-    if (!this._milestoneData) return '';
-    return `${this._milestoneData.mstone}`;
   }
 }
 
