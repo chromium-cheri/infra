@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b46e68_d62466f5",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-23T23:47:23Z",
+      "side": 1,
+      "message": "I\u0027m still not a fan of the fact that we assign fetched before actually waiting for fetch completion. But the demo looks good and does address the more urgent problem. LGTM to expedite the fix, so we can stop DDoSing chromiumdash",
+      "revId": "61096e74030cca14f03c05049aabb8fae43021b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
