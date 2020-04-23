@@ -22,6 +22,30 @@
       "revId": "765c95f8918a8c3987fe98fb0eb1bb31f3fdb024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0872a465_b64782ca",
+        "filename": "go/src/infra/tools/git/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-23T20:55:06Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "059c7e56_9dd0f762",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 13
+      },
+      "revId": "765c95f8918a8c3987fe98fb0eb1bb31f3fdb024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
