@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c359eab4_384a958c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-23T23:28:29Z",
+      "side": 1,
+      "message": "(Updated fetchMilestoneData\u0027s JS doc to reflect this)",
+      "parentUuid": "586369f0_9fede69b",
+      "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28631030_da63115d",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
         "patchSetId": 2
