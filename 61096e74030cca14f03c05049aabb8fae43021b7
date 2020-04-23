@@ -16,6 +16,24 @@
       "revId": "61096e74030cca14f03c05049aabb8fae43021b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ae7681c_d8428e55",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-23T23:58:32Z",
+      "side": 1,
+      "message": "Moved _fetchedMilestone() to after. I didn\u0027t really have a reason for putting it before except that that was slightly more similar to how the code from before the regression was set up.",
+      "parentUuid": "08b46e68_d62466f5",
+      "revId": "61096e74030cca14f03c05049aabb8fae43021b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
