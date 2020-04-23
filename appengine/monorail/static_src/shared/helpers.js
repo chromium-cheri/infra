@@ -41,6 +41,31 @@ export function setHasAny(set, values) {
 }
 
 /**
+ * Check to see if two Sets are equal.
+ * @param {Set} newSet The new Set to compare.
+ * @param {Set} oldSet The old Set to compare.
+ * @return {boolean} Whether the two Sets are equal.
+ */
+export function setEqual(newSet, oldSet) {
+  console.log('setEqual');
+  if (oldSet === undefined && newSet === undefined) {
+    return false;
+  } else if (oldSet === undefined || newSet === undefined) {
+    return true;
+  } else if (oldSet === null && newSet === null) {
+    return false;
+  } else if (oldSet === null || newSet === null) {
+    return true;
+  }
+
+  if (newSet.size !== oldSet.size) return false;
+  newSet.forEach((val) => {
+    if (!oldSet.has(val)) return false;
+  });
+  return true;
+}
+
+/**
  * Capitalize the first letter of a given string.
  * @param {string} str
  * @return {string}
