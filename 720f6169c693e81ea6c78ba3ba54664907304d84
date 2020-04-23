@@ -25,6 +25,132 @@
     },
     {
       "key": {
+        "uuid": "4be73ee2_703f13d0",
+        "filename": "go/src/infra/libs/fleet/protos/generate.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b910b37_a2fbcdec",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05639435_b22b83f2",
+        "filename": "go/src/infra/libs/fleet/protos/go/event.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "package will be ufspb",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f5d5ec1_22aa80bd",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "All proto files will be in package fleet.v1;",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b56108c4_a85c7bb1",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "the pb.go files will have package ufspb declaration.",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f51c8353_e241e7c3",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "I think this is found because it lives in cipd_bin/include... Where protoc also stays... \nprotoc finds this even if we dont give any proto-path in generate.sh",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9610d702_5a844ea9",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "I need to give the proto-path of go.chromium.org in generate.sh for protoc to find this proto.",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb07395_be0ae10f",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "Does this import look good? Initially we imported only ```import \"event_type.proto\";```\nDoes the absolute path look good?\n\nWe don\u0027t generate event_type.pb.go file and we don\u0027t pass this file to protoc in generate.sh",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0e7736c_499c4339",
         "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
         "patchSetId": 1
@@ -45,6 +171,30 @@
       "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a9bc3a_f3b42d2f",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-23T07:31:04Z",
+      "side": 1,
+      "message": "Ack. Will take the latest proto message form doc.",
+      "parentUuid": "c0e7736c_499c4339",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
