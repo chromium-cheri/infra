@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "586369f0_9fede69b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-23T23:22:02Z",
+      "side": 1,
+      "message": "Because it\u0027s an async function, it returns a Promise\u003cvoid\u003e. This value is used for testing and makes it possible to await for this.fetchMilestoneData()\u0027s completion. \n\nI spent a while fiddling around with Promises to try to find a way to do this, so that I could properly test the request lifecycle, but this was the simplest approach I could think of.",
+      "parentUuid": "1ef34942_92314c85",
+      "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28631030_da63115d",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
         "patchSetId": 2
@@ -63,6 +81,30 @@
       "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a3ca70_4b6b3ead",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-23T23:22:02Z",
+      "side": 1,
+      "message": "window.Response.json() returns a Promise that resolves to a JSON: https://developer.mozilla.org/en-US/docs/Web/API/Body/json \n\nawait resolves the Promise.",
+      "parentUuid": "28631030_da63115d",
+      "range": {
+        "startLine": 268,
+        "startChar": 26,
+        "endLine": 268,
+        "endChar": 31
+      },
+      "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
