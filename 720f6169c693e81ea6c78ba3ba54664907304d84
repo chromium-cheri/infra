@@ -83,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "36c3b443_37e3c5a4",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-23T07:35:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f5d5ec1_22aa80bd",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b56108c4_a85c7bb1",
         "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
         "patchSetId": 1
@@ -97,6 +115,24 @@
       "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66552588_6f38d526",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-23T07:35:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b56108c4_a85c7bb1",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +170,24 @@
     },
     {
       "key": {
+        "uuid": "42e75137_e76c7f9d",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-23T07:35:48Z",
+      "side": 1,
+      "message": "if you use cproto I guess it won\u0027t be a problem",
+      "parentUuid": "9610d702_5a844ea9",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdb07395_be0ae10f",
         "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
         "patchSetId": 1
@@ -145,6 +199,24 @@
       "writtenOn": "2020-04-23T07:31:04Z",
       "side": 1,
       "message": "Does this import look good? Initially we imported only ```import \"event_type.proto\";```\nDoes the absolute path look good?\n\nWe don\u0027t generate event_type.pb.go file and we don\u0027t pass this file to protoc in generate.sh",
+      "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029e3203_cdf48a78",
+        "filename": "go/src/infra/libs/fleet/protos/src/event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-23T07:35:48Z",
+      "side": 1,
+      "message": "after you merge pb together with .proto and use cproto, the go bindings will be generated automatically.",
+      "parentUuid": "bdb07395_be0ae10f",
       "revId": "720f6169c693e81ea6c78ba3ba54664907304d84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
