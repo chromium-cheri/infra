@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ef34942_92314c85",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-23T23:17:34Z",
+      "side": 1,
+      "message": "fetchMilestoneData() doesn\u0027t return anything.",
+      "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28631030_da63115d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-23T23:17:34Z",
+      "side": 1,
+      "message": "Why do we await for resp.json()? I thought json() synchronous",
+      "range": {
+        "startLine": 268,
+        "startChar": 26,
+        "endLine": 268,
+        "endChar": 31
+      },
+      "revId": "455d9b6250dfac3b99e537ad4da84ee347253aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
