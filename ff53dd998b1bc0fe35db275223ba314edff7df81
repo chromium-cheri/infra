@@ -46,6 +46,30 @@
       "revId": "ff53dd998b1bc0fe35db275223ba314edff7df81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54736ca7_2b00005b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/repair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-24T12:28:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ad8427c_99358105",
+      "range": {
+        "startLine": 82,
+        "startChar": 67,
+        "endLine": 82,
+        "endChar": 125
+      },
+      "revId": "ff53dd998b1bc0fe35db275223ba314edff7df81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
