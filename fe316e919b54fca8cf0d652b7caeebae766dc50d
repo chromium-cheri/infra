@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8df55cfa_b13162bc",
+        "filename": "appengine/monorail/framework/permissions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-24T23:52:39Z",
+      "side": 1,
+      "message": "please make\n```\nif not effective_ids:\n  return False\n```\na separate line (and the first line in this method)\n\nI would like the case of checking for anonymous users to be done explicitly and in a way that can be the same for all other CanEditFoo methods. \nE.g. all CanEditFoo would have that first if not effective_ids line\nrather than each method may do it differently.\n\nThis would mean that we\u0027d eventually add the ```if not effective_ids:``` to CanEditFieldDef, which would make the one in CanEditValueForFieldDef redundant but I would prefer this that if some day we change how or whether we call \"CanEditFieldDef\" and we forget to add the anonymous check.",
+      "revId": "fe316e919b54fca8cf0d652b7caeebae766dc50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
