@@ -30,11 +30,16 @@ func Lint(spec *metadata.Specification) Result {
 }
 
 func lintRemoteTestDriver(rtd *metadata.RemoteTestDriver) Result {
-	return lintRemoteTestDriverName(rtd.GetName())
+	result := lintRemoteTestDriverName(rtd.GetName())
+	for _, t := range rtd.Tests {
+		result.Merge(lintTest(t, rtd.GetName()))
+	}
+	return result
 }
 
 const (
 	remoteTestDriverCollection = "remoteTestDrivers"
+	testCollection             = "tests"
 )
 
 func lintRemoteTestDriverName(n string) Result {
@@ -46,6 +51,28 @@ func lintRemoteTestDriverName(n string) Result {
 	parts := strings.Split(n, "/")
 	if len(parts) != 2 || parts[0] != remoteTestDriverCollection {
 		result.AppendError("%s: name must be of the form '%s/{remoteTestDriver}'", tag, remoteTestDriverCollection)
+	}
+	return result
+}
+
+func lintTest(test *metadata.Test, rtdName string) Result {
+	return lintTestName(test.GetName(), rtdName)
+}
+
+func lintTestName(name string, rtdName string) Result {
+	result := Result{}
+	tag := fmt.Sprintf("Test '%s'", name)
+	if result.MergeWithContext(lintResourceName(name), tag); result.Errors != nil {
+		return result
+	}
+	if !strings.HasPrefix(name, rtdName) {
+		result.AppendError("%s: name must be prefixed with RemoteTestDriver name '%s'", tag, rtdName)
+		return result
+	}
+	name = strings.TrimPrefix(name, rtdName)
+	parts := strings.Split(name, "/")
+	if len(parts) != 2 || parts[0] != testCollection {
+		result.AppendError("%s: name must be of the form '%s/%s/{test}'", tag, rtdName, testCollection)
 	}
 	return result
 }
