@@ -58,4 +58,35 @@ describe('chops-checkbox', () => {
     assert.isTrue(element.checked);
     assert.isTrue(element.shadowRoot.querySelector('input').checked);
   });
+
+  describe('with ?checked attribute', () => {
+    let boundBoolean = false;
+    let testEl;
+
+    beforeEach(() => {
+      boundBoolean = false;
+      const templateEl = document.createElement('template');
+      const html =
+          `<chops-checkbox ?checked=${boundBoolean}>foo</chops-checkbox>`;
+      templateEl.innerHTML = html;
+      testEl = templateEl.content.firstChild;
+      document.body.appendChild(testEl);
+    });
+
+    afterEach(() => {
+      document.body.removeChild(testEl);
+    });
+
+    it('input checked property is still set', async () => {
+      await testEl.updateComplete;
+
+      const input = testEl.shadowRoot.querySelector('input');
+      await testEl.click();
+      assert.isTrue(input.checked);
+      await testEl.click();
+      assert.isFalse(input.checked);
+      boundBoolean = true;
+      assert.isFalse(input.checked);
+    });
+  });
 });
