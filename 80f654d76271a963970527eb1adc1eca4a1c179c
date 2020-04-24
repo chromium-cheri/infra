@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6059c176_832cb500",
+        "filename": "appengine/monorail/api/v1/users_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T21:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dcc8706_e8eed82c",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "80f654d76271a963970527eb1adc1eca4a1c179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7d63114_f28035cd",
         "filename": "appengine/monorail/api/v1/users_servicer.py",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "80f654d76271a963970527eb1adc1eca4a1c179c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd50fe13_fd6eef31",
+        "filename": "appengine/monorail/api/v1/users_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T21:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d63114_f28035cd",
+      "revId": "80f654d76271a963970527eb1adc1eca4a1c179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "80f654d76271a963970527eb1adc1eca4a1c179c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753754e3_8cc75393",
+        "filename": "appengine/monorail/api/v1/users_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T21:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb0f104_73f4f889",
+      "range": {
+        "startLine": 72,
+        "startChar": 33,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "80f654d76271a963970527eb1adc1eca4a1c179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
