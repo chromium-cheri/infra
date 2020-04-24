@@ -439,8 +439,8 @@ class Converter(object):
     """Convert list of protorpc Users into list of protoc Users.
 
     Args:
-    user_ids: List of User IDs.
-    project: currently viewed project.
+      user_ids: List of User IDs.
+      project: currently viewed project.
 
     Returns:
       Dict of User IDs to User protos for given user_ids that could be found.
@@ -465,6 +465,26 @@ class Converter(object):
           availability_message=availability_message)
 
     return user_ids_to_names
+
+  def ConvertProjectStars(self, user_id, projects):
+    # type: (int, Collection[protorpc.Project]) ->
+    #     Collection[api_proto.user_objects_pb2.ProjectStar]
+    """Convert list of protorpc Projects into protoc ProjectStars.
+
+    Args:
+      user_id: The user the ProjectStar is associated with.
+      projects: All starred projects.
+
+    Returns:
+      List of ProjectStar objects.
+    """
+    return [
+        user_objects_pb2.ProjectStar(
+            name=rnc.ConvertProjectStarName(
+                self.cnxn, user_id, proj.project_id, self.services))
+        for proj in projects
+    ]
+
 
   # Field Values
 
