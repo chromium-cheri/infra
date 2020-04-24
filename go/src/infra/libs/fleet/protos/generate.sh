@@ -4,12 +4,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 #
-# Runs protoc over the protos in this repo to produce generated proto code.
-# protoc and protoc-gen-go are already installed in chops go env.
+# Runs cproto over the protos in this repo to produce generated proto code.
 
-# Clean up existing generated files in path go/.
-find go -name '*.pb.go' -exec rm '{}' \;
-
-# Generate go file for files in path "src".
-# Other proto_path is used to search imported protos.
-protoc -Isrc --proto_path=../../../../go.chromium.org/chromiumos/infra/proto/src --proto_path=../../../../ --go_out=paths=source_relative:go src/*.proto
+# Regenerate .pb.go files.
+find v1 -name '*.pb.go' -exec rm '{}' \;
+while read -r dir; do
+  ls "$dir"/*.proto > /dev/null 2> /dev/null && cproto "$dir"
+done < <(find v1 -type d)
