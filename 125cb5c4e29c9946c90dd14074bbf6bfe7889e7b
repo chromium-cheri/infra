@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "3a599099_50612565",
+        "filename": "go/src/infra/libs/fleet/protos/generate.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-24T03:22:50Z",
+      "side": 1,
+      "message": "\u003e info: read without -r will mangle backslashes.\n\u003e \n\u003e https://github.com/koalaman/shellcheck/wiki/SC2162\n\nPlease fix.",
+      "parentUuid": "3872ef53_20c0378d",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "125cb5c4e29c9946c90dd14074bbf6bfe7889e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1160466a_136ffe63",
         "filename": "go/src/infra/libs/fleet/protos/generate.sh",
         "patchSetId": 4
