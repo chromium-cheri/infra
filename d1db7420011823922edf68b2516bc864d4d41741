@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3af07329_5ae1d93b",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-24T21:15:59Z",
+      "side": 1,
+      "message": "I think this is a good idea. The Trait enum is basically bundling all the other enums together. \n\nIf we one day want a \u0027this field must have 2 values\u0027 we can add a \"TwoValued\" option to the Trait enum and rely on documentation to communicate that a FieldDef.traits cannot have both \"TwoValued\" and \"MultiValued\". Ultimately I think this is the only cost (having to document the behavior) and I think it\u0027s tiny and I would much prefer this than the many enums we\u0027d need otherwise.",
+      "parentUuid": "60567d2b_5fa7ae13",
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c09e47b2_ec029c2a",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
