@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "261c9a6a_7848e443",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T20:16:25Z",
+      "side": 1,
+      "message": "Rather than testing the case where this element is broke by using the ?checked\u003d attribute binding, would it be more standard to test that the element avoids the bug caused by using the ?checked\u003d binding instead of the .checked\u003d binding?",
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80346d56_73b10109",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T20:16:25Z",
+      "side": 1,
+      "message": "Does this HTML template cause data binding to happen? Our data binding is implemented by lit-html, and my reading of this code is that it seems to be a native HTML \u003ctemplate\u003e element with its HTML set to a plain string.",
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3a2888_0b4faad0",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T20:16:25Z",
+      "side": 1,
+      "message": "Would it make sense to make a helper method for initializing this.hotlistsToAdd to de-dupliate this and the logic below?",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 76
+      },
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f518eaf_aa62a82b",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T20:16:25Z",
+      "side": 1,
+      "message": "Nit: I think MrUpdateIssueHotlist\u0027s open() and click() methods aren\u0027t async. Does removing the awaits change the functionality here?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1619888b_dd6a339b",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T20:16:25Z",
+      "side": 1,
+      "message": "Nit: Same comment as above but for ChopsCheckbox.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
