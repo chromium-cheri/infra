@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a578b386_ace23e2f",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-24T00:33:55Z",
+      "side": 1,
+      "message": "Not sure what to show if we haven\u0027t yet fetched the user data. For now it\u0027s just blank. 🐁",
+      "revId": "d3072626c31e0e9f6b4ea70282b6d85413cd0bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
