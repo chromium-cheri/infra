@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c140fbee_d407630a",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-24T16:34:33Z",
+      "side": 0,
+      "message": "Should we still have a test to verify that a user with HOTLIST_EDIT can view the editable form (but not delete)?",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "caabd471fc5b3ff75c6c4a55931ef9325267b834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
