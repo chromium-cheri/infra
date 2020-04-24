@@ -16,6 +16,24 @@
       "revId": "d3072626c31e0e9f6b4ea70282b6d85413cd0bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2eba97_d0c772cc",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-24T00:40:14Z",
+      "side": 1,
+      "message": "Seems reasonable. Blank is definitely less obtrusive than a bunch of spinner or something haha. \n\nSome random possible ideas if you\u0027re interested in exploring: \n\n- Maybe something like \"...\"\n- (Higher effort) I\u0027ve seen some apps use blurry text resembling the format of the data being loaded that unblurs and turns into real data once loaded.",
+      "parentUuid": "a578b386_ace23e2f",
+      "revId": "d3072626c31e0e9f6b4ea70282b6d85413cd0bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
