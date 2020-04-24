@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "60567d2b_5fa7ae13",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-24T20:01:05Z",
+      "side": 1,
+      "message": "I like this a lot:\n\nHard for me to say either approach is \"clear that no furthur flexibility will be needed\", however I do lean towards your suggestion, it\u0027s cleaner, we haven\u0027t needed to extend the functionality for 4 years at least. G\n\nI had thought of this but couldn\u0027t figure out a justification for this approach\u0027s inherent boolean-ness. What do I mean?\nFor example, trait enum would have an option called MULTIVALUED. A fieldDef would either have this trait or not have this trait, regardless of what other traits it has. I see that as essentially the same \u0027bool multivalued\u0027.\nShould multivalue-ness be a boolean?\nI can see a future where Monorail starts enforcing \"this field must have 2 values\" or \"this field must have between 1 and 3 values\". But I can just as easily see that this level of restriction isn\u0027t needed at all. An indicator of that is the database hasn\u0027t needed updating is_required and is_multivalued since at least 2016 (when Monorail was moved to open-source), that means we haven\u0027t added support for explicit number of inputs so far. I can see the argument don\u0027t fix it if it\u0027s not broken. A quick search for feature-requests that put an explicit limit on field input numbers reveal nothing.\n\njojwang@ what are your thoughts on this?",
+      "parentUuid": "a60682cf_d49909ad",
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c09e47b2_ec029c2a",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "af0b1a01_55741a3f",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-24T20:01:05Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, really great idea!",
+      "parentUuid": "c09e47b2_ec029c2a",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 16
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3267bd4c_d509d8a7",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2020-04-22T20:24:47Z",
       "side": 1,
       "message": "I believe you don\u0027t need FieldDef in front of all of these names. They\u0027re all already scoped within it.",
+      "range": {
+        "startLine": 142,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 19
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7954666_0b25908c",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-24T20:01:05Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "3267bd4c_d509d8a7",
       "range": {
         "startLine": 142,
         "startChar": 7,
@@ -94,6 +160,24 @@
       "side": 1,
       "message": "no alternative I can think of. I would just document that\n\"The issue Type is indicated by the value of any \"Type-\u003cvalue\u003e\" label or \"Type\" Enum field found in the issue.\"",
       "parentUuid": "419863f8_c3f50f33",
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033b7474_256d8aae",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-24T20:01:05Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "49af1a5d_b7c9e949",
       "revId": "d1db7420011823922edf68b2516bc864d4d41741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -167,6 +251,30 @@
       "revId": "d1db7420011823922edf68b2516bc864d4d41741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf677de_efcdaf46",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-24T20:01:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1146093_d5739fdf",
+      "range": {
+        "startLine": 176,
+        "startChar": 134,
+        "endLine": 176,
+        "endChar": 172
+      },
+      "revId": "d1db7420011823922edf68b2516bc864d4d41741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
