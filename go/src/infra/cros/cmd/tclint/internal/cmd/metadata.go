@@ -57,8 +57,15 @@ type metadataRun struct {
 func (c *metadataRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	ctx = logging.SetLevel(ctx, logging.Info)
-	if err := c.innerRun(ctx, a, args); err != nil {
+	success, err := c.innerRun(ctx, a, args)
+	if err != nil {
+		errors.Log(ctx, err)
+		// Also print error to stderr.
 		cmdlib.PrintError(a, err)
+		return 1
+	}
+	if !success {
+		cmdlib.PrintError(a, errors.New("lint failed"))
 		return 1
 	}
 	return 0
@@ -70,18 +77,22 @@ type metadataFile struct {
 	errs    errors.MultiError
 }
 
-func (c *metadataRun) innerRun(ctx context.Context, a subcommands.Application, args []string) error {
+// innerRun returns an error if lint could not be completed due to an error.
+//
+// For completed lints, this function returns whether the lint was successful.
+func (c *metadataRun) innerRun(ctx context.Context, a subcommands.Application, args []string) (bool, error) {
 	if len(args) == 0 {
-		return errors.Reason("no input files").Err()
+		return false, errors.Reason("no input files").Err()
 	}
 	ms, err := c.load(args)
 	if err != nil {
-		return err
+		return false, err
 	}
 
 	w := bufio.NewWriter(a.GetOut())
 	defer w.Flush()
 
+	success := true
 	for _, m := range ms {
 		fmt.Fprintf(w, "### Linting file %s...\n", m.Path)
 		if m.errs != nil {
@@ -95,11 +106,12 @@ func (c *metadataRun) innerRun(ctx context.Context, a subcommands.Application, a
 		}
 
 		if r.Errors == nil {
+			success = false
 			fmt.Fprintf(w, "All clean!\n")
 		}
 		fmt.Fprintf(w, "\n")
 	}
-	return nil
+	return success, nil
 }
 
 func (c *metadataRun) load(globs []string) ([]*metadataFile, error) {
