@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1f7ba96_02dabb85",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-24T22:23:37Z",
+      "side": 1,
+      "message": "Done. I redid the test to better reflect that we want changes to a \u003cchops-checkbox\u003e checked attribute to be reflected in the native \u003cinput\u003e checked property. Happy to update with anything else I missed.",
+      "parentUuid": "261c9a6a_7848e443",
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80346d56_73b10109",
         "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a5c5b4_480305db",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-24T22:23:37Z",
+      "side": 1,
+      "message": "Good catch! Using native HTMLElement APIs.",
+      "parentUuid": "80346d56_73b10109",
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d02ee2fb_e6b47d6a",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-24T22:23:37Z",
+      "side": 1,
+      "message": "Why yes that would be sensible. Done.",
+      "parentUuid": "4f3a2888_0b4faad0",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 76
+      },
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f518eaf_aa62a82b",
         "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.test.js",
         "patchSetId": 10
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "8bb5d002_c09c2eaa",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-24T22:23:37Z",
+      "side": 1,
+      "message": "I think that because we update the hotlistsToAdd property, we have to wait for updateComplete. Updated the test and the other test where I was erroneously adding `await`.",
+      "parentUuid": "3f518eaf_aa62a82b",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1619888b_dd6a339b",
         "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.test.js",
         "patchSetId": 10
@@ -102,6 +186,30 @@
       "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78587c90_729a1821",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-24T22:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1619888b_dd6a339b",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "e0671469797f6288de83f38993bc2321f6518d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
