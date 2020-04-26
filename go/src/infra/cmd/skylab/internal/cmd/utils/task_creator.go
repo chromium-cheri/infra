@@ -72,24 +72,15 @@ func (tc *TaskCreator) RepairTask(ctx context.Context, host string, expirationSe
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: int64(expirationSec),
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: c.Args(),
-			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
-				{Key: "id", Value: id},
-			},
+			Command:              c.Args(),
+			Dimensions:           dimsForBotID(id),
 			ExecutionTimeoutSecs: 5400,
 		},
 		WaitForCapacity: true,
 	}}
 	r := &swarming_api.SwarmingRpcsNewTaskRequest{
-		Name: "admin_repair",
-		Tags: []string{
-			fmt.Sprintf("log_location:%s", c.LogDogAnnotationURL),
-			fmt.Sprintf("luci_project:%s", tc.Environment.LUCIProject),
-			"pool:ChromeOSSkylab",
-			"skylab-tool:repair",
-			tc.sessionTag(),
-		},
+		Name:           "admin_repair",
+		Tags:           tc.combineTags("repair"),
 		TaskSlices:     slices,
 		Priority:       25,
 		ServiceAccount: tc.Environment.ServiceAccount,
@@ -116,24 +107,15 @@ func (tc *TaskCreator) VerifyTask(ctx context.Context, host string, expirationSe
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: int64(expirationSec),
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: c.Args(),
-			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
-				{Key: "id", Value: id},
-			},
+			Command:              c.Args(),
+			Dimensions:           dimsForBotID(id),
 			ExecutionTimeoutSecs: 5400,
 		},
 		WaitForCapacity: true,
 	}}
 	r := &swarming_api.SwarmingRpcsNewTaskRequest{
-		Name: "admin_verify",
-		Tags: []string{
-			fmt.Sprintf("log_location:%s", c.LogDogAnnotationURL),
-			fmt.Sprintf("luci_project:%s", tc.Environment.LUCIProject),
-			"pool:ChromeOSSkylab",
-			"skylab-tool:verify",
-			tc.sessionTag(),
-		},
+		Name:           "admin_verify",
+		Tags:           tc.combineTags("verify"),
 		TaskSlices:     slices,
 		Priority:       25,
 		ServiceAccount: tc.Environment.ServiceAccount,
@@ -200,27 +182,21 @@ func (tc *TaskCreator) LeaseByHostnameTask(ctx context.Context, host string, dur
 	slices := []*swarming_api.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: 10 * 60,
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
-			Command: getLeaseCommand(),
-			Dimensions: []*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
-				{Key: "id", Value: id},
-			},
+			Command:              getLeaseCommand(),
+			Dimensions:           dimsForBotID(id),
 			ExecutionTimeoutSecs: int64(durationSec),
 		},
 	}}
 	r := &swarming_api.SwarmingRpcsNewTaskRequest{
 		Name: "lease task",
-		Tags: []string{
-			"pool:ChromeOSSkylab",
-			"skylab-tool:lease",
+		Tags: tc.combineTags("lease",
 			// This quota account specifier is only relevant for DUTs that are
 			// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
 			// harmless otherwise.
 			"qs_account:leases",
 			"lease-by:hostname",
 			fmt.Sprintf("dut-name:%s", host),
-			fmt.Sprintf("lease-reason:%s", reason),
-		},
+			fmt.Sprintf("lease-reason:%s", reason)),
 		TaskSlices:     slices,
 		Priority:       15,
 		ServiceAccount: tc.Environment.ServiceAccount,
@@ -241,7 +217,7 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, dims 
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
 			Command: getLeaseCommand(),
 			Dimensions: appendUniqueDimensions([]*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
+				{Key: "pool", Value: skylabPool},
 				{Key: "label-model", Value: model},
 				// We need to make sure we don't disturb DUT_POOL_CTS, so for now by-model leases
 				// can only target DUT_POOL_QUOTA.
@@ -255,17 +231,16 @@ func (tc *TaskCreator) LeaseByModelTask(ctx context.Context, model string, dims 
 	}}
 	r := &swarming_api.SwarmingRpcsNewTaskRequest{
 		Name: "lease task",
-		Tags: appendUniqueTags([]string{
-			"pool:ChromeOSSkylab",
-			"skylab-tool:lease",
-			// This quota account specifier is only relevant for DUTs that are
-			// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
-			// harmless otherwise.
-			"qs_account:leases",
-			"lease-by:model",
-			fmt.Sprintf("model:%s", model),
-			fmt.Sprintf("lease-reason:%s", reason),
-		}, convertTags(dims)...),
+		Tags: appendUniqueTags(
+			tc.combineTags("lease",
+				// This quota account specifier is only relevant for DUTs that are
+				// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
+				// harmless otherwise.
+				"qs_account:leases",
+				"lease-by:model",
+				fmt.Sprintf("model:%s", model),
+				fmt.Sprintf("lease-reason:%s", reason)),
+			convertTags(dims)...),
 		TaskSlices:     slices,
 		Priority:       15,
 		ServiceAccount: tc.Environment.ServiceAccount,
@@ -286,7 +261,7 @@ func (tc *TaskCreator) LeaseByBoardTask(ctx context.Context, board string, dims 
 		Properties: &swarming_api.SwarmingRpcsTaskProperties{
 			Command: getLeaseCommand(),
 			Dimensions: appendUniqueDimensions([]*swarming_api.SwarmingRpcsStringPair{
-				{Key: "pool", Value: "ChromeOSSkylab"},
+				{Key: "pool", Value: skylabPool},
 				{Key: "label-board", Value: board},
 				// We need to make sure we don't disturb DUT_POOL_CTS, so for now by-model leases
 				// can only target DUT_POOL_QUOTA.
@@ -300,17 +275,16 @@ func (tc *TaskCreator) LeaseByBoardTask(ctx context.Context, board string, dims 
 	}}
 	r := &swarming_api.SwarmingRpcsNewTaskRequest{
 		Name: "lease task",
-		Tags: appendUniqueTags([]string{
-			"pool:ChromeOSSkylab",
-			"skylab-tool:lease",
-			// This quota account specifier is only relevant for DUTs that are
-			// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
-			// harmless otherwise.
-			"qs_account:leases",
-			"lease-by:model",
-			"board:" + board,
-			"lease-reason:" + reason,
-		}, convertTags(dims)...),
+		Tags: appendUniqueTags(
+			tc.combineTags("lease",
+				// This quota account specifier is only relevant for DUTs that are
+				// in the prod skylab DUT_POOL_QUOTA pool; it is irrelevant and
+				// harmless otherwise.
+				"qs_account:leases",
+				"lease-by:model",
+				"board:"+board,
+				"lease-reason:"+reason),
+			convertTags(dims)...),
 		TaskSlices:     slices,
 		Priority:       15,
 		ServiceAccount: tc.Environment.ServiceAccount,
@@ -363,7 +337,7 @@ func convertTags(m map[string]string) []string {
 
 func (tc *TaskCreator) dutNameToBotID(ctx context.Context, host string) (string, error) {
 	dims := []*swarming_api.SwarmingRpcsStringPair{
-		{Key: "pool", Value: "ChromeOSSkylab"},
+		{Key: "pool", Value: skylabPool},
 		{Key: "dut_name", Value: host},
 	}
 	ids, err := tc.Client.GetBotIDs(ctx, dims)
