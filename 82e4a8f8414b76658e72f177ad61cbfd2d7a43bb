@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f430ab9a_96facff9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/verify.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-26T01:12:52Z",
+      "side": 1,
+      "message": "Done, Ack",
+      "parentUuid": "bff181d0_933e2f7a",
+      "range": {
+        "startLine": 78,
+        "startChar": 63,
+        "endLine": 78,
+        "endChar": 81
+      },
+      "revId": "82e4a8f8414b76658e72f177ad61cbfd2d7a43bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fcee492_8bcb909f",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "82e4a8f8414b76658e72f177ad61cbfd2d7a43bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28bd9dd9_57bb4b1b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-26T01:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcee492_8bcb909f",
+      "revId": "82e4a8f8414b76658e72f177ad61cbfd2d7a43bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "82e4a8f8414b76658e72f177ad61cbfd2d7a43bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e162e508_6da9f03e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-26T01:12:52Z",
+      "side": 1,
+      "message": "Done, I did not know that better use pointer to the struct :)",
+      "parentUuid": "e761b3d8_7272fdfc",
+      "range": {
+        "startLine": 105,
+        "startChar": 88,
+        "endLine": 105,
+        "endChar": 92
+      },
+      "revId": "82e4a8f8414b76658e72f177ad61cbfd2d7a43bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
