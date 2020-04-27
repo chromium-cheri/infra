@@ -128,6 +128,30 @@
       "revId": "82e4a8f8414b76658e72f177ad61cbfd2d7a43bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3feb7cbb_9e323b71",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T23:08:33Z",
+      "side": 1,
+      "message": "You don\u0027t have to use pointer to struct, in fact it\u0027s better to not use pointer in this case.  The link was just about giving variable names to the return values.",
+      "parentUuid": "e162e508_6da9f03e",
+      "range": {
+        "startLine": 105,
+        "startChar": 88,
+        "endLine": 105,
+        "endChar": 92
+      },
+      "revId": "82e4a8f8414b76658e72f177ad61cbfd2d7a43bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
