@@ -39,6 +39,23 @@
       "revId": "1a28f750d4506759e423d79708c331153e8495e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0d0586_8a687a84",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T23:17:47Z",
+      "side": 1,
+      "message": "Prefer var c map[string]string as the default value is nil/uninitialized\n\nYou may want a test for both the uninitialized and already initialized case",
+      "revId": "1a28f750d4506759e423d79708c331153e8495e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
