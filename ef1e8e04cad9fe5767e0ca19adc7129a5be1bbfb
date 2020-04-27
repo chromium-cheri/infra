@@ -39,6 +39,23 @@
       "revId": "ef1e8e04cad9fe5767e0ca19adc7129a5be1bbfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ffc561b_0eb53004",
+        "filename": "appengine/findit/handlers/test/config_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-27T04:34:33Z",
+      "side": 1,
+      "message": "If we decide to make rotations_url non-configurable, we can remove this, and also remove rotations_url in https://analysis.chromium.org/waterfall/config once we deploy the change",
+      "revId": "ef1e8e04cad9fe5767e0ca19adc7129a5be1bbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
