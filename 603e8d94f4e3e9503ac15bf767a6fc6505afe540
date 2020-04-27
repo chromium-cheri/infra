@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "14686c8e_a0a69d64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-27T22:44:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e860f7e_434066a9",
+      "revId": "603e8d94f4e3e9503ac15bf767a6fc6505afe540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92e3ffc4_e03d0923",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 10
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c03601b0_5811b3a7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-27T22:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e3ffc4_e03d0923",
+      "revId": "603e8d94f4e3e9503ac15bf767a6fc6505afe540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "370b5d5f_ad4969ee",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
         "patchSetId": 10
@@ -50,6 +86,24 @@
       "revId": "603e8d94f4e3e9503ac15bf767a6fc6505afe540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e35bac5_00d4320f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-27T22:44:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370b5d5f_ad4969ee",
+      "revId": "603e8d94f4e3e9503ac15bf767a6fc6505afe540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
