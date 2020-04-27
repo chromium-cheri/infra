@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba28b3a3_2a6eda5e",
+        "filename": "appengine/findit/common/rotations.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-04-27T04:43:56Z",
+      "side": 1,
+      "message": "I don\u0027t see any reason to make it configurable. We\u0027re not going to replicate these rota-NG endpoints anywhere else; if we change the data source, we\u0027ll have to change the parsing code too, so we might as well hardcode the URL here.\n\nIt also makes my rollout easier; I can just push a new binary instead of having to co-ordinate the binary push with changing settings in the datastore.",
+      "parentUuid": "231a8cb6_6ca6da58",
+      "revId": "ef1e8e04cad9fe5767e0ca19adc7129a5be1bbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43637c7e_7a9a43cf",
         "filename": "appengine/findit/common/rotations.py",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2020-04-27T04:28:25Z",
       "side": 1,
       "message": "Optional: IMO the idiomatic way to express this would be:\n\n  \u0027emails\u0027 not in content",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "ef1e8e04cad9fe5767e0ca19adc7129a5be1bbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c14743cb_dacdfcb5",
+        "filename": "appengine/findit/common/rotations.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-04-27T04:43:56Z",
+      "side": 1,
+      "message": "Good point, done (and apparently has_key is gone in py3).",
+      "parentUuid": "43637c7e_7a9a43cf",
       "range": {
         "startLine": 23,
         "startChar": 19,
@@ -56,6 +98,24 @@
       "revId": "ef1e8e04cad9fe5767e0ca19adc7129a5be1bbfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d1e375_b0bf9152",
+        "filename": "appengine/findit/handlers/test/config_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-04-27T04:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ffc561b_0eb53004",
+      "revId": "ef1e8e04cad9fe5767e0ca19adc7129a5be1bbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
