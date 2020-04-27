@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "231a8cb6_6ca6da58",
+        "filename": "appengine/findit/common/rotations.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-04-27T04:12:45Z",
+      "side": 1,
+      "message": "Why don\u0027t we want the rotation_url to be configurable anymore? (You removed the FinditConfig().Get().action_settings.get(\u0027rotations_url\u0027,...) part)",
+      "revId": "ef1e8e04cad9fe5767e0ca19adc7129a5be1bbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
