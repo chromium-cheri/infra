@@ -10,11 +10,11 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 
-	api "infra/appengine/unified-fleet/api/v1"
+	proto "infra/appengine/unified-fleet/api/v1/proto"
+	api "infra/appengine/unified-fleet/api/v1/rpc"
 	"infra/appengine/unified-fleet/app/config"
 	"infra/libs/fleet/configuration"
 	"infra/libs/fleet/datastore"
-	fleet "infra/libs/fleet/protos/go"
 )
 
 // ConfigurationServerImpl implements the configuration server interfaces.
@@ -31,7 +31,7 @@ func (fs *ConfigurationServerImpl) ImportChromePlatforms(ctx context.Context, re
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 	cfg := config.Get(ctx)
-	var platforms []*fleet.ChromePlatform
+	var platforms []*proto.ChromePlatform
 	if req.LocalFilepath != "" {
 		logging.Debugf(ctx, "Importing chrome platforms from local config file")
 		oldP, err := parsePlatformsFunc(req.LocalFilepath)
@@ -70,7 +70,7 @@ func toChromePlatformResult(res datastore.OpResults) []*api.ChromePlatformResult
 			errMsg = r.Err.Error()
 		}
 		cpRes[i] = &api.ChromePlatformResult{
-			Platform: r.Data.(*fleet.ChromePlatform),
+			Platform: r.Data.(*proto.ChromePlatform),
 			ErrorMsg: errMsg,
 		}
 	}

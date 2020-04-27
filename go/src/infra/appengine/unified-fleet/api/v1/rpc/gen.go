@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package api contains the fleet service API.
-package api
+// Package ufspb contains the fleet service API.
+package ufspb
 
-//go:generate cproto -proto-path ../../../../libs/fleet/protos/src
+//go:generate cproto
 //go:generate svcdec -type ConfigurationServer
