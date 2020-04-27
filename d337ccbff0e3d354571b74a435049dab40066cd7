@@ -45,6 +45,121 @@
       "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "715b8892_a2e4617d",
+        "filename": "go/src/infra/cros/cmd/tclint/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-27T22:36:12Z",
+      "side": 1,
+      "message": "nit: This is a really long and somewhat hard to follow sentence. Consider splitting into two.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a960e566_69664084",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/metadata.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-27T22:36:12Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae8da3b_889e7dc1",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-27T22:36:12Z",
+      "side": 1,
+      "message": "nit: Is there a good reason for mixed case? That can make sense when some parts are business logic and some boilerplate. In this case \"errs\" is business logic, since they\u0027re the real user-facing output of a linter.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62761f2f_e92832bf",
+        "filename": "go/src/infra/cros/cmd/tclint/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-27T22:36:12Z",
+      "side": 1,
+      "message": "nit: It\u0027s not entirely clear what \"universal\" refers to here. Consider clarifying (or dropping).",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff617659_211fe9bc",
+        "filename": "go/src/infra/cros/cmd/tclint/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-27T22:36:12Z",
+      "side": 1,
+      "message": "nit: is this *really* necessary?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
