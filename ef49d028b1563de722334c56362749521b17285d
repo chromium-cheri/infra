@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd3fcf31_b6bb90d7",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-27T17:26:16Z",
+      "side": 1,
+      "message": "Nit: Perhaps worth changing this test\u0027s name to something like \u0027updating checked property updates native \u003cinput\u003e\u0027 to help differentiate it from the new test?",
+      "revId": "ef49d028b1563de722334c56362749521b17285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0528184c_0c367020",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-27T17:26:16Z",
+      "side": 1,
+      "message": "(Thanks for writing a test for this tricky case!)",
+      "revId": "ef49d028b1563de722334c56362749521b17285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1627111d_f9193caa",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-27T17:26:16Z",
+      "side": 1,
+      "message": "Nit: It might be helpful to add a comment explaining that the attribute stays the same, even as the property changes, with the user clicks the checkbox.",
+      "revId": "ef49d028b1563de722334c56362749521b17285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
