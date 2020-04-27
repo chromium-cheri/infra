@@ -16,6 +16,24 @@
       "revId": "b7edc28eda9ebf079d73dc07b84414c7f049b016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09af874b_d773a043",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-27T21:32:37Z",
+      "side": 1,
+      "message": "yeah, removed in the following CL.",
+      "parentUuid": "cbc65ebe_9a2a9868",
+      "revId": "b7edc28eda9ebf079d73dc07b84414c7f049b016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
