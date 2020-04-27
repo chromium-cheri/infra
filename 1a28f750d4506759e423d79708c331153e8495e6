@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ca0816c3_cce7b433",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-27T23:47:05Z",
+      "side": 1,
+      "message": "Done. Created public constructor, other stuff is private.",
+      "parentUuid": "96348973_0d90a8a7",
+      "revId": "1a28f750d4506759e423d79708c331153e8495e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ab683b0_2c127894",
         "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "1a28f750d4506759e423d79708c331153e8495e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9376e35_3c794c3b",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-27T23:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ab683b0_2c127894",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "1a28f750d4506759e423d79708c331153e8495e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
