@@ -16,6 +16,24 @@
       "revId": "c47652d7e8a4369f2a3655ce2472c269bf9e4753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a59f436_f7a5937c",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-04-27T23:03:06Z",
+      "side": 1,
+      "message": "Yes there is CL for CTP changes. when they will deploy changes i will delete this dependencies",
+      "parentUuid": "e6a55158_0e84c8c2",
+      "revId": "c47652d7e8a4369f2a3655ce2472c269bf9e4753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
