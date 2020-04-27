@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a13d4db_18153e62",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/fleet.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-27T22:11:49Z",
+      "side": 1,
+      "message": "I think we can still separate the implementations, e.g.\n\napp/frontend/fleet.go.  have some common setup like iniatlizing FleetServerImpl()\n\napp/frontend/configuration.go: implementing sth like ImportChromePlatforms.\n\nOtherwise I\u0027m afraid the fleet.go is pretty long.",
+      "revId": "69f3a68860c12414166bda0ba7b0bfad9435a532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
