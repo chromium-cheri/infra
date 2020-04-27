@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c946ce58_04b19de9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/dimsvar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T22:45:02Z",
+      "side": 1,
+      "message": "Maybe flagval or flagvar package",
+      "parentUuid": "7825143d_afc20098",
+      "revId": "cd52e3d0644d91aa61f3b072d0dd9991e31c4b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "419dbfff_494b8296",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/dimsvar.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "cd52e3d0644d91aa61f3b072d0dd9991e31c4b91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5add0cba_98faae3f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/cmdlib/dimsvar.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T22:45:02Z",
+      "side": 1,
+      "message": "Ignore this.  I keep getting bitten by the unusual way you need to define flag.Value types.",
+      "parentUuid": "419dbfff_494b8296",
+      "revId": "cd52e3d0644d91aa61f3b072d0dd9991e31c4b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
