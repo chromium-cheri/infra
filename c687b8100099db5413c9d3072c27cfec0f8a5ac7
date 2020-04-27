@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2f0f67db_4b7003dd",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-27T21:40:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38856667_d1f88fbb",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "c687b8100099db5413c9d3072c27cfec0f8a5ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5598b1ff_28cb18aa",
         "filename": "go/src/infra/appengine/unified-fleet/app/frontend/configuration.go",
         "patchSetId": 2
