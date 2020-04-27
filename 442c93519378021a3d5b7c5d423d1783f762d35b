@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bec9026c_9dbc9678",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-27T17:12:43Z",
+      "side": 1,
+      "message": "m.Ack required.",
+      "revId": "442c93519378021a3d5b7c5d423d1783f762d35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57172061_a4c6fa17",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-27T17:12:43Z",
+      "side": 1,
+      "message": "send m.nack for faster redelivery of message.",
+      "revId": "442c93519378021a3d5b7c5d423d1783f762d35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
