@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43721446_fc8b9fcc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T23:01:21Z",
+      "side": 1,
+      "message": "Seems like this should just be a method on dutListParams.",
+      "revId": "115b8787887822cec6fafe94a3c8d4f08378de83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
