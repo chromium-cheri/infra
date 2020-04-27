@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "38856667_d1f88fbb",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-27T21:40:13Z",
+      "side": 1,
+      "message": "oops, nice catch.. I made it wrong. Should be cs.cfgInterfaceFactory(ctx).",
+      "parentUuid": "5a8f8453_095a1d60",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "c687b8100099db5413c9d3072c27cfec0f8a5ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5598b1ff_28cb18aa",
         "filename": "go/src/infra/appengine/unified-fleet/app/frontend/configuration.go",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-04-27T14:46:05Z",
       "side": 1,
       "message": "Is switch required if there is only one case?",
+      "revId": "c687b8100099db5413c9d3072c27cfec0f8a5ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64cffb9_040d1ae7",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-27T21:40:13Z",
+      "side": 1,
+      "message": "I could use \"if\".. but thought switch is more extendable.",
+      "parentUuid": "5598b1ff_28cb18aa",
       "revId": "c687b8100099db5413c9d3072c27cfec0f8a5ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
