@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ab5230f_22a9b418",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2020-04-27T20:59:46Z",
+      "side": 1,
+      "message": "seems like the wrong name for this function, especially now that it\u0027s returning the pass/fail of the lint",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "d8ec3d8d2a450c11421d2b75c41d94519e9fdae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1913c23_2f0d89cb",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2020-04-27T20:59:46Z",
+      "side": 1,
+      "message": "why not success \u003d False here?",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "d8ec3d8d2a450c11421d2b75c41d94519e9fdae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625ae7c6_30a0ffe7",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002858
+      },
+      "writtenOn": "2020-04-27T20:59:46Z",
+      "side": 1,
+      "message": "success is false in the All clean case?",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "d8ec3d8d2a450c11421d2b75c41d94519e9fdae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
