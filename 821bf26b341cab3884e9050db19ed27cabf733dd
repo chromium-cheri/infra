@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16982b54_1700222f",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-27T23:52:39Z",
+      "side": 1,
+      "message": "This function starts with an upper case since it called in several *test* files outside of rules folder. However, the other functions prefixed with \"fileBug\" are not uppercased because they are not called. I feel that it would be better to make these functions stay in a same format? because they are doing the similar things. What should I do? I think that these \"fileBug\" functions actually should only be called inside rules package.",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74cbebeb_339a0803",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-27T23:52:39Z",
+      "side": 1,
+      "message": "This function is the same as Line 53.",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53a05af3_0730989c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-27T23:52:39Z",
+      "side": 1,
+      "message": "The notificationFunction was originally in lower case. In order to export it, I made it upper case. What I have doubt is that, in the previous version, there is a function called NotificationFunction which is simply used to get this notificationFunction variable. (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/cr-audit-commits/app/rules_config.go;drc\u003d7fc8bf7724e6228375b58c7324771875d04488aa;l\u003d326?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F)\nHere to avoid duplication, I removed the function NotificationFunction and rename variable notificationFunction as NotificationFunction. Is this a correct way?",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00a414a_2daef3f7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/test_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-27T23:52:39Z",
+      "side": 1,
+      "message": "The function MustGitilesTime used to be in auditor_test.go and used in auditor_test.go and findit_rules_test.go. Since it\u0027s called in multiple test files, I change this function\u0027s location to test_utils.go.",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
