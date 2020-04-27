@@ -98,6 +98,24 @@
       "revId": "1a28f750d4506759e423d79708c331153e8495e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a07bc35_5d23f511",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-27T23:53:06Z",
+      "side": 1,
+      "message": "Done. Did test for both.",
+      "parentUuid": "dd0d0586_8a687a84",
+      "revId": "1a28f750d4506759e423d79708c331153e8495e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
