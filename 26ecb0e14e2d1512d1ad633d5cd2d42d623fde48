@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b784dc_4f40add7",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-04-27T05:50:03Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t really make grammatical sense. How about:\n\n\"Gets successive failed builds with the same failure as the referred build.\n\nThe results will include the original failed build.\n\n...\n\"\"\"",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 233,
+        "endChar": 42
+      },
+      "revId": "26ecb0e14e2d1512d1ad633d5cd2d42d623fde48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7904a89_07bb8716",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-04-27T05:50:03Z",
+      "side": 1,
+      "message": "nit: first line of docstring should fit on one line",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 234,
+        "endChar": 19
+      },
+      "revId": "26ecb0e14e2d1512d1ad633d5cd2d42d623fde48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "498ba3c2_705dd242",
+        "filename": "appengine/findit/services/compile_failure/test/compile_culprit_action_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-04-27T05:50:03Z",
+      "side": 1,
+      "message": "Should we change this to be a more realistic test (i.e. it should also return an entry for 124?)",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 38
+      },
+      "revId": "26ecb0e14e2d1512d1ad633d5cd2d42d623fde48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425d46cc_66c84fcc",
+        "filename": "appengine/findit/services/compile_failure/test/compile_culprit_action_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-04-27T05:50:03Z",
+      "side": 1,
+      "message": "nit: I\u0027d add \"If\" before \"Referred\":\ntestShouldTakeActionsOnCulpritIfReferredBuildIsLatest",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 57
+      },
+      "revId": "26ecb0e14e2d1512d1ad633d5cd2d42d623fde48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
