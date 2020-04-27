@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24b2f474_2b021763",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-27T19:30:56Z",
+      "side": 1,
+      "message": "Yeah that sounds good",
+      "parentUuid": "1790035e_6cf12d72",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "5952542fb9336696cef6f6ea04d4dd7a0364eaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9b2f182_519b926b",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2020-04-27T19:14:53Z",
       "side": 1,
       "message": "also immutable",
+      "revId": "5952542fb9336696cef6f6ea04d4dd7a0364eaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cecc9c1_0540a4f0",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-27T19:30:56Z",
+      "side": 1,
+      "message": "appicable_issue_type in the current EZT admin page is mutable: https://screenshot.googleplex.com/AMvHjTESq36\nAre you proposing that we lock this down?",
+      "parentUuid": "a9b2f182_519b926b",
       "revId": "5952542fb9336696cef6f6ea04d4dd7a0364eaa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "37394297_6d20bb93",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-27T19:30:56Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "b9aaab70_f6df98aa",
+      "revId": "5952542fb9336696cef6f6ea04d4dd7a0364eaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab1e15f5_d671b339",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 4
@@ -70,6 +130,30 @@
       "writtenOn": "2020-04-27T19:14:53Z",
       "side": 1,
       "message": "I had missed this earlier.\nBut I don\u0027t see how Issue.FieldValue is suitable (at least as-is, and I don\u0027t see an elegant way of changing FieldValue to be suitable).\nI still agree with my previous comment \n```\nsince the choices have values and docstring, we should probably create an EnumChoice message in EnumTypeSettings.\n```\nIOW\nmessage EnumChoice {\n  string value \u003d 1;\n  string docstring \u003d 2;\n}\n\nEnumChoice.value would be the FieldValue.value but there\u0027s no overlap for any of the other fields.",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "5952542fb9336696cef6f6ea04d4dd7a0364eaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c2b4e6_ee1a3374",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-27T19:30:56Z",
+      "side": 1,
+      "message": "Yeah that seems reasonable.",
+      "parentUuid": "ab1e15f5_d671b339",
       "range": {
         "startLine": 192,
         "startChar": 13,
