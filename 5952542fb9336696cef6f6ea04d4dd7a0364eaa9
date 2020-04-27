@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "93ee6a7d_adffd674",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-27T19:36:16Z",
+      "side": 1,
+      "message": "i commented on the wrong line\n`type` above is immutable",
+      "parentUuid": "9cecc9c1_0540a4f0",
+      "revId": "5952542fb9336696cef6f6ea04d4dd7a0364eaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9aaab70_f6df98aa",
         "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
         "patchSetId": 4
