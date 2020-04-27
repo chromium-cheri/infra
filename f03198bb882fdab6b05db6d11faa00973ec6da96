@@ -16,6 +16,24 @@
       "revId": "f03198bb882fdab6b05db6d11faa00973ec6da96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8daa04f0_90d515bd",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-27T18:15:03Z",
+      "side": 1,
+      "message": "Because client creation can fail and once.Do only runs once. If the entire block is inside once.Do and the first invocation of pubsub.NewClient fails we always get nil as return for GetInstance()",
+      "parentUuid": "063a9e1f_4e4e4ed1",
+      "revId": "f03198bb882fdab6b05db6d11faa00973ec6da96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
