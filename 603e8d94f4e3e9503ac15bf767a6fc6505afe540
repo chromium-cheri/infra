@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e860f7e_434066a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T21:03:19Z",
+      "side": 1,
+      "message": "The commit message doesn\u0027t talk about renaming GetSessionURL.\n\nOnce you add that to the commit message, it will say \"Do X and Y\", so the X and Y should be separate CLs, since CLs should be doing one conceptual change.",
+      "revId": "603e8d94f4e3e9503ac15bf767a6fc6505afe540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e3ffc4_e03d0923",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T21:03:19Z",
+      "side": 1,
+      "message": "Helps to have a comment here",
+      "revId": "603e8d94f4e3e9503ac15bf767a6fc6505afe540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370b5d5f_ad4969ee",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T21:03:19Z",
+      "side": 1,
+      "message": "This is a case where smaller CLs is better, because it is refactoring.\n\nYou\u0027re doing two changes:\n\n1. Adding TaskInfo\n2. Renaming GetSessionTasksURL\n\nIt\u0027s better to review and land these independent changes separately.",
+      "revId": "603e8d94f4e3e9503ac15bf767a6fc6505afe540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
