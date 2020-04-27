@@ -1,4 +1,4 @@
-package tasks
+package flagx
 
 import (
 	"fmt"
@@ -23,24 +23,32 @@ var testDimsVarData = []struct {
 	},
 }
 
+var testDimsInitialMaps = [](func() map[string]string){
+	// nil map
+	(func() map[string]string { return nil }),
+	// empty map
+	(func() map[string]string { return map[string]string{} }),
+}
+
 func TestDimsVar(t *testing.T) {
 	t.Parallel()
-	for _, tt := range testDimsVarData {
-		tt := tt
-		t.Run(fmt.Sprintf("(%s)", tt.in), func(t *testing.T) {
-			t.Parallel()
-			c := &leaseDutRun{}
-			err := dimsVar{data: c}.Set(tt.in)
-			if err != nil {
-				t.Errorf("unexpected error: %s", err)
-			}
-			actual := c.dims
-			diff := cmp.Diff(tt.out, actual)
-			if diff != "" {
-				msg := fmt.Sprintf("unexpected diff (%s)", diff)
-				t.Errorf(msg)
-			}
-		})
+	for _, initMap := range testDimsInitialMaps {
+		for _, tt := range testDimsVarData {
+			tt := tt
+			t.Run(fmt.Sprintf("(%s)", tt.in), func(t *testing.T) {
+				t.Parallel()
+				c := initMap()
+				err := Dims(&c).Set(tt.in)
+				if err != nil {
+					t.Errorf("unexpected error: %s", err)
+				}
+				diff := cmp.Diff(tt.out, c)
+				if diff != "" {
+					msg := fmt.Sprintf("unexpected diff (%s)", diff)
+					t.Errorf(msg)
+				}
+			})
+		}
 	}
 }
 
