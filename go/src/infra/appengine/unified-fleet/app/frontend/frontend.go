@@ -19,6 +19,10 @@ func InstallServices(apiServer *prpc.Server) {
 		Service: &ConfigurationServerImpl{},
 		Prelude: checkAccess,
 	})
+	api.RegisterRegistrationServer(apiServer, &api.DecoratedRegistration{
+		Service: &RegistrationServerImpl{},
+		Prelude: checkAccess,
+	})
 }
 
 // checkAccess verifies that the request is from an authorized user.

@@ -7,3 +7,4 @@ package ufspb
 
 //go:generate cproto
 //go:generate svcdec -type ConfigurationServer
+//go:generate svcdec -type RegistrationServer
