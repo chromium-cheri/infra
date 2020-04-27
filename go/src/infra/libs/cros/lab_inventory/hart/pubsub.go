@@ -13,6 +13,7 @@ import (
 
 	"cloud.google.com/go/pubsub"
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/common/logging"
 )
 
 var instance *Hart // Instance of HaRT
@@ -23,8 +24,10 @@ var subID string = "AssetInfo"
 
 // Hart is a reference to PubSub connection
 type Hart struct {
-	client *pubsub.Client
-	topic  *pubsub.Topic
+	client   *pubsub.Client
+	topic    *pubsub.Topic
+	assetMap map[string]*fleet.AssetInfo
+	ml       sync.Mutex
 }
 
 // GetInstance returns instance of Hart.
@@ -43,11 +46,46 @@ func GetInstance(ctx context.Context) (*Hart, error) {
 	}
 	once.Do(func() {
 		instance = hart
+		go hart.subscribeRoutine(ctx)
 	})
 	return instance, nil
 }
 
-// Publish a message to the topic in Hart, Blocks until ack.
+// subscribeRoutine runs a routine that receives any AssetInfo sent by HaRT.
+func (h *Hart) subscribeRoutine(ctx context.Context) {
+	sub := h.client.Subscription(subID)
+	cctx, cancel := context.WithCancel(ctx)
+	defer func() {
+		// Restart the go routine if there is an unexpected crash
+		cancel()
+		if err := recover(); err != nil {
+			logging.Errorf(ctx, " PubSub subscribe %s, restarting", err)
+		}
+		go h.subscribeRoutine(ctx)
+	}()
+	sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
+		var response fleet.AssetInfoResponse
+		perr := proto.Unmarshal(m.Data, &response)
+		if perr == nil {
+			if response.GetRequestStatus() == fleet.RequestStatus_SUCCESS {
+				func() {
+					// Anonymous function as defer
+					// guarantees unlock on panic
+					h.ml.Lock()
+					defer h.ml.Unlock()
+					// Update all the assets received
+					for _, asset := range response.GetAssets() {
+						h.assetMap[asset.AssetTag] = asset
+					}
+				}()
+			}
+		} else {
+			logging.Warningf(ctx, "Unable to decode message %v", m.Attributes)
+		}
+	})
+}
+
+// publish a message to the topic in Hart, Blocks until ack.
 func (h *Hart) publish(ctx context.Context, ids []string) (serverID string, err error) {
 	msg := &fleet.AssetInfoRequest{
 		AssetTags: ids,
