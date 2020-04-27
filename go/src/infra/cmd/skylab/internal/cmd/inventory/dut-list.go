@@ -39,6 +39,7 @@ var DutList = &subcommands.Command{
 		c.Flags.StringVar(&c.pool, "pool", "", "pool name")
 		c.Flags.StringVar(&c.servoType, "servo-type", "", "the type of servo")
 		c.Flags.BoolVar(&c.useInventory, "use-inventory", false, "use the inventory service if set, use swarming if unset")
+		c.Flags.Var(skycmdlib.DimsVar{Handle: &c.dims}, "dims", "List of additional dimensions in format key1=value1,key2=value2,... .")
 		return c
 	},
 }
@@ -53,6 +54,7 @@ type dutListRun struct {
 	pool         string
 	servoType    string
 	useInventory bool
+	dims         map[string]string
 }
 
 type dutListParams struct {
@@ -60,6 +62,8 @@ type dutListParams struct {
 	model     string
 	pool      string
 	servoType string
+	// dims is the additional dimensions used to filter DUTs.
+	dims map[string]string
 }
 
 func (c *dutListRun) getUseInventory() bool {
@@ -85,7 +89,7 @@ func (c *dutListRun) innerRun(a subcommands.Application, args []string, env subc
 		return err
 	}
 
-	params := dutListParams{c.board, c.model, c.pool, c.servoType}
+	params := dutListParams{c.board, c.model, c.pool, c.servoType, c.dims}
 	var listed []*swarming.ListedHost
 
 	if c.getUseInventory() {
@@ -128,6 +132,9 @@ func dimsOfDutListParams(params dutListParams) ([]*swarming_api.SwarmingRpcsStri
 	}
 	if params.pool != "" {
 		out = append(out, makePair("label-pool", params.pool))
+	}
+	for k, v := range params.dims {
+		out = append(out, makePair(k, v))
 	}
 	return out, nil
 }
