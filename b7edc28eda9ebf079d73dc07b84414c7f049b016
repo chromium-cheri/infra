@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbc65ebe_9a2a9868",
+        "filename": "go/src/infra/appengine/unified-fleet/app/frontend/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-27T14:32:02Z",
+      "side": 1,
+      "message": "You can remove the else block.",
+      "revId": "b7edc28eda9ebf079d73dc07b84414c7f049b016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
