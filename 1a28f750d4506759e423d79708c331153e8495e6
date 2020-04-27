@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96348973_0d90a8a7",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T23:16:42Z",
+      "side": 1,
+      "message": "nit: API-wise, it may be cleaner to define a constructor\n\n func Dims(*map[string]string) DimsVar\n\nSo the caller does\n\n c.Flags.Var(flagx.Dims(\u0026c.dims))\n\nRather than explicitly using the field name.\n\nYou can also enforce the nil pointer check in the constructor (so it\u0027s caught on init rather than on set), and make the field private (and possibly even the DimsVar struct private, by making the constructor return a flag.Value interface type).",
+      "revId": "1a28f750d4506759e423d79708c331153e8495e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab683b0_2c127894",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T23:16:42Z",
+      "side": 1,
+      "message": "Check against nil rather than length, since the map could be initialized already but empty.",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "1a28f750d4506759e423d79708c331153e8495e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
