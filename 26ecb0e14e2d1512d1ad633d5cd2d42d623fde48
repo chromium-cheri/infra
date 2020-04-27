@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "9059fe02_20cdedea",
+        "filename": "appengine/findit/services/ci_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-04-27T05:58:47Z",
+      "side": 1,
+      "message": "Isn\u0027t that tautological? :p",
+      "parentUuid": "b7904a89_07bb8716",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 234,
+        "endChar": 19
+      },
+      "revId": "26ecb0e14e2d1512d1ad633d5cd2d42d623fde48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "498ba3c2_705dd242",
         "filename": "appengine/findit/services/compile_failure/test/compile_culprit_action_test.py",
         "patchSetId": 4
