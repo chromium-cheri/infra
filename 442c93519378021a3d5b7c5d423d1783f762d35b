@@ -69,6 +69,24 @@
       "revId": "442c93519378021a3d5b7c5d423d1783f762d35b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9071dd49_b817369b",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-27T23:59:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "843bde88_6626e97d",
+      "revId": "442c93519378021a3d5b7c5d423d1783f762d35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
