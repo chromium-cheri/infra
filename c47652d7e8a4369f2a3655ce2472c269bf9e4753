@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6a55158_0e84c8c2",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-27T20:54:02Z",
+      "side": 1,
+      "message": "Is there a reason you\u0027re not removing this now?",
+      "revId": "c47652d7e8a4369f2a3655ce2472c269bf9e4753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
