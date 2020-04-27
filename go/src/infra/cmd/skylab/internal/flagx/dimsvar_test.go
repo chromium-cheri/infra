@@ -1,4 +1,4 @@
-package tasks
+package flagx
 
 import (
 	"fmt"
@@ -29,13 +29,12 @@ func TestDimsVar(t *testing.T) {
 		tt := tt
 		t.Run(fmt.Sprintf("(%s)", tt.in), func(t *testing.T) {
 			t.Parallel()
-			c := &leaseDutRun{}
-			err := dimsVar{data: c}.Set(tt.in)
+			c := map[string]string(nil)
+			err := DimsVar{Handle: &c}.Set(tt.in)
 			if err != nil {
 				t.Errorf("unexpected error: %s", err)
 			}
-			actual := c.dims
-			diff := cmp.Diff(tt.out, actual)
+			diff := cmp.Diff(tt.out, c)
 			if diff != "" {
 				msg := fmt.Sprintf("unexpected diff (%s)", diff)
 				t.Errorf(msg)
