@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77ceb7ce_3a88e970",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/metadata.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-28T02:15:29Z",
+      "side": 1,
+      "message": "Agreed. I think innerRunner is the one who should call errors.Log(ctx, err) if load failed and keep the knowledge of whether the lint succeeded to itself. The most concise way to achieve it that I can of is sticking the len(args) \u003d\u003d 0 check inside load.",
+      "parentUuid": "5ab5230f_22a9b418",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "d8ec3d8d2a450c11421d2b75c41d94519e9fdae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1913c23_2f0d89cb",
         "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/metadata.go",
         "patchSetId": 3
