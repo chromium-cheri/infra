@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3145b688_b3ac8014",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3574b496_4d01c5d5",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4729f870_4ec634c8",
         "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c7da68_cee7613e",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4729f870_4ec634c8",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "5cc07290_ebd38c1e",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc05ef5a_0d7be3f7",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8eee2c7_0d6031d1",
         "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
         "patchSetId": 4
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "886e81c8_60afae06",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8eee2c7_0d6031d1",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "109e261b_f19d67cc",
         "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar_test.go",
         "patchSetId": 4
@@ -90,6 +168,24 @@
       "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a374d5e2_9a4be398",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109e261b_f19d67cc",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -113,6 +209,30 @@
       "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d580a078_3b9a2b20",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T16:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d5e014_53c7ceba",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
