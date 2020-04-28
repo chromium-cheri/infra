@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97ec9664_26318d11",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T22:57:16Z",
+      "side": 1,
+      "message": "You\u0027re right. But we need to add a new API in our datastore libs for this or call datastore directly from here (Which we seem to have avoided until now).  Will do it later",
+      "parentUuid": "a709bbb6_244c2621",
+      "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b315391b_5d921561",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b988cfb5_358f0af9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T22:57:16Z",
+      "side": 1,
+      "message": "Good catch 👍",
+      "parentUuid": "b315391b_5d921561",
+      "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d796e69_1a71756e",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2020-04-28T22:32:15Z",
       "side": 1,
       "message": "For any reason that we sync every asset (even if they\u0027re already synced) every 1 hour? I thought we only sync for the assets which misses asset Info?\n\nIt feels make no sense to me as hart won\u0027t change the asset info (even occasionally) after they\u0027re scanned as this kind of \"scan\" is manual and hard to change I think...",
+      "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3bb7ae_b50da49c",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T22:57:16Z",
+      "side": 1,
+      "message": "We don\u0027t sync every asset. We check what we don\u0027t have in AssetInfo and then call sync for those asset tags. The loop above does this and populates \u0027req\u0027 slice",
+      "parentUuid": "5d796e69_1a71756e",
       "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
