@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "960a10d6_0fa8df82",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-28T01:02:36Z",
+      "side": 1,
+      "message": "An Array seems simpler since that\u0027s what the API returns, so fewer conversions. There doesn\u0027t seem to be differences in functionality or performance otherwise.",
+      "parentUuid": "2559c999_d945c555",
+      "revId": "41ee487475d7889e42ee27f6e61b3c1829396dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0104c34_0fabb7f9",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
         "patchSetId": 3
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "Not really unfortunately. I\u0027ve tried to alphabetize mine at times, but not been the most consistent about it. Grouping related properties often feels more useful than alphabetizing also. \n\nUsually I like the put private properties after public properties. But I don\u0027t think we have any hard rules.",
       "parentUuid": "f0104c34_0fabb7f9",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 35
+      },
+      "revId": "41ee487475d7889e42ee27f6e61b3c1829396dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cd9f91_27796b54",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-28T01:02:36Z",
+      "side": 1,
+      "message": "It\u0027s so far come down to personal preference. Maybe that\u0027s a discussion we can start and add to the style guide?\n\nPersonally, and generally (for not just properties, but also methods and imports), I try to group things by category, then within each category organize things by importance and then alphabetically.\n\nCATEGORIES\n\nI define categories a little arbitrarily, and they\u0027re context-dependent.\n\nFor class methods, my categories are:\n1. initializers, meaning `constructor()` and `properties()`.\n2. getters/accessors, including `render()` and all its children.\n3. event handlers.\n4. setters/mutators.\n\nFor properties, my categories are:\n1. Things populated by passing in properties (public).\n2. Things populated from Redux in `stateChanged()` (private).\n3. Things populated from events (private).\n4. Other properties (private).\n\nFor imports, my categories are roughly from most broad to most specific:\n1. Standard library. (Python only)\n2. External libraries and packages. (Anything from npm or third_party.)\n3. Redux.\n4. Helper methods and converters.\n5. Components.\n6. Typedefs. (Always at the end because it\u0027s not a real import.)\n\nIMPORTANCE\n\nFor class methods, \"importance\" means a breadth-first traversal of the tree of method calls. In this component, `_render()` calls `_renderPage()`, which calls `_renderEditableForm()` and `_renderViewOnly()` in that order, so that\u0027s the order the render methods go in. Using breadth-first (instead of depth-first) ensures that methods with the same relative importance are adjacent.\n\nFor properties, many classes have a primary property associated with them, so that goes first. For the hotlist pages, it\u0027s easily `_hotlist`. The breadth-first rule also applies here. For example, `_hotlist` comes before `_owner` and `_editors`, since `owner` and `editors` are properties of Hotlist (and `owner` comes before `editors` in the proto definition). If `hotlistItem` was the primary property, I\u0027d still put it after `hotlist`, because a HotlistItem is a sub-resource of a Hotlist. After the primary property, I don\u0027t have a strong sense of \"importance\", and generally just order them ad-hoc or alphabetically.\n\nFor imports, I don\u0027t sort by importance, and just sort each import group alphabetically as per the style guide.",
+      "parentUuid": "9ea25b5a_b9110c93",
       "range": {
         "startLine": 188,
         "startChar": 6,

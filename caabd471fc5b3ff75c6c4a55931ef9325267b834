@@ -22,6 +22,30 @@
       "revId": "caabd471fc5b3ff75c6c4a55931ef9325267b834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1868c08_e491e646",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-settings-page/mr-hotlist-settings-page.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-28T01:02:36Z",
+      "side": 0,
+      "message": "My understanding from the comments in the proto file is that HOTLIST_EDIT only allows modifying the hotlist issues and not the settings.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v1/api_proto/permission_objects.proto",
+      "parentUuid": "c140fbee_d407630a",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "caabd471fc5b3ff75c6c4a55931ef9325267b834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
