@@ -13,6 +13,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/google/cel-go/cel"
 	"go.chromium.org/chromiumos/config/go/api/test/metadata/v1"
 )
 
@@ -166,4 +167,11 @@ func isASCII(s string) bool {
 		}
 	}
 	return true
+}
+
+func lintDUTCondition(c *metadata.DUTCondition) {
+	decls := cel.Declarations(
+		decls.Types(*metadata.DUTCondition_Scope),
+		decls.NewVar("i", decls.String),
+	)
 }
