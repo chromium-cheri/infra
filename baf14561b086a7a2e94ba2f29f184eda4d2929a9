@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6dc8fbc_b2841eb5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:12:26Z",
+      "side": 1,
+      "message": "Prefer struct literals by field rather than positional (strongly recommended for exported structs, less crucial for unexported, but still preferred, especially for longer, non-positional structs).\n\nExample of a positional struct: Point{X, Y}, Date{Year, Month, Day}, which have a natural ordering of fields.",
+      "revId": "baf14561b086a7a2e94ba2f29f184eda4d2929a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b671a0_90dc079d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:12:26Z",
+      "side": 1,
+      "message": "Prefer putting the methods next to the type (in this case, moving the type decl to just above this method).",
+      "revId": "baf14561b086a7a2e94ba2f29f184eda4d2929a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
