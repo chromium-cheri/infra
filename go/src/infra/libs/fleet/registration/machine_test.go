@@ -51,12 +51,12 @@ func getMachineNames(machines []*proto.Machine) []string {
 	return names
 }
 
-func TestCreateMachines(t *testing.T) {
+func TestCreateMachine(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")
 	datastore.GetTestable(ctx).Consistent(true)
 	chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
-	Convey("CreateMachines", t, func() {
+	Convey("CreateMachine", t, func() {
 		Convey("Create new machine", func() {
 			resp, err := CreateMachine(ctx, chromeOSMachine1)
 			So(err, ShouldBeNil)
@@ -71,13 +71,13 @@ func TestCreateMachines(t *testing.T) {
 	})
 }
 
-func TestUpdateMachines(t *testing.T) {
+func TestUpdateMachine(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")
 	chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
 	chromeOSMachine2 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "veyron")
 	chromeBrowserMachine1 := mockChromeBrowserMachine("chrome-asset-1", "chromelab", "machine-1")
-	Convey("UpdateMachines", t, func() {
+	Convey("UpdateMachine", t, func() {
 		Convey("Update existing machines", func() {
 			resp, err := CreateMachine(ctx, chromeOSMachine1)
 			So(err, ShouldBeNil)
@@ -96,46 +96,53 @@ func TestUpdateMachines(t *testing.T) {
 	})
 }
 
-/*
-func TestGetMachinesByID(t *testing.T) {
+func TestGetMachine(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")
-	chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
-	chromeMachine1 := mockChromeMachine("chrome-asset-1", "chromelab", "machine-1")
-	chromeMachine2 := mockChromeMachine("chrome-asset-2", "chromelab", "machine-2")
-	Convey("GetMachinesByID", t, func() {
+	chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-3", "chromeoslab", "samus")
+	Convey("GetMachine", t, func() {
 		Convey("Get machines by existing ID", func() {
-			req := []*fleet.Machine{chromeOSMachine1, chromeMachine1}
-			resp, err := CreateMachines(ctx, req)
+			resp, err := CreateMachine(ctx, chromeOSMachine1)
 			So(err, ShouldBeNil)
-			So(resp.Passed(), ShouldHaveLength, 2)
-			So(resp.Failed(), ShouldHaveLength, 0)
-			assertMachineEqual(resp.Passed()[0].Data.(*fleet.Machine), chromeOSMachine1)
-			assertMachineEqual(resp.Passed()[1].Data.(*fleet.Machine), chromeMachine1)
-
-			ids := []string{
-				chromeOSMachine1.GetId().GetValue(),
-				chromeMachine1.GetId().GetValue(),
-			}
-			resp = GetMachinesByID(ctx, ids)
+			assertMachineEqual(resp, chromeOSMachine1)
+			resp, err = GetMachine(ctx, "chromeos-asset-3")
 			So(err, ShouldBeNil)
-			So(resp.Passed(), ShouldHaveLength, 2)
-			So(resp.Failed(), ShouldHaveLength, 0)
-			assertMachineEqual(resp.Passed()[0].Data.(*fleet.Machine), chromeOSMachine1)
-			assertMachineEqual(resp.Passed()[1].Data.(*fleet.Machine), chromeMachine1)
+			assertMachineEqual(resp, chromeOSMachine1)
 		})
 		Convey("Get machines by non-existing ID", func() {
-			ids := []string{
-				chromeMachine2.GetId().GetValue(),
-			}
-			resp := GetMachinesByID(ctx, ids)
-			So(resp.Passed(), ShouldHaveLength, 0)
-			So(resp.Failed(), ShouldHaveLength, 1)
-			So(resp.Failed()[0].Err.Error(), ShouldContainSubstring, "datastore: no such entity")
+			resp, err := GetMachine(ctx, "chrome-asset-1")
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Not found")
 		})
 	})
 }
 
+func TestDeleteMachine(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	Convey("DeleteMachine", t, func() {
+		chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
+		resp, err := CreateMachine(ctx, chromeOSMachine1)
+		So(err, ShouldBeNil)
+		assertMachineEqual(resp, chromeOSMachine1)
+		Convey("Delete machines by existing ID", func() {
+			err := DeleteMachine(ctx, "chromeos-asset-1")
+			So(err, ShouldBeNil)
+			res, err := GetMachine(ctx, "chromeos-asset-1")
+			So(res, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Not found")
+		})
+		Convey("Delete machines by non-existing ID", func() {
+			err := DeleteMachine(ctx, "chrome-asset-1")
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Not found")
+		})
+	})
+}
+
+/*
 func TestGetAllMachines(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContextWithAppID("go-test")
@@ -168,49 +175,6 @@ func TestGetAllMachines(t *testing.T) {
 			wants := getMachineNames(input)
 			gets := getMachineNames(output)
 			So(wants, ShouldResemble, gets)
-		})
-	})
-}
-
-func TestDeleteMachines(t *testing.T) {
-	t.Parallel()
-	ctx := gaetesting.TestingContextWithAppID("go-test")
-	Convey("DeleteMachines", t, func() {
-		chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
-		chromeMachine1 := mockChromeMachine("chrome-asset-1", "chromelab", "machine-1")
-		chromeMachine2 := mockChromeMachine("chrome-asset-2", "chromelab", "machine-2")
-		req := []*fleet.Machine{chromeOSMachine1, chromeMachine1}
-		resp, err := CreateMachines(ctx, req)
-		So(err, ShouldBeNil)
-		So(resp.Passed(), ShouldHaveLength, 2)
-		So(resp.Failed(), ShouldHaveLength, 0)
-		assertMachineEqual(resp.Passed()[0].Data.(*fleet.Machine), chromeOSMachine1)
-		assertMachineEqual(resp.Passed()[1].Data.(*fleet.Machine), chromeMachine1)
-
-		Convey("Delete machines by existing ID", func() {
-			req := []string{
-				chromeOSMachine1.GetId().GetValue(),
-				chromeMachine1.GetId().GetValue(),
-			}
-			resp := DeleteMachines(ctx, req)
-			So(resp.Passed(), ShouldHaveLength, 2)
-			So(resp.Failed(), ShouldHaveLength, 0)
-			So(resp.Passed()[0].Data.(*fleet.Machine).Id.GetValue(), ShouldEqual, "chromeos-asset-1")
-			So(resp.Passed()[1].Data.(*fleet.Machine).Id.GetValue(), ShouldEqual, "chrome-asset-1")
-
-			res, err := GetAllMachines(ctx)
-			So(err, ShouldBeNil)
-			So(res.Passed(), ShouldHaveLength, 0)
-			So(res.Failed(), ShouldHaveLength, 0)
-		})
-		Convey("Delete machines by non-existing ID", func() {
-			req := []string{
-				chromeMachine2.GetId().GetValue(),
-			}
-			res := DeleteMachines(ctx, req)
-			So(res.Passed(), ShouldHaveLength, 0)
-			So(res.Failed(), ShouldHaveLength, 1)
-			So(res.Failed()[0].Err.Error(), ShouldContainSubstring, "Entity not found")
 		})
 	})
 }

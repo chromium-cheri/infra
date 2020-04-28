@@ -41,7 +41,7 @@ func (fs *FleetServerImpl) GetMachine(ctx context.Context, req *api.GetMachineRe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-	return nil, err
+	return registration.GetMachine(ctx, req.Name)
 }
 
 // ListMachines list all the machines information from database.
@@ -57,5 +57,6 @@ func (fs *FleetServerImpl) DeleteMachine(ctx context.Context, req *api.DeleteMac
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	err = registration.DeleteMachine(ctx, req.Name)
 	return &empty.Empty{}, err
 }

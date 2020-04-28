@@ -43,7 +43,7 @@ func assertMachineEqual(a *proto.Machine, b *proto.Machine) {
 		b.GetChromeosMachine().GetReferenceBoard())
 }
 
-func TestCreateMachines(t *testing.T) {
+func TestCreateMachine(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
 	tf, validate := newTestFixtureWithContext(ctx, t)
@@ -70,7 +70,7 @@ func TestCreateMachines(t *testing.T) {
 	})
 }
 
-func TestUpdateMachines(t *testing.T) {
+func TestUpdateMachine(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
 	tf, validate := newTestFixtureWithContext(ctx, t)
@@ -100,6 +100,77 @@ func TestUpdateMachines(t *testing.T) {
 			}
 			resp, err := tf.Fleet.UpdateMachine(tf.C, ureq)
 			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Not found")
+		})
+	})
+}
+
+func TestGetMachine(t *testing.T) {
+	t.Parallel()
+	Convey("GetMachines", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
+		req := &api.CreateMachineRequest{
+			Machine: chromeOSMachine1,
+		}
+		resp, err := tf.Fleet.CreateMachine(tf.C, req)
+		So(err, ShouldBeNil)
+		assertMachineEqual(resp, chromeOSMachine1)
+		Convey("Get machines by existing ID", func() {
+			req := &api.GetMachineRequest{
+				Name: "chromeos-asset-1",
+			}
+			resp, err := tf.Fleet.GetMachine(tf.C, req)
+			So(err, ShouldBeNil)
+			assertMachineEqual(resp, chromeOSMachine1)
+		})
+		Convey("Get machines by non-existing ID", func() {
+			req := &api.GetMachineRequest{
+				Name: "chrome-asset-1",
+			}
+			resp, err := tf.Fleet.GetMachine(tf.C, req)
+			So(resp, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Not found")
+		})
+	})
+}
+
+func TestDeleteMachine(t *testing.T) {
+	t.Parallel()
+	Convey("DeleteMachine", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
+		req := &api.CreateMachineRequest{
+			Machine: chromeOSMachine1,
+		}
+		resp, err := tf.Fleet.CreateMachine(tf.C, req)
+		So(err, ShouldBeNil)
+		assertMachineEqual(resp, chromeOSMachine1)
+		Convey("Delete machines by existing ID", func() {
+			req := &api.DeleteMachineRequest{
+				Name: "chromeos-asset-1",
+			}
+			_, err := tf.Fleet.DeleteMachine(tf.C, req)
+			So(err, ShouldBeNil)
+			greq := &api.GetMachineRequest{
+				Name: "chromeos-asset-1",
+			}
+			res, err := tf.Fleet.GetMachine(tf.C, greq)
+			So(res, ShouldBeNil)
+			So(err, ShouldNotBeNil)
+			So(err.Error(), ShouldContainSubstring, "Not found")
+		})
+		Convey("Delete machines by non-existing ID", func() {
+			req := &api.DeleteMachineRequest{
+				Name: "chrome-asset-1",
+			}
+			_, err := tf.Fleet.DeleteMachine(tf.C, req)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "Not found")
 		})
