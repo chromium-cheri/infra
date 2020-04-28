@@ -68,6 +68,52 @@
       "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a611ec_2fc64a59",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/rtd_names_repeated.input",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-28T01:43:24Z",
+      "side": 1,
+      "message": "Consider adding coverage for the following behaviors which I would expect to be pretty regression-prone:\n- All unique repeated RTDs are reported, not just the first one.\n- If there\u0027re both repeated and unrepeated RTDs present, only repeated ones are reported.\n- Each unique repeated RTD is only reported once even if it\u0027s repeated more than twice.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7de0ae4c_21b79a55",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_names_repeated.input",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-04-28T01:43:24Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
