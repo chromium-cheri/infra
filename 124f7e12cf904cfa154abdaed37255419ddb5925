@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d796e69_1a71756e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T22:32:15Z",
+      "side": 1,
+      "message": "For any reason that we sync every asset (even if they\u0027re already synced) every 1 hour? I thought we only sync for the assets which misses asset Info?\n\nIt feels make no sense to me as hart won\u0027t change the asset info (even occasionally) after they\u0027re scanned as this kind of \"scan\" is manual and hard to change I think...",
+      "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
