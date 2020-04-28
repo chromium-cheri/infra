@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfeb5da2_106d6791",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T20:37:37Z",
+      "side": 1,
+      "message": "Yup, this was done to make the line lengths shorter. Sadly, ESLint doesn\u0027t do well with line breaks inside of ES template literals. See: https://crbug.com/monorail/6844 (there\u0027s also an issue on ESLint\u0027s side for this).",
+      "parentUuid": "b4cd0ae3_8840d293",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 45
+      },
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "037a4307_9e929c99",
         "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f93165_4606a681",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T20:37:37Z",
+      "side": 1,
+      "message": "Elements in a shadowRoot are always contained by a top level :host element that wraps them and can be styled independently from the shadowRoot contents. So, the top level DOM structure of the component will still be the same to users. \n\nThat said, I agree with your point about redundancy. I changed \"Loading...\" and \"No projects\" cases to not have a wrapper div at all.",
+      "parentUuid": "037a4307_9e929c99",
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5f044929_bb0997cd",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T20:37:37Z",
+      "side": 1,
+      "message": "Yeah, we\u0027ll be fetching stars later as well. I prefer slightly less ambiguity here although the name is longer.",
+      "parentUuid": "9a890024_5e0bd5e8",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c821f0ca_12cd7086",
         "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f5c02f60_0e8edd41",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T20:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c821f0ca_12cd7086",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 37
+      },
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50433633_2f152760",
         "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
         "patchSetId": 2
@@ -102,6 +192,24 @@
       "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17f27069_4afb6e33",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T20:37:37Z",
+      "side": 1,
+      "message": "Great catch! Thanks for thoroughly tracing the request lifecycle. I had actually originally written the code to do this in connectedCallback(), but moved this to firstUpdated() because I had a bit of trouble control the timing of events while testing. \n\nI agree that connectedCallback() is better to avoid having an extra render() cycle. I\u0027ve reworked the test to not add the element to the DOM during beforeEach() to make it work. \n\nGood point on the case with already loaded data as well. We handled that case in the list view and should handle it here as well. I added a check where it skips the loading template if the project list is not empty.",
+      "parentUuid": "50433633_2f152760",
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
