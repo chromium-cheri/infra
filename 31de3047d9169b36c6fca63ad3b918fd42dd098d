@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "d4ce8f60_c7a01c6c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T22:22:41Z",
+      "side": 1,
+      "message": "oh, when I review, the newest is patch 9...",
+      "parentUuid": "5bf11d24_2c41bfe0",
+      "range": {
+        "startLine": 293,
+        "startChar": 59,
+        "endLine": 299,
+        "endChar": 36
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a99d57e_468ced72",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
         "patchSetId": 7
