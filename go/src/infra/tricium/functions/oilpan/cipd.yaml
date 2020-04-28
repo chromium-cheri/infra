@@ -1,0 +1,4 @@
+package: infra/tricium/function/oilpan
+install_mode: symlink
+data:
+        - file: oilpan
