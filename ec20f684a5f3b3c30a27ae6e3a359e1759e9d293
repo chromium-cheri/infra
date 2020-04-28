@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0a2464b_e2eced41",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T23:29:13Z",
+      "side": 1,
+      "message": "It\u0027s covered, but there\u0027s an extra route handler registered to allow this particular route to use different logic from the other web components pages.",
+      "parentUuid": "0138b987_9495e6e3",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 74
+      },
+      "revId": "ec20f684a5f3b3c30a27ae6e3a359e1759e9d293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f8d1047_4d1a3271",
         "filename": "appengine/monorail/registerpages.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5f5ff508_2ef004f3",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T23:29:13Z",
+      "side": 1,
+      "message": "Good catch! This is an existing bug, but I filed an issue to record this: https://crbug.com/monorail/7615",
+      "parentUuid": "4f8d1047_4d1a3271",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 79
+      },
+      "revId": "ec20f684a5f3b3c30a27ae6e3a359e1759e9d293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb6f552f_d4d3b7d9",
         "filename": "appengine/monorail/tracker/webcomponentspage.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "ec20f684a5f3b3c30a27ae6e3a359e1759e9d293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdec2fed_7814b3ad",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T23:29:13Z",
+      "side": 1,
+      "message": "Done. Thanks for the reminder!",
+      "parentUuid": "bb6f552f_d4d3b7d9",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "ec20f684a5f3b3c30a27ae6e3a359e1759e9d293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
