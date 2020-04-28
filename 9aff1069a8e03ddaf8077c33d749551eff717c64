@@ -22,6 +22,30 @@
       "revId": "9aff1069a8e03ddaf8077c33d749551eff717c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f6f93bb_35b5f14c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T22:39:57Z",
+      "side": 1,
+      "message": "For datastore.Get, if the input is a slice then returned errors are MultiError. Changed in the last patchset",
+      "parentUuid": "b0c91981_a80c3083",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "9aff1069a8e03ddaf8077c33d749551eff717c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
