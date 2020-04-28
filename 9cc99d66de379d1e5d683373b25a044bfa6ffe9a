@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ac563ca6_4d4a72bb",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:50:05Z",
+      "side": 1,
+      "message": "not your bug, but if you have to make another patch set, possibly fix this to Sequence[int]",
+      "range": {
+        "startLine": 437,
+        "startChar": 13,
+        "endLine": 437,
+        "endChar": 22
+      },
+      "revId": "9cc99d66de379d1e5d683373b25a044bfa6ffe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c559df_7cd1c350",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:50:05Z",
+      "side": 1,
+      "message": "tiny nit: messages rather than objects",
+      "range": {
+        "startLine": 479,
+        "startChar": 26,
+        "endLine": 479,
+        "endChar": 33
+      },
+      "revId": "9cc99d66de379d1e5d683373b25a044bfa6ffe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc0f5ccf_531bf6e2",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 2
@@ -13,6 +59,75 @@
       "writtenOn": "2020-04-28T16:03:15Z",
       "side": 1,
       "message": "Given these style guides\n\nhttp://google.github.io/styleguide/pyguide.html#27-comprehensions--generator-expressions\nhttps://engdoc.corp.google.com/eng/doc/devguide/py/totw/010.md?cl\u003dhead\n\nI think the following would be more readable with just one extra line.\n```\napi_project_stars \u003d []\nfor project in projects:\n  name\u003drnc.ConvertProjectStarName(\n    self.cnxn, user_id, proj.project_id, self.services)\n  star \u003d user_objects_pb2.ProjectStar(name\u003dname)\n  api_project_stars.append(star)\nreturn api_project_stars\n```",
+      "revId": "9cc99d66de379d1e5d683373b25a044bfa6ffe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9a2c4f_f2fe0ea9",
+        "filename": "appengine/monorail/api/v1/users_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:50:05Z",
+      "side": 1,
+      "message": ":",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "9cc99d66de379d1e5d683373b25a044bfa6ffe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218fbab2_37ce6d5d",
+        "filename": "appengine/monorail/api/v1/users_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:50:05Z",
+      "side": 1,
+      "message": "if `page_token` or `parent` is invalid\n\nmight make it on one line",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 69
+      },
+      "revId": "9cc99d66de379d1e5d683373b25a044bfa6ffe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29dc9d22_92e178e0",
+        "filename": "appengine/monorail/api/v1/users_servicer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:50:05Z",
+      "side": 1,
+      "message": "nit: the? (since there\u0027s only one user referenced, if I understand correctly)",
+      "range": {
+        "startLine": 96,
+        "startChar": 32,
+        "endLine": 96,
+        "endChar": 33
+      },
       "revId": "9cc99d66de379d1e5d683373b25a044bfa6ffe9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
