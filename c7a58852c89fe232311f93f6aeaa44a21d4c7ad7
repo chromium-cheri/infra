@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c70948f_cc114655",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:25:29Z",
+      "side": 1,
+      "message": "tag #",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "c7a58852c89fe232311f93f6aeaa44a21d4c7ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5e86e6_95396f2b",
+        "filename": "appengine/monorail/api/v1/api_proto/user_objects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:25:29Z",
+      "side": 1,
+      "message": "Given we\u0027re describing all of these as preferences, it might make sense to name the message that. However, I\u0027m not even sure that I\u0027m in favor of that.\n\nOne thing to consider is whether there will be some preferences that would be ugly to express as traits (i.e. if it\u0027s an option with 3 possible states that are inconsistent with each other.. maybe something like UpdateFrequency {Always, Daily, Weekly})\n\nWays we could handle that:\nA) Make a NotificationPreferences object which currently just has Traits\nB) Just add the enum field to the UserSettings proto\n\nI think I\u0027d be in favor of B, so that we don\u0027t have an unnecessary proliferation of messages we may never need to use.",
+      "range": {
+        "startLine": 122,
+        "startChar": 18,
+        "endLine": 122,
+        "endChar": 29
+      },
+      "revId": "c7a58852c89fe232311f93f6aeaa44a21d4c7ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
