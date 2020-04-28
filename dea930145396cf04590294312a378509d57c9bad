@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "c685abd3_8603a8e3",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:44:28Z",
+      "side": 1,
+      "message": "was this a bug?",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fcf16fe_d01a92a9",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:44:28Z",
+      "side": 1,
+      "message": "it\u0027s maybe worth noting that this also executes a redirect, which seems like a pretty unexpected side effect of gathering page data.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 75
+      },
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baeba942_047a6f37",
         "filename": "appengine/monorail/tracker/webcomponentspage.py",
         "patchSetId": 1
@@ -13,6 +59,47 @@
       "writtenOn": "2020-04-28T01:39:48Z",
       "side": 1,
       "message": "FYI, this function and tests are copied and pasted from https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/sitewide/hostinghome.py;l\u003d86?q\u003d_MaybeRedirectToDomainDefaultProject\u0026sq\u003d\n\nI\u0027m making a pragmatic call to duplicate rather than refactor shared code since this code will never be used anywhere else and hostinghome.py will eventually be deleted, so combining the code paths seems like it\u0027d add more complexity than it\u0027s worth.",
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad8c9cb7_dcb4271a",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:44:28Z",
+      "side": 1,
+      "message": "lgtm, but I might recommend a comment in the code.",
+      "parentUuid": "baeba942_047a6f37",
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8520d6d4_4c2e5184",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T16:44:28Z",
+      "side": 1,
+      "message": "I think this can go in the except block.\nThis would also make the project \u003d None statement unnecessary\n\nSince you copied this code, it may not be worth it to change it.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 65
+      },
       "revId": "dea930145396cf04590294312a378509d57c9bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
