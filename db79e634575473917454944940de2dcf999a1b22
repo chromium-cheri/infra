@@ -22,6 +22,30 @@
       "revId": "db79e634575473917454944940de2dcf999a1b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5aecda_c3e6d098",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T22:44:38Z",
+      "side": 1,
+      "message": "I don\u0027t remember why. It got dragged down from first patchset I guess. Changed in last patchset",
+      "parentUuid": "527db841_c482a999",
+      "range": {
+        "startLine": 51,
+        "startChar": 57,
+        "endLine": 51,
+        "endChar": 86
+      },
+      "revId": "db79e634575473917454944940de2dcf999a1b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
