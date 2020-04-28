@@ -73,6 +73,46 @@
       "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "109e261b_f19d67cc",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:27:53Z",
+      "side": 1,
+      "message": "IMO it\u0027s better to copy the base map rather than define a constructor, from the perspective of what Go tests usually look like.  You can define a small copyMap helper, possibly even inside TestDimsVar to keep package namespace clean.",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d5e014_53c7ceba",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:27:53Z",
+      "side": 1,
+      "message": "It\u0027s not idiomatic to put parens everywhere; please stop doing that.  If you want to avoid ambiguity use %#v for formatting.",
+      "range": {
+        "startLine": 38,
+        "startChar": 22,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
