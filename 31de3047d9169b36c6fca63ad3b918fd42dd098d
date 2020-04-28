@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "800b8f65_29d735b9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T19:24:41Z",
+      "side": 1,
+      "message": "this is too detailed and shouldn\u0027t be in the one-line docstring. You can put it like\n\n// AddAssetInfo adds the AssetInfo from HaRT to datastore. \n//\n// All inputs.... res.Err is set to nil if ...\n// It doesn\u0027t return error if...",
+      "range": {
+        "startLine": 293,
+        "startChar": 59,
+        "endLine": 299,
+        "endChar": 36
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a99d57e_468ced72",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T19:24:41Z",
+      "side": 1,
+      "message": "you can set length here to pre-allocate spaces",
+      "range": {
+        "startLine": 303,
+        "startChar": 37,
+        "endLine": 303,
+        "endChar": 38
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3853df45_b668f83e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T19:24:41Z",
+      "side": 1,
+      "message": "long but hard to understand... just use a?",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 14
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd63c59_a31f1564",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T19:24:41Z",
+      "side": 1,
+      "message": "you can directly use err.(errors.MultiError) even if its length\u003d1",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 27
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35ef56d_a66fade9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T19:24:41Z",
+      "side": 1,
+      "message": "this wants to verify duplications won\u0027t raise error, or if there\u0027s duplication, the value of the final one will be saved into the datastore?\n\nIf it\u0027s latter, then line #153 is not convincing as their entity are always the same.",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
