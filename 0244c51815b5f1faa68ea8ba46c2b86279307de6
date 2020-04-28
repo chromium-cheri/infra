@@ -111,6 +111,24 @@
     },
     {
       "key": {
+        "uuid": "0215419f_26a9a8ef",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-28T01:29:39Z",
+      "side": 1,
+      "message": "Err.. Also move this to //lib/infra.star:\n\n  def _tree_closer():\n    return luci.tree_closer(...)\n\n  infra \u003d struct(\n      ...\n      tree_closer \u003d _tree_closer,\n      ...\n  )",
+      "parentUuid": "adab3da9_0a8fb28f",
+      "revId": "0244c51815b5f1faa68ea8ba46c2b86279307de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea1b771a_eb447484",
         "filename": "infra/config/subprojects/infra.star",
         "patchSetId": 4
