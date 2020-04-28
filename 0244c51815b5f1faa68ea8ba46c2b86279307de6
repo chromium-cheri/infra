@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00054d7e_4bd70953",
+        "filename": "infra/config/generated/luci-notify.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-28T01:27:26Z",
+      "side": 1,
+      "message": "I don\u0027t see where it is defined in the generated configs :-/",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "0244c51815b5f1faa68ea8ba46c2b86279307de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e100f94_f9a0b674",
+        "filename": "infra/config/lib/recipes.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-28T01:27:26Z",
+      "side": 1,
+      "message": "infra.tree_closer()",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "0244c51815b5f1faa68ea8ba46c2b86279307de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ace571d_a16ca33b",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-28T01:27:26Z",
+      "side": 1,
+      "message": "nit: for better readability, consider moving this into a dedicated file and using io.read_file(\u0027//data/notifier.template\u0027) or something.",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 140
+      },
+      "revId": "0244c51815b5f1faa68ea8ba46c2b86279307de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e0b7ffa_33f9d737",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-28T01:27:26Z",
+      "side": 1,
+      "message": "infra.tree_closer()",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "0244c51815b5f1faa68ea8ba46c2b86279307de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adab3da9_0a8fb28f",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-28T01:27:26Z",
+      "side": 1,
+      "message": "def tree_closer():\n  return luci.tree_closer(\n      ...\n  )\n\n(This works because luci.tree_closer is marked as \u0027idempotent\u003dTrue\u0027 and thus can be defined multiple times as long as all definitions are identical).",
+      "revId": "0244c51815b5f1faa68ea8ba46c2b86279307de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1b771a_eb447484",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-28T01:27:26Z",
+      "side": 1,
+      "message": "nit: this is not a valid indentation style for Starlark. Either keep it as a single line or convert to\n\nci_builder(\n    name \u003d \u0027infra-continuous-xenial-64\u0027, \n    os \u003d \u0027Ubuntu-16.04\u0027,\n    tree_closing \u003d True,\n)",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "0244c51815b5f1faa68ea8ba46c2b86279307de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
