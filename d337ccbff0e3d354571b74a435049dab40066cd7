@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d152ff90_37e4e7c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f1cd3fc_6ab52d85",
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3c3bc16_5b9f9e2f",
         "filename": "go/src/infra/cros/cmd/tclint/README.md",
         "patchSetId": 11
@@ -106,6 +124,78 @@
     },
     {
       "key": {
+        "uuid": "85b26cb9_d2c929a5",
+        "filename": "go/src/infra/cros/cmd/tclint/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e73ca4e_c59ac952",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a58b5e50_32f5d021",
+        "filename": "go/src/infra/cros/cmd/tclint/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c3bc16_5b9f9e2f",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f307606_528de568",
+        "filename": "go/src/infra/cros/cmd/tclint/README.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715b8892_a2e4617d",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a960e566_69664084",
         "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/metadata.go",
         "patchSetId": 11
@@ -152,6 +242,30 @@
     },
     {
       "key": {
+        "uuid": "242d79cc_9a792268",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Should\u0027ve been all private fields. This struct isn\u0027t exported outside this package.",
+      "parentUuid": "9ae8da3b_889e7dc1",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 26
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9299d1bd_f0583ff9",
         "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/plan.go",
         "patchSetId": 11
@@ -166,6 +280,24 @@
       "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a14823_344e16b0",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9299d1bd_f0583ff9",
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -192,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "b03abc00_5c448d59",
+        "filename": "go/src/infra/cros/cmd/tclint/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62761f2f_e92832bf",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff617659_211fe9bc",
         "filename": "go/src/infra/cros/cmd/tclint/main.go",
         "patchSetId": 11
@@ -212,6 +368,30 @@
       "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d72f7d_964ac516",
+        "filename": "go/src/infra/cros/cmd/tclint/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:06:19Z",
+      "side": 1,
+      "message": "Yes.\n\nI\u0027d rather waste some milliseconds boilerplate in all these commands than have someone use random numbers later without a seed.",
+      "parentUuid": "ff617659_211fe9bc",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
