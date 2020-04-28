@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27653f04_e70ae16a",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b5018b_58e4d7d7",
+      "range": {
+        "startLine": 93,
+        "startChar": 17,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "b0ee9a53fec1e1c0fdd97c95f75cb75cc97caf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09763dac_d0b71436",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_name_missing_name.golden",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "b0ee9a53fec1e1c0fdd97c95f75cb75cc97caf19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf8c8c2_f89074d6",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_name_missing_name.golden",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09763dac_d0b71436",
+      "range": {
+        "startLine": 3,
+        "startChar": 80,
+        "endLine": 3,
+        "endChar": 101
+      },
+      "revId": "b0ee9a53fec1e1c0fdd97c95f75cb75cc97caf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
