@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5bf11d24_2c41bfe0",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T22:09:51Z",
+      "side": 1,
+      "message": "But, the latest patch has the change.\n\nhttps://screenshot.googleplex.com/ECoiwrDA2So",
+      "parentUuid": "7af625af_2a1133d1",
+      "range": {
+        "startLine": 293,
+        "startChar": 59,
+        "endLine": 299,
+        "endChar": 36
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a99d57e_468ced72",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
         "patchSetId": 7
@@ -297,6 +321,30 @@
       "side": 1,
       "message": "\"the returned AssetInfoOpRes corresponds to the inserted data for both\", I think the test should add two different asset infos with the same asset tag to explain what it means... it\u0027s not clear to me that if A\u003d(assetTag1, entity1) B\u003d(assetTag1, entity2), what\u0027s inserted? what\u0027s returned? Currently entity1 \u003d entity2 originally, so I cannot know what\u0027s changed.",
       "parentUuid": "037e78b3_5588b5f4",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "31de3047d9169b36c6fca63ad3b918fd42dd098d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af709cc_6c96a0e0",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T22:09:51Z",
+      "side": 1,
+      "message": "Changed CostCenter at one of the entities and added a comment",
+      "parentUuid": "da3ba114_ae06be42",
       "range": {
         "startLine": 140,
         "startChar": 2,
