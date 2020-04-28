@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8ac1acf3_a2d87f07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1166720
+      },
+      "writtenOn": "2020-04-28T16:10:33Z",
+      "side": 1,
+      "message": "how about describing a bit more in the next lines about what \"boilerplate\" in this context means?\nAfter reading code I got that this patch adds boilerplate for making a commandline tool, but other than that it contains some I/O logic for the linter. As a result it will build the linter binary with empty set of linters. I would prefer having a short explanation of what the built binary does like such.",
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3c3bc16_5b9f9e2f",
         "filename": "go/src/infra/cros/cmd/tclint/README.md",
         "patchSetId": 11
@@ -111,6 +128,23 @@
         "endLine": 66,
         "endChar": 26
       },
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9299d1bd_f0583ff9",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/cmd/plan.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1166720
+      },
+      "writtenOn": "2020-04-28T16:10:33Z",
+      "side": 1,
+      "message": "_, err \u003d c.load(args)\nif ps is not used?",
       "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
