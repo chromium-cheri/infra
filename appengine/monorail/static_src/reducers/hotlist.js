@@ -184,7 +184,7 @@ export const viewedHotlist = createSelector(
 export const viewedHotlistOwner = createSelector(
     [viewedHotlist, user.byName],
     (hotlist, usersByName) => {
-      return hotlist && usersByName[hotlist.owner.name] || null;
+      return hotlist && usersByName[hotlist.owner] || null;
     });
 
 /**
@@ -198,7 +198,7 @@ export const viewedHotlistEditors = createSelector(
     [viewedHotlist, user.byName],
     (hotlist, usersByName) => {
       if (!hotlist) return [];
-      return hotlist.editors.map((editor) => usersByName[editor.name] || null);
+      return hotlist.editors.map((editor) => usersByName[editor] || null);
     });
 
 /**
@@ -228,7 +228,7 @@ export const viewedHotlistIssues = createSelector(
       return itemsWithData.map((item) => ({
         ...getIssue(item.issue),
         ...item,
-        adder: usersByName[item.adder.name],
+        adder: usersByName[item.adder],
       }));
     });
 
@@ -288,8 +288,8 @@ export const fetch = (name) => async (dispatch) => {
         'monorail.v1.Hotlists', 'GetHotlist', {name});
     if (!hotlist.editors) hotlist.editors = [];
 
-    const users = hotlist.editors.map((editor) => editor.name);
-    users.push(hotlist.owner.name);
+    const users = hotlist.editors.map((editor) => editor);
+    users.push(hotlist.owner);
     await dispatch(user.batchGet(users));
 
     dispatch({type: FETCH_SUCCESS, hotlist});
@@ -318,7 +318,7 @@ export const fetchItems = (name) => async (dispatch) => {
     const issueRefs = items.map((item) => issueNameToRef(item.issue));
     await dispatch(issueV0.fetchIssues(issueRefs));
 
-    const adderNames = [...new Set(items.map((item) => item.adder.name))];
+    const adderNames = [...new Set(items.map((item) => item.adder))];
     await dispatch(user.batchGet(adderNames));
 
     dispatch({type: FETCH_ITEMS_SUCCESS, name, items: itemsWithRank});
