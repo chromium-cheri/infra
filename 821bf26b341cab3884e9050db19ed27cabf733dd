@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ec9d031f_73caeeef",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-04-28T00:20:34Z",
+      "side": 1,
+      "message": "In Line 56 of https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/cr-audit-commits/app/auditor_notification_test.go;drc\u003d7fc8bf7724e6228375b58c7324771875d04488aa;l\u003d56?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F, the function is used. The test is a big test and it mainly testing notification features which is not in rules package. Luckily, it only uses a little this fileBug function. Should I create like a mock fileBug function in that test file so that this real fileBug function does not to be exported?",
+      "parentUuid": "bce49953_139e04bc",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74cbebeb_339a0803",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
         "patchSetId": 1
