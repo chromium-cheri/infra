@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "389369f1_71866d0c",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-28T18:51:45Z",
+      "side": 1,
+      "message": "why is this immutable?\nWe can change the issue fields like template.issue.cc or template.issue.owner after template has been created.",
+      "revId": "e1bdbfee9a855ae76926ddb916d132b1ad93aeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
