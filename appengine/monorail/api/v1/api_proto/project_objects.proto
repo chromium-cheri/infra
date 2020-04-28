@@ -29,7 +29,7 @@ message Project {
   // Resource name of the project.
   string name = 1;
   // Display name of the project.
-  string display_name = 2;
+  string display_name = 2 [(google.api.field_behavior) = IMMUTABLE];
   // Summary of the project, ie describing what its use and purpose.
   string summary = 3;
   // URL pointing to this project's logo image.
@@ -311,7 +311,7 @@ message IssueTemplate {
   // Resource name of the template.
   string name = 1;
   // Canonical Issue for this template
-  Issue issue = 2;
+  Issue issue = 2 [(google.api.field_behavior) = IMMUTABLE];
   // Boolean indicating subsequent issue creation must have delta in summary
   bool summary_must_be_edited = 3;
   // Visibility permission of template
