@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5596ad19_ded3c705",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-28T23:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3512786f_0da5c738",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54c6fa84_102d94b9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7e97354e_d0f97471",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-28T23:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c6fa84_102d94b9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbc4fc22_ddf9b629",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-28T00:52:35Z",
       "side": 1,
       "message": "nit: Style guide: \"Certain aspects of a function should be documented in special sections, listed below. Each section begins with a heading line, which ends with a colon. All sections other than the heading should maintain a hanging indent of two or four spaces (be consistent within a file).\" \nhttp://google.github.io/styleguide/pyguide.html#383-functions-and-methods\n\nCan we change this to:\n\"\nReturns:\n  row (dict): A dict whose keys are column names and values are column values\n    corresponding to the schema of the disabled tests bigquery table.\n\"?",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9a97ac_ee76569c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-28T23:54:07Z",
+      "side": 1,
+      "message": "Not sure on this comment.",
+      "parentUuid": "fbc4fc22_ddf9b629",
       "range": {
         "startLine": 119,
         "startChar": 1,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "1ce5eb8e_5e20973d",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-28T23:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41d887a_f7fdd63f",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 15
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aad808e_3baece60",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-28T23:54:07Z",
+      "side": 1,
+      "message": "I have seen the 3 quotes in same line and new line both.",
+      "parentUuid": "71bd830c_0368c63a",
+      "range": {
+        "startLine": 120,
+        "startChar": 67,
+        "endLine": 120,
+        "endChar": 71
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06347cb0_3fc0531f",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "7b0fe97f_68bd84ca",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-28T23:54:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06347cb0_3fc0531f",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 15
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e2981dc_bbe11c1f",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2020-04-28T00:52:35Z",
       "side": 1,
       "message": "nit: This logic is duplicated in |GetTestComponentFromLocation|, |GetTestDirectoryFromLocation| and |GetTestTeamFromLocation|. Can we make |GetTestComponentFromLocation| and |GetTestTeamFromLocation| call |GetTestDirectoryFromLocation| to eliminate duplicate code?",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 47
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c3f4732_8226d91e",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-28T23:54:07Z",
+      "side": 1,
+      "message": "The while loop code in GetTestDirectoryFromLocation is different than the while loop code in the GetTestComponentFromLocation and GetTestTeamFromLocation .\n\nIn GetTestDirectoryFromLocation while loop checks for \"index \u003e 0\" and in GetTestComponentFromLocation while loop checks for \"index \u003e 0 and file_path[0:index + 1] in component_mapping",
+      "parentUuid": "3e2981dc_bbe11c1f",
       "range": {
         "startLine": 170,
         "startChar": 2,
