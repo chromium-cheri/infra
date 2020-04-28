@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3574b496_4d01c5d5",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:23:46Z",
+      "side": 1,
+      "message": "Omit the var in the receiver if unused",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4729f870_4ec634c8",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:23:46Z",
+      "side": 1,
+      "message": "Better if this check is a guard clause.\n\n if newval \u003d\u003d \"\" {\n   return nil\n }\n # Normal code path here",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc05ef5a_0d7be3f7",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:23:46Z",
+      "side": 1,
+      "message": "nit: better to assign the map to a local variable rather than dereferencing a pointer every time.  I don\u0027t know if the compiler knows how to optimize this.\n\nBut this is far from a critical code path so ¯\\_(ツ)_/¯",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8eee2c7_0d6031d1",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/dimsvar.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-28T00:23:46Z",
+      "side": 1,
+      "message": "We don\u0027t actually handle the multiple \u003d case sensibly.  We should either explicitly error or consider everything after the first \u003d as the value.\n\nFor 1, just change the case 0, 1 to default.\nFor 2, use SplitN rather than Split.",
+      "revId": "af2d72f6505052d4dfd7c3e6ad858a5c22e6f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
