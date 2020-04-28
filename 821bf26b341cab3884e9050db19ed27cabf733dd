@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bce49953_139e04bc",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-28T00:06:48Z",
+      "side": 1,
+      "message": "Yea, it seems like those tests are violating a layering separation. Can we move the tests that they are doing into the rules/ package?",
+      "parentUuid": "16982b54_1700222f",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74cbebeb_339a0803",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1b3253_74e5ba40",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-28T00:06:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74cbebeb_339a0803",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2654ff61_13797916",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-28T00:06:48Z",
+      "side": 1,
+      "message": "Struct encapsulation can be achieved in Golang using interfaces like this example: https://stackoverflow.com/questions/49126784/encapsulating-struct-in-go but I don\u0027t think it\u0027s needed in this example. Maybe others have a different view? I think it\u0027s not clear.",
+      "parentUuid": "53a05af3_0730989c",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a00a414a_2daef3f7",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/test_utils.go",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2cd11fd_6ced5be8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/test_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-28T00:06:48Z",
+      "side": 1,
+      "message": "LGTM!",
+      "parentUuid": "a00a414a_2daef3f7",
+      "revId": "821bf26b341cab3884e9050db19ed27cabf733dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
