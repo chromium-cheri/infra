@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25763a88_dee84544",
+        "filename": "go/src/infra/libs/fleet/datastore/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-28T06:28:35Z",
+      "side": 1,
+      "message": "\u003e \"entitiy\" is a possible misspelling of \"entity\".\n\nPlease fix.",
+      "parentUuid": "5da13d37_f53d349d",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "ba904cd28c40c4b37b953d6bd88c3bdc4217a370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
