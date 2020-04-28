@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f1cd3fc_6ab52d85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1166720
+      },
+      "writtenOn": "2020-04-28T16:15:26Z",
+      "side": 1,
+      "message": "\u003e As a result it will build the linter binary with empty set of linters. I would prefer having a short explanation of what the built binary does like such.\n\nSorry, I had just misunderstood about this point. Ignore this part of my comment.",
+      "parentUuid": "8ac1acf3_a2d87f07",
+      "revId": "d337ccbff0e3d354571b74a435049dab40066cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3c3bc16_5b9f9e2f",
         "filename": "go/src/infra/cros/cmd/tclint/README.md",
         "patchSetId": 11
