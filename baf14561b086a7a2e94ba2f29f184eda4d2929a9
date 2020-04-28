@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "52cdb6c0_8b52ea18",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T17:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6dc8fbc_b2841eb5",
+      "revId": "baf14561b086a7a2e94ba2f29f184eda4d2929a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07b671a0_90dc079d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "baf14561b086a7a2e94ba2f29f184eda4d2929a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c869765_89072299",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/dut-list.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-28T17:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b671a0_90dc079d",
+      "revId": "baf14561b086a7a2e94ba2f29f184eda4d2929a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
