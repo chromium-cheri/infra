@@ -69,7 +69,10 @@ def builder(
       extra_dimensions=None,
 
       # Triggering relations.
-      triggered_by=None
+      triggered_by=None,
+
+      # LUCI-Notify config.
+      notifies=None
   ):
   """Defines a basic infra builder (CI or Try).
 
@@ -116,6 +119,7 @@ def builder(
       schedule = schedule,
       task_template_canary_percentage = 30,
       triggered_by = triggered_by,
+      notifies = notifies,
   )
 
 
