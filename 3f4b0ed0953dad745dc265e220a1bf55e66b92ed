@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "c082a387_307a4090",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:33:29Z",
+      "side": 1,
+      "message": "Perhaps the right grammar is \u0027;\u0027, but I\u0027d rather not make this inconsistent with all the other errors below.",
+      "parentUuid": "20e6ac0f_ee138c90",
+      "range": {
+        "startLine": 41,
+        "startChar": 59,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82fbb3b2_41084f2d",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92cc7da_7b535ab9",
+      "range": {
+        "startLine": 41,
+        "startChar": 76,
+        "endLine": 41,
+        "endChar": 81
+      },
+      "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3242f75e_ff455002",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "247759ef_cb34f15b",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3242f75e_ff455002",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 20
+      },
+      "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "932416f9_7542750a",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/rtd_names_repeated.input",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a611ec_2fc64a59",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7de0ae4c_21b79a55",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_names_repeated.input",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86f2380_1b5be8c7",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_names_repeated.input",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-28T22:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de0ae4c_21b79a55",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "3f4b0ed0953dad745dc265e220a1bf55e66b92ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
