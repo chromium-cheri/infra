@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c821f0ca_12cd7086",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-04-28T17:33:48Z",
+      "side": 1,
+      "message": "Do we need a DocString for these?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 37
+      },
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
