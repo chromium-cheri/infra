@@ -23,6 +23,30 @@
       "revId": "7db6db58a08ac3074204c100782c5c639891a95c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e4d51f_2d02f6f2",
+        "filename": "go/src/infra/tools/vpython/testdata/bad_cwd/math.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-28T01:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66b1292_81eafc86",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "7db6db58a08ac3074204c100782c5c639891a95c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
