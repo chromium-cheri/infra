@@ -93,9 +93,6 @@ class HostingHome(servlet.Servlet):
     try:
       project = self.services.project.GetProjectByName(mr.cnxn, project_name)
     except exceptions.NoSuchProjectException:
-      pass
-
-    if not project:
       return 'Domain default project %s not found' % project_name
 
     if not permissions.UserCanViewProject(
