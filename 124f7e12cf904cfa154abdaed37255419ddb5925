@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "a709bbb6_244c2621",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-28T22:42:37Z",
+      "side": 1,
+      "message": "If you are interested in only keys. you can try this -\nquery :\u003d datastore.NewQuery(\"Asset\").KeysOnly()\n\nhttps://cloud.google.com/datastore/docs/concepts/queries#projection_queries",
+      "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b315391b_5d921561",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-28T22:42:37Z",
+      "side": 1,
+      "message": "You can check the error to make sure it is \"Entity not found error\".\n\t\tif datastore.IsErrNoSuchEntity(err) {\n\t\t\t...\n\t\t}",
+      "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d796e69_1a71756e",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
