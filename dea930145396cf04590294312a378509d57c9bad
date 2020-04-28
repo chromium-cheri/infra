@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baeba942_047a6f37",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T01:39:48Z",
+      "side": 1,
+      "message": "FYI, this function and tests are copied and pasted from https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/sitewide/hostinghome.py;l\u003d86?q\u003d_MaybeRedirectToDomainDefaultProject\u0026sq\u003d\n\nI\u0027m making a pragmatic call to duplicate rather than refactor shared code since this code will never be used anywhere else and hostinghome.py will eventually be deleted, so combining the code paths seems like it\u0027d add more complexity than it\u0027s worth.",
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
