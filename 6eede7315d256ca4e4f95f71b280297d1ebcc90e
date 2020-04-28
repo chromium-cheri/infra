@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3512786f_0da5c738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-28T00:52:35Z",
+      "side": 1,
+      "message": "nit: Capitalize.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c6fa84_102d94b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-28T00:52:35Z",
+      "side": 1,
+      "message": "Can we describe the intention of this change in commit message?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc4fc22_ddf9b629",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-28T00:52:35Z",
+      "side": 1,
+      "message": "nit: Style guide: \"Certain aspects of a function should be documented in special sections, listed below. Each section begins with a heading line, which ends with a colon. All sections other than the heading should maintain a hanging indent of two or four spaces (be consistent within a file).\" \nhttp://google.github.io/styleguide/pyguide.html#383-functions-and-methods\n\nCan we change this to:\n\"\nReturns:\n  row (dict): A dict whose keys are column names and values are column values\n    corresponding to the schema of the disabled tests bigquery table.\n\"?",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41d887a_f7fdd63f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-28T00:52:35Z",
+      "side": 1,
+      "message": "nit: typo.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 15
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71bd830c_0368c63a",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-28T00:52:35Z",
+      "side": 1,
+      "message": "nit: These three double quotes seem should be in a new line when the docstring has more than one summary sentence. This is true in most existing code however I didn\u0027t find a sentence in style guide describing this.",
+      "range": {
+        "startLine": 120,
+        "startChar": 67,
+        "endLine": 120,
+        "endChar": 71
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06347cb0_3fc0531f",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-28T00:52:35Z",
+      "side": 1,
+      "message": "nit: These logic are almost the same as what\u0027s in |_GetChromiumDirectoryToComponentMapping|. Perhaps we can have another util method which does the logic, and call that method from |_GetChromiumDirectoryToComponentMapping| and |_GetChromiumDirectoryToTeamMapping|, with \u0027dir-to-component\u0027 or \u0027dir-to-team\u0027 passed to util as parameter.",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 15
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2981dc_bbe11c1f",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-28T00:52:35Z",
+      "side": 1,
+      "message": "nit: This logic is duplicated in |GetTestComponentFromLocation|, |GetTestDirectoryFromLocation| and |GetTestTeamFromLocation|. Can we make |GetTestComponentFromLocation| and |GetTestTeamFromLocation| call |GetTestDirectoryFromLocation| to eliminate duplicate code?",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 47
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
