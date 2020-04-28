@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0c91981_a80c3083",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-28T19:33:35Z",
+      "side": 1,
+      "message": "Did you test that if len(entities)\u003d1, err.(errors.MultiError) can still be used? I think we have several cases that we don\u0027t check the length and directly use `err.(errors.MultiError)`...",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "9aff1069a8e03ddaf8077c33d749551eff717c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
