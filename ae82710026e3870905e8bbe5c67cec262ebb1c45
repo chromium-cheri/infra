@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "b4cd0ae3_8840d293",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-28T18:43:05Z",
+      "side": 1,
+      "message": "Is this for line length considerations?",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 45
+      },
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "037a4307_9e929c99",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-28T18:43:05Z",
+      "side": 1,
+      "message": "Since all three conditions would have a project-container div, can this be refactored to to not have redundant statements of \u003cdiv class\u003d\u0027project-container\"\u003e?\n\nIt also seems weird that the shadowDOM content would have a different top level shape ie the first two only have one div, whereas the last one has a \u003ch2\u003e followed by a \u003cdiv\u003e. This might not matter at all, and simply be my penchant for consistency.",
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a890024_5e0bd5e8",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-28T18:43:05Z",
+      "side": 1,
+      "message": "Question: is _isFetching sufficient? I suppose we can be fetching stars?",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c821f0ca_12cd7086",
         "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
         "patchSetId": 2
@@ -19,6 +82,23 @@
         "endLine": 191,
         "endChar": 37
       },
+      "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50433633_2f152760",
+        "filename": "appengine/monorail/static_src/elements/projects/mr-projects-page/mr-projects-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-28T18:43:05Z",
+      "side": 1,
+      "message": "I have a small concern here and maybe a better established pattern might explain better:\n\nI believe this is what would happen as currently written:\nfirstUpdated triggers after the first render.\nIn this case, the first render will show \"No projects found.\" since _isFetchingProjects initializes to false, and this._projects \u003d []\nIn this firstUpdated, we trigger an XHR fetch, which updates _isFetchingProjects and causes a second render cycle.\n\nI think it\u0027s canoically correct to initialize with empty page, but users might see a brief flash of the empty page on initial load, and then see the loading message; strange behavior if you ask me.\n\nI haven\u0027t thought this through, but can this be optimized into 1 render cycle by calling fetch on connectedCallback and avoid the flash?\n\nOn a separate but related thought: what happens if the user has already been to the projects page, meaning the store is already populated with list of projects, and the user navigates from SPA --\u003e SPA back to the projects list page? Would they see a brief flash of the previous list of projects and then be greeted by a loading screen?",
       "revId": "ae82710026e3870905e8bbe5c67cec262ebb1c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
