@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "df48924d_eb5ccf80",
+        "filename": "go/src/infra/libs/fleet/registration/machine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-28T21:59:24Z",
+      "side": 1,
+      "message": "https://aip.dev/122#fields-representing-resource-names",
+      "parentUuid": "ea0ccff5_08aab963",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "5695b825aa3291a41e26f87422cb4ce84bafecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21f47394_cc9cb430",
         "filename": "go/src/infra/libs/fleet/registration/machine_test.go",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-28T17:42:09Z",
       "side": 1,
       "message": "Might be a good idea to test invalid id (\"\")",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "5695b825aa3291a41e26f87422cb4ce84bafecb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86b64873_e29ceb1a",
+        "filename": "go/src/infra/libs/fleet/registration/machine_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-04-28T21:59:24Z",
+      "side": 1,
+      "message": "Added validation at grpc layer to validate input and throw error. Added test case in grpc layer in registration.go.\nAdding invalid case here as well.",
+      "parentUuid": "21f47394_cc9cb430",
       "range": {
         "startLine": 54,
         "startChar": 0,
