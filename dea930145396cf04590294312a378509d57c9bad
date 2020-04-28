@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "399dcaf5_063e760c",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T19:34:57Z",
+      "side": 1,
+      "message": "I learned while testing that self.request and mr.request seemed to use the same object, but it was easier to fake mr.request than self.request since mr was a parameter while self.request was an instance variable. \n\nWhen I looked through the code, mr.request seemed to be used more often in downstream Servlet code while self.request seemed to mostly be used in upstream code (ie: the base Servlet class). So I came to the conclusion that maybe using mr.request was better. But I\u0027m not 100% sure here.",
+      "parentUuid": "c685abd3_8603a8e3",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1fcf16fe_d01a92a9",
         "filename": "appengine/monorail/tracker/webcomponentspage.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-28T16:44:28Z",
       "side": 1,
       "message": "it\u0027s maybe worth noting that this also executes a redirect, which seems like a pretty unexpected side effect of gathering page data.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 75
+      },
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "051a0046_cbe260f4",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T19:34:57Z",
+      "side": 1,
+      "message": "Done, great point!",
+      "parentUuid": "1fcf16fe_d01a92a9",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -83,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "138084c6_1ed89154",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T19:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8c9cb7_dcb4271a",
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8520d6d4_4c2e5184",
         "filename": "appengine/monorail/tracker/webcomponentspage.py",
         "patchSetId": 1
@@ -94,6 +160,30 @@
       "writtenOn": "2020-04-28T16:44:28Z",
       "side": 1,
       "message": "I think this can go in the except block.\nThis would also make the project \u003d None statement unnecessary\n\nSince you copied this code, it may not be worth it to change it.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02e8b657_64668feb",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-04-28T19:34:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8520d6d4_4c2e5184",
       "range": {
         "startLine": 91,
         "startChar": 4,
