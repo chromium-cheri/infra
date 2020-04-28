@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "007bf90b_e8fc101b",
+        "filename": "go/src/infra/appengine/unified-fleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T17:07:19Z",
+      "side": 1,
+      "message": "Trailing Whitespace",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "5483d07ee15d873ee6314ddbd69c1a41760437fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ad7bbe_de8b04af",
+        "filename": "go/src/infra/appengine/unified-fleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T17:07:19Z",
+      "side": 1,
+      "message": "Trailing whitespace",
+      "revId": "5483d07ee15d873ee6314ddbd69c1a41760437fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
