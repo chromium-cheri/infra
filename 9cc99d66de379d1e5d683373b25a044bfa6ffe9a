@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc0f5ccf_531bf6e2",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-28T16:03:15Z",
+      "side": 1,
+      "message": "Given these style guides\n\nhttp://google.github.io/styleguide/pyguide.html#27-comprehensions--generator-expressions\nhttps://engdoc.corp.google.com/eng/doc/devguide/py/totw/010.md?cl\u003dhead\n\nI think the following would be more readable with just one extra line.\n```\napi_project_stars \u003d []\nfor project in projects:\n  name\u003drnc.ConvertProjectStarName(\n    self.cnxn, user_id, proj.project_id, self.services)\n  star \u003d user_objects_pb2.ProjectStar(name\u003dname)\n  api_project_stars.append(star)\nreturn api_project_stars\n```",
+      "revId": "9cc99d66de379d1e5d683373b25a044bfa6ffe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
