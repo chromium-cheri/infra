@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0138b987_9495e6e3",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T21:05:59Z",
+      "side": 1,
+      "message": "just want to make sure I understand: this isn\u0027t covered by the /projects\u003cunused:.*\u003e below?\n\n(sorry i don\u0027t yet fully understand the logic here)",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 74
+      },
+      "revId": "ec20f684a5f3b3c30a27ae6e3a359e1759e9d293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f8d1047_4d1a3271",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T21:05:59Z",
+      "side": 1,
+      "message": "Note: in testing (prod) I found the following lead to weird dead pages\n\nhttps://bugs.chromium.org/projectssssssssssssssssssssssssssssss\nhttps://bugs.chromium.org/projects/jlksda",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 79
+      },
+      "revId": "ec20f684a5f3b3c30a27ae6e3a359e1759e9d293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6f552f_d4d3b7d9",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-28T21:05:59Z",
+      "side": 1,
+      "message": "since this code does have a future, I guess it\u0027s a good time to add \"type:\" comments to these functions",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "ec20f684a5f3b3c30a27ae6e3a359e1759e9d293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
