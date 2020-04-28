@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b581e6_eb9343a1",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-28T22:15:13Z",
+      "side": 1,
+      "message": "this list of approvers is just the set of ~default approvers~ that are set in ApprovalValue.approvers when an Issue\u0027s ApprovalValue is first created. After that they can be changed on an issue by issue basis. \n\nWe should communicate that here somehow, more elegantly than my first two sentences.\n\n```List of default approvers used when an issue\u0027s ApprovalValue is first created.```\nor something",
+      "revId": "23e95b395481434c846342ecdd19b9df789704ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
