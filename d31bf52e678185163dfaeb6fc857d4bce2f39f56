@@ -22,6 +22,30 @@
       "revId": "d31bf52e678185163dfaeb6fc857d4bce2f39f56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5beddc7_48854dfc",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-28T23:08:51Z",
+      "side": 1,
+      "message": "No, I haven\u0027t. Where do I do it?",
+      "parentUuid": "2a88fbe5_36f9d2bb",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "d31bf52e678185163dfaeb6fc857d4bce2f39f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
