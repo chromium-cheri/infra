@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f2a8ea9_7a2af165",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-29T20:28:07Z",
+      "side": 1,
+      "message": "I don\u0027t like taking the entire *worker.Command as a parameter when the only thing we need from it is the LogDogAnnotationUrl.\n\nCan we change the type of combineTags to something like the following?\n\n```\nfunc (tc *TaskCreator) combineTags(string toolName, logdogUrl string, customTags []string) []string\n```\n\nI think three params is okay, if it gets to four we can put the parameters in a struct. I defer to Allen\u0027s or Xixuan\u0027s judgment if they disagree.",
+      "revId": "eccd3121d865b48f0767db368ba609fc80471bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3500834b_48ddb5cc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-29T20:28:07Z",
+      "side": 1,
+      "message": "Please add a unit test for the combineTags method.",
+      "revId": "eccd3121d865b48f0767db368ba609fc80471bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
