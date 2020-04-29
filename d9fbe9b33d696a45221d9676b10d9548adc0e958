@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeb9e7bd_42a8873b",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_condition_unknown_ident.golden",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-04-29T18:27:09Z",
+      "side": 1,
+      "message": "A bit unfortunate that cel uses unicode in error strings.\n\nWe\u0027re sending this to the terminal, so it should be ASCII to keep things sane.\n\nThis somehow stems from https://github.com/google/cel-go/blob/6dec3978cec6991648a9feb68f2be347439dceef/common/source.go#L74",
+      "range": {
+        "startLine": 4,
+        "startChar": 10,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "d9fbe9b33d696a45221d9676b10d9548adc0e958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
