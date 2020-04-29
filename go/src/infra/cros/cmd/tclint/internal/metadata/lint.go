@@ -13,6 +13,8 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/google/cel-go/cel"
+	"github.com/google/cel-go/checker/decls"
 	"go.chromium.org/chromiumos/config/go/api/test/metadata/v1"
 )
 
@@ -71,7 +73,12 @@ func lintRTDName(name string) Result {
 }
 
 func lintTest(test *metadata.Test, rtdName string) Result {
-	return lintTestName(test.GetName(), rtdName)
+	result := lintTestName(test.GetName(), rtdName)
+	tag := fmt.Sprintf("Test '%s'", test.GetName())
+	if test.DutCondition != nil {
+		result.MergeWithContext(lintDUTCondition(test.DutCondition), tag)
+	}
+	return result
 }
 
 func lintTestName(name string, rtdName string) Result {
@@ -166,4 +173,40 @@ func isASCII(s string) bool {
 		}
 	}
 	return true
+}
+
+func lintDUTCondition(cond *metadata.DUTCondition) Result {
+	result := Result{}
+	if cond.Expression == "" {
+		result.AppendError("dut_condition: expression must be non-empty. Instead, remove the dut_condition entirely.")
+		return result
+	}
+
+	scopeT := decls.NewObjectType("chromiumos.config.api.test.metadata.v1.DUTCondition.Scope")
+	scopeV := &metadata.DUTCondition_Scope{}
+	env, err := cel.NewEnv(
+		cel.Container("chromiumos.config.api"),
+		cel.Types(scopeV),
+		cel.Declarations(
+			decls.NewIdent("scope", scopeT, nil),
+		),
+	)
+	if err != nil {
+		// Failure to setup the environment is a programming error that we never
+		// expect to recover from.
+		panic(err)
+	}
+	ast, iss := env.Compile(cond.Expression)
+	if iss.Err() != nil {
+		// Reported issues are frequently displayed on multiple lines.
+		// Adding a leading newline makes the multi-line display easier to read.
+		result.AppendError("dut_condition: parse expression: \n%s", iss.String())
+		return result
+	}
+	if _, iss := env.Check(ast); iss.Err() != nil {
+		// Reported issues are frequently displayed on multiple lines.
+		// Adding a leading newline makes the multi-line display easier to read.
+		result.AppendError("dut_condition: parse expression: \n%s", iss.String())
+	}
+	return result
 }

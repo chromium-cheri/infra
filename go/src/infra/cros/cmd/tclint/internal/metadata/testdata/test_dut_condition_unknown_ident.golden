@@ -1,0 +1,7 @@
+[
+"## Errors ##",
+"Test 'remoteTestDrivers/tauto/tests/foo': dut_condition: parse expression: ",
+"  ERROR: \u003cinput\u003e:1:1: undeclared reference to 'scopes' (in container 'chromiumos.config.api')",
+"   | scopes.setup.peripheral.servo.present",
+"   | ^"
+]
