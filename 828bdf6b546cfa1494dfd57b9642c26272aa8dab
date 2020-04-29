@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0be21384_02b2948b",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-29T19:20:44Z",
+      "side": 1,
+      "message": "nit:capital W and maybe \"fileAllowlist\" instead; no strong preference.",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaff20d8_d66b32f0",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-29T19:20:44Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with Tricium: do we need to log at different verbosity levels to avoid logs that are too verbose by default?",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df4c8dcd_8cd0f024",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-29T19:20:44Z",
+      "side": 1,
+      "message": "I think the linter would have complained that this should be checkHttps? Not sure.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c79f9941_ddfc3855",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-04-29T19:20:44Z",
+      "side": 1,
+      "message": "nit: I think that this and below aren\u0027t needed?",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
