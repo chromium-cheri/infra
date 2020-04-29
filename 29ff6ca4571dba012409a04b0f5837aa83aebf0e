@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "0a95c398_d9c1f1af",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Thanks for the comment. I plan to add tests in the next CL.",
+      "parentUuid": "00b2338a_e945d99b",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb163a44_824bd31b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
@@ -57,6 +75,30 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6436bb94_4b39f17b",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb163a44_824bd31b",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "43906850_03038c62",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Why should they be public ? Any specific reason ? I have not added _GetChromiumWATCHLISTS() function.",
+      "parentUuid": "27de919c_c595182e",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6be31e3_ed154e06",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
@@ -94,6 +160,30 @@
       "writtenOn": "2020-04-29T20:51:47Z",
       "side": 1,
       "message": "\u0027event\u0027 dataset is for Findit events, I don\u0027t think disabled tests should belong there",
+      "range": {
+        "startLine": 109,
+        "startChar": 72,
+        "endLine": 109,
+        "endChar": 78
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b59ffecb_200c4b73",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Should this be moved to test_results-hrd ?",
+      "parentUuid": "f6be31e3_ed154e06",
       "range": {
         "startLine": 109,
         "startChar": 72,
@@ -129,6 +219,30 @@
     },
     {
       "key": {
+        "uuid": "ee9f3d98_47fa4ff9",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "This is because the table has \"build_id\" column as a String.",
+      "parentUuid": "efc719ea_ece7b500",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff9d5c46_e5b247c4",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -152,6 +266,30 @@
     },
     {
       "key": {
+        "uuid": "faf6ee1e_08dabebe",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9d5c46_e5b247c4",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68ec1ea7_39149541",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -166,6 +304,24 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b2796a3_836dd99e",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ec1ea7_39149541",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -192,6 +348,30 @@
     },
     {
       "key": {
+        "uuid": "59351b90_db1928c6",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae984f3_f29e43cb",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "329f76d5_cba20c0d",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -212,6 +392,30 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9166766f_22852e67",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "This code change is done.",
+      "parentUuid": "329f76d5_cba20c0d",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -238,6 +442,30 @@
     },
     {
       "key": {
+        "uuid": "804b33e0_73395b8f",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Changed \"mapping\" to \"mapping_name\", since it returns dict.",
+      "parentUuid": "709d4f23_b679c634",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35ec68a_de4ac838",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -258,6 +486,30 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a07335a_e4b70461",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Make sense . Will change the variable to something like \"dict_item\"",
+      "parentUuid": "a35ec68a_de4ac838",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -284,6 +536,30 @@
     },
     {
       "key": {
+        "uuid": "5a94a78f_7c6dff9b",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Yes this code returns the directory of the file.",
+      "parentUuid": "d3e377d6_f5a0e80a",
+      "range": {
+        "startLine": 176,
+        "startChar": 32,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16f91319_abeb146d",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -304,6 +580,30 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d88cf43e_f2521371",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-04-29T23:50:21Z",
+      "side": 1,
+      "message": "Would it hurt keeping the while loop ?",
+      "parentUuid": "16f91319_abeb146d",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 35
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
