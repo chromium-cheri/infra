@@ -16,6 +16,24 @@
       "revId": "9efe84591d6ac381e11cf433d79d49ff7f0b9cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35458f62_b51bd904",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-29T19:25:09Z",
+      "side": 1,
+      "message": "Yup 😞. Realised the issue after writing a response to you. It would still not look good writing a query here, I\u0027d prefer creating a new API in libs for this",
+      "parentUuid": "cee7bbd7_94e8b26d",
+      "revId": "9efe84591d6ac381e11cf433d79d49ff7f0b9cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
