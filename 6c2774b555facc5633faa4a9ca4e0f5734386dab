@@ -46,6 +46,30 @@
       "revId": "6c2774b555facc5633faa4a9ca4e0f5734386dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bfe1e38_6adfe5d3",
+        "filename": "recipes/recipes/recipe_autoroller.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-04-29T18:10:59Z",
+      "side": 1,
+      "message": "Yes, and yes, but there\u0027s nothing announced yet, so don\u0027t sweat it :)",
+      "parentUuid": "32dce39c_e78b3850",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "6c2774b555facc5633faa4a9ca4e0f5734386dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
