@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19b2975f_ddf7e4a4",
+        "filename": "appengine/monorail/api/v1/api_proto/project_objects.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-29T00:11:53Z",
+      "side": 1,
+      "message": "IMMUTABLE? or are we rebasing the other CL and adding it there?",
+      "range": {
+        "startLine": 314,
+        "startChar": 2,
+        "endLine": 314,
+        "endChar": 26
+      },
+      "revId": "102031c00766fbf16090952c851c913c8bc2fbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
