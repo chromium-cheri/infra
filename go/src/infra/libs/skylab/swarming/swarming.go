@@ -158,7 +158,7 @@ func (c *Client) GetActiveLeaseTasksForBoard(ctx context.Context, board string) 
 // hostname cannot be empty.
 func (c *Client) GetActiveLeaseTasksForHost(ctx context.Context, hostname string) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
 	var dims = map[string]string{
-		"dut_name":    hostname,
+		"id":          fmt.Sprintf("crossk-%s", hostname),
 		"skylab-tool": "lease",
 	}
 	return c.getActiveLeaseTasksForDimensions(ctx, dims)
