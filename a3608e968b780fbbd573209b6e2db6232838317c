@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd497918_36d23d48",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1143487
+      },
+      "writtenOn": "2020-04-29T15:48:52Z",
+      "side": 0,
+      "message": "Was this added for something else? I already removed the dependency from https://chromium.googlesource.com/chromium/tools/build/+/refs/heads/master/infra/config/recipes.cfg",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "a3608e968b780fbbd573209b6e2db6232838317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
