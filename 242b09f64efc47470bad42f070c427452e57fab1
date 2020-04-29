@@ -22,6 +22,99 @@
       "revId": "242b09f64efc47470bad42f070c427452e57fab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a617651b_e27c8e61",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-29T20:40:17Z",
+      "side": 1,
+      "message": "First response\n---\nGreat explanation.\n\nMay be worth a little comment in the method definition regarding why we\u0027re offering this method but not the standard list method.\n\nRe: name. FilterHotlists?\n\n\n----\nAfter a bit more thought\n----\nIt\u0027s not clear to me that we really expect this method will need to evolve that much in the future.\n\nI think three specific methods might be better (or at least two, with a separate one for RecentlyVisited as it is quite different in behavior).\n\nIf we need more flexibility in the future, a real List method with normal filtering syntax should be strongly considered.\n\nIn summary, I\u0027m leaning against this proposed route, but I could definitely still be convinced otherwise (e.g. if we expect some number of specific filters to be added in the upcoming quarters)",
+      "parentUuid": "ff1b8f1c_5adacfda",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 20
+      },
+      "revId": "242b09f64efc47470bad42f070c427452e57fab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "481b1cd4_05a4d3b5",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-29T20:40:17Z",
+      "side": 1,
+      "message": "exactly one?",
+      "range": {
+        "startLine": 244,
+        "startChar": 22,
+        "endLine": 244,
+        "endChar": 34
+      },
+      "revId": "242b09f64efc47470bad42f070c427452e57fab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9276d9_53e411f8",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-29T20:40:17Z",
+      "side": 1,
+      "message": "maybe a ListRecentHotlistsRequest for this?",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 74
+      },
+      "revId": "242b09f64efc47470bad42f070c427452e57fab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a661b6_92282d85",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-04-29T20:40:17Z",
+      "side": 1,
+      "message": "we may want another name for this e.g. criteria, because we don\u0027t support full filtering syntax. https://aip.dev/160 \n\nAthough it could be argued we can ignore the MUST because this isn\u0027t a List method, it seems like we should still choose another name so there isn\u0027t inconsistent expectations from the user.",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 18
+      },
+      "revId": "242b09f64efc47470bad42f070c427452e57fab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
