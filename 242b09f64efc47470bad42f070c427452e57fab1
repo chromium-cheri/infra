@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff1b8f1c_5adacfda",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-29T01:47:37Z",
+      "side": 1,
+      "message": "\"Why GatherHotlists?\"\n\nBecause I did not find SearchHotlists or ListHotlists appropriate.\n\n\"Why not ListHotlists?\"\n\n1) https://aip.dev/132\nwe can have a `filter_by` field but it \"must not\" be required.\n2) Hotlists (hotlists/hotlist_id) are a top-level resource so if filter_by is empty, we would return ALL hotlists that exist.\n\nIf we give a way for users to fetch a bunch of hotlists, I want to require some user-given filter. I do not want to allow someone to fetch ALL hotlists.\n\n\"Why not SearchHotlists?\"\n\nI don\u0027t think \"search\" is accurate. also because SearchIssues exists, I would feel inclined for SearchHotlists to have the same fields. `SearchHotlists.query` does not seem appropriate. SearchIssues.query allows for an actual query of any fields or free text and has some more sophisticated query language rules.\n\n\"Why not have GatherHotlists.members, GatherHotlists.issues?\"\nSo we can add future filter options easily\n\n\"Why not allow for several issues/members at a time: filter_by: `member:user1.name,user2.name,user3.name` ?\"\ndon\u0027t need it now. can add in the future w/out changing this proto\n\n\"Why not `member:\u003cemail\u003e`? resource name seems to make more sense if it were GatherHotlists.member.\"\n\nIf we\u0027re going to use this for the User profile page, the logged in user may not have permission to view the full email of the user they\u0027re viewing.\naccepting a resource name of the form \"users/111\" or \"users/user_1@mail.com\" would work for this.\n\nOpen to rpc and field naming feedback",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 20
+      },
+      "revId": "242b09f64efc47470bad42f070c427452e57fab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
