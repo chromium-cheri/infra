@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0d26d89e_2d62521c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-29T00:36:06Z",
+      "side": 1,
+      "message": "You may check the example in style guide:http://google.github.io/styleguide/pyguide.html#doc-function-returns. Return section looks like following:\n\"\nReturns:\n    A dict mapping keys to the corresponding table row data\n    fetched. \n\"\n\nHowever, if you treat this sentence as the description paragraph in docstring, it looks fine. (I\u0027m not sure about what the rules mean. Please read the section and judge by your understanding.)",
+      "parentUuid": "8f9a97ac_ee76569c",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c41d887a_f7fdd63f",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 2
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "78175a19_6f604123",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-29T00:36:06Z",
+      "side": 1,
+      "message": "I think it\u0027s fine if we don\u0027t find a sentence for this in style guide.",
+      "parentUuid": "7aad808e_3baece60",
+      "range": {
+        "startLine": 120,
+        "startChar": 67,
+        "endLine": 120,
+        "endChar": 71
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06347cb0_3fc0531f",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 2
@@ -328,6 +376,30 @@
       "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be53973a_0f60a7e0",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-29T00:36:06Z",
+      "side": 1,
+      "message": "Thanks, I see what\u0027s going on here. I think there are ways to make this cleaner, but might sacrifice readability.",
+      "parentUuid": "6c3f4732_8226d91e",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 47
+      },
+      "revId": "6eede7315d256ca4e4f95f71b280297d1ebcc90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

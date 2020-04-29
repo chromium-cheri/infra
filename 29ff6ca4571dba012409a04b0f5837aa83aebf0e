@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff9d5c46_e5b247c4",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-29T00:36:06Z",
+      "side": 1,
+      "message": "Can just change to:\nreturn _GetChromiumMapping(\u0027dir-to-component\u0027) to reduce line of code. No need to declare var before fist assignment in python.\n\nnit: If |_GetChromiumDirectoryToComponentMapping| API is for internal use only, we can just change from |test_tag_util._GetChromiumDirectoryToComponentMapping()| to |test_tag_util._GetChromiumMapping(\u0027dir-to-component\u0027)| to further reduce length of code.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae984f3_f29e43cb",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-29T00:36:06Z",
+      "side": 1,
+      "message": "ditto as comments for |_GetChromiumDirectoryToComponentMapping|.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "709d4f23_b679c634",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-04-29T00:36:06Z",
+      "side": 1,
+      "message": "Use |mapping_key| or another name to distinguish from |mapping|, since this is a str key but not a mapping.",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
