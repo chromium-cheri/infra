@@ -13,6 +13,8 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/google/cel-go/cel"
+	"github.com/google/cel-go/checker/decls"
 	"go.chromium.org/chromiumos/config/go/api/test/metadata/v1"
 )
 
@@ -166,4 +168,25 @@ func isASCII(s string) bool {
 		}
 	}
 	return true
+}
+
+func lintDUTCondition(c *metadata.DUTCondition) {
+	scope := &metadata.DUTCondition_Scope{}
+	env, err := cel.NewEnv(
+		cel.Types(scope),
+		cel.Declarations(
+			decls.NewIdent("i", decls.String, nil),
+		),
+	)
+	if err != nil {
+		panic(err)
+	}
+	ast, iss := env.Compile(c.Expression)
+	if iss.Err() != nil {
+		panic(iss.Err())
+	}
+	if _, iss := env.Check(ast); iss.Err() != nil {
+		panic(iss.Err())
+	}
+
 }
