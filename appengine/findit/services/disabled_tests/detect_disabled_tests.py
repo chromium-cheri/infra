@@ -71,6 +71,9 @@ def _ExecuteQuery(parameters=None):
     return query
 
   component_mapping = test_tag_util._GetChromiumDirectoryToComponentMapping()
+  team_mapping = test_tag_util._GetChromiumDirectoryToTeamMapping()
+  bigquery_rows = []
+
   watchlists = test_tag_util._GetChromiumWATCHLISTS()
 
   query = GetQuery()
@@ -80,12 +83,53 @@ def _ExecuteQuery(parameters=None):
       appengine_util.GetApplicationId(), query, parameters=parameters):
     total_rows += 1
     _CreateLocalTests(row, local_tests, component_mapping, watchlists)
+    step_name = row['step_name']
+    test_name = row['test_name']
+    build_id = row['build_id']
+    builder_name = row['builder_name']
+    test_location = test_tag_util.GetTestLocation(
+        build_id, step_name, test_name,
+        Flake.NormalizeStepName(build_id, step_name))
+    test_OS = step_util.GetOS(
+        build_id, builder_name, step_name, partial_match=True)
+    test_directory = test_tag_util.GetTestDirectoryFromLocation(test_location)
+    test_component = test_tag_util.GetTestComponentFromLocation(
+        test_location, component_mapping)
+    test_team = test_tag_util.GetTestTeamFromLocation(test_location,
+                                                      team_mapping)
+    bq_row = _CreateBigqueryRow(test_location, step_name, test_name, build_id,
+                                builder_name, test_OS, test_directory,
+                                test_component, test_team)
+    bigquery_rows.append(bq_row)
 
   assert total_rows > 0, '0 rows fetched for disabled tests from BigQuery.'
 
   logging.info('Total fetched %d rows for disabled tests from BigQuery.',
                total_rows)
+  bigquery_helper.ReportRowsToBigquery(bigquery_rows, 'findit-for-me', 'events',
+                                       'disabled_tests')
   return local_tests
+
+
+def _CreateBigqueryRow(test_location, step_name, test_name, build_id,
+                       builder_name, test_OS, test_directory, test_component,
+                       test_team):
+  """ Create a bigquery row for disabled tests.
+
+  Returns a dict whose keys are column names and values are column values
+  corresponding to the schema of the disabled tests bigquery table. """
+  row = {
+      'location': test_location,
+      'step_name': step_name,
+      'test_name': test_name,
+      'build_id': str(build_id),
+      'builder_name': builder_name,
+      'OS': test_OS,
+      'directory': test_directory,
+      'component': test_component,
+      'team': test_team
+  }
+  return row
 
 
 def _GetMemoryFlags(builder_name):
