@@ -19,6 +19,116 @@
     },
     {
       "key": {
+        "uuid": "db74de16_1536b13e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "00b2338a_e945d99b",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb163a44_824bd31b",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "nit: move this line to be closer to L82.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27de919c_c595182e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "These 3 functions from test_tag_util should not be private.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6be31e3_ed154e06",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "\u0027event\u0027 dataset is for Findit events, I don\u0027t think disabled tests should belong there",
+      "range": {
+        "startLine": 109,
+        "startChar": 72,
+        "endLine": 109,
+        "endChar": 78
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc719ea_ece7b500",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "What\u0027s reason to cast build_ids to string?",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff9d5c46_e5b247c4",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -36,6 +146,23 @@
         "endLine": 58,
         "endChar": 15
       },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ec1ea7_39149541",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "Since _GetChromiumMapping is already cached, this line can be removed, same for above",
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -65,6 +192,29 @@
     },
     {
       "key": {
+        "uuid": "329f76d5_cba20c0d",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "Can be simplified to \n\nreturn _GetChromiumMapping(\u0027dir-to-team\u0027) or {}\n\nSame for _GetChromiumDirectoryToComponentMapping.\n\n\nAnother alternative is to use empty dict instead of None as return value in _GetChromiumMapping",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "709d4f23_b679c634",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -81,6 +231,75 @@
         "startChar": 24,
         "endLine": 70,
         "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35ec68a_de4ac838",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "This function is shared by both _GetChromiumDirectoryToComponentMapping and _GetChromiumDirectoryToTeamMapping. So using team is not correct.",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e377d6_f5a0e80a",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "This is a bit vague to me, for a test file path as \"a/b/c/d.cc\", this function will return \"a/b/c\", is that what you want? If so, I think the docstring should be changed to \u0027the immediate directory\u0027 or some sort.",
+      "range": {
+        "startLine": 176,
+        "startChar": 32,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f91319_abeb146d",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-29T20:51:47Z",
+      "side": 1,
+      "message": "If only the immediate directory is needed, the while loop seems to be unnecessary.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 35
       },
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
