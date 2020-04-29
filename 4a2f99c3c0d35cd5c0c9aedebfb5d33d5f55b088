@@ -46,6 +46,30 @@
       "revId": "4a2f99c3c0d35cd5c0c9aedebfb5d33d5f55b088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099e752b_fa49982a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-29T18:50:07Z",
+      "side": 1,
+      "message": "Can you add the error msg in commit msg? People won\u0027t know what cause this change. (I re-run validate-config and knew about it)",
+      "parentUuid": "e8d237f3_89f728f9",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "4a2f99c3c0d35cd5c0c9aedebfb5d33d5f55b088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
