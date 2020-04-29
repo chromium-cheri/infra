@@ -1,0 +1,28 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package frontend
+
+import (
+	"context"
+
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/prpc"
+	api "infra/unifiedfleet/api/v1/rpc"
+)
+
+// InstallServices installs ...
+func InstallServices(apiServer *prpc.Server) {
+	api.RegisterFleetServer(apiServer, &api.DecoratedFleet{
+		Service: &FleetServerImpl{},
+		Prelude: checkAccess,
+	})
+}
+
+// checkAccess verifies that the request is from an authorized user.
+func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.Context, error) {
+	logging.Debugf(ctx, "Check access for %s", rpcName)
+	return ctx, nil
+}

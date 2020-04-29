@@ -1,0 +1,27 @@
+// Copyright 2020 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.proto;
+
+option go_package = "infra/unifiedfleet/api/v1/proto;ufspb";
+
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/field_behavior.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
+
+message Nic {
+    option (google.api.resource) = {
+        type: "unified-fleet-system.appspot.com/Nic"
+        pattern: "nics/{nic}"
+    };
+    // Unique serial_number or asset tag
+    // The format will be nics/XXX
+    string name = 1;
+    string mac_address = 2;
+    // Record the last update timestamp of this machine (In UTC timezone)
+    google.protobuf.Timestamp update_time = 3 [
+            (google.api.field_behavior) = OUTPUT_ONLY];
+}
