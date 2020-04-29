@@ -88,6 +88,11 @@ service Hotlists {
   //   editors from the hotlist.
   //   INVALID_ARGUMENT if any specified editors are not in the hotlist.
   rpc RemoveHotlistEditors (RemoveHotlistEditorsRequest) returns (google.protobuf.Empty) {}
+  // Searches for hotlists with the given filters.
+  //
+  // Raises:
+  //   INVALID_ARGUMENT if `page_token` is invalid or `filter_by` is missing or invalid.
+  rpc GatherHotlists (GatherHotlistsRequest) returns (GatherHotlistsResponse) {}
 }
 
 
@@ -229,4 +234,24 @@ message RemoveHotlistEditorsRequest {
   repeated string editors = 2 [
       (google.api.field_behavior) = REQUIRED,
       (google.api.resource_reference) = {type: "api.crbug.com/User"} ];
+}
+
+
+// Request message for a GatherHotlists call.
+// Next available tag: 2
+message GatherHotlistsRequest {
+  // The filter for what hotlists to return.
+  // `filter_by` must include one of the following filter strings
+  //   1) `member:<user.name>` for hotlists that user is a member of.
+  //   2) `recently visited` for the requester's recently visited hotlists
+  //   3) `issue:<issue.name>` for hotlists that have issue as a HotlistItem.
+  string filter_by = 1 [(google.api.field_behavior) = REQUIRED ];
+}
+
+
+// Response message for a GatherHotlists call.
+// Next available tag: 2
+message	GatherHotlistsResponse {
+  // The hotlists that match the request filter.
+  repeated Hotlist hotlists = 1;
 }
