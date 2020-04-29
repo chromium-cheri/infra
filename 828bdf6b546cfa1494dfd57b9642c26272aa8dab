@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e1fd11a_f6124717",
+        "filename": "go/src/infra/tricium/functions/https-check/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7926de4_11d92574",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d4bab70_ec7af2d6",
         "filename": "go/src/infra/tricium/functions/https-check/README.md",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a1ae86d9_fb7339e1",
+        "filename": "go/src/infra/tricium/functions/https-check/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4bab70_ec7af2d6",
+      "range": {
+        "startLine": 4,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97817c69_3bb5118b",
         "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f37a1a7_a6ade154",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97817c69_3bb5118b",
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0749f25a_827b06b1",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "good catch - fileAllowList is better.",
+      "parentUuid": "0be21384_02b2948b",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +213,30 @@
       "side": 1,
       "message": "Tricium analyzers currently all basically just use Printf and don\u0027t use different logging levels. This isn\u0027t ideal but it\u0027s OK. This goes to the \"raw output\" of the swarming task, e.g. https://chromium-swarm.appspot.com/task?id\u003d4be044285ace2110\n\nStrictly speaking, this isn\u0027t the most useful ever thing to log, since if it didn\u0027t fail with \"failed to read...\" then we could assume it read the input FILES data successfully. Anyway, I\u0027m OK with either keeping or removing this logging statement.",
       "parentUuid": "aaff20d8_d66b32f0",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0809f6fd_ee66cc0a",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "27064db7_797f51af",
       "range": {
         "startLine": 43,
         "startChar": 5,
@@ -182,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "a347ec9b_954debc1",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Yeah - the linter actually complained the other way around when I started with checkHttps",
+      "parentUuid": "34a3d04a_1401edba",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c79f9941_ddfc3855",
         "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
         "patchSetId": 3
@@ -205,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "e9d88ade_b6a677bd",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Needed for the Data_Comment struct since StartLine/EndLine StartChar/EndChar are all i32s and compiler complains that I can\u0027t use type int in the field.",
+      "parentUuid": "c79f9941_ddfc3855",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fca07b2_6dd895f7",
         "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
         "patchSetId": 3
@@ -219,6 +381,24 @@
       "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e53f7f9_480f01ad",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fca07b2_6dd895f7",
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -262,6 +442,48 @@
     },
     {
       "key": {
+        "uuid": "3101323f_0b5b0464",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "A quick round of grep/ag showed go/ g/ urls in public Markdown files; didn\u0027t recall seeing others.\n\nMy instinct is to leave as is, and then abstract out an array of internal hosts we want to exclude if there\u0027s more than this.",
+      "parentUuid": "f6d1ef4e_075c3d84",
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba269471_bde7e3cd",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6412e684_6b67e890",
+      "range": {
+        "startLine": 101,
+        "startChar": 48,
+        "endLine": 101,
+        "endChar": 50
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "def4fa0d_14c40a51",
         "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
         "patchSetId": 3
@@ -282,6 +504,30 @@
       "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06483809_a5c2f06f",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-04-29T20:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def4fa0d_14c40a51",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
