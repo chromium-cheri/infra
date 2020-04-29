@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "f7926de4_11d92574",
+        "filename": "go/src/infra/tricium/functions/https-check/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "Update year",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4bab70_ec7af2d6",
+        "filename": "go/src/infra/tricium/functions/https-check/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "Probably no need to mention this. If you update it to check other file types (like txt or files called just README etc.) then this would be out of date.",
+      "range": {
+        "startLine": 4,
+        "startChar": 29,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97817c69_3bb5118b",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "By convention, the first part of the category, i.e. the analyzer name, is camel-case and has no spaces, and matches the directory name of the analyzer.\n\nFor example this would be \"HttpsCheck\". (This is just a convention, not a hard requirement, so if you prefer, it could be something like HTTPSCheck.)",
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0be21384_02b2948b",
         "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
         "patchSetId": 3
@@ -48,6 +111,30 @@
     },
     {
       "key": {
+        "uuid": "27064db7_797f51af",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "Tricium analyzers currently all basically just use Printf and don\u0027t use different logging levels. This isn\u0027t ideal but it\u0027s OK. This goes to the \"raw output\" of the swarming task, e.g. https://chromium-swarm.appspot.com/task?id\u003d4be044285ace2110\n\nStrictly speaking, this isn\u0027t the most useful ever thing to log, since if it didn\u0027t fail with \"failed to read...\" then we could assume it read the input FILES data successfully. Anyway, I\u0027m OK with either keeping or removing this logging statement.",
+      "parentUuid": "aaff20d8_d66b32f0",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df4c8dcd_8cd0f024",
         "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
         "patchSetId": 3
@@ -71,6 +158,30 @@
     },
     {
       "key": {
+        "uuid": "34a3d04a_1401edba",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "In Go, it\u0027s typical to capitalize letters in an initialism like this (\"As an example: ServeHTTP not ServeHttp.\") So this is good as-is.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "parentUuid": "df4c8dcd_8cd0f024",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c79f9941_ddfc3855",
         "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
         "patchSetId": 3
@@ -87,6 +198,86 @@
         "startChar": 12,
         "endLine": 87,
         "endChar": 17
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fca07b2_6dd895f7",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "Nit: here and in other line comments like this, I slightly prefer capitalizing the first word and ending with a period.",
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6412e684_6b67e890",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "Style nit: no need to use parentheses here, as they\u0027re not used earlier in the line.",
+      "range": {
+        "startLine": 101,
+        "startChar": 48,
+        "endLine": 101,
+        "endChar": 50
+      },
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6d1ef4e_075c3d84",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "Are there any other special internal hosts like this that we want to exclude?\n\nI don\u0027t think it\u0027s common (or existent at all) in public chromium repos, but there could be others like \"b/\", \"c/\", \"o/\", \"t/\" etc. Also, \"goto/\" is another one that\u0027s the same as \"go/\".",
+      "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def4fa0d_14c40a51",
+        "filename": "go/src/infra/tricium/functions/https-check/https_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-29T20:00:50Z",
+      "side": 1,
+      "message": "URLs",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 39
       },
       "revId": "828bdf6b546cfa1494dfd57b9642c26272aa8dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
