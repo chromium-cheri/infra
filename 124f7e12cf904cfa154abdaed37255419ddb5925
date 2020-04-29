@@ -140,6 +140,24 @@
       "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "930eb7e2_64b814d4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-29T04:47:51Z",
+      "side": 1,
+      "message": "Ack, just saw the entity not found error part",
+      "parentUuid": "5a3bb7ae_b50da49c",
+      "revId": "124f7e12cf904cfa154abdaed37255419ddb5925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
