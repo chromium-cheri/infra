@@ -22,6 +22,30 @@
       "revId": "a3608e968b780fbbd573209b6e2db6232838317c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05bf9477_91899c96",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2020-04-29T15:53:44Z",
+      "side": 0,
+      "message": "It was added by the auto-roller here: http://crrev.com/c/2158307. The auto-roller automatically adds dependencies-of-dependencies to the recipes.cfg deps to make sure that rolls are consistent (for example, a repo\u0027s recipe_engine pinned version should generally be the same as the pinned recipe_engine version of its deps).\n\nI checked to make sure that it\u0027s not actually used by any recipes in this repo.",
+      "parentUuid": "fd497918_36d23d48",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "a3608e968b780fbbd573209b6e2db6232838317c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
