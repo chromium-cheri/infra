@@ -45,6 +45,30 @@
       "revId": "07161ef0ddb4cbd3c52eb19d7196c817452b3389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53f4a31b_dafe8429",
+        "filename": "go/patches/0001-Fix-edge-case-related-to-git-submodules-on-Windows.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-04-30T22:21:25Z",
+      "side": 1,
+      "message": "They don\u0027t do this below in \"git checkout-index\", so I\u0027m just being consistent... Also `path` contains magical $path expanded by `git submodules foreach`, not sure how well it works inside \u0027\u0027. Changed here only, we\u0027ll see.",
+      "parentUuid": "f4a367b5_34455fe0",
+      "range": {
+        "startLine": 28,
+        "startChar": 73,
+        "endLine": 28,
+        "endChar": 89
+      },
+      "revId": "07161ef0ddb4cbd3c52eb19d7196c817452b3389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
