@@ -226,6 +226,13 @@ class WorkEnv(object):
       raise permissions.PermissionException(
           'User is not allowed to view this field')
 
+  def _AssertUserCanEditUser(self, user):
+    """Make sure the user may edit the given user."""
+    if (not self.mc.perms.HasPerm(ADMINISTER_SITE)) or (
+        user.user_id != self.mc.auth.user_id):
+      raise permissions.PermissionException(
+          'User is not allowed to edit this user')
+
   ### Site methods
 
   # FUTURE: GetSiteReadOnlyState()
@@ -1938,6 +1945,71 @@ class WorkEnv(object):
     with self.mc.profiler.Phase('Unlink accounts'):
       self.services.user.UnlinkAccounts(self.mc.cnxn, parent_id, child_id)
 
+  def UpdateUser(self, user_id, vacation_message=None, user_prefs=None):
+    # type: (int, Optional[string], Optional[Collection[UserPrefValue]])
+    #        -> None
+    """Manages non-admin-only updates to a user's preferences and settings.
+
+      Note: To update the user's `banned` or `is_site_admin` fields use the
+            separate methods implemented below.
+
+    Args:
+      user_id: ID of the user we want to update.
+      vacation_message: if not None, the message to update the user's current
+        vacation message to.
+      user_prefs: UserPrefValues that should be set for the user.
+
+    Raises:
+      NoSuchUserException: There is not user with the given ID.
+      PermissionException: The logged-in user is now allowed to update the user.
+    """
+
+    user = self.GetUser(user_id)
+    self._AssertUserCanEditUser(user)
+
+    if (vacation_message, user_prefs) == (None, None):
+      return
+
+    # TODO(crbug/monorail/7630): send all `user_prefs` to UpdateUserPrefs()
+    # when remaining user preferences data is moved from the User table,
+    # and stored as booleans, to the UserPref table.
+    # current preferences stored in user:
+    # 'notify_issue_change', 'notify_starred_issue_change',
+    # 'notify_starred_ping', 'email_compact_subject', 'email_view_widget'
+
+    # For holding preferences that are stored in the UserPrefs table and
+    # should be set using SetUserPrefs().
+    stored_user_prefs = []
+    for pref in user_prefs:
+      if pref.name == 'notify_issue_change':
+        user.notify_issue_change = (pref.value == 'true')
+      elif pref.name == 'notify_starred_issue_change':
+        user.notify_starred_issue_change = (pref.value == 'true')
+      elif pref.name == 'notify_starred_ping':
+        user.notify_starred_ping = (pref.value == 'true')
+      elif pref.name == 'email_compact_subject':
+        user.email_compact_subject = (pref.value == 'true')
+      elif pref.name == 'email_view_widget':
+        user.email_view_widget = (pref.value == 'true')
+      else:
+        stored_user_prefs.append(pref)
+
+    if vacation_message is not None:
+      user.vacation_message = vacation_message
+
+    self.services.user.UpdateUser(self.mc.cnxn, user_id, user, commit=False)
+    if stored_user_prefs:
+      self.services.user.SetUserPrefs(
+          self.mc.cnxn, user_id, stored_user_prefs, commit=False)
+
+    self.mc.cnxn.Commit()
+
+  # FUTURE: Update user methods available to site admins only:
+  # UpdateUserBan(self, user_id, is_banned=None, banned_reason=None)
+  # UpdateUserSiteRole(self, user_id, is_site_admin)
+
+  # TODO(crbug/monorail/7629): should not be used for any v3 API paths and
+  # should be deleted once its usage in servlets and v0 API paths are removed.
   def UpdateUserSettings(self, user, **kwargs):
     """Update the preferences of the specified user.
 
