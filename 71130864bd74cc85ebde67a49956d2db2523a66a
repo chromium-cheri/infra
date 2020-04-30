@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21bf2fd8_682407f0",
+        "filename": "appengine/monorail/doc/userguide/concepts.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-30T03:56:12Z",
+      "side": 1,
+      "message": "Maybe start with an example use case so that the word \"approval\" and \"gate\" has more meaning.\nIe:\n\nSuppose you\u0027re working on launching a new feature. It\u0027s code complete and you\u0027re getting ready for dogfood launch, to be followed by general-availability launch. These launches require various stakeholders to sign off on the launch, aka \"approve\".\nTo launch as dogfood you\u0027ll need product manager\u0027s approval as well as UX designer\u0027s approval.\nTo launch as generally available you\u0027ll also need security team\u0027s approval.\n\nMonorail offers 2 concepts to help manage this type of problem:\n1) gate\n2) approval field\n\nIn the scenario above each launch (dogfood and GA) is a gate, and each stakeholder (PM, UX, and security) is the required approver in an approval field.\n\nHere\u0027s what that can look like: \u003cscreenshot\u003e",
+      "revId": "71130864bd74cc85ebde67a49956d2db2523a66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb06045_99985363",
+        "filename": "appengine/monorail/doc/userguide/concepts.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-04-30T03:56:12Z",
+      "side": 1,
+      "message": "Right off the bat there are already 2.5 new concepts: approval, gates, and maybe templates. I would expect the second paragraph to explain what they do, how might one use it prior to stating their limitations.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 46
+      },
+      "revId": "71130864bd74cc85ebde67a49956d2db2523a66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
