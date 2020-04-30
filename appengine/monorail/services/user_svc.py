@@ -415,7 +415,7 @@ class UserService(object):
 
   ### Updating user objects
 
-  def UpdateUser(self, cnxn, user_id, user):
+  def UpdateUser(self, cnxn, user_id, user, commit=True):
     """Store a user PB in the database.
 
     Args:
@@ -448,7 +448,8 @@ class UserService(object):
     # Start sending UPDATE statements, but don't COMMIT until the end.
     self.user_tbl.Update(cnxn, delta, user_id=user_id, commit=False)
 
-    cnxn.Commit()
+    if commit:
+      cnxn.Commit()
     self.user_2lc.InvalidateKeys(cnxn, [user_id])
 
   def UpdateUserBan(
@@ -582,7 +583,7 @@ class UserService(object):
   # Settings are details about a user account that are usually needed
   # every time that user is displayed to another user.
 
-  # TODO(jrobbins): Move most of these into UserPrefs.
+  # TODO(crbug/monorail/7630): Move most of these into UserPrefs.
   def UpdateUserSettings(
       self, cnxn, user_id, user, notify=None, notify_starred=None,
       email_compact_subject=None, email_view_widget=None,
@@ -668,11 +669,14 @@ class UserService(object):
       user_prefs = user_pb2.UserPrefs()
     return user_prefs
 
-  def SetUserPrefs(self, cnxn, user_id, pref_values):
+  def SetUserPrefs(self, cnxn, user_id, pref_values, commit=True):
     """Store the given list of UserPrefValues."""
     userprefs_rows = [(user_id, upv.name, upv.value) for upv in pref_values]
     self.userprefs_tbl.InsertRows(
-        cnxn, USERPREFS_COLS, userprefs_rows, replace=True)
+        cnxn, USERPREFS_COLS, userprefs_rows, replace=True, commit=False)
+
+    if commit:
+      cnxn.Commit()
     self.userprefs_2lc.InvalidateKeys(cnxn, [user_id])
 
   ### Expunge all User Data from DB

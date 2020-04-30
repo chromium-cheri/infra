@@ -3337,6 +3337,14 @@ class WorkEnvTest(unittest.TestCase):
       we.UnlinkAccounts(111, 222)
     self.assertEqual([(333, 444)], self.services.user.linked_account_rows)
 
+  def testUpdateUser_NotAllowed(self):
+    """ """
+    pass
+
+  def testUpdateUser(self):
+    """ """
+    pass
+
   def testUpdateUserSettings(self):
     """We can update the settings of the logged in user."""
     self.SignIn()
