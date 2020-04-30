@@ -46,6 +46,30 @@
       "revId": "11b29f44850f590cf9540a8e526c79c8a948752b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0ca464_9ec10340",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-04-30T21:28:56Z",
+      "side": 1,
+      "message": "My Bad, you\u0027re right. Doesn\u0027t nearly work like cron though. If f is running even after minInterval then you don\u0027t get another call to f.",
+      "parentUuid": "b9778bf8_3b1897b5",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "11b29f44850f590cf9540a8e526c79c8a948752b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
