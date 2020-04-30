@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aede96e9_25c0b8ac",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-04-30T15:31:16Z",
+      "side": 1,
+      "message": "It appears that at this point, err is always nil so it could also be replaced with literal nil.",
+      "revId": "abd8ecf5668968ac139b7282ae8372d070937ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
