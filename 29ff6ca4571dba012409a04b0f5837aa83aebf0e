@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8af78b35_513ddc1c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-30T02:06:27Z",
+      "side": 1,
+      "message": "Usually the tests should be in the same CL with the code change. Or did you mean next patch?",
+      "parentUuid": "0a95c398_d9c1f1af",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb163a44_824bd31b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
@@ -149,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "c53a0f63_9de832de",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-30T02:06:27Z",
+      "side": 1,
+      "message": "Because they are defined in test_tag_util and used here.\n\nPlease help and rename _GetChromiumWATCHLISTS as well",
+      "parentUuid": "43906850_03038c62",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6be31e3_ed154e06",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
@@ -184,6 +226,30 @@
       "side": 1,
       "message": "Should this be moved to test_results-hrd ?",
       "parentUuid": "f6be31e3_ed154e06",
+      "range": {
+        "startLine": 109,
+        "startChar": 72,
+        "endLine": 109,
+        "endChar": 78
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb87c66f_043fa37c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-30T02:06:27Z",
+      "side": 1,
+      "message": "test-results-hrd  is the project, not dataset. I assume it\u0027s OK to keep the results in \u0027findit-for-me\u0027 project, since code-coverage data is there.\n\nMy comment is about the \u0027event\u0027 dataset, I\u0027m suggesting to create a new dataset (for example \u0027disabled-tests\u0027) instead of using \u0027event\u0027",
+      "parentUuid": "b59ffecb_200c4b73",
       "range": {
         "startLine": 109,
         "startChar": 72,
@@ -240,6 +306,30 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "021fd698_a7cbc57c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-30T02:06:27Z",
+      "side": 1,
+      "message": "But this is a new table defined by you?",
+      "parentUuid": "ee9f3d98_47fa4ff9",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -322,6 +412,24 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4689cd30_33a60c75",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-30T02:06:27Z",
+      "side": 1,
+      "message": "Not done",
+      "parentUuid": "5b2796a3_836dd99e",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -560,6 +668,30 @@
     },
     {
       "key": {
+        "uuid": "97be3856_9e259766",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-30T02:06:27Z",
+      "side": 1,
+      "message": "Then change the docstring to make it more clear?",
+      "parentUuid": "5a94a78f_7c6dff9b",
+      "range": {
+        "startLine": 176,
+        "startChar": 32,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16f91319_abeb146d",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -604,6 +736,30 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14380ca3_404d9a96",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-04-30T02:06:27Z",
+      "side": 1,
+      "message": "This will hurt readablity",
+      "parentUuid": "d88cf43e_f2521371",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 35
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
