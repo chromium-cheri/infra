@@ -457,6 +457,13 @@ func milestoneRequest(url string) (milestones, error) {
 		return newMilestones, err
 	}
 	err = json.Unmarshal(body, &newMilestones)
+	if err != nil {
+		return newMilestones, err
+	}
+	if len(newMilestones.Milestones) == 0 {
+		err = fmt.Errorf("No milestone data returned for query; response: %s", body)
+		return newMilestones, err
+	}
 	return newMilestones, err
 }
 
