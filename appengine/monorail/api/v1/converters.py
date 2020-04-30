@@ -496,6 +496,148 @@ class Converter(object):
       api_project_stars.append(star)
     return api_project_stars
 
+  # Field Defs
+
+  def ConvertFieldDefs(self, field_defs, project_id):
+    # type: (Sequence[proto.tracker_pb2.FieldDef], int) ->
+    #     Sequence[api_proto.project_objects_pb2.FieldDef]
+    """Convert sequence of protorpc FieldDefs to protoc FieldDefs.
+
+    Args:
+      field_defs: List of protorpc FieldDefs
+      project_id: ID of the Project that is ancestor to all given
+        `field_defs`.
+
+    Returns:
+      Sequence of protoc FieldDef in the same order they are given in
+      `field_defs`. In the event any field_def or the referenced approval_id
+      in `field_defs` are not found, they will be omitted from the result.
+    """
+    field_ids = [fd.field_id for fd in field_defs]
+    resource_names_dict = rnc.ConvertFieldDefNames(
+        self.cnxn, field_ids, project_id, self.services)
+    apprval_ids = [fd.approval_id for fd in field_defs]
+    approval_names_dict =rnc.ConvertApprovalDefNames(self.cnxn, apprval_ids, project_id, self.services)
+
+    api_fds = []
+    for fd in field_defs:
+      # If the FieldDef with field_id was not found in ConvertFieldDefNames()
+      # we skip.
+      if fd.field_id not in resource_names_dict:
+        logging.info(
+            'Ignoring field def referencing a non-existent field id: %r', fd.field_id)
+        continue
+
+      name = resource_names_dict.get(fd.field_id)
+      display_name = fd.field_name
+      docstring = fd.docstring
+      field_type = self._ConvertFieldDefType(fd.field_type)
+      applicable_issue_type = fd.applicable_type
+      admins = rnc.ConvertUserNames(fd.admin_ids).values()
+      traits = self._ComputeFieldDefTraits(fd)
+
+      approval_parent = None
+      if fd.approval_id is not None:
+        # If the ApprovalDef with fd.approval_id was not found in
+        # ConvertApprovalDefNames(), we also skip.
+        if fd.approval_id not in approval_names_dict:
+          logging.info(
+              'Ignoring approval def referencing a non-existent approval id: %r', fd.approval_id)
+          continue
+        approval_parent = approval_names_dict.get(fd.approval_id)
+
+      enum_settings = None
+      if field_type == project_objects_pb2.FieldDef.Type.ENUM:
+        enum_settings = project_objects_pb2.FieldDef.EnumTypeSettings(
+          choices=self._GetEnumFieldChoices(fd))
+
+      api_fd = project_objects_pb2.FieldDef(
+          name=name,
+          display_name=display_name,
+          docstring=docstring,
+          type=field_type,
+          applicable_issue_type=applicable_issue_type,
+          admins=admins,
+          traits=traits,
+          approval_parent=approval_parent,
+          enum_settings=enum_settings)
+      api_fds.append(api_fd)
+    return api_fds
+
+  def _ConvertFieldDefType(self, field_type):
+    # type: (proto.tracker_pb2.FieldTypes) ->
+    #     api_proto.project_objects_pb2.FieldDef.Type
+    """Convert protorpc FieldType to protoc FieldDef.Type"""
+    if field_type == tracker_pb2.FieldTypes.ENUM_TYPE:
+      return project_objects_pb2.FieldDef.Type.Value('ENUM')
+    elif field_type == tracker_pb2.FieldTypes.INT_TYPE:
+      return project_objects_pb2.FieldDef.Type.Value('INT')
+    elif field_type == tracker_pb2.FieldTypes.STR_TYPE:
+      return project_objects_pb2.FieldDef.Type.Value('STR')
+    elif field_type == tracker_pb2.FieldTypes.USER_TYPE:
+      return project_objects_pb2.FieldDef.Type.Value('USER')
+    elif field_type == tracker_pb2.FieldTypes.DATE_TYPE:
+      return project_objects_pb2.FieldDef.Type.Value('DATE')
+    elif field_type == tracker_pb2.FieldTypes.URL_TYPE:
+      return project_objects_pb2.FieldDef.Type.Value('URL')
+    elif field_type == tracker_pb2.FieldTypes.BOOL_TYPE:
+      raise ValueError('Unsupported project_objects_pb2.FieldDef.Type for '
+          'tracker_pb2.FieldType.BOOL_TYPE')
+    elif field_type == tracker_pb2.FieldTypes.APPROVAL_TYPE:
+      raise ValueError('Unsupported project_objects_pb2.FieldDef.Type for '
+          'tracker_pb2.FieldType.APPROVAL_TYPE. '
+          'Use project_objects_pb2.ApprovalDef instead')
+    else:
+      raise ValueError('Unrecognized tracker_pb2.FieldType enum')
+
+  def _ComputeFieldDefTraits(self, field_def):
+    # type: (proto.tracker_pb2.FieldDef) ->
+    #     api_proto.project_objects_pb2.FieldDef.Traits
+    """Compute sequence of FieldDef.Traits for a given protorpc FieldDef."""
+    trait_protos = []
+    if field_def.is_required:
+      trait_protos.append(project_objects_pb2.FieldDef.Traits.Value('REQUIRED'))
+    if field_def.is_niche:
+      trait_protos.append(project_objects_pb2.FieldDef.Traits.Value('DEFAULT_HIDDEN'))
+    if field_def.is_multivalued:
+      trait_protos.append(project_objects_pb2.FieldDef.Traits.Value('MULTIVALUED'))
+    if field_def.is_phase_field:
+      trait_protos.append(project_objects_pb2.FieldDef.Traits.Value('PHASE'))
+    return trait_protos
+
+  def _GetLabelValueForEnumField(self, label_def, field_def):
+    # type: (proto.tracker_pb2.LabelDef, proto.tracker_pb2.FieldDef) ->
+    #     string
+    """Get the field value from a label for an enum field."""
+    if field_def.field_type != tracker_pb2.FieldTypes.ENUM_TYPE:
+      raise ValueError('Cannot get label value for non-enum-type field')
+    if not label_def.label.lower().startswith(field_def.field_name.lower()):
+      raise ValueError("Label-Field mismatch: label must start with field's name")
+    if label_def.deprecated:
+      raise ValueError('Cannot get label value for deprecated label')
+    lower_field_name = field_def.field_name.lower()
+    return label_def.label[len(lower_field_name)+1:]
+
+  def _GetEnumFieldChoices(self, field_def):
+    # type: (proto.tracker_pb2.FieldDef) -> 
+    #     Sequence[api_proto.project_objects_pb2.FieldDef.EnumTypeSettings.Choices]
+    """Get sequence of choices for an enum field"""
+    config = self.services.config.GetProjectConfig(self.cnxn, field_def.project_id)
+
+    # Enum field choices are stored as label
+    label_defs = config.well_known_labels
+    lower_field_name = field_def.field_name.lower()
+    value_docstr_tuples = [
+        (self._GetLabelValueForEnumField(label_def, field_def),
+            label_def.label_docstring)
+        for label_def in label_defs
+        if label_def.label.lower().startswith(lower_field_name + '-')
+        and not label_def.deprecated]
+
+    return [project_objects_pb2.FieldDef.EnumTypeSettings.Choice(
+        value=value, docstring=docstring)
+        for value, docstring in value_docstr_tuples]
+
   # Field Values
 
   def ConvertFieldValues(self, field_values, project_id, phases):
