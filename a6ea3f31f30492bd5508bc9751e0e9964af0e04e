@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71e89758_744ab4fa",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-30T01:04:45Z",
+      "side": 1,
+      "message": "rename it to specify you\u0027re getting keys only",
+      "range": {
+        "startLine": 278,
+        "startChar": 9,
+        "endLine": 278,
+        "endChar": 42
+      },
+      "revId": "a6ea3f31f30492bd5508bc9751e0e9964af0e04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
