@@ -22,6 +22,30 @@
       "revId": "068d3ff9cd75da3f9210c821a31603b191d765f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e851d2c_c4a14cfb",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-04-30T15:57:39Z",
+      "side": 1,
+      "message": "this is intentional, as in:\n\"if the user is not found\" -\u003e if the actual user is not found\n\"if the `user` is invalid\" -\u003e if the `user` field of the request message is of an invalid format",
+      "parentUuid": "ce279e89_43e5a3d6",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "068d3ff9cd75da3f9210c821a31603b191d765f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
