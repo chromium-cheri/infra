@@ -185,7 +185,7 @@ class ConverterFunctionsTest(unittest.TestCase):
         [])
 
   def testConvertHotlist(self):
-    """We can convert a Hotlist."""
+    """We can convert Hotlists."""
     hotlist = fake.Hotlist(
         'Hotlist-Name',
         240,
@@ -250,6 +250,24 @@ class ConverterFunctionsTest(unittest.TestCase):
         self.cnxn, self.user_1, self.services)
     self.assertEqual(
         expected_api_hotlist, self.converter.ConvertHotlist(hotlist))
+
+  def testConvertHotlists(self):
+    """We can convert several Hotlists."""
+    hotlists = [
+        fake.Hotlist(
+            'Hotlist-Name',
+            241,
+            owner_ids=[111],
+            summary='Hotlist summary',
+            description='Hotlist Description'),
+        fake.Hotlist(
+            'Hotlist-Name',
+            241,
+            owner_ids=[111],
+            summary='Hotlist summary',
+            description='Hotlist Description')
+    ]
+    self.assertEqual(2, len(self.converter.ConvertHotlists(hotlists)))
 
   def testConvertHotlistItems(self):
     """We can convert HotlistItems."""
