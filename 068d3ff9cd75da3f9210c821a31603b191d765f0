@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce279e89_43e5a3d6",
+        "filename": "appengine/monorail/api/v1/api_proto/hotlists.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-04-30T14:51:11Z",
+      "side": 1,
+      "message": "Nit: consistency here of `user` vs. bare.",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "068d3ff9cd75da3f9210c821a31603b191d765f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
