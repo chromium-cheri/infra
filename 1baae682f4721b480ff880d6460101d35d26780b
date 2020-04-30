@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0568f173_ec96e8c2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/utils/task_creator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-04-30T01:05:13Z",
+      "side": 1,
+      "message": "Please change customTags to being a `[]string`.",
+      "revId": "1baae682f4721b480ff880d6460101d35d26780b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
