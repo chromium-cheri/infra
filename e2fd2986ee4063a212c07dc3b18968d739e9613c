@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84765ab3_67df30c3",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-30T00:14:22Z",
+      "side": 1,
+      "message": "comment: The split between TaskCreator and swarming.Client isn\u0027t very clear.  The CreateTask method in Client is fairly general, but the more specific logic, e.g. around lease tasks is split across swarming.Client and TaskCreator.  The fact that you have to import the SkylabPool const back into TaskCreator is a smell that a concept is being leaked across package boundaries.\n\nI think more of the logic in TaskCreator can be moved here.",
+      "revId": "e2fd2986ee4063a212c07dc3b18968d739e9613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bbea232_9ac771a0",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-04-30T00:14:22Z",
+      "side": 1,
+      "message": "Use :\u003d instead of var",
+      "revId": "e2fd2986ee4063a212c07dc3b18968d739e9613c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
