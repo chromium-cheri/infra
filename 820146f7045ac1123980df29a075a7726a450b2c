@@ -22,6 +22,30 @@
       "revId": "820146f7045ac1123980df29a075a7726a450b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dd25426_2575b257",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-04-30T07:49:04Z",
+      "side": 1,
+      "message": "the timeout refers to the timeout of the whole ctx. rephrase a little bit.",
+      "parentUuid": "f2546189_e5e051d0",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "820146f7045ac1123980df29a075a7726a450b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
