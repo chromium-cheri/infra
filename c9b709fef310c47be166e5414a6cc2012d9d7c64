@@ -22,6 +22,30 @@
       "revId": "c9b709fef310c47be166e5414a6cc2012d9d7c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b9b665e_d5af3360",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-01T23:35:31Z",
+      "side": 1,
+      "message": "Ah, yes. But that comparison doesn\u0027t work because the lab config includes ChromeOSDeviceID, which is different for both. This is the correct way of doing things\n\nThe argument for correctness is UpdateDeviceId takes two strings (representing ID) as input, It doesn\u0027t take the protos at all and dev2 is what I want the result to be (Note: dev2 proto is not added to datastore anywhere). So, it is not necessarily obvious that devProto should resemble dev2, Changing the hostname of dev2 to something else shows this effect.\n\nAlternatively, I could clone dev1 and change the ID, as dev2 initialization, But I think its not required",
+      "parentUuid": "8f218d7e_7010d663",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 33
+      },
+      "revId": "c9b709fef310c47be166e5414a6cc2012d9d7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
