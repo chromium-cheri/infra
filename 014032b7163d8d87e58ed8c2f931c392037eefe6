@@ -22,6 +22,30 @@
       "revId": "014032b7163d8d87e58ed8c2f931c392037eefe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6294051a_629b775d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/change_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-01T20:41:31Z",
+      "side": 1,
+      "message": "Ok. Looked at go/ufs-design with new Event message. Will remove it.",
+      "parentUuid": "1198a5d6_b3fa59d7",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "014032b7163d8d87e58ed8c2f931c392037eefe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
