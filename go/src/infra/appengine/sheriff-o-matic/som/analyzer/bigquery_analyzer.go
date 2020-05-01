@@ -2,6 +2,7 @@ package analyzer
 
 import (
 	"fmt"
+	"infra/appengine/sheriff-o-matic/config"
 	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monitoring/messages"
@@ -269,6 +270,9 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]*messages.BuildFailu
 	if err != nil {
 		return nil, err
 	}
+	if config.EnableAutoGrouping {
+		return processBQResultsWithAutomaticGrouping(ctx, it)
+	}
 	return processBQResults(ctx, it)
 }
 
@@ -303,6 +307,124 @@ func generateBuildURL(project string, bucket string, builderName string, buildID
 }
 
 func processBQResults(ctx context.Context, it nexter) ([]*messages.BuildFailure, error) {
+	ret := []*messages.BuildFailure{}
+	for {
+		var r failureRow
+		err := it.Next(&r)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+
+		ab := generateAlertedBuilder(ctx, r)
+
+		// Process regression range.
+		regressionRanges := []*messages.RegressionRange{}
+		if ab.LatestPassingRev != nil && ab.FirstFailingRev != nil {
+			regRange := &messages.RegressionRange{
+				Repo: ab.LatestPassingRev.Repo,
+				Host: ab.LatestPassingRev.Host,
+			}
+			if ab.LatestPassingRev.GitHash != "" && ab.FirstFailingRev.GitHash != "" {
+				regRange.Revisions = []string{ab.LatestPassingRev.GitHash, ab.FirstFailingRev.GitHash}
+			}
+			if ab.LatestPassingRev.Position != 0 && ab.FirstFailingRev.Position != 0 {
+				regRange.Positions = []string{
+					fmt.Sprintf("%s@{#%d}", ab.LatestPassingRev.Branch, ab.LatestPassingRev.Position),
+					fmt.Sprintf("%s@{#%d}", ab.FirstFailingRev.Branch, ab.FirstFailingRev.Position),
+				}
+			}
+			regressionRanges = append(regressionRanges, regRange)
+		}
+
+		// Process tests.
+		reason := &bqFailure{
+			Name:     r.StepName,
+			kind:     "basic",
+			severity: messages.ReliableFailure,
+		}
+		if r.TestNamesFingerprint.Valid {
+			reason.kind = "test"
+			testNames := strings.Split(r.TestNamesTrunc.StringVal, "\n")
+			sort.Strings(testNames)
+			for _, testName := range testNames {
+				reason.Tests = append(reason.Tests, step.TestWithResult{
+					TestName: testName,
+				})
+			}
+			reason.NumFailingTests = r.NumTests.Int64
+		}
+
+		bf := &messages.BuildFailure{
+			StepAtFault: &messages.BuildStep{
+				Step: &messages.Step{
+					Name: r.StepName,
+				},
+			},
+			Builders: []*messages.AlertedBuilder{ab},
+			Reason: &messages.Reason{
+				Raw: reason,
+			},
+			RegressionRanges: regressionRanges,
+		}
+		ret = append(ret, bf)
+	}
+
+	ret = filterHierarchicalSteps(ret)
+	return ret, nil
+}
+
+func generateAlertedBuilder(ctx context.Context, r failureRow) *messages.AlertedBuilder {
+	gitBegin := r.CPRangeOutputBegin
+	if gitBegin == nil {
+		gitBegin = r.CPRangeInputBegin
+	}
+	gitEnd := r.CPRangeOutputEnd
+	if gitEnd == nil {
+		gitEnd = r.CPRangeInputEnd
+	}
+	var latestPassingRev, firstFailingRev *messages.RevisionSummary
+	if gitBegin != nil {
+		latestPassingRev = &messages.RevisionSummary{
+			Position: int(gitBegin.Position.Int64),
+			Branch:   gitBegin.Ref.StringVal,
+			Host:     gitBegin.Host.StringVal,
+			Repo:     gitBegin.Project.StringVal,
+			GitHash:  gitBegin.ID.StringVal,
+		}
+	}
+	if gitEnd != nil {
+		firstFailingRev = &messages.RevisionSummary{
+			Position: int(gitEnd.Position.Int64),
+			Branch:   gitEnd.Ref.StringVal,
+			Host:     gitEnd.Host.StringVal,
+			Repo:     gitEnd.Project.StringVal,
+			GitHash:  gitEnd.ID.StringVal,
+		}
+	}
+	return &messages.AlertedBuilder{
+		Project:                  r.Project,
+		Bucket:                   r.Bucket,
+		Name:                     r.Builder,
+		Master:                   r.MasterName.StringVal,
+		FirstFailure:             r.BuildIDBegin.Int64,
+		LatestFailure:            r.BuildIDEnd.Int64,
+		FirstFailureBuildNumber:  r.BuildNumberBegin.Int64,
+		LatestFailureBuildNumber: r.BuildNumberEnd.Int64,
+		URL:                      generateBuilderURL(r.Project, r.Bucket, r.Builder),
+		FirstFailureURL:          generateBuildURL(r.Project, r.Bucket, r.Builder, r.BuildIDBegin),
+		LatestFailureURL:         generateBuildURL(r.Project, r.Bucket, r.Builder, r.BuildIDEnd),
+		LatestPassingRev:         latestPassingRev,
+		FirstFailingRev:          firstFailingRev,
+		NumFailingTests:          r.NumTests.Int64,
+		BuildStatus:              r.BuildStatus,
+	}
+}
+
+// TODO (nqmtuan): Remove this when we disable automatic grouping.
+func processBQResultsWithAutomaticGrouping(ctx context.Context, it nexter) ([]*messages.BuildFailure, error) {
 	alertedBuildersByStep := map[string][]*messages.AlertedBuilder{}
 	alertedBuildersByStepAndTests := map[string]map[int64][]*messages.AlertedBuilder{}
 	testNamesTruncForFingerprint := map[int64]string{}

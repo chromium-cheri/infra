@@ -13,6 +13,7 @@ import (
 
 	"golang.org/x/net/context"
 
+	"infra/appengine/sheriff-o-matic/config"
 	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monitoring/messages"
 
@@ -159,6 +160,14 @@ func GetResolvedAlertsHandler(ctx *router.Context) {
 }
 
 func putAlertsDatastore(c context.Context, tree string, alertsSummary *messages.AlertsSummary, autoResolve bool) error {
+	if config.EnableAutoGrouping {
+		return putAlertsDatastoreWithAutomaticGrouping(c, tree, alertsSummary, autoResolve)
+	}
+	return putAlertsDatastoreWithoutAutomaticGrouping(c, tree, alertsSummary, autoResolve)
+}
+
+// TODO (nqmtuan): Remove this when we disable automatic grouping.
+func putAlertsDatastoreWithAutomaticGrouping(c context.Context, tree string, alertsSummary *messages.AlertsSummary, autoResolve bool) error {
 	treeKey := datastore.MakeKey(c, "Tree", tree)
 	now := clock.Now(c).UTC()
 
@@ -223,6 +232,100 @@ func putAlertsDatastore(c context.Context, tree string, alertsSummary *messages.
 						return err
 					}
 					alertJSONs = []*model.AlertJSON{}
+				}
+			}
+		}
+		if len(alertJSONs) >= 1 {
+			err = datastore.Put(c, alertJSONs)
+			if err != nil {
+				return err
+			}
+		}
+	}
+
+	revisionSummaryJSONs := make([]model.RevisionSummaryJSON,
+		len(alertsSummary.RevisionSummaries))
+	i := 0
+	for key, summary := range alertsSummary.RevisionSummaries {
+		revisionSummaryJSONs[i].ID = key
+		revisionSummaryJSONs[i].Tree = treeKey
+		revisionSummaryJSONs[i].Date = now
+		revisionSummaryJSONs[i].Contents, err = json.Marshal(summary)
+		if err != nil {
+			return err
+		}
+
+		i++
+	}
+
+	return datastore.Put(c, revisionSummaryJSONs)
+}
+
+func putAlertsDatastoreWithoutAutomaticGrouping(c context.Context, tree string, alertsSummary *messages.AlertsSummary, autoResolve bool) error {
+	treeKey := datastore.MakeKey(c, "Tree", tree)
+	now := clock.Now(c).UTC()
+
+	// Search for existing entities to preserve resolved status.
+	alertJSONs := []*model.AlertJSONNonGrouping{}
+	alertMap := make(map[string]*messages.Alert)
+	for _, alert := range alertsSummary.Alerts {
+		alertJSONs = append(alertJSONs, &model.AlertJSONNonGrouping{
+			ID:           alert.Key,
+			Tree:         treeKey,
+			Resolved:     false,
+			AutoResolved: false,
+		})
+		alertMap[alert.Key] = alert
+	}
+
+	// Add/modify alerts.
+	var err error
+	err = datastore.RunInTransaction(c, func(c context.Context) error {
+		// Get any existing keys to preserve resolved status, assign updated content.
+		datastore.Get(c, alertJSONs)
+		for i, alert := range alertsSummary.Alerts {
+			alertJSONs[i].Date = now
+			alertJSONs[i].Contents, err = json.Marshal(alert)
+			if err != nil {
+				return err
+			}
+			// Unresolve autoresolved alerts.
+			if alertJSONs[i].Resolved && alertJSONs[i].AutoResolved {
+				alertJSONs[i].Resolved = false
+				alertJSONs[i].AutoResolved = false
+			}
+		}
+		return datastore.Put(c, alertJSONs)
+	}, nil)
+	if err != nil {
+		return err
+	}
+
+	if autoResolve {
+		// Ideally this request would be performed in a transaction, but it can exceed the datastore API request size limit.
+		alertJSONs = []*model.AlertJSONNonGrouping{}
+		q := datastore.NewQuery("AlertJSONNonGrouping")
+		q = q.Ancestor(treeKey)
+		q = q.Eq("Resolved", false)
+		openAlerts := []*model.AlertJSONNonGrouping{}
+		err = datastore.GetAll(c, q, &openAlerts)
+		if err != nil {
+			return err
+		}
+		for _, alert := range openAlerts {
+			if _, modified := alertMap[alert.ID]; !modified {
+				alert.Resolved = true
+				alert.AutoResolved = true
+				alert.ResolvedDate = now
+				alertJSONs = append(alertJSONs, alert)
+
+				// Avoid really large datastore transactions.
+				if len(alertJSONs) > maxAlertsAutoResolveCount {
+					err = datastore.Put(c, alertJSONs)
+					if err != nil {
+						return err
+					}
+					alertJSONs = []*model.AlertJSONNonGrouping{}
 				}
 			}
 		}
