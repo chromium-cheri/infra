@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1198a5d6_b3fa59d7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/change_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-01T20:25:09Z",
+      "side": 1,
+      "message": "can be removed",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "014032b7163d8d87e58ed8c2f931c392037eefe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
