@@ -22,6 +22,29 @@
       "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6577b0_13c0f086",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-01T20:12:16Z",
+      "side": 1,
+      "message": "this\u0027s just the definition of what\u0027s a KVM, adding rack/machine to the object make it too much.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
