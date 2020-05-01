@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebad8f38_345577c1",
+        "filename": "go/deps.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-05-01T00:41:11Z",
+      "side": 0,
+      "message": "It would be nice to preserve these comments... Looks like `deps.py add` round-trips YAML removing them. Can you just manually add\n\n  - package: github.com/antlr/antlr4\n    version: ^4.8.0\n    repo: https://chromium.googlesource.com/external/github.com/antlr/antlr4.git\n    subpackages:\n    - runtime/Go/antlr\n  - package: github.com/google/cel-go\n    version: ^0.4.2\n    repo: https://chromium.googlesource.com/external/github.com/google/cel-go.git\n\nto the existing deps.yaml?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "37573f86d54b3cdf43972f54ff4cb8793dd3abbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
