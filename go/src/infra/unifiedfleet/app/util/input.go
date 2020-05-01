@@ -5,6 +5,8 @@
 package util
 
 import (
+	"strings"
+
 	"infra/unifiedfleet/app/constants"
 )
 
@@ -18,4 +20,20 @@ func GetPageSize(pageSize int32) int32 {
 	default:
 		return pageSize
 	}
+}
+
+// FormatResourceName extracts string after a given string sequence
+// used for extracting the ID from the resourcename
+func FormatResourceName(name string, a string) string {
+	// Get substring after a string.
+	name = strings.TrimSpace(name)
+	pos := strings.LastIndex(name, a)
+	if pos == -1 {
+		return name
+	}
+	adjustedPos := pos + len(a)
+	if adjustedPos >= len(name) {
+		return name
+	}
+	return name[adjustedPos:]
 }

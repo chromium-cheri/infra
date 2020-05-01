@@ -11,20 +11,25 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"infra/unifiedfleet/app/constants"
+	"infra/unifiedfleet/app/util"
 )
 
-var nameRegex = regexp.MustCompile(`^[a-zA-Z0-9-_]{4,63}$`)
+var idRegex = regexp.MustCompile(`^[a-zA-Z0-9-_]{4,63}$`)
+var machineRegex = regexp.MustCompile(`machines\.*`)
 
 // Validate validates input requests of CreateMachine.
 func (r *CreateMachineRequest) Validate() error {
 	if r.Machine == nil {
 		return status.Errorf(codes.InvalidArgument, constants.NilEntity)
 	}
-	name := strings.TrimSpace(r.Machine.GetName())
-	if name == "" {
-		name = r.MachineId
+	id := strings.TrimSpace(r.MachineId)
+	if id == "" {
+		return status.Errorf(codes.InvalidArgument, constants.EmptyID)
 	}
-	return validateResourceName(name)
+	if !idRegex.MatchString(id) {
+		return status.Errorf(codes.InvalidArgument, constants.InvalidCharacters)
+	}
+	return nil
 }
 
 // Validate validates input requests of UpdateMachine.
@@ -32,12 +37,12 @@ func (r *UpdateMachineRequest) Validate() error {
 	if r.Machine == nil {
 		return status.Errorf(codes.InvalidArgument, constants.NilEntity)
 	}
-	return validateResourceName(r.Machine.GetName())
+	return validateResourceName(machineRegex, constants.MachineNameFormat, r.Machine.GetName())
 }
 
 // Validate validates input requests of GetMachine.
 func (r *GetMachineRequest) Validate() error {
-	return validateResourceName(r.Name)
+	return validateResourceName(machineRegex, constants.MachineNameFormat, r.Name)
 }
 
 // Validate validates input requests of ListMachines.
@@ -47,15 +52,18 @@ func (r *ListMachinesRequest) Validate() error {
 
 // Validate validates input requests of DeleteMachine.
 func (r *DeleteMachineRequest) Validate() error {
-	return validateResourceName(r.Name)
+	return validateResourceName(machineRegex, constants.MachineNameFormat, r.Name)
 }
 
-func validateResourceName(name string) error {
+func validateResourceName(resourceRegex *regexp.Regexp, resourceNameFormat, name string) error {
 	name = strings.TrimSpace(name)
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, constants.EmptyID)
+		return status.Errorf(codes.InvalidArgument, constants.EmptyName)
 	}
-	if !nameRegex.MatchString(name) {
+	if !resourceRegex.MatchString(name) {
+		return status.Errorf(codes.InvalidArgument, resourceNameFormat)
+	}
+	if !idRegex.MatchString(util.FormatResourceName(name, constants.Separator)) {
 		return status.Errorf(codes.InvalidArgument, constants.InvalidCharacters)
 	}
 	return nil
