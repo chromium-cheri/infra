@@ -608,6 +608,44 @@ class Converter(object):
       trait_protos.append(project_objects_pb2.FieldDef.Traits.Value('PHASE'))
     return trait_protos
 
+  def _GetLabelValueForEnumField(self, label_def, field_def):
+    # type: (proto.tracker_pb2.LabelDef, proto.tracker_pb2.FieldDef) ->
+    #     string
+    """Get the field value from a label for an enum field."""
+    if field_def.field_type != tracker_pb2.FieldTypes.ENUM_TYPE:
+      raise ValueError('Cannot get value from label for non-enum-type field')
+    if not label_def.label.lower().startswith(field_def.field_name.lower()):
+      raise ValueError(
+          "Label-Field mismatch: label must start with field's name")
+    if label_def.deprecated:
+      raise ValueError('Cannot get label value for deprecated label')
+    lower_field_name = field_def.field_name.lower()
+    return label_def.label[len(lower_field_name) + 1:]
+
+  def _GetEnumFieldChoices(self, field_def):
+    # type: (proto.tracker_pb2.FieldDef) ->
+    #     Sequence[_Choice]
+    """Get sequence of choices for an enum field"""
+    config = self.services.config.GetProjectConfig(
+        self.cnxn, field_def.project_id)
+
+    # Enum field choices are stored as label
+    label_defs = config.well_known_labels
+    lower_field_name = field_def.field_name.lower()
+    value_docstr_tuples = [
+        (
+            self._GetLabelValueForEnumField(label_def, field_def),
+            label_def.label_docstring)
+        for label_def in label_defs
+        if label_def.label.lower().startswith(lower_field_name + '-') and
+        not label_def.deprecated
+    ]
+
+    return [
+        Choice(value=value, docstring=docstring)
+        for value, docstring in value_docstr_tuples
+    ]
+
   # Field Values
 
   def ConvertFieldValues(self, field_values, project_id, phases):
