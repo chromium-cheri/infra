@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97cb95b7_8d27f0ba",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-01T23:15:45Z",
+      "side": 1,
+      "message": "I was just looking at this today; why are these separate sections in LUCI_CONTEXT?\n\n(e.g. why isn\u0027t resultdb.sink an optional message containing result_sink information?)",
+      "range": {
+        "startLine": 978,
+        "startChar": 30,
+        "endLine": 978,
+        "endChar": 57
+      },
+      "revId": "0aa3fede31c52f37334710af8387e9b02d6cf110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
