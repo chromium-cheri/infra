@@ -104,6 +104,24 @@
       "revId": "80b627ef98a0d56e74f8f4813bbf76e101ce86a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1358fe7_cb3fb122",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-01T18:54:45Z",
+      "side": 1,
+      "message": "Ack, will continue this convo in the google doc",
+      "parentUuid": "f88a607e_3f42cf03",
+      "revId": "80b627ef98a0d56e74f8f4813bbf76e101ce86a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
