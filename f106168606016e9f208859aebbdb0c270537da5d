@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8b185ee1_3a241043",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-01T18:36:45Z",
+      "side": 0,
+      "message": "Responded here: https://docs.google.com/document/d/1d_cK4Zz0XTODIign99xzsH-y1tSeIE0pirA89bM_Hlk/edit?disco\u003dAAAAJc6GFD4\n\nThis would be like having a repeated string field Project.issues \nCould you explain more why issue.approval_values should exist?",
+      "parentUuid": "56cec9e4_84f4fbe3",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67fc97e9_e96f631f",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 6

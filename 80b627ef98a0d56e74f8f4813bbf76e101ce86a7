@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "190b7f69_7c0d1a9c",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-01T18:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b224728_8ad312d7",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 4
+      },
+      "revId": "80b627ef98a0d56e74f8f4813bbf76e101ce86a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e328cb6e_9d370f4a",
         "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
         "patchSetId": 6
@@ -59,6 +83,24 @@
       "writtenOn": "2020-05-01T18:21:15Z",
       "side": 1,
       "message": "Might we be able to represent survey in approvalvalue as well? It seems cleaner than leaving as a comment with a special boolean flag.",
+      "revId": "80b627ef98a0d56e74f8f4813bbf76e101ce86a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f88a607e_3f42cf03",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-01T18:36:45Z",
+      "side": 1,
+      "message": "responded here: https://docs.google.com/document/d/1d_cK4Zz0XTODIign99xzsH-y1tSeIE0pirA89bM_Hlk/edit?disco\u003dAAAAJVkLAcQ",
+      "parentUuid": "4c5f692f_243257d5",
       "revId": "80b627ef98a0d56e74f8f4813bbf76e101ce86a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
