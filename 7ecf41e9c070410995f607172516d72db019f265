@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d008a99_8262f50e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-01T16:14:27Z",
+      "side": 1,
+      "message": "inline:\n\n  Offload: g.offloadOptions()",
+      "range": {
+        "startLine": 478,
+        "startChar": 2,
+        "endLine": 478,
+        "endChar": 20
+      },
+      "revId": "7ecf41e9c070410995f607172516d72db019f265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a421d5fa_e83c937d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/test_runner_request_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-01T16:14:27Z",
+      "side": 1,
+      "message": "very well named setters. I didn\u0027t need to go the setter definition to understand what the test was doing.\n\nThanks!",
+      "range": {
+        "startLine": 319,
+        "startChar": 17,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "7ecf41e9c070410995f607172516d72db019f265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
