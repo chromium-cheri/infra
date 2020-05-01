@@ -372,8 +372,6 @@ class Converter(object):
       if issue.closed_timestamp:
         close_time = timestamp_pb2.Timestamp(seconds=issue.closed_timestamp)
 
-      approval_values = self.ConvertApprovalValues(
-          issue.approval_values, issue.project_id, issue.phases)
       phases = self._ComputePhases(issue.phases)
 
       result = issue_objects_pb2.Issue(
@@ -400,7 +398,6 @@ class Converter(object):
           owner_modify_time=timestamp_pb2.Timestamp(
               seconds=issue.owner_modified_timestamp),
           star_count=issue.star_count,
-          approval_values=approval_values,
           phases=phases)
       # TODO(crbug.com/monorail/5857): Set attachment_count unconditionally
       # after the underlying source of negative attachment counts has been
@@ -744,8 +741,6 @@ class Converter(object):
         template.field_values, project_id, template.phases)
     field_values.extend(
         self.ConvertEnumFieldValues(template.labels, [], project_id))
-    approval_values = self.ConvertApprovalValues(
-        template.approval_values, project_id, template.phases)
     phases = self._ComputePhases(template.phases)
 
     filled_issue = issue_objects_pb2.Issue(
@@ -756,7 +751,6 @@ class Converter(object):
         labels=labels,
         components=components,
         field_values=field_values,
-        approval_values=approval_values,
         phases=phases)
     return filled_issue
 
