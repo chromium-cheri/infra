@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7de1ea5_9148f74c",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-05-01T18:26:14Z",
+      "side": 1,
+      "message": "Should this also check if buildSecrets.ResultdbInovcationUpdateToken \u003d\u003d \"\", or it should be always set if inv !\u003d \"\"?",
+      "range": {
+        "startLine": 990,
+        "startChar": 22,
+        "endLine": 990,
+        "endChar": 33
+      },
+      "revId": "61e7cb6140e2b462bdb0e02a88045e430cf4247a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ba4595_ffe387f2",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-05-01T18:26:14Z",
+      "side": 1,
+      "message": "could it be ```func() { rs.Shutdown(ctx) }```?",
+      "range": {
+        "startLine": 1029,
+        "startChar": 1,
+        "endLine": 1029,
+        "endChar": 17
+      },
+      "revId": "61e7cb6140e2b462bdb0e02a88045e430cf4247a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
