@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "87e9fc74_e79fe464",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-01T19:23:20Z",
+      "side": 0,
+      "message": "They won\u0027t know, but I think that\u0027s fine.\nWhen using the API people usually seek out specific issues or specific kinds of issues. w/e issues they get from the API will be issues they are familiar with. If they know about ApprovalValues they will know whether to make the additional ListApprovalValues call.\n\nIf they do not know about ApprovalValues then they are dealing with issues that don\u0027t have ApprovalValues. Or even if the issues do contain ApprovalValues, w/e the API user is doing, it\u0027s their responsibility to do thorough research to make sure they\u0027re doing something right way. and if doing something right requires knowing about ApprovalValues, it\u0027s up to them to eventually figure it out before launching w/e tool they\u0027re writing.",
+      "parentUuid": "27597330_80bb0c7c",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67fc97e9_e96f631f",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 6
