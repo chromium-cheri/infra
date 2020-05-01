@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "eb50193f_17d77f04",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-01T22:30:08Z",
+      "side": 0,
+      "message": "Thank you both for the thoughtful discussion on this. I don\u0027t have all of the context here, so could use a bit of help building my mental model.\n\nI recognize the discoverability benefits of including references to approval_values (in some form) in GetIssue responses and also acknowledge that this CL matches existing patterns for eg. Comments, which do not have references in the Issue message itself.\n\nProdding a bit to see if I understand the trade-offs:\n\nIs the argument for keeping `approval_values` out of the Issue message that they\u0027re ignored by ModifyIssue and thus would add confusion?\n\nIs there any precedent (in Monorail or Issue Tracker) or trade-offs for including summary fields such as object counts of relationships which have their own List* methods accepting the parent object ref as an argument?\n\nDo we have precedent for returning immutable (by ModifyIssue) values in the Issue message or have we been working hard to avoid this state?\n\nDoes leaving approval_values out of GetIssue responses increase the need for SPA-specific APIs for working with approvals?",
+      "parentUuid": "87e9fc74_e79fe464",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67fc97e9_e96f631f",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 6

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "311861e9_bb3992ca",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-01T22:30:08Z",
+      "side": 1,
+      "message": "FYI, I suspect we don\u0027t have anything depending on these but, in general, it is best practice not to reuse field numbers. This aides compatibility with clients built using an older version of the proto.",
+      "range": {
+        "startLine": 143,
+        "startChar": 23,
+        "endLine": 143,
+        "endChar": 25
+      },
+      "revId": "9e351cb33b7739a0ecafd1f68011487751181515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
