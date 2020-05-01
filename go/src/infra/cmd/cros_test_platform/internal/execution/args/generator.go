@@ -459,6 +459,7 @@ func (g *Generator) testRunnerRequest(ctx context.Context) (*skylab_test_runner.
 		return nil, errors.Annotate(err, "create test runner request").Err()
 	}
 	kv := g.keyvals(ctx)
+	offload := g.offloadOptions()
 	return &skylab_test_runner.Request{
 		Deadline: google.NewTimestamp(g.deadline),
 		Prejob: &skylab_test_runner.Request_Prejob{
@@ -474,6 +475,16 @@ func (g *Generator) testRunnerRequest(ctx context.Context) (*skylab_test_runner.
 					TestArgs:     g.invocation.TestArgs,
 				},
 			},
+			Offload: offload,
 		},
 	}, nil
+}
+
+func (g *Generator) offloadOptions() *skylab_test_runner.Request_Test_OffloadOptions {
+	if g.params.GetMigrations().GetEnableSynchronousOffload() {
+		return &skylab_test_runner.Request_Test_OffloadOptions{
+			SynchronousGsEnable: true,
+		}
+	}
+	return nil
 }

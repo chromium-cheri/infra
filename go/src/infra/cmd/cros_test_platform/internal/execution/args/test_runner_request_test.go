@@ -303,6 +303,22 @@ func TestNoDeadline(t *testing.T) {
 	})
 }
 
+func TestEnableSynchronousOffload(t *testing.T) {
+	Convey("Given a request that enables synnchronous offload", t, func() {
+		ctx := context.Background()
+		var params test_platform.Request_Params
+		setEnableSynchronousOffload(&params)
+		Convey("when generating a test runner request", func() {
+			g := NewGenerator(basicInvocation(), &params, nil, "", noDeadline)
+			got, err := g.testRunnerRequest(ctx)
+			So(err, ShouldBeNil)
+			Convey("the deadline should not be set.", func() {
+				So(got.GetTest().GetOffload().GetSynchronousGsEnable(), ShouldBeTrue)
+			})
+		})
+	})
+}
+
 func basicInvocation() *steps.EnumerationResponse_AutotestInvocation {
 	return &steps.EnumerationResponse_AutotestInvocation{
 		Test: &build_api.AutotestTest{
@@ -375,4 +391,11 @@ func setRequestKeyval(p *test_platform.Request_Params, key string, value string)
 		p.Decorations.AutotestKeyvals = make(map[string]string)
 	}
 	p.Decorations.AutotestKeyvals[key] = value
+}
+
+func setEnableSynchronousOffload(p *test_platform.Request_Params) {
+	if p.Migrations == nil {
+		p.Migrations = &test_platform.Request_Params_Migrations{}
+	}
+	p.Migrations.EnableSynchronousOffload = true
 }
