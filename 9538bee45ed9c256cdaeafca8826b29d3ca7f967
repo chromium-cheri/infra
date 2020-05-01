@@ -69,6 +69,30 @@
       "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efec20e0_a1796f8e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-01T21:00:02Z",
+      "side": 1,
+      "message": "For query they can go to bigquery for such search (via commandline tool or sth). \n\nFor your case, as racks already contain switches, we can expose switches (as an array) as index for searching: https://cloud.google.com/datastore/docs/concepts/queries#array_values",
+      "parentUuid": "1236af4c_d492fa53",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
