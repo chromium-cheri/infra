@@ -94,6 +94,14 @@ func TestCook(t *testing.T) {
 			So(err, ShouldBeNil)
 			defer os.RemoveAll(tdir)
 
+			// Setup secrets.
+			secretBytes, err := proto.Marshal(&buildbucketpb.BuildSecrets{
+				BuildToken:                    "build-token",
+				ResultdbInvocationUpdateToken: "resultdb-token",
+			})
+			So(err, ShouldBeNil)
+			c = lucictx.SetSwarming(c, &lucictx.Swarming{SecretBytes: secretBytes})
+
 			// OS X has symlinks in its TempDir return values by default.
 			tdir, err = filepath.EvalSymlinks(tdir)
 			So(err, ShouldBeNil)
