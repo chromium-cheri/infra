@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "970e24dc_c25220d7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/gen.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-01T21:16:11Z",
+      "side": 1,
+      "message": "you can add a full copy of https://chromium.googlesource.com/chromiumos/infra/proto/+/refs/heads/master/src/lab/device.proto to this repo",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 90
+      },
+      "revId": "956d660ec0cf5069740db1c5cdb725d502c0576a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
