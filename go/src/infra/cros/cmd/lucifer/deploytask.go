@@ -24,8 +24,7 @@ import (
 )
 
 type deployTaskCmd struct {
-	commonOpts
-	host    string
+	commonHost
 	actions []dutprep.Action
 }
 
@@ -46,9 +45,7 @@ process should perform the necessary updates.
 }
 
 func (c *deployTaskCmd) SetFlags(f *flag.FlagSet) {
-	c.commonOpts.Register(f)
-	f.StringVar(&c.host, "host", "",
-		"Host on which to run deploy task")
+	c.commonHost.Register(f)
 	f.Var(flagx.DeployActionList(&c.actions), "actions",
 		"Host preparation actions to execute.")
 }
@@ -116,26 +113,6 @@ func (c *deployTaskCmd) runDeployAction(ctx context.Context, ac *api.Client, a d
 	return nil
 }
 
-func wrapRunError(r osutil.RunResult, err error) error {
-	var reason error
-	switch {
-	case !r.Started:
-		reason = fmt.Errorf("process failed to start")
-	case r.Aborted:
-		reason = fmt.Errorf("process aborted")
-	case r.ExitStatus != 0:
-		reason = fmt.Errorf("process fail with exit code %d", r.ExitStatus)
-	}
-	switch {
-	case reason == nil:
-		return err
-	case err == nil:
-		return reason
-	default:
-		return fmt.Errorf("%s: %s", reason, err)
-	}
-}
-
 func (c *deployTaskCmd) runRepair(ctx context.Context, ac *api.Client) error {
 	t := c.repairTask()
 	s := ac.Logger().Step(t.Type.String())
@@ -185,10 +162,4 @@ func (c *deployTaskCmd) repairTask() *atutil.AdminTask {
 		Host:       c.host,
 		ResultsDir: filepath.Join(c.resultsDir, "repair"),
 	}
-}
-
-const hostInfoSubDir = "host_info_store"
-
-func (c *deployTaskCmd) hostInfoStorePath() string {
-	return filepath.Join(c.resultsDir, hostInfoSubDir, fmt.Sprintf("%s.store", c.host))
 }
