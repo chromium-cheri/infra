@@ -45,6 +45,30 @@
       "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1236af4c_d492fa53",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-01T20:21:24Z",
+      "side": 1,
+      "message": "Ok. I was just thinking, if someone queries for a KVM or a Switch with (Get). Shouldn\u0027t they get to know to which Rack the Switch or KVM belongs to?\n\nCouple more use cases -\nDeleting a Switch - When a user deletes a Switch, how will we know to which Rack this Switch belongs to?, so that we can go to that Rack entry and delete the SwitchId in the Rack to keep the DB consistent.\n\nReplace a Switch/Add a new Switch - Same case. When a new switch(Replacement) is added to the system, it should go into some Rack. Either user updates the Rack with new Switch ID or he directly gives rack_id in the Switch and we update the corresponding Rack in the backend.\n\nThis is the thinking for KVM/Switch/RPM/Drac. Let me know your thoughts.\n\nIm not sure how Machine-Nic relation is. Thinking its the the same as above I have added Machine_id in Nic.",
+      "parentUuid": "aa6577b0_13c0f086",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
