@@ -22,6 +22,30 @@
       "revId": "37573f86d54b3cdf43972f54ff4cb8793dd3abbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed1f2acd_6dd5b3f0",
+        "filename": "go/deps.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-01T16:32:50Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ebad8f38_345577c1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "37573f86d54b3cdf43972f54ff4cb8793dd3abbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
