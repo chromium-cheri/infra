@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "160fe050_8f0bcb05",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:07:30Z",
+      "side": 1,
+      "message": "Remove the trailing space",
+      "range": {
+        "startLine": 110,
+        "startChar": 70,
+        "endLine": 110,
+        "endChar": 71
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83566795_ad9a360e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:07:30Z",
+      "side": 1,
+      "message": "\"date_time\" is not very meaningful. What\u0027s the purpose of this row? Could you change this name based on that?",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

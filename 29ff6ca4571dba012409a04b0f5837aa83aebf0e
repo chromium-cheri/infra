@@ -423,6 +423,30 @@
     },
     {
       "key": {
+        "uuid": "854e1ef6_c18836de",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:07:30Z",
+      "side": 1,
+      "message": "The build_ids are integers, so I would suggest to keep them as integers unless you have special reasons to cast them.",
+      "parentUuid": "da1f083f_96180cc7",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff9d5c46_e5b247c4",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -538,6 +562,24 @@
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0fef385_26640216",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e8c99ee_ca1db700",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -812,6 +854,30 @@
       "side": 1,
       "message": "What do you mean change the docstring ? Which line are you referring to ? Which code change are you expecting ?",
       "parentUuid": "97be3856_9e259766",
+      "range": {
+        "startLine": 176,
+        "startChar": 32,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1373a984_23614d52",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:07:30Z",
+      "side": 1,
+      "message": "Docstring is this sentence wrapped by \"\"\"\"\"\". Please make it clearer.",
+      "parentUuid": "a55e15c0_18b2049d",
       "range": {
         "startLine": 176,
         "startChar": 32,
