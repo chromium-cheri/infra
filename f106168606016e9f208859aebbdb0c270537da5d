@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "9d929148_089ccab7",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-01T23:13:02Z",
+      "side": 0,
+      "message": "```Is the argument for keeping `approval_values` out of the Issue message that they\u0027re ignored by ModifyIssue and thus would add confusion```\nYes, I would like to avoid clutter and implementation cost of the Issue message.\n\n```Is there any precedent (in Monorail or Issue Tracker) or trade-offs for including summary fields such as object counts of relationships which have their own List* methods accepting the parent object ref as an argument?```\nWe do not do this elsewhere\n\n```Do we have precedent for returning immutable (by ModifyIssue) values in the Issue message or have we been working hard to avoid this state?```\nWe have many IMMUTABLE or OUTPUT_ONLY fields in various messages of our v3 API. \ne.g. timestamp fields\n\n```Does leaving approval_values out of GetIssue responses increase the need for SPA-specific APIs for working with approvals?```\nno\nApprovalValues would be returned in the IssueDetailsPageRequest\nthere is not increase in the number of rpcs the SPA needs to call.\nThere is 1 increase in the number rpcs we need to implement: ListApprovalValues.",
+      "parentUuid": "eb50193f_17d77f04",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67fc97e9_e96f631f",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 6

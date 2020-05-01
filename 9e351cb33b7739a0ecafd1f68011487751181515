@@ -22,6 +22,30 @@
       "revId": "9e351cb33b7739a0ecafd1f68011487751181515",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a2f915_ef4085e5",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-01T23:13:02Z",
+      "side": 1,
+      "message": "yup, only doing this while this isn\u0027t used by anything yet.",
+      "parentUuid": "311861e9_bb3992ca",
+      "range": {
+        "startLine": 143,
+        "startChar": 23,
+        "endLine": 143,
+        "endChar": 25
+      },
+      "revId": "9e351cb33b7739a0ecafd1f68011487751181515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
