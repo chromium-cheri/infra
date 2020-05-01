@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56cec9e4_84f4fbe3",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-01T18:21:15Z",
+      "side": 0,
+      "message": "I believe issue should contain a repeated string field referencing its children approval values.",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67fc97e9_e96f631f",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-01T18:21:15Z",
+      "side": 0,
+      "message": "This is tied to the repeated string reference to appoval value comment above",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
