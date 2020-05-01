@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38862d48_bcdfb004",
+        "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-01T19:12:45Z",
+      "side": 1,
+      "message": "Not as important, but may be good for any future bug reports: We made a component Infra\u003ePlatform\u003eTricium\u003eAnalyzer to keep bugs about specific analyzers separate from other Tricium bugs, so I advice to add \"\u003eAnalyzer\".",
+      "revId": "46d229d20b3ebcd4590f8f55f67841355e8effd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d948ebab_5def6075",
+        "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-01T19:12:45Z",
+      "side": 1,
+      "message": "The string here should match the \"name\" field in the definition, i.e. \"HttpsCheck\".",
+      "revId": "46d229d20b3ebcd4590f8f55f67841355e8effd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdf0c42_1849eba4",
+        "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-01T19:12:45Z",
+      "side": 1,
+      "message": "Stray change",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "46d229d20b3ebcd4590f8f55f67841355e8effd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
