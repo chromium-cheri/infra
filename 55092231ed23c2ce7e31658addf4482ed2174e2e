@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c78990f_fcf06864",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-01T04:56:09Z",
+      "side": 1,
+      "message": "not IMMUTABLE, because AFAIU, IMMUTABLE is for when something can only be set once during the CreateFoo call.\nIf we don\u0027t offer a CreateFoo call then it\u0027s OUTPUT_ONLY\nhttps://docs.google.com/document/d/1d_cK4Zz0XTODIign99xzsH-y1tSeIE0pirA89bM_Hlk/edit?disco\u003dAAAAGdw-X9M",
+      "range": {
+        "startLine": 248,
+        "startChar": 36,
+        "endLine": 248,
+        "endChar": 47
+      },
+      "revId": "55092231ed23c2ce7e31658addf4482ed2174e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
