@@ -675,6 +675,206 @@ func TestProcessBQResults(t *testing.T) {
 		}
 		got, err := processBQResults(ctx, mr)
 		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 2)
+		reason := got[0].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:            "some step",
+			kind:            "test",
+			severity:        messages.ReliableFailure,
+			NumFailingTests: 1,
+			Tests: []step.TestWithResult{{
+				TestName: "some/test/name",
+			}},
+		})
+		So(len(got[0].Builders), ShouldEqual, 1)
+		So(len(got[0].Builders), ShouldEqual, 1)
+	})
+}
+
+// TODO (nqmtuan): Remove this when we disable automatic grouping.
+func TestProcessBQResultsWithAutomaticGrouping(t *testing.T) {
+	ctx := context.Background()
+	ctx = gologger.StdConfig.Use(ctx)
+
+	Convey("smoke", t, func() {
+		mr := &mockResults{}
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(got, ShouldBeEmpty)
+	})
+
+	Convey("single result, only start/end build numbers", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "some builder",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 1)
+	})
+
+	Convey("single result, only end build number", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "some builder",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 1)
+	})
+
+	Convey("single result, start/end build numbers, single test name", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "some builder",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesFingerprint: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 1)
+		reason := got[0].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:            "some step",
+			kind:            "test",
+			severity:        messages.ReliableFailure,
+			NumFailingTests: 1,
+			Tests: []step.TestWithResult{{
+				TestName: "some/test/name",
+			}},
+		})
+		So(len(got[0].Builders), ShouldEqual, 1)
+	})
+
+	Convey("multiple results, start/end build numbers, same step, same test name", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 1",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesFingerprint: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 2",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesFingerprint: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
+		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 1)
 		reason := got[0].Reason
 		So(reason, ShouldNotBeNil)
@@ -755,7 +955,7 @@ func TestProcessBQResults(t *testing.T) {
 				},
 			},
 		}
-		got, err := processBQResults(ctx, mr)
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
 		sort.Sort(byStepName(got))
 		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 2)
@@ -855,7 +1055,7 @@ func TestProcessBQResults(t *testing.T) {
 				},
 			},
 		}
-		got, err := processBQResults(ctx, mr)
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
 		sort.Sort(byTests(got))
 		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 2)
@@ -957,7 +1157,7 @@ func TestProcessBQResults(t *testing.T) {
 				},
 			},
 		}
-		got, err := processBQResults(ctx, mr)
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
 		sort.Sort(byTests(got))
 		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 2)
@@ -1076,7 +1276,7 @@ func TestProcessBQResults(t *testing.T) {
 				},
 			},
 		}
-		got, err := processBQResults(ctx, mr)
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
 		sort.Sort(byFirstFailure(got))
 		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 2)
@@ -1196,7 +1396,7 @@ func TestProcessBQResults(t *testing.T) {
 				},
 			},
 		}
-		got, err := processBQResults(ctx, mr)
+		got, err := processBQResultsWithAutomaticGrouping(ctx, mr)
 		sort.Sort(byStepName(got))
 		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 2)
