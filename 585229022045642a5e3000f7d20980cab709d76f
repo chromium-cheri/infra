@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bb1fd64c_1788c38c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:30:04Z",
+      "side": 1,
+      "message": "These lines of code are preparing data for _CreateBigqueryRow, consider move them into _CreateBigqueryRow",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 67
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "160fe050_8f0bcb05",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
@@ -25,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "19ba53a6_deece1c8",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:30:04Z",
+      "side": 1,
+      "message": "Note, you will see duplicated rows in the BQ table. since IIRC the query runs once per 6 hours and scan 1 day of data.",
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83566795_ad9a360e",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
@@ -42,6 +82,63 @@
         "endLine": 118,
         "endChar": 43
       },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46fdbbb1_2e97710f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:30:04Z",
+      "side": 1,
+      "message": "nit: move this to a new line",
+      "range": {
+        "startLine": 122,
+        "startChar": 68,
+        "endLine": 122,
+        "endChar": 71
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f33baf4b_1b2a0881",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:30:04Z",
+      "side": 1,
+      "message": "Should there be a row for test_suite as well?",
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb00515d_b43aaa7e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-01T05:30:04Z",
+      "side": 1,
+      "message": "Should there be rows for `project` and `bucket`?",
       "revId": "585229022045642a5e3000f7d20980cab709d76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
