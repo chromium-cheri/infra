@@ -45,6 +45,30 @@
       "revId": "5367b4424290467ed4075f37fd6209ec949b2b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9469624_68a6cb4b",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-01T20:25:56Z",
+      "side": 1,
+      "message": "I think \ndatastore.Get(ctx, oldEntity) should be in a transaction with datastore.Delete(ctx, oldEntity) and datastore.Put(ctx, newEntity) because some other call to datastore can modify the oldEntity\nbetween the call to Get and Delete/Put call. This will lead to stale data in our Put.",
+      "parentUuid": "78a1531c_1ed81cd9",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 353,
+        "endChar": 29
+      },
+      "revId": "5367b4424290467ed4075f37fd6209ec949b2b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
