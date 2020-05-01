@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c13789a1_1e9be76d",
+        "filename": "appengine/monorail/static_src/reducers/users.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-01T16:06:04Z",
+      "side": 1,
+      "message": "Is it possible for the User to not have any ProjectMemberships?",
+      "range": {
+        "startLine": 74,
+        "startChar": 35,
+        "endLine": 74,
+        "endChar": 48
+      },
+      "revId": "5a60debd80c553da972840b18956637b921c6a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4cdd74a_d5665eb5",
+        "filename": "appengine/monorail/static_src/reducers/users.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-01T16:06:04Z",
+      "side": 1,
+      "message": "Should this be part of the DocString for projectMembershipsReducer?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "5a60debd80c553da972840b18956637b921c6a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2147f750_c8c135fd",
+        "filename": "appengine/monorail/static_src/reducers/users.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-01T16:06:04Z",
+      "side": 1,
+      "message": "Should this be something like \"a dictionary of UserName values and ProjectMember values\"?",
+      "range": {
+        "startLine": 142,
+        "startChar": 27,
+        "endLine": 142,
+        "endChar": 48
+      },
+      "revId": "5a60debd80c553da972840b18956637b921c6a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "051f2789_63f35d6d",
+        "filename": "appengine/monorail/static_src/reducers/users.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-01T16:06:04Z",
+      "side": 1,
+      "message": "Nit. This seems to fall under the pattern of https://crbug.com/monorail/7627? Would it be helpful for future maintainers to add something like a \"TODO(https://crbug.com/monorail/7627): Catch actual API errors\" to make these patterns easier to find?",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 17
+      },
+      "revId": "5a60debd80c553da972840b18956637b921c6a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
