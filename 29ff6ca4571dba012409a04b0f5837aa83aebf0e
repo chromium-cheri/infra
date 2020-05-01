@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "3718194e_8f4c9e54",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T00:35:22Z",
+      "side": 1,
+      "message": "Sure. I will research and include test cases.",
+      "parentUuid": "8af78b35_513ddc1c",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb163a44_824bd31b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
@@ -191,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "cb936aa1_fa038a22",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T00:35:22Z",
+      "side": 1,
+      "message": "_GetChromiumWATCHLISTS () and _GetChromiumDirectoryToComponentMapping() are previously existing functions. It would be good to analyze the impact of changing these functions from private to public. I would suggest to file a bug for the owner of this file and address it in a separate CL.",
+      "parentUuid": "c53a0f63_9de832de",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6be31e3_ed154e06",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
@@ -262,6 +304,30 @@
     },
     {
       "key": {
+        "uuid": "7d443a06_3c0615c9",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T00:35:22Z",
+      "side": 1,
+      "message": "I see. I added a new dataset in findit-for-me.",
+      "parentUuid": "cb87c66f_043fa37c",
+      "range": {
+        "startLine": 109,
+        "startChar": 72,
+        "endLine": 109,
+        "endChar": 78
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efc719ea_ece7b500",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 5
@@ -321,6 +387,30 @@
       "side": 1,
       "message": "But this is a new table defined by you?",
       "parentUuid": "ee9f3d98_47fa4ff9",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1f083f_96180cc7",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T00:35:22Z",
+      "side": 1,
+      "message": "Yes. Do you see any issues with it ?",
+      "parentUuid": "021fd698_a7cbc57c",
       "range": {
         "startLine": 125,
         "startChar": 17,
@@ -427,6 +517,24 @@
       "side": 1,
       "message": "Not done",
       "parentUuid": "5b2796a3_836dd99e",
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8c99ee_ca1db700",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T00:35:22Z",
+      "side": 1,
+      "message": "This change was done locally.",
+      "parentUuid": "4689cd30_33a60c75",
       "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -692,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "a55e15c0_18b2049d",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T00:35:22Z",
+      "side": 1,
+      "message": "What do you mean change the docstring ? Which line are you referring to ? Which code change are you expecting ?",
+      "parentUuid": "97be3856_9e259766",
+      "range": {
+        "startLine": 176,
+        "startChar": 32,
+        "endLine": 176,
+        "endChar": 47
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16f91319_abeb146d",
         "filename": "appengine/findit/services/test_tag_util.py",
         "patchSetId": 5
@@ -751,6 +883,30 @@
       "side": 1,
       "message": "This will hurt readablity",
       "parentUuid": "d88cf43e_f2521371",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 35
+      },
+      "revId": "29ff6ca4571dba012409a04b0f5837aa83aebf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3116515_d5a92388",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T00:35:22Z",
+      "side": 1,
+      "message": "Removed the while loop.",
+      "parentUuid": "14380ca3_404d9a96",
       "range": {
         "startLine": 185,
         "startChar": 0,
