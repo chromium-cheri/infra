@@ -7,9 +7,11 @@ package main
 import (
 	"context"
 	"flag"
+	"fmt"
 	"io"
 	"log"
 	"os"
+	"path/filepath"
 
 	"github.com/google/subcommands"
 	"github.com/pkg/errors"
@@ -18,6 +20,7 @@ import (
 	"infra/cros/cmd/lucifer/internal/api"
 	"infra/cros/cmd/lucifer/internal/logdog"
 	"infra/cros/cmd/lucifer/internal/metrics"
+	"infra/cros/cmd/lucifer/internal/osutil"
 )
 
 // exitError interface is for errors that can be returned from
@@ -153,4 +156,41 @@ func verifySkylabFlags(t testCmd) error {
 		return errors.New("this command only accepts Skylab tests")
 	}
 	return nil
+}
+
+type commonHost struct {
+	commonOpts
+	host string
+}
+
+// Register adds flags for common options.
+func (c *commonHost) Register(f *flag.FlagSet) {
+	c.commonOpts.Register(f)
+	f.StringVar(&c.host, "host", "", "Host on which to run a task")
+}
+
+const hostInfoSubDir = "host_info_store"
+
+func (c *commonHost) hostInfoStorePath() string {
+	return filepath.Join(c.resultsDir, hostInfoSubDir, fmt.Sprintf("%s.store", c.host))
+}
+
+func wrapRunError(r osutil.RunResult, err error) error {
+	var reason error
+	switch {
+	case !r.Started:
+		reason = fmt.Errorf("process failed to start")
+	case r.Aborted:
+		reason = fmt.Errorf("process aborted")
+	case r.ExitStatus != 0:
+		reason = fmt.Errorf("process fail with exit code %d", r.ExitStatus)
+	}
+	switch {
+	case reason == nil:
+		return err
+	case err == nil:
+		return reason
+	default:
+		return fmt.Errorf("%s: %s", reason, err)
+	}
 }
