@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ab0e9fd_957e09a8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-01T20:10:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this\u0027s needed, we never want circled link in proto definition.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
