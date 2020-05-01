@@ -46,6 +46,30 @@
       "revId": "0aa3fede31c52f37334710af8387e9b02d6cf110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac14a576_c7af33e2",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-01T23:50:59Z",
+      "side": 1,
+      "message": "That\u0027s fair :). I don\u0027t mind.\n\nI think when we add log sinking capabilities to result_sink, it will make even more sense as an independent entity (I was talking to yiwei about this 1:1 today)",
+      "parentUuid": "3347e8f9_913171d2",
+      "range": {
+        "startLine": 978,
+        "startChar": 30,
+        "endLine": 978,
+        "endChar": 57
+      },
+      "revId": "0aa3fede31c52f37334710af8387e9b02d6cf110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
