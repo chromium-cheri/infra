@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8243843e_579bec56",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T13:43:37Z",
+      "side": 1,
+      "message": "Yes these can be moved in the _CreateBigqueryRow. Will do in the next upload.",
+      "parentUuid": "bb1fd64c_1788c38c",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 67
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "160fe050_8f0bcb05",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
@@ -65,6 +89,48 @@
     },
     {
       "key": {
+        "uuid": "bd0c1fa5_afb39650",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T13:43:37Z",
+      "side": 1,
+      "message": "Will do in the next upload.",
+      "parentUuid": "160fe050_8f0bcb05",
+      "range": {
+        "startLine": 110,
+        "startChar": 70,
+        "endLine": 110,
+        "endChar": 71
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2662883e_952a842e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T13:43:37Z",
+      "side": 1,
+      "message": "Thanks for the information. This is very useful to know and hence I added timestamp to get the latest data.",
+      "parentUuid": "19ba53a6_deece1c8",
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83566795_ad9a360e",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
@@ -76,6 +142,30 @@
       "writtenOn": "2020-05-01T05:07:30Z",
       "side": 1,
       "message": "\"date_time\" is not very meaningful. What\u0027s the purpose of this row? Could you change this name based on that?",
+      "range": {
+        "startLine": 118,
+        "startChar": 34,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e1c30a_6716f33b",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T13:43:37Z",
+      "side": 1,
+      "message": "Date_time is the timestamp when this row is inserted. date_time is column and not row. \"datetime\" is a function and date_time is acceptable variable name.",
+      "parentUuid": "83566795_ad9a360e",
       "range": {
         "startLine": 118,
         "startChar": 34,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "99d4d713_9ecb32c0",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T13:43:37Z",
+      "side": 1,
+      "message": "Sure will do in the next upload.",
+      "parentUuid": "46fdbbb1_2e97710f",
+      "range": {
+        "startLine": 122,
+        "startChar": 68,
+        "endLine": 122,
+        "endChar": 71
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f33baf4b_1b2a0881",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "7b199072_d683db10",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T13:43:37Z",
+      "side": 1,
+      "message": "There is no such hard requirement at the moment and it can be evaluated before showing up on the UI. So I am not concerned about this.",
+      "parentUuid": "f33baf4b_1b2a0881",
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb00515d_b43aaa7e",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
@@ -139,6 +271,24 @@
       "writtenOn": "2020-05-01T05:30:04Z",
       "side": 1,
       "message": "Should there be rows for `project` and `bucket`?",
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e82b1b_3dc18f4a",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-01T13:43:37Z",
+      "side": 1,
+      "message": "There is no requirement to have it now.If required can be added in future.",
+      "parentUuid": "cb00515d_b43aaa7e",
       "revId": "585229022045642a5e3000f7d20980cab709d76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
