@@ -5,20 +5,16 @@
 package frontend
 
 import (
-	"strings"
-
 	empty "github.com/golang/protobuf/ptypes/empty"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 
 	proto "infra/unifiedfleet/api/v1/proto"
 	api "infra/unifiedfleet/api/v1/rpc"
+	"infra/unifiedfleet/app/constants"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/util"
 )
-
-const defaultPageSize int32 = 100
-const maxPageSize int32 = 1000
 
 // CreateMachine creates machine entry in database.
 func (fs *FleetServerImpl) CreateMachine(ctx context.Context, req *api.CreateMachineRequest) (rsp *proto.Machine, err error) {
@@ -28,11 +24,14 @@ func (fs *FleetServerImpl) CreateMachine(ctx context.Context, req *api.CreateMac
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	req.Machine.Name = strings.TrimSpace(req.Machine.GetName())
-	if req.Machine.GetName() == "" {
-		req.Machine.Name = strings.TrimSpace(req.MachineId)
+	req.Machine.Name = req.MachineId
+	machine, err := registration.CreateMachine(ctx, req.Machine)
+	if err != nil {
+		return nil, err
 	}
-	return registration.CreateMachine(ctx, req.Machine)
+	// https://aip.dev/122 - as per AIP guideline
+	machine.Name = constants.MachineCollection + constants.Separator + machine.Name
+	return machine, err
 }
 
 // UpdateMachine updates the machine information in database.
@@ -43,8 +42,14 @@ func (fs *FleetServerImpl) UpdateMachine(ctx context.Context, req *api.UpdateMac
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	req.Machine.Name = strings.TrimSpace(req.Machine.GetName())
-	return registration.UpdateMachine(ctx, req.Machine)
+	req.Machine.Name = util.FormatResourceName(req.Machine.Name, constants.Separator)
+	machine, err := registration.UpdateMachine(ctx, req.Machine)
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	machine.Name = constants.MachineCollection + constants.Separator + machine.Name
+	return machine, err
 }
 
 // GetMachine gets the machine information from database.
@@ -55,7 +60,14 @@ func (fs *FleetServerImpl) GetMachine(ctx context.Context, req *api.GetMachineRe
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	return registration.GetMachine(ctx, strings.TrimSpace(req.Name))
+	name := util.FormatResourceName(req.Name, constants.Separator)
+	machine, err := registration.GetMachine(ctx, name)
+	if err != nil {
+		return nil, err
+	}
+	// https://aip.dev/122 - as per AIP guideline
+	machine.Name = constants.MachineCollection + constants.Separator + machine.Name
+	return machine, err
 }
 
 // ListMachines list the machines information from database.
@@ -71,6 +83,10 @@ func (fs *FleetServerImpl) ListMachines(ctx context.Context, req *api.ListMachin
 	if err != nil {
 		return nil, err
 	}
+	// https://aip.dev/122 - as per AIP guideline
+	for _, machine := range result {
+		machine.Name = constants.MachineCollection + constants.Separator + machine.Name
+	}
 	return &api.ListMachinesResponse{
 		Machines:      result,
 		NextPageToken: nextPageToken,
@@ -85,6 +101,7 @@ func (fs *FleetServerImpl) DeleteMachine(ctx context.Context, req *api.DeleteMac
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	err = registration.DeleteMachine(ctx, strings.TrimSpace(req.Name))
+	name := util.FormatResourceName(req.Name, constants.Separator)
+	err = registration.DeleteMachine(ctx, name)
 	return &empty.Empty{}, err
 }

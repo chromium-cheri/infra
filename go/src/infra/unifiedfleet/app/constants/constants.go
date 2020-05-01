@@ -12,12 +12,16 @@ const (
 
 // Global Constant Strings
 const (
-	NilEntity         string = "Invalid input - no Entity to add/update"
-	EmptyID           string = "Invalid input - Entity ID/Name is empty"
-	InvalidCharacters string = "Invalid input - Entity ID/Name must contain only 4-63 characters, ASCII letters, numbers, dash and underscore."
-	InvalidPageSize   string = "Invalid input - page_size should be non-negative"
+	NilEntity         string = "Invalid input - No Entity to add/update."
+	EmptyID           string = "Invalid input - Entity ID is empty."
+	EmptyName         string = "Invalid input - Entity Name is empty."
+	InvalidCharacters string = "Invalid input - Entity ID must contain only 4-63 characters, ASCII letters, numbers, dash and underscore."
+	InvalidPageSize   string = "Invalid input - PageSize should be non-negative."
 	InvalidPageToken  string = "Invalid Page Token."
 	AlreadyExists     string = "Entity already exists."
 	NotFound          string = "Entity not found."
-	InternalError     string = "Internal Server Error"
+	InternalError     string = "Internal Server Error."
+	MachineNameFormat string = "Invalid input - Entity Name pattern should be machines/{machine}."
+	MachineCollection string = "machines"
+	Separator         string = "/"
 )

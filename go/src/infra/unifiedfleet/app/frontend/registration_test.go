@@ -17,7 +17,7 @@ import (
 
 func mockChromeOSMachine(id, lab, board string) *proto.Machine {
 	return &proto.Machine{
-		Name: id,
+		Name: MachineCollection + Separator + id,
 		Device: &proto.Machine_ChromeosMachine{
 			ChromeosMachine: &proto.ChromeOSMachine{
 				ReferenceBoard: board,
@@ -28,7 +28,7 @@ func mockChromeOSMachine(id, lab, board string) *proto.Machine {
 
 func mockChromeBrowserMachine(id, lab, name string) *proto.Machine {
 	return &proto.Machine{
-		Name: id,
+		Name: MachineCollection + Separator + id,
 		Device: &proto.Machine_ChromeBrowserMachine{
 			ChromeBrowserMachine: &proto.ChromeBrowserMachine{
 				Description: name,
@@ -50,37 +50,32 @@ func TestCreateMachine(t *testing.T) {
 	ctx := testingContext()
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
-	chromeOSMachine1 := mockChromeOSMachine("Chromeos-asset-1", "chromeoslab", "samus")
-	chromeOSMachine2 := mockChromeOSMachine("", "chromeoslab", "samus")
-	chromeOSMachine3 := mockChromeOSMachine("a.b)7&", "chromeoslab", "samus")
-	chromeOSMachine4 := mockChromeOSMachine("", "chromeoslab", "samus")
+	chromeOSMachine1 := mockChromeOSMachine("", "chromeoslab1", "samus1")
+	chromeOSMachine2 := mockChromeOSMachine("", "chromeoslab2", "samus2")
+	chromeOSMachine3 := mockChromeOSMachine("", "chromeoslab3", "samus3")
+	chromeOSMachine4 := mockChromeOSMachine("", "chromeoslab1", "samus1")
 	Convey("CreateMachines", t, func() {
-		Convey("Create new machine", func() {
+		Convey("Create new machine with machine_id", func() {
 			req := &api.CreateMachineRequest{
-				Machine: chromeOSMachine1,
+				Machine:   chromeOSMachine1,
+				MachineId: "Chromeos-asset-1",
 			}
 			resp, err := tf.Fleet.CreateMachine(tf.C, req)
 			So(err, ShouldBeNil)
 			assertMachineEqual(resp, chromeOSMachine1)
 		})
-		Convey("Create new machine with machine_id", func() {
-			req := &api.CreateMachineRequest{
-				Machine:   chromeOSMachine4,
-				MachineId: "Chrome_Asset-55",
-			}
-			resp, err := tf.Fleet.CreateMachine(tf.C, req)
-			So(err, ShouldBeNil)
-			assertMachineEqual(resp, chromeOSMachine4)
-		})
+
 		Convey("Create existing machines", func() {
 			req := &api.CreateMachineRequest{
-				Machine: chromeOSMachine1,
+				Machine:   chromeOSMachine4,
+				MachineId: "Chromeos-asset-1",
 			}
 			resp, err := tf.Fleet.CreateMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, alreadyExists)
+			So(err.Error(), ShouldContainSubstring, AlreadyExists)
 		})
+
 		Convey("Create new machine - Invalid input nil", func() {
 			req := &api.CreateMachineRequest{
 				Machine: nil,
@@ -88,25 +83,29 @@ func TestCreateMachine(t *testing.T) {
 			resp, err := tf.Fleet.CreateMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, nilEntity)
+			So(err.Error(), ShouldContainSubstring, NilEntity)
 		})
-		Convey("Create new machine - Invalid input empty name", func() {
+
+		Convey("Create new machine - Invalid input empty ID", func() {
 			req := &api.CreateMachineRequest{
-				Machine: chromeOSMachine2,
+				Machine:   chromeOSMachine2,
+				MachineId: "",
 			}
 			resp, err := tf.Fleet.CreateMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, emptyID)
+			So(err.Error(), ShouldContainSubstring, EmptyID)
 		})
+
 		Convey("Create new machine - Invalid input invalid characters", func() {
 			req := &api.CreateMachineRequest{
-				Machine: chromeOSMachine3,
+				Machine:   chromeOSMachine3,
+				MachineId: "a.b)7&",
 			}
 			resp, err := tf.Fleet.CreateMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, invalidCharacters)
+			So(err.Error(), ShouldContainSubstring, InvalidCharacters)
 		})
 	})
 }
@@ -116,7 +115,7 @@ func TestUpdateMachine(t *testing.T) {
 	ctx := testingContext()
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
-	chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
+	chromeOSMachine1 := mockChromeOSMachine("", "chromeoslab1", "samus1")
 	chromeOSMachine2 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "veyron")
 	chromeBrowserMachine1 := mockChromeBrowserMachine("chrome-asset-1", "chromelab", "machine-1")
 	chromeOSMachine3 := mockChromeOSMachine("", "chromeoslab", "samus")
@@ -124,12 +123,12 @@ func TestUpdateMachine(t *testing.T) {
 	Convey("UpdateMachines", t, func() {
 		Convey("Update existing machines", func() {
 			req := &api.CreateMachineRequest{
-				Machine: chromeOSMachine1,
+				Machine:   chromeOSMachine1,
+				MachineId: "chromeos-asset-1",
 			}
 			resp, err := tf.Fleet.CreateMachine(tf.C, req)
 			So(err, ShouldBeNil)
 			assertMachineEqual(resp, chromeOSMachine1)
-
 			ureq := &api.UpdateMachineRequest{
 				Machine: chromeOSMachine2,
 			}
@@ -137,6 +136,7 @@ func TestUpdateMachine(t *testing.T) {
 			So(err, ShouldBeNil)
 			assertMachineEqual(resp, chromeOSMachine2)
 		})
+
 		Convey("Update non-existing machines", func() {
 			ureq := &api.UpdateMachineRequest{
 				Machine: chromeBrowserMachine1,
@@ -144,8 +144,9 @@ func TestUpdateMachine(t *testing.T) {
 			resp, err := tf.Fleet.UpdateMachine(tf.C, ureq)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, notFound)
+			So(err.Error(), ShouldContainSubstring, NotFound)
 		})
+
 		Convey("Update machine - Invalid input nil", func() {
 			req := &api.UpdateMachineRequest{
 				Machine: nil,
@@ -153,17 +154,20 @@ func TestUpdateMachine(t *testing.T) {
 			resp, err := tf.Fleet.UpdateMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, nilEntity)
+			So(err.Error(), ShouldContainSubstring, NilEntity)
 		})
+
 		Convey("Update machine - Invalid input empty name", func() {
+			chromeOSMachine3.Name = ""
 			req := &api.UpdateMachineRequest{
 				Machine: chromeOSMachine3,
 			}
 			resp, err := tf.Fleet.UpdateMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, emptyID)
+			So(err.Error(), ShouldContainSubstring, EmptyName)
 		})
+
 		Convey("Update machine - Invalid input invalid characters", func() {
 			req := &api.UpdateMachineRequest{
 				Machine: chromeOSMachine4,
@@ -171,7 +175,7 @@ func TestUpdateMachine(t *testing.T) {
 			resp, err := tf.Fleet.UpdateMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, invalidCharacters)
+			So(err.Error(), ShouldContainSubstring, InvalidCharacters)
 		})
 	})
 }
@@ -184,14 +188,15 @@ func TestGetMachine(t *testing.T) {
 		defer validate()
 		chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
 		req := &api.CreateMachineRequest{
-			Machine: chromeOSMachine1,
+			Machine:   chromeOSMachine1,
+			MachineId: "chromeos-asset-1",
 		}
 		resp, err := tf.Fleet.CreateMachine(tf.C, req)
 		So(err, ShouldBeNil)
 		assertMachineEqual(resp, chromeOSMachine1)
 		Convey("Get machine by existing ID", func() {
 			req := &api.GetMachineRequest{
-				Name: "chromeos-asset-1",
+				Name: MachineCollection + Separator + "chromeos-asset-1",
 			}
 			resp, err := tf.Fleet.GetMachine(tf.C, req)
 			So(err, ShouldBeNil)
@@ -199,12 +204,12 @@ func TestGetMachine(t *testing.T) {
 		})
 		Convey("Get machine by non-existing ID", func() {
 			req := &api.GetMachineRequest{
-				Name: "chrome-asset-1",
+				Name: MachineCollection + Separator + "chrome-asset-1",
 			}
 			resp, err := tf.Fleet.GetMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, notFound)
+			So(err.Error(), ShouldContainSubstring, NotFound)
 		})
 		Convey("Get machine - Invalid input empty name", func() {
 			req := &api.GetMachineRequest{
@@ -213,16 +218,16 @@ func TestGetMachine(t *testing.T) {
 			resp, err := tf.Fleet.GetMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, emptyID)
+			So(err.Error(), ShouldContainSubstring, EmptyName)
 		})
 		Convey("Get machine - Invalid input invalid characters", func() {
 			req := &api.GetMachineRequest{
-				Name: "a.b)7&",
+				Name: MachineCollection + Separator + "a.b)7&",
 			}
 			resp, err := tf.Fleet.GetMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, invalidCharacters)
+			So(err.Error(), ShouldContainSubstring, InvalidCharacters)
 		})
 	})
 }
@@ -316,32 +321,33 @@ func TestDeleteMachine(t *testing.T) {
 		defer validate()
 		chromeOSMachine1 := mockChromeOSMachine("chromeos-asset-1", "chromeoslab", "samus")
 		req := &api.CreateMachineRequest{
-			Machine: chromeOSMachine1,
+			Machine:   chromeOSMachine1,
+			MachineId: "chromeos-asset-1",
 		}
 		resp, err := tf.Fleet.CreateMachine(tf.C, req)
 		So(err, ShouldBeNil)
 		assertMachineEqual(resp, chromeOSMachine1)
 		Convey("Delete machine by existing ID", func() {
 			req := &api.DeleteMachineRequest{
-				Name: "chromeos-asset-1",
+				Name: MachineCollection + Separator + "chromeos-asset-1",
 			}
 			_, err := tf.Fleet.DeleteMachine(tf.C, req)
 			So(err, ShouldBeNil)
 			greq := &api.GetMachineRequest{
-				Name: "chromeos-asset-1",
+				Name: MachineCollection + Separator + "chromeos-asset-1",
 			}
 			res, err := tf.Fleet.GetMachine(tf.C, greq)
 			So(res, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, notFound)
+			So(err.Error(), ShouldContainSubstring, NotFound)
 		})
 		Convey("Delete machine by non-existing ID", func() {
 			req := &api.DeleteMachineRequest{
-				Name: "chrome-asset-1",
+				Name: MachineCollection + Separator + "chrome-asset-1",
 			}
 			_, err := tf.Fleet.DeleteMachine(tf.C, req)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, notFound)
+			So(err.Error(), ShouldContainSubstring, NotFound)
 		})
 		Convey("Delete machine - Invalid input empty name", func() {
 			req := &api.DeleteMachineRequest{
@@ -350,16 +356,16 @@ func TestDeleteMachine(t *testing.T) {
 			resp, err := tf.Fleet.DeleteMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, emptyID)
+			So(err.Error(), ShouldContainSubstring, EmptyName)
 		})
 		Convey("Delete machine - Invalid input invalid characters", func() {
 			req := &api.DeleteMachineRequest{
-				Name: "a.b)7&",
+				Name: MachineCollection + Separator + "a.b)7&",
 			}
 			resp, err := tf.Fleet.DeleteMachine(tf.C, req)
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, invalidCharacters)
+			So(err.Error(), ShouldContainSubstring, InvalidCharacters)
 		})
 	})
 }
