@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f218d7e_7010d663",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-01T22:50:46Z",
+      "side": 1,
+      "message": "res[0] \u003d\u003e dev1 right? as its error is not nil.\nres[1] \u003d dev2\n\nyou verify So(\u0026devProto, ShouldResemble, dev2), which seems obviously right? you should compare it with dev1?",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 33
+      },
+      "revId": "c9b709fef310c47be166e5414a6cc2012d9d7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
