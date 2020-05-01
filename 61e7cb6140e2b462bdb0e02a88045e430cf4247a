@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be03ecd2_f48d9838",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-01T19:08:20Z",
+      "side": 1,
+      "message": "the latter",
+      "parentUuid": "d7de1ea5_9148f74c",
+      "range": {
+        "startLine": 990,
+        "startChar": 22,
+        "endLine": 990,
+        "endChar": 33
+      },
+      "revId": "61e7cb6140e2b462bdb0e02a88045e430cf4247a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ba4595_ffe387f2",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "61e7cb6140e2b462bdb0e02a88045e430cf4247a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bce296_6f677c58",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-01T19:08:20Z",
+      "side": 1,
+      "message": "oops, good catch. it totally must be shutdown",
+      "parentUuid": "b8ba4595_ffe387f2",
+      "range": {
+        "startLine": 1029,
+        "startChar": 1,
+        "endLine": 1029,
+        "endChar": 17
+      },
+      "revId": "61e7cb6140e2b462bdb0e02a88045e430cf4247a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
