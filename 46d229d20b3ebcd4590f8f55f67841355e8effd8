@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f79dd1c0_a0539bfe",
+        "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-05-01T20:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38862d48_bcdfb004",
+      "revId": "46d229d20b3ebcd4590f8f55f67841355e8effd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d948ebab_5def6075",
         "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9aa33b7a_fa155c73",
+        "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-05-01T20:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d948ebab_5def6075",
+      "revId": "46d229d20b3ebcd4590f8f55f67841355e8effd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bdf0c42_1849eba4",
         "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
         "patchSetId": 1
@@ -47,6 +83,30 @@
       "writtenOn": "2020-05-01T19:12:45Z",
       "side": 1,
       "message": "Stray change",
+      "range": {
+        "startLine": 72,
+        "startChar": 13,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "46d229d20b3ebcd4590f8f55f67841355e8effd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2667fab_2e5f5504",
+        "filename": "go/src/infra/tricium/appengine/devcfg/projects/playground-gerrit-tricium/tricium-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1414197
+      },
+      "writtenOn": "2020-05-01T20:31:57Z",
+      "side": 1,
+      "message": "yikes thanks for the catch!",
+      "parentUuid": "6bdf0c42_1849eba4",
       "range": {
         "startLine": 72,
         "startChar": 13,
