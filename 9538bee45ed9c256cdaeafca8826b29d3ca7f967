@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dea73333_4ab62dba",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-01T23:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ab0e9fd_957e09a8",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa6577b0_13c0f086",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bec5438_2f630bca",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-01T23:45:05Z",
+      "side": 1,
+      "message": "I agree for querying they can go to BigQuery.\n\nSo we index Switch/KVM/RPM/Drac/Nic in all places they are referenced. Ill remove the cyclic referencing for all of them.",
+      "parentUuid": "efec20e0_a1796f8e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "9538bee45ed9c256cdaeafca8826b29d3ca7f967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
