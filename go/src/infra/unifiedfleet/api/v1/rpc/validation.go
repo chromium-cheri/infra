@@ -10,21 +10,15 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"infra/unifiedfleet/app/constants"
 )
 
 var nameRegex = regexp.MustCompile(`^[a-zA-Z0-9-_]{4,63}$`)
 
-const (
-	nilEntity         string = "Invalid input - no Entity to add/update"
-	emptyID           string = "Invalid input - Entity ID/Name is empty"
-	invalidCharacters string = "Invalid input - Entity ID/Name must contain only 4-63 characters, ASCII letters, numbers, dash and underscore."
-	invalidPageSize   string = "Invalid input - page_size should be non-negative"
-)
-
 // Validate validates input requests of CreateMachine.
 func (r *CreateMachineRequest) Validate() error {
 	if r.Machine == nil {
-		return status.Errorf(codes.InvalidArgument, nilEntity)
+		return status.Errorf(codes.InvalidArgument, constants.NilEntity)
 	}
 	name := strings.TrimSpace(r.Machine.GetName())
 	if name == "" {
@@ -36,7 +30,7 @@ func (r *CreateMachineRequest) Validate() error {
 // Validate validates input requests of UpdateMachine.
 func (r *UpdateMachineRequest) Validate() error {
 	if r.Machine == nil {
-		return status.Errorf(codes.InvalidArgument, nilEntity)
+		return status.Errorf(codes.InvalidArgument, constants.NilEntity)
 	}
 	return validateResourceName(r.Machine.GetName())
 }
@@ -59,17 +53,17 @@ func (r *DeleteMachineRequest) Validate() error {
 func validateResourceName(name string) error {
 	name = strings.TrimSpace(name)
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, emptyID)
+		return status.Errorf(codes.InvalidArgument, constants.EmptyID)
 	}
 	if !nameRegex.MatchString(name) {
-		return status.Errorf(codes.InvalidArgument, invalidCharacters)
+		return status.Errorf(codes.InvalidArgument, constants.InvalidCharacters)
 	}
 	return nil
 }
 
 func validatePageSize(pageSize int32) error {
 	if pageSize < 0 {
-		return status.Errorf(codes.InvalidArgument, invalidPageSize)
+		return status.Errorf(codes.InvalidArgument, constants.InvalidPageSize)
 	}
 	return nil
 }

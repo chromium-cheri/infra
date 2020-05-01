@@ -41,23 +41,23 @@ func Put(ctx context.Context, pm proto.Message, nf NewFunc, update bool) (proto.
 	entity, err := nf(ctx, pm)
 	if err != nil {
 		logging.Errorf(ctx, "Failed to marshal new entity: %s", err)
-		return nil, status.Errorf(codes.Internal, "Internal Server error.")
+		return nil, status.Errorf(codes.Internal, constants.InternalError)
 	}
 	f := func(ctx context.Context) error {
 		existsResults, err := datastore.Exists(ctx, entity)
 		if err == nil {
 			if !existsResults.All() && update {
-				return status.Errorf(codes.NotFound, "Entity Not found.")
+				return status.Errorf(codes.NotFound, constants.NotFound)
 			}
 			if existsResults.All() && !update {
-				return status.Errorf(codes.AlreadyExists, "Entity already exists.")
+				return status.Errorf(codes.AlreadyExists, constants.AlreadyExists)
 			}
 		} else {
 			logging.Debugf(ctx, "Failed to check existence: %s", err)
 		}
 		if err := datastore.Put(ctx, entity); err != nil {
 			logging.Errorf(ctx, "Failed to put in datastore: %s", err)
-			return status.Errorf(codes.Internal, "Internal Server error.")
+			return status.Errorf(codes.Internal, constants.InternalError)
 		}
 		return nil
 	}
@@ -73,19 +73,19 @@ func Get(ctx context.Context, pm proto.Message, nf NewFunc) (proto.Message, erro
 	entity, err := nf(ctx, pm)
 	if err != nil {
 		logging.Errorf(ctx, "Failed to marshal new entity: %s", err)
-		return nil, status.Errorf(codes.Internal, "Internal Server error.")
+		return nil, status.Errorf(codes.Internal, constants.InternalError)
 	}
 	if err = datastore.Get(ctx, entity); err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
-			return nil, status.Errorf(codes.NotFound, "Entity Not found.")
+			return nil, status.Errorf(codes.NotFound, constants.NotFound)
 		}
 		logging.Errorf(ctx, "Failed to get entity from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, "Internal Server error.")
+		return nil, status.Errorf(codes.Internal, constants.InternalError)
 	}
 	pm, perr := entity.GetProto()
 	if perr != nil {
 		logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
-		return nil, status.Errorf(codes.Internal, "Internal Server error.")
+		return nil, status.Errorf(codes.Internal, constants.InternalError)
 	}
 	return pm, nil
 }
@@ -112,21 +112,21 @@ func Delete(ctx context.Context, pm proto.Message, nf NewFunc) error {
 	entity, err := nf(ctx, pm)
 	if err != nil {
 		logging.Errorf(ctx, "Failed to marshal new entity: %s", err)
-		return status.Errorf(codes.Internal, "Internal Server error.")
+		return status.Errorf(codes.Internal, constants.InternalError)
 	}
 	// Datastore doesn't throw an error if the record doesn't exist.
 	// Check and return err if there is no such entity in the datastore.
 	existsResults, err := datastore.Exists(ctx, entity)
 	if err == nil {
 		if !existsResults.All() {
-			return status.Errorf(codes.NotFound, "Entity Not found.")
+			return status.Errorf(codes.NotFound, constants.NotFound)
 		}
 	} else {
 		logging.Debugf(ctx, "Failed to check existence: %s", err)
 	}
 	if err = datastore.Delete(ctx, entity); err != nil {
 		logging.Errorf(ctx, "Failed to delete entity from datastore: %s", err)
-		return status.Errorf(codes.Internal, "Internal Server error.")
+		return status.Errorf(codes.Internal, constants.InternalError)
 	}
 	return nil
 }
