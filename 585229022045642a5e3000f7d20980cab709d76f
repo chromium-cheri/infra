@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ed432439_30ac77a1",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-05-01T23:43:48Z",
+      "side": 1,
+      "message": "+1 to moving to either _CreateBigqueryRow or another function. The advantage is making the loop easier to read.",
+      "parentUuid": "5a5cd361_7cc251c9",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 67
+      },
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "160fe050_8f0bcb05",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 7
