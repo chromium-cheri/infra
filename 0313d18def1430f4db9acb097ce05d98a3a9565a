@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e687dcb3_c1ec0ad9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-02T03:57:09Z",
+      "side": 1,
+      "message": "You can use ProjectID, TopicID and SubID. They are more meaningful.",
+      "parentUuid": "6853a421_654e8447",
+      "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a256bec_e9b12348",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425e90ba_d47bf6ef",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-02T03:57:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb6002b7_0a5a9677",
+      "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
