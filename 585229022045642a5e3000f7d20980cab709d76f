@@ -388,6 +388,24 @@
       "revId": "585229022045642a5e3000f7d20980cab709d76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4db25f0_7ca8b436",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2020-05-02T00:00:04Z",
+      "side": 1,
+      "message": "You actually do need project and bucket, since just \u0027builder\u0027 by itself is ambiguous.",
+      "parentUuid": "77e82b1b_3dc18f4a",
+      "revId": "585229022045642a5e3000f7d20980cab709d76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
