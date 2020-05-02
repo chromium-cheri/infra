@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29d282c6_763f51b6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-02T06:17:55Z",
+      "side": 1,
+      "message": "can it actually work? at least it should be constants.AlreadyExists?\n\nI think there\u0027s no need to have a constants package to only have constants...you can put it to validations in rpc as it\u0027s rpc related.",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
