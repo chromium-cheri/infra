@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "0a19ff72_34848ed4",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-02T00:04:47Z",
+      "side": 0,
+      "message": "It sounds like we\u0027re all leaning toward leaving this out for now. If we determine that we need this later, adding new fields is much easier than removing them!\n\nJoanna, to take advantage of the learning opportunity here, could you share a bit more about the sort of clutter and implementation cost you anticipate?\n\nA few questions to help prime:\n\nIs there something unique to the approval_values field that would make it especially high cost?\n\nIs there something about the abstraction we have such that *any* additional proto field is high cost?\n\nDo we have limited access to Approval context in this part of the code?\n\nIs this a temporary challenge due to the in flight API and EZT transitions? If so, which transition is having the highest impact right now?\n\nThank you for your help here!",
+      "parentUuid": "9d929148_089ccab7",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67fc97e9_e96f631f",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 6
