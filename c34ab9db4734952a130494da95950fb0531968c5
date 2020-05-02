@@ -22,6 +22,30 @@
       "revId": "c34ab9db4734952a130494da95950fb0531968c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a608845d_2707eba6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-02T08:42:45Z",
+      "side": 0,
+      "message": "If we keep this then the user has to give racks/{rack_id}/rpms/{rpm_id} for GetRPM and DeleteRPM. Already the rpm_id is unique, so user just needs to give us rpm_id and need not worry about inputing rack_id.\n\nAlso an RPM can be placed in any Rack and it can be moved across racks. Therefore Rack is not a parent of RPM. RPM can exist without a Rack.",
+      "parentUuid": "80d5a360_3141bff3",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "c34ab9db4734952a130494da95950fb0531968c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
