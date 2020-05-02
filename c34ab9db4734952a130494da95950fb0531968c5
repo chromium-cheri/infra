@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80d5a360_3141bff3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-02T06:08:32Z",
+      "side": 0,
+      "message": "we can keep all of these? if the rpm is saved separately, a spare rack can be added. Otherwise it doesn\u0027t follow the API requirement. (we merge the frontend \u0026 backend protos, so... )",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "c34ab9db4734952a130494da95950fb0531968c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
