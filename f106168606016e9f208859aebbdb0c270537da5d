@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "99f4acfa_08f79d85",
+        "filename": "appengine/monorail/api/v1/api_proto/issue_objects.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-02T02:02:47Z",
+      "side": 0,
+      "message": "```\nclutter and implementation cost you anticipate?\n```\nclutter as in, an extra field in the proto shape and the extra implementation code to convert this.\nultimately not a high cost. \nBut given that it is not a pattern we\u0027ve seen previously, I did not see a special reason for us to have `issue.approval_values` in addition to ListApprovalValues().\nI think we should trust our users more or push more of the responsibility to them as they should be reading the user guides and skimming the rpcs and reading the API comments before using the API. and we can focus on consistency and following the same patterns throughout the API so once users are used to one part they are automatically more familiar with other parts.\n\n```\nIs there something unique to the approval_values field that would make it especially high cost?\n```\nNo\nthe cost would be the same as if we have resource references like Issue.comments or Project.issues\n\n```\nIs there something about the abstraction we have such that *any* additional proto field is high cost?\n```\nas in \"is there anything about our monorail v3 proto fields design and patterns that make this a high cost?\"\nNo\n\n```\nDo we have limited access to Approval context in this part of the code?\n```\nis this asking \"is there some approval info that is hard to get from within the Issue message?\".\nNo\n\n```\nIs this a temporary challenge due to the in flight API and EZT transitions? If so, which transition is having the highest impact right now?\n```\nno, EZT is not affecting this neck of the woods\nand I think we\u0027ve been conscious on not letting that happen.\ne.g. in ezt FieldDefs are listed in project admin pages and they include approval-type FieldDefs. kevin proposed that to remove confusion approval-type FieldDefs just shouldn\u0027t be v3 FieldDefs and should only show up in ApprovalDefs. I think this will make even more sense once restricted FieldDefs get launched because we agreed that approval-type FieldDefs would not have editors.",
+      "parentUuid": "0a19ff72_34848ed4",
+      "revId": "f106168606016e9f208859aebbdb0c270537da5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67fc97e9_e96f631f",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 6
