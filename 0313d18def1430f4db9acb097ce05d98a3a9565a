@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc89e500_269e9e5d",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-02T00:04:55Z",
+      "side": 1,
+      "message": "Why not call this projectID, topicID and subID?",
+      "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a256bec_e9b12348",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-02T00:04:55Z",
+      "side": 1,
+      "message": "Are you using these variables anywhere?",
+      "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
