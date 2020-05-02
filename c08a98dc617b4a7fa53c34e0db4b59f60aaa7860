@@ -22,6 +22,30 @@
       "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c5437bd_90f0ed3e",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-02T08:48:15Z",
+      "side": 1,
+      "message": "I have dot import in the test files, so it works just like ShouldContainSubstring from convery package\n\u0027. \"infra/unifiedfleet/app/constants\"\u0027\n\nIm using constants.AlreadyExists in other go files as presubmit check doesn\u0027t allow dot imports in go files except for test.go files.\n\nIm putting all the String constants in the constants file. They are used by RPC/validation.go/datastore.go/Test files/registration.go/machine.go.",
+      "parentUuid": "29d282c6_763f51b6",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
