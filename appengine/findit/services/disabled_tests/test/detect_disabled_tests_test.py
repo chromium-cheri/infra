@@ -972,6 +972,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
   ])
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(swarmbucket, 'GetMasters', return_value=['chromium.linux'])
   @mock.patch.object(step_util, 'GetOS', return_value='os1')
@@ -1068,6 +1070,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
   ])
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(swarmbucket, 'GetMasters', return_value=['chromium.linux'])
   @mock.patch.object(step_util, 'GetOS', return_value='os1')
@@ -1167,6 +1171,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
   ])
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(swarmbucket, 'GetMasters', return_value=['chromium.linux'])
   @mock.patch.object(step_util, 'GetOS', return_value='os1')
@@ -1213,6 +1219,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
   @mock.patch.object(bigquery_helper, '_RunBigQuery', return_value='job')
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(detect_disabled_tests, '_CreateLocalTests')
   @mock.patch.object(bigquery_helper, '_ReadQueryResultsPage')
@@ -1229,6 +1237,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
   @mock.patch.object(bigquery_helper, '_RunBigQuery', return_value='job')
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(detect_disabled_tests, '_CreateLocalTests')
   @mock.patch.object(bigquery_helper, '_ReadQueryResultsPage')
