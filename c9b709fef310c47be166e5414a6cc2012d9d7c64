@@ -46,6 +46,30 @@
       "revId": "c9b709fef310c47be166e5414a6cc2012d9d7c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a26797_06b43b4d",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-04T20:45:51Z",
+      "side": 1,
+      "message": "I think the unittest should verify, \n\n* after UpdateDeviceID(), the ID value is changed. This is verified by\nSo(res[0].Err, ShouldNotBeNil). \u003d\u003e verify dev1.ID doesn\u0027t exist anymore\nSo(res[1].Err, ShouldBeNil). \u003d\u003e verify dev2.ID appears\n\n* the original value (except for ID) is not changed.\nSo(\u0026devProto, ShouldResemble, dev2).  \u003d\u003e the proto value behind dev2.ID equals to dev2\n\nFor this I think you implies that dev1 \u003d\u003d dev2 except for the ID right? so that you don\u0027t compare devProto to dev1 as they have different IDs. Could you add a comment here for this implication? It\u0027s actually not obvious to see what\u0027s behind the verification \"So(\u0026devProto, ShouldResemble, dev2)\".",
+      "parentUuid": "6b9b665e_d5af3360",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 33
+      },
+      "revId": "c9b709fef310c47be166e5414a6cc2012d9d7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
