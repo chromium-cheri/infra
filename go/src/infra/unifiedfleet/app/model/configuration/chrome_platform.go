@@ -36,6 +36,11 @@ func (e *ChromePlatformEntity) GetProto() (proto.Message, error) {
 	return &p, nil
 }
 
+// ParseProto returns the Chrome platform based on a proto message.
+func ParseProto(pm proto.Message) *fleet.ChromePlatform {
+	return pm.(*fleet.ChromePlatform)
+}
+
 func newEntity(ctx context.Context, pm proto.Message) (fleetds.FleetEntity, error) {
 	p := pm.(*fleet.ChromePlatform)
 	if p.GetName() == "" {
