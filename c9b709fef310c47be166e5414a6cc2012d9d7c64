@@ -70,6 +70,30 @@
       "revId": "c9b709fef310c47be166e5414a6cc2012d9d7c64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0d8125_b6801b2c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-04T21:14:31Z",
+      "side": 1,
+      "message": "Added Comment for this",
+      "parentUuid": "39a26797_06b43b4d",
+      "range": {
+        "startLine": 340,
+        "startChar": 3,
+        "endLine": 340,
+        "endChar": 33
+      },
+      "revId": "c9b709fef310c47be166e5414a6cc2012d9d7c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
