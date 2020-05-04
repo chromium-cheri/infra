@@ -94,6 +94,30 @@
       "revId": "c34ab9db4734952a130494da95950fb0531968c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa3e2570_5b86281b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-04T06:39:08Z",
+      "side": 0,
+      "message": "ChromeBrowserRack has repeated rpms/kvms/switches.\nChromeOSRackLSE has repeated rpms/kvms. \nSo the parent relationship for chromeBrowser is Rack-rpm and chromeOS RackLSE-rpm. \n\nThis is going to be confusing. \n\nRack resource for a ChromeOS lab Rack will have null values for indexed rpms/kvms/switches in Rack Table.\nRackLSE resource for ChromeBrowser lab RackLSE will have null values for indexed rpms/kvms in RackLSS table.",
+      "parentUuid": "d5edc934_e6aabdbf",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "c34ab9db4734952a130494da95950fb0531968c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
