@@ -46,6 +46,30 @@
       "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1df232_bb5826e0",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-04T05:06:36Z",
+      "side": 1,
+      "message": "constants are suggested to be put near to the code which actually use it instead of a separate constants file/package for better experience of maintaining \u0026 code reading. So can we remove the constants package and move it to where it\u0027s actually related, e.g error code to RPC, pagesize to RPC",
+      "parentUuid": "1c5437bd_90f0ed3e",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
