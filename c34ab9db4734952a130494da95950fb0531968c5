@@ -118,6 +118,30 @@
       "revId": "c34ab9db4734952a130494da95950fb0531968c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092d9927_5945e39b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-04T06:41:29Z",
+      "side": 0,
+      "message": "*Confusing if we follow the parent-child relation.",
+      "parentUuid": "fa3e2570_5b86281b",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "c34ab9db4734952a130494da95950fb0531968c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
