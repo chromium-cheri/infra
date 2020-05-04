@@ -70,6 +70,30 @@
       "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4e64a5_608056d6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-04T06:27:19Z",
+      "side": 1,
+      "message": "Having a constants file for all the strings in the project is a better design for code maintenance and code readability. Since many of these strings are referenced in many places it is better that all of them reference to a single constant.\n\nExample 1: Testcase uses the same string to assert for error what development code is using. This way even if development code changes the string constant, the unit tests doesn\u0027t break and  there will be no need to fix the unit tests every-time there is any modification to the string. We are throwing grpc errors in datastroe.go and not at rpc level, but we have testcases at rpc level and datastore level which rely on the same error msg.\n\nExample 2: Why do we need to define a constant in each file across the app. This is repetition. If im using \"/\" as a separator, there is no necessity that i declare the same variable in all the RPC files i create. Having a single global constant will keep the code clean. Coming to the readability issue it is just an export away. Anyone who is developing/Debugging will know to go to the constant file first to find the error string/debug string/msg instead of searching the entire project for the string.\n\nExample 3: By maintaining a string constants for errors/msgs we are making a rule that every func which is going to throw the error or use the msg, will use the same constant string and not generate new error msgs or debug logs. This will keep consistency across the project.\n\nHaving a constants package is an overdo which can be taken off and maybe put the constants.go in util package.",
+      "parentUuid": "5f1df232_bb5826e0",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
