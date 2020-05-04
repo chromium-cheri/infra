@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aad4bbcb_3a7f7d78",
+        "filename": "go/src/infra/unifiedfleet/api/v1/bigquery/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-04T19:48:23Z",
+      "side": 1,
+      "message": "modified the import path.\n\nmove the bigquery inside proto/. It will affect setup_bigquery.sh actually, you will use unifiedfleet.api.v1.proto.bigquery.***Row in setup_bigquery.sh.",
+      "parentUuid": "9cc92ae3_cab079b8",
+      "revId": "5f5c798972acbd67b5e6efc17054b299b756d411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c30ef7cc_da4ab8d4",
         "filename": "go/src/infra/unifiedfleet/api/v1/bigquery/bq.proto",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "5f5c798972acbd67b5e6efc17054b299b756d411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e4a3ed1_4b879197",
+        "filename": "go/src/infra/unifiedfleet/api/v1/bigquery/bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-04T19:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c30ef7cc_da4ab8d4",
+      "revId": "5f5c798972acbd67b5e6efc17054b299b756d411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
