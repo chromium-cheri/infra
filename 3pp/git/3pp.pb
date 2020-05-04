@@ -9,6 +9,10 @@ create {
   source { git {
     repo: "https://chromium.googlesource.com/external/github.com/git/git"
     tag_pattern: "v%s"
+
+    # TODO(crbug/????): Currently some of our bot tools aren't compatible with
+    # the latest version of git (2.26 at the time of writing).
+    version_restriction { op: EQ val: "2.24.3" }
   }}
 
   build {

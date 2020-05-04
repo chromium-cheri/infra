@@ -20,10 +20,17 @@ WINDOWS_ASSET_RE = {
 
 
 def do_latest():
-  r = requests.get(
-    'https://api.github.com/repos/git-for-windows/git/releases/latest')
-  r.raise_for_status()
-  print r.json()['tag_name'].lstrip('v')
+  # TODO(crbug/????): Currently some of our bot tools aren't compatible with the
+  # latest version of git (2.26 at the time of writing).
+  #
+  # NOTE: The purpose of this function is to return the latest 'version' which
+  # can be used as input to the `do_checkout` function below. Since we know we
+  # want to build 2.24.3, we hard code it to that for now.
+  #
+  # This would really rightly be derived from the `tag_name` field of
+  # https://api.github.com/repos/git-for-windows/git/releases/latest
+  # but since we know we need 2.24.3 exactly, we pin it here.
+  print "2.24.3.windows.1"
 
 
 def do_checkout(version, platform, checkout_path):
