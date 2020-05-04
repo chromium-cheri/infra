@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa056c81_1be4068d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-04T19:16:03Z",
+      "side": 1,
+      "message": "cros/lab_inventory bq.go is importing deviceconfig/manufacturing/datastore for V2 and offers function to process those protos. Better to have a separate bq for ufs.",
+      "revId": "338899918ea276333308b9b7d0659daaf0c95f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464664d0_4c0a42f8",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-04T19:16:03Z",
+      "side": 1,
+      "message": "What is the limit on size here? How many records can we load and process in memory?\nShouldn\u0027t this be a streaming or ETL job?\n\nAnd we are moving lot of static data from datastore to BQ. We should look at last modified time and process only those records which have changed.",
+      "revId": "338899918ea276333308b9b7d0659daaf0c95f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
