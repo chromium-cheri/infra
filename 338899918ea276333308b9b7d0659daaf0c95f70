@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09149596_2ffcc699",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-04T19:35:20Z",
+      "side": 1,
+      "message": "will have a todo to separate out a common bq lib in infra/libs/cros. This is temporarily used",
+      "parentUuid": "fa056c81_1be4068d",
+      "revId": "338899918ea276333308b9b7d0659daaf0c95f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "464664d0_4c0a42f8",
         "filename": "go/src/infra/unifiedfleet/app/dumper/configuration.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-04T19:16:03Z",
       "side": 1,
       "message": "What is the limit on size here? How many records can we load and process in memory?\nShouldn\u0027t this be a streaming or ETL job?\n\nAnd we are moving lot of static data from datastore to BQ. We should look at last modified time and process only those records which have changed.",
+      "revId": "338899918ea276333308b9b7d0659daaf0c95f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a02aff67_90832f9c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/configuration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-04T19:35:20Z",
+      "side": 1,
+      "message": "We don\u0027t have size here. As there\u0027re only less than 100 records for chrome platforms, we don\u0027t need to pay additional efforts to do it I think...\n\nThere\u0027s no need to filter out the entities to BQ. We dump BQ table everyday, which means everyday BQ has a full copy of all data. There may be a duplication of all entities if some dump are partial or retried, users can filter them by modify time.",
+      "parentUuid": "464664d0_4c0a42f8",
       "revId": "338899918ea276333308b9b7d0659daaf0c95f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
