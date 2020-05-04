@@ -70,6 +70,30 @@
       "revId": "c34ab9db4734952a130494da95950fb0531968c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5edc934_e6aabdbf",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-04T06:07:39Z",
+      "side": 0,
+      "message": "How will the tooling get the rack_id without calling any gRPC? For the tooling to call GetRPM gRPC it has to follow AIP guideline of resource name (that being racks/rack_id/rpms/rpm_id).\nNot sure if im missing something here, that tooling can get rack_id given only rpm_id?\nEven if we are indexing rpm_id in the Rack table, we dont offer any gRPC which takes in rpm_id and gives back rack_id.\n\nWhat i meant to say is an RPM can be (exist)added as a resource without any reference to RACK. So a rpm can stay in our datastore without any parent relationship.\nIf a Rack is deleted it doesn\u0027t mean all its switches/rpms/kvms need to be deleted from the datastore.",
+      "parentUuid": "e8091f40_3d685517",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "c34ab9db4734952a130494da95950fb0531968c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
