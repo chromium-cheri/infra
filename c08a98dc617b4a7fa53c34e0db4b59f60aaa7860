@@ -94,6 +94,30 @@
       "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fad9650_f97ba18c",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-04T06:52:53Z",
+      "side": 1,
+      "message": "https://softwareengineering.stackexchange.com/questions/145173/where-should-you-put-constants-and-why: By design, constants should fall into the minimum scope that it should exist. There\u0027s no need to expose the variables to a global namespace, imaging someone import constants.go and get all constants which they don\u0027t need.\n\nFor Example 1\u00262\u00263, I don\u0027t see move these constants to a related package will break the two examples? the only difference is to import the very specific package to import these constants. If you think the error msg should be originally raised in datastore layer, you can put the constants to package datastore, and let rpc layer import datastore (which they already did) to re-use he constants.\n\nRegarding on if datastore and RPC layer should share the same error msg, I don\u0027t see any reason that RPC layer will directly use the error msg that raised from datastore layer except for the unittests. My best understanding is:\n\npage-related constants should go to RPC layer (validation)\nerror msgs should go go to datastore layer, as they will be directly raised there.",
+      "parentUuid": "8e4e64a5_608056d6",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "c08a98dc617b4a7fa53c34e0db4b59f60aaa7860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
