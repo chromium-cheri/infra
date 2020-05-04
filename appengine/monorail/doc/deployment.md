@@ -140,7 +140,7 @@ three.
 This pipeline handles deleting the oldest version.
 
 For more details read [go/monorail-deployments](go/monorail-deployments) and
-[go/chrome-infra-appengine-deployments](go/chrome-infra-appengine-deployments]
+[go/chrome-infra-appengine-deployments](go/chrome-infra-appengine-deployments).
 
 TODO(jojwang): Currently, notifications still need to be set up. See
 [b/138311682](https://b.corp.google.com/issues/138311682)
