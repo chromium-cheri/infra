@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ac3dccc_4b8e27d0",
+        "filename": "go/src/infra/cros/cmd/lucifer/deploytask.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-05-04T22:39:04Z",
+      "side": 0,
+      "message": "This move should be a separate CL.  Refactor CLs should be small",
+      "revId": "62c1f8980f6c27166b71973bdba39b4bebbdb7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

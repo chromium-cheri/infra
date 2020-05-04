@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d285aaca_9a151d31",
+        "filename": "go/src/infra/cros/cmd/lucifer/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-05-04T22:39:04Z",
+      "side": 1,
+      "message": "Should be hostOpts rather than commonHost.\n\nThis is an Opts (options that get Registered with FlagSet), and it\u0027s the host Opts\n\ncommonOpts are the opts that are common to every command.",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 15
+      },
+      "revId": "a83b7054b9e4ddf8ad7d76ad2750771d6ac63ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ee5ded9_810289f4",
+        "filename": "go/src/infra/cros/cmd/lucifer/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-05-04T22:39:04Z",
+      "side": 1,
+      "message": "You don\u0027t need to and shouldn\u0027t also embed commonOpts here.  commonHost\u0027s functionality doesn\u0027t depend on commonOpts; it has one \"functional\" method, hostInfoStorePath, which doesn\u0027t use commonOpts, and a setup method, Register, that also doesn\u0027t use commonOpts except to call commonOpts\u0027s setup method.\n\nWhile Go doesn\u0027t have formal objects, one principle in OOP is for objects to have the minimal state and methods necessary to fulfill its function, and commonHost doesn\u0027t need commonOpts.",
+      "revId": "a83b7054b9e4ddf8ad7d76ad2750771d6ac63ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
