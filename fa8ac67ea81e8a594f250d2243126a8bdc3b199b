@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "328bc2a5_c4c794c6",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T20:09:57Z",
+      "side": 1,
+      "message": "The original reason was 1) consistency with other Convert methods 2) I don\u0027t like passing in objects unless we need many fields from the object or the object was specifically created for holding everything we need in this context so any change in the object does not require changing all the methods that take the object in as an argument 3) it\u0027s more explicit to readers on what the method does or needs\n\nbut I did rethink this.\n(2) is my biggest reason. We have had to mass update a bunch of methods before when we decided a change to some object we passed in everywhere was necessary. \nbut also we did end up needing issue.project_id, issue.local_id for this method as well.\n\nso updated to pass in the entire issue.",
+      "parentUuid": "2e30e8a6_84c3494a",
+      "range": {
+        "startLine": 348,
+        "startChar": 46,
+        "endLine": 348,
+        "endChar": 62
+      },
+      "revId": "fa8ac67ea81e8a594f250d2243126a8bdc3b199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dedef9b8_44b1a5ce",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T20:09:57Z",
+      "side": 1,
+      "message": "si",
+      "parentUuid": "1ff4168d_e092ae50",
+      "range": {
+        "startLine": 348,
+        "startChar": 30,
+        "endLine": 348,
+        "endChar": 34
+      },
+      "revId": "fa8ac67ea81e8a594f250d2243126a8bdc3b199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e64c5ab_4d13e271",
         "filename": "appengine/monorail/api/resource_name_converters.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "fa8ac67ea81e8a594f250d2243126a8bdc3b199b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9008a39a_bc7a2930",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T20:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e64c5ab_4d13e271",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 11
+      },
+      "revId": "fa8ac67ea81e8a594f250d2243126a8bdc3b199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
