@@ -94,6 +94,30 @@
       "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fa3be72_4e72639d",
+        "filename": "appengine/cr-buildbucket/legacy/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-05T18:31:16Z",
+      "side": 1,
+      "message": "here is how a failure looked like: https://chromium-swarm.appspot.com/task?id\u003d4bfe304e12ac3710\nan assertion in resultdb because integration is not enabled.\n\nnow it is not crashing: https://chromium-swarm.appspot.com/task?id\u003d4bfea8916683b510\n\nthe step \"include derived test results (with patch)\" is still failing, but does not cause the build failure because there is try..except(InfraFailure,StepFailure) block in recipe code.\n\nwe must remove that block, so it appears that removing it will require patching led. +Chan",
+      "parentUuid": "ecf8ea5b_fb3c1fc4",
+      "range": {
+        "startLine": 212,
+        "startChar": 25,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
