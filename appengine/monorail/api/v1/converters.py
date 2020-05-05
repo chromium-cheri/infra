@@ -587,7 +587,7 @@ class Converter(object):
 
   def _ComputeFieldDefTraits(self, field_def):
     # type: (proto.tracker_pb2.FieldDef) ->
-    #     api_proto.project_objects_pb2.FieldDef.Traits
+    #     Sequence[api_proto.project_objects_pb2.FieldDef.Traits]
     """Compute sequence of FieldDef.Traits for a given protorpc FieldDef."""
     trait_protos = []
     if field_def.is_required:
@@ -601,6 +601,70 @@ class Converter(object):
     if field_def.is_phase_field:
       trait_protos.append(project_objects_pb2.FieldDef.Traits.Value('PHASE'))
     return trait_protos
+
+  def _GetLabelValueForEnumField(self, label_def, field_def):
+    # type: (proto.tracker_pb2.LabelDef, proto.tracker_pb2.FieldDef) ->
+    #     string
+    """Get the field value from a label for an enum field.
+
+    Args:
+      label_def: protorpc LabelDef
+      field_def: protorpc FieldDef
+
+    Returns:
+      String value of input label for enum `field_def` with matching prefix.
+
+    Raises:
+      ValueError if input `field_def` is not an enum type field
+      or its field_name does not match input label's prefix.
+      ValueError if input `label_def` is deprecated.
+    """
+    if field_def.field_type != tracker_pb2.FieldTypes.ENUM_TYPE:
+      raise ValueError('Cannot get value from label for non-enum-type field')
+    if label_def.deprecated:
+      raise ValueError('Cannot get label value for deprecated label')
+    lower_field_name = field_def.field_name.lower()
+    if not label_def.label.lower().startswith(lower_field_name + '-'):
+      raise ValueError(
+          "Label to Field mismatch: label must start with '<field_name>-'")
+    return label_def.label[len(lower_field_name) + 1:]
+
+  def _GetEnumFieldChoices(self, field_def):
+    # type: (proto.tracker_pb2.FieldDef) ->
+    #     Sequence[Choice]
+    """Get sequence of choices for an enum field
+
+    Args:
+      field_def: protorpc FieldDef
+
+    Returns:
+      Sequence of valid Choices for enum field `field_def`.
+
+    Raises:
+      ValueError if input `field_def` is not an enum type field.
+    """
+    if field_def.field_type != tracker_pb2.FieldTypes.ENUM_TYPE:
+      raise ValueError('Cannot get value from label for non-enum-type field')
+
+    config = self.services.config.GetProjectConfig(
+        self.cnxn, field_def.project_id)
+
+    # Enum field choices are stored as label
+    label_defs = config.well_known_labels
+    lower_field_name = field_def.field_name.lower()
+    value_docstr_tuples = [
+        (
+            self._GetLabelValueForEnumField(label_def, field_def),
+            label_def.label_docstring)
+        for label_def in label_defs
+        if label_def.label.lower().startswith(lower_field_name + '-') and
+        not label_def.deprecated
+    ]
+
+    return [
+        Choice(value=value, docstring=docstring)
+        for value, docstring in value_docstr_tuples
+    ]
 
   # Field Values
 
