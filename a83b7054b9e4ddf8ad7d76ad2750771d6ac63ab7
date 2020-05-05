@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "275fa4f5_3a29a8f7",
+        "filename": "go/src/infra/cros/cmd/lucifer/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-05T00:51:53Z",
+      "side": 1,
+      "message": "deteted.",
+      "parentUuid": "d285aaca_9a151d31",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 15
+      },
+      "revId": "a83b7054b9e4ddf8ad7d76ad2750771d6ac63ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ee5ded9_810289f4",
         "filename": "go/src/infra/cros/cmd/lucifer/common.go",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "a83b7054b9e4ddf8ad7d76ad2750771d6ac63ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d132d5d_8e42872b",
+        "filename": "go/src/infra/cros/cmd/lucifer/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-05T00:51:53Z",
+      "side": 1,
+      "message": "Chat with Allen. CL will be split. instead creating the struct will be created func at commonOpts and pass host.",
+      "parentUuid": "5ee5ded9_810289f4",
+      "revId": "a83b7054b9e4ddf8ad7d76ad2750771d6ac63ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
