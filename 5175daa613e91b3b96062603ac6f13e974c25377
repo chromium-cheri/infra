@@ -16,6 +16,24 @@
       "revId": "5175daa613e91b3b96062603ac6f13e974c25377",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1362b4e7_848c25b7",
+        "filename": "appengine/monorail/static_src/reducers/permissions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-05-05T19:06:43Z",
+      "side": 1,
+      "message": "To me, input cleaning and normalization should be done as soon as data comes in from an external system. In this case, that means as close as possible to the prpc-client call. This will also be helpful if we switch to another prpc or grpc client library in the future.",
+      "parentUuid": "dd0f869d_dbc63c95",
+      "revId": "5175daa613e91b3b96062603ac6f13e974c25377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
