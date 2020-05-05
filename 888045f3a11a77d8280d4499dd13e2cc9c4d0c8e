@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "c85ab544_d6f0592a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "I think this is possible that we don\u0027t have information about last failing/first passing rev, since SoM only looks at failures at recent 7 days. So if a failure consistently happened before that, we won\u0027t know where it last passed/first failed.\n\nHowever, in this case, we already checked \"ab.LatestPassingRev !\u003d nil \u0026\u0026 ab.FirstFailingRev !\u003d nil\", so I guess it\u0027s unlikely that we have no data on GitHash and Position.\n\nBut as the old function already has such check, and I am not sure if there is any cases when we cannot get the data, I\u0027d prefer keeping the condition to avoid introducing a bug.",
+      "parentUuid": "53fff830_7c0e95d6",
+      "range": {
+        "startLine": 339,
+        "startChar": 22,
+        "endLine": 339,
+        "endChar": 56
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d54a72f1_25835e63",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 3
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "c4abf6ad_8b527f93",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a35708da_85d14669",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 47
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3db23eb_45d4b5b7",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
         "patchSetId": 3
@@ -257,6 +305,30 @@
       "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716c20b9_ac38cfad",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "I think it is necessary for line 288. In line 288 we can\u0027t use \":\u003d\", so we can declare var here or before line 288.",
+      "parentUuid": "a3db23eb_45d4b5b7",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 4
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -283,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "98d6ce2b_ebf53642",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "I also think if AutoResolved \u003d true, then Resolved should be true as well. But I am not 100% sure this is the case, as this is the logic with the current SoM (and I don\u0027t want to change it in this same CL). I\u0027ve put a TODO for potential improvement.",
+      "parentUuid": "d8a11903_6bd31a92",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 58
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05ec1293_b2c5b026",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
         "patchSetId": 3
@@ -303,6 +399,30 @@
       "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6509090_7fd4fc5c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05ec1293_b2c5b026",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 29
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -329,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "0576f07c_31aa5db2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "This is the previous comment. I guess the word \"transaction\" is misleading, because there is no \"transaction\" here.",
+      "parentUuid": "fef943ce_0ba46b5a",
+      "range": {
+        "startLine": 322,
+        "startChar": 4,
+        "endLine": 322,
+        "endChar": 49
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b3fd885_bfa2ed60",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
         "patchSetId": 3
@@ -352,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "7cefaa85_519b27bc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "You\u0027re right. I think it is not necessary.",
+      "parentUuid": "1b3fd885_bfa2ed60",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 25
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eecf7cf_120ac546",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
         "patchSetId": 3
@@ -363,6 +531,30 @@
       "writtenOn": "2020-05-05T00:39:51Z",
       "side": 1,
       "message": "Optional: Is it bad if we write alertJSONs but not revisionSummaryJSONs? If so perhaps we should do this part before writing alertJSONs - that way we\u0027ll at least avoid writing only one in the case where json.Marshal fails.",
+      "range": {
+        "startLine": 349,
+        "startChar": 3,
+        "endLine": 349,
+        "endChar": 13
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66da8b5c_e235cca4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "Frankly I am not quite sure about the role of RevisionSummaryJSON as well, so I am not sure if it really matters. In SoM prod, the latest data for the RevisionSummaryJSON table is from September last year.",
+      "parentUuid": "8eecf7cf_120ac546",
       "range": {
         "startLine": 349,
         "startChar": 3,
@@ -395,6 +587,30 @@
       "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966aa1e5_c0878682",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T06:57:21Z",
+      "side": 1,
+      "message": "With the latest patch, I think this is ok. Please let me know if you think otherwise.",
+      "parentUuid": "d2d69fd6_b7ab04dd",
+      "range": {
+        "startLine": 340,
+        "startChar": 1,
+        "endLine": 353,
+        "endChar": 2
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
