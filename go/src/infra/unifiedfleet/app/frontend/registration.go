@@ -5,9 +5,11 @@
 package frontend
 
 import (
+	"errors"
 	"strings"
 
 	empty "github.com/golang/protobuf/ptypes/empty"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 
@@ -15,6 +17,8 @@ import (
 	api "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/util"
+
+	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
 )
 
 // CreateMachine creates machine entry in database.
@@ -91,5 +95,19 @@ func (fs *FleetServerImpl) ImportMachines(ctx context.Context, req *api.ImportMa
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	source := req.GetMachineDbSource()
+	if source == nil {
+		return nil, errors.New("ImportMachines cannot import based on empty machine-db source")
+	}
+	mdbClient, err := fs.newMachineDBInterfaceFactory(ctx, source.GetHost())
+	if err != nil {
+		return nil, err
+	}
+	logging.Debugf(ctx, "Querying machine-db to get the list of machines")
+	resp, err := mdbClient.ListMachines(ctx, &crimson.ListMachinesRequest{})
+	if err != nil {
+		return nil, err
+	}
+	logging.Debugf(ctx, "Processing %d machines", len(resp.Machines))
 	return &api.ImportMachinesResponse{}, err
 }
