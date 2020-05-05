@@ -42,6 +42,7 @@ peripherals: {
   servo: true
   servo_state: 3
   servo_type: "servo_v3"
+  smart_usbhub: true
   mimo: true
   huddly: true
   conductive: true
@@ -159,6 +160,7 @@ var fullLabels = []string{
 	"servo_state:BROKEN",
 	"servo_type:servo_v3",
 	"sku:eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB",
+	"smart_usbhub",
 	"storage:storageval",
 	"stylus",
 	"telephony:telephonyval",
@@ -390,6 +392,7 @@ peripherals: {
   servo: true
   servo_state: 3
   servo_type: "servo_v4"
+  smart_usbhub: true
   mimo: true
   huddly: true
   conductive: true
@@ -507,6 +510,7 @@ var fullLabelsSpecial = []string{
 	"servo_state:broken",
 	"servo_type:servo_v4",
 	"sku:eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB",
+	"smart_usbhub",
 	"storage:storageval",
 	"stylus",
 	"telephony:telephonyval",
