@@ -131,6 +131,12 @@ export class MrApp extends connectStore(LitElement) {
             .userDisplayName=${this.userDisplayName}
           ></mr-grid-page>
         `;
+      case 'kanban':
+        return html`
+          <mr-kanban-page
+            .userDisplayName=${this.userDisplayName}
+          ></mr-kanban-page>
+        `;
       case 'list':
         return html`
           <mr-list-page
@@ -445,6 +451,11 @@ export class MrApp extends connectStore(LitElement) {
         await import(/* webpackChunkName: "mr-grid-page" */
             '../issue-list/mr-grid-page/mr-grid-page.js');
         this.page = 'grid';
+        break;
+      case 'kanban':
+        await import(/* webpackChunkName: "mr-kanban-page" */
+            '../issue-list/mr-kanban-page/mr-kanban-page.js');
+        this.page = 'kanban';
         break;
       case 'chart':
         await import(/* webpackChunkName: "mr-chart-page" */
