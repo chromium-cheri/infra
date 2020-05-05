@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "01a9af50_3c3e306d",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-05T19:23:37Z",
+      "side": 1,
+      "message": "This was a fix required for zshell but the quotes work in both bash and zshell. I believe pawalls verified this to be in true in bash?",
+      "parentUuid": "91486b66_01a7efd8",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 55
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bdaa6a2_047ea34c",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb17720_897b1494",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-05T19:23:37Z",
+      "side": 1,
+      "message": "I clarified this sentence, please reopen if it\u0027s confusing.",
+      "parentUuid": "2bdaa6a2_047ea34c",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "02c4aec2_ac46e3a3",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-05T19:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89fa0eb_477f9b7e",
+      "range": {
+        "startLine": 197,
+        "startChar": 24,
+        "endLine": 197,
+        "endChar": 31
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c19f7e11_a1309991",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ccb5e7_871cdd82",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-05T19:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19f7e11_a1309991",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 50
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
