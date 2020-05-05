@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "922726a9_2f6afacf",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:49:43Z",
+      "side": 1,
+      "message": "In order to limit the scope of your v1 implementation, you might comment that for now this must be exactly one project, but in the future we\u0027ll support 0 (i.e. all projects) and a list of specific projects.\n\nHowever, totally up to you.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 53
+      },
+      "revId": "783563c04f729bd86c39b1d380a35e5fcff2ff47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
