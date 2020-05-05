@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1db424d7_7fac0303",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T19:12:05Z",
+      "side": 1,
+      "message": "we might want to only insert this conditionally? TBD if this messes up the UI... haven\u0027t tried yet",
+      "range": {
+        "startLine": 316,
+        "startChar": 17,
+        "endLine": 316,
+        "endChar": 20
+      },
+      "revId": "a56c68ee890684c4e2efd560c5bf782a4c494dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
