@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddea03a8_3c0b7923",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T18:35:42Z",
+      "side": 1,
+      "message": "Chose to put this in issues.proto over putting in issue_objects.proto\nbecause this is a \"helper\" message of ModifyIssueRequest rather than an \"issue object\".\nBut also see how IssueDelta could be considered an \"issue object\".\nFine with moving to issue_objects.proto if we want to keep service rpc files to strictly \u0027*Request\u0027 and \u0027*Response\u0027 messages.",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91dd56e_14931498",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T18:35:42Z",
+      "side": 1,
+      "message": "Keeping this out of ModifyIssueRequest since ModifyApprovalValueRequest will also need NotifyType.",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 15
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
