@@ -22,6 +22,30 @@
       "revId": "0bb65c86201811c11192c61bdd645499964a823d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c395d450_dc1d82c7",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T05:10:37Z",
+      "side": 1,
+      "message": "Could do, it just felt unnecessary here since it\u0027s only referenced in one place.",
+      "parentUuid": "8ab8778c_a5a7684a",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "0bb65c86201811c11192c61bdd645499964a823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
