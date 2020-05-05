@@ -46,6 +46,30 @@
       "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e573a7bf_f87c9a03",
+        "filename": "appengine/cr-buildbucket/legacy/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-05T18:14:15Z",
+      "side": 1,
+      "message": "i should have been more clear about the purpose of this CL. Yes, it does not \"fix led for resultdb\" - there is no invocation created. The problem was that recipe roller got stuck, because recipes thought that resultdb integration was not enabled (because invocation was empty). This CL fixes this particular issue: if rdb integration is enabled, the invocation name is populated (with a dummy name, yes, \"build:1\").\n\nyes, led still needs to be modified",
+      "parentUuid": "a9f37cdb_31d4fb04",
+      "range": {
+        "startLine": 212,
+        "startChar": 25,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
