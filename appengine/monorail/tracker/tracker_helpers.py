@@ -1234,6 +1234,50 @@ def FilterKeptAttachments(
   return kept_attachments
 
 
+def _GetLabelValueForEnumField(label_def, field_def):
+  # type: (proto.tracker_pb2.LabelDef, proto.tracker_pb2.FieldDef) ->
+  #     string
+  """Get the field value from a label for an enum field.
+
+  Args:
+    label_def: protorpc LabelDef
+    field_def: protorpc FieldDef
+
+  Returns:
+    String value of input label for enum `field_def` with matching prefix.
+
+  Raises:
+    ValueError if input `field_def` is not an enum type field
+    or its field_name does not match input label's prefix.
+    ValueError if input `label_def` is deprecated.
+  """
+  if field_def.field_type != tracker_pb2.FieldTypes.ENUM_TYPE:
+    raise ValueError('Cannot get value from label for non-enum-type field')
+  if label_def.deprecated:
+    raise ValueError('Cannot get label value for deprecated label')
+  lower_field_name = field_def.field_name.lower()
+  if not label_def.label.lower().startswith(lower_field_name + '-'):
+    raise ValueError(
+        "Label to Field mismatch: label must start with '<field_name>-'")
+  return label_def.label[len(lower_field_name) + 1:]
+
+
+def _GetEnumFieldValuesAndDocstrings(field_def, config):
+  # type: (proto.tracker_pb2.LabelDef, proto.tracker_pb2.ProjectIssueConfig) ->
+  #     Sequence[tuple(string, string)]
+  """Get sequence of value, docstring tuples for an enum field"""
+  label_defs = config.well_known_labels
+  lower_field_name = field_def.field_name.lower()
+  return [
+      (
+          _GetLabelValueForEnumField(label_def, field_def),
+          label_def.label_docstring)
+      for label_def in label_defs
+      if label_def.label.lower().startswith(lower_field_name + '-') and
+      not label_def.deprecated
+  ]
+
+
 class Error(Exception):
   """Base class for errors from this module."""
 
