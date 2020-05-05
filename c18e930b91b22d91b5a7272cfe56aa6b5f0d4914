@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91486b66_01a7efd8",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-05T18:59:19Z",
+      "side": 1,
+      "message": "Is this specific to zshell?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 55
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bdaa6a2_047ea34c",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-05T18:59:19Z",
+      "side": 1,
+      "message": "Could you please reword the sentence to be a bit easier to read?",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89fa0eb_477f9b7e",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-05T18:59:19Z",
+      "side": 1,
+      "message": "\u003cyour_release_branch_name\u003e",
+      "range": {
+        "startLine": 197,
+        "startChar": 24,
+        "endLine": 197,
+        "endChar": 31
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c19f7e11_a1309991",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-05T18:59:19Z",
+      "side": 1,
+      "message": "This is really pushing the local branch to remote origin while tagging it as releases:refs/releases/monorail/x",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 50
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
