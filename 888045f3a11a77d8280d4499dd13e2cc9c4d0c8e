@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "43224f8a_e964d5c4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T00:23:33Z",
+      "side": 1,
+      "message": "Yes. The idea is that we will keep the value of EnableAutoGrouping\u003dtrue to keep the current behavior when we are in the middle of the transition, so let\u0027s say if we want to push some hotfixes, we can keep the old grouping behavior.\n\nWhen I want to test my code, I can turn EnableAutoGrouping \u003d false, and deploy a new package to staging for testing.\n\nIn this CL, I forgot to change it back. EnableAutoGrouping should be true instead.",
+      "parentUuid": "f2719d85_ac80754a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d54a72f1_25835e63",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2020-05-05T00:03:19Z",
       "side": 1,
       "message": "Could this function be reused in processBQResultsWithAutomaticGrouping as well?",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 379,
+        "endChar": 27
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f69ba00_7cac5b2a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T00:23:33Z",
+      "side": 1,
+      "message": "Yes, but the processBQResultsWithAutomaticGrouping function will be deleted anyway?",
+      "parentUuid": "d54a72f1_25835e63",
       "range": {
         "startLine": 379,
         "startChar": 5,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "4c8af1ec_31d73798",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T00:23:33Z",
+      "side": 1,
+      "message": "It is tricky to share the code here though. The difference here is not much, mostly from the AlertJSON type -\u003e AlertJSONNonGrouping type.",
+      "parentUuid": "1b019bdf_1a33ac34",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 47
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4db52a05_d7f10f27",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
         "patchSetId": 3
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "9c51deed_4717b7be",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T00:23:33Z",
+      "side": 1,
+      "message": "Sure, I will do.",
+      "parentUuid": "4db52a05_d7f10f27",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a88d464a_d716afb5",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 3
@@ -128,6 +224,30 @@
       "writtenOn": "2020-05-05T00:03:19Z",
       "side": 1,
       "message": "Does this need to be a different struct? It\u0027s identical to the old one.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90ef4029_44337200",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-05T00:23:33Z",
+      "side": 1,
+      "message": "Yes, the problem is when we use datastore.Put(...), it automatically use the type of the struct to decide which \"table\" to put in. So if we use the same type, it will be inserted in the same AlertJSON table.\n\nWe can have the same table, and use an extra column to indicate if an alert belong to the old or the new dataset, but it will mix up the two and require extra effort if we decide to roll back.",
+      "parentUuid": "a88d464a_d716afb5",
       "range": {
         "startLine": 74,
         "startChar": 0,
