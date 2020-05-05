@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd0f869d_dbc63c95",
+        "filename": "appengine/monorail/static_src/reducers/permissions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-05T18:50:03Z",
+      "side": 1,
+      "message": "Should we consider doing this in the reducer instead of the action creator? \n\nRedux\u0027s best practices suggest that putting as much logic as possible in Reducers is preferred: https://redux.js.org/style-guide/style-guide#put-as-much-logic-as-possible-in-reducers",
+      "revId": "5175daa613e91b3b96062603ac6f13e974c25377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
