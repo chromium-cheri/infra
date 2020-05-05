@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8b8d53a_510d4b54",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T20:29:58Z",
+      "side": 1,
+      "message": "Can we have most of this logic and logic in _GetLabelValueForEnumField() to be done in some method of tracker/tracker_helpers.py that returns the `value_docstr_tuples` used to build the Choices.\n\nconverters.py is going to be a huge file and any complicated logic is probably better off surfaced elsewhere.",
+      "range": {
+        "startLine": 653,
+        "startChar": 2,
+        "endLine": 662,
+        "endChar": 5
+      },
+      "revId": "1e17448e3cc29ade512e308e15906d7527354511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
