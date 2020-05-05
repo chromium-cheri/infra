@@ -50,6 +50,9 @@ func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) 
 	if p.GetServo() {
 		dims["label-servo"] = []string{"True"}
 	}
+	if p.GetSmartUsbhub() {
+		dims["label-smart_usbhub"] = []string{"True"}
+	}
 	if p.GetStylus() {
 		dims["label-stylus"] = []string{"True"}
 	}
@@ -72,6 +75,7 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dime
 	d = assignLastBoolValueAndDropKey(d, p.Huddly, "label-huddly")
 	d = assignLastBoolValueAndDropKey(d, p.Mimo, "label-mimo")
 	d = assignLastBoolValueAndDropKey(d, p.Servo, "label-servo")
+	d = assignLastBoolValueAndDropKey(d, p.SmartUsbhub, "label-smart_usbhub")
 	d = assignLastBoolValueAndDropKey(d, p.Stylus, "label-stylus")
 	d = assignLastBoolValueAndDropKey(d, p.Wificell, "label-wificell")
 	d = assignLastBoolValueAndDropKey(d, p.Router_802_11Ax, "label-router_802_11ax")

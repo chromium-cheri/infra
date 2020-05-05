@@ -41,6 +41,7 @@ peripherals: {
   servo: true
   servo_state: 1
   servo_type: "servo_v3"
+  smart_usbhub: true
   mimo: true
   huddly: true
   conductive: true
@@ -148,6 +149,7 @@ var fullDimensions = Dimensions{
 	"label-servo":            {"True"},
 	"label-servo_state":      {"WORKING"},
 	"label-servo_type":       {"servo_v3"},
+	"label-smart_usbhub":     {"True"},
 	"label-sku":              {"skuval"},
 	"label-brand":            {"HOMH"},
 	"label-router_802_11ax":  {"True"},
