@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54c8cc4c_f7b89f31",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_success_enum_short_reference.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-05T07:16:53Z",
+      "side": 1,
+      "message": "IMO this qualifies as \"dut_constraint: some constraint must be set\" since there are no constraints referencing the actual DUT, only to the constants. \n\nEven if it makes sense to allow this for practical reasons (e.g. not easy to find such cases using the CEL evaluator), I would not put them into golden as prohibiting them in the future is a valid change to make from a functional stand point.\n\nI think prohibiting such cases may be possible using \"env.ResidualAst\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbbe6544_985541e4",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_success_value.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-05T07:16:53Z",
+      "side": 1,
+      "message": "IMO only expressions that evaluate to bools should be allowed as constraints.\n\nI think the type check can be done by checking ast.ResultType().GetPrimitiveType() to equal the appropriate bool wrapper.\n\nEven if that is not implemented in this CL, not bool expressions should not be put into goldens as adding such a check in the future is a functionally valid change and part of the point of goldens is that they should test the functionality and not the implementation and hence change together with the functionality rather than the implementation.",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 87
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3001a6_f72a9732",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_unknown_ident_component.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-05T07:16:53Z",
+      "side": 1,
+      "message": "Also add a golden with an unknown scope component, e.g. \"HardwareFeatures.NonexistentFeature.PRESENT\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 82
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
