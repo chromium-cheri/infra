@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5817cba8_cfb53552",
+        "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-05T01:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffd9be44_d4f20695",
+      "range": {
+        "startLine": 93,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 56
+      },
+      "revId": "0af9679a43e4d81495e14906103dee6571128f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b80d1a1e_7d144bcb",
         "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e5dde22a_60e8be7f",
+        "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-05T01:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b80d1a1e_7d144bcb",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 12
+      },
+      "revId": "0af9679a43e4d81495e14906103dee6571128f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52501c06_6a2c638b",
         "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
         "patchSetId": 5
@@ -62,6 +110,24 @@
       "revId": "0af9679a43e4d81495e14906103dee6571128f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8d83b4e_cf647ba3",
+        "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-05T01:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52501c06_6a2c638b",
+      "revId": "0af9679a43e4d81495e14906103dee6571128f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
