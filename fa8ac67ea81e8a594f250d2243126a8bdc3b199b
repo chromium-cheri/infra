@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e30e8a6_84c3494a",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-05T19:12:30Z",
+      "side": 1,
+      "message": "I haven\u0027t thought this entirely through, and especially so with this CL being part of the effort to move approval out of issue:\napproval values still have an issue as parent, so we can get it from the issue.\nSo why pass it in instead of parsing it from the issue?\n\nDo we plan on changing tracker_pb2 anytime soon?",
+      "range": {
+        "startLine": 348,
+        "startChar": 46,
+        "endLine": 348,
+        "endChar": 62
+      },
+      "revId": "fa8ac67ea81e8a594f250d2243126a8bdc3b199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff4168d_e092ae50",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-05T19:12:30Z",
+      "side": 1,
+      "message": "Do you think it\u0027s time to make rnc a class so we don\u0027t have to keep passing cnxn and services around?\nNot a blocker for this CL, purely for future",
+      "range": {
+        "startLine": 348,
+        "startChar": 30,
+        "endLine": 348,
+        "endChar": 34
+      },
+      "revId": "fa8ac67ea81e8a594f250d2243126a8bdc3b199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e64c5ab_4d13e271",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-05T19:12:30Z",
+      "side": 1,
+      "message": "Nit: ads_by_id",
+      "range": {
+        "startLine": 370,
+        "startChar": 2,
+        "endLine": 370,
+        "endChar": 11
+      },
+      "revId": "fa8ac67ea81e8a594f250d2243126a8bdc3b199b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
