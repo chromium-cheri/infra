@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e874353f_29c3c9c6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-05T19:28:01Z",
+      "side": 1,
+      "message": "Sure. Also we are going to use Import only in the beginning to import all the data from crimson to ufs. Once that is done, i think we ll deprecate these apis.",
+      "parentUuid": "139f2d4e_cefc9537",
+      "revId": "89c806ac8b029e16881400e262aab62407d70a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd166875_e49510e3",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 1
