@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c0622b_08d57759",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T07:58:45Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to be on the same line as test?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870a1f11_6facfc67",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T07:58:45Z",
+      "side": 1,
+      "message": "Nice, I like that the new version is simpler than the old version :)",
+      "range": {
+        "startLine": 309,
+        "startChar": 5,
+        "endLine": 309,
+        "endChar": 21
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c3dd56d_03191dfd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T07:58:45Z",
+      "side": 1,
+      "message": "Do you need the temp variable? Can you just convert the pointer?\n\nOr does that play havoc with datastore.Get()?",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 36
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d53e8f73_cb61521a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T07:58:45Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t realise how gross this would end up being.",
+      "range": {
+        "startLine": 193,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 41
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "222ceedb_0a9ecf65",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T07:58:45Z",
+      "side": 1,
+      "message": "nit: this param is unused",
+      "range": {
+        "startLine": 198,
+        "startChar": 31,
+        "endLine": 198,
+        "endChar": 48
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
