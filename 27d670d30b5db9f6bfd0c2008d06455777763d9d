@@ -118,6 +118,30 @@
       "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552a6b89_3d92c7d2",
+        "filename": "appengine/cr-buildbucket/legacy/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-05T18:37:50Z",
+      "side": 1,
+      "message": "or we could just skip \"include\" step if this is a led build. i think that would be cleaner, and then we can revert this CL\n\n(this CL was still needed to *quickly* unblock recipe rolls)",
+      "parentUuid": "7fa3be72_4e72639d",
+      "range": {
+        "startLine": 212,
+        "startChar": 25,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
