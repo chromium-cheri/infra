@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f1b79b5_d01c0d42",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T00:36:05Z",
+      "side": 1,
+      "message": "since these all take just one line anyways\nany reason these aren\u0027t just set in FileldDef()?\ne.g. \n```\napi_fd \u003d project_objects_pb2.FieldDef(\n          name\u003dresource_names_dict.get(fd.field_id),\n          display_name\u003dfd.field_name,\n```\nwhich would be fewer lines",
+      "range": {
+        "startLine": 530,
+        "startChar": 5,
+        "endLine": 535,
+        "endChar": 58
+      },
+      "revId": "8e395a8c8e6b02777b9440a1db8e4ab058cad406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92046731_32126ff2",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T00:36:05Z",
+      "side": 1,
+      "message": "i feel like it would be fine if these were all just one exception",
+      "range": {
+        "startLine": 583,
+        "startChar": 4,
+        "endLine": 593,
+        "endChar": 65
+      },
+      "revId": "8e395a8c8e6b02777b9440a1db8e4ab058cad406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
