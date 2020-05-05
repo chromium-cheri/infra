@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64550131_5751abac",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_success_enum_short_reference.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-05T17:20:26Z",
+      "side": 1,
+      "message": "Ack to checking that the expression evaluates to a bool. That is possible, and required. I will do that in a future CL. This CL is just setting up the CEL evaluation context etc and is large enough.\n(the golden files will change when I add the boolean expression checking, of course)\n\nNack to checking that `dut` is referenced somewhere. If the expression is a Tautology, all DUTs will match. If the expression is invalid, no DUTs will match. That\u0027s WAI. If we find this is confusing, we can add in that check later, but I\u0027m not planning to right now.",
+      "parentUuid": "54c8cc4c_f7b89f31",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbbe6544_985541e4",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_success_value.input",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f841de5d_9dabf79a",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_success_value.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-05T17:20:26Z",
+      "side": 1,
+      "message": "Ack to only allowing expressions that evaluate to bools. That\u0027s follow up work.\n\n\nI mildly disagree with the sentiment about goldens.\n\nI can\u0027t anticipate all future features I\u0027ll add. The current input/goldens are the smallest files that keep the current functionality tested separately.\n\nWhen I do make the functional change to add booleans, I\u0027ll do it in two steps -- update all the inputs/goldens such that the inputs evalute to booleans (no functional change); then make the functional change and add tests for the new functionality. That way, the goldens allow us to ensure that the new functionality didn\u0027t break old features. The point of the Golden files is not to never change them, just to separate functional change from non-functional refactor.",
+      "parentUuid": "bbbe6544_985541e4",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 87
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a3001a6_f72a9732",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_unknown_ident_component.input",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2020-05-05T07:16:53Z",
       "side": 1,
       "message": "Also add a golden with an unknown scope component, e.g. \"HardwareFeatures.NonexistentFeature.PRESENT\".",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 82
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3ac87b_802ba797",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_unknown_ident_component.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-05T17:20:26Z",
+      "side": 1,
+      "message": "I\u0027m on the fence about this one.\n\nThe current test is intended to demonstrate the error message on using incorrect components in some known identifier (doesn\u0027t actually matter whether I use dut.setup or HardwareFeatures.NonExistentFeature -- the choice was arbitrary).\n\nWhat additional value do we get from HardwareFeatures.NonexistentFeature.PRESENT? I thought a little bit but couldn\u0027t come up with a reasonable situation where that test would break without some other existing test also breaking.",
+      "parentUuid": "1a3001a6_f72a9732",
       "range": {
         "startLine": 10,
         "startChar": 0,
