@@ -41,6 +41,24 @@ class TestTagUtilTest(WaterfallTestCase):
         'p/dir2/': 'd>e>f'
     }, test_tag_util._GetChromiumDirectoryToComponentMapping())
 
+
+  @mock.patch.object(
+      test_tag_util.FinditHttpClient,
+      'Get',
+      return_value=(
+          200,
+          json.dumps({
+              'dir-to-team': {
+                  'android_webview/browser': 'infra-dev@chromium.org',
+                  'build/android/buildhooks': 'infra-dev@chromium.org'
+              }
+          }), None))
+  def testGetChromiumDirectoryToTeamMapping(self, *_):
+    self.assertEqual({
+        'android_webview/browser': 'android-webview-dev@chromium.org',
+        'build/android/buildhooks': 'infra-dev@chromium.org'
+    }, test_tag_util._GetChromiumDirectoryToTeamMapping())
+
   @mock.patch.object(
       test_tag_util.CachedGitilesRepository,
       'GetSource',
