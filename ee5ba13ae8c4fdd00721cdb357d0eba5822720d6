@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b42670b_1124aaf1",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T17:38:46Z",
+      "side": 1,
+      "message": "nit: please rename `parent_approval_ids` so it\u0027s more obvious",
+      "range": {
+        "startLine": 516,
+        "startChar": 4,
+        "endLine": 516,
+        "endChar": 16
+      },
+      "revId": "ee5ba13ae8c4fdd00721cdb357d0eba5822720d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd94d8a_77d1487e",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T17:38:46Z",
+      "side": 1,
+      "message": "since not all fds have an approval_id, sometimes this will be none, and it should be filtered out with some\n```\n...\nif fd.approval_id not None]\n```\n\notherwise we\u0027re not really passing a `Collection[int]` to ConvertApprovalDefNames",
+      "range": {
+        "startLine": 516,
+        "startChar": 23,
+        "endLine": 516,
+        "endChar": 34
+      },
+      "revId": "ee5ba13ae8c4fdd00721cdb357d0eba5822720d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05dcf41f_f7459482",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-05T17:38:46Z",
+      "side": 1,
+      "message": "I\u0027m conflicted about this, but currently leaning towards reducing all of this to just one line.\n\n```\napproval_parent \u003d approval_names_dict.get(fd.approval_id)\n```\nwhich will be None is no fd.approval_id or if approval with fd.approval_id is not found.\n\n\nif the parent approval is not found, let\u0027s just leave approval_parent at none but don\u0027t skip the field. \n\nThis code is very \"complete\" but in the end I think this is too much for something we don\u0027t expect to happen. So if it does happen and we notice some approval child field without an parent_approval, I think as long as we leave ourselves good debugging info, it should be fine. And we\u0027re already logging the same info in ConvertApprovalDefNames, so I think that\u0027s enough.\n\non a related note, I don\u0027t think the logging.info of line 529 is necessary. I think we should still skip the entire field in that case because we wouldn\u0027t be able to fill out the rest of the field info without it. But we\u0027re logging the exact same thing in ConvertFieldDefNames so I think a 2nd log at this layer is not necessary. \n\n@jessan please let us know what you think of this.",
+      "range": {
+        "startLine": 540,
+        "startChar": 6,
+        "endLine": 549,
+        "endChar": 65
+      },
+      "revId": "ee5ba13ae8c4fdd00721cdb357d0eba5822720d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
