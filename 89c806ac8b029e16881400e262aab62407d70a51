@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "ef10b112_3b0fdcd5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-05T06:15:00Z",
+      "side": 1,
+      "message": "https://aip.dev/153#partial-failures\nIf we are supporting partial results, then we need to use longrunning operation as the response.\n\nFound one here:\nhttps://chromium.googlesource.com/infra/goma/server/+/48224f31513604484d7c74afa5fd9d7e621e1691/proto/google/longrunning/operations.proto - not sure if we can use this.\n\nThe operations.proto has metadata and google.rpc.Status fields that we should use for partial results.\n\nWe can download operations.proto and keep it in ufs if needed -https://github.com/googleapis/googleapis/blob/master/google/longrunning/operations.proto\n\nWe can discuss with nodir@ once.",
+      "revId": "89c806ac8b029e16881400e262aab62407d70a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4047bef6_2da8d43a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-05T06:15:00Z",
+      "side": 1,
+      "message": "I think parent is where you are importing the resources into.\nSomething like chromeplatforms/{chrome_platform}.\n\nNot sure how we are going to use this field.\n\nFound some examples for import/export - see if it helps\nhttps://source.corp.google.com/piper///depot/google3/google/cloud/sql/v1/cloud_sql.proto;rcl\u003d308925441;l\u003d337\nhttps://source.corp.google.com/piper///depot/google3/storage/speckle/proto/dataplane_tasks/base.proto;rcl\u003d309828909;l\u003d1222\nhttps://source.corp.google.com/piper///depot/google3/google/cloud/asset/v1/asset_service.proto;rcl\u003d309670071;l\u003d227\nhttps://source.corp.google.com/piper///depot/google3/google/cloud/dialogflow/v2beta1/conversation.proto;rcl\u003d309340054;l\u003d207",
+      "revId": "89c806ac8b029e16881400e262aab62407d70a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd166875_e49510e3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-05T06:15:00Z",
+      "side": 1,
+      "message": "This is correct!!",
+      "revId": "89c806ac8b029e16881400e262aab62407d70a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8d28430_0cc603c4",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 1
