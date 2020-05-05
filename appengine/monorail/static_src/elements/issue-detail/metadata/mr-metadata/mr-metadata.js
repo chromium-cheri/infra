@@ -18,6 +18,7 @@ import 'shared/typedef.js';
 import {AVAILABLE_CUES, cueNames, specToCueName,
   cueNameToSpec} from 'elements/help/mr-cue/cue-helpers.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
+import { commentListToDescriptionList, labelRefToString } from 'shared/converters.js';
 
 
 /**
@@ -175,6 +176,14 @@ export class MrMetadata extends connectStore(LitElement) {
           ${this.issueStatus.status} <em>${
             this.issueStatus.meansOpen ? '(Open)' : '(Closed)'}
           </em>` : EMPTY_FIELD_VALUE;
+      case 'slo':
+        const statuses = this._getSloStatuses(this.issue);
+        const hasStatus = true; // todo: check at least one status.
+        if (hasStatus) {
+          // todo: some more complicated ui here
+          return html`${statuses}`;
+        }
+        return html``;
       case 'mergedinto':
         // TODO(zhangtiff): This should use the project config to determine if a
         // field allows merging rather than used a hard-coded value.
@@ -279,6 +288,7 @@ export class MrMetadata extends connectStore(LitElement) {
       components: {type: Array},
       fieldDefs: {type: Array},
       fieldGroups: {type: Array},
+      issue: {type: Object},
       issueStatus: {type: String},
       issueType: {type: String},
       mergedInto: {type: Object},
@@ -290,6 +300,9 @@ export class MrMetadata extends connectStore(LitElement) {
     };
   }
 
+
+
+
   /** @override */
   constructor() {
     super();
@@ -300,10 +313,18 @@ export class MrMetadata extends connectStore(LitElement) {
     // Default built in fields used by issue metadata.
     this.builtInFieldSpec = [
       'Owner', 'CC', cueNameToSpec(cueNames.AVAILABILITY_MSGS),
-      'Status', 'MergedInto', 'Components', 'Modified',
+      'Status', 'slo', 'MergedInto', 'Components', 'Modified',
     ];
-    this.fieldValueMap = new Map();
+    this.sloRules = [
+      {
+        name: 'z slo',
+        matcher: {field: 'some_field', target: 'z'},
+        close_target: 7,
+        triage_target: 2,
+        update_target: 3}];
 
+    this.fieldValueMap = new Map();
+    this.issue = undefined;
     this.approvalStatus = undefined;
     this.approvers = undefined;
     this.setter = undefined;
@@ -317,6 +338,93 @@ export class MrMetadata extends connectStore(LitElement) {
     this.modifiedTimestamp = undefined;
   }
 
+
+
+
+  /**
+   * @param {Issue} issue
+   * @return {Object} the status
+  */
+  _getSloStatuses(issue) {
+    const closureRules = [{getStatus: this._getCrosClosureSloStatus}];
+    const responseRules = [];
+    const statuses = {};
+    for (const closureRule of closureRules) {
+      const status = closureRule.getStatus(issue);
+      if (status) {
+        statuses['Time to close'] = status;
+      }
+    }
+    for (const responseRule of responseRules) {
+      const status = responseRule.getStatus(issue);
+      if (status) {
+        statuses['Time to respond'] = status;
+      }
+    }
+    return statuses;
+  }
+
+  /**
+   * Based on sheriffbot rule
+   * https://team.git.corp.google.com/clusterfuzz-team/sheriffbot/+/refs/heads/master/src/sheriffbot/bug_slo_daily_queries.py
+   * @param {Issue} issue
+   * @return {string} Slo Status, or null if no SLO applies to issue.
+  */
+  _getCrosClosureSloStatus(issue) {
+      //... walk through components, if at least one applies, continue.
+    for (const component of issue.componentRefs) {
+      // https://team.git.corp.google.com/clusterfuzz-team/sheriffbot/+/refs/heads/master/src/sheriffbot/bug_slo_daily_queries.py#97
+      // 'OS>Systems>CrashReporting', 'OS>Systems>Displays', 'OS>Systems>Feedback',
+      // 'OS>Systems>HaTS', 'OS>Systems>Input', 'OS>Systems>Input>Keyboard',
+      // 'OS>Systems>Input>Mouse', 'OS>Systems>Input>Shortcuts',
+      // 'OS>Systems>Input>Touch', 'OS>Systems>Metrics', 'OS>Systems>Multidevice',
+      // 'OS>Systems>Multidevice>Messages', 'OS>Systems>Multidevice>SmartLock',
+      // 'OS>Systems>Multidevice>Tethering', 'OS>Systems>Network>Bluetooth',
+      // 'OS>Systems>Network>Cellular', 'OS>Systems>Network>VPN',
+      // 'OS>Systems>Network>WiFi', 'OS>Systems>Printing', 'OS>Systems>Settings',
+      // 'OS>Systems>Spellcheck', 'OS>Systems>Update', 'OS>Systems>Wallpaper',
+      // 'OS>Systems>WirelessCharging', 'Platform>Apps>Feedback',
+      // 'UI>Shell>Networking'
+    }
+    let priority = null;
+    let hasMilestone = false;
+    for (const fv of issue.fieldValues) {
+      if (fv.fieldRef.fieldName == 'type') {
+        if (fv.value == 'Feature' || fv.value == 'FLT-Launch' ||
+        fv.value == 'Postmortem-Followup' || fv.value == 'Design-Review') {
+          return null;
+        }
+      }
+      if (fv.fieldRef.fieldName == 'pri') {
+        priority = fv.value;
+      }
+      if (fv.fieldRef.fieldName == 'M') {
+        hasMilestone = true;
+      }
+    }
+    if (priority == '1' && hasMilestone) {
+      return null;
+    }
+    for (const labelRef of issue.labelRefs) {
+      if (labelRef.label == 'ChromeOS_No_SLO') {
+        return null;
+      }
+    }
+
+    // bug_query = 'is:open '
+    if (issue.statusRef && !issue.statusRef.meansOpen) {
+      return 'OK';
+    }
+
+    // TODO -- calculate the days remaining to close, return as string.
+
+  // P0_RESPONSE_SLO_DAYS = 1
+  // P1_RESPONSE_SLO_DAYS = 7
+  // P2_RESPONSE_SLO_DAYS = 90
+  // P0_CLOSURE_SLO_DAYS = 7
+  // P1_CLOSURE_SLO_DAYS = 42
+    return 'some number of days';
+  }
   /** @override */
   connectedCallback() {
     super.connectedCallback();
@@ -327,6 +435,7 @@ export class MrMetadata extends connectStore(LitElement) {
 
   /** @override */
   stateChanged(state) {
+    this.issue = issueV0.viewedIssue(state);
     this.fieldValueMap = issueV0.fieldValueMap(state);
     this.issueType = issueV0.type(state);
     this.issueRef = issueV0.viewedIssueRef(state);
