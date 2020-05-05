@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d244ba_635155bf",
+        "filename": "appengine/cr-buildbucket/legacy/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-05T17:57:34Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work:\n  1) Folks very frequently pull a build from buildbucket and reuse it for multiple launches\n  2) `build` is fake here and always has an id of 1",
+      "range": {
+        "startLine": 212,
+        "startChar": 25,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
