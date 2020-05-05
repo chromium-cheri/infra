@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44e79ed6_b49b2bf5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T00:03:19Z",
+      "side": 1,
+      "message": "you could make this depend on test-backend?",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2719d85_ac80754a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T00:03:19Z",
+      "side": 1,
+      "message": "Is the idea that you\u0027ll just change this flag in the code and push a new binary?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54a72f1_25835e63",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T00:03:19Z",
+      "side": 1,
+      "message": "Could this function be reused in processBQResultsWithAutomaticGrouping as well?",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 379,
+        "endChar": 27
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b019bdf_1a33ac34",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T00:03:19Z",
+      "side": 1,
+      "message": "How much of this function is shared with the old one? Is it possible to split it up a bit and share some code so it\u0027s easier to see what\u0027s different?",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 47
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db52a05_d7f10f27",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T00:03:19Z",
+      "side": 1,
+      "message": "Here and elsewhere in the CL, I suggest putting TODO(crbug.com/1043371) instead of your username. It makes it easier to track stale TODOs.",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88d464a_d716afb5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T00:03:19Z",
+      "side": 1,
+      "message": "Does this need to be a different struct? It\u0027s identical to the old one.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
