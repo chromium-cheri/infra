@@ -166,6 +166,30 @@
       "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97863ec7_65a049d1",
+        "filename": "appengine/cr-buildbucket/legacy/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-05T19:40:07Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/tools/build/+/2176189/10/scripts/slave/recipe_modules/test_utils/api.py#15 does that. I will revert this CL once that CL lands.",
+      "parentUuid": "3936f6e5_4d576d01",
+      "range": {
+        "startLine": 212,
+        "startChar": 25,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
