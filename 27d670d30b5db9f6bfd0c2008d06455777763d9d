@@ -70,6 +70,30 @@
       "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf8ea5b_fb3c1fc4",
+        "filename": "appengine/cr-buildbucket/legacy/swarmbucket_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-05T18:17:29Z",
+      "side": 1,
+      "message": "Hm, ok... I\u0027m not sure I follow how having resultdb integration disabled is worse than having it enabled but with a fake invocation id, but ok 😊",
+      "parentUuid": "e573a7bf_f87c9a03",
+      "range": {
+        "startLine": 212,
+        "startChar": 25,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "27d670d30b5db9f6bfd0c2008d06455777763d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
