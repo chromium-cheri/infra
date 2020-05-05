@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c90abf72_7cd8ee41",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-05T09:06:24Z",
+      "side": 1,
+      "message": "is this actually needed? servoUSBState \u003d UNKNOWN \u003d\u003e labels \u003d servo_usb_state:unknown, is it acceptable?",
+      "range": {
+        "startLine": 88,
+        "startChar": 43,
+        "endLine": 88,
+        "endChar": 100
+      },
+      "revId": "2d89a3e1d864786d540d77db31927ec0a5720e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b31d3016_1f65cb09",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-05T09:06:24Z",
+      "side": 1,
+      "message": "this is covered in next if (ok will be false)",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 4
+      },
+      "revId": "2d89a3e1d864786d540d77db31927ec0a5720e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a01a3eaf_fe4e09d1",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-05T09:06:24Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 4
+      },
+      "revId": "2d89a3e1d864786d540d77db31927ec0a5720e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
