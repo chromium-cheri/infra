@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "a01e5376_44b56593",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_success_value.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-05T18:16:59Z",
+      "side": 1,
+      "message": "Done:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2181519\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2181520",
+      "parentUuid": "f841de5d_9dabf79a",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 10,
+        "endChar": 87
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a3001a6_f72a9732",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_unknown_ident_component.input",
         "patchSetId": 3
