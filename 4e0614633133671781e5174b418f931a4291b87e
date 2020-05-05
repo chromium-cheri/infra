@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f6a2715c_06f37274",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "Consider a short explanation of why we don\u0027t offer normal UpdateIssue",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 56
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ddea03a8_3c0b7923",
         "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
         "patchSetId": 3
@@ -25,6 +48,145 @@
     },
     {
       "key": {
+        "uuid": "01137e82_4feb04a4",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "I prefer it here too.",
+      "parentUuid": "ddea03a8_3c0b7923",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d0b0dee_6305782a",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "must?",
+      "range": {
+        "startLine": 132,
+        "startChar": 27,
+        "endLine": 132,
+        "endChar": 33
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e95f0c_5533de68",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "Maybe\n\"Values with a rule-based Derivation will be ignored?\" \nto align with the new proto terminology",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cbdf186_a073c5aa",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "too many .",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa3779dd_e0ffda44",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "not sure what these characters are here and below",
+      "range": {
+        "startLine": 145,
+        "startChar": 39,
+        "endLine": 145,
+        "endChar": 40
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf9adf1_73192409",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "crbug.com seems to be the style we\u0027re most using now?",
+      "range": {
+        "startLine": 160,
+        "startChar": 10,
+        "endLine": 160,
+        "endChar": 15
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a91dd56e_14931498",
         "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
         "patchSetId": 3
@@ -41,6 +203,29 @@
         "startChar": 5,
         "endLine": 167,
         "endChar": 15
+      },
+      "revId": "4e0614633133671781e5174b418f931a4291b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "272d5ca2_49981092",
+        "filename": "appengine/monorail/api/v1/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-05T23:59:00Z",
+      "side": 1,
+      "message": "I think this should probably be its own value, and we should keep UNSPECIFIED unused.",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 168,
+        "endChar": 78
       },
       "revId": "4e0614633133671781e5174b418f931a4291b87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
