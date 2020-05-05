@@ -37,6 +37,7 @@ export class MrModeSelector extends ChopsChoiceButtons {
         changedProperties.has('projectName')) {
       this.options = [
         {text: 'List', value: 'list', url: this._newListViewPath()},
+        {text: 'Kanban', value: 'kanban', url: this._newListViewPath('kanban')},
         {text: 'Grid', value: 'grid', url: this._newListViewPath('grid')},
         {text: 'Chart', value: 'chart', url: this._newListViewPath('chart')},
       ];
