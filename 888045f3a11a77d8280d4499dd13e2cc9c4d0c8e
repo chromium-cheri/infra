@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "53fff830_7c0e95d6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T00:39:51Z",
+      "side": 1,
+      "message": "regRange might only have fields \"Repo\" and \"Host\" set if both of the conditions above aren\u0027t met. Is this possible? And if so, is such a RegressionRange valid/meaningful?",
+      "range": {
+        "startLine": 339,
+        "startChar": 22,
+        "endLine": 339,
+        "endChar": 56
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d54a72f1_25835e63",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 3
@@ -163,6 +186,144 @@
       "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3db23eb_45d4b5b7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T00:39:51Z",
+      "side": 1,
+      "message": "Nit: err :\u003d ...",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 4
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8a11903_6bd31a92",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T00:39:51Z",
+      "side": 1,
+      "message": "Here you check both, but is it possible for AutoResolved to be true yet for Resolved to be false?",
+      "range": {
+        "startLine": 293,
+        "startChar": 6,
+        "endLine": 293,
+        "endChar": 58
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05ec1293_b2c5b026",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T00:39:51Z",
+      "side": 1,
+      "message": "Nit: IMO doing this as a one-liner would be neater:\n\n  q :\u003d datastore.NewQuery(\"AlertJSONNonGrouping\").Ancestor(treeKey).Eq(\"Resolved\", false)",
+      "range": {
+        "startLine": 307,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 29
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef943ce_0ba46b5a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T00:39:51Z",
+      "side": 1,
+      "message": "I\u0027m a little confused by this comment. Above you say that this isn\u0027t in a transaction because it can exceed the limit, but here you have code to mitigate this?",
+      "range": {
+        "startLine": 322,
+        "startChar": 4,
+        "endLine": 322,
+        "endChar": 49
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3fd885_bfa2ed60",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T00:39:51Z",
+      "side": 1,
+      "message": "Is this check necessary? I would have expected datastore.Put to check this itself and not do anything if there\u0027s no data to write.",
+      "range": {
+        "startLine": 332,
+        "startChar": 2,
+        "endLine": 332,
+        "endChar": 25
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eecf7cf_120ac546",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-05T00:39:51Z",
+      "side": 1,
+      "message": "Optional: Is it bad if we write alertJSONs but not revisionSummaryJSONs? If so perhaps we should do this part before writing alertJSONs - that way we\u0027ll at least avoid writing only one in the case where json.Marshal fails.",
+      "range": {
+        "startLine": 349,
+        "startChar": 3,
+        "endLine": 349,
+        "endChar": 13
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
