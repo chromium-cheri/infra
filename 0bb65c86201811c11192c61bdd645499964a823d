@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ab8778c_a5a7684a",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-05T05:07:08Z",
+      "side": 1,
+      "message": "Should this be called from a function and then referred to by the function name? (like Vadim suggested in your previous config CL: https://chromium-review.googlesource.com/c/infra/infra/+/2164135)",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "0bb65c86201811c11192c61bdd645499964a823d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
