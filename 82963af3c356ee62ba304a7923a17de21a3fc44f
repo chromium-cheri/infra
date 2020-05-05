@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e13b2bf_d49af15c",
+        "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-05-05T23:01:38Z",
+      "side": 1,
+      "message": "don\u0027t need to add \"task failed\" I think, because it\u0027s not more helpful.\n\nImagine you\u0027re reading the logs while debugging, and run action returns an error like \n\"audit run action \u003caction\u003e: \u003cother annotations\u003e: error doing something\"\n\nIs \"task failed: audit run action \u003caction\u003e: \u003cother annotations\u003e: error doing something\" more useful than \"audit run action \u003caction\u003e: \u003cother annotations\u003e: error doing something\" in the logs?",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "82963af3c356ee62ba304a7923a17de21a3fc44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40b58996_5d84bee5",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/autotest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-05-05T23:01:38Z",
+      "side": 1,
+      "message": "name shouldn\u0027t contain Preparation I think.  dutPreparation is because the command is for preparing dut.  But audit is just audit, it\u0027s not about preparing for audit or preparing dut.  So the name can be auditRelPath",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "82963af3c356ee62ba304a7923a17de21a3fc44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
