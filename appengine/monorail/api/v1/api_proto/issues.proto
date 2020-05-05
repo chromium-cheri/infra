@@ -31,6 +31,15 @@ service Issues {
   //   NOT_FOUND if `parent` does not exist.
   //   PERMISSION_DENIED if the requester is not allowed to view `parent`.
   rpc ListComments (ListCommentsRequest) returns (ListCommentsResponse) {}
+  // Modifies Issues and creates a new Comment for each.
+  //
+  // Raises:
+  //   INVALID_ARGUMENT required fields are missing or fields are formatted
+  //     incorrectly.
+  //   NOT_FOUND if any `issue.name` or any `deltas` in invalid.
+  //   PERMISSION_DENIED if the requester is not allowed to make the
+  //     requested change.
+  rpc ModifyIssues (ModifyIssuesRequest) returns (ModifyIssuesResponse) {}
 }
 
 
@@ -113,4 +122,64 @@ message ListCommentsResponse {
   // A token, which can be sent as `page_token` to retrieve the next page.
   // If this field is omitted, there are no subsequent pages.
   string next_page_token = 2;
+}
+
+
+// Holds changes to one issue, used in ModifyIssuesRequest.
+// Next available tag: 9
+message IssueDelta {
+  // The issue's `name` field is used to identify the issue to be
+  // updated. `issue.name` should always be filled.
+  Issue issue = 1 [
+      (google.api.resource_reference) = {type: "api.crbug.com/Issue"},
+      (google.api.field_behavior) = REQUIRED ];
+  // The list of fields in `issue` to be updated.
+  // Repeated fields will be appended to.
+  FieldMask update_mask = 2;
+
+  // Values to remove from the repeated fields of the issue.
+  // Values that are derived values in the issue will be ignored.
+
+  // Cc's to remove..
+  repeated string ccs_remove = 3 [
+      (google.api.resource_reference) =	{type: "api.crbug.com/User"}]
+  // Blocked_on issues to remove.
+  repeated string blocked_on_issues_remove = 4 [
+      (google.api.resource_reference) =	{type: "api.crbug.com/Issue"}];
+  // Blocking issues to remove.
+  repeated string blocking_issues_remove = 5 [
+      (google.api.resource_reference) =	{type: "api.crbug.com/Issue"}];
+  // Components to remove.
+  repeated string components_remove = 6 [
+      (google.api.resource_reference) =	{type: "api.crbug.com/ComponentDef"}];
+  // Labels to remove.
+  repeated string labels_remove = 7;
+  // FieldValues to remove.
+  repeated FieldValue field_vals_remove = 8;
+
+  // TODO(crbug/monorail/7657): add Attachment uploading and removing.
+}
+
+
+// The type of notification a change should trigger.
+// See monorail/doc/userguide/email.md
+// Next available tag: 2
+enum NotifyType {
+  // The default value. This value is used if there should be no notification.
+  NOTIFY_TYPE_UNSPECIFIED = 0;
+  // An email notification should be sent.
+  EMAIL = 1;
+}
+
+
+// The request message for Issues.ModifyIssues.
+// Next available tag:4
+message ModifyIssueRequest {
+  // The issue changes to make.
+  repeated IssueDelta deltas = 1 [
+      (google.api.field_behavior) = REQUIRED ];
+  // The type of notification the modifications should trigger.
+  NotifyType notify_type = 2;
+  // The comment text that should be added to each issue in delta.
+  string comment_content = 3;
 }
