@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e93f5c1_a83079f0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-05T08:48:48Z",
+      "side": 1,
+      "message": "After searching a little bit of the cases of using this longrunning operations response, I cannot know what\u0027s actually needed to be returned as metadata...\n\nchange it to just return a google.rpc.Status as we don\u0027t retry failed import actually...",
+      "parentUuid": "ef10b112_3b0fdcd5",
+      "revId": "89c806ac8b029e16881400e262aab62407d70a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4047bef6_2da8d43a",
         "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-05T06:15:00Z",
       "side": 1,
       "message": "I think parent is where you are importing the resources into.\nSomething like chromeplatforms/{chrome_platform}.\n\nNot sure how we are going to use this field.\n\nFound some examples for import/export - see if it helps\nhttps://source.corp.google.com/piper///depot/google3/google/cloud/sql/v1/cloud_sql.proto;rcl\u003d308925441;l\u003d337\nhttps://source.corp.google.com/piper///depot/google3/storage/speckle/proto/dataplane_tasks/base.proto;rcl\u003d309828909;l\u003d1222\nhttps://source.corp.google.com/piper///depot/google3/google/cloud/asset/v1/asset_service.proto;rcl\u003d309670071;l\u003d227\nhttps://source.corp.google.com/piper///depot/google3/google/cloud/dialogflow/v2beta1/conversation.proto;rcl\u003d309340054;l\u003d207",
+      "revId": "89c806ac8b029e16881400e262aab62407d70a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "139f2d4e_cefc9537",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-05T08:48:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we will use this... I should delete it.",
+      "parentUuid": "4047bef6_2da8d43a",
       "revId": "89c806ac8b029e16881400e262aab62407d70a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
