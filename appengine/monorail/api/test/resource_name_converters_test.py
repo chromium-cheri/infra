@@ -236,6 +236,15 @@ class ResourceNameConverterTest(unittest.TestCase):
             self.cnxn, [self.issue_1.issue_id, 3279], self.services),
         {self.issue_1.issue_id: 'projects/proj/issues/1'})
 
+  def testConvertApprovalValueNames(self):
+    """We can create ApprovalValue resource names."""
+    self.assertEqual(
+        {self.approval_def_1_id:
+         'projects/proj/issues/1/approvalValues/approval_field_1'},
+        rnc.ConvertApprovalValueNames(
+            self.cnxn, self.issue_1.issue_id,
+            [self.approval_def_1_id, self.dne_field_def_id], self.services))
+
   def testIngestUserName(self):
     """We can get a User ID from User resource name."""
     name = 'users/111'
