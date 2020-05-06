@@ -22,6 +22,47 @@
       "revId": "ab36ce4b1cd58473d12dfb0a4d1d78c93609e895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "171ee06e_85db918e",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-06T18:06:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "363019f2_5c838729",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "ab36ce4b1cd58473d12dfb0a4d1d78c93609e895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "964cfea9_3755773b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-06T18:06:10Z",
+      "side": 1,
+      "message": "This will be a partial failure right? Shouldn\u0027t we phrase the error message as partial failure?\nThen we have to check if something passed.",
+      "revId": "ab36ce4b1cd58473d12dfb0a4d1d78c93609e895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
