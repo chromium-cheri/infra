@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bf0d793_10807d50",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-06T22:20:24Z",
+      "side": 1,
+      "message": "Optional consideration: Since computing userCanEdit is a non-trivial amount of logic, one thing you could do is to move this computation into a getter. ie: \n\n/* @return {boolean} */\nget userCanEdit() {}\n\nThen, you can call this.userCanEdit in _renderCustomField() to get the value. \n\nThere are a few reasons I like this pattern: \n\n- Keeps code a bit simpler to read by separating out logical chunks.\n- If desired, this should make it easier to unit test edge cases for this.userCanEdit. ie: if the logic is encapsulated in one function, you can easily write a bunch of tests to handle different edge cases without having to worry about the UI layer.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 5
+      },
+      "revId": "7dae7f65b4e1a1e91ede7e9a595c817ed2fd1bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
