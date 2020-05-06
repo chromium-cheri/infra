@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7487be4a_3d515c0a",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-06T11:22:01Z",
+      "side": 1,
+      "message": "it\u0027s the limit of luci lib: https://source.corp.google.com/github/luci/gae/filter/txnBuf/state.go;l\u003d45?q\u003dDefaultWriteCountBudget\u0026sq\u003d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "30f58514842d76eb1f1a72db3f644d5e61153af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
