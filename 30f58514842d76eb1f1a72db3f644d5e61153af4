@@ -22,6 +22,64 @@
       "revId": "30f58514842d76eb1f1a72db3f644d5e61153af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c109fa54_38701874",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-06T21:19:09Z",
+      "side": 1,
+      "message": "https://cloud.google.com/datastore/docs/concepts/limits\n\nIts 500 per commit.\n\nIf we have high number of entities, we can use goroutines to do the job in parallel.",
+      "parentUuid": "7487be4a_3d515c0a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "30f58514842d76eb1f1a72db3f644d5e61153af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac271b7a_eb4500c5",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-06T21:19:09Z",
+      "side": 1,
+      "message": "You can have a crimsontoufs convertor in util and move all the func there for general use.",
+      "revId": "30f58514842d76eb1f1a72db3f644d5e61153af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b9931f_c7c377c4",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-06T21:19:09Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "30f58514842d76eb1f1a72db3f644d5e61153af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
