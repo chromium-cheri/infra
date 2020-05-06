@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ef07b647_2874386c",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-06T21:37:12Z",
+      "side": 1,
+      "message": "That\u0027s right, this should have no negative consequence for Bash and, in fact, will avoid expanding to multiple arguments if the glob matches paths on the local filesystem. In general, shell expansions should always be escaped when not intending to expand local paths.\n\n```\n$ echo $SHELL\n/bin/bash\n$ git ls-remote origin \u0027refs/releases/monorail/*\u0027\n26b180f7c31596cecb0697d2c57971d2180d9ccb        refs/releases/monorail/1\n3de0bc020e520f687de60c86169e85156110abb0        refs/releases/monorail/2\nf852e3b0597ec16eabc35c57ed2e64c87a54777f        refs/releases/monorail/3\nb249ab569f15f4f2f8469637e4b7d0e4888732ec        refs/releases/monorail/4\n4064c68bd69bffa4d0e589bc1156afb23b504baa        refs/releases/monorail/5\n28a78da3050d614c4a2170a3d33dba20ae3515fb        refs/releases/monorail/6\n```",
+      "parentUuid": "01a9af50_3c3e306d",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 55
+      },
+      "revId": "c18e930b91b22d91b5a7272cfe56aa6b5f0d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2bdaa6a2_047ea34c",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 5
