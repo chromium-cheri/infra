@@ -3783,7 +3783,8 @@ class WorkEnvTest(unittest.TestCase):
     self.SignIn()
     with self.work_env as we:
       hotlist = we.CreateHotlist(
-          'name', 'summary', 'description', [222], [78901], False)
+          'name', 'summary', 'description', [222], [78901], False,
+          default_col_spec='priority owner')
 
     self.assertEqual('name', hotlist.name)
     self.assertEqual('summary', hotlist.summary)
@@ -3792,6 +3793,7 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual([222], hotlist.editor_ids)
     self.assertEqual([78901], [item.issue_id for item in hotlist.items])
     self.assertEqual(False, hotlist.is_private)
+    self.assertEqual('priority owner', hotlist.default_col_spec)
 
   def testCreateHotlist_NotViewable(self):
     """We cannot add issues we cannot see to a hotlist."""
