@@ -164,6 +164,30 @@
       "revId": "ee5ba13ae8c4fdd00721cdb357d0eba5822720d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14bce06_910f5594",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-06T18:24:44Z",
+      "side": 1,
+      "message": "Yeah that sounds reasonable.\n\nI\u0027ve removed both extraneous logs, for approval and field, leting the RNC handle that instead.",
+      "parentUuid": "ef5082c0_a7ebd6eb",
+      "range": {
+        "startLine": 540,
+        "startChar": 6,
+        "endLine": 549,
+        "endChar": 65
+      },
+      "revId": "ee5ba13ae8c4fdd00721cdb357d0eba5822720d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
