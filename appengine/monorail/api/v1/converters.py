@@ -78,6 +78,15 @@ class Converter(object):
     """Convert protorpc Hotlists into protoc Hotlists."""
     return [self.ConvertHotlist(hotlist) for hotlist in hotlists]
 
+  def IngestHotlistPrivacy(self, hotlist_privacy):
+    # type: (feature_objects_pb2.Hotlist.HotlistPrivacy) -> Boolean
+    """Convert a Hotlist.HotlistPrivacy to the backend 'is_private' value."""
+    if (hotlist_privacy is
+        feature_objects_pb2.Hotlist.HotlistPrivacy.Value('PUBLIC')):
+      return False
+    # We set to true for remaining 'PRIVATE' and 'HOTLIST_PRIVACY_UNSPECIFIED.
+    return True
+
   def ConvertHotlistItems(self, hotlist_id, items):
     # type: (int, Sequence[proto.features_pb2.HotlistItem]) ->
     #     Sequence[api_proto.feature_objects_pb2.Hotlist]
