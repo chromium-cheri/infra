@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "363019f2_5c838729",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-06T10:40:11Z",
+      "side": 1,
+      "message": "switch to return nil as if err !\u003d nil, the returned status will be ignored.\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/rpc/fleet.pb.go;l\u003d838?q\u003dfleet.pb\u0026sq\u003dpackage:%5Echromium_infra$",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "ab36ce4b1cd58473d12dfb0a4d1d78c93609e895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
