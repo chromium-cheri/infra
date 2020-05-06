@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bd3c3dd3_75dda540",
+        "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-05-06T19:58:36Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter that much, but I don\u0027t think the \"task audit failed: \" adds useful context to the error.  I don\u0027t think I would have trouble figuring out where the error comes from without the \"task audit failed: \"",
+      "parentUuid": "60fa0b6e_8dc98a8d",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "82963af3c356ee62ba304a7923a17de21a3fc44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40b58996_5d84bee5",
         "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/autotest.go",
         "patchSetId": 8
