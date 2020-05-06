@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a4f9936_fb303198",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-05-06T05:37:42Z",
+      "side": 1,
+      "message": "Why is this commented out?\nThis seems like the reason for the cq failures.\n\nThe error in the cq failure is \"AssertionError: unittests must not perform actual network requests. Instead, mocks should be provided for the methods that do any network operations.\"\n\nThe new method is being called without a mock and this results in actual network operations, which should not be performed by unit tests.",
+      "revId": "d785cbdb39eb717d16b2b9093e60d86121d439d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2826e13_7e8396eb",
+        "filename": "appengine/findit/services/test/test_tag_util_test.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-05-06T05:37:42Z",
+      "side": 1,
+      "message": "We shouldn\u0027t commit tests that are commented out.",
+      "revId": "d785cbdb39eb717d16b2b9093e60d86121d439d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
