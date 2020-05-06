@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2bed7bc_a7d1a004",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-06T01:33:51Z",
+      "side": 1,
+      "message": "as a helper function i don\u0027t think these checks are necessary\n\nand I think the list comprehension in _GetEnumFieldValueAdndDocstrings should just be a for loop \n1) because it already spans many lines\n\n\n```\nfor label_def in label_defs:\n  if label_def.label.lower().startswith(lower_field_name + \u0027-\u0027) and\n       not label_def.deprecated:\n    ...\n```\n\n\n\nand we wouldn\u0027t need _GetLabelValueForEnumField at all",
+      "range": {
+        "startLine": 1254,
+        "startChar": 2,
+        "endLine": 1261,
+        "endChar": 73
+      },
+      "revId": "bfcd18e27ce177842e3ecb0db6576ee2ca621ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
