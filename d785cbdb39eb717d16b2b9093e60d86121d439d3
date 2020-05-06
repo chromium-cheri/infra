@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "505ec513_13d0376d",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-06T18:57:58Z",
+      "side": 1,
+      "message": "I commented it because I was having multiple errors and to deal with one error at a time I commented it out.\n\nI am not sure of the below errors. Did a moma and google search but could not figure it out. \nPlease let me know if anyone has any idea.\n\nI had several issues such as \n\n\"/b/s/w/ir/cache/infra_gclient_with_go/infra/appengine/findit/services/disabled_tests/detect_disabled_tests.py\", line 106, in _CreateBigqueryRow\n    step_name \u003d row[\u0027step_name\u0027]\nTypeError: string indices must be integers, not str\n\n\n\nFile \"/b/s/w/ir/cache/infra_gclient_with_go/infra/appengine/findit/services/test_tag_util.py\", line 177, in GetTestDirectoryFromLocation\n    file_path \u003d test_location.file_path\nAttributeError: \u0027NoneType\u0027 object has no attribute \u0027file_path\u0027\n\n\nAssertionError: {\u0027build/android/buildhooks\u0027: \u0027infra-dev@chromium.org\u0027, \u0027android_webview/browser\u0027 [truncated]... !\u003d {u\u0027android_webview/browser/\u0027: u\u0027android-webview-dev@chromium.org\u0027, u\u0027build/andro [truncated]...\n- {\u0027android_webview/browser\u0027: \u0027android-webview-dev@chromium.org\u0027,\n+ {u\u0027android_webview/browser/\u0027: u\u0027android-webview-dev@chromium.org\u0027,\n?  +                        +   +\n\n-  \u0027build/android/buildhooks\u0027: \u0027infra-dev@chromium.org\u0027}\n+  u\u0027build/android/buildhooks/\u0027: u\u0027infra-dev@chromium.org\u0027}\n?  +                         +   +\n\n\n\n\"/b/s/w/ir/cache/infra_gclient_with_go/infra/appengine/findit/services/disabled_tests/detect_disabled_tests.py\", line 126, in _CreateBigqueryRow\n    row[\u0027bucket\u0027],\nKeyError: \u0027bucket\u0027",
+      "parentUuid": "8a4f9936_fb303198",
+      "revId": "d785cbdb39eb717d16b2b9093e60d86121d439d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2826e13_7e8396eb",
         "filename": "appengine/findit/services/test/test_tag_util_test.py",
         "patchSetId": 16
