@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "60fa0b6e_8dc98a8d",
+        "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-06T00:58:48Z",
+      "side": 1,
+      "message": "Will do as \u0027task audit failed: run action verify-usb-drive: someerror: other errors\u0027. What do you think?",
+      "parentUuid": "1e13b2bf_d49af15c",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "82963af3c356ee62ba304a7923a17de21a3fc44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40b58996_5d84bee5",
         "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/autotest.go",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "82963af3c356ee62ba304a7923a17de21a3fc44f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d02565a_40c398d7",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/autotest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-06T00:58:48Z",
+      "side": 1,
+      "message": "Right. Done",
+      "parentUuid": "40b58996_5d84bee5",
+      "range": {
+        "startLine": 230,
+        "startChar": 6,
+        "endLine": 230,
+        "endChar": 29
+      },
+      "revId": "82963af3c356ee62ba304a7923a17de21a3fc44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
