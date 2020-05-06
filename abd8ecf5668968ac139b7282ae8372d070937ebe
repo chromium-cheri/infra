@@ -16,6 +16,24 @@
       "revId": "abd8ecf5668968ac139b7282ae8372d070937ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e17bccb_f1aa7942",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2020-05-06T21:45:04Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "aede96e9_25c0b8ac",
+      "revId": "abd8ecf5668968ac139b7282ae8372d070937ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
