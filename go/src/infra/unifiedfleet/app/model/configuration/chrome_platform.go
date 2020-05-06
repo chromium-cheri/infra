@@ -17,6 +17,7 @@ import (
 
 	fleet "infra/unifiedfleet/api/v1/proto"
 	fleetds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/model/registration"
 )
 
 // ChromePlatformKind is the datastore entity kind for chrome platforms.
@@ -118,6 +119,48 @@ func ListChromePlatforms(ctx context.Context, pageSize int32, pageToken string) 
 		nextPageToken = nextCur.String()
 	}
 	return
+}
+
+// DeleteChromePlatform deletes the chromePlatform in datastore
+// For data intergrity, it updates the Machine and KVM resources
+// associated with the deleted ChromePlatform
+func DeleteChromePlatform(ctx context.Context, id string) error {
+	f := func(ctx context.Context) error {
+		machines, err := registration.QueryMachineByPropertyName(ctx, "chrome_platform_id", id)
+		if err != nil {
+			return err
+		}
+		if machines != nil {
+			for _, machine := range machines {
+				machine.GetChromeBrowserMachine().ChromePlatform = ""
+			}
+			_, err := registration.BatchUpdateMachines(ctx, machines)
+			if err != nil {
+				return err
+			}
+		}
+
+		kvms, err := registration.QueryKVMByPropertyName(ctx, "chrome_platform_id", id)
+		if err != nil {
+			return err
+		}
+		if kvms != nil {
+			for _, kvm := range kvms {
+				kvm.ChromePlatform = ""
+			}
+			_, err := registration.BatchUpdateKVMs(ctx, kvms)
+			if err != nil {
+				return err
+			}
+		}
+
+		return fleetds.Delete(ctx, &fleet.ChromePlatform{Name: id}, newChromePlatformEntity)
+	}
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to delete entity from datastore: %s", err)
+		return err
+	}
+	return nil
 }
 
 // InsertChromePlatforms inserts chrome platforms to datastore.
