@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1446c0c_bef5cfb5",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-06T00:35:00Z",
+      "side": 1,
+      "message": "The logic based that we do not add the label if we do not have the value. The UNKNOWN is equal as nil (no value)",
+      "parentUuid": "c90abf72_7cd8ee41",
+      "range": {
+        "startLine": 88,
+        "startChar": 43,
+        "endLine": 88,
+        "endChar": 100
+      },
+      "revId": "2d89a3e1d864786d540d77db31927ec0a5720e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b31d3016_1f65cb09",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "895731b3_0d27ef85",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-06T00:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31d3016_1f65cb09",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 4
+      },
+      "revId": "2d89a3e1d864786d540d77db31927ec0a5720e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a01a3eaf_fe4e09d1",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "2d89a3e1d864786d540d77db31927ec0a5720e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34271e2d_b39412c2",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-06T00:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01a3eaf_fe4e09d1",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 191,
+        "endChar": 4
+      },
+      "revId": "2d89a3e1d864786d540d77db31927ec0a5720e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
