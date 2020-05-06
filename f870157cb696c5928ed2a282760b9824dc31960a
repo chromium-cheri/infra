@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecf5d86c_0cb7d12b",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1251,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-06T18:35:23Z",
+      "side": 1,
+      "message": "remove? i believe else and continue here is noop code",
+      "range": {
+        "startLine": 1249,
+        "startChar": 0,
+        "endLine": 1251,
+        "endChar": 14
+      },
+      "revId": "f870157cb696c5928ed2a282760b9824dc31960a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
