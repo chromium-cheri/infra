@@ -212,6 +212,30 @@
       "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "175d60fd_c3dccf5e",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test_dut_constraint_config_unknown_ident_component.input",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-06T19:57:03Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m leaning heavily on a reliable parser from cel here. So I\u0027d avoid adding tests that are effectively testing the cel\u0027s parser implementation.",
+      "parentUuid": "8e0fbb58_3b86befe",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 82
+      },
+      "revId": "26e58b882588acfd3be19445aaff2b9d7c684b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
