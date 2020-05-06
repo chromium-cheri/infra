@@ -456,8 +456,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
           {
               'test_type::step',
               'step::step (with patch)',
-              'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-              'parent_component::%s' % test_tag_util.DEFAULT_COMPONENT,
+              'component::%s' % test_tag_util.DEFAULT_VALUE,
+              'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
           },
       ),
   ])
@@ -739,9 +739,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -757,9 +756,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -774,9 +772,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       disabled_test_variants={('os:os2',)},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -791,9 +788,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                           'os:os1',
                       )},
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -813,9 +809,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[],
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -831,9 +826,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       )},
                       issue_keys=[ndb.Key('FlakeIssue', 'chromium@123')],
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -871,9 +865,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                           'os:os1',
                       )},
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -908,9 +901,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
                           'os:os1',
                       )},
                       tags=sorted({
-                          'component::%s' % test_tag_util.DEFAULT_COMPONENT,
-                          'parent_component::%s' %
-                          test_tag_util.DEFAULT_COMPONENT,
+                          'component::%s' % test_tag_util.DEFAULT_VALUE,
+                          'parent_component::%s' % test_tag_util.DEFAULT_VALUE,
                           'step::step_name (full)',
                           'test_type::step_name',
                       }),
@@ -970,8 +962,15 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       last_updated_time=datetime(2019, 6, 28, 0, 0, 0))
           },),
   ])
+  @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
+  @mock.patch.object(
+      detect_disabled_tests, '_CreateBigqueryRow', return_value={})
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(swarmbucket, 'GetMasters', return_value=['chromium.linux'])
   @mock.patch.object(step_util, 'GetOS', return_value='os1')
@@ -1066,8 +1065,13 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       last_updated_time=datetime(2019, 6, 29, 0, 0, 0))
           },),
   ])
+  @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
+  @mock.patch.object(
+      detect_disabled_tests, '_CreateBigqueryRow', return_value={})
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(swarmbucket, 'GetMasters', return_value=['chromium.linux'])
   @mock.patch.object(step_util, 'GetOS', return_value='os1')
@@ -1165,8 +1169,13 @@ class DetectTestDisablementTest(WaterfallTestCase):
                       last_updated_time=datetime(2019, 6, 29, 0, 0, 0))
           },),
   ])
+  @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
+  @mock.patch.object(
+      detect_disabled_tests, '_CreateBigqueryRow', return_value={})
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(swarmbucket, 'GetMasters', return_value=['chromium.linux'])
   @mock.patch.object(step_util, 'GetOS', return_value='os1')
@@ -1207,6 +1216,11 @@ class DetectTestDisablementTest(WaterfallTestCase):
           (True, ['row1', 'row2'], None),
       ]),
   ])
+  @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
+  @mock.patch.object(
+      detect_disabled_tests, '_CreateBigqueryRow', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(
       time_util, 'GetUTCNow', return_value=datetime(2019, 6, 29, 0, 0, 0))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
@@ -1229,6 +1243,8 @@ class DetectTestDisablementTest(WaterfallTestCase):
   @mock.patch.object(bigquery_helper, '_RunBigQuery', return_value='job')
   @mock.patch.object(
       test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(test_tag_util, '_GetChromiumWATCHLISTS', return_value={})
   @mock.patch.object(detect_disabled_tests, '_CreateLocalTests')
   @mock.patch.object(bigquery_helper, '_ReadQueryResultsPage')
