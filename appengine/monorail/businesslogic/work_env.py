@@ -2147,7 +2147,8 @@ class WorkEnv(object):
   ### Hotlist methods
 
   def CreateHotlist(
-      self, name, summary, description, editor_ids, issue_ids, is_private):
+      self, name, summary, description, editor_ids, issue_ids, is_private,
+      default_col_spec=None):
     """Create a hotlist.
 
     Args:
@@ -2157,6 +2158,7 @@ class WorkEnv(object):
       editor_ids: a list of user IDs for the hotlist editors.
       issue_ids: a list of issue IDs for the hotlist issues.
       is_private: True if the hotlist can only be viewed by owners and editors.
+      default_col_spec: default columns for the hotlist's list view.
 
     Returns:
       The newly created hotlist.
@@ -2170,6 +2172,9 @@ class WorkEnv(object):
 
     # GetIssuesDict checks that the user can view all issues.
     self.GetIssuesDict(issue_ids)
+
+    if default_col_spec is None:
+      default_col_spec = features_constants.DEFAULT_COL_SPEC
 
     with self.mc.profiler.Phase('creating hotlist %s' % name):
       hotlist = self.services.features.CreateHotlist(

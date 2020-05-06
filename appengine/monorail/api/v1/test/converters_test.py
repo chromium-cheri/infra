@@ -254,6 +254,26 @@ class ConverterFunctionsTest(unittest.TestCase):
     ]
     self.assertEqual(2, len(self.converter.ConvertHotlists(hotlists)))
 
+  def testIngestHotlistPrivacy_Private(self):
+    """We can ingest a 'PRIVATE' HotlistPrivacy."""
+    hotlist_privacy = feature_objects_pb2.Hotlist.HotlistPrivacy.Value(
+        'PRIVATE')
+    is_private = self.converter.IngestHotlistPrivacy(hotlist_privacy)
+    self.assertTrue(is_private)
+
+  def testIngestHotlistPrivacy_Public(self):
+    """We can ingest a 'PUBLIC' HotlistPrivacy."""
+    hotlist_privacy = feature_objects_pb2.Hotlist.HotlistPrivacy.Value(
+        'PUBLIC')
+    is_private = self.converter.IngestHotlistPrivacy(hotlist_privacy)
+    self.assertFalse(is_private)
+
+  def testIngestHotlistPrivacy_DefaultValue(self):
+    """We correctly return the default privacy for an empty HotlistPrivacy."""
+    hotlist = feature_objects_pb2.Hotlist()
+    is_private = self.converter.IngestHotlistPrivacy(hotlist.hotlist_privacy)
+    self.assertTrue(is_private)
+
   def testConvertHotlistItems(self):
     """We can convert HotlistItems."""
     hotlist_item_fields = [

@@ -9,6 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import unittest
+import logging
 
 from google.protobuf import empty_pb2
 from google.protobuf import field_mask_pb2
@@ -385,3 +386,42 @@ class HotlistsServicerTest(unittest.TestCase):
     with self.assertRaises(features_svc.NoSuchHotlistException):
       self.services.features.GetHotlist(
           self.cnxn, self.hotlist_1.hotlist_id)
+
+  def testCreatehotlist(self):
+    """We can create a Hotlist."""
+    api_hotlist = feature_objects_pb2.Hotlist(
+        display_name='ChickenTracking',
+        editors=[rnc.ConvertUserName(self.user_2.user_id)],
+        summary='How many chickens?',
+        description='Exactly how many chickens?',
+        default_columns=[issue_objects_pb2.IssuesListColumn(column='eggs'),
+                         issue_objects_pb2.IssuesListColumn(column='boks')])
+    request = hotlists_pb2.CreateHotlistRequest(hotlist=api_hotlist)
+
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_1.email)
+    mc.LookupLoggedInUserPerms(None)
+    api_response = self.CallWrapped(
+        self.hotlists_svcr.CreateHotlist, mc, request)
+
+    expected_api_hotlist = feature_objects_pb2.Hotlist()
+    expected_api_hotlist.CopyFrom(api_hotlist)
+    expected_api_hotlist.owner = rnc.ConvertUserName(self.user_1.user_id)
+
+    hotlists_dict = self.services.features.LookupHotlistIDs(
+        mc.cnxn, ['ChickenTracking'], [self.user_1.user_id])
+    hotlist_id = hotlists_dict[('chickentracking', self.user_1.user_id)]
+    expected_api_hotlist.name = rnc.ConvertHotlistName(hotlist_id)
+
+    self.assertEqual(api_response, expected_api_hotlist)
+
+  def testCreateHotlist_OwnerSpecified(self):
+    """We raise an exception if a request comes with an owner specified."""
+    api_hotlist = feature_objects_pb2.Hotlist(owner='users/111')
+    request = hotlists_pb2.CreateHotlistRequest(hotlist=api_hotlist)
+
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester=self.user_1.email)
+    mc.LookupLoggedInUserPerms(None)
+    with self.assertRaises(exceptions.InputException):
+      self.CallWrapped(self.hotlists_svcr.CreateHotlist, mc, request)

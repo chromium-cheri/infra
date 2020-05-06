@@ -220,9 +220,8 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
       elif path == 'description':
         update_args['description'] = hotlist.description
       elif path == 'hotlist_privacy':
-        update_args['is_private'] = (
-            hotlist.hotlist_privacy == feature_objects_pb2.Hotlist
-            .HotlistPrivacy.Value('PRIVATE'))
+        update_args['is_private'] = self.converter.IngestHotlistPrivacy(
+            hotlist.hotlist_privacy)
       elif path == 'default_columns':
         update_args[
             'default_col_spec'] = self.converter.IngestIssuesListColumns(
@@ -251,3 +250,32 @@ class HotlistsServicer(monorail_servicer.MonorailServicer):
       we.DeleteHotlist(hotlist_id)
 
     return empty_pb2.Empty()
+
+  @monorail_servicer.PRPCMethod
+  def CreateHotlist(self, mc, request):
+    # MonorailConnection, CreateHotlistRequest -> Hotlist
+    """pRPC API method that implements CreateHotlist.
+
+    The new hotlist will belong to the requester.
+
+    Raises:
+      NoSuchUserException if any given hotlist editors are not found.
+      HotlistAlreadyExistsException if the requester already owner a hotlist
+        with the same name.
+      InputException if a hotlist owner is given.
+    """
+    if request.hotlist.owner:
+      raise exceptions.InputException(
+          'Hotlist `owner` should not be specified.')
+
+    editor_ids = rnc.IngestUserNames(
+        mc.cnxn, request.hotlist.editors, self.services)
+    is_private = self.converter.IngestHotlistPrivacy(
+        request.hotlist.hotlist_privacy)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      hotlist = we.CreateHotlist(
+          request.hotlist.display_name, request.hotlist.summary,
+          request.hotlist.description, editor_ids, [], is_private)
+
+      return self.converter.ConvertHotlist(hotlist)
