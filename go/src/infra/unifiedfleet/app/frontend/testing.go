@@ -50,8 +50,10 @@ func testingContext() context.Context {
 	return c
 }
 
+var testMachines = []string{"machine1", "machine2", "machine3"}
+
 func fakeMachineDBInterface(ctx context.Context, host string) (crimson.CrimsonClient, error) {
 	return &fake.CrimsonClient{
-		MachineNames: []string{"machine1", "machine2", "machine3"},
+		MachineNames: testMachines,
 	}, nil
 }
