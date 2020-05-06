@@ -193,6 +193,30 @@
       "revId": "dea930145396cf04590294312a378509d57c9bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b30539bb_fb841d14",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-06T00:31:25Z",
+      "side": 1,
+      "message": "FYI, I ended up changing this back because a test failed after this change. It looks like GetProjectByName can also return None if a project doesn\u0027t exist. Though I\u0027m not 100% sure if this is a problem in only our test fake or the real GetProjectByName method.",
+      "parentUuid": "02e8b657_64668feb",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "dea930145396cf04590294312a378509d57c9bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
