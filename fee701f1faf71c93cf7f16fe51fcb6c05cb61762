@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0728835_b7ef774a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-06T00:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7c0622b_08d57759",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "870a1f11_6facfc67",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 6
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "25b35161_a5dd9ee9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-06T00:52:22Z",
+      "side": 1,
+      "message": "I remember when I tried to get the pointer directly, I got some errors like \"cannot get pointer on a non-named variable or something like that",
+      "parentUuid": "5c3dd56d_03191dfd",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 36
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d53e8f73_cb61521a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
         "patchSetId": 6
@@ -114,6 +162,30 @@
       "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb5186d_c4705210",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-06T00:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "222ceedb_0a9ecf65",
+      "range": {
+        "startLine": 198,
+        "startChar": 31,
+        "endLine": 198,
+        "endChar": 48
+      },
+      "revId": "fee701f1faf71c93cf7f16fe51fcb6c05cb61762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

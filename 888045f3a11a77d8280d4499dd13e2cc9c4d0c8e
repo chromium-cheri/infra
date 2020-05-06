@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "aab894ef_ce874d9c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-06T00:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97876d13_73a61182",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 283,
+        "endChar": 4
+      },
+      "revId": "888045f3a11a77d8280d4499dd13e2cc9c4d0c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8a11903_6bd31a92",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
         "patchSetId": 3
