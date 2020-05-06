@@ -140,6 +140,30 @@
       "revId": "ee5ba13ae8c4fdd00721cdb357d0eba5822720d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef5082c0_a7ebd6eb",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-06T18:12:26Z",
+      "side": 1,
+      "message": "Both options are skipping something. one skips the entire field def, one skips just the parent approval. Neither results in some exception and both return incomplete data.\nThroughout converters we have opted to \u0027skip and log\u0027 in the very unlikely event that something is not found. I still agree with that. And if anything I think just skipping the parent approval is more clear than skipping the entire field def in the event of a not-found-parent-approval. So a missing field from the result clearly means we could not find the field def. Just a missing parent approval from a returned field clearly means we could not find the parent approval.\n\n\nConvertFieldValues, ConvertApprovalValues, and ConvertIssueTemplates all result in double logging. I think that was a mistake we should have caught and thought more carefully about during previous code reviews. I think we should not continue this pattern and be more conscious of not doing double logging and adding more redundant code in the future and remove existing cases whenever we have the chance.",
+      "parentUuid": "3ed4d191_abf9694f",
+      "range": {
+        "startLine": 540,
+        "startChar": 6,
+        "endLine": 549,
+        "endChar": 65
+      },
+      "revId": "ee5ba13ae8c4fdd00721cdb357d0eba5822720d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
