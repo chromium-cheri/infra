@@ -19,8 +19,9 @@ import (
 )
 
 const (
-	machineCollection string = "machines"
-	rackCollection    string = "racks"
+	machineCollection        string = "machines"
+	rackCollection           string = "racks"
+	chromePlatformCollection string = "chromeplatforms"
 )
 
 // CfgInterfaceFactory is a contsructor for a luciconfig.Interface
