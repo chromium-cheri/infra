@@ -20,17 +20,17 @@ func TestMergeApprovalRules(t *testing.T) {
 
 	Convey("Merge Approval rules work", t, func() {
 		ctx := memory.Use(context.Background())
-		rs := &RefState{
+		rs := &RepoState{
 			RepoURL: "https://a.googlesource.com/a.git/+/master",
 		}
 		datastore.Put(ctx, rs)
 		rc := &RelevantCommit{
-			RefStateKey:   datastore.KeyForObj(ctx, rs),
+			RepoStateKey:  datastore.KeyForObj(ctx, rs),
 			CommitHash:    "b07c0de",
 			Status:        auditScheduled,
 			CommitMessage: "Making sure changes committed are approved",
 		}
-		cfg := &RefConfig{
+		cfg := &RepoConfig{
 			BaseRepoURL: "https://a.googlesource.com/a.git",
 			GerritURL:   "https://a-review.googlesource.com/",
 			BranchName:  "3325",

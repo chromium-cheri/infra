@@ -20,17 +20,17 @@ func TestMergeAckRules(t *testing.T) {
 
 	Convey("Merge Acknowledgement rules work", t, func() {
 		ctx := memory.Use(context.Background())
-		rs := &RefState{
+		rs := &RepoState{
 			RepoURL: "https://a.googlesource.com/a.git/+/master",
 		}
 		datastore.Put(ctx, rs)
 		rc := &RelevantCommit{
-			RefStateKey:   datastore.KeyForObj(ctx, rs),
+			RepoStateKey:  datastore.KeyForObj(ctx, rs),
 			CommitHash:    "b07c0de",
 			Status:        auditScheduled,
 			CommitMessage: "Acknowledging merges into a release branch",
 		}
-		cfg := &RefConfig{
+		cfg := &RepoConfig{
 			BaseRepoURL: "https://a.googlesource.com/a.git",
 			GerritURL:   "https://a-review.googlesource.com/",
 			BranchName:  "3325",

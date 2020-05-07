@@ -17,25 +17,25 @@ import (
 	"go.chromium.org/luci/common/proto/git"
 )
 
-// DynamicRefFunc is a functype for functions that match a RefConfig with a
+// DynamicRefFunc is a functype for functions that match a RepoConfig with a
 // dynamically determined ref.
 //
-// It is expected to receive the generic RefConfig as hardcoded in RulesMap,
+// It is expected to receive the generic RepoConfig as hardcoded in RulesMap,
 // passed by value to prevent the implementation from modifying it.
-// It is expected to return a slice of references to RefConfigs, where each
+// It is expected to return a slice of references to RepoConfigs, where each
 // matches a ref to audit, and its values BranchName and Metadata have been
 // modified accordingly.
 //
-// Note that for changes to any other field of RefConfig made by functions
+// Note that for changes to any other field of RepoConfig made by functions
 // implementing this interface to persist and apply to audits, the Scheduler
-// needs to be modified to save them to the RefState, and the SetConcreteRef
-// function below needs to be modified to set them in the copy of RefConfig to
+// needs to be modified to save them to the RepoState, and the SetConcreteRef
+// function below needs to be modified to set them in the copy of RepoConfig to
 // be passed to the scan/audit/notify functions.
-type DynamicRefFunc func(context.Context, RefConfig) ([]*RefConfig, error)
+type DynamicRefFunc func(context.Context, RepoConfig) ([]*RepoConfig, error)
 
-// RefConfig represents the hard-coded config for a monitored repo and a
+// RepoConfig represents the hard-coded config for a monitored repo and a
 // pointer to the entity representing its datastore-persisted state.
-type RefConfig struct { // These are expected to be hard-coded.
+type RepoConfig struct { // These are expected to be hard-coded.
 	BaseRepoURL     string
 	GerritURL       string
 	BranchName      string
@@ -61,18 +61,18 @@ type BranchInfo struct {
 }
 
 // RepoURL composes the url of the repository by appending the branch.
-func (rc *RefConfig) RepoURL() string {
+func (rc *RepoConfig) RepoURL() string {
 	return rc.BaseRepoURL + "/+/" + rc.BranchName
 }
 
 // LinkToCommit composes a url to a specific commit
-func (rc *RefConfig) LinkToCommit(commit string) string {
+func (rc *RepoConfig) LinkToCommit(commit string) string {
 	return rc.BaseRepoURL + "/+/" + commit
 }
 
 // SetConcreteRef returns a copy of the repoconfig modified to account for
 // dynamic refs.
-func (rc *RefConfig) SetConcreteRef(ctx context.Context, rs *RefState) *RefConfig {
+func (rc *RepoConfig) SetConcreteRef(ctx context.Context, rs *RepoState) *RepoConfig {
 	// Make a copy.
 	result := *rc
 	if rs.BranchName != "" {
@@ -85,7 +85,7 @@ func (rc *RefConfig) SetConcreteRef(ctx context.Context, rs *RefState) *RefConfi
 }
 
 // RuleMap maps each monitored repository to a list of account/rules structs.
-var RuleMap = map[string]*RefConfig{
+var RuleMap = map[string]*RepoConfig{
 	"chromium-src-master": {
 		BaseRepoURL: "https://chromium.googlesource.com/chromium/src.git",
 		GerritURL:   "https://chromium-review.googlesource.com",
@@ -343,8 +343,8 @@ func (ar AccountRules) MatchesRelevantCommit(c *RelevantCommit) bool {
 // they are run on).
 type AuditParams struct {
 	TriggeringAccount string
-	RepoCfg           *RefConfig
-	RefState          *RefState
+	RepoCfg           *RepoConfig
+	RepoState         *RepoState
 }
 
 // Rule is an audit rule.
@@ -381,7 +381,7 @@ func PreviousResult(ctx context.Context, rc *RelevantCommit, ruleName string) *R
 
 // ReleaseConfig is the skeleton of a function to get the ref and milestone
 // dynamically.
-func ReleaseConfig(ctx context.Context, cfg RefConfig) ([]*RefConfig, error) {
+func ReleaseConfig(ctx context.Context, cfg RepoConfig) ([]*RepoConfig, error) {
 
 	var branchRefsURLContents []string
 	// ------------------
@@ -415,8 +415,8 @@ func ReleaseConfig(ctx context.Context, cfg RefConfig) ([]*RefConfig, error) {
 }
 
 // GetReleaseConfig is a helper function to get the ref and milestone dynamically.
-func GetReleaseConfig(ctx context.Context, cfg RefConfig, branchRefsURLContents []string, branchInfos []BranchInfo) ([]*RefConfig, error) {
-	concreteConfigs := []*RefConfig{}
+func GetReleaseConfig(ctx context.Context, cfg RepoConfig, branchRefsURLContents []string, branchInfos []BranchInfo) ([]*RepoConfig, error) {
+	concreteConfigs := []*RepoConfig{}
 	var err error
 	r := regexp.MustCompile(`"commit": "(.+)?"`)
 	for i := range branchRefsURLContents {

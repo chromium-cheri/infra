@@ -52,13 +52,13 @@ type workerParams struct {
 // if the context expires while auditing, this function will return the partial
 // results along with the appropriate error for the caller to handle persisting
 // the partial results and thus avoid duplicating work.
-func performScheduledAudits(ctx context.Context, cfg *RefConfig, refState *RefState, cs *Clients) (map[string]*RelevantCommit, error) {
+func performScheduledAudits(ctx context.Context, cfg *RepoConfig, repoState *RepoState, cs *Clients) (map[string]*RelevantCommit, error) {
 	auditedCommits := make(map[string]*RelevantCommit)
-	cfgk := ds.KeyForObj(ctx, refState)
+	cfgk := ds.KeyForObj(ctx, repoState)
 
 	ap := AuditParams{
-		RepoCfg:  cfg,
-		RefState: refState,
+		RepoCfg:   cfg,
+		RepoState: repoState,
 	}
 
 	pcq := ds.NewQuery("RelevantCommit").Ancestor(cfgk).Eq("Status", auditPending).Limit(MaxWorkers * CommitsPerWorker)
@@ -95,7 +95,7 @@ func performScheduledAudits(ctx context.Context, cfg *RefConfig, refState *RefSt
 	wp.finishedCleanly = make(chan bool, nWorkers)
 	for i := 0; i < nWorkers; i++ {
 		i := i
-		go audit(ctx, i, ap, wp, refState.ConfigName)
+		go audit(ctx, i, ap, wp, repoState.ConfigName)
 	}
 
 	// Send pending audit jobs to workers.
