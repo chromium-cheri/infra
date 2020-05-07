@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "3d8fc0c0_8c4cdb27",
+        "filename": "go/src/infra/cros/cmd/lucifer/audittask.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-07T19:52:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccf755a_4813fecf",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "82963af3c356ee62ba304a7923a17de21a3fc44f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40b58996_5d84bee5",
         "filename": "go/src/infra/cros/cmd/lucifer/internal/autotest/autotest.go",
         "patchSetId": 8
