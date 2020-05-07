@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "74a92d62_578554d9",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-07T21:08:47Z",
+      "side": 1,
+      "message": "It\u0027s probably a bug in luci lib. Do you test if Get without ancestor can work or not in GAE? I know GetAll() can work.",
+      "parentUuid": "677fc6fb_90ab9d50",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "87e1f2a89fddd5965a0809b70e0e716756662c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc11faab_e3758569",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 2
