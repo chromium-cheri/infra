@@ -46,6 +46,30 @@
       "revId": "7dae7f65b4e1a1e91ede7e9a595c817ed2fd1bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd6d404_d5a7eb2f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-07T17:14:06Z",
+      "side": 1,
+      "message": "Oops, I forgot that this function ran per field when making that recommendation. Yes, a non-getter helper is totally fine!",
+      "parentUuid": "cbdd930b_92c73258",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 5
+      },
+      "revId": "7dae7f65b4e1a1e91ede7e9a595c817ed2fd1bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
