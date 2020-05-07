@@ -22,6 +22,30 @@
       "revId": "f7beb24090afe54fdc4c1d6c271e4a2c439cce7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae061a1_1db3433b",
+        "filename": "go/src/infra/appengine/arquebus/app/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-07T05:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c28efae_b1c12c6f",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 49
+      },
+      "revId": "f7beb24090afe54fdc4c1d6c271e4a2c439cce7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
