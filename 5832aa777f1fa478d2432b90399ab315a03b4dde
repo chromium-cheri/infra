@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "072fcadd_1c615f7e",
+        "filename": "go/src/infra/tricium/functions/oilpan/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-07T16:44:13Z",
+      "side": 1,
+      "message": "Remember to update year",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5832aa777f1fa478d2432b90399ab315a03b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01eed21_b48d118d",
+        "filename": "go/src/infra/tricium/functions/oilpan/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-07T16:44:13Z",
+      "side": 1,
+      "message": "Remember to update instances of `hello`.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "5832aa777f1fa478d2432b90399ab315a03b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db4afff_44d043ad",
+        "filename": "go/src/infra/tricium/functions/oilpan/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-07T16:44:13Z",
+      "side": 1,
+      "message": "Update",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "5832aa777f1fa478d2432b90399ab315a03b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dcf4598_2776a6df",
+        "filename": "go/src/infra/tricium/functions/oilpan/oilpan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-07T16:44:13Z",
+      "side": 1,
+      "message": "Note: AFAIK this shouldn\u0027t happen for analyzers that depend on FILES data, since the files are checked out at the commit of the patchset being analyzed; if the file was deleted I think it won\u0027t be in the list.\n\nAlthough the documentation doesn\u0027t mention this currently, and DELETED is listed as possible status, so I see why you added this. IMO you could potentially add a comment here noting that it\u0027s unexpected, or possibly delete this check.",
+      "revId": "5832aa777f1fa478d2432b90399ab315a03b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "833891fd_88a63504",
+        "filename": "go/src/infra/tricium/functions/oilpan/oilpan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-07T16:44:13Z",
+      "side": 1,
+      "message": "The name as-is makes it sound like it will return a boolean. If you leave this function as returning a comment, the name could be adjusted, e.g. checkAddingUntracedMember",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "5832aa777f1fa478d2432b90399ab315a03b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "622f2b7a_02b5af48",
+        "filename": "go/src/infra/tricium/functions/oilpan/oilpan.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-07T16:44:13Z",
+      "side": 1,
+      "message": "Besides just adding oilpan-reviews@, is there anywhere you could link to that would have a list of oipan team reviewers?",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "5832aa777f1fa478d2432b90399ab315a03b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e5ed82e_05fc88ad",
+        "filename": "go/src/infra/tricium/functions/oilpan/test/src/untraced_member_sample.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-05-07T16:44:13Z",
+      "side": 1,
+      "message": "Or header file",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5832aa777f1fa478d2432b90399ab315a03b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
