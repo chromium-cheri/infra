@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e096591_c4ba4900",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T21:08:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa5bd8f_3e204e6d",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "87e1f2a89fddd5965a0809b70e0e716756662c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee3fc498_f36ccdce",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
         "patchSetId": 2
