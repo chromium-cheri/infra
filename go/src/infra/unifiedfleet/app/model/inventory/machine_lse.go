@@ -66,6 +66,30 @@ func newMachineLSEEntity(ctx context.Context, pm proto.Message) (fleetds.FleetEn
 	}, nil
 }
 
+// QueryMachineLSEByPropertyName queries MachineLSE Entity in the datastore
+func QueryMachineLSEByPropertyName(ctx context.Context, propertyName, id string) ([]*fleet.MachineLSE, error) {
+	q := datastore.NewQuery(MachineLSEKind).Ancestor(fleetds.FakeAncestorKey(ctx, MachineLSEKind))
+	var entities []*MachineLSEEntity
+	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
+		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
+		return nil, status.Errorf(codes.Internal, fleetds.InternalError)
+	}
+	if len(entities) == 0 {
+		logging.Infof(ctx, "No machineLSEs found for the query: %s", id)
+		return nil, nil
+	}
+	machineLSEs := make([]*fleet.MachineLSE, 0, len(entities))
+	for _, entity := range entities {
+		pm, perr := entity.GetProto()
+		if perr != nil {
+			logging.Errorf(ctx, "Failed to unmarshal proto: %s", perr)
+			continue
+		}
+		machineLSEs = append(machineLSEs, pm.(*fleet.MachineLSE))
+	}
+	return machineLSEs, nil
+}
+
 // CreateMachineLSE creates a new machineLSE in datastore.
 func CreateMachineLSE(ctx context.Context, machineLSE *fleet.MachineLSE) (*fleet.MachineLSE, error) {
 	return putMachineLSE(ctx, machineLSE, false)
@@ -124,11 +148,33 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 	return fleetds.Delete(ctx, &fleet.MachineLSE{Name: id}, newMachineLSEEntity)
 }
 
+// BatchUpdateMachineLSEs updates machineLSEs in datastore.
+// This is a non-atomic operation and doesnt check if the object already exists before
+// update. Must be used within a Transaction where objects are checked before update.
+// Will lead to partial updates if not used in a transaction.
+func BatchUpdateMachineLSEs(ctx context.Context, machineLSEs []*fleet.MachineLSE) ([]*fleet.MachineLSE, error) {
+	return putAllMachineLSE(ctx, machineLSEs, true)
+}
+
 func putMachineLSE(ctx context.Context, machineLSE *fleet.MachineLSE, update bool) (*fleet.MachineLSE, error) {
 	machineLSE.UpdateTime = ptypes.TimestampNow()
 	pm, err := fleetds.Put(ctx, machineLSE, newMachineLSEEntity, update)
 	if err == nil {
 		return pm.(*fleet.MachineLSE), err
+	}
+	return nil, err
+}
+
+func putAllMachineLSE(ctx context.Context, machineLSEs []*fleet.MachineLSE, update bool) ([]*fleet.MachineLSE, error) {
+	protos := make([]proto.Message, len(machineLSEs))
+	updateTime := ptypes.TimestampNow()
+	for i, machineLSE := range machineLSEs {
+		machineLSE.UpdateTime = updateTime
+		protos[i] = machineLSE
+	}
+	_, err := fleetds.PutAll(ctx, protos, newMachineLSEEntity, update)
+	if err == nil {
+		return machineLSEs, err
 	}
 	return nil, err
 }
