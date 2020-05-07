@@ -16,6 +16,7 @@ import (
 
 	skycmdlib "infra/cmd/skylab/internal/cmd/cmdlib"
 	flagx "infra/cmd/skylab/internal/flagx"
+	inv "infra/cmd/skylab/internal/inventory"
 	"infra/cmd/skylab/internal/site"
 	"infra/cmdsupport/cmdlib"
 	"infra/libs/skylab/swarming"
@@ -104,8 +105,27 @@ func (c *dutListRun) innerRun(a subcommands.Application, args []string, env subc
 			return err
 		}
 	}
-	for _, l := range listed {
-		fmt.Printf("%s\n", l.String())
+
+	ic := inv.NewInventoryClient(hc, c.envFlags.Env())
+
+	getHostnames := func(ctx context.Context, ic inv.Client, input []*swarming.ListedHost) ([]string, error) {
+		var rawSwarmingHosts []string
+		for _, l := range listed {
+			rawSwarmingHosts = append(rawSwarmingHosts, l.String())
+		}
+		observed, err := ic.FilterDUTHostnames(ctx, rawSwarmingHosts)
+		if err != nil {
+			return nil, err
+		}
+		return observed, nil
+	}
+
+	hosts, err := getHostnames(ctx, ic, listed)
+	if err != nil {
+		return err
+	}
+	for _, l := range hosts {
+		fmt.Printf("%s\n", l)
 	}
 
 	return nil
