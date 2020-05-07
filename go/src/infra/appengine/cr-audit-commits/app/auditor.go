@@ -238,6 +238,8 @@ func saveAuditedCommits(ctx context.Context, auditedCommits map[string]*rules.Re
 		})
 	}
 
+	var opts = new(ds.TransactionOptions)
+
 	// We save all the results produced by the workers in a single
 	// transaction. We do it this way because there is rate limit of 1 QPS
 	// in a single entity group. (All relevant commits for a single repo
@@ -266,7 +268,7 @@ func saveAuditedCommits(ctx context.Context, auditedCommits map[string]*rules.Re
 			}
 		}
 		return nil
-	}, nil)
+	}, opts)
 }
 
 // notifyAboutViolations is meant to notify about violations to audit
