@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e76c48f_0bdb4cf3",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T02:04:04Z",
+      "side": 1,
+      "message": "Not checking for exists(We already query for the entity in the transaction before calling this method, so we are sure we only update existing entities) \nNot running this in a transaction because datastore doesn\u0027t support nested transactions.",
+      "revId": "749a8b731416b942b3826ba67d9a345e1d64436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9544ad68_76e7d59a",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T02:04:04Z",
+      "side": 1,
+      "message": "Need parent when querying within a transaction.",
+      "revId": "749a8b731416b942b3826ba67d9a345e1d64436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2f0ec2_aa18c4a0",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T02:04:04Z",
+      "side": 1,
+      "message": "Will be calling this with a Transaction whenever one of the indexed property entity is deleted.",
+      "revId": "749a8b731416b942b3826ba67d9a345e1d64436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
