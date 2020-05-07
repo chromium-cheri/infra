@@ -22,6 +22,30 @@
       "revId": "b3bb6450ca8a7d14058e8afe87133fb448ee6e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26fc5bae_64517469",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-07T02:16:17Z",
+      "side": 1,
+      "message": "also, right now you create an empty slice on line 112 and then immediately overwrite it with a new one on line 60.",
+      "parentUuid": "8d687fd3_8be38e49",
+      "range": {
+        "startLine": 113,
+        "startChar": 57,
+        "endLine": 113,
+        "endChar": 80
+      },
+      "revId": "b3bb6450ca8a7d14058e8afe87133fb448ee6e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
