@@ -30,8 +30,9 @@ import (
 
 const (
 	// The regex rule that all assigner IDs must conform to.
-	assignerIDRegex   = `^([a-z0-9]+-?)*[a-z0-9]$`
-	rotationNameRegex = `^([[:alnum:]][[:word:]- ]?)*[[:alnum:]]$`
+	assignerIDRegex        = `^([a-z0-9]+-?)*[a-z0-9]$`
+	rotationNameRegex      = `^([[:alnum:]][[:word:]- ]?)*[[:alnum:]]$`
+	rotationProxyNameRegex = `^(oncallator|grotation):[a-z0-9\-]+$`
 )
 
 func validateConfig(c *validation.Context, configSet, path string, content []byte) error {
@@ -151,10 +152,12 @@ func validateAssigner(c *validation.Context, assigner *Assigner) {
 func validateUserSource(c *validation.Context, source *UserSource) {
 	if oncall := source.GetOncall(); oncall != nil {
 		validateOncall(c, oncall)
+	} else if rotation := source.GetRotation(); rotation != nil {
+		validateRotation(c, rotation)
 	} else if email := source.GetEmail(); email != "" {
 		validateEmail(c, email)
 	} else {
-		c.Errorf("missing value")
+		c.Errorf("missing or unknown user source")
 	}
 }
 
@@ -169,6 +172,20 @@ func validateOncall(c *validation.Context, oncall *Oncall) {
 	}
 	if oncall.Position == Oncall_UNSET {
 		c.Errorf("missing oncall position")
+	}
+}
+
+func validateRotation(c *validation.Context, rotation *Oncall) {
+	re := regexp.MustCompile(rotationProxyNameRegex)
+	if !re.MatchString(rotation.Rotation) {
+		c.Errorf(
+			"invalid id; prefix must be 'oncallator:' or 'grotation:' " +
+				"followed by a name containing only alphanumeric " +
+				"characters and dashes.",
+		)
+	}
+	if rotation.Position == Oncall_UNSET {
+		c.Errorf("missing rotation position")
 	}
 }
 
