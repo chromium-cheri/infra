@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "bd9234aa_57f62ac0",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T01:28:47Z",
+      "side": 1,
+      "message": "Ok. With serial execution it makes sense to stop on error. If required in the future we can revisit back for parallel processing. We also need to have retry strategy in parallel processing.",
+      "parentUuid": "14310d59_e032e4a6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "30f58514842d76eb1f1a72db3f644d5e61153af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac271b7a_eb4500c5",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 1
