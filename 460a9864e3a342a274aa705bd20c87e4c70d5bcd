@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "03f605c3_c38a2ea8",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-07T02:37:55Z",
+      "side": 1,
+      "message": "Made the comment more helpful.",
+      "parentUuid": "65f6e6ec_4a64634f",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 60
+      },
+      "revId": "460a9864e3a342a274aa705bd20c87e4c70d5bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f40238b7_e175ac7d",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "460a9864e3a342a274aa705bd20c87e4c70d5bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d63634_0d8ad31c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-07T02:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40238b7_e175ac7d",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "460a9864e3a342a274aa705bd20c87e4c70d5bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
