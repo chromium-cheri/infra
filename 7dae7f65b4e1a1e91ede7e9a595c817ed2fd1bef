@@ -22,6 +22,30 @@
       "revId": "7dae7f65b4e1a1e91ede7e9a595c817ed2fd1bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdd930b_92c73258",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-05-07T06:00:37Z",
+      "side": 1,
+      "message": "Hi Tiffany, thanks for the review and the suggestion. I did what you suggested, just one comment before I upload it: method \u0027userCanEdit\u0027 would need the field (or the fdName) as parameter, so I created _userCanEdit() {} without the \u0027get\u0027 (it didn\u0027t allow me to make a get method with a param). Does that sound ok?",
+      "parentUuid": "2bf0d793_10807d50",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 5
+      },
+      "revId": "7dae7f65b4e1a1e91ede7e9a595c817ed2fd1bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
