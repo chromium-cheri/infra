@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dd0490e_8d009239",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-07T00:36:30Z",
+      "side": 1,
+      "message": "bucket and project are lost between patches.",
+      "revId": "2eecdde00563fb7796ac9f0aa99f90d0ded1bb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55316621_35e65839",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-07T00:36:30Z",
+      "side": 1,
+      "message": "You\u0027ll need to update this and _AddRowToDisabledTestQueryResponse for the added bucket and project columns.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "2eecdde00563fb7796ac9f0aa99f90d0ded1bb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a588d9_705ae934",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-07T00:36:30Z",
+      "side": 1,
+      "message": "It\u0027s fine to mock all _CreateBigqueryRow. But if you do so, please add a separate test for _CreateBigqueryRow itself",
+      "range": {
+        "startLine": 967,
+        "startChar": 30,
+        "endLine": 967,
+        "endChar": 48
+      },
+      "revId": "2eecdde00563fb7796ac9f0aa99f90d0ded1bb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
