@@ -46,6 +46,30 @@
       "revId": "b3bb6450ca8a7d14058e8afe87133fb448ee6e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1fa7307_28c8f992",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-07T04:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26fc5bae_64517469",
+      "range": {
+        "startLine": 113,
+        "startChar": 57,
+        "endLine": 113,
+        "endChar": 80
+      },
+      "revId": "b3bb6450ca8a7d14058e8afe87133fb448ee6e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
