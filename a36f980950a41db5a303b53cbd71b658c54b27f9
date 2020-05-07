@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efa17399_a4f05ded",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-07T06:32:24Z",
+      "side": 1,
+      "message": "This name isn\u0027t very clear. To me it reads like \"disable the grouping migration\", not \"run the migration to disable grouping\". I think this is mostly because it\u0027s phrased as a name, not an action. Can you rephrase to make it more easily understandable?",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 45
+      },
+      "revId": "a36f980950a41db5a303b53cbd71b658c54b27f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1bcee5b_e3c95e96",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/disable_grouping_migration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-07T06:32:24Z",
+      "side": 1,
+      "message": "IIUC this will return a 200, is that desired?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 73
+      },
+      "revId": "a36f980950a41db5a303b53cbd71b658c54b27f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
