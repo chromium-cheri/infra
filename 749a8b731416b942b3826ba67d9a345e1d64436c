@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "4bc226da_1f7d8789",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T02:47:39Z",
+      "side": 1,
+      "message": "\u003e \"propogate\" is a possible misspelling of \"propagate\".\n\nPlease fix.",
+      "parentUuid": "f88b21b3_1f99579f",
+      "range": {
+        "startLine": 89,
+        "startChar": 74,
+        "endLine": 89,
+        "endChar": 83
+      },
+      "revId": "749a8b731416b942b3826ba67d9a345e1d64436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e76c48f_0bdb4cf3",
         "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
         "patchSetId": 1
@@ -33,6 +57,30 @@
       "revId": "749a8b731416b942b3826ba67d9a345e1d64436c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57ac8ec8_69d539ae",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T02:47:39Z",
+      "side": 1,
+      "message": "\u003e \"queryies\" is a possible misspelling of \"queries\".\n\nPlease fix.",
+      "parentUuid": "388c31a2_a4b056ee",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 38
+      },
+      "revId": "749a8b731416b942b3826ba67d9a345e1d64436c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
