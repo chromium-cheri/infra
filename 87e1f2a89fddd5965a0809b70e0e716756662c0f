@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "677fc6fb_90ab9d50",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-07T21:02:35Z",
+      "side": 1,
+      "message": "Need parent when querying within a transaction. Otherwise queries fail when runInTransaction. I did git pull on luci and gae. Still i faced the error of query failing. So had to add it back.\n\nI get this error when i run untitests.\n\"Failed to query from datastore: queries within a transaction must include an Ancestor filter\"\n\nOnly XG was removed as all transactions are XG compliant.\n \nThis documentation still holds good.\nhttps://cloud.google.com/appengine/docs/standard/python/datastore/query-restrictions#queries_inside_transactions_must_include_ancestor_filters",
+      "parentUuid": "ee3fc498_f36ccdce",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "87e1f2a89fddd5965a0809b70e0e716756662c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc11faab_e3758569",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 2
