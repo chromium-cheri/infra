@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62dea951_dd4e95ce",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-08T07:18:01Z",
+      "side": 1,
+      "message": "I think we need to reject the deletion if it\u0027s still used. Same for KVM.\n\nTo skip the parent issue for now, we can move the query out of this deletion first and reject the deletion if we find sth existing.",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "0ed430b21ac28a990bf464357c6c4bfc7da0b7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
