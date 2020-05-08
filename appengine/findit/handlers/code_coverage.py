@@ -258,7 +258,30 @@ def _GetValidatedData(gs_path):  # pragma: no cover.
   return data
 
 
-def _RetrieveManifest(repo_url, revision, os_platform):  # pragma: no cover.
+def _AddDependencyToManifest(path, url, revision, manifest):  # pragma: no cover.
+  root_dir = 'src/'
+  if path.startswith(root_dir):
+    path = path[len(root_dir):]
+  assert not path.startswith('//')
+  path = '//' + path
+  if not path.endswith('/'):
+    path = path + '/'
+
+  # Parse the url to extract the hostname and project name.
+  # For "https://chromium.google.com/chromium/src.git", we get
+  # ParseResult(netloc='chromium.google.com', path='/chromium/src.git', ...)
+  result = urlparse.urlparse(url)
+  assert result.path, 'No project extracted from %s' % url
+
+  manifest.append(
+      DependencyRepository(
+          path=path,
+          server_host=result.netloc,
+          project=result.path[1:],  # Strip the leading '/'.
+          revision=revision))
+
+
+def _RetrieveChromeManifest(repo_url, revision, os_platform):  # pragma: no cover.
   """Returns the manifest of all the dependencies for the given revision.
 
   Args:
@@ -276,31 +299,8 @@ def _RetrieveManifest(repo_url, revision, os_platform):  # pragma: no cover.
   """
   manifest = []
 
-  root_dir = 'src/'
-
-  def AddDependencyToManifest(path, url, revision):  # pragma: no cover.
-    if path.startswith(root_dir):
-      path = path[len(root_dir):]
-    assert not path.startswith('//')
-    path = '//' + path
-    if not path.endswith('/'):
-      path = path + '/'
-
-    # Parse the url to extract the hostname and project name.
-    # For "https://chromium.google.com/chromium/src.git", we get
-    # ParseResult(netloc='chromium.google.com', path='/chromium/src.git', ...)
-    result = urlparse.urlparse(url)
-    assert result.path, 'No project extracted from %s' % url
-
-    manifest.append(
-        DependencyRepository(
-            path=path,
-            server_host=result.netloc,
-            project=result.path[1:],  # Strip the leading '/'.
-            revision=revision))
-
   # Add the root repository.
-  AddDependencyToManifest('src/', repo_url, revision)
+  _AddDependencyToManifest('src/', repo_url, revision, manifest)
 
   # Add all the dependent repositories.
   # DEPS fetcher now assumes chromium/src and master branch.
@@ -311,7 +311,7 @@ def _RetrieveManifest(repo_url, revision, os_platform):  # pragma: no cover.
     # Remove clause when crbug.com/929315 gets fixed.
     if path in _GetBlacklistedDeps().get(repo_url, []):
       continue
-    AddDependencyToManifest(path, dep.repo_url, dep.revision)
+    _AddDependencyToManifest(path, dep.repo_url, dep.revision, manifest)
 
   manifest.sort(key=lambda x: len(x.path), reverse=True)
   return manifest
@@ -545,18 +545,24 @@ class FetchSourceFile(BaseHandler):
 class ProcessCodeCoverageData(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
-  def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
-                                 builder, build_id, mimic_builder_name):
-
+  def _ProcessFullRepositoryData(self, commit, data, full_gs_dir, builder,
+                                 build_id, mimic_builder_name):
     # Load the commit log first so that we could fail fast before redo all.
     repo_url = 'https://%s/%s.git' % (commit.host, commit.project)
     change_log = CachedGitilesRepository(FinditHttpClient(),
                                          repo_url).GetChangeLog(commit.id)
+
     assert change_log is not None, 'Failed to retrieve the commit log'
 
-    # Load the manifest based on the DEPS file.
-    # TODO(crbug.com/921714): output the manifest as a build output property.
-    manifest = _RetrieveManifest(repo_url, commit.id, 'unix')
+    # TODO(crbug.com/921714): output the manifest as a build output property,
+    # and make it project agnostic.
+    if (commit.host == 'chromium.googlesource.com' and commit.project == 'chromium/src'):
+      manifest = _RetrieveChromeManifest(repo_url, commit.id, 'unix')
+    else:
+      # For projects other than chromium/src, dependency repos are ignored for
+      # simplicity.
+      manifest = []
+      _AddDependencyToManifest('src/', repo_url, commit.id, manifest)
 
     report = PostsubmitReport.Create(
         server_host=commit.host,
@@ -600,7 +606,7 @@ class ProcessCodeCoverageData(BaseHandler):
 
       def IterateOverFileShards(file_shards):
         for file_path in file_shards:
-          url = '%s/%s' % (full_gs_metadata_dir, file_path)
+          url = '%s/%s' % (full_gs_dir, file_path)
           # Download data one by one.
           yield _GetValidatedData(url).get('files', [])
 
