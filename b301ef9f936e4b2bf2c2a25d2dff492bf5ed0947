@@ -22,6 +22,30 @@
       "revId": "b301ef9f936e4b2bf2c2a25d2dff492bf5ed0947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fff2a97_b647d89a",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-08T20:04:48Z",
+      "side": 0,
+      "message": "It\u0027s a super simple piece of code that we really don\u0027t need to comment on, plus it\u0027s already commented on in the resource name converter.",
+      "parentUuid": "85a54757_26efacc7",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 16
+      },
+      "revId": "b301ef9f936e4b2bf2c2a25d2dff492bf5ed0947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
