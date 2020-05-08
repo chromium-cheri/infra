@@ -81,7 +81,10 @@ func (r *PipeReader) Run(ctx context.Context) error {
 			}
 			close(source)
 			err := scanner.Err()
-			if err == nil && droppedTotal != 0 {
+			switch {
+			case err != nil:
+				logging.Errorf(ctx, "Scanner failed: %s", err)
+			case droppedTotal != 0:
 				err = fmt.Errorf("%d lines in total were dropped due to insufficient line buffer size", droppedTotal)
 			}
 			result <- err
@@ -123,6 +126,7 @@ func (r *PipeReader) Run(ctx context.Context) error {
 				logDropped(false)
 			}
 		}
+		logging.Warningf(ctx, "WTF! %s", scanner.Err())
 	}()
 
 	drainChannel(ctx, source, r.Parser, r.PushBuffer)
