@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "4ee89f01_b59c1748",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-08T04:35:52Z",
+      "side": 1,
+      "message": "This is the Datastore error : datastore: cannot use EventualConsistency query in a transaction\nTries it by deploying the GAE app and calling the rpc.\nhttps://screenshot.googleplex.com/ruyQTTmKLvk\n\nWe use FireStore in DataStore Mode - This is Firestore as the backend storage which supports DataStore APIs(Backward compatible). Firestore removes lot of restrictions and limits compared to DataStore. (https://cloud.google.com/datastore/docs/firestore-or-datastore#in_datastore_mode). For one Firestore makes all queries strongly consistent. So we should be able to use any non-ancestor query in a Transaction. But still we get the error.\n\nThe problem is with the Datastore APIs we use. Even though we have backend as Firestore, we use Datastore API\u0027s to access Firestore. This DataStore API checks whether a query is eventually consistent/strongly consistent before running it in a transaction. This is where we are erroring out. We are not even reaching the FireStore layer.\n\nGAE Datastore underneath calls Google Cloud DataStore API. \nGAE Datastore -https://chromium.googlesource.com/infra/luci/gae/+/refs/heads/master/impl/cloud/datastore.go#29\n\nGoogle Cloud Datastore SDK - https://github.com/googleapis/google-cloud-go/blob/f26588563c5df5bfb5f2f8629e2d1a0f538c7549/datastore/query.go#L428\n\n\nDid some reading on how Datastore(Not Firestore) handles EventualConsistency and StronglyConsistency.\nhttps://cloud.google.com/datastore/docs/articles/balancing-strong-and-eventual-consistency-with-google-cloud-datastore#ftnt2\n\nAnything we run within a transaction must be StronglyConsistent API\u0027s\nOnly Ancestor Queries(GetAll in our case) and get() API\u0027s are strongly consistent.\n\nSo if we want to run GetAll in a Transaction, it needs to be an ancestor query. Ancestor query is only run on Entity Groups(which promises Strong Consistency).\nSo we need a parent for our Entities.\n\nThe above behaviour of DataStore(Not Firestore) for Eventually consistency and Strongly consistency have placed checks in DataStore API layer which stops us from using the FireStore characteristic of all queries being strongly consistent.",
+      "parentUuid": "74a92d62_578554d9",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "87e1f2a89fddd5965a0809b70e0e716756662c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc11faab_e3758569",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 2
