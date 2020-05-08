@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/config/impl/remote"
 	"go.chromium.org/luci/config/server/cfgclient/textproto"
 	crimsonconfig "go.chromium.org/luci/machine-db/api/config/v1"
+	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
 
 	proto "infra/unifiedfleet/api/v1/proto"
 	api "infra/unifiedfleet/api/v1/rpc"
@@ -169,7 +170,7 @@ func (fs *FleetServerImpl) ImportChromePlatforms(ctx context.Context, req *api.I
 		resolver := textproto.Message(oldP)
 		resolver.Resolve(fetchedConfigs)
 	}
-	platforms = configuration.ToChromePlatforms(oldP)
+	platforms = util.ToChromePlatforms(oldP)
 
 	logging.Debugf(ctx, "Importing %d platforms", len(platforms))
 	res, err := configuration.InsertChromePlatforms(ctx, platforms)
@@ -186,5 +187,15 @@ func (fs *FleetServerImpl) ImportNics(ctx context.Context, req *api.ImportNicsRe
 	if err := api.ValidateMachineDBSource(source); err != nil {
 		return nil, err
 	}
+	mdbClient, err := fs.newMachineDBInterfaceFactory(ctx, source.GetHost())
+	if err != nil {
+		return nil, machineDBConnectionFailureStatus.Err()
+	}
+	logging.Debugf(ctx, "Querying machine-db to get the list of nics")
+	resp, err := mdbClient.ListNICs(ctx, &crimson.ListNICsRequest{})
+	if err != nil {
+		return nil, machineDBServiceFailureStatus("ListMachines").Err()
+	}
+	logging.Debugf(ctx, "Importing %d nics", len(resp.Nics))
 	return successStatus.Proto(), nil
 }
