@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "107fc019_559af376",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-08T22:44:51Z",
+      "side": 1,
+      "message": "to where?",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "a965059eced036116584bb3d5a98bc3ded34615d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "427dd435_aea1a154",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/tbr_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-08T22:44:51Z",
+      "side": 1,
+      "message": "Note to audit app owners: this global whitelist very unfortunate. It should be per-repo.",
+      "revId": "a965059eced036116584bb3d5a98bc3ded34615d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
