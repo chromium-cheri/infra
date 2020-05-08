@@ -81,18 +81,21 @@ func (fs *FleetServerImpl) ListMachines(ctx context.Context, req *api.ListMachin
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
-	pageSize := util.GetPageSize(req.PageSize)
-	result, nextPageToken, err := registration.ListMachines(ctx, pageSize, req.PageToken)
+	//pageSize := util.GetPageSize(req.PageSize)
+	//result, nextPageToken, err := registration.ListMachines(ctx, pageSize, req.PageToken)
+	result, err := registration.GetAllInTransaction(ctx)
 	if err != nil {
 		return nil, err
 	}
+	logging.Debugf(ctx, "getAll %d machines", len(result))
 	// https://aip.dev/122 - as per AIP guideline
 	for _, machine := range result {
-		machine.Name = util.AddPrefix(machineCollection, machine.Name)
+		logging.Debugf(ctx, "Machine %s", machine)
+		//machine.Name = util.AddPrefix(machineCollection, machine.Name)
 	}
 	return &api.ListMachinesResponse{
-		Machines:      result,
-		NextPageToken: nextPageToken,
+		Machines: result,
+		//NextPageToken: nextPageToken,
 	}, nil
 }
 

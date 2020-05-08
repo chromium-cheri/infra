@@ -34,6 +34,11 @@ type NewFunc func(context.Context, proto.Message) (FleetEntity, error)
 // QueryAllFunc queries all entities for a given table.
 type QueryAllFunc func(context.Context) ([]FleetEntity, error)
 
+// FakeAncestorKey return fake ancestor key
+func FakeAncestorKey(ctx context.Context, entityName string) *datastore.Key {
+	return datastore.MakeKey(ctx, entityName, "key")
+}
+
 // exists checks if a list of fleet entities exist in datastore.
 func exists(ctx context.Context, entities []FleetEntity) ([]bool, error) {
 	res, err := datastore.Exists(ctx, entities)

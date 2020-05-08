@@ -40,7 +40,7 @@ cover:
 
 .PHONY: build
 build:
-	go build -o ufs-service $(PROJECT_PATH)/cmd/ufs-service
+	go build -o $(PROJECT_PATH)/cmd/ufs-service/ufs-service $(PROJECT_PATH)/cmd/ufs-service
 
 .PHONY: build-dumper
 build-dumper:
@@ -49,7 +49,7 @@ build-dumper:
 # Run service locally
 .PHONY: dev
 dev: build
-	./ufs-service --cloud-project="unified-fleet-system-dev"
+	./cmd/ufs-service/ufs-service --cloud-project="unified-fleet-system-dev"
 
 .PHONY: dev-dumper
 dev-dumper: build-dumper
@@ -58,5 +58,5 @@ dev-dumper: build-dumper
 # Uploading & Switching
 .PHONY: up-dev
 up-dev: build
-	gae.py upload -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH) -f
-	gae.py switch -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH) -f
+	gae.py upload -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH)/cmd/ufs-service -f
+	gae.py switch -A $(GCP_PROJECT_DEV) --app-dir $(APP_PATH)/cmd/ufs-service -f

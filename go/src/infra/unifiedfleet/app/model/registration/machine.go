@@ -35,6 +35,7 @@ type MachineEntity struct {
 	DracID   string `gae:"drac_id"`
 	// fleet.Machine cannot be directly used as it contains pointer.
 	Machine []byte `gae:",noindex"`
+	//Parent  *datastore.Key `gae:"$parent"`
 }
 
 // GetProto returns the unmarshaled Machine.
@@ -63,7 +64,38 @@ func newMachineEntity(ctx context.Context, pm proto.Message) (fleetds.FleetEntit
 		NicID:    p.GetChromeBrowserMachine().GetNic(),
 		DracID:   p.GetChromeBrowserMachine().GetDrac(),
 		Machine:  machine,
+		//Parent:   fleetds.FakeAncestorKey(ctx, MachineKind),
 	}, nil
+}
+
+// GetAllInTransaction get all machines
+func GetAllInTransaction(ctx context.Context) ([]*fleet.Machine, error) {
+	var entities []*MachineEntity
+	f := func(ctx context.Context) error {
+		//q := datastore.NewQuery(MachineKind).Ancestor(fleetds.FakeAncestorKey(ctx, MachineKind))
+		//q := datastore.NewQuery(MachineKind).EventualConsistency(false) //.Ancestor(nil).EventualConsistency(false)
+		logging.Errorf(ctx, "datastore.NewQuery(MachineKind).EventualConsistency(false)")
+		q := datastore.NewQuery(MachineKind).EventualConsistency(false)
+		if err := datastore.GetAll(ctx, q, &entities); err != nil {
+			logging.Errorf(ctx, "Failed to queryAll entity from datastore: %s", err)
+			return err
+		}
+		return nil
+	}
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "Failed to queryAll-RunInTransaction: %s", err)
+		return nil, err
+	}
+	res := make([]*fleet.Machine, 0, len(entities))
+	for _, ent := range entities {
+		pm, err := ent.GetProto()
+		if err != nil {
+			logging.Errorf(ctx, "Failed to UnMarshal: %s", err)
+			continue
+		}
+		res = append(res, pm.(*fleet.Machine))
+	}
+	return res, nil
 }
 
 func queryAll(ctx context.Context) ([]fleetds.FleetEntity, error) {
