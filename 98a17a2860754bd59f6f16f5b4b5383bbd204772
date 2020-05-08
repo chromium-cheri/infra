@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f82975e_f2874338",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-05-08T20:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf4bccc4_f025cbf2",
+      "revId": "98a17a2860754bd59f6f16f5b4b5383bbd204772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe10fe82_2ce4413b",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "98a17a2860754bd59f6f16f5b4b5383bbd204772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc1164c_c880bf9f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-05-08T20:25:12Z",
+      "side": 1,
+      "message": "Unfortunately, this code runs on a standalone server, so users won\u0027t be able to see the logs, however, we do display something at the client side, see: https://30994-967926b-liaoyu-prototype-fuchsi-dot-findit-for-me-staging.uc.r.appspot.com/p/fuchsia/coverage/file?host\u003dfuchsia.googlesource.com\u0026project\u003dfuchsia\u0026ref\u003drefs/heads/master\u0026revision\u003d13344253611b58e01b1a5d915b247e1220866316\u0026path\u003d//third_party/cobalt/src/bin/test_app/test_app_test.cc\u0026platform\u003dlinux",
+      "parentUuid": "fe10fe82_2ce4413b",
+      "range": {
+        "startLine": 564,
+        "startChar": 46,
+        "endLine": 565,
+        "endChar": 18
+      },
+      "revId": "98a17a2860754bd59f6f16f5b4b5383bbd204772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
