@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a29863_7483ba52",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-08T01:51:04Z",
+      "side": 1,
+      "message": "I believe the preferred way to express this is to use the \"notifies\" field on the builder, rather than \"notified_by\" on the notifier. But the existing notifier does it this way and this is only for testing, so up to you if you want to change it.",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 48
+      },
+      "revId": "b548058fad51dec8c741ba4f198a19851c6f5fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
