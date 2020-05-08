@@ -16,6 +16,24 @@
       "revId": "c912d53c1c86ff5a10a08a2873aad1b52541b42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0c7fd0_02cb7ed0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-05-08T21:14:05Z",
+      "side": 1,
+      "message": "Thanks Zhaoyang for pointing it out offline: lstrip strips out each individual characters instead of a string, for example \u0027abc\u0027.lstrip(\u0027ac\u0027) \u003d\u003d \u0027b\u0027",
+      "parentUuid": "874b373f_ed4ab5fa",
+      "revId": "c912d53c1c86ff5a10a08a2873aad1b52541b42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

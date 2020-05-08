@@ -22,6 +22,30 @@
       "revId": "ef460de147f948f7b39f91db1fb4c0b061404a28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44de0210_bf8308bd",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-05-08T21:14:05Z",
+      "side": 1,
+      "message": "I removed the \u0027may\u0027. I checked the DEPS file and I\u0027m pretty sure all the paths start with src/.",
+      "parentUuid": "5910df8c_04a1b1f6",
+      "range": {
+        "startLine": 323,
+        "startChar": 18,
+        "endLine": 323,
+        "endChar": 36
+      },
+      "revId": "ef460de147f948f7b39f91db1fb4c0b061404a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
