@@ -46,6 +46,30 @@
       "revId": "160cbe231fa7c53dbcf6029b957cb9fcd8a34e18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f9efbdc_72cddba9",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-08T21:02:09Z",
+      "side": 1,
+      "message": "Done. \n2190200: UFS: remove FakeAncestorKey func | https://chromium-review.googlesource.com/c/infra/infra/+/2190200",
+      "parentUuid": "ab488b11_23376eac",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "160cbe231fa7c53dbcf6029b957cb9fcd8a34e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
