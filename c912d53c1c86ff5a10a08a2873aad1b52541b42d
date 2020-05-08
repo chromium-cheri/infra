@@ -34,6 +34,24 @@
       "revId": "c912d53c1c86ff5a10a08a2873aad1b52541b42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac3d4361_9949deb9",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2020-05-08T21:25:21Z",
+      "side": 1,
+      "message": "ah tricky. nice catch zhaoyang!",
+      "parentUuid": "2e0c7fd0_02cb7ed0",
+      "revId": "c912d53c1c86ff5a10a08a2873aad1b52541b42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
