@@ -115,11 +115,8 @@ func (fs *FleetServerImpl) ImportMachines(ctx context.Context, req *api.ImportMa
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 	source := req.GetMachineDbSource()
-	if source == nil {
-		return nil, emptyMachineDBSourceStatus.Err()
-	}
-	if source.GetHost() == "" {
-		return nil, invalidHostInMachineDBSourceStatus.Err()
+	if err := api.ValidateMachineDBSource(source); err != nil {
+		return nil, err
 	}
 	mdbClient, err := fs.newMachineDBInterfaceFactory(ctx, source.GetHost())
 	if err != nil {

@@ -176,3 +176,15 @@ func (fs *FleetServerImpl) ImportChromePlatforms(ctx context.Context, req *api.I
 	s := processImportDatastoreRes(res, err)
 	return s.Proto(), s.Err()
 }
+
+// ImportNics imports the nics info in batch.
+func (fs *FleetServerImpl) ImportNics(ctx context.Context, req *api.ImportNicsRequest) (response *status.Status, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	source := req.GetMachineDbSource()
+	if err := api.ValidateMachineDBSource(source); err != nil {
+		return nil, err
+	}
+	return successStatus.Proto(), nil
+}
