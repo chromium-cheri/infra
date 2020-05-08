@@ -226,19 +226,16 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
   return result
 
 
-def _GetValidatedData(gs_path):  # pragma: no cover.
-  """Returns the json data from the given GS path after validation.
-
-  Args:
-    gs_path (str): Path to the file, in the format /bucket/object.
+def _GetValidatedData(gs_url):  # pragma: no cover.
+  """Returns the json data from the given GS url after validation.
 
   Returns:
     json_data (dict): the json data of the file pointed by the given GS url, or
         None if the data can't be retrieved.
   """
-  logging.info('Fetching data from %s', gs_path)
-  content = _GetFileContentFromGs(gs_path)
-  assert content, 'Failed to fetch coverage json data from %s' % gs_path
+  logging.info('Fetching %s', gs_url)
+  status, content, _ = FinditHttpClient().Get(gs_url)
+  assert status == 200, 'Can not retrieve the data: %s' % gs_url
 
   logging.info('Decompressing and loading coverage data...')
   decompressed_data = zlib.decompress(content)
@@ -251,14 +248,37 @@ def _GetValidatedData(gs_path):  # pragma: no cover.
   # Validate that the data is in good format.
   logging.info('Validating coverage data...')
   report = CoverageReport()
-  json_format.ParseDict(data, report, ignore_unknown_fields=False)
+  json_format.ParseDict(data, report, ignore_unknown_fields=True)
   del report  # Explicitly delete the proto message to release memory.
   logging.info('Finished validating coverage data.')
 
   return data
 
 
-def _RetrieveManifest(repo_url, revision, os_platform):  # pragma: no cover.
+def _AddDependencyToManifest(path, url, revision, manifest):  # pragma: no cover.
+  root_dir = 'src/'
+  if path.startswith(root_dir):
+    path = path[len(root_dir):]
+  assert not path.startswith('//')
+  path = '//' + path
+  if not path.endswith('/'):
+    path = path + '/'
+
+  # Parse the url to extract the hostname and project name.
+  # For "https://chromium.google.com/chromium/src.git", we get
+  # ParseResult(netloc='chromium.google.com', path='/chromium/src.git', ...)
+  result = urlparse.urlparse(url)
+  assert result.path, 'No project extracted from %s' % url
+
+  manifest.append(
+      DependencyRepository(
+          path=path,
+          server_host=result.netloc,
+          project=result.path[1:],  # Strip the leading '/'.
+          revision=revision))
+
+
+def _RetrieveChromeManifest(repo_url, revision, os_platform):  # pragma: no cover.
   """Returns the manifest of all the dependencies for the given revision.
 
   Args:
@@ -276,31 +296,8 @@ def _RetrieveManifest(repo_url, revision, os_platform):  # pragma: no cover.
   """
   manifest = []
 
-  root_dir = 'src/'
-
-  def AddDependencyToManifest(path, url, revision):  # pragma: no cover.
-    if path.startswith(root_dir):
-      path = path[len(root_dir):]
-    assert not path.startswith('//')
-    path = '//' + path
-    if not path.endswith('/'):
-      path = path + '/'
-
-    # Parse the url to extract the hostname and project name.
-    # For "https://chromium.google.com/chromium/src.git", we get
-    # ParseResult(netloc='chromium.google.com', path='/chromium/src.git', ...)
-    result = urlparse.urlparse(url)
-    assert result.path, 'No project extracted from %s' % url
-
-    manifest.append(
-        DependencyRepository(
-            path=path,
-            server_host=result.netloc,
-            project=result.path[1:],  # Strip the leading '/'.
-            revision=revision))
-
   # Add the root repository.
-  AddDependencyToManifest('src/', repo_url, revision)
+  _AddDependencyToManifest('src/', repo_url, revision, manifest)
 
   # Add all the dependent repositories.
   # DEPS fetcher now assumes chromium/src and master branch.
@@ -311,7 +308,7 @@ def _RetrieveManifest(repo_url, revision, os_platform):  # pragma: no cover.
     # Remove clause when crbug.com/929315 gets fixed.
     if path in _GetBlacklistedDeps().get(repo_url, []):
       continue
-    AddDependencyToManifest(path, dep.repo_url, dep.revision)
+    _AddDependencyToManifest(path, dep.repo_url, dep.revision, manifest)
 
   manifest.sort(key=lambda x: len(x.path), reverse=True)
   return manifest
@@ -545,18 +542,24 @@ class FetchSourceFile(BaseHandler):
 class ProcessCodeCoverageData(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
-  def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
-                                 builder, build_id, mimic_builder_name):
-
+  def _ProcessFullRepositoryData(self, commit, data, full_gs_dir, builder,
+                                 build_id, mimic_builder_name):
     # Load the commit log first so that we could fail fast before redo all.
     repo_url = 'https://%s/%s.git' % (commit.host, commit.project)
     change_log = CachedGitilesRepository(FinditHttpClient(),
                                          repo_url).GetChangeLog(commit.id)
+
     assert change_log is not None, 'Failed to retrieve the commit log'
 
-    # Load the manifest based on the DEPS file.
-    # TODO(crbug.com/921714): output the manifest as a build output property.
-    manifest = _RetrieveManifest(repo_url, commit.id, 'unix')
+    # TODO(crbug.com/921714): output the manifest as a build output property,
+    # and make it project agnostic.
+    if (commit.host == 'chromium.googlesource.com' and commit.project == 'chromium/src'):
+      manifest = _RetrieveChromeManifest(repo_url, commit.id, 'unix')
+    else:
+      # For projects other than chromium/src, dependency repos are ignored for
+      # simplicity.
+      manifest = []
+      _AddDependencyToManifest('src/', repo_url, commit.id, manifest)
 
     report = PostsubmitReport.Create(
         server_host=commit.host,
@@ -569,7 +572,7 @@ class ProcessCodeCoverageData(BaseHandler):
         manifest=manifest,
         summary_metrics=data.get('summaries'),
         build_id=build_id,
-        visible=False)
+        visible=True)
     report.put()
 
     component_bq_rows = []
@@ -600,7 +603,7 @@ class ProcessCodeCoverageData(BaseHandler):
 
       def IterateOverFileShards(file_shards):
         for file_path in file_shards:
-          url = '%s/%s' % (full_gs_metadata_dir, file_path)
+          url = '%s/%s' % (full_gs_dir, file_path)
           # Download data one by one.
           yield _GetValidatedData(url).get('files', [])
 
@@ -662,10 +665,10 @@ class ProcessCodeCoverageData(BaseHandler):
       FlushEntries(entities, total, last=True)
 
       if directory_bq_rows:
-        bq.ReportRowsToBigquery(directory_bq_rows, 'findit-for-me',
+        bq.ReportRowsToBigquery(directory_bq_rows, 'findit-for-me-staging',
                                 'code_coverage_summaries', 'directories')
       if component_bq_rows:
-        bq.ReportRowsToBigquery(component_bq_rows, 'findit-for-me',
+        bq.ReportRowsToBigquery(component_bq_rows, 'findit-for-me-staging',
                                 'code_coverage_summaries', 'components')
 
       if component_summaries:
@@ -837,9 +840,6 @@ class ProcessCodeCoverageData(BaseHandler):
 
     builder_id = '%s/%s/%s' % (build.builder.project, build.builder.bucket,
                                build.builder.builder)
-    if builder_id not in _GetWhitelistedBuilders():
-      logging.info('%s is not whitelisted', builder_id)
-      return
 
     # Convert the Struct to standard dict, to use .get, .iteritems etc.
     properties = dict(build.output.properties.items())
@@ -904,8 +904,9 @@ class ProcessCodeCoverageData(BaseHandler):
 
       for gs_metadata_dir, mimic_builder_name in zip(gs_metadata_dirs,
                                                      mimic_builder_names):
-        full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
+        full_gs_metadata_dir = 'https://storage.googleapis.com/%s/%s' % (gs_bucket, gs_metadata_dir)
         all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
+
         data = _GetValidatedData(all_json_gs_path)
         self._ProcessFullRepositoryData(build.input.gitiles_commit, data,
                                         full_gs_metadata_dir, build.builder,
