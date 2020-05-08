@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49139c20_d0d1dfdd",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-08T19:20:04Z",
+      "side": 1,
+      "message": "We have a bunch fo UsersInvolvedInFoo methods:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_bizobj.py?q\u003dusersinvolvedin\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\ncould you pull this into a tracker_bizobj.UsersInvolvedInApprovalDef()",
+      "range": {
+        "startLine": 749,
+        "startChar": 4,
+        "endLine": 753,
+        "endChar": 36
+      },
+      "revId": "035e4eca9a797d6400240a51353307639da4cca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
