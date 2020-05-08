@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf4bccc4_f025cbf2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2020-05-08T18:50:54Z",
+      "side": 1,
+      "message": "nit: missing docstring",
+      "revId": "98a17a2860754bd59f6f16f5b4b5383bbd204772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe10fe82_2ce4413b",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2020-05-08T18:50:54Z",
+      "side": 1,
+      "message": "Would it be worth adding a log stmt to report this case back to the user?",
+      "range": {
+        "startLine": 564,
+        "startChar": 46,
+        "endLine": 565,
+        "endChar": 18
+      },
+      "revId": "98a17a2860754bd59f6f16f5b4b5383bbd204772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
