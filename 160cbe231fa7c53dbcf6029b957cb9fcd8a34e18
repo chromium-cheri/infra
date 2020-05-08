@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2265dfec_ccb058b3",
+        "filename": "go/src/infra/unifiedfleet/app/model/datastore/datastore.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-08T19:55:32Z",
+      "side": 1,
+      "message": "is this still used?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "160cbe231fa7c53dbcf6029b957cb9fcd8a34e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
