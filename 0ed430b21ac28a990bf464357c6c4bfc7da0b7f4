@@ -22,6 +22,30 @@
       "revId": "0ed430b21ac28a990bf464357c6c4bfc7da0b7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d43321a_c1fbf074",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-08T10:23:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62dea951_dd4e95ce",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "0ed430b21ac28a990bf464357c6c4bfc7da0b7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
