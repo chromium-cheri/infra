@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef957f8e_8c592b77",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-08T23:49:22Z",
+      "side": 1,
+      "message": "The test is testing this _CreateBigqueryRow function, so it should not be mocked.",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 8
+      },
+      "revId": "855f6d41d3bc956be98202116f5a3054f3bc6035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
