@@ -39,6 +39,24 @@
       "revId": "a965059eced036116584bb3d5a98bc3ded34615d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b67380_f4f2977e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/tbr_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2020-05-09T00:09:46Z",
+      "side": 1,
+      "message": "Thanks for reminding! Filed a bug for this in https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1080877. Will resolve this bug after GAE v2 migration.",
+      "parentUuid": "427dd435_aea1a154",
+      "revId": "a965059eced036116584bb3d5a98bc3ded34615d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
