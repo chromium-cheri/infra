@@ -73,26 +73,20 @@ func discoverTestCases(t *testing.T) []testCase {
 		t.Fatalf("load test data: %s", err.Error())
 	}
 	dataDir := filepath.Join(wd, testDataDir)
-	fs, err := ioutil.ReadDir(dataDir)
-	if err != nil {
-		t.Fatalf("load test data from %s: %s", dataDir, err.Error())
-	}
 
 	tcs := []testCase{}
-	for _, f := range fs {
-		if filepath.Ext(f.Name()) != inputFileExt {
-			continue
-		}
-		name := strings.TrimSuffix(f.Name(), filepath.Ext(f.Name()))
+	for _, p := range discoverInputFiles(t, dataDir) {
+		base := filepath.Base(p)
+		name := strings.TrimSuffix(base, filepath.Ext(base))
 		tc := testCase{
 			name:       name,
-			inputFile:  filepath.Join(testDataDir, f.Name()),
+			inputFile:  p,
 			goldenFile: filepath.Join(testDataDir, fmt.Sprintf("%s%s", name, goldenFileExt)),
 		}
 		if _, err := os.Stat(tc.goldenFile); err == nil {
 			tc.goldenFileFound = true
 		} else {
-			// Failures to find golden file is not considered fatal so that the
+			// Failure to find golden file is not considered fatal so that the
 			// golden file can be added later.
 			t.Errorf("no golden file for input file %s", tc.inputFile)
 		}
@@ -103,6 +97,23 @@ func discoverTestCases(t *testing.T) []testCase {
 		t.Fatalf("no input files found in %s", dataDir)
 	}
 	return tcs
+}
+
+func discoverInputFiles(t *testing.T, root string) []string {
+	inputFiles := []string{}
+	filepath.Walk(
+		root,
+		func(path string, info os.FileInfo, err error) error {
+			if err != nil {
+				t.Fatalf("listInputFiles(%s) %s: %s", root, path, err)
+			}
+			if filepath.Ext(path) == inputFileExt {
+				inputFiles = append(inputFiles, path)
+			}
+			return nil
+		},
+	)
+	return inputFiles
 }
 
 func loadSpecification(t *testing.T, path string, m proto.Message) {
