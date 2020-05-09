@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a3fb8e1_4d187531",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2020-05-09T15:35:46Z",
+      "side": 1,
+      "message": "From recipes-py into our main recipes repo, and from our main recipes repo into our private recipes repo (example build: https://ci.chromium.org/b/8880837647397512512). I\u0027ll mention this in the commit message.",
+      "parentUuid": "107fc019_559af376",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "a965059eced036116584bb3d5a98bc3ded34615d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "427dd435_aea1a154",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/rules/tbr_rules.go",
         "patchSetId": 2
