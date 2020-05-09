@@ -46,6 +46,30 @@
       "revId": "855f6d41d3bc956be98202116f5a3054f3bc6035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a6039e_db0e9f0b",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-09T00:38:28Z",
+      "side": 1,
+      "message": "You should mock test_tag_util.GetTestLocation instead, I think that\u0027s what it\u0027s complaining.",
+      "parentUuid": "f787fd42_54414e8c",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 8
+      },
+      "revId": "855f6d41d3bc956be98202116f5a3054f3bc6035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
