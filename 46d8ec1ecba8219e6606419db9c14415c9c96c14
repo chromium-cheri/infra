@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1c74d8a7_17e2a33c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-09T00:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd214b3e_0f65cbe4",
+      "revId": "46d8ec1ecba8219e6606419db9c14415c9c96c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7a7bc47_074dc1c6",
         "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-08T20:43:25Z",
       "side": 1,
       "message": "Does Nic grpcs belong to configuration or registration?\n\nSimilar Question for KVM/Drac/Switch/RPM/Vlan.",
+      "revId": "46d8ec1ecba8219e6606419db9c14415c9c96c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcdc3d4f_675c9cbb",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/configuration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-09T00:27:31Z",
+      "side": 1,
+      "message": "good questions, should be registration, at least not configuration. Moved it to registration",
+      "parentUuid": "d7a7bc47_074dc1c6",
       "revId": "46d8ec1ecba8219e6606419db9c14415c9c96c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
