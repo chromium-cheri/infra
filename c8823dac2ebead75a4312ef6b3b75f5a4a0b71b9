@@ -22,6 +22,30 @@
       "revId": "c8823dac2ebead75a4312ef6b3b75f5a4a0b71b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5914eb2f_cf33fae3",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-09T02:13:35Z",
+      "side": 1,
+      "message": "GetProto() is UnMarshalling the Machine ([]byte) field in the MachineEntity.\nWhen we do keysOnly, the MachineEntity will have only ID filed filled in. The Machine field in MachineEntity will be nil.",
+      "parentUuid": "07e3f164_d32a70d6",
+      "range": {
+        "startLine": 82,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "c8823dac2ebead75a4312ef6b3b75f5a4a0b71b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
