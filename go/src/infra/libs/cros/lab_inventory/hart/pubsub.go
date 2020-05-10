@@ -6,7 +6,10 @@ package hart
 
 import (
 	"context"
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
+	"net/http"
 	"sync"
 
 	"cloud.google.com/go/pubsub"
@@ -27,6 +30,18 @@ type Hart struct {
 	ProjectID      string
 	TopicID        string
 	SubscriptionID string
+}
+
+// PSResponse helps to  unmarshall json data sent from pubsub
+type PSResponse struct {
+	Msg PSMessage `json:"message"`
+	Sub string    `json:"subscription"`
+}
+
+// PSMessage helps to  unmarshall json data sent from pubsub
+type PSMessage struct {
+	Data      string `json:"data"`
+	MessageID string `json:"messageId"`
 }
 
 // GetInstance returns instance of Hart.
@@ -51,35 +66,31 @@ func GetInstance(ctx context.Context, proj, top, sub string) (*Hart, error) {
 	}
 	once.Do(func() {
 		instance = hart
-		go hart.subscribeRoutine(ctx)
 	})
 	return instance, nil
 }
 
-// subscribeRoutine runs a routine that receives any AssetInfo sent by HaRT.
-func (h *Hart) subscribeRoutine(ctx context.Context) {
-	sub := h.client.Subscription(h.SubscriptionID)
-	cctx, cancel := context.WithCancel(ctx)
-	defer func() {
-		// Restart the go routine if there is an unexpected crash
-		cancel()
-		if err := recover(); err != nil {
-			logging.Errorf(ctx, " PubSub subscribe %s, restarting", err)
+// SubscribeHandler handles the pubsub push responses
+func (h *Hart) SubscribeHandler(ctx context.Context, r *http.Request) {
+	// Decode response
+	var res PSResponse
+	if err := json.NewDecoder(r.Body).Decode(&res); err != nil {
+		logging.Errorf(ctx, "Unable to decode msg from pubsub %v", err)
+	}
+
+	//Decode payload
+	data, err := base64.StdEncoding.DecodeString(res.Msg.Data)
+	if err != nil {
+		logging.Errorf(ctx, "Unable to decode data from pubsub %v", err)
+	}
+
+	var response fleet.AssetInfoResponse
+	perr := proto.Unmarshal(data, &response)
+	if perr == nil {
+		if response.GetRequestStatus() == fleet.RequestStatus_SUCCESS {
+			datastore.AddAssetInfo(ctx, response.GetAssets())
 		}
-		go h.subscribeRoutine(ctx)
-	}()
-	sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
-		defer m.Ack()
-		var response fleet.AssetInfoResponse
-		perr := proto.Unmarshal(m.Data, &response)
-		if perr == nil {
-			if response.GetRequestStatus() == fleet.RequestStatus_SUCCESS {
-				datastore.AddAssetInfo(ctx, response.GetAssets())
-			}
-		} else {
-			logging.Warningf(ctx, "Unable to decode message %v", m.Attributes)
-		}
-	})
+	}
 }
 
 // publish a message to the topic in Hart, Blocks until ack.
