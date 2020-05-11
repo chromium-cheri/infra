@@ -255,5 +255,19 @@ func (fs *FleetServerImpl) ImportNics(ctx context.Context, req *api.ImportNicsRe
 		return nil, machineDBServiceFailureStatus("ListMachines").Err()
 	}
 	logging.Debugf(ctx, "Importing %d nics", len(resp.Nics))
+	nics := util.ToChromeNics(resp.Nics)
+	pageSize := fs.getImportPageSize()
+	for i := 0; ; i += pageSize {
+		end := min(i+pageSize, len(nics))
+		logging.Debugf(ctx, "importing %dth - %dth", i, end-1)
+		res, err := registration.ImportNics(ctx, nics[i:end])
+		s := processImportDatastoreRes(res, err)
+		if s.Err() != nil {
+			return s.Proto(), s.Err()
+		}
+		if i+pageSize >= len(nics) {
+			break
+		}
+	}
 	return successStatus.Proto(), nil
 }
