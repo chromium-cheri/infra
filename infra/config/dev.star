@@ -222,7 +222,7 @@ luci.notifier_template(
     name = 'test',
     body = """{{.Build.Builder | formatBuilderID}} notification
 
-<a href="{{.Build.ViewUrl}}">Build {{.Build.Number}}</a>
+<a href="https://ci.chromium.org/b/{{.Build.Id}}">Build {{.Build.Number}}</a>
 has completed.
 
 {{template "steps" .}}
