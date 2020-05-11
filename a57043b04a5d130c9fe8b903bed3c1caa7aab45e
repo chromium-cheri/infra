@@ -46,6 +46,30 @@
       "revId": "a57043b04a5d130c9fe8b903bed3c1caa7aab45e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faeb6e83_0d4410e4",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-05-11T05:56:48Z",
+      "side": 1,
+      "message": "Neat. Is that the same as {{ buildUrl . }}  , which I see used elsewhere?",
+      "parentUuid": "52e77253_d59c92bd",
+      "range": {
+        "startLine": 225,
+        "startChar": 9,
+        "endLine": 225,
+        "endChar": 48
+      },
+      "revId": "a57043b04a5d130c9fe8b903bed3c1caa7aab45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
