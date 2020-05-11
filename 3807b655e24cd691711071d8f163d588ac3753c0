@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c8e6eb78_0161e1e9",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-05-11T18:58:01Z",
+      "side": 1,
+      "message": "Done. (Did these fixes for the whole CL)",
+      "parentUuid": "3a6b25c3_57c62d59",
+      "revId": "3807b655e24cd691711071d8f163d588ac3753c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdef56d3_a7817350",
         "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "3807b655e24cd691711071d8f163d588ac3753c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49bbeed0_c454aa5d",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-05-11T18:58:01Z",
+      "side": 1,
+      "message": "Done. (Did this fix in field-detail-page too)",
+      "parentUuid": "fdef56d3_a7817350",
+      "revId": "3807b655e24cd691711071d8f163d588ac3753c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
