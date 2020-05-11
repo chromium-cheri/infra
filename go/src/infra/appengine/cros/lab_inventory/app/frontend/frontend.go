@@ -35,6 +35,7 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	})
 	discovery.Enable(&s)
 	s.InstallHandlers(r, mwBase)
+
 }
 
 // checkAccess verifies that the request is from an authorized user.

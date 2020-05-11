@@ -315,6 +315,7 @@ func syncAssetInfoFromHaRT(c *router.Context) error {
 	}
 
 	logging.Infof(ctx, "Syncing %v AssetInfo entit(y|ies) from HaRT", len(req))
+
 	_, err = hart.SyncAssetInfoFromHaRT(ctx, proj, topic, req)
 
 	return err
