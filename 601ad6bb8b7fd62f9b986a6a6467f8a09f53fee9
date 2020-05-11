@@ -45,6 +45,57 @@
       "revId": "601ad6bb8b7fd62f9b986a6a6467f8a09f53fee9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f136eeb1_b0706d87",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-11T17:35:47Z",
+      "side": 1,
+      "message": "You should stop and return error if decoding fails?",
+      "revId": "601ad6bb8b7fd62f9b986a6a6467f8a09f53fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f14ca154_87a11fc8",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-11T17:35:47Z",
+      "side": 1,
+      "message": "If decoding PSResponse fails, then res.Msg.Data will be nil/invalid address.",
+      "revId": "601ad6bb8b7fd62f9b986a6a6467f8a09f53fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d193c9_a15599dc",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-11T17:35:47Z",
+      "side": 1,
+      "message": "Same here. If decoding data fails, data will be nil. Unmarshal wont return perr(i.e perr will be nil) if data is nil.",
+      "revId": "601ad6bb8b7fd62f9b986a6a6467f8a09f53fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
