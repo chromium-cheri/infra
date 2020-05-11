@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "e1b38231_b4b798cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-11T06:24:44Z",
+      "side": 1,
+      "message": "it\u0027s not accurate. You\u0027re actually adding more than authentication..",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c3dbe0_6607474c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-11T06:24:44Z",
+      "side": 1,
+      "message": "could you describe how you test?",
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96b0de12_2b1eec3b",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
