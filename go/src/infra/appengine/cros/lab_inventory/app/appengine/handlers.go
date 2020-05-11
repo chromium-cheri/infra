@@ -9,6 +9,8 @@ import (
 
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/common/data/rand/mathrand"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/openid"
 	"go.chromium.org/luci/server/router"
 	"google.golang.org/appengine"
 
@@ -26,6 +28,16 @@ func main() {
 	mwBase := standard.Base().Extend(config.Middleware)
 
 	config.SetupValidation()
+
+	// Add authenticator for handling JWT tokens
+	openIDCheck := auth.Authenticator{
+		Methods: []auth.Method{
+			&openid.GoogleIDTokenAuthMethod{
+				AudienceCheck: openid.AudienceMatchesHost,
+			},
+		},
+	}
+	mwBase = mwBase.Extend(openIDCheck.GetMiddleware())
 
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)

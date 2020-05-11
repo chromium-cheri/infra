@@ -19,6 +19,7 @@ import (
 
 	api "infra/appengine/cros/lab_inventory/api/v1"
 	"infra/appengine/cros/lab_inventory/app/config"
+	"infra/libs/cros/lab_inventory/hart"
 )
 
 // InstallHandlers installs the handlers implemented by the frontend package.
@@ -35,6 +36,18 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	})
 	discovery.Enable(&s)
 	s.InstallHandlers(r, mwBase)
+
+	r.POST("/_ah/push-handlers/hart", mwBase, func(c *router.Context) {
+		logging.Infof(c.Context, "PubSub push by %s", auth.CurrentIdentity(c.Context))
+		accessGroup := config.Get(c.Context).GetPubsubPushers()
+		group := accessGroup.GetValue()
+		allow, err := auth.IsMember(c.Context, group)
+		if err != nil || !allow {
+			logging.Warningf(c.Context, "PubSub push rejected %v", err)
+			return
+		}
+		hart.SubscribeHandler(c.Context, c.Request)
+	})
 }
 
 // checkAccess verifies that the request is from an authorized user.

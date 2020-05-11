@@ -309,12 +309,15 @@ func syncAssetInfoFromHaRT(c *router.Context) error {
 
 	logging.Infof(ctx, "Syncing %v AssetInfo entit(y|ies) from HaRT", len(req))
 
-	h, err := hart.GetInstance(ctx, cfg.GetProject(), cfg.GetTopic(),
-		cfg.GetSubscription())
-	if err == nil {
-		h.SyncAssetInfoFromHaRT(ctx, req)
-	} else {
-		logging.Warningf(ctx, "Unable to sync AssetInfo from HaRT")
+	_, err = hart.SyncAssetInfoFromHaRT(ctx, req)
+	if err != nil {
+		// Attempt to initialize instance and retry
+		e := hart.InitInstance(ctx, cfg.GetProject(), cfg.GetTopic())
+		if e != nil {
+			logging.Errorf(ctx, "Unable to sync AssetInfo %v", e)
+			return err
+		}
+		_, err = hart.SyncAssetInfoFromHaRT(ctx, req)
 	}
 
 	return err
