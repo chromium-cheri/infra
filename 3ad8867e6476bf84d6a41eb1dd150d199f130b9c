@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3978643b_592ec452",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-11T16:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf626959_e4e33e02",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 2
+      },
+      "revId": "3ad8867e6476bf84d6a41eb1dd150d199f130b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ec71db4_ec7c59a1",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform_test.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "70192f6f_ab57c0d3",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-11T16:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ec71db4_ec7c59a1",
+      "range": {
+        "startLine": 165,
+        "startChar": 10,
+        "endLine": 165,
+        "endChar": 62
+      },
+      "revId": "3ad8867e6476bf84d6a41eb1dd150d199f130b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d57e812_8e98bb99",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform_test.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "3ad8867e6476bf84d6a41eb1dd150d199f130b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b92edc_8aa07716",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/chrome_platform_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-11T16:39:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d57e812_8e98bb99",
+      "range": {
+        "startLine": 201,
+        "startChar": 10,
+        "endLine": 201,
+        "endChar": 65
+      },
+      "revId": "3ad8867e6476bf84d6a41eb1dd150d199f130b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
