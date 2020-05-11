@@ -94,6 +94,30 @@
       "revId": "a57043b04a5d130c9fe8b903bed3c1caa7aab45e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc11f26_2f98eb99",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-05-11T06:14:41Z",
+      "side": 1,
+      "message": "Done, please take another look.",
+      "parentUuid": "0981e929_1d2daa0c",
+      "range": {
+        "startLine": 225,
+        "startChar": 9,
+        "endLine": 225,
+        "endChar": 48
+      },
+      "revId": "a57043b04a5d130c9fe8b903bed3c1caa7aab45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
