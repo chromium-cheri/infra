@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d600bd_f8530355",
+        "filename": "go/src/infra/appengine/rotation-proxy/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-11T06:24:11Z",
+      "side": 1,
+      "message": "Perhaps include the method name in the error message?",
+      "revId": "3f02fdd8c6eb0bf743c03e62522b80d8c72f836a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
