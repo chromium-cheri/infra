@@ -1614,3 +1614,22 @@ class ConverterFunctionsTest(unittest.TestCase):
     actual = self.converter.ConvertApprovalDefs(
         [input_ad], self.project_1.project_id)
     self.assertEqual(actual, [])
+
+  def testConvertLabelDefs(self):
+    """We can convert LabelDefs"""
+    expected_name = rnc.ConvertLabelDefNames(
+        self.cnxn, [self.labeldef_1.label], self.project_1.project_id,
+        self.services).get(self.labeldef_1.label)
+    actual = self.converter.ConvertLabelDefs(
+        [self.labeldef_1], self.project_1.project_id)
+    expected = project_objects_pb2.LabelDef(
+        name=expected_name,
+        value=self.labeldef_1.label,
+        docstring=self.labeldef_1.label_docstring,
+        state=project_objects_pb2.LabelDef.LabelDefState.Value('ACTIVE'))
+    self.assertEqual(expected, actual[0])
+
+  def testConvertLabelDefs_Empty(self):
+    """We can handle empty input case"""
+    actual = self.converter.ConvertLabelDefs([], self.project_1.project_id)
+    self.assertEqual([], actual)
