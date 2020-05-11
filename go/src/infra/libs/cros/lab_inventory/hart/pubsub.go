@@ -6,8 +6,10 @@ package hart
 
 import (
 	"context"
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
-	"sync"
+	"net/http"
 
 	"cloud.google.com/go/pubsub"
 	"github.com/golang/protobuf/proto"
@@ -17,73 +19,45 @@ import (
 	"infra/libs/cros/lab_inventory/datastore"
 )
 
-var instance *Hart // Instance of HaRT
-var once sync.Once
-
-// Hart is a reference to PubSub connection
-type Hart struct {
-	client         *pubsub.Client
-	topic          *pubsub.Topic
-	ProjectID      string
-	TopicID        string
-	SubscriptionID string
+// PSResponse helps to  unmarshall json data sent from pubsub
+type PSResponse struct {
+	Msg PSMessage `json:"message"`
+	Sub string    `json:"subscription"`
 }
 
-// GetInstance returns instance of Hart.
-//
-// Can also set project, topic and subscription, when calling for the first
-// time through dest
-func GetInstance(ctx context.Context, proj, top, sub string) (*Hart, error) {
-	var hart *Hart
-	if instance == nil {
-		client, err := pubsub.NewClient(ctx, proj)
-		if err != nil {
-			return nil, fmt.Errorf("pubsub.NewClient: %v", err)
-		}
-		topic := client.Topic(top)
-		hart = &Hart{
-			client:         client,
-			topic:          topic,
-			ProjectID:      proj,
-			TopicID:        top,
-			SubscriptionID: sub,
+// PSMessage helps to  unmarshall json data sent from pubsub
+type PSMessage struct {
+	Data      string `json:"data"`
+	MessageID string `json:"messageId"`
+}
+
+// PushHandler handles the pubsub push responses
+func PushHandler(ctx context.Context, r *http.Request) {
+	// Decode response
+	var res PSResponse
+	if err := json.NewDecoder(r.Body).Decode(&res); err != nil {
+		logging.Errorf(ctx, "Unable to decode msg from pubsub %v", err)
+		return
+	}
+
+	//Decode payload
+	data, err := base64.StdEncoding.DecodeString(res.Msg.Data)
+	if err != nil {
+		logging.Errorf(ctx, "Unable to decode data from pubsub %v", err)
+		return
+	}
+
+	var response fleet.AssetInfoResponse
+	perr := proto.Unmarshal(data, &response)
+	if perr == nil {
+		if response.GetRequestStatus() == fleet.RequestStatus_SUCCESS {
+			datastore.AddAssetInfo(ctx, response.GetAssets())
 		}
 	}
-	once.Do(func() {
-		instance = hart
-		go hart.subscribeRoutine(ctx)
-	})
-	return instance, nil
-}
-
-// subscribeRoutine runs a routine that receives any AssetInfo sent by HaRT.
-func (h *Hart) subscribeRoutine(ctx context.Context) {
-	sub := h.client.Subscription(h.SubscriptionID)
-	cctx, cancel := context.WithCancel(ctx)
-	defer func() {
-		// Restart the go routine if there is an unexpected crash
-		cancel()
-		if err := recover(); err != nil {
-			logging.Errorf(ctx, " PubSub subscribe %s, restarting", err)
-		}
-		go h.subscribeRoutine(ctx)
-	}()
-	sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
-		defer m.Ack()
-		var response fleet.AssetInfoResponse
-		perr := proto.Unmarshal(m.Data, &response)
-		if perr == nil {
-			if response.GetRequestStatus() == fleet.RequestStatus_SUCCESS {
-				datastore.AddAssetInfo(ctx, response.GetAssets())
-			}
-		} else {
-			logging.Warningf(ctx, "Unable to decode message %v", m.Attributes)
-		}
-	})
 }
 
 // publish a message to the topic in Hart, Blocks until ack.
-func (h *Hart) publish(ctx context.Context, ids []string) (serverID string, err error) {
+func publish(ctx context.Context, topic *pubsub.Topic, ids []string) (serverID string, err error) {
 	msg := &fleet.AssetInfoRequest{
 		AssetTags: ids,
 	}
@@ -91,7 +65,7 @@ func (h *Hart) publish(ctx context.Context, ids []string) (serverID string, err 
 	if err != nil {
 		return "", err
 	}
-	result := h.topic.Publish(ctx, &pubsub.Message{
+	result := topic.Publish(ctx, &pubsub.Message{
 		Data: data,
 	})
 	//Blocking until the result is returned
@@ -100,6 +74,11 @@ func (h *Hart) publish(ctx context.Context, ids []string) (serverID string, err 
 
 // SyncAssetInfoFromHaRT publishes the request for the ids to be synced.
 // Returns server id response and error.
-func (h *Hart) SyncAssetInfoFromHaRT(ctx context.Context, ids []string) (string, error) {
-	return h.publish(ctx, ids)
+func SyncAssetInfoFromHaRT(ctx context.Context, proj, topic string, ids []string) (string, error) {
+	client, err := pubsub.NewClient(ctx, proj)
+	if err != nil {
+		return "", fmt.Errorf("pubsub.NewClient: %v", err)
+	}
+	top := client.Topic(topic)
+	return publish(ctx, top, ids)
 }
