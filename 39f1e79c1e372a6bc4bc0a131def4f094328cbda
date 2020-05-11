@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c82d3b6_f7a1e3fc",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-11T22:34:11Z",
+      "side": 1,
+      "message": "It\u0027d be better to use https://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/libs/time_util.py;l\u003d26?q\u003dGetUTCNow.\n\nSo that in the test you can directly mock time_util.GetUTCNow.",
+      "range": {
+        "startLine": 139,
+        "startChar": 10,
+        "endLine": 139,
+        "endChar": 24
+      },
+      "revId": "39f1e79c1e372a6bc4bc0a131def4f094328cbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
