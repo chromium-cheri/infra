@@ -70,6 +70,30 @@
       "revId": "a57043b04a5d130c9fe8b903bed3c1caa7aab45e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0981e929_1d2daa0c",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-11T05:58:29Z",
+      "side": 1,
+      "message": "Yeah, I believe the two are equivalent here.",
+      "parentUuid": "faeb6e83_0d4410e4",
+      "range": {
+        "startLine": 225,
+        "startChar": 9,
+        "endLine": 225,
+        "endChar": 48
+      },
+      "revId": "a57043b04a5d130c9fe8b903bed3c1caa7aab45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
