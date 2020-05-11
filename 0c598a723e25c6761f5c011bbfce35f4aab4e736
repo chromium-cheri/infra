@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96b0de12_2b1eec3b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-11T06:16:57Z",
+      "side": 1,
+      "message": "The say to re-use your instance should be like how we re-use config (you can reference config.go). Have a pubsub.go and install the instance into context in main() by calling sth like pubsub.InitInstance()",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b78913_a47c5baf",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-11T06:16:57Z",
+      "side": 1,
+      "message": "It\u0027s not a frontend\u0027s handler. Should be in a separate package \u0026 function like pubsub.InstallHandler()",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
