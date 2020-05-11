@@ -16,6 +16,24 @@
       "revId": "3f02fdd8c6eb0bf743c03e62522b80d8c72f836a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7bd8cb0_2b232e05",
+        "filename": "go/src/infra/appengine/rotation-proxy/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-11T06:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d600bd_f8530355",
+      "revId": "3f02fdd8c6eb0bf743c03e62522b80d8c72f836a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
