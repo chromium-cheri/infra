@@ -22,6 +22,30 @@
       "revId": "9d81078cbb8ccbaac55ac42dac51bfb070296fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "068efc45_69dd5705",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-11T17:17:00Z",
+      "side": 1,
+      "message": "because this is a private function that is only looking for test cases for a single test.\n\nThe reason is YAGNI. I\u0027ll parameterize if I ever need it. Don\u0027t think it\u0027s worth adding this as a comment (there are tons of things I don\u0027t need ;) )",
+      "parentUuid": "2145b4b6_8e7f1fb6",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "9d81078cbb8ccbaac55ac42dac51bfb070296fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
