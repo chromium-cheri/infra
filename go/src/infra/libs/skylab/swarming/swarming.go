@@ -371,6 +371,27 @@ func (c *Client) GetListedBots(ctx context.Context, dims []*swarming_api.Swarmin
 	return out, nil
 }
 
+// GetBotIDForTask takes a task id and returns the id of the bot that is currently running the task.
+// If the bot does not exist, then an error is returned instead.
+func (c *Client) GetBotIDForTask(ctx context.Context, taskID string) (string, error) {
+	call := c.SwarmingService.Task.Result(taskID)
+	results, err := call.Context(ctx).Do()
+	if err != nil {
+		return "", errors.Annotate(err, "get task for taskID").Err()
+	}
+	botID := ""
+	for _, dim := range results.BotDimensions {
+		if dim.Key == "id" {
+			values := dim.Value
+			if len(values) > 0 {
+				botID = values[0]
+			}
+			break
+		}
+	}
+	return botID, nil
+}
+
 // DutNameToBotID gets the bot id associated with a particular dut by its hostname.
 func (c *Client) DutNameToBotID(ctx context.Context, host string) (string, error) {
 	dims := []*swarming_api.SwarmingRpcsStringPair{
