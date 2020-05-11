@@ -46,6 +46,30 @@
       "revId": "9d81078cbb8ccbaac55ac42dac51bfb070296fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fe1c4ed_683cc650",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-05-11T17:18:37Z",
+      "side": 1,
+      "message": "tbf, I agree you are right here. It _is_ a bit cleaner to accept a parameter here and pass in testDataDir constant from the test.\n\nI\u0027m being lazy right now. Will change it in some future iteration.",
+      "parentUuid": "068efc45_69dd5705",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "9d81078cbb8ccbaac55ac42dac51bfb070296fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
