@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c19697b_0d18062d",
+        "filename": "go/src/infra/appengine/rotation-proxy/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-11T06:46:23Z",
+      "side": 1,
+      "message": "Do you know what auth.CurrentIdentity returns when called from borg?\n\nIdeally this endpoint should *only* be callable by rotation_exporter.",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 102
+      },
+      "revId": "4fdfd0135d1c12d22ec990ebd19492dc7ec5d161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6996cc9d_0aad3405",
+        "filename": "go/src/infra/appengine/rotation-proxy/proto/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-11T06:46:23Z",
+      "side": 1,
+      "message": "Out of curiosity, how do you run this? From memory when I tried go generate ./... these commands weren\u0027t getting run.\n\nWould you be able to update the Makefile so that \"make gen\" runs go generate (or whatever the command you use to run these is)?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "4fdfd0135d1c12d22ec990ebd19492dc7ec5d161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
