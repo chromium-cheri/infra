@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a8386e3e_fbb142bc",
+        "filename": "go/src/infra/appengine/rotation-proxy/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-05-11T23:32:37Z",
+      "side": 1,
+      "message": "You need to associate the MDB role with Borg service account (go/gaia-for-job-security), grab OAuth tokens through the corresponding API and send them in \"Authorization\" header here. See https://source.corp.google.com/piper///depot/google3/googleclient/chrome/infra/luci/auth.go and https://source.corp.google.com/piper///depot/google3/googleclient/chrome/infra/luci/auth/cloudgaia.go",
+      "parentUuid": "55c48d2a_320c01e9",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 102
+      },
+      "revId": "4fdfd0135d1c12d22ec990ebd19492dc7ec5d161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6996cc9d_0aad3405",
         "filename": "go/src/infra/appengine/rotation-proxy/proto/gen.go",
         "patchSetId": 2
