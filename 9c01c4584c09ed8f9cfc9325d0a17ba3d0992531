@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "084e0196_5bfd14ca",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:45:45Z",
+      "side": 1,
+      "message": "cros.corp.google.com",
+      "range": {
+        "startLine": 320,
+        "startChar": 24,
+        "endLine": 320,
+        "endChar": 39
+      },
+      "revId": "9c01c4584c09ed8f9cfc9325d0a17ba3d0992531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20308576_fdff1ab0",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:45:45Z",
+      "side": 1,
+      "message": "why not directly get dut_name from dimensions? instead of getting bot id then parsing.",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 32
+      },
+      "revId": "9c01c4584c09ed8f9cfc9325d0a17ba3d0992531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
