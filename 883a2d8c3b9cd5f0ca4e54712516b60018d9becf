@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "439b2106_ad9c7820",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-12T19:00:00Z",
+      "side": 1,
+      "message": "Although this file is all over the place, I think this is the style we\u0027re now using?\n\n# type: (...) -\u003e",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 74
+      },
+      "revId": "883a2d8c3b9cd5f0ca4e54712516b60018d9becf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb883f71_e342f0b9",
+        "filename": "appengine/monorail/api/resource_name_converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-12T19:00:00Z",
+      "side": 1,
+      "message": "Nit: mapping",
+      "range": {
+        "startLine": 565,
+        "startChar": 4,
+        "endLine": 565,
+        "endChar": 8
+      },
+      "revId": "883a2d8c3b9cd5f0ca4e54712516b60018d9becf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07d0cdcb_aef76509",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-12T19:00:00Z",
+      "side": 1,
+      "message": "this is incorrect in other places in the file (probably including code I wrote :), but proper style is \"Returns:\"",
+      "range": {
+        "startLine": 1166,
+        "startChar": 0,
+        "endLine": 1166,
+        "endChar": 11
+      },
+      "revId": "883a2d8c3b9cd5f0ca4e54712516b60018d9becf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eb6ca9a_a8926a77",
         "filename": "appengine/monorail/api/v1/converters.py",
         "patchSetId": 1
@@ -46,6 +115,30 @@
       "revId": "883a2d8c3b9cd5f0ca4e54712516b60018d9becf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b233d802_c2904fc0",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-12T19:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5593f3fd_df3ab54e",
+      "range": {
+        "startLine": 1188,
+        "startChar": 6,
+        "endLine": 1192,
+        "endChar": 13
+      },
+      "revId": "883a2d8c3b9cd5f0ca4e54712516b60018d9becf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
