@@ -46,6 +46,30 @@
       "revId": "3cb497e5455a72a1d986e78ffa147d4719cd109f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "004a9d5c_7cb20ce2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-12T20:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35957e24_e1300701",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "3cb497e5455a72a1d986e78ffa147d4719cd109f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
