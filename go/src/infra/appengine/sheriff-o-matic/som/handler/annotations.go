@@ -66,7 +66,7 @@ func convertAnnotationsToAnnotationsNonGrouping(annotations []*model.Annotation)
 }
 
 func datastoreGetAnnotation(c context.Context, annotation *model.Annotation) error {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.Get(c, annotation)
 	}
 	annotationNonGrouping := model.AnnotationNonGrouping(*annotation)
@@ -79,7 +79,7 @@ func datastoreGetAnnotation(c context.Context, annotation *model.Annotation) err
 }
 
 func datastorePutAnnotation(c context.Context, annotation *model.Annotation) error {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.Put(c, annotation)
 	}
 	annotationNonGrouping := model.AnnotationNonGrouping(*annotation)
@@ -87,14 +87,14 @@ func datastorePutAnnotation(c context.Context, annotation *model.Annotation) err
 }
 
 func datastoreCreateAnnotationQuery() *datastore.Query {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.NewQuery("Annotation")
 	}
 	return datastore.NewQuery("AnnotationNonGrouping")
 }
 
 func datastoreGetAnnotationsByQuery(c context.Context, annotations *[]*model.Annotation, q *datastore.Query) error {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.GetAll(c, q, annotations)
 	}
 	annotationsNonGrouping := []*model.AnnotationNonGrouping{}
@@ -107,7 +107,7 @@ func datastoreGetAnnotationsByQuery(c context.Context, annotations *[]*model.Ann
 }
 
 func datastoreDeleteAnnotations(c context.Context, annotations []*model.Annotation) error {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.Delete(c, annotations)
 	}
 	annotationsNonGrouping := convertAnnotationsToAnnotationsNonGrouping(annotations)
