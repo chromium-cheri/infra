@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a6253fb_fc1a6ea5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T00:06:31Z",
+      "side": 1,
+      "message": "Modified the CL and Commit message",
+      "parentUuid": "e1b38231_b4b798cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27c3dbe0_6607474c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4050e32d_d8b31299",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T00:06:31Z",
+      "side": 1,
+      "message": "Tested by running in dev instance. HaRT already implements PubSub push to send response.",
+      "parentUuid": "27c3dbe0_6607474c",
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "5f4d415a_15106f94",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T00:06:31Z",
+      "side": 1,
+      "message": "Removed instance logic and this is no longer necessary",
+      "parentUuid": "96b0de12_2b1eec3b",
+      "range": {
+        "startLine": 312,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9b78913_a47c5baf",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b99ed3f3_ededa040",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T00:06:31Z",
+      "side": 1,
+      "message": "Created pubsub.go and moved all functionality",
+      "parentUuid": "d9b78913_a47c5baf",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
