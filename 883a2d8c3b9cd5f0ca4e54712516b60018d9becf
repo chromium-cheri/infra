@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb6ca9a_a8926a77",
+        "filename": "appengine/monorail/api/v1/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-12T18:15:54Z",
+      "side": 1,
+      "message": "why not\n```\nelif sd.status in mergeable_statuses:\n...\nelse:\n...\n```\n?",
+      "range": {
+        "startLine": 1188,
+        "startChar": 6,
+        "endLine": 1192,
+        "endChar": 13
+      },
+      "revId": "883a2d8c3b9cd5f0ca4e54712516b60018d9becf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
