@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "40917421_6427e0be",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:48:01Z",
+      "side": 1,
+      "message": "it should be moved to innerRun instead of duplicating. Actually waitForTaskStart shouldn\u0027t be duplicated also as it\u0027s common operations for 3 lease functions.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 38
+      },
+      "revId": "9c01c4584c09ed8f9cfc9325d0a17ba3d0992531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "084e0196_5bfd14ca",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 1
