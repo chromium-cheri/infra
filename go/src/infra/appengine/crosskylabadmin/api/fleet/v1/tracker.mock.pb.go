@@ -54,6 +54,26 @@ func (mr *MockTrackerClientMockRecorder) PushBotsForAdminTasks(ctx, in interface
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForAdminTasks", reflect.TypeOf((*MockTrackerClient)(nil).PushBotsForAdminTasks), varargs...)
 }
 
+// PushBotsForAdminAuditTasks mocks base method.
+func (m *MockTrackerClient) PushBotsForAdminAuditTasks(ctx context.Context, in *PushBotsForAdminAuditTasksRequest, opts ...grpc.CallOption) (*PushBotsForAdminAuditTasksResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "PushBotsForAdminAuditTasks", varargs...)
+	ret0, _ := ret[0].(*PushBotsForAdminAuditTasksResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PushBotsForAdminAuditTasks indicates an expected call of PushBotsForAdminAuditTasks.
+func (mr *MockTrackerClientMockRecorder) PushBotsForAdminAuditTasks(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForAdminAuditTasks", reflect.TypeOf((*MockTrackerClient)(nil).PushBotsForAdminAuditTasks), varargs...)
+}
+
 // PushRepairJobsForLabstations mocks base method.
 func (m *MockTrackerClient) PushRepairJobsForLabstations(ctx context.Context, in *PushRepairJobsForLabstationsRequest, opts ...grpc.CallOption) (*PushRepairJobsForLabstationsResponse, error) {
 	m.ctrl.T.Helper()
@@ -130,6 +150,21 @@ func (m *MockTrackerServer) PushBotsForAdminTasks(arg0 context.Context, arg1 *Pu
 func (mr *MockTrackerServerMockRecorder) PushBotsForAdminTasks(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForAdminTasks", reflect.TypeOf((*MockTrackerServer)(nil).PushBotsForAdminTasks), arg0, arg1)
+}
+
+// PushBotsForAdminAuditTasks mocks base method.
+func (m *MockTrackerServer) PushBotsForAdminAuditTasks(arg0 context.Context, arg1 *PushBotsForAdminAuditTasksRequest) (*PushBotsForAdminAuditTasksResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "PushBotsForAdminAuditTasks", arg0, arg1)
+	ret0, _ := ret[0].(*PushBotsForAdminAuditTasksResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PushBotsForAdminAuditTasks indicates an expected call of PushBotsForAdminAuditTasks.
+func (mr *MockTrackerServerMockRecorder) PushBotsForAdminAuditTasks(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForAdminAuditTasks", reflect.TypeOf((*MockTrackerServer)(nil).PushBotsForAdminAuditTasks), arg0, arg1)
 }
 
 // PushRepairJobsForLabstations mocks base method.

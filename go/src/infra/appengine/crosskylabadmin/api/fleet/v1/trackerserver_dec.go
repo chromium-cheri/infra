@@ -40,6 +40,23 @@ func (s *DecoratedTracker) PushBotsForAdminTasks(ctx context.Context, req *PushB
 	return
 }
 
+func (s *DecoratedTracker) PushBotsForAdminAuditTasks(ctx context.Context, req *PushBotsForAdminAuditTasksRequest) (rsp *PushBotsForAdminAuditTasksResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "PushBotsForAdminAuditTasks", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.PushBotsForAdminAuditTasks(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "PushBotsForAdminAuditTasks", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedTracker) PushRepairJobsForLabstations(ctx context.Context, req *PushRepairJobsForLabstationsRequest) (rsp *PushRepairJobsForLabstationsResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
