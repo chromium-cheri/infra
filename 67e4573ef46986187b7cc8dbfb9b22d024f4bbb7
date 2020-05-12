@@ -22,6 +22,30 @@
       "revId": "67e4573ef46986187b7cc8dbfb9b22d024f4bbb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a1e612a_8c54bf0b",
+        "filename": "go/src/infra/appengine/arquebus/app/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-12T03:42:47Z",
+      "side": 1,
+      "message": "I like having a restrictive naming convention for this; it makes it easier to avoid errors.\n\nAgree that it should be validated on the rotation_exporter side though. I just CCed you on an internal CL for this.",
+      "parentUuid": "806aa6ed_c2f900b5",
+      "range": {
+        "startLine": 38,
+        "startChar": 51,
+        "endLine": 38,
+        "endChar": 71
+      },
+      "revId": "67e4573ef46986187b7cc8dbfb9b22d024f4bbb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
