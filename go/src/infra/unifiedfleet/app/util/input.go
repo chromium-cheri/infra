@@ -5,7 +5,10 @@
 package util
 
 import (
+	"fmt"
 	"strings"
+
+	"go.chromium.org/luci/machine-db/api/crimson/v1"
 )
 
 const (
@@ -45,4 +48,9 @@ func RemovePrefix(name string) string {
 // AddPrefix concats 2 strings along with a "/" in between
 func AddPrefix(collection string, entity string) string {
 	return collection + separator + entity
+}
+
+// FormatNicName returns the correct nic name that should exist in UFS.
+func FormatNicName(nic *crimson.NIC) string {
+	return fmt.Sprintf("%s-%s", nic.Machine, nic.Name)
 }

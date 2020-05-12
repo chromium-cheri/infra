@@ -68,3 +68,15 @@ func ToChromePlatforms(oldP *crimsonconfig.Platforms) []*fleet.ChromePlatform {
 	}
 	return newP
 }
+
+// ToChromeNics converts nics from machine DB to UFS format
+func ToChromeNics(old []*crimson.NIC) []*fleet.Nic {
+	news := make([]*fleet.Nic, len(old))
+	for i, p := range old {
+		news[i] = &fleet.Nic{
+			Name:       FormatNicName(p),
+			MacAddress: p.MacAddress,
+		}
+	}
+	return news
+}

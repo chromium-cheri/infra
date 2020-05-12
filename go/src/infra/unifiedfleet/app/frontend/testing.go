@@ -53,9 +53,39 @@ func testingContext() context.Context {
 
 var testImportPageSize = 2
 var testMachines = []string{"machine1", "machine2", "machine3"}
+var testNics = []*crimson.NIC{
+	{
+		Name:       "machine1-eth0",
+		Machine:    "machine1",
+		MacAddress: "machine1-mac1",
+		Switch:     "switchA",
+		Switchport: 1,
+		Hostname:   "machine1-hostname1",
+		Ipv4:       "192.168.195.1",
+	},
+	{
+		Name:       "machine2-eth0",
+		Machine:    "machine2",
+		MacAddress: "machine2-mac1",
+		Switch:     "switchA",
+		Switchport: 2,
+		Hostname:   "machine2-hostname1",
+		Ipv4:       "192.168.195.1",
+	},
+	{
+		Name:       "machine3-eth0",
+		Machine:    "machine3",
+		MacAddress: "machine3-mac1",
+		Switch:     "switchA",
+		Switchport: 3,
+		Hostname:   "machine3-hostname1",
+		Ipv4:       "192.168.195.1",
+	},
+}
 
 func fakeMachineDBInterface(ctx context.Context, host string) (crimson.CrimsonClient, error) {
 	return &fake.CrimsonClient{
 		MachineNames: testMachines,
+		Nics:         testNics,
 	}, nil
 }

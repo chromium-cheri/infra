@@ -16,6 +16,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
 	code "google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/grpc/status"
 )
@@ -760,6 +761,20 @@ func TestImportNics(t *testing.T) {
 	ctx := testingContext()
 	tf, validate := newTestFixtureWithContext(ctx, t)
 	defer validate()
+	var getNicsName = func(res []*proto.Nic) []string {
+		nics := make([]string, len(res))
+		for i, r := range res {
+			nics[i] = r.Name
+		}
+		return nics
+	}
+	var getNicsNameCrimson = func(res []*crimson.NIC) []string {
+		nics := make([]string, len(res))
+		for i, r := range res {
+			nics[i] = util.FormatNicName(r)
+		}
+		return nics
+	}
 	Convey("Import nics", t, func() {
 		Convey("happy path", func() {
 			req := &api.ImportNicsRequest{
@@ -772,6 +787,12 @@ func TestImportNics(t *testing.T) {
 			res, err := tf.Fleet.ImportNics(ctx, req)
 			So(err, ShouldBeNil)
 			So(res.Code, ShouldEqual, code.Code_OK)
+			getRes, err := registration.GetNics(ctx, "", "", false)
+			So(err, ShouldBeNil)
+			So(getRes, ShouldHaveLength, len(testNics))
+			gets := getNicsName(getRes)
+			wants := getNicsNameCrimson(testNics)
+			So(gets, ShouldResemble, wants)
 		})
 		// Invalid & Empty machine DB hosts are tested in TestImportMachines
 		// Skip testing here
