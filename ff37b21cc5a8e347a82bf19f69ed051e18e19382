@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a3a76c0_f61cd856",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T22:15:18Z",
+      "side": 1,
+      "message": "it\u0027s pretty weird for waitForTaskStart to return a whole map of bot dimensions. Either you just return dutName, which indicates which DUT is actually taking this lease, either you directly print the link inside waitForTaskStart().",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "ff37b21cc5a8e347a82bf19f69ed051e18e19382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c39f0b1_ca085e22",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T22:15:18Z",
+      "side": 1,
+      "message": "this seems the right scope to return (a dutname), returning the whole dimensions seems not right.",
+      "range": {
+        "startLine": 256,
+        "startChar": 66,
+        "endLine": 256,
+        "endChar": 112
+      },
+      "revId": "ff37b21cc5a8e347a82bf19f69ed051e18e19382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db967d5_d1af07e3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T22:15:18Z",
+      "side": 1,
+      "message": "cros.***",
+      "range": {
+        "startLine": 315,
+        "startChar": 63,
+        "endLine": 315,
+        "endChar": 87
+      },
+      "revId": "ff37b21cc5a8e347a82bf19f69ed051e18e19382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e4030be_2f2e5d9f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T22:15:18Z",
+      "side": 1,
+      "message": "dutName",
+      "range": {
+        "startLine": 317,
+        "startChar": 19,
+        "endLine": 317,
+        "endChar": 24
+      },
+      "revId": "ff37b21cc5a8e347a82bf19f69ed051e18e19382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
