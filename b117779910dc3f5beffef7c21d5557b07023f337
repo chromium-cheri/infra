@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2801ec7d_b8524f0e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-12T15:54:23Z",
+      "side": 1,
+      "message": "You can just do a datastore.exists for ids instead of getting the whole entity. This will improve latency and cut costs.",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d505eec_c8fb7bdb",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 6
@@ -42,6 +59,23 @@
         "endLine": 28,
         "endChar": 60
       },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e7119e_714f6887",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-12T15:54:23Z",
+      "side": 1,
+      "message": "We need to send http response for message delivery ack or processing failure.\n\n\"Your push endpoint needs to handle incoming messages and return an HTTP status code to indicate success or failure. A success response is equivalent to acknowledging a message. The status codes interpreted as message acknowledgements by the Cloud Pub/Sub system are: 200, 201, 202, 204, or 102. A success response might look like this: 204 No Content\"\n\nhttps://cloud.google.com/pubsub/docs/push",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
