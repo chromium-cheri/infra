@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ed4385a_4d2708c6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-05-12T22:02:36Z",
+      "side": 1,
+      "message": "Done in later CL.",
+      "parentUuid": "40917421_6427e0be",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 38
+      },
+      "revId": "9c01c4584c09ed8f9cfc9325d0a17ba3d0992531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084e0196_5bfd14ca",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b24151d5_426eb7d8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-05-12T22:02:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084e0196_5bfd14ca",
+      "range": {
+        "startLine": 320,
+        "startChar": 24,
+        "endLine": 320,
+        "endChar": 39
+      },
+      "revId": "9c01c4584c09ed8f9cfc9325d0a17ba3d0992531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20308576_fdff1ab0",
         "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "9c01c4584c09ed8f9cfc9325d0a17ba3d0992531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18c16150_03d6f1c0",
+        "filename": "go/src/infra/libs/skylab/swarming/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-05-12T22:02:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20308576_fdff1ab0",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 32
+      },
+      "revId": "9c01c4584c09ed8f9cfc9325d0a17ba3d0992531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
