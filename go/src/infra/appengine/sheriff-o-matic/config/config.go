@@ -10,3 +10,19 @@ package config
 // EnableAutoGrouping is a flag to indicate whether failures should be automatically
 // grouped by step name.
 const EnableAutoGrouping = true
+
+var forceDisableAutoGrouping = false
+
+// ForceDisableAutoGrouping provides a way for the migration script to run in
+// NonAutoGrouping mode, even when EnableAutoGrouping is enabled.
+func ForceDisableAutoGrouping(force bool) {
+	forceDisableAutoGrouping = force
+}
+
+// ShouldUseAutoGrouping specifies whether we should run with auto grouping.
+func ShouldUseAutoGrouping() bool {
+	if forceDisableAutoGrouping {
+		return false
+	}
+	return EnableAutoGrouping
+}

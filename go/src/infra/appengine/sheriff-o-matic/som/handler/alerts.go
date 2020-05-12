@@ -171,7 +171,7 @@ func convertAlertJSONsNonGroupingToAlertJSONs(alertJSONsNonGrouping []*model.Ale
 }
 
 func datastorePutAlertJSONs(c context.Context, alertJSONs []*model.AlertJSON) error {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.Put(c, alertJSONs)
 	}
 	alertJSONsNonGrouping := []*model.AlertJSONNonGrouping{}
@@ -180,7 +180,7 @@ func datastorePutAlertJSONs(c context.Context, alertJSONs []*model.AlertJSON) er
 }
 
 func datastoreGetAlertJSONs(c context.Context, alertJSONs []*model.AlertJSON) {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		datastore.Get(c, alertJSONs)
 		return
 	}
@@ -191,14 +191,14 @@ func datastoreGetAlertJSONs(c context.Context, alertJSONs []*model.AlertJSON) {
 }
 
 func datastoreCreateAlertQuery() *datastore.Query {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.NewQuery("AlertJSON")
 	}
 	return datastore.NewQuery("AlertJSONNonGrouping")
 }
 
 func datastoreGetAlertsByQuery(c context.Context, alertJSONs *[]*model.AlertJSON, q *datastore.Query) error {
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return datastore.GetAll(c, q, alertJSONs)
 	}
 	alertJSONsNonGrouping := []*model.AlertJSONNonGrouping{}
