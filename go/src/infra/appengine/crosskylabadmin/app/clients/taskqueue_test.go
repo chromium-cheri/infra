@@ -75,6 +75,33 @@ func TestSuccessfulPushLabstations(t *testing.T) {
 	})
 }
 
+func TestSuccessfulPushAuditTasks(t *testing.T) {
+	Convey("success", t, func() {
+		ctx := gaetesting.TestingContext()
+		tqt := taskqueue.GetTestable(ctx)
+		qn := "audit-bots"
+		actions := "a1,a2"
+		tqt.CreateQueue(qn)
+		hosts := []string{"host1", "host2"}
+		err := PushAuditDUTs(ctx, hosts, actions)
+		So(err, ShouldBeNil)
+		tasks := tqt.GetScheduledTasks()
+		t, ok := tasks[qn]
+		So(ok, ShouldBeTrue)
+		var taskPaths, taskParams []string
+		for _, v := range t {
+			taskPaths = append(taskPaths, v.Path)
+			taskParams = append(taskParams, string(v.Payload))
+		}
+		sort.Strings(taskPaths)
+		sort.Strings(taskParams)
+		expectedPaths := []string{"/internal/task/audit/host1", "/internal/task/audit/host2"}
+		expectedParams := []string{"actions=a1%2Ca2&botID=host1", "actions=a1%2Ca2&botID=host2"}
+		So(taskPaths, ShouldResemble, expectedPaths)
+		So(taskParams, ShouldResemble, expectedParams)
+	})
+}
+
 func TestUnknownQueuePush(t *testing.T) {
 	Convey("no taskqueue", t, func() {
 		ctx := gaetesting.TestingContext()
