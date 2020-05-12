@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f5abbb11_fda2f021",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-12T22:45:30Z",
+      "side": 1,
+      "message": "Ack. Add a TODO.",
+      "parentUuid": "05dbe886_a097be8b",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d505eec_c8fb7bdb",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 6
@@ -132,6 +150,24 @@
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d44f311_5bc41953",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-12T22:45:30Z",
+      "side": 1,
+      "message": "Ack. Just make sure Hart doesn\u0027t re-deliver the message again.",
+      "parentUuid": "226ec074_6852e880",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
