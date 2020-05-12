@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "b616bd9e_ad2a2e48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:59:24Z",
+      "side": 1,
+      "message": "could you add it to commit message?",
+      "parentUuid": "4050e32d_d8b31299",
+      "revId": "0c598a723e25c6761f5c011bbfce35f4aab4e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96b0de12_2b1eec3b",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
         "patchSetId": 1
