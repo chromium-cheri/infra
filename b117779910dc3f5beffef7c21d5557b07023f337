@@ -42,6 +42,23 @@
     },
     {
       "key": {
+        "uuid": "01b3b977_a8a6f6d9",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-12T16:48:03Z",
+      "side": 1,
+      "message": "This is actually a pubSub Request message to your http endpoint and you have to send a response back.\nName it as PSRequest.",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2d845df_b6d3b0f7",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 6
