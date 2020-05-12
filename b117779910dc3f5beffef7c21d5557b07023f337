@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d505eec_c8fb7bdb",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:58:58Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d845df_b6d3b0f7",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:58:58Z",
+      "side": 1,
+      "message": "exactly the same docstring? can you add a little bit details about what\u0027s PSMessage, at least differentiate the two structs, or add some references about why you define its inner structure like this.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 60
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63fa2e74_a9fc0ff6",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:58:58Z",
+      "side": 1,
+      "message": "pubsub response",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a280089e_2c859627",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:58:58Z",
+      "side": 1,
+      "message": "missing space",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc438483_4c6bff09",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-12T07:58:58Z",
+      "side": 1,
+      "message": "pubsub payload data",
+      "range": {
+        "startLine": 46,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 56
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
