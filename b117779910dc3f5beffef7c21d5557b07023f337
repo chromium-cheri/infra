@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "05dbe886_a097be8b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T22:22:59Z",
+      "side": 1,
+      "message": "Yes, Need to add ExistsAssetInfo to the datastore libs. Will do it in future. Need to test the correctness first",
+      "parentUuid": "2801ec7d_b8524f0e",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d505eec_c8fb7bdb",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 6
@@ -99,6 +117,24 @@
     },
     {
       "key": {
+        "uuid": "226ec074_6852e880",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T22:22:59Z",
+      "side": 1,
+      "message": "No response is treated as responding 200 OK. Details included in the docstring in latest patchset",
+      "parentUuid": "98e7119e_714f6887",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63fa2e74_a9fc0ff6",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
         "patchSetId": 6
@@ -119,6 +155,30 @@
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b5eaf8_a1ad74b4",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T22:22:59Z",
+      "side": 1,
+      "message": "Reworded, Eshwar wants to call it a request because its HTTP POST request. I\u0027m fine with either",
+      "parentUuid": "63fa2e74_a9fc0ff6",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -159,6 +219,30 @@
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c83d85_b7b580d5",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-12T22:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc438483_4c6bff09",
+      "range": {
+        "startLine": 46,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 56
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
