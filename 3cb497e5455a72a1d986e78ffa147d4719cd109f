@@ -22,6 +22,30 @@
       "revId": "3cb497e5455a72a1d986e78ffa147d4719cd109f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35957e24_e1300701",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-12T18:10:05Z",
+      "side": 1,
+      "message": "I thought to keep the option to schedule any actions as a separate task. There is no other reason behind. I think for simplicity I will move it to tasker.go (https://chromium-review.googlesource.com/c/infra/infra/+/2195470/4/go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go)",
+      "parentUuid": "985cae48_e70a6ace",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "3cb497e5455a72a1d986e78ffa147d4719cd109f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
