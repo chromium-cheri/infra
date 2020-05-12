@@ -22,6 +22,30 @@
       "revId": "9ac03a964e713a5ff62cb356210ab8afd336d543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "082b716e_3288ed79",
+        "filename": "appengine/monorail/static_src/shared/experiments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-05-12T20:24:23Z",
+      "side": 1,
+      "message": "In the fileoverview, you say that this managers the current user\u0027s participation in experiments, however I don\u0027t see any user references on code. How do you envision this taking user into account?",
+      "parentUuid": "c0ad8681_eccc46d2",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "9ac03a964e713a5ff62cb356210ab8afd336d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
