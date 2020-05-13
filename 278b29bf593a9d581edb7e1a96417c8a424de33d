@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "4a7aca73_6e4805e4",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-13T17:27:36Z",
+      "side": 1,
+      "message": "Will this be a resource?\n\n    option (google.api.resource) \u003d {\n        type: \"unified-fleet-system.appspot.com/dhcp\"\n        pattern: \"dhcps/{dhcp}\"\n    };\n    // A unique random generated string\n    // The format will be dhcps/XXX\n    string name \u003d 1;",
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afb45df_7f55cb90",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-13T17:27:36Z",
+      "side": 1,
+      "message": "It think you missed dhcp.go file",
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f08e07f_40b24b3d",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-13T17:27:36Z",
+      "side": 1,
+      "message": "kvms :\u003d make([]*fleet.KVM, 0, len(entities))",
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a440156_5b8a4674",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
         "patchSetId": 1
@@ -13,6 +64,30 @@
       "writtenOn": "2020-05-13T09:21:09Z",
       "side": 1,
       "message": "Feel this list can be merged to one central function, not verifying, just duplicating other List RPC here",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58396410_0ee82bf8",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-13T17:27:36Z",
+      "side": 1,
+      "message": "line 96 needs KVMKind and line 101 needs a concrete implementation of KVMEntity(Cant pass FleetEntity).\nLine 101 is a callback func which is called for every KVMEntity entry.\nTried to centralize it but couldn\u0027t. Let me know if you are able to.",
+      "parentUuid": "2a440156_5b8a4674",
       "range": {
         "startLine": 95,
         "startChar": 0,
