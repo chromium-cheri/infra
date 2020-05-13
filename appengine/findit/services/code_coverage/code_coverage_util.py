@@ -21,6 +21,7 @@ from libs.cache_decorator import Cached
 from model.code_coverage import CoveragePercentage
 from services.code_coverage import diff_util
 
+
 # Mapping from metric names to detailed explanations, and one use case is to use
 # as the tooltips.
 _METRIC_NAME_DETAIL_MAPPING = {
