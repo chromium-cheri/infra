@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36813ee8_e50eedb8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-13T00:19:59Z",
+      "side": 1,
+      "message": "I\u0027m not a Go expert, but the struct/interface feel unnecessary here. Why not just pass in a function to migrateToUngroupedAlerts?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "5af07fbda21277edcf1a8bcde597f6853651e029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
