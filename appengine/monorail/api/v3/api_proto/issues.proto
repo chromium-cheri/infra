@@ -81,7 +81,7 @@ message SearchIssuesRequest {
   //
   // When paginating, all other parameters provided to `SearchIssues` must match
   // the call that provided the page token.
-  string page_token = 4;
+  bytes page_token = 4;
   // The string of comma separated field names used to order the items.
   // Adding '-' before a field, reverses the sort order.
   // E.g. 'stars,-status' sorts the items by number of stars, high to low,
@@ -96,7 +96,7 @@ message SearchIssuesResponse {
   repeated Issue issues = 1;
   // A token, which can be sent as `page_token` to retrieve the next page.
   // If this field is omitted, there are no subsequent pages.
-  string next_page_token = 2;
+  bytes next_page_token = 2;
 }
 
 // The request message for Issues.ListComments.
