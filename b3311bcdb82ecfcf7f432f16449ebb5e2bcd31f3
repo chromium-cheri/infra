@@ -135,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "22979c3f_0f4a3b44",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-13T07:56:20Z",
+      "side": 1,
+      "message": "Thanks for response! If bb never allowed mutating tags, then doc [1]\n\u003e\u003e\u003e  \u0027append\u0027: tags are to be appended to an existing build.\nshould be updated, too, as it suggests otherwise (imo).\n\n[1] https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/buildtags.py;l\u003d121?q\u003d%22tags%20are%20to%20be%20appended%20to%20an%20existing%20build%22\u0026ss\u003dchromium\u0026originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F%2522tags%2520are%2520to%2520be%2520appended%2520to%2520an%2520existing%2520build%2522",
+      "parentUuid": "650b90ff_5ebc9bb3",
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "853737da_92b051b5",
         "filename": "appengine/cr-buildbucket/validation.py",
         "patchSetId": 4
