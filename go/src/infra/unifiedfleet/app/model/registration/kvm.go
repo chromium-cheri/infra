@@ -69,7 +69,7 @@ func QueryKVMByPropertyName(ctx context.Context, propertyName, id string, keysOn
 		logging.Infof(ctx, "No kvms found for the query: %s", id)
 		return nil, nil
 	}
-	kvms := make([]*fleet.KVM, len(entities))
+	kvms := make([]*fleet.KVM, 0)
 	for _, entity := range entities {
 		if keysOnly {
 			kvm := &fleet.KVM{
@@ -86,6 +86,41 @@ func QueryKVMByPropertyName(ctx context.Context, propertyName, id string, keysOn
 		}
 	}
 	return kvms, nil
+}
+
+// ListKVMs lists the kvms
+//
+// Does a query over kvms entities. Returns up to pageSize entities, plus non-nil cursor (if
+// there are more results). pageSize must be positive.
+func ListKVMs(ctx context.Context, pageSize int32, pageToken string) (res []*fleet.KVM, nextPageToken string, err error) {
+	q, err := fleetds.ListQuery(ctx, KVMKind, pageSize, pageToken)
+	if err != nil {
+		return nil, "", err
+	}
+	var nextCur datastore.Cursor
+	err = datastore.Run(ctx, q, func(ent *KVMEntity, cb datastore.CursorCB) error {
+		pm, err := ent.GetProto()
+		if err != nil {
+			logging.Errorf(ctx, "Failed to UnMarshal: %s", err)
+			return nil
+		}
+		res = append(res, pm.(*fleet.KVM))
+		if len(res) >= int(pageSize) {
+			if nextCur, err = cb(); err != nil {
+				return err
+			}
+			return datastore.Stop
+		}
+		return nil
+	})
+	if err != nil {
+		logging.Errorf(ctx, "Failed to list KVMs %s", err)
+		return nil, "", status.Errorf(codes.Internal, fleetds.InternalError)
+	}
+	if nextCur != nil {
+		nextPageToken = nextCur.String()
+	}
+	return
 }
 
 // BatchUpdateKVMs updates kvms in datastore.
