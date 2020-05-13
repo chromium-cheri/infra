@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9a285a1_a4a3fc88",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-13T00:29:07Z",
+      "side": 1,
+      "message": "This feels overly complicated to me. Could you instead make EnableAutoGrouping a var, then in the one place where you use ForceDisableAutoGrouping, change it from:\n\n  config.ForceDisableAutoGrouping(true)\n  defer config.ForceDisableAutoGrouping(false)\n\nto:\n\n  prevConfig :\u003d config.EnableAutoGrouping\n  config.EnableAutoGrouping \u003d false\n  defer config.EnableAutoGrouping \u003d prevConfig\n\n?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "5af07fbda21277edcf1a8bcde597f6853651e029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36813ee8_e50eedb8",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
         "patchSetId": 2
@@ -13,6 +36,30 @@
       "writtenOn": "2020-05-13T00:19:59Z",
       "side": 1,
       "message": "I\u0027m not a Go expert, but the struct/interface feel unnecessary here. Why not just pass in a function to migrateToUngroupedAlerts?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "5af07fbda21277edcf1a8bcde597f6853651e029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8049ea7d_08c30687",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-13T00:29:07Z",
+      "side": 1,
+      "message": "Agreed, this should be a function.",
+      "parentUuid": "36813ee8_e50eedb8",
       "range": {
         "startLine": 16,
         "startChar": 0,
