@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "def22dc0_3b50c75f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-05-13T01:12:02Z",
+      "side": 1,
+      "message": "This can be deleted now.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "bb91f052d22a94bb8684383a72e24b52ad11abe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
