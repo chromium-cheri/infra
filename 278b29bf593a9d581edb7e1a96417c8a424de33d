@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ace0fef8_dcbe39f3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-13T22:47:33Z",
+      "side": 1,
+      "message": "It\u0027s a kind of resource but it doesn\u0027t have name actually... I can assign a randomly generated string to the name but I don\u0027t know the useness...\n\nFor now there\u0027s no open API for simply add a DHCP config. They should be added via LSE. So I will first make it as non-resource",
+      "parentUuid": "4a7aca73_6e4805e4",
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4afb45df_7f55cb90",
         "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "555a3fcc_ee5c8d8b",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-13T22:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20d5bc32_3f08c65c",
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f08e07f_40b24b3d",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
         "patchSetId": 1
@@ -68,6 +104,24 @@
       "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4738b75_00af5f50",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-13T22:47:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f08e07f_40b24b3d",
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +160,30 @@
       "side": 1,
       "message": "line 96 needs KVMKind and line 101 needs a concrete implementation of KVMEntity(Cant pass FleetEntity).\nLine 101 is a callback func which is called for every KVMEntity entry.\nTried to centralize it but couldn\u0027t. Let me know if you are able to.",
       "parentUuid": "2a440156_5b8a4674",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 4
+      },
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cd0964b_383d1b39",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-13T22:47:33Z",
+      "side": 1,
+      "message": "test a little bit, seems the lib needs to set the value to the passed entity: https://source.corp.google.com/github/luci/gae/service/datastore/interface.go;l\u003d370?q\u003dsetPM\u0026sq\u003d\u0026ss\u003dpiper%2FGoogle%2Fgithub:luci%2Fgae%2F, so yeah...",
+      "parentUuid": "58396410_0ee82bf8",
       "range": {
         "startLine": 95,
         "startChar": 0,
