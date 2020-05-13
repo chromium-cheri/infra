@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac8101e4_6cd07b4b",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-13T20:26:15Z",
+      "side": 1,
+      "message": "might want to add a note that if this becomes a performance issue, we should add a bulk lookup to the service",
+      "revId": "96775e92e60d6eec4227c9ba023cfb4a9cd9cf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2181dbb_ac16f762",
+        "filename": "appengine/monorail/api/v3/test/converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-13T20:26:15Z",
+      "side": 1,
+      "message": "nit: deprecated_component_def might be more useful than component_def_2",
+      "range": {
+        "startLine": 247,
+        "startChar": 9,
+        "endLine": 247,
+        "endChar": 29
+      },
+      "revId": "96775e92e60d6eec4227c9ba023cfb4a9cd9cf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673950cf_27e79447",
+        "filename": "appengine/monorail/api/v3/test/converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-13T20:26:15Z",
+      "side": 1,
+      "message": "tiny nit: this should probably go after the normal case (keeping ~alphabetical sort of methods)",
+      "range": {
+        "startLine": 1741,
+        "startChar": 6,
+        "endLine": 1741,
+        "endChar": 36
+      },
+      "revId": "96775e92e60d6eec4227c9ba023cfb4a9cd9cf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97bec266_275d84ae",
+        "filename": "appengine/monorail/api/v3/test/converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-13T20:26:15Z",
+      "side": 1,
+      "message": "it looks like you\u0027re checking the actual[0] values but not the actual[1]?\n\nMaybe add a comment that this is intentional (and why)",
+      "revId": "96775e92e60d6eec4227c9ba023cfb4a9cd9cf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4312d7cb_4c975d9b",
+        "filename": "appengine/monorail/api/v3/test/converters_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-13T20:26:15Z",
+      "side": 1,
+      "message": "can you use ConvertUserName here?",
+      "range": {
+        "startLine": 1773,
+        "startChar": 8,
+        "endLine": 1773,
+        "endChar": 51
+      },
+      "revId": "96775e92e60d6eec4227c9ba023cfb4a9cd9cf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
