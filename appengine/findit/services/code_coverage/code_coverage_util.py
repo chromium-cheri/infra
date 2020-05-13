@@ -21,6 +21,8 @@ from libs.cache_decorator import Cached
 from model.code_coverage import CoveragePercentage
 from services.code_coverage import diff_util
 
+DEFAULT_VALUE = 'Unknown'
+
 # Mapping from metric names to detailed explanations, and one use case is to use
 # as the tooltips.
 _METRIC_NAME_DETAIL_MAPPING = {
@@ -59,6 +61,36 @@ _NON_CONFLICT_CHANGE_KIND = [
     # No changes; same commit message, same tree and same parent tree.
     'NO_CHANGE'
 ]
+
+
+def GetComponentFromDirectory(directory, comp_mapping):
+  """ Uses directory to find the best matched component in the mapping.
+
+    Args:
+      directoryi (str): directory in the source tree
+      comp_mapping (dict): Mapping from directories to crbug components.
+    Returns:
+      component (str):component or "Unknown" if it could not be found.
+    """
+  component = comp_mapping[directory]
+  if component != "":
+    return component
+  return DEFAULT_VALUE
+
+
+def GetTeamFromDirectory(directory, team_mapping):
+  """ Uses directory to find the best matched team in the mapping.
+
+    Args:
+      directory (str): directory in the source tree
+      team_mapping (dict): Mapping from directories to team.
+    Returns:
+      team (str):team or "Unknown" if it could not be found.
+    """
+  team = team_mapping[directory]
+  if team != "":
+    return team
+  return DEFAULT_VALUE
 
 
 class MissingChangeDataException(Exception):
