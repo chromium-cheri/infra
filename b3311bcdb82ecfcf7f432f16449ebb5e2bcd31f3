@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "1e3b47a6_1ebac013",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-13T05:57:01Z",
+      "side": 1,
+      "message": "+1\nperhaps we need a new mode \u0027update\u0027 in buildtags.validate_tags",
+      "parentUuid": "e9b06967_891862c1",
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e227a76e_5ac8a51c",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 4
@@ -93,6 +111,24 @@
       "writtenOn": "2020-05-13T04:56:20Z",
       "side": 1,
       "message": "I\u0027m not sure if this is sufficient for specifically tags, because Buildbucket treats some tags specially, at least in v1 bb. Notably, some tags are stored in additional entities to guarantee that search-right-after-schedule will find the new builds by not relying on secondary indexes. My guess is that this is fine, because buildbucket v1 allows changing tags during build runtime, but we should be sure saving build tags isn\u0027t special-cased during creation.\n\n+nodir@ for expert advice.",
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "650b90ff_5ebc9bb3",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-13T05:57:01Z",
+      "side": 1,
+      "message": "buildbucket never allowed mutating tags of an existing build before this CL.\n\nyes, if we are adding indexed tags (https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/search.py;l\u003d649) then we must updated indexes too (https://source.chromium.org/chromium/infra/infra/+/master:appengine/cr-buildbucket/search.py;l\u003d681) and the only correct way of doing that is a XG TXN. There are only two indexed tags today, so I think it would be totally fine for v0 of this feature not allowing those tags to be updated.",
+      "parentUuid": "bccca3b9_8ac80023",
       "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
