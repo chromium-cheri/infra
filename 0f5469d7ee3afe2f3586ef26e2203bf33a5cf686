@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac895886_9ba1367f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-13T18:12:50Z",
+      "side": 1,
+      "message": "ideally should pass cfg.Tasker.BackgroundTaskExecutionTimeoutSecs \u0026 cfg.Tasker.BackgroundTaskExpirationSecs here instead of interpreting \"0\" in runTaskByBotID()",
+      "range": {
+        "startLine": 38,
+        "startChar": 52,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "0f5469d7ee3afe2f3586ef26e2203bf33a5cf686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
