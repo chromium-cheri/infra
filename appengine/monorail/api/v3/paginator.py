@@ -6,6 +6,8 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import logging
+
 from framework import exceptions
 from framework import paginate
 from proto import secrets_pb2
@@ -54,11 +56,13 @@ class Paginator(object):
   Search API method implementation, given the contents of the request.
   """
 
-  def __init__(self, parent=None, page_size=None, order_by=None, query=None):
+  def __init__(self, parent=None, page_size=None, order_by=None, query=None,
+               projects=None):
     # type: (Optional[str], Optional[int], Optional[str], Optional[str]) -> None
     # TOD(crbug/monorail/7663): Add `projects` for SearchIssues.
     self.request_contents = secrets_pb2.ListRequestContents(
-        parent=parent, page_size=page_size, order_by=order_by, query=query)
+        parent=parent, page_size=page_size, order_by=order_by, query=query,
+        projects=projects)
 
   def GetStart(self, page_token):
     # type: (Optional[str]) -> int
