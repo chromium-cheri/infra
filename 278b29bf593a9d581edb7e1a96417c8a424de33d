@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "20d5bc32_3f08c65c",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-13T17:34:02Z",
+      "side": 1,
+      "message": "and place it in configuration instead of registration?",
+      "parentUuid": "4afb45df_7f55cb90",
+      "revId": "278b29bf593a9d581edb7e1a96417c8a424de33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f08e07f_40b24b3d",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/kvm.go",
         "patchSetId": 1
