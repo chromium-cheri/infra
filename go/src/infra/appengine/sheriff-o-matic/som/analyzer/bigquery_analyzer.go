@@ -270,7 +270,7 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]*messages.BuildFailu
 	if err != nil {
 		return nil, err
 	}
-	if config.EnableAutoGrouping {
+	if config.ShouldUseAutoGrouping() {
 		return processBQResultsWithAutomaticGrouping(ctx, it)
 	}
 	return processBQResults(ctx, it)

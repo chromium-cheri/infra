@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strings"
 	"time"
 
 	"infra/appengine/sheriff-o-matic/som/model/gen"
@@ -172,6 +173,15 @@ func removeFromBugList(knownBugs []MonorailBug, bugToRemove MonorailBug) []Monor
 		}
 	}
 	return knownBugs
+}
+
+func (a *AlertJSONNonGrouping) GetStepName() (string, error) {
+	// ID is of format  tree:project:bucket:builder:step:firstFailure
+	fields := strings.Split(a.ID, ":")
+	if len(fields) != 6 {
+		return "", fmt.Errorf("invalid alert id %q", a.ID)
+	}
+	return fields[4], nil
 }
 
 // Add adds some data to an annotation. Returns true if a refresh of annotation
