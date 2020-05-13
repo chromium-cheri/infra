@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afa6f54_6be8a0dc",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-13T04:56:20Z",
+      "side": 1,
+      "message": "update.",
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da9599db_f5d57ee5",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-13T04:56:20Z",
+      "side": 1,
+      "message": "nit: pls fix this typo",
+      "range": {
+        "startLine": 348,
+        "startChar": 23,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b06967_891862c1",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-13T04:56:20Z",
+      "side": 1,
+      "message": "^ it should validate tags, too. Please do what schedule_build API does, and we may want to do more since some tag keys are special: I think we should disallow adding `buildset` tags.",
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e227a76e_5ac8a51c",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-13T04:56:20Z",
+      "side": 1,
+      "message": "no need; set.update() takes an iterable.",
+      "range": {
+        "startLine": 439,
+        "startChar": 10,
+        "endLine": 439,
+        "endChar": 15
+      },
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccca3b9_8ac80023",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-13T04:56:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is sufficient for specifically tags, because Buildbucket treats some tags specially, at least in v1 bb. Notably, some tags are stored in additional entities to guarantee that search-right-after-schedule will find the new builds by not relying on secondary indexes. My guess is that this is fine, because buildbucket v1 allows changing tags during build runtime, but we should be sure saving build tags isn\u0027t special-cased during creation.\n\n+nodir@ for expert advice.",
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "853737da_92b051b5",
+        "filename": "appengine/cr-buildbucket/validation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-13T04:56:20Z",
+      "side": 1,
+      "message": "^",
+      "revId": "b3311bcdb82ecfcf7f432f16449ebb5e2bcd31f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
