@@ -433,6 +433,13 @@ def update_build_async(req, _res, ctx, _mask):
           ).put_async()
       )
 
+    if 'build.tags' in update_paths:
+      tags = set(build.tags)
+      tags.update(
+          set([buildtags.unparse(t.key, t.value) for t in req.build.tags])
+      )
+      build.tags = sorted(tags)
+
     if model_build_proto_mask:  # pragma: no branch
       # Merge the rest into build.proto using model_build_proto_mask.
       model_build_proto_mask.merge(req.build, build.proto)
