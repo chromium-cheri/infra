@@ -287,6 +287,7 @@ UPDATE_BUILD_FIELD_PATHS = {
     'build.output',
     'build.output.properties',
     'build.output.gitiles_commit',
+    'build.tags',
 }
 # Set of valid build statuses supported by UpdateBuild RPC.
 UPDATE_BUILD_STATUSES = {
