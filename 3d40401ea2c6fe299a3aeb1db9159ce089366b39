@@ -22,6 +22,30 @@
       "revId": "3d40401ea2c6fe299a3aeb1db9159ce089366b39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3acf8bf7_8b1793fa",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-14T18:22:07Z",
+      "side": 1,
+      "message": "Interestingly enough, while I was digging through the code I saw that one of the helpers this method used already checked permissions.CanViewContributorList: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_helpers.py;l\u003d1143?q\u003dCanViewContributorList\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nBut it clearly wasn\u0027t completely working right given the bug you fixed last week. I\u0027m not really sure why, but I figured I\u0027d leave it for now since you already fixed this at the API level and this code will get rewritten in the new API anyways.",
+      "parentUuid": "57ad78b3_cb6f2517",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1096,
+        "endChar": 29
+      },
+      "revId": "3d40401ea2c6fe299a3aeb1db9159ce089366b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
