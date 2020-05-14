@@ -773,45 +773,50 @@ class Converter(object):
       api_ads.append(api_ad)
     return api_ads
 
-  def ConvertApprovalValues(self, approval_values, project_id, phases):
-    # type: (Sequence[proto.tracker_pb2.ApprovalValue], int,
-    #     Sequence[proto.tracker_pb2.Phase]) ->
+  def ConvertApprovalValues(
+      self, approval_values, field_values, phases, issue_id=None, project_id=None):
+    # type: (Sequence[proto.tracker_pb2.ApprovalValue],
+    #     Sequence[proto.tracker_pb2.FieldValue],
+    #     Sequence[proto.tracker_pb2.Phase], int, int) ->
     #     Sequence[api_proto.issue_objects_pb2.ApprovalValue]
     """Convert sequence of approval_values to protoc ApprovalValues.
 
     Args:
       approval_values: List of ApprovalValues
+      field_values: List of FieldValues
       project_id: ID of the Project that all given `approval_values` belong to.
       phases: List of Phases
 
     Returns:
       Sequence of protoc ApprovalValues in the same order they are given in
-      in `approval_values`. In the event any approval_value in `approval_values`
-      are not found, they will be omitted from the result.
+      in `approval_values`. In the event any approval definitions in
+      `approval_values` are not found, they will be omitted from the result.
     """
     phase_names_by_id = {phase.phase_id: phase.name for phase in phases}
     approval_ids = [av.approval_id for av in approval_values]
-    resource_names_dict = rnc.ConvertApprovalDefNames(
-        self.cnxn, approval_ids, project_id, self.services)
+    resource_names_dict = {}
+    if issue_id is not None:
+      resource_names_dict = rnc.ConvertApprovalValueNames(
+          self.cnxn, issue_id, approval_ids, self.services)
+      project_id = self.services.GetIssue(issue_id).project_id
+
+    config = self.services.GetProjectConfig(self.cnxn, project_id)
 
     api_avs = []
     for av in approval_values:
       if av.approval_id not in resource_names_dict:
         continue
-      name = resource_names_dict.get(av.approval_id)
-      approvers = rnc.ConvertUserNames(av.approver_ids).values()
-      status = self._ComputeApprovalValueStatus(av.status)
+
       set_time = timestamp_pb2.Timestamp()
       set_time.FromSeconds(av.set_on)
-      setter = rnc.ConvertUserNames([av.setter_id]).get(av.setter_id)
-      phase = phase_names_by_id.get(av.phase_id)
-      api_item = issue_objects_pb2.ApprovalValue(
+      api_item = issue_objects_pb2.Issue.ApprovalValue(
           name=name,
-          approvers=approvers,
-          status=status,
+          approvers=rnc.ConvertUserNames(av.approver_ids).values(),
+          status=self._ComputeApprovalValueStatus(av.status),
           set_time=set_time,
-          setter=setter,
-          phase=phase)
+          setter=rnc.ConvertUserName(av.setter_id),
+          field_values=self.ConvertFieldValues(field_values, project_id, phases),
+          phase=phase_names_by_id.get(av.phase_id))
       api_avs.append(api_item)
 
     return api_avs
