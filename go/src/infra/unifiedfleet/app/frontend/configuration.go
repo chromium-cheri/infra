@@ -174,8 +174,10 @@ func (fs *FleetServerImpl) ImportChromePlatforms(ctx context.Context, req *api.I
 	platforms = util.ToChromePlatforms(oldP)
 
 	logging.Debugf(ctx, "Importing %d platforms", len(platforms))
-	res, err := configuration.InsertChromePlatforms(ctx, platforms)
+	res, err := configuration.ImportChromePlatforms(ctx, platforms)
+	logging.Debugf(ctx, "Fail to import chrome platforms: %#v", err)
 	s := processImportDatastoreRes(res, err)
+	logging.Debugf(ctx, "Fail to import chrome platforms: %#v", s.Details())
 	return s.Proto(), s.Err()
 }
 
