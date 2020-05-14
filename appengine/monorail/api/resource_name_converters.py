@@ -493,7 +493,7 @@ def ConvertProjectStarName(cnxn, user_id, project_id, services):
 
 
 def IngestProjectName(cnxn, name, services):
-  # str -> int
+  # type: (str) -> int
   """Takes a Project resource name and returns the project id.
 
   Args:
@@ -512,6 +512,7 @@ def IngestProjectName(cnxn, name, services):
   id_dict = services.project.LookupProjectIDs(cnxn, [project_name])
 
   return id_dict.get(project_name)
+
 
 def ConvertTemplateNames(cnxn, project_id, template_ids, services):
   # MonorailConnection, int, Collection[int] Service -> Mapping[int, str]

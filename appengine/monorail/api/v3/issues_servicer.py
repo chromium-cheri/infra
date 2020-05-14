@@ -7,6 +7,9 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import logging
+
+import settings
 from api import resource_name_converters as rnc
 from api.v3 import converters
 from api.v3 import monorail_servicer
@@ -42,6 +45,32 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     with work_env.WorkEnv(mc, self.services) as we:
       issue = we.GetIssue(issue_id, allow_viewing_deleted=True)
     return self.converter.ConvertIssue(issue)
+
+  @monorail_servicer.PRPCMethod
+  def SearchIssues(self, mc, request):
+    # type: (MonorailConnection, SearchIssuesRequest) -> SearchIssuesResponse
+    """pRPC API method that implements SearchIssue.
+
+    Raises:
+      InputException: if any given names in `projects` are invalid.
+    """
+    page_size = paginator.CoercePageSize(
+        request.page_size, tracker_constants.MAX_ISSUES_PER_PAGE)
+    pager = paginator.Paginator(projects=request.projects, page_size=page_size)
+
+    project_names = []
+    for resource_name in request.projects:
+      match = rnc._GetResourceNameMatch(resource_name, rnc.PROJECT_NAME_RE)
+      project_names.append(match.group('project_name'))
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      list_result = we.SearchIssues(
+          request.query, project_names, mc.auth.user_id, page_size,
+          pager.GetStart(request.page_token), request.order_by)
+    logging.info(pager.GenerateNextPageToken(list_result.next_start))
+    return issues_pb2.SearchIssuesResponse(
+        issues=self.converter.ConvertIssues(list_result.items),
+        next_page_token=pager.GenerateNextPageToken(list_result.next_start))
 
 
   @monorail_servicer.PRPCMethod

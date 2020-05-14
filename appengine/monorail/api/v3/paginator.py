@@ -6,6 +6,9 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import logging
+import base64
+
 from framework import exceptions
 from framework import paginate
 from proto import secrets_pb2
@@ -54,18 +57,21 @@ class Paginator(object):
   Search API method implementation, given the contents of the request.
   """
 
-  def __init__(self, parent=None, page_size=None, order_by=None, query=None):
+  def __init__(self, parent=None, page_size=None, order_by=None, query=None,
+               projects=None):
     # type: (Optional[str], Optional[int], Optional[str], Optional[str]) -> None
     # TOD(crbug/monorail/7663): Add `projects` for SearchIssues.
     self.request_contents = secrets_pb2.ListRequestContents(
-        parent=parent, page_size=page_size, order_by=order_by, query=query)
+        parent=parent, page_size=page_size, order_by=order_by, query=query,
+        projects=projects)
 
   def GetStart(self, page_token):
     # type: (Optional[str]) -> int
     """Validates a request.page_token and returns the start index for it."""
     if page_token:
+      decoded_token = base64.b64decode(page_token)
       return paginate.ValidateAndParsePageToken(
-          page_token, self.request_contents)
+          decoded_token, self.request_contents)
     return 0
 
   def GenerateNextPageToken(self, next_start):
@@ -81,4 +87,6 @@ class Paginator(object):
     """
     if next_start is None:
       return None
-    return paginate.GeneratePageToken(self.request_contents, next_start)
+    page_token = paginate.GeneratePageToken(self.request_contents, next_start)
+    x = base64.b64encode(page_token)
+    return x
