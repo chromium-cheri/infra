@@ -22,6 +22,10 @@ GITILES_REF_KEY = 'gitiles_ref'
 RESERVED_KEYS = {
     BUILD_ADDRESS_KEY,
 }
+RESERVED_KEYS_FOR_APPEND = {
+    BUILD_ADDRESS_KEY,
+    BUILDSET_KEY,
+}
 
 BUILDSET_MAX_LENGTH = 1024
 
@@ -144,6 +148,10 @@ def validate_tags(tags, mode, builder=None):
     if t[0] == ':':
       raise errors.InvalidInputError('Invalid tag "%s": starts with ":"' % t)
     k, v = t.split(':', 1)
+    if mode == 'append' and k in RESERVED_KEYS_FOR_APPEND:
+      raise errors.InvalidInputError(
+          'Tag "%s" cannot be added to an existing build' % k
+      )
     if k == BUILDSET_KEY:
       try:
         validate_buildset(v)
