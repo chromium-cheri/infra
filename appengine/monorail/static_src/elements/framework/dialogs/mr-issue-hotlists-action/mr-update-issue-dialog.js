@@ -2,40 +2,29 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {LitElement, html, css} from 'lit-element';
+import {html, css} from 'lit-element';
 import deepEqual from 'deep-equal';
 
 import 'elements/chops/chops-checkbox/chops-checkbox.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
-import {store, connectStore} from 'reducers/base.js';
+import {store} from 'reducers/base.js';
 import * as issueV0 from 'reducers/issueV0.js';
 import * as userV0 from 'reducers/userV0.js';
-import {SHARED_STYLES} from 'shared/shared-styles.js';
 import {prpcClient} from 'prpc-client-instance.js';
+import {MrIssueHotlistsDialog} from './mr-issue-hotlists-dialog';
 
 /**
- * `<mr-update-issue-hotlists>`
+ * `<mr-update-issue-dialog>`
  *
  * Displays a dialog with the current hotlists's issues allowing the user to
  * update which hotlists the issues are a member of.
  */
-export class MrUpdateIssueHotlists extends connectStore(LitElement) {
+export class MrUpdateIssueDialog extends MrIssueHotlistsDialog {
   /** @override */
   static get styles() {
     return [
-      SHARED_STYLES,
+      super.styles,,
       css`
-        :host {
-          font-size: var(--chops-main-font-size);
-          --chops-dialog-max-width: 500px;
-        }
-        select,
-        input {
-          box-sizing: border-box;
-          width: var(--mr-edit-field-width);
-          padding: var(--mr-edit-field-padding);
-          font-size: var(--chops-main-font-size);
-        }
         input[type="checkbox"] {
           width: auto;
           height: auto;
@@ -80,11 +69,6 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
           width: 200px;
           max-width: 100%;
         }
-        .error {
-          max-width: 100%;
-          color: red;
-          margin-bottom: 1px;
-        }
       `,
     ];
   }
@@ -95,9 +79,14 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <chops-dialog closeOnOutsideClick>
         <h3 class="medium-heading">Add issue to hotlists</h3>
+        <input id="filter" type="text" @keyup=${this.filterHotlists}>
+        <i class="material-icons">search</i>
         <form id="issueHotlistsForm">
-          ${this.userHotlists.length ? this.userHotlists.map((hotlist) => html`
+          <div class="user-hotlists">
+            ${this.userHotlists.length ?
+              this.userHotlists.map((hotlist) => html`
             <chops-checkbox
+              class="hotlist"
               title=${this._checkboxTitle(hotlist, this.issueHotlists)}
               data-hotlist-name="${hotlist.name}"
               ?checked=${this.hotlistsToAdd.has(hotlist.name)}
@@ -105,6 +94,7 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
               ${hotlist.name}
             </chops-checkbox>
           `) : ''}
+          </div>
           <h3 class="medium-heading">Create new hotlist</h3>
           <div class="input-grid">
             <label for="newHotlistName">New hotlist name:</label>
@@ -139,11 +129,8 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
   static get properties() {
     return {
       viewedIssueRef: {type: Object},
-      issueRefs: {type: Array},
       issueHotlists: {type: Array},
-      userHotlists: {type: Array},
       user: {type: Object},
-      error: {type: String},
       hotlistsToAdd: {
         type: Object,
         hasChanged(newVal, oldVal) {
@@ -155,44 +142,30 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
 
   /** @override */
   stateChanged(state) {
+    super.stateChanged(state);
     this.viewedIssueRef = issueV0.viewedIssueRef(state);
     this.user = userV0.currentUser(state);
-    this.userHotlists = userV0.currentUser(state).hotlists;
   }
 
   /** @override */
   constructor() {
     super();
 
-    /** @type {Array<IssueRef>} */
-    this.issueRefs = [];
-
     /** The list of Hotlists attached to the issueRefs. */
     this.issueHotlists = [];
-    this.userHotlists = [];
 
     /** The Set of Hotlist names that the Issues will be added to. */
     this.hotlistsToAdd = this._initializeHotlistsToAdd();
   }
 
-  /**
-   * Opens the dialog.
-   */
-  open() {
-    this.reset();
-    this.shadowRoot.querySelector('chops-dialog').open();
-  }
-
-  /**
-   * Resets any changes to the form and error.
-   */
+  /** @override */
   reset() {
     const form = this.shadowRoot.querySelector('#issueHotlistsForm');
     form.reset();
     // LitElement's hasChanged needs an assignment to verify Set objects.
     // https://lit-element.polymer-project.org/guide/properties#haschanged
     this.hotlistsToAdd = this._initializeHotlistsToAdd();
-    this.error = '';
+    super.reset();
   }
 
   /**
@@ -200,13 +173,6 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
    */
   discard() {
     this.close();
-  }
-
-  /**
-   * Closes the dialog.
-   */
-  close() {
-    this.shadowRoot.querySelector('chops-dialog').close();
   }
 
   /**
@@ -270,8 +236,8 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
 
   /**
    * Returns whether a given hotlist matches any of the given issue's hotlists.
-   * @param {HotlistV0} hotlist Hotlist to look for.
-   * @param {Array<HotlistV0>} issueHotlists Issue's hotlists to compare to.
+   * @param {Hotlist} hotlist Hotlist to look for.
+   * @param {Array<Hotlist>} issueHotlists Issue's hotlists to compare to.
    * @return {boolean}
    */
   _issueInHotlist(hotlist, issueHotlists) {
@@ -310,8 +276,8 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
 
   /**
    * The checkbox title for the issue, shown on hover and for a11y.
-   * @param {HotlistV0} hotlist Hotlist to look for.
-   * @param {Array<HotlistV0>} issueHotlists Issue's hotlists to compare to.
+   * @param {Hotlist} hotlist Hotlist to look for.
+   * @param {Array<Hotlist>} issueHotlists Issue's hotlists to compare to.
    * @return {string}
    */
   _checkboxTitle(hotlist, issueHotlists) {
@@ -369,4 +335,4 @@ export class MrUpdateIssueHotlists extends connectStore(LitElement) {
   }
 }
 
-customElements.define('mr-update-issue-hotlists', MrUpdateIssueHotlists);
+customElements.define('mr-update-issue-dialog', MrUpdateIssueDialog);
