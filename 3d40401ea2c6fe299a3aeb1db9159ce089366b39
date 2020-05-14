@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57ad78b3_cb6f2517",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-14T00:22:36Z",
+      "side": 1,
+      "message": "Do we also need to filter our users when the project has checked \"Only project owners may see the list of contributors.\"?",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1096,
+        "endChar": 29
+      },
+      "revId": "3d40401ea2c6fe299a3aeb1db9159ce089366b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
