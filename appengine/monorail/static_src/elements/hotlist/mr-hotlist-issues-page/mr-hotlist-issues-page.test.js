@@ -128,7 +128,8 @@ describe('mr-hotlist-issues-page (unconnected)', () => {
     const buttonBar = element.shadowRoot.querySelector('mr-button-bar');
     assert.include(buttonBar.shadowRoot.innerHTML, 'Change columns');
     assert.notInclude(buttonBar.shadowRoot.innerHTML, 'Remove');
-    assert.notInclude(buttonBar.shadowRoot.innerHTML, 'Add to another hotlist');
+    assert.notInclude(buttonBar.shadowRoot.innerHTML, 'Update');
+    assert.notInclude(buttonBar.shadowRoot.innerHTML, 'Move to...');
     assert.deepEqual(element._selected, []);
 
     const issueList = element.shadowRoot.querySelector('mr-issue-list');
@@ -137,7 +138,8 @@ describe('mr-hotlist-issues-page (unconnected)', () => {
 
     assert.notInclude(buttonBar.shadowRoot.innerHTML, 'Change columns');
     assert.include(buttonBar.shadowRoot.innerHTML, 'Remove');
-    assert.include(buttonBar.shadowRoot.innerHTML, 'Add to another hotlist');
+    assert.include(buttonBar.shadowRoot.innerHTML, 'Update');
+    assert.include(buttonBar.shadowRoot.innerHTML, 'Move to...');
     assert.deepEqual(element._selected, [exampleIssues.NAME]);
   });
 
@@ -156,14 +158,14 @@ describe('mr-hotlist-issues-page (unconnected)', () => {
     }
   });
 
-  it('opens "Add to another hotlist" dialog', async () => {
+  it('opens "Update" dialog', async () => {
     element._hotlist = example.HOTLIST;
     await element.updateComplete;
 
-    const dialog = element.shadowRoot.querySelector('mr-update-issue-hotlists');
+    const dialog = element.shadowRoot.querySelector('mr-update-issue-dialog');
     sinon.stub(dialog, 'open');
     try {
-      element._openAddToAnotherHotlistDialog();
+      element._openUpdateIssuesHotlistsDialog();
 
       sinon.assert.calledOnce(dialog.open);
     } finally {
@@ -178,7 +180,37 @@ describe('mr-hotlist-issues-page (unconnected)', () => {
 
     try {
       const dialog =
-          element.shadowRoot.querySelector('mr-update-issue-hotlists');
+          element.shadowRoot.querySelector('mr-update-issue-dialog');
+      dialog.dispatchEvent(new Event('saveSuccess'));
+      sinon.assert.calledOnce(element._handleHotlistSaveSuccess);
+    } finally {
+      element._handleHotlistSaveSuccess.restore();
+    }
+  });
+
+  it('opens "Move to..." dialog', async () => {
+    element._hotlist = example.HOTLIST;
+    await element.updateComplete;
+
+    const dialog = element.shadowRoot.querySelector('mr-move-issue-dialog');
+    sinon.stub(dialog, 'open');
+    try {
+      element._openMoveToHotlistDialog();
+
+      sinon.assert.calledOnce(dialog.open);
+    } finally {
+      dialog.open.restore();
+    }
+  });
+
+  it('handles successful save from its move dialog', async () => {
+    sinon.stub(element, '_handleHotlistSaveSuccess');
+    element._hotlist = example.HOTLIST;
+    await element.updateComplete;
+
+    try {
+      const dialog =
+          element.shadowRoot.querySelector('mr-move-issue-dialog');
       dialog.dispatchEvent(new Event('saveSuccess'));
       sinon.assert.calledOnce(element._handleHotlistSaveSuccess);
     } finally {
