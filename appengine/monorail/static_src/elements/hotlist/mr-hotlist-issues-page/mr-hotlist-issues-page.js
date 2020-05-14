@@ -20,7 +20,9 @@ import * as ui from 'reducers/ui.js';
 import 'elements/chops/chops-filter-chips/chops-filter-chips.js';
 import 'elements/framework/dialogs/mr-change-columns/mr-change-columns.js';
 // eslint-disable-next-line max-len
-import 'elements/framework/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js';
+import 'elements/framework/dialogs/mr-issue-hotlists-action/mr-move-issue-dialog.js';
+// eslint-disable-next-line max-len
+import 'elements/framework/dialogs/mr-issue-hotlists-action/mr-update-issue-dialog.js';
 import 'elements/framework/mr-button-bar/mr-button-bar.js';
 import 'elements/framework/mr-issue-list/mr-issue-list.js';
 import 'elements/hotlist/mr-hotlist-header/mr-hotlist-header.js';
@@ -77,7 +79,7 @@ export class _MrHotlistIssuesPage extends LitElement {
     const projectName = allProjectNamesEqual ? items[0].projectName : null;
 
     /** @type {HotlistV0} */
-    // Used to populate <mr-update-issue-hotlists>' issueHotlists property.
+    // Used to populate <mr-update-issue-dialog>' issueHotlists property.
     const hotlistV0 = {
       ownerRef: {userId: userNameToId(this._hotlist.owner)},
       name: this._hotlist.displayName,
@@ -109,11 +111,15 @@ export class _MrHotlistIssuesPage extends LitElement {
       ></mr-issue-list>
 
       <mr-change-columns .columns=${this._columns}></mr-change-columns>
-      <mr-update-issue-hotlists
+      <mr-update-issue-dialog
         .issueRefs=${this._selected.map(issueNameToRef)}
         .issueHotlists=${[hotlistV0]}
         @saveSuccess=${this._handleHotlistSaveSuccess}
-      ></mr-update-issue-hotlists>
+      ></mr-update-issue-dialog>
+      <mr-move-issue-dialog
+        .issueRefs=${this._selected.map(issueNameToRef)}
+        @saveSuccess=${this._handleHotlistSaveSuccess}
+      ><mr-move-issue-dialog>
     `;
   }
 
@@ -123,11 +129,19 @@ export class _MrHotlistIssuesPage extends LitElement {
   _buttonBarItems() {
     if (this._selected.length) {
       return [
-        {icon: 'remove', text: 'Remove', handler: this._removeItems.bind(this)},
+        {
+          icon: 'remove_circle_outline',
+          text: 'Remove',
+          handler: this._removeItems.bind(this)},
+        {
+          icon: 'edit',
+          text: 'Update',
+          handler: this._openUpdateIssuesHotlistsDialog.bind(this),
+        },
         {
           icon: 'forward',
-          text: 'Add to another hotlist',
-          handler: this._openAddToAnotherHotlistDialog.bind(this),
+          text: 'Move to...',
+          handler: this._openMoveToHotlistDialog.bind(this),
         },
       ];
     } else {
@@ -224,17 +238,21 @@ export class _MrHotlistIssuesPage extends LitElement {
     this.shadowRoot.querySelector('mr-change-columns').open();
   }
 
-  /** Opens a dialog to change the columns shown in the issue list. */
-  _openAddToAnotherHotlistDialog() {
-    this.shadowRoot.querySelector('mr-update-issue-hotlists').open();
-  }
-
   /** Handles successfully saved Hotlist changes. */
   async _handleHotlistSaveSuccess() {}
 
   /** Removes items from the hotlist, dispatching an action to Redux. */
   async _removeItems() {}
 
+  /** Opens a dialog to update attached Hotlists for selected Issues. */
+  _openUpdateIssuesHotlistsDialog() {
+    this.shadowRoot.querySelector('mr-update-issue-dialog').open();
+  }
+
+  /** Opens a dialog to move selected Issues to desired Hotlist. */
+  _openMoveToHotlistDialog() {
+    this.shadowRoot.querySelector('mr-move-issue-dialog').open();
+  }
   /**
    * Reranks items in the hotlist, dispatching an action to Redux.
    * @param {Array<String>} items The names of the HotlistItems to move.
