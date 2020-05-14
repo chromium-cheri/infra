@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc48e912_1fc59a2b",
+        "filename": "appengine/monorail/api/v3/issues_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-14T22:51:20Z",
+      "side": 1,
+      "message": "I hadn\u0027t kept up with the latest design choices on SearchIssues, but I\u0027m glad we found a way to support querying for issues across multiple projects. :)",
+      "revId": "c181fa6e2c2d9af5c4818b87ad1d7aad3042b6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
