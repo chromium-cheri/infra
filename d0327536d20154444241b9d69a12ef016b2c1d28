@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee2729e4_43f08738",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-14T09:54:53Z",
+      "side": 1,
+      "message": "it\u0027s a copy of https://chromium-review.googlesource.com/c/infra/infra/+/2200059, will rebase after that CL is merged",
+      "revId": "d0327536d20154444241b9d69a12ef016b2c1d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
