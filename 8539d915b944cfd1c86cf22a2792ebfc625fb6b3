@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "64a099d2_c05bb787",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-15T00:27:47Z",
+      "side": 1,
+      "message": "general-nit: since this is really code documentation, better to refer here to constant in validation doc, otherwise with time this will get stale.\n\nI don\u0027t care for this code specifically because we aim to `rm -rf` it soon.",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 16
+      },
+      "revId": "8539d915b944cfd1c86cf22a2792ebfc625fb6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47249645_9ac11c8c",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 10
@@ -30,6 +53,29 @@
       "writtenOn": "2020-05-15T00:22:28Z",
       "side": 1,
       "message": "unnecessary",
+      "range": {
+        "startLine": 446,
+        "startChar": 18,
+        "endLine": 446,
+        "endChar": 19
+      },
+      "revId": "8539d915b944cfd1c86cf22a2792ebfc625fb6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ad4f5e_302b2b34",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-15T00:27:47Z",
+      "side": 1,
+      "message": "no need to materialize the list. \n\u003e\u003e\u003e a \u003d set()\n\u003e\u003e\u003e a.update(i*i for i in xrange(4))\n\u003e\u003e\u003e a",
       "range": {
         "startLine": 446,
         "startChar": 18,
