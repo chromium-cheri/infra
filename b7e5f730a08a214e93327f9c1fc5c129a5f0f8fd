@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "312d0778_5ea9c3b8",
+        "filename": "appengine/findit/handlers/test/code_coverage_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-15T18:41:10Z",
+      "side": 1,
+      "message": "I don\u0027t think this method should be mocked, as it was being tested in this test, and you changed something in the method.\n\nCould you not mocking this and make the test pass?",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 76
+      },
+      "revId": "b7e5f730a08a214e93327f9c1fc5c129a5f0f8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
