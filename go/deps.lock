@@ -403,7 +403,7 @@ imports:
   version: 46dfec7deb6e8c5d4a46f355c0da7c6d6dc59ba4
   repo: https://chromium.googlesource.com/external/github.com/census-instrumentation/opencensus-go.git
 - name: go.skia.org/infra
-  version: 7c1249ec792f0b17a8603c6917b7b67f003219f5
+  version: 68437497a17744fceb3c6daf9c710c5a70d84316
   repo: https://skia.googlesource.com/buildbot.git
   subpackages:
   - gold-client/cmd/goldctl
