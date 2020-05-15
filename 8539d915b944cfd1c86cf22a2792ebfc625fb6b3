@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "845f2bcb_4081c83d",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-15T00:22:28Z",
+      "side": 1,
+      "message": "this might get stale just like it got stale earlier. i suggest to just refer to validation.UPDATE_BUILD_FIELD_PATHS",
+      "revId": "8539d915b944cfd1c86cf22a2792ebfc625fb6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47249645_9ac11c8c",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-15T00:22:28Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 446,
+        "startChar": 18,
+        "endLine": 446,
+        "endChar": 19
+      },
+      "revId": "8539d915b944cfd1c86cf22a2792ebfc625fb6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
