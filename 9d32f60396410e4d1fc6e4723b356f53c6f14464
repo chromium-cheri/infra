@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2f9249f_322fe7ce",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be before the iteration over RTDs?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1408618_83752982",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "as noted below, hard to read",
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f20507_828a8929",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "as above, shouldn\u0027t this be before the iteration?",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8923823_777197b1",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "As-is, I\u0027m not immediately certain whether it calls PushContext now and defers popContext, or defers both. I think the former, in which case it would be clearer if it was\n\u003e pop :\u003d l.result.PushContext(...\n\u003e defer pop()\nIf it\u0027s the latter, instead\n\u003e defer func() {\n\u003e   pop :\u003d l.result.PushContext(...\n\u003e   pop()\n\u003e }()",
+      "range": {
+        "startLine": 95,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 73
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86aa1119_1591aa24",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "same as above, this is hard to read",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 71
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da70b79a_da5f47fa",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "this would work better as SplitN(name, \"/\", 3), in which case the default case would print everything in the extra suffix rather than just the first piece, e.g. if it got \"local/reboot/minimal/withAndroid\" it would currently say \"found trailing suffix \u0027minimal\u0027\"",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a418e9_cbaa38ed",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "nit: add space on left or remove on right",
+      "range": {
+        "startLine": 167,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 15
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cffa3590_3193d281",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "as noted above, hard to read",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d13e44f_22bddf2f",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "as noted above, hard to read",
+      "range": {
+        "startLine": 229,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 27
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b699fad_c2b02c77",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "as noted",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 27
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9e4247e_15af08af",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "as noted",
+      "range": {
+        "startLine": 300,
+        "startChar": 1,
+        "endLine": 300,
+        "endChar": 27
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefe2939_28255ea8",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this method is returned. Obviously it lets popContext stay private, but I don\u0027t see why we expect to want users of this class to be able to pop the context but _only if they have pushed a context onto it_. Especially since a user can follow the flow\n\n\u003e var r Result\n\u003e r :\u003d Frobozz(foo, bar) // Frobozz sets some complex context\n\u003e pop :\u003d r.PushContext(\"dummy context\")\n\u003e pop()\n\u003e pop()\n\u003e pop()\n\nand remove any number of contexts they didn\u0027t add themselves. Unless it\u0027s really important to limit context-popping access I think we should remove this return and make PopContext public.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2bfce7e_fda4835a",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-15T23:28:54Z",
+      "side": 1,
+      "message": "I usually assume something using the name \u0027pop\u0027 will return the popped list element. Just a nit if this stays private, but it\u0027s surprising, and if this is made public (which I think it should be) more important.",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
