@@ -1,0 +1,788 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+  "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>
+    
+    webrtc/call/bitrate_allocator.cc -
+    
+      Issue 2996643002: BWE allocation strategy -
+    
+    Code Review
+  </title>
+  <link rel="icon" href="/static/favicon.ico" />
+  <link type="text/css" rel="stylesheet"
+  href="/static/styles.css?v=408576698
+" />
+  <script type="text/javascript" src="/static/autocomplete/lib/jquery.js"></script>
+  <script type="text/javascript"
+    src="/static/script.js?v=408576698
+"></script>
+   <!-- head block to insert js/css for forms processing -->
+   
+   <!-- /head -->
+</head>
+<body onunload="M_unloadPage();">
+
+<!-- Begin help window -->
+<script type="text/javascript"><!--
+var xsrfToken = '60eb0eb118c762ea5ff3bbe481115416';
+var helpDisplayed = false;
+document.onclick = M_clickCommon;
+var media_url = "/static/";
+var base_url = "/";
+// -->
+</script>
+<div id="help" style="display: none;">
+
+<div style="font-size: medium; text-align: center;">Keyboard Shortcuts</div>
+<hr />
+<table class="shortcuts">
+  <tr valign="top">
+    <td>
+      <table>
+        <tr>
+          <td></td><th>File</th>
+        </tr>
+        <tr>
+          <td><span>u</span> <b>:</b></td><td>up to issue</td>
+        </tr>
+        <tr>
+          <td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to file after / before current file</td>
+        </tr>
+        <tr>
+          <td><span>J</span> / <span>K</span> <b>:</b></td><td>jump to next file with a comment after / before current file</td>
+        </tr>
+        <tr>
+          <td></td><th>Side-by-side diff</th>
+        </tr>
+        <tr>
+          <td><span>i</span> <b>:</b></td><td>toggle intra-line diffs</td>
+        </tr>
+        <tr>
+          <td><span>e</span> <b>:</b></td><td>expand all comments</td>
+        </tr>
+        <tr>
+          <td><span>c</span> <b>:</b></td><td>collapse all comments</td>
+        </tr>
+        <tr>
+          <td><span>s</span> <b>:</b></td><td>toggle showing all comments</td>
+        </tr>
+        <tr>
+          <td><span>n</span> / <span>p</span> <b>:</b></td><td>next / previous diff chunk or comment</td>
+        </tr>
+        <tr>
+          <td><span>N</span> / <span>P</span> <b>:</b></td><td>next / previous comment</td>
+        </tr>
+        <tr>
+          <td><span>&lt;Up&gt;</span> / <span>&lt;Down&gt;</span> <b>:</b></td><td>next / previous line</td>
+        </tr>
+      </table>
+    </td>
+    <td>
+      <table>
+        <tr>
+          <td></td><th>Issue</th>
+        </tr>
+        <tr>
+          <td><span>u</span> <b>:</b></td><td>up to list of issues</td>
+        </tr>
+        <tr>
+          <td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to patch after / before current patch</td>
+        </tr>
+        <tr>
+          <td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current patch in side-by-side view</td>
+        </tr>
+        <tr>
+          <td><span>i</span> <b>:</b></td><td>open current patch in unified diff view</td>
+        </tr>
+        <tr><td>&nbsp;</td></tr>
+          <tr><td></td><th>Issue List</th></tr>
+        <tr>
+          <td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to issue after / before current issue</td>
+        </tr>
+        <tr>
+          <td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current issue</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+</table>
+</div>
+<!-- End help window -->
+
+<div align="right">
+
+<div style="float:left; font-size:x-large"><img style="vertical-align:middle" src="/static/chromium-24.png" /> Chromium Code Reviews</div>
+
+
+
+
+<b>ehmaldonado@google.com (ehmaldonado)</b>
+|
+
+<a class="novisit" href="/settings">Settings</a>
+|
+
+
+<a class="novisit" target="_blank"
+   href="http://code.google.com/p/rietveld/wiki/CodeReviewHelp">Help</a>
+
+|
+<a class="novisit" href="http://www.chromium.org/">Chromium Project</a>
+|
+<a class="novisit" href="https://chromium-review.googlesource.com/dashboard/self?polygerrit=1">Gerrit Changes</a>
+|
+
+<a class="novisit" href="https://codereview.chromium.org/_ah/logout?continue=https://accounts.google.com/Logout%3Fcontinue%3Dhttps://appengine.google.com/_ah/logout%253Fcontinue%253Dhttps://google.com/url%25253Fsa%25253DD%252526q%25253Dhttps://codereview.chromium.org/2996643002/diff2/320001:340001/webrtc/call/bitrate_allocator.cc%252526ust%25253D1589664983863431%252526usg%25253DAFQjCNEdFwCcbW7WuU5C4jS0G7o3vM2ySQ%26service%3Dah">Sign out</a>
+
+</div>
+<div class="counter">(145)</div>
+<br />
+<div class="mainmenu">
+  
+  <a href="/" class="active">Issues</a>
+  <a href="/search">Search</a>
+
+</div>
+<div class="mainmenu2">
+  
+  
+    &nbsp;&nbsp;&nbsp;
+    <a href="/mine">My Issues</a>
+    |
+    <a href="/starred">Starred</a>
+    &nbsp;&nbsp;&nbsp;
+    <a href="/all?closed=0">Open</a>
+    |
+    <a href="/all?closed=1">Closed</a>
+    |
+    <a href="/all">All</a>
+  
+
+</div>
+
+<div>
+
+
+<script language="JavaScript" type="text/javascript"><!--
+document.onkeydown = M_keyDown;
+
+logged_in = true;
+
+// -->
+</script>
+
+<div style="float: left;">
+  <h2 style="margin-bottom: 0em; margin-top: 0em;">Delta Between Two Patch Sets: webrtc/call/bitrate_allocator.cc</h2>
+  <div style="margin-top: .2em;">
+    <span id="issue-star-2996643002">
+  
+    
+      <img src="/static/star-dark.gif" width="15" height="15" border="0">
+    
+  
+</span>
+
+    <b>Issue <a href="/2996643002/" onmouseover="M_showPopUp(this, 'popup-issue');" id="upCL">2996643002</a>:</b>
+  BWE allocation strategy 
+  </div>
+  <div style="margin-top: .4em;">
+    <b>Left Patch Set: Documentation and comments handling</b>
+    <span class="extra">
+    Created 2 years, 8 months ago
+    
+    </span>
+  </div>
+  <div style="margin-top: .4em;">
+    <b>Right Patch Set: Comments handling</b>
+    <span class="extra">
+    Created 2 years, 8 months ago
+    
+    </span>
+  </div>
+  <div style="margin-top: .4em">
+    <table>
+      <tr>
+        <td>Left:</td>
+        <td>
+          <select name="left" id="left">
+            <option value="-1">Base</option>
+            
+            <option value="1" >Patch Set 1: None</option>
+            
+            <option value="20001" >Patch Set 2: BWE allocation strategy</option>
+            
+            <option value="40001" >Patch Set 3: BWE allocation strategy</option>
+            
+            <option value="60001" >Patch Set 4: BWE allocation strategy</option>
+            
+            <option value="80001" >Patch Set 5: BWE allocation strategy</option>
+            
+            <option value="100001" >Patch Set 6: .</option>
+            
+            <option value="120001" >Patch Set 7: BWE allocation strategy</option>
+            
+            <option value="140001" >Patch Set 8: BWE allocation strategy</option>
+            
+            <option value="160001" >Patch Set 9: BWE allocation strategy</option>
+            
+            <option value="180001" >Patch Set 10: BWE allocation strategy</option>
+            
+            <option value="200001" >Patch Set 11: BWE allocation strategy</option>
+            
+            <option value="220001" >Patch Set 12: BWE allocation strategy</option>
+            
+            <option value="240001" >Patch Set 13: BWE allocation strategy</option>
+            
+            <option value="260001" >Patch Set 14: BWE allocation strategy</option>
+            
+            <option value="280001" >Patch Set 15: BWE allocation strategy</option>
+            
+            <option value="300001" >Patch Set 16: BWE allocation strategy</option>
+            
+            <option value="320001" selected="selected">Patch Set 17: Documentation and comments handling</option>
+            
+            <option value="340001" >Patch Set 18: Comments handling</option>
+            
+          </select>
+        </td>
+        <td rowspan="2"><input type="button" value="Go" onclick="M_navigateDiff(2996643002, 'webrtc/call/bitrate_allocator.cc')"></td>
+      </tr>
+      <tr>
+        <td>Right:</td>
+        <td>
+          <select name="right" id="right">
+            
+            <option value="1" >Patch Set 1: None</option>
+            
+            <option value="20001" >Patch Set 2: BWE allocation strategy</option>
+            
+            <option value="40001" >Patch Set 3: BWE allocation strategy</option>
+            
+            <option value="60001" >Patch Set 4: BWE allocation strategy</option>
+            
+            <option value="80001" >Patch Set 5: BWE allocation strategy</option>
+            
+            <option value="100001" >Patch Set 6: .</option>
+            
+            <option value="120001" >Patch Set 7: BWE allocation strategy</option>
+            
+            <option value="140001" >Patch Set 8: BWE allocation strategy</option>
+            
+            <option value="160001" >Patch Set 9: BWE allocation strategy</option>
+            
+            <option value="180001" >Patch Set 10: BWE allocation strategy</option>
+            
+            <option value="200001" >Patch Set 11: BWE allocation strategy</option>
+            
+            <option value="220001" >Patch Set 12: BWE allocation strategy</option>
+            
+            <option value="240001" >Patch Set 13: BWE allocation strategy</option>
+            
+            <option value="260001" >Patch Set 14: BWE allocation strategy</option>
+            
+            <option value="280001" >Patch Set 15: BWE allocation strategy</option>
+            
+            <option value="300001" >Patch Set 16: BWE allocation strategy</option>
+            
+            <option value="320001" >Patch Set 17: Documentation and comments handling</option>
+            
+            <option value="340001" selected="selected">Patch Set 18: Comments handling</option>
+            
+          </select>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div style="margin-top: .4em;" class="help">
+    Use n/p to move between diff chunks;
+    N/P to move between comments.
+    
+    <span style="color:red">Draft comments are only viewable by you.</span>
+    
+  </div>
+</div>
+<div style="float: right; color: #333333; background-color: #eeeeec; border: 1px solid lightgray; -moz-border-radius: 5px 5px 5px 5px; padding: 5px;">
+  <div><form method="GET" action="">
+  <label for="id_context">Context:</label>
+  <select id="id_context" name="context" onchange="this.form.submit()">
+    
+      <option value="3"
+      >
+      3 lines</option>
+    
+      <option value="10"
+       selected="selected">
+      10 lines</option>
+    
+      <option value="25"
+      >
+      25 lines</option>
+    
+      <option value="50"
+      >
+      50 lines</option>
+    
+      <option value="75"
+      >
+      75 lines</option>
+    
+      <option value="100"
+      >
+      100 lines</option>
+    
+    <option value=""
+	    >
+      Whole file</option>
+  </select>
+  <label for="id_column_width">Column Width:</label>
+  <input type="text" value="80" id="id_column_width"
+	 name="column_width" size="2">
+  <label for="id_tab_spaces">Tab Spaces:</label>
+  <input type="text" value="8" id="id_tab_spaces"
+	 name="tab_spaces" size="2">
+  <input type="submit" value="Adjust View" />
+</form>
+</div>
+  <div>
+    Jump to: <select onchange="M_jumpToPatch(this, 2996643002, '320001:340001', false, 'diff2');">
+      
+        <option value="webrtc/api/peerconnectioninterface.h"
+         >webrtc/api/peerconnectioninterface.h</option>
+      
+        <option value="webrtc/api/peerconnectionproxy.h"
+         >webrtc/api/peerconnectionproxy.h</option>
+      
+        <option value="webrtc/audio/audio_send_stream.cc"
+         >webrtc/audio/audio_send_stream.cc</option>
+      
+        <option value="webrtc/call/bitrate_allocator.h"
+         >webrtc/call/bitrate_allocator.h</option>
+      
+        <option value="webrtc/call/bitrate_allocator.cc"
+          selected="selected">webrtc/call/bitrate_allocator.cc</option>
+      
+        <option value="webrtc/call/call.h"
+         >webrtc/call/call.h</option>
+      
+        <option value="webrtc/call/call.cc"
+         >webrtc/call/call.cc</option>
+      
+        <option value="webrtc/examples/BUILD.gn"
+         >webrtc/examples/BUILD.gn</option>
+      
+        <option value="webrtc/examples/objc/AppRTCMobile/ARDAppClient.m"
+         >webrtc/examples/objc/AppRTCMobile/ARDAppClient.m</option>
+      
+        <option value="webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.h"
+         >webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.h</option>
+      
+        <option value="webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm"
+         >webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm</option>
+      
+        <option value="webrtc/examples/objc/AppRTCMobile/ios/ARDAppDelegate.m"
+         >webrtc/examples/objc/AppRTCMobile/ios/ARDAppDelegate.m</option>
+      
+        <option value="webrtc/modules/pacing/paced_sender.h"
+         >webrtc/modules/pacing/paced_sender.h</option>
+      
+        <option value="webrtc/modules/pacing/paced_sender.cc"
+         >webrtc/modules/pacing/paced_sender.cc</option>
+      
+        <option value="webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h"
+         >webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h</option>
+      
+        <option value="webrtc/pc/peerconnection.h"
+         >webrtc/pc/peerconnection.h</option>
+      
+        <option value="webrtc/pc/peerconnection.cc"
+         >webrtc/pc/peerconnection.cc</option>
+      
+        <option value="webrtc/rtc_base/BUILD.gn"
+         >webrtc/rtc_base/BUILD.gn</option>
+      
+        <option value="webrtc/rtc_base/bitrateallocationstrategy.h"
+         >webrtc/rtc_base/bitrateallocationstrategy.h</option>
+      
+        <option value="webrtc/rtc_base/bitrateallocationstrategy.cc"
+         >webrtc/rtc_base/bitrateallocationstrategy.cc</option>
+      
+        <option value="webrtc/sdk/BUILD.gn"
+         >webrtc/sdk/BUILD.gn</option>
+      
+        <option value="webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm"
+         >webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm</option>
+      
+        <option value="webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCPeerConnection.mm"
+         >webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCPeerConnection.mm</option>
+      
+        <option value="webrtc/sdk/objc/Framework/Headers/WebRTC/RTCBitrateAllocationStrategy.h"
+         >webrtc/sdk/objc/Framework/Headers/WebRTC/RTCBitrateAllocationStrategy.h</option>
+      
+        <option value="webrtc/sdk/objc/Framework/Headers/WebRTC/RTCPeerConnection.h"
+         >webrtc/sdk/objc/Framework/Headers/WebRTC/RTCPeerConnection.h</option>
+      
+        <option value="webrtc/video/video_send_stream.cc"
+         >webrtc/video/video_send_stream.cc</option>
+      
+        <option value="webrtc/voice_engine/channel.cc"
+         >webrtc/voice_engine/channel.cc</option>
+      
+    </select>
+  </div>
+  <div>
+    
+    Left: <a href="/2996643002/diff/320001/webrtc/call/bitrate_allocator.cc?context=10&column_width=80&tab_spaces=8"
+             title="View regular side by side diff">Side by side diff</a>
+          |
+          <a href="/download/issue2996643002_320001_330004.diff"
+             title="Download patch for webrtc/call/bitrate_allocator.cc">Download</a>
+          <br/>
+    
+    
+    Right: <a href="/2996643002/diff/340001/webrtc/call/bitrate_allocator.cc?context=10&column_width=80&tab_spaces=8"
+              title="View regular side by side diff">Side by side diff</a>
+           |
+           <a href="/download/issue2996643002_340001_350004.diff"
+             title="Download patch for webrtc/call/bitrate_allocator.cc">Download</a>
+    
+  </div>
+</div>
+<div style="clear: both;"></div>
+
+
+<div class="code" style="margin-top: 1.3em; display: table; margin-left: auto; margin-right: auto;">
+<div class="codenav">
+
+
+<span class="disabled">&laquo; no previous file with change/comment</span>
+|
+
+<a id="prevFile"
+   href="/2996643002/diff2/320001:340001/webrtc/call/bitrate_allocator.h?context=10&column_width=80&tab_spaces=8">
+&laquo; webrtc/call/bitrate_allocator.h</a> ('k')
+|
+
+<link rel="prerender"
+   href="/2996643002/diff2/320001:340001/webrtc/call/call.h?context=10&column_width=80&tab_spaces=8"></link>
+<a id="nextFile"
+   href="/2996643002/diff2/320001:340001/webrtc/call/call.h?context=10&column_width=80&tab_spaces=8">
+webrtc/call/call.h &raquo;</a> ('j')
+|
+
+<span class="disabled">no next file with change/comment &raquo;</span>
+<br/>
+<a href="javascript:if (intraLineDiff) intraLineDiff.toggle()">
+Toggle Intra-line Diffs</a> ('i')
+|
+<a href="javascript:M_expandAllInlineComments()">Expand Comments</a> ('e')
+|
+<a href="javascript:M_collapseAllInlineComments()">Collapse Comments</a> ('c')
+|
+<a name="show-all-inline"
+   style="display:none"
+   href="javascript:M_showAllInlineComments()">Show Comments</a>
+<a name="hide-all-inline"
+   href="javascript:M_hideAllInlineComments()">Hide Comments</a> ('s')
+</div>
+<div style="position:relative" id="table-top">
+
+<span id="hook-sel" style="display:none;"></span>
+
+<table border="0" cellpadding="0" cellspacing="0" id="thecode" width="100%">
+
+<tr><th>LEFT</th><th>RIGHT</th></tr>
+
+
+<tr id="pair-1"><td class="oldequal" id="oldcode1">   1 /*</td><td class="newequal" id="newcode1">   1 /*</td></tr>
+<tr class="inline-comments"><td id="old-line-1"></td><td id="new-line-1"></td></tr>
+<tr id="pair-2"><td class="oldequal" id="oldcode2">   2  *  Copyright (c) 2015 The WebRTC project authors. All Rights Reserved.</td><td class="newequal" id="newcode2">   2  *  Copyright (c) 2015 The WebRTC project authors. All Rights Reserved.</td></tr>
+<tr class="inline-comments"><td id="old-line-2"></td><td id="new-line-2"></td></tr>
+<tr id="pair-3"><td class="oldequal" id="oldcode3">   3  *</td><td class="newequal" id="newcode3">   3  *</td></tr>
+<tr class="inline-comments"><td id="old-line-3"></td><td id="new-line-3"></td></tr>
+<tr id="pair-4"><td class="oldequal" id="oldcode4">   4  *  Use of this source code is governed by a BSD-style license</td><td class="newequal" id="newcode4">   4  *  Use of this source code is governed by a BSD-style license</td></tr>
+<tr class="inline-comments"><td id="old-line-4"></td><td id="new-line-4"></td></tr>
+<tr id="pair-5"><td class="oldequal" id="oldcode5">   5  *  that can be found in the LICENSE file in the root of the source</td><td class="newequal" id="newcode5">   5  *  that can be found in the LICENSE file in the root of the source</td></tr>
+<tr class="inline-comments"><td id="old-line-5"></td><td id="new-line-5"></td></tr>
+<tr id="pair-6"><td class="oldequal" id="oldcode6">   6  *  tree. An additional intellectual property rights grant can be found</td><td class="newequal" id="newcode6">   6  *  tree. An additional intellectual property rights grant can be found</td></tr>
+<tr class="inline-comments"><td id="old-line-6"></td><td id="new-line-6"></td></tr>
+<tr id="pair-7"><td class="oldequal" id="oldcode7">   7  *  in the file PATENTS.  All contributing project authors may</td><td class="newequal" id="newcode7">   7  *  in the file PATENTS.  All contributing project authors may</td></tr>
+<tr class="inline-comments"><td id="old-line-7"></td><td id="new-line-7"></td></tr>
+<tr id="pair-8"><td class="oldequal" id="oldcode8">   8  *  be found in the AUTHORS file in the root of the source tree.</td><td class="newequal" id="newcode8">   8  *  be found in the AUTHORS file in the root of the source tree.</td></tr>
+<tr class="inline-comments"><td id="old-line-8"></td><td id="new-line-8"></td></tr>
+<tr id="pair-9"><td class="oldequal" id="oldcode9">   9  *</td><td class="newequal" id="newcode9">   9  *</td></tr>
+<tr class="inline-comments"><td id="old-line-9"></td><td id="new-line-9"></td></tr>
+<tr id="pair-10"><td class="oldequal" id="oldcode10">  10  */</td><td class="newequal" id="newcode10">  10  */</td></tr>
+<tr class="inline-comments"><td id="old-line-10"></td><td id="new-line-10"></td></tr>
+<tr id="skip-10"><td colspan="2" align="center" style="background:lightblue">(...skipping <span id="skipcount-10">234</span> matching lines...) <span id="skiplinks-10"><a href="javascript:M_expandSkipped(11, 244, 't', 10)">Expand 10 before</a> | <a href="javascript:M_expandSkipped(11, 244, 'a', 10)">Expand all</a> | <a href="javascript:M_expandSkipped(11, 244, 'b', 10)">Expand 10 after</a></span>  <span id="skiploading-10" style="visibility:hidden;">Loading...</span></td></tr>
+<tr id="pair-245"><td class="oldequal" id="oldcode245"> 245 </td><td class="newequal" id="newcode245"> 245 </td></tr>
+<tr class="inline-comments"><td id="old-line-245"></td><td id="new-line-245"></td></tr>
+<tr id="pair-246"><td class="oldequal" id="oldcode246"> 246 BitrateAllocator::ObserverAllocation BitrateAllocator::AllocateBitrates(</td><td class="newequal" id="newcode246"> 246 BitrateAllocator::ObserverAllocation BitrateAllocator::AllocateBitrates(</td></tr>
+<tr class="inline-comments"><td id="old-line-246"></td><td id="new-line-246"></td></tr>
+<tr id="pair-247"><td class="oldequal" id="oldcode247"> 247     uint32_t bitrate) {</td><td class="newequal" id="newcode247"> 247     uint32_t bitrate) {</td></tr>
+<tr class="inline-comments"><td id="old-line-247"></td><td id="new-line-247"></td></tr>
+<tr id="pair-248"><td class="oldequal" id="oldcode248"> 248   RTC_DCHECK_CALLED_SEQUENTIALLY(&amp;sequenced_checker_);</td><td class="newequal" id="newcode248"> 248   RTC_DCHECK_CALLED_SEQUENTIALLY(&amp;sequenced_checker_);</td></tr>
+<tr class="inline-comments"><td id="old-line-248"></td><td id="new-line-248"></td></tr>
+<tr id="pair-249"><td class="oldequal" id="oldcode249"> 249   if (bitrate_observer_configs_.empty())</td><td class="newequal" id="newcode249"> 249   if (bitrate_observer_configs_.empty())</td></tr>
+<tr class="inline-comments"><td id="old-line-249"></td><td id="new-line-249"></td></tr>
+<tr id="pair-250"><td class="oldequal" id="oldcode250"> 250     return ObserverAllocation();</td><td class="newequal" id="newcode250"> 250     return ObserverAllocation();</td></tr>
+<tr class="inline-comments"><td id="old-line-250"></td><td id="new-line-250"></td></tr>
+<tr id="pair-251"><td class="oldequal" id="oldcode251"> 251 </td><td class="newequal" id="newcode251"> 251 </td></tr>
+<tr class="inline-comments"><td id="old-line-251"></td><td id="new-line-251"></td></tr>
+<tr id="pair-252"><td class="oldequal" id="oldcode252"> 252   if (bitrate_allocation_strategy_ != nullptr) {</td><td class="newequal" id="newcode252"> 252   if (bitrate_allocation_strategy_ != nullptr) {</td></tr>
+<tr class="inline-comments"><td id="old-line-252"></td><td id="new-line-252"></td></tr>
+<tr id="pair-253"><td class="oldequal" id="oldcode253"> 253     std::vector&lt;const rtc::BitrateAllocationStrategy::TrackConfig*&gt;</td><td class="newequal" id="newcode253"> 253     std::vector&lt;const rtc::BitrateAllocationStrategy::TrackConfig*&gt;</td></tr>
+<tr class="inline-comments"><td id="old-line-253"></td><td id="new-line-253"></td></tr>
+<tr id="pair-254"><td class="oldequal" id="oldcode254"> 254         track_configs(bitrate_observer_configs_.size());</td><td class="newequal" id="newcode254"> 254         track_configs(bitrate_observer_configs_.size());</td></tr>
+<tr class="inline-comments"><td id="old-line-254"></td><td id="new-line-254"></td></tr>
+<tr name="hook" id="pair-255"><td class="oldreplace1" id="oldcode255"><span class="oldlight"> <u>255</u> </span><span class="olddark">    for (auto it = bitrate_observer_configs_.begin();</span></td><td class="newreplace1" id="newcode255"><span class="newlight"> <u>255</u> </span><span class="newdark">    int i = 0;</span></td></tr>
+<tr class="inline-comments"><td id="old-line-255"></td><td id="new-line-255"></td></tr>
+<tr id="pair-256"><td class="oldreplace1" id="oldcode256"><span class="oldlight"> <u>256</u> </span><span class="olddark">         it != bitrate_observer_configs_.end(); ++it) {</span></td><td class="newreplace1" id="newcode256"><span class="newlight"> <u>256</u> </span><span class="newdark">    for (const auto&amp; c : bitrate_observer_configs_) {</span></td></tr>
+<tr class="inline-comments"><td id="old-line-256"></td><td id="new-line-256"></td></tr>
+<tr id="pair-257"><td class="oldreplace1" id="oldcode257"><span class="oldlight"> <u>257</u> </span><span class="olddark">      track_configs[it - bitrate_observer_configs_.begin()] = &amp;*it;</span></td><td class="newreplace1" id="newcode257"><span class="newlight"> <u>257</u> </span><span class="newdark">      track_configs[i++] = &amp;c;</span></td></tr>
+<tr class="inline-comments"><td id="old-line-257"></td><td id="new-line-257"></td></tr>
+<tr id="pair-258"><td class="oldequal" id="oldcode258"> 258     }</td><td class="newequal" id="newcode258"> 258     }</td></tr>
+<tr class="inline-comments" name="hook"><td id="old-line-258">
+<div class="comment-border " name="comment-border">
+<div class="inline-comment-title" onclick="M_switchInlineComment(0, 258, 'a')">
+<b>Taylor Brandstetter</b>
+
+2017/09/15 01:24:41
+<span id="inline-preview-0-258-a"
+  class="extra" name="inline-preview"
+  >nit: I think a foreach style loop would still be m</span>
+</div>
+<div id="inline-comment-0-258-a"
+     class="inline-comment"
+     name="inline-comment"
+     style="display: none">
+
+
+<div name="comment-text-0-258-a"
+id="comment-text-0-258-a-0"
+class="comment-text"
+
+>nit: I think a foreach style loop would still be more readable:
+
+int i = 0;
+for (const auto&amp; c : bitrate_observer_configs_) {
+  track_configs[i++] = &amp;c;
+}
+
+Or you could even do this if you wanna be fancy:
+
+std::transform(bitrate_observer_configs_.begin(), 
+               bitrate_observer_configs_.end(),
+               track_configs.begin(),
+               [](const rtc::BitrateAllocationStrategy::TrackConfig&amp; c) { return
+&amp;c; });
+</div>
+
+</div>
+</div>
+
+<div class="comment-border " name="comment-border">
+<div class="inline-comment-title" onclick="M_switchInlineComment(1, 258, 'a')">
+<b>alexnarest</b>
+
+2017/09/15 08:29:39
+<span id="inline-preview-1-258-a"
+  class="extra" name="inline-preview"
+  >Done.</span>
+</div>
+<div id="inline-comment-1-258-a"
+     class="inline-comment"
+     name="inline-comment"
+     style="display: none">
+
+
+<div name="comment-hide-1-258-a"><a class="comment-hide-link" id="comment-hide-link-1-258-a-0" href="javascript:M_switchQuotedText(1, 0, 258, 'a')">Show quoted text</a></div>
+
+<div name="comment-text-1-258-a"
+id="comment-text-1-258-a-0"
+class="comment-text-quoted"
+style="display: none"
+>On 2017/09/15 01:24:41, Taylor Brandstetter wrote:
+&gt; nit: I think a foreach style loop would still be more readable:
+&gt; 
+&gt; int i = 0;
+&gt; for (const auto&amp; c : bitrate_observer_configs_) {
+&gt;   track_configs[i++] = &amp;c;
+&gt; }
+&gt; 
+&gt; Or you could even do this if you wanna be fancy:
+&gt; 
+&gt; std::transform(bitrate_observer_configs_.begin(), 
+&gt;                bitrate_observer_configs_.end(),
+&gt;                track_configs.begin(),
+&gt;                [](const rtc::BitrateAllocationStrategy::TrackConfig&amp; c) {
+return
+&gt; &amp;c; });
+
+</div>
+
+
+<div name="comment-text-1-258-a"
+id="comment-text-1-258-a-1"
+class="comment-text"
+
+>Done.
+</div>
+
+</div>
+</div>
+
+<div class="comment-border" style="padding: 0"></div>
+</td><td id="new-line-258"></td></tr>
+<tr id="pair-259"><td class="oldequal" id="oldcode259"> 259     std::vector&lt;uint32_t&gt; track_allocations =</td><td class="newequal" id="newcode259"> 259     std::vector&lt;uint32_t&gt; track_allocations =</td></tr>
+<tr class="inline-comments"><td id="old-line-259"></td><td id="new-line-259"></td></tr>
+<tr id="pair-260"><td class="oldequal" id="oldcode260"> 260         bitrate_allocation_strategy_-&gt;AllocateBitrates(bitrate, track_configs);</td><td class="newequal" id="newcode260"> 260         bitrate_allocation_strategy_-&gt;AllocateBitrates(bitrate, track_configs);</td></tr>
+<tr class="inline-comments"><td id="old-line-260"></td><td id="new-line-260"></td></tr>
+<tr id="pair-261"><td class="oldequal" id="oldcode261"> 261     // The strategy should return allocation for all tracks.</td><td class="newequal" id="newcode261"> 261     // The strategy should return allocation for all tracks.</td></tr>
+<tr class="inline-comments"><td id="old-line-261"></td><td id="new-line-261"></td></tr>
+<tr id="pair-262"><td class="oldequal" id="oldcode262"> 262     RTC_CHECK(track_allocations.size() == bitrate_observer_configs_.size());</td><td class="newequal" id="newcode262"> 262     RTC_CHECK(track_allocations.size() == bitrate_observer_configs_.size());</td></tr>
+<tr class="inline-comments"><td id="old-line-262"></td><td id="new-line-262"></td></tr>
+<tr id="pair-263"><td class="oldequal" id="oldcode263"> 263     ObserverAllocation allocation;</td><td class="newequal" id="newcode263"> 263     ObserverAllocation allocation;</td></tr>
+<tr class="inline-comments"><td id="old-line-263"></td><td id="new-line-263"></td></tr>
+<tr id="pair-264"><td class="oldequal" id="oldcode264"> 264     auto track_allocations_it = track_allocations.begin();</td><td class="newequal" id="newcode264"> 264     auto track_allocations_it = track_allocations.begin();</td></tr>
+<tr class="inline-comments"><td id="old-line-264"></td><td id="new-line-264"></td></tr>
+<tr id="pair-265"><td class="oldequal" id="oldcode265"> 265     for (const auto&amp; observer_config : bitrate_observer_configs_) {</td><td class="newequal" id="newcode265"> 265     for (const auto&amp; observer_config : bitrate_observer_configs_) {</td></tr>
+<tr class="inline-comments"><td id="old-line-265"></td><td id="new-line-265"></td></tr>
+<tr id="pair-266"><td class="oldequal" id="oldcode266"> 266       allocation[observer_config.observer] = *track_allocations_it++;</td><td class="newequal" id="newcode266"> 266       allocation[observer_config.observer] = *track_allocations_it++;</td></tr>
+<tr class="inline-comments"><td id="old-line-266"></td><td id="new-line-266"></td></tr>
+<tr id="pair-267"><td class="oldequal" id="oldcode267"> 267     }</td><td class="newequal" id="newcode267"> 267     }</td></tr>
+<tr class="inline-comments"><td id="old-line-267"></td><td id="new-line-267"></td></tr>
+<tr id="pair-268"><td class="oldequal" id="oldcode268"> 268     return allocation;</td><td class="newequal" id="newcode268"> 268     return allocation;</td></tr>
+<tr class="inline-comments"><td id="old-line-268"></td><td id="new-line-268"></td></tr>
+<tr id="skip-268"><td colspan="2" align="center" style="background:lightblue">(...skipping <span id="skipcount-268">190</span> matching lines...) <span id="skiplinks-268"><a href="javascript:M_expandSkipped(269, 458, 't', 268)">Expand 10 before</a> | <a href="javascript:M_expandSkipped(269, 458, 'a', 268)">Expand all</a> | <a href="javascript:M_expandSkipped(269, 458, 'b', 268)">Expand 10 after</a></span>  <span id="skiploading-268" style="visibility:hidden;">Loading...</span></td></tr>
+<tr id="pair-459"><td class="oldequal" id="oldcode459"> 459       static_cast&lt;uint32_t&gt;(bitrate_observer_configs_.size());</td><td class="newequal" id="newcode459"> 459       static_cast&lt;uint32_t&gt;(bitrate_observer_configs_.size());</td></tr>
+<tr class="inline-comments"><td id="old-line-459"></td><td id="new-line-459"></td></tr>
+<tr id="pair-460"><td class="oldequal" id="oldcode460"> 460   for (const auto&amp; observer_config : bitrate_observer_configs_) {</td><td class="newequal" id="newcode460"> 460   for (const auto&amp; observer_config : bitrate_observer_configs_) {</td></tr>
+<tr class="inline-comments"><td id="old-line-460"></td><td id="new-line-460"></td></tr>
+<tr id="pair-461"><td class="oldequal" id="oldcode461"> 461     if (observer_config.min_bitrate_bps + extra_bitrate_per_observer &lt;</td><td class="newequal" id="newcode461"> 461     if (observer_config.min_bitrate_bps + extra_bitrate_per_observer &lt;</td></tr>
+<tr class="inline-comments"><td id="old-line-461"></td><td id="new-line-461"></td></tr>
+<tr id="pair-462"><td class="oldequal" id="oldcode462"> 462         MinBitrateWithHysteresis(observer_config)) {</td><td class="newequal" id="newcode462"> 462         MinBitrateWithHysteresis(observer_config)) {</td></tr>
+<tr class="inline-comments"><td id="old-line-462"></td><td id="new-line-462"></td></tr>
+<tr id="pair-463"><td class="oldequal" id="oldcode463"> 463       return false;</td><td class="newequal" id="newcode463"> 463       return false;</td></tr>
+<tr class="inline-comments"><td id="old-line-463"></td><td id="new-line-463"></td></tr>
+<tr id="pair-464"><td class="oldequal" id="oldcode464"> 464     }</td><td class="newequal" id="newcode464"> 464     }</td></tr>
+<tr class="inline-comments"><td id="old-line-464"></td><td id="new-line-464"></td></tr>
+<tr id="pair-465"><td class="oldequal" id="oldcode465"> 465   }</td><td class="newequal" id="newcode465"> 465   }</td></tr>
+<tr class="inline-comments"><td id="old-line-465"></td><td id="new-line-465"></td></tr>
+<tr id="pair-466"><td class="oldequal" id="oldcode466"> 466   return true;</td><td class="newequal" id="newcode466"> 466   return true;</td></tr>
+<tr class="inline-comments"><td id="old-line-466"></td><td id="new-line-466"></td></tr>
+<tr id="pair-467"><td class="oldequal" id="oldcode467"> 467 }</td><td class="newequal" id="newcode467"> 467 }</td></tr>
+<tr class="inline-comments"><td id="old-line-467"></td><td id="new-line-467"></td></tr>
+<tr id="pair-468"><td class="oldequal" id="oldcode468"> 468 }  // namespace webrtc</td><td class="newequal" id="newcode468"> 468 }  // namespace webrtc</td></tr>
+<tr class="inline-comments"><td id="old-line-468"></td><td id="new-line-468"></td></tr>
+
+
+
+<tr><th>LEFT</th><th>RIGHT</th></tr>
+
+</table>
+
+</div>
+
+<div class="codenav">
+
+<a id="prevFile"
+   href="/2996643002/diff2/320001:340001/webrtc/call/bitrate_allocator.h?context=10&column_width=80&tab_spaces=8">
+&laquo; webrtc/call/bitrate_allocator.h</a> ('k')
+|
+
+<link rel="prerender"
+   href="/2996643002/diff2/320001:340001/webrtc/call/call.h?context=10&column_width=80&tab_spaces=8"></link>
+<a id="nextFile"
+   href="/2996643002/diff2/320001:340001/webrtc/call/call.h?context=10&column_width=80&tab_spaces=8">
+webrtc/call/call.h &raquo;</a> ('j')
+|
+<a href="javascript:if (intraLineDiff) intraLineDiff.toggle()">
+Toggle Intra-line Diffs</a> ('i')
+|
+<a href="javascript:M_expandAllInlineComments()">Expand Comments</a> ('e')
+|
+<a href="javascript:M_collapseAllInlineComments()">Collapse Comments</a> ('c')
+|
+<a href="javascript:M_toggleAllInlineComments()">
+Toggle Comments</a> ('s')
+</div>
+
+</div>
+<script language="JavaScript" type="text/javascript"><!--
+
+var old_snapshot = "new";
+
+var new_snapshot = "new";
+var intraLineDiff = new M_IntraLineDiff();
+var hookState = new M_HookState(window);
+hookState.updateHooks();
+
+
+var skipped_lines_url = ('/2996643002/diff2_skipped_lines/320001:340001/350004/');
+
+// -->
+</script>
+
+
+</div>
+
+  
+    <div class="popup" id="popup-issue">
+      <b>Issue 2996643002: BWE allocation strategy
+    </b><br/>
+      Created 2 years, 9 months ago by alexnarest<br/>
+      Modified 2 years, 7 months ago<br/>
+      Reviewers: stefan-webrtc, nisse-webrtc, Taylor Brandstetter<br/>
+      Base URL: <br/>
+      Comments: 90
+      
+    </div>
+  
+
+
+<p></p>
+<div style="float: left;">
+  <a target="_blank" href="http://code.google.com/appengine/"><img border="0"
+   src="/static/appengine-noborder-120x30.gif"
+   alt="Powered by Google App Engine" /></a>
+</div>
+
+<div class="extra" style="font-size: 9pt; float: right; text-align: right;">
+  <div style="margin-top: .3em;">This is Rietveld <a href='http://code.google.com/p/rietveld/source/list'>408576698
+</a></div>
+</div>
+
+
+<script>
+  // Google Analytics.
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-55762617-11', {
+    'allowLinker': true,
+    'siteSpeedSampleRate': 100
+  });
+  ga('require', 'linker');
+  ga('linker:autoLink',
+     ['chromiumcodereview.appspot.com', 'codereview.chromium.org'] );
+  ga('send', 'pageview');
+
+  // CRDX Feedback button.
+  (function(i,s,o,g,r,a,m){i['CrDXObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://storage.googleapis.com/crdx-feedback.appspot.com/feedback.js','crdx');
+
+  crdx('setFeedbackButtonLink',
+      'https://bugs.chromium.org/p/chromium/issues/entry?cc=andybons@chromium.org&components=Infra%3ECodereview%3ERietveld&labels=Infra-DX');
+</script>
+
+
+</body>
+</html>

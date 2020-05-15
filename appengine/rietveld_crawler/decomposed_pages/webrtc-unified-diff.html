@@ -1,0 +1,395 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>
+    
+    
+      talk/app/webrtc/objc/avfoundationvideocapturer.mm -
+    
+    
+      Issue 52579004: Handle iOS devices with no rear-facing camera -
+    
+    Code Review
+  </title>
+<link href="/static/favicon.ico" rel="icon"/>
+<link href="/static/styles.css?v=245c2c2-tainted
+" rel="stylesheet" type="text/css"/>
+<script src="/static/autocomplete/lib/jquery.js" type="text/javascript"></script>
+<script src="/static/script.js?v=245c2c2-tainted
+" type="text/javascript"></script>
+
+
+
+
+
+<!-- head block to insert js/css for forms processing -->
+<!-- /head -->
+</head>
+<body onunload="M_unloadPage();">
+<!-- Begin help window -->
+<script type="text/javascript"><!--
+var xsrfToken = '74cb3d30ad576a459de02f4e158f878d';
+var helpDisplayed = false;
+document.onclick = M_clickCommon;
+var media_url = "/static/";
+var base_url = "/";
+
+var publish_link = "/52579004/publish";
+
+// -->
+</script>
+<div id="help" style="display: none;">
+<div style="font-size: medium; text-align: center;">Keyboard Shortcuts</div>
+<hr/>
+<table class="shortcuts">
+<tr valign="top">
+<td>
+<table>
+<tr>
+<td></td><th>File</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to issue</td>
+</tr>
+<tr>
+<td><span>m</span> <b>:</b></td><td>publish + mail comments</td>
+</tr>
+<tr>
+<td><span>M</span> <b>:</b></td><td>edit review message</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to file after / before current file</td>
+</tr>
+<tr>
+<td><span>J</span> / <span>K</span> <b>:</b></td><td>jump to next file with a comment after / before current file</td>
+</tr>
+<tr>
+<td></td><th>Side-by-side diff</th>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>toggle intra-line diffs</td>
+</tr>
+<tr>
+<td><span>e</span> <b>:</b></td><td>expand all comments</td>
+</tr>
+<tr>
+<td><span>c</span> <b>:</b></td><td>collapse all comments</td>
+</tr>
+<tr>
+<td><span>s</span> <b>:</b></td><td>toggle showing all comments</td>
+</tr>
+<tr>
+<td><span>n</span> / <span>p</span> <b>:</b></td><td>next / previous diff chunk or comment</td>
+</tr>
+<tr>
+<td><span>N</span> / <span>P</span> <b>:</b></td><td>next / previous comment</td>
+</tr>
+<tr>
+<td><span>&lt;Up&gt;</span> / <span>&lt;Down&gt;</span> <b>:</b></td><td>next / previous line</td>
+</tr>
+<tr>
+<td><span>&lt;Enter&gt;</span> <b>:</b></td><td>respond to / edit current comment</td>
+</tr>
+<tr>
+<td><span>d</span> <b>:</b></td><td>mark current comment as done</td>
+</tr>
+</table>
+</td>
+<td>
+<table>
+<tr>
+<td></td><th>Issue</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to list of issues</td>
+</tr>
+<tr>
+<td><span>m</span> <b>:</b></td><td>publish + mail comments</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to patch after / before current patch</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current patch in side-by-side view</td>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>open current patch in unified diff view</td>
+</tr>
+<tr><td> </td></tr>
+<tr><td></td><th>Issue List</th></tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to issue after / before current issue</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current issue</td>
+</tr>
+<tr>
+<td><span>#</span> <b>:</b></td>
+<td>close issue</td>
+</tr>
+<tr><td> </td></tr>
+<tr>
+<td></td><th>Comment/message editing</th>
+</tr>
+<tr>
+<td><span>&lt;Ctrl&gt;</span> + <span>s</span> or <span>&lt;Ctrl&gt;</span> + <span>Enter</span> <b>:</b></td><td>save comment</td>
+</tr>
+<tr>
+<td><span>&lt;Esc&gt;</span> <b>:</b></td><td>cancel edit</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<!-- End help window -->
+<div style="float:left; font-size:x-large"><img src="/static/chromium-24.png" style="vertical-align:middle"/> WebRTC Code Reviews</div>
+
+<br/>
+
+
+<div>
+<script language="JavaScript" type="text/javascript"><!--
+document.onkeydown = M_keyDown;
+
+logged_in = true;
+
+// -->
+</script>
+<!-- Form used by in-line comment JS; XXX filled in by JS code -->
+<form action="/inline_draft" id="dainlineform" method="post" style="display: none;">
+<div class="comment-border">
+<input name="snapshot" type="hidden" value="XXX"/>
+<input name="lineno" type="hidden" value="XXX"/>
+<input name="side" type="hidden" value="XXX"/>
+<input name="issue" type="hidden" value="52579004"/>
+<input name="patchset" type="hidden" value="60001"/>
+<input name="patch" type="hidden" value="70003"/>
+<textarea name="text" rows="10" style="width:96%"></textarea><br/>
+<input name="save" onclick="return M_submitInlineComment(this.form);" type="submit" value="Save"/>
+<input name="cancel" onclick="M_removeTempInlineComment(this.form)" type="reset" value="Cancel"/>
+</div>
+<div class="comment-border" style="padding: 0pt;"></div>
+</form>
+<a id="resizer" style="display:none;cursor:pointer"><img src="/static/zippyplus.gif"/></a>
+<div style="float: left;">
+<h2 style="margin-bottom: 0em; margin-top: 0em;">Unified Diff: talk/app/webrtc/objc/avfoundationvideocapturer.mm</h2>
+<div style="margin-top: .2em;">
+<b>Issue <a href="/52579004/" id="upCL" onmouseover="M_showPopUp(this, 'popup-issue');">52579004</a>:</b>
+  Handle iOS devices with no rear-facing camera 
+  <span class="extra">Base URL: https://chromium.googlesource.com/external/webrtc.git@master</span></div>
+<div style="margin-top: .4em;">
+<b>Patch Set: Updates based on feedback</b>
+<span class="extra">
+    Created 4 years, 8 months ago
+    
+    </span>
+</div>
+
+</div>
+<div style="float: right; color: #333333; background-color: #eeeeec; border: 1px solid lightgray; -moz-border-radius: 5px 5px 5px 5px; padding: 5px;">
+<div>
+    Jump to: <select onchange="M_jumpToPatch(this, 52579004, 60001, true);">
+<option value="70001">talk/app/webrtc/objc/RTCAVFoundationVideoSource.mm</option>
+<option value="70002">talk/app/webrtc/objc/avfoundationvideocapturer.h</option>
+<option selected="selected" value="70003">talk/app/webrtc/objc/avfoundationvideocapturer.mm</option>
+<option value="70004">talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h</option>
+</select>
+</div>
+<div style="margin-top: 5px;">
+<a href="/52579004/diff/60001/talk/app/webrtc/objc/avfoundationvideocapturer.mm">
+    View side-by-side diff with in-line comments</a>
+</div>
+
+
+</div>
+<div style="clear: both;"></div>
+<div class="code" style="margin-top: 1.3em; display: table; margin-left: auto; margin-right: auto;">
+<div class="codenav">
+<span class="disabled">« no previous file with comments</span>
+|
+
+<a href="/52579004/patch/60001/70002" id="prevFile">
+« talk/app/webrtc/objc/avfoundationvideocapturer.h</a> ('k')
+|
+
+<link href="/52579004/patch/60001/70004" rel="prerender"/>
+<a href="/52579004/patch/60001/70004" id="nextFile">
+talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h »</a> ('j')
+|
+
+<span class="disabled">no next file with comments »</span>
+<br/>
+<a href="javascript:M_expandAllInlineComments()">Expand Comments</a> ('e')
+|
+<a href="javascript:M_collapseAllInlineComments()">Collapse Comments</a> ('c')
+|
+<a href="javascript:M_showAllInlineComments()" name="show-all-inline" style="display:none">Show Comments</a>
+<a href="javascript:M_hideAllInlineComments()" name="hide-all-inline">Hide Comments</a> ('s')
+</div>
+<div id="table-top" style="position:relative">
+<span id="hook-sel" style="display:none;"></span>
+<table cellpadding="0" cellspacing="0" id="thecode" ondblclick="M_handleTableDblClick(event)" ontouchend="M_handleTableTouchEnd(event)" ontouchmove="M_handleTableTouchMove(event)" ontouchstart="M_handleTableTouchStart(event)" style="padding: 5px;">
+<tr><td class="udiff">Index: talk/app/webrtc/objc/avfoundationvideocapturer.mm
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff">diff --git a/talk/app/webrtc/objc/avfoundationvideocapturer.mm b/talk/app/webrtc/objc/avfoundationvideocapturer.mm
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff">index d68fdff79a087a7914424600d4185b141656fe5b..fc324fa8cd2d8e377deb5cef7706b6bdaa3842c5 100644
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff udiffremove">--- a/talk/app/webrtc/objc/avfoundationvideocapturer.mm
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff udiffadd">+++ b/talk/app/webrtc/objc/avfoundationvideocapturer.mm
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff">@@ -56,6 +56,7 @@ static dispatch_queue_t kBackgroundQueue = nil;
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff" id="oldcode56"> @property(nonatomic, readonly) AVCaptureSession* captureSession;
+</td></tr><tr class="inline-comments"><td id="old-line-56"></td></tr><tr><td class="udiff" id="oldcode57"> @property(nonatomic, readonly) BOOL isRunning;
+</td></tr><tr class="inline-comments"><td id="old-line-57"></td></tr><tr><td class="udiff" id="oldcode58"> @property(nonatomic, assign) BOOL useBackCamera;  // Defaults to NO.
+</td></tr><tr class="inline-comments"><td id="old-line-58"></td></tr><tr><td class="udiff udiffadd" id="newcode59">+@property(nonatomic, readonly) BOOL canUseBackCamera;
+</td></tr><tr class="inline-comments"><td id="new-line-59"></td></tr><tr><td class="udiff" id="oldcode59">
+</td></tr><tr class="inline-comments"><td id="old-line-59"></td></tr><tr><td class="udiff" id="oldcode60"> // We keep a pointer back to AVFoundationVideoCapturer to make callbacks on it
+</td></tr><tr class="inline-comments"><td id="old-line-60"></td></tr><tr><td class="udiff" id="oldcode61"> // when we receive frames. This is safe because this object should be owned by
+</td></tr><tr class="inline-comments"><td id="old-line-61"></td></tr><tr><td class="udiff">@@ -117,10 +118,18 @@ static dispatch_queue_t kBackgroundQueue = nil;
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff" id="oldcode117">   _capturer = nullptr;
+</td></tr><tr class="inline-comments"><td id="old-line-117"></td></tr><tr><td class="udiff" id="oldcode118"> }
+</td></tr><tr class="inline-comments"><td id="old-line-118"></td></tr><tr><td class="udiff" id="oldcode119">
+</td></tr><tr class="inline-comments"><td id="old-line-119"></td></tr><tr><td class="udiff udiffadd" id="newcode121">+- (BOOL)canUseBackCamera {
+</td></tr><tr class="inline-comments"><td id="new-line-121"></td></tr><tr><td class="udiff udiffadd" id="newcode122">+  return _backDeviceInput != nil;
+</td></tr><tr class="inline-comments"><td id="new-line-122"></td></tr><tr><td class="udiff udiffadd" id="newcode123">+}
+</td></tr><tr class="inline-comments"><td id="new-line-123"></td></tr><tr><td class="udiff udiffadd" id="newcode124">+
+</td></tr><tr class="inline-comments"><td id="new-line-124"></td></tr><tr><td class="udiff" id="oldcode120"> - (void)setUseBackCamera:(BOOL)useBackCamera {
+</td></tr><tr class="inline-comments"><td id="old-line-120"></td></tr><tr><td class="udiff" id="oldcode121">   if (_useBackCamera == useBackCamera) {
+</td></tr><tr class="inline-comments"><td id="old-line-121"></td></tr><tr><td class="udiff" id="oldcode122">     return;
+</td></tr><tr class="inline-comments"><td id="old-line-122"></td></tr><tr><td class="udiff" id="oldcode123">   }
+</td></tr><tr class="inline-comments"><td id="old-line-123"></td></tr><tr><td class="udiff udiffadd" id="newcode129">+  if (!self.canUseBackCamera) {
+</td></tr><tr class="inline-comments"><td id="new-line-129"></td></tr><tr><td class="udiff udiffadd" id="newcode130">+    NSLog(@"No rear-facing camera exists or it cannot be used; not switching.");
+</td></tr><tr class="inline-comments"><td id="new-line-130"></td></tr><tr><td class="udiff udiffadd" id="newcode131">+    return;
+</td></tr><tr class="inline-comments"><td id="new-line-131"></td></tr><tr><td class="udiff udiffadd" id="newcode132">+  }
+</td></tr><tr class="inline-comments"><td id="new-line-132"></td></tr><tr><td class="udiff" id="oldcode124">   _useBackCamera = useBackCamera;
+</td></tr><tr class="inline-comments"><td id="old-line-124"></td></tr><tr><td class="udiff" id="oldcode125">   [self updateSessionInput];
+</td></tr><tr class="inline-comments"><td id="old-line-125"></td></tr><tr><td class="udiff" id="oldcode126"> }
+</td></tr><tr class="inline-comments"><td id="old-line-126"></td></tr><tr><td class="udiff">@@ -213,10 +222,15 @@ static dispatch_queue_t kBackgroundQueue = nil;
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff" id="oldcode213">       frontCaptureDevice = captureDevice;
+</td></tr><tr class="inline-comments"><td id="old-line-213"></td></tr><tr><td class="udiff" id="oldcode214">     }
+</td></tr><tr class="inline-comments"><td id="old-line-214"></td></tr><tr><td class="udiff" id="oldcode215">   }
+</td></tr><tr class="inline-comments"><td id="old-line-215"></td></tr><tr><td class="udiff udiffremove" id="oldcode216">-  if (!frontCaptureDevice || !backCaptureDevice) {
+</td></tr><tr class="inline-comments"><td id="old-line-216"></td></tr><tr><td class="udiff udiffremove" id="oldcode217">-    NSLog(@"Failed to get capture devices.");
+</td></tr><tr class="inline-comments"><td id="old-line-217"></td></tr><tr><td class="udiff udiffadd" id="newcode225">+  if (!frontCaptureDevice) {
+</td></tr><tr class="inline-comments"><td id="new-line-225"></td></tr><tr><td class="udiff udiffadd" id="newcode226">+    NSLog(@"Failed to get front capture device.");
+</td></tr><tr class="inline-comments"><td id="new-line-226"></td></tr><tr><td class="udiff" id="oldcode218">     return NO;
+</td></tr><tr class="inline-comments"><td id="old-line-218"></td></tr><tr><td class="udiff" id="oldcode219">   }
+</td></tr><tr class="inline-comments"><td id="old-line-219"></td></tr><tr><td class="udiff udiffadd" id="newcode229">+  if (!backCaptureDevice) {
+</td></tr><tr class="inline-comments"><td id="new-line-229"></td></tr><tr><td class="udiff udiffadd" id="newcode230">+    NSLog(@"Failed to get back capture device");
+</td></tr><tr class="inline-comments"><td id="new-line-230"></td></tr><tr><td class="udiff udiffadd" id="newcode231">+    // Don't return NO here because devices exist (16GB 5th generation iPod
+</td></tr><tr class="inline-comments"><td id="new-line-231"></td></tr><tr><td class="udiff udiffadd" id="newcode232">+    // Touch) that don't have a rear-facing camera.
+</td></tr><tr class="inline-comments"><td id="new-line-232"></td></tr><tr><td class="udiff udiffadd" id="newcode233">+  }
+</td></tr><tr class="inline-comments"><td id="new-line-233"></td></tr><tr><td class="udiff" id="oldcode220">
+</td></tr><tr class="inline-comments"><td id="old-line-220"></td></tr><tr><td class="udiff" id="oldcode221">   // Set up the session inputs.
+</td></tr><tr class="inline-comments"><td id="old-line-221"></td></tr><tr><td class="udiff" id="oldcode222">   NSError* error = nil;
+</td></tr><tr class="inline-comments"><td id="old-line-222"></td></tr><tr><td class="udiff">@@ -228,18 +242,21 @@ static dispatch_queue_t kBackgroundQueue = nil;
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff" id="oldcode228">           error.localizedDescription);
+</td></tr><tr class="inline-comments"><td id="old-line-228"></td></tr><tr><td class="udiff" id="oldcode229">     return NO;
+</td></tr><tr class="inline-comments"><td id="old-line-229"></td></tr><tr><td class="udiff" id="oldcode230">   }
+</td></tr><tr class="inline-comments"><td id="old-line-230"></td></tr><tr><td class="udiff udiffremove" id="oldcode231">-  _backDeviceInput =
+</td></tr><tr class="inline-comments"><td id="old-line-231"></td></tr><tr><td class="udiff udiffremove" id="oldcode232">-      [AVCaptureDeviceInput deviceInputWithDevice:backCaptureDevice
+</td></tr><tr class="inline-comments"><td id="old-line-232"></td></tr><tr><td class="udiff udiffremove" id="oldcode233">-                                            error:&amp;error];
+</td></tr><tr class="inline-comments"><td id="old-line-233"></td></tr><tr><td class="udiff udiffremove" id="oldcode234">-  if (!_backDeviceInput) {
+</td></tr><tr class="inline-comments"><td id="old-line-234"></td></tr><tr><td class="udiff udiffremove" id="oldcode235">-    NSLog(@"Failed to get capture device input: %@",
+</td></tr><tr class="inline-comments"><td id="old-line-235"></td></tr><tr><td class="udiff udiffremove" id="oldcode236">-          error.localizedDescription);
+</td></tr><tr class="inline-comments"><td id="old-line-236"></td></tr><tr><td class="udiff udiffremove" id="oldcode237">-    return NO;
+</td></tr><tr class="inline-comments"><td id="old-line-237"></td></tr><tr><td class="udiff udiffadd" id="newcode245">+  if (backCaptureDevice) {
+</td></tr><tr class="inline-comments"><td id="new-line-245"></td></tr><tr><td class="udiff udiffadd" id="newcode246">+    _backDeviceInput =
+</td></tr><tr class="inline-comments"><td id="new-line-246"></td></tr><tr><td class="udiff udiffadd" id="newcode247">+        [AVCaptureDeviceInput deviceInputWithDevice:backCaptureDevice
+</td></tr><tr class="inline-comments"><td id="new-line-247"></td></tr><tr><td class="udiff udiffadd" id="newcode248">+                                              error:&amp;error];
+</td></tr><tr class="inline-comments"><td id="new-line-248"></td></tr><tr><td class="udiff udiffadd" id="newcode249">+    if (error) {
+</td></tr><tr class="inline-comments"><td id="new-line-249"></td></tr><tr><td class="udiff udiffadd" id="newcode250">+      NSLog(@"Failed to get capture device input: %@",
+</td></tr><tr class="inline-comments"><td id="new-line-250"></td></tr><tr><td class="udiff udiffadd" id="newcode251">+            error.localizedDescription);
+</td></tr><tr class="inline-comments"><td id="new-line-251"></td></tr><tr><td class="udiff udiffadd" id="newcode252">+      _backDeviceInput = nil;
+</td></tr><tr class="inline-comments"><td id="new-line-252"></td></tr><tr><td class="udiff udiffadd" id="newcode253">+      error = nil;
+</td></tr><tr class="inline-comments"><td id="new-line-253"></td></tr><tr><td class="udiff udiffadd" id="newcode254">+    }
+</td></tr><tr class="inline-comments"><td id="new-line-254"></td></tr><tr><td class="udiff" id="oldcode238">   }
+</td></tr><tr class="inline-comments"><td id="old-line-238"></td></tr><tr><td class="udiff" id="oldcode239">
+</td></tr><tr class="inline-comments"><td id="old-line-239"></td></tr><tr><td class="udiff" id="oldcode240">   // Add the inputs.
+</td></tr><tr class="inline-comments"><td id="old-line-240"></td></tr><tr><td class="udiff" id="oldcode241">   if (![_captureSession canAddInput:_frontDeviceInput] ||
+</td></tr><tr class="inline-comments"><td id="old-line-241"></td></tr><tr><td class="udiff udiffremove" id="oldcode242">-      ![_captureSession canAddInput:_backDeviceInput]) {
+</td></tr><tr class="inline-comments"><td id="old-line-242"></td></tr><tr><td class="udiff udiffadd" id="newcode259">+      (_backDeviceInput &amp;&amp; ![_captureSession canAddInput:_backDeviceInput])) {
+</td></tr><tr class="inline-comments"><td id="new-line-259"></td></tr><tr><td class="udiff" id="oldcode243">     NSLog(@"Session does not support capture inputs.");
+</td></tr><tr class="inline-comments"><td id="old-line-243"></td></tr><tr><td class="udiff" id="oldcode244">     return NO;
+</td></tr><tr class="inline-comments"><td id="old-line-244"></td></tr><tr><td class="udiff" id="oldcode245">   }
+</td></tr><tr class="inline-comments"><td id="old-line-245"></td></tr><tr><td class="udiff">@@ -364,6 +381,10 @@ AVCaptureSession* AVFoundationVideoCapturer::GetCaptureSession() {
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff" id="oldcode364">   return _capturer.captureSession;
+</td></tr><tr class="inline-comments"><td id="old-line-364"></td></tr><tr><td class="udiff" id="oldcode365"> }
+</td></tr><tr class="inline-comments"><td id="old-line-365"></td></tr><tr><td class="udiff" id="oldcode366">
+</td></tr><tr class="inline-comments"><td id="old-line-366"></td></tr><tr><td class="udiff udiffadd" id="newcode384">+bool AVFoundationVideoCapturer::CanUseBackCamera() const {
+</td></tr><tr class="inline-comments"><td id="new-line-384"></td></tr><tr><td class="udiff udiffadd" id="newcode385">+  return _capturer.canUseBackCamera;
+</td></tr><tr class="inline-comments"><td id="new-line-385"></td></tr><tr><td class="udiff udiffadd" id="newcode386">+}
+</td></tr><tr class="inline-comments"><td id="new-line-386"></td></tr><tr><td class="udiff udiffadd" id="newcode387">+
+</td></tr><tr class="inline-comments"><td id="new-line-387"></td></tr><tr><td class="udiff" id="oldcode367"> void AVFoundationVideoCapturer::SetUseBackCamera(bool useBackCamera) {
+</td></tr><tr class="inline-comments"><td id="old-line-367"></td></tr><tr><td class="udiff" id="oldcode368">   _capturer.useBackCamera = useBackCamera;
+</td></tr><tr class="inline-comments"><td id="old-line-368"></td></tr><tr><td class="udiff" id="oldcode369"> }
+</td></tr><tr class="inline-comments"><td id="old-line-369"></td></tr><tr><td class="udiff">
+</td></tr><tr class="inline-comments"><td></td></tr>
+</table>
+</div>
+<div class="codenav">
+<span class="disabled">« no previous file with comments</span>
+|
+
+<a href="/52579004/patch/60001/70002" id="prevFile">
+« talk/app/webrtc/objc/avfoundationvideocapturer.h</a> ('k')
+|
+
+<link href="/52579004/patch/60001/70004" rel="prerender"/>
+<a href="/52579004/patch/60001/70004" id="nextFile">
+talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h »</a> ('j')
+|
+
+<span class="disabled">no next file with comments »</span>
+</div>
+</div>
+<script language="JavaScript" type="text/javascript"><!--
+var old_snapshot = "old";
+var new_snapshot = "new";
+var intraLineDiff = new M_IntraLineDiff();
+var hookState = new M_HookState(window);
+hookState.updateHooks();
+
+
+// -->
+</script>
+<form>
+<div id="reviewmsgdlg" style="display:none;">
+<div class="title">Edit Message</div>
+<textarea id="reviewmsg"></textarea>
+<input id="reviewmsgorig" type="hidden"/>
+<div class="button">
+<input name="save" onclick="return draftMessage.dialog_save();" type="button" value="Save"/>
+<input onclick="return draftMessage.dialog_discard();" type="button" value="Discard"/>
+<input onclick="return draftMessage.dialog_hide(true);" type="button" value="Close"/>
+<span id="reviewmsgstatus"></span>
+</div>
+</div>
+</form>
+<script language="JavaScript" type="text/javascript"><!--
+  draftMessage = new M_draftMessage(52579004);
+// -->
+</script>
+</div>
+
+<p></p>
+<div style="float: left;">
+<a href="http://code.google.com/appengine/" target="_blank"><img alt="Powered by Google App Engine" border="0" src="/static/appengine-noborder-120x30.gif"/></a>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-55762617-11', {
+    'allowLinker': true,
+    'siteSpeedSampleRate': 100
+  });
+  ga('require', 'linker');
+  ga('linker:autoLink',
+     ['chromiumcodereview.appspot.com', 'codereview.chromium.org'] );
+  ga('send', 'pageview');
+</script>
+</body>
+</html>
