@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93b04c1d_524df0d6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-16T16:37:38Z",
+      "side": 1,
+      "message": "Not sure if the above TODO comment intends to do the same.\n\nThese groups need to be read from a config file/property file than here?",
+      "revId": "241ca2a100311fcb20795437aecaf8e1f15e81e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
