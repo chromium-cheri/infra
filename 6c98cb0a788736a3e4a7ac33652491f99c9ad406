@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "c6893afb_15712d70",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-16T16:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3cc1e3e_25debc24",
+      "range": {
+        "startLine": 83,
+        "startChar": 49,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "6c98cb0a788736a3e4a7ac33652491f99c9ad406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14ac9816_2026823d",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 3
@@ -50,6 +74,30 @@
     },
     {
       "key": {
+        "uuid": "9013281a_f24b44f4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-16T16:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ac9816_2026823d",
+      "range": {
+        "startLine": 84,
+        "startChar": 10,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "6c98cb0a788736a3e4a7ac33652491f99c9ad406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e854b57f_4badfbe5",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 3
@@ -70,6 +118,30 @@
       "revId": "6c98cb0a788736a3e4a7ac33652491f99c9ad406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ea1d30e_08584aac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-16T16:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e854b57f_4badfbe5",
+      "range": {
+        "startLine": 137,
+        "startChar": 49,
+        "endLine": 137,
+        "endChar": 57
+      },
+      "revId": "6c98cb0a788736a3e4a7ac33652491f99c9ad406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
