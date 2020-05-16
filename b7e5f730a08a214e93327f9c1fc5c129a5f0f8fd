@@ -22,6 +22,30 @@
       "revId": "b7e5f730a08a214e93327f9c1fc5c129a5f0f8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c777650a_2bd68361",
+        "filename": "appengine/findit/handlers/test/code_coverage_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-16T16:15:00Z",
+      "side": 1,
+      "message": "No this test is for ProcessFullReport and not Create BigqueryRow. This needs to be mocked here otherwise the test does not pass. I have tried removing and running the tests and then adding and running the test.",
+      "parentUuid": "312d0778_5ea9c3b8",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 76
+      },
+      "revId": "b7e5f730a08a214e93327f9c1fc5c129a5f0f8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
