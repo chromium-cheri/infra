@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a823a34_847541bc",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2020-05-16T16:20:47Z",
+      "side": 0,
+      "message": "Fuchsia has onboarded, see: https://analysis.chromium.org/p/fuchsia/coverage, and I believe they\u0027re still depending on this output property, can you send an email to phosek@ and make sure they\u0027ve migrated before deprecating?\n\nThe code itself looks good, thanks!",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 65
+      },
+      "revId": "8aacd5387e34861ee2714ba891f274cf450444a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
