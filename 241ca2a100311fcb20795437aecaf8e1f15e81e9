@@ -16,6 +16,24 @@
       "revId": "241ca2a100311fcb20795437aecaf8e1f15e81e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28c900a_bd062b9d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-17T10:43:28Z",
+      "side": 1,
+      "message": "yeah, read from luci-config. hardcoding here seems weird..",
+      "parentUuid": "93b04c1d_524df0d6",
+      "revId": "241ca2a100311fcb20795437aecaf8e1f15e81e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
