@@ -3,14 +3,23 @@ package handler
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 
+	"github.com/google/uuid"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 	"infra/appengine/sheriff-o-matic/config"
 	"infra/appengine/sheriff-o-matic/som/analyzer"
 	"infra/appengine/sheriff-o-matic/som/model"
+)
+
+var (
+	somTrees              = []string{"android", "chrome_browser_release", "chromeos", "chromium", "chromium.clang", "chromium.gpu.fyi", "chromium.perf", "fuchsia", "ios"}
+	groupIDGenerationFunc = func() string {
+		return uuid.New().String()
+	}
 )
 
 // alertPopulatorFunc is for unit testing.
@@ -44,12 +53,44 @@ func migrateToUngroupedAlerts(c context.Context, autogrouping bool, apfn alertPo
 		return err
 	}
 
-	q := datastore.NewQuery("Annotation")
+	for _, tree := range somTrees {
+		if err := migrateAnnotationForTree(c, tree); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func migrateAnnotationForTree(c context.Context, tree string) error {
+	treeKey := datastore.MakeKey(c, "Tree", tree)
+
+	// annotations is the list of current annotations for the tree.
 	annotations := []*model.Annotation{}
+	q := datastore.NewQuery("Annotation").Ancestor(treeKey)
 	if err := datastore.GetAll(c, q, &annotations); err != nil {
 		return err
 	}
-	annotationsNonGrouping, err := generateAnnotationsNonGrouping(c, annotations)
+
+	// alerts is the list of current UNRESOLVED alerts for the tree.
+	// We should not care about annotations associated with resolved alerts.
+	alerts := []*model.AlertJSON{}
+	q = datastore.NewQuery("AlertJSON").Ancestor(treeKey).Eq("Resolved", false)
+	if err := datastore.GetAll(c, q, &alerts); err != nil {
+		return err
+	}
+
+	// Some annotations may correspond to outdated/resolved alerts.
+	// We don't want to migrate those annotations.
+	annotations = filterAnnotationsByCurrentAlerts(annotations, alerts)
+
+	// alertsNonGrouping is the list of new alerts we need to create annotations for.
+	alertsNonGrouping := []*model.AlertJSONNonGrouping{}
+	q = datastore.NewQuery("AlertJSONNonGrouping").Ancestor(treeKey)
+	if err := datastore.GetAll(c, q, &alertsNonGrouping); err != nil {
+		return err
+	}
+
+	annotationsNonGrouping, err := generateAnnotationsNonGrouping(c, annotations, alertsNonGrouping)
 	if err != nil {
 		return err
 	}
@@ -60,10 +101,114 @@ func migrateToUngroupedAlerts(c context.Context, autogrouping bool, apfn alertPo
 	return nil
 }
 
-func generateAnnotationsNonGrouping(c context.Context, annotations []*model.Annotation) ([]*model.AnnotationNonGrouping, error) {
+func generateAnnotationsNonGrouping(c context.Context, annotations []*model.Annotation, alertsNonGrouping []*model.AlertJSONNonGrouping) ([]*model.AnnotationNonGrouping, error) {
 	annotationsNonGrouping := []*model.AnnotationNonGrouping{}
-	// TODO(crbug.com/1043371): Implement this function.
+	stepNameToAlertKeyMap, err := generateStepNameToAlertKeyMap(alertsNonGrouping)
+	if err != nil {
+		return annotationsNonGrouping, err
+	}
+	// Process annotations that do not belong to a group
+	for _, ann := range annotations {
+		// ann.GroupID == "" means ann is not a group or belong to a group.
+		if ann.GroupID == "" {
+			stepName, err := ann.GetStepName()
+			if err != nil {
+				return annotationsNonGrouping, err
+			}
+			alertKeys, ok := stepNameToAlertKeyMap[stepName]
+			if !ok {
+				continue
+			}
+			newAnns, err := generateAnnotationsNonGroupingForSingleAnnotation(ann, alertKeys)
+			if err != nil {
+				return []*model.AnnotationNonGrouping{}, err
+			}
+			annotationsNonGrouping = append(annotationsNonGrouping, newAnns...)
+		} else {
+			// TODO(crbug.com/1043371): Process annotations that belong to a group
+		}
+	}
 	return annotationsNonGrouping, nil
+}
+
+func generateAnnotationsNonGroupingForSingleAnnotation(ann *model.Annotation, alertKeys []string) ([]*model.AnnotationNonGrouping, error) {
+	ret := []*model.AnnotationNonGrouping{}
+	if len(alertKeys) == 1 {
+		// Old annotation corresponds to a new annotation.
+		// We don't need to create a group for this.
+		newAnn := model.AnnotationNonGrouping(*ann)
+		newAnn.Key = alertKeys[0]
+		ret = append(ret, &newAnn)
+	} else {
+		stepName, err := ann.GetStepName()
+		if err != nil {
+			return ret, err
+		}
+
+		// Create a new group
+		groupName := fmt.Sprintf("Step %q failed in %d buiders", stepName, len(alertKeys))
+		groupID := groupIDGenerationFunc()
+		groupAnn := model.AnnotationNonGrouping(*ann)
+		groupAnn.Key = groupID
+		groupAnn.KeyDigest = model.GenerateKeyDigestFromKey(groupID)
+		groupAnn.GroupID = groupName
+		ret = append(ret, &groupAnn)
+
+		//Add alerts to the group.
+		for _, alertKey := range alertKeys {
+			newAnn := &model.AnnotationNonGrouping{
+				Tree:             groupAnn.Tree,
+				Key:              alertKey,
+				KeyDigest:        model.GenerateKeyDigestFromKey(alertKey),
+				GroupID:          groupAnn.Key,
+				ModificationTime: groupAnn.ModificationTime,
+			}
+			ret = append(ret, newAnn)
+		}
+	}
+	return ret, nil
+}
+
+func generateStepNameToAlertKeyMap(alertsNonGrouping []*model.AlertJSONNonGrouping) (map[string][]string, error) {
+	m := make(map[string][]string)
+	for _, alert := range alertsNonGrouping {
+		stepName, err := alert.GetStepName()
+		if err != nil {
+			return m, err
+		}
+		if _, ok := m[stepName]; !ok {
+			m[stepName] = []string{}
+		}
+		m[stepName] = append(m[stepName], alert.ID)
+	}
+	return m, nil
+}
+
+func filterAnnotationsByCurrentAlerts(annotations []*model.Annotation, alerts []*model.AlertJSON) []*model.Annotation {
+	alertMap := make(map[string]bool)
+	groupMap := make(map[string]bool)
+	for _, alert := range alerts {
+		alertMap[alert.ID] = true
+	}
+
+	// Add relevant single annotations
+	ret := []*model.Annotation{}
+	for _, ann := range annotations {
+		if _, ok := alertMap[ann.Key]; ok {
+			ret = append(ret, ann)
+			if ann.GroupID != "" {
+				groupMap[ann.GroupID] = true
+			}
+		}
+	}
+
+	// Add relevant groups
+	for _, ann := range annotations {
+		if _, ok := groupMap[ann.Key]; ok {
+			ret = append(ret, ann)
+		}
+	}
+	return ret
 }
 
 func populateAlertsNonGrouping(c context.Context) error {
@@ -77,9 +222,8 @@ func populateAlertsNonGrouping(c context.Context) error {
 		config.EnableAutoGrouping = prevConfig
 	}()
 
-	trees := []string{"android", "chrome_browser_release", "chromeos", "chromium", "chromium.clang", "chromium.gpu.fyi", "chromium.perf", "fuchsia", "ios"}
 	a := analyzer.CreateAnalyzer(c)
-	for _, tree := range trees {
+	for _, tree := range somTrees {
 		logging.Infof(c, "Populate alerts for tree %s", tree)
 		if _, err := generateBigQueryAlerts(c, a, tree); err != nil {
 			return err
