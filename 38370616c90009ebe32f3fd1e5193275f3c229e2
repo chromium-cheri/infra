@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5ae1d90b_8a05f02e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-18T20:22:25Z",
+      "side": 1,
+      "message": "Should probably remain string. Might need ipv6 in future",
+      "parentUuid": "2e678623_4c4ef3c9",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8687711_bd73b4db",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
         "patchSetId": 3
@@ -64,6 +82,29 @@
       "writtenOn": "2020-05-18T17:12:24Z",
       "side": 1,
       "message": "Should we move all this logic to the controller layer? Keeps the gRPC layer clean only serving input/output.",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f4a7fc3_14e7d5a6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-18T20:22:25Z",
+      "side": 1,
+      "message": "Isn\u0027t this comparing int32 to float64? Might want to typecast to avoid unwanted behavior",
+      "range": {
+        "startLine": 1247,
+        "startChar": 3,
+        "endLine": 1247,
+        "endChar": 58
+      },
       "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
