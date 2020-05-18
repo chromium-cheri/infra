@@ -954,3 +954,77 @@ func (fs *FleetServerImpl) DeleteVlan(ctx context.Context, req *api.DeleteVlanRe
 	err = registration.DeleteVlan(ctx, name)
 	return &empty.Empty{}, err
 }
+
+// ImportVlans imports vlans & all IP-related infos.
+func (fs *FleetServerImpl) ImportVlans(ctx context.Context, req *api.ImportVlansRequest) (response *status.Status, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	configSource := req.GetConfigSource()
+	if configSource == nil {
+		return nil, emptyConfigSourceStatus.Err()
+	}
+	if configSource.ConfigServiceName == "" {
+		return nil, invalidConfigServiceName.Err()
+	}
+
+	logging.Debugf(ctx, "Importing vlans from luci-config: %s", configSource.FileName)
+	cfgInterface := fs.newCfgInterface(ctx)
+	fetchedConfigs, err := cfgInterface.GetConfig(ctx, luciconfig.ServiceSet(configSource.ConfigServiceName), configSource.FileName, false)
+	if err != nil {
+		return nil, configServiceFailureStatus.Err()
+	}
+	vlans := &crimsonconfig.VLANs{}
+	resolver := textproto.Message(vlans)
+	resolver.Resolve(fetchedConfigs)
+	logging.Debugf(ctx, "processing vlans")
+	IPs := make([]*proto.IP, 0)
+	vs := make([]*proto.Vlan, len(vlans.Vlan))
+	for i, vlan := range vlans.Vlan {
+		vlanName := util.GetBrowserLabVlanName(vlan.GetId())
+		ips, length, err := util.ParseVlan(vlan)
+		if err != nil {
+			return nil, err
+		}
+		for _, ip := range ips {
+			ip.Vlan = vlanName
+			IPs = append(IPs, ip)
+		}
+		vs[i] = &proto.Vlan{
+			Name:        vlanName,
+			Description: vlan.GetAlias(),
+			CapacityIp:  int32(length),
+			VlanAddress: vlan.GetCidrBlock(),
+		}
+	}
+
+	pageSize := fs.getImportPageSize()
+	logging.Debugf(ctx, "Importing %d vlans", len(vs))
+	for i := 0; ; i += pageSize {
+		end := min(i+pageSize, len(vs))
+		logging.Debugf(ctx, "importing vlan %dth - %dth", i, end-1)
+		res, err := registration.ImportVlans(ctx, vs[i:end])
+		s := processImportDatastoreRes(res, err)
+		if s.Err() != nil {
+			return s.Proto(), s.Err()
+		}
+		if i+pageSize >= len(vs) {
+			break
+		}
+	}
+
+	logging.Debugf(ctx, "Importing %d ips", len(IPs))
+	for i := 0; ; i += pageSize {
+		end := min(i+pageSize, len(IPs))
+		logging.Debugf(ctx, "importing ip %dth - %dth", i, end-1)
+		res, err := configuration.ImportIPs(ctx, IPs[i:end])
+		s := processImportDatastoreRes(res, err)
+		if s.Err() != nil {
+			return s.Proto(), s.Err()
+		}
+		if i+pageSize >= len(IPs) {
+			break
+		}
+	}
+	return successStatus.Proto(), nil
+}
