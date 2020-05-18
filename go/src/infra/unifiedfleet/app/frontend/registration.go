@@ -16,6 +16,7 @@ import (
 	proto "infra/unifiedfleet/api/v1/proto"
 	api "infra/unifiedfleet/api/v1/rpc"
 	"infra/unifiedfleet/app/model/configuration"
+	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
 	"infra/unifiedfleet/app/util"
 
@@ -1038,5 +1039,93 @@ func (fs *FleetServerImpl) ImportMachineLSEs(ctx context.Context, req *api.Impor
 	if err := api.ValidateMachineDBSource(source); err != nil {
 		return nil, err
 	}
+	mdbClient, err := fs.newMachineDBInterfaceFactory(ctx, source.GetHost())
+	if err != nil {
+		return nil, machineDBConnectionFailureStatus.Err()
+	}
+	logging.Debugf(ctx, "Querying machine-db to list the physical hosts")
+	hosts, err := mdbClient.ListPhysicalHosts(ctx, &crimson.ListPhysicalHostsRequest{})
+	if err != nil {
+		return nil, machineDBServiceFailureStatus("ListPhysicalHosts").Err()
+	}
+	vms, err := mdbClient.ListVMs(ctx, &crimson.ListVMsRequest{})
+	if err != nil {
+		return nil, machineDBServiceFailureStatus("ListVMs").Err()
+	}
+
+	logging.Debugf(ctx, "Importing the basic lse prototypes for browser lab")
+	lps := []*proto.MachineLSEPrototype{
+		{
+			Name: "browser-lab:no-vm",
+			VirtualRequirements: []*proto.VirtualRequirement{
+				{
+					VirtualType: proto.VirtualType_VIRTUAL_TYPE_VM,
+					Min:         0,
+					Max:         0,
+				},
+			},
+		},
+		{
+			Name: "browser-lab:vm",
+			VirtualRequirements: []*proto.VirtualRequirement{
+				{
+					VirtualType: proto.VirtualType_VIRTUAL_TYPE_VM,
+					Min:         1,
+					// A random number, not true.
+					Max: 10,
+				},
+			},
+		},
+	}
+	res, err := configuration.ImportMachineLSEPrototypes(ctx, lps)
+	s := processImportDatastoreRes(res, err)
+	if s.Err() != nil {
+		return s.Proto(), s.Err()
+	}
+
+	lses, ips, dhcps := util.ToMachineLSEs(hosts.GetHosts(), vms.GetVms())
+	logging.Debugf(ctx, "Importing %d lses", len(lses))
+	pageSize := fs.getImportPageSize()
+	for i := 0; ; i += pageSize {
+		end := min(i+pageSize, len(lses))
+		logging.Debugf(ctx, "importing lses %dth - %dth", i, end-1)
+		res, err := inventory.ImportMachineLSEs(ctx, lses[i:end])
+		s := processImportDatastoreRes(res, err)
+		if s.Err() != nil {
+			return s.Proto(), s.Err()
+		}
+		if i+pageSize >= len(lses) {
+			break
+		}
+	}
+
+	logging.Debugf(ctx, "Importing %d ips", len(ips))
+	for i := 0; ; i += pageSize {
+		end := min(i+pageSize, len(ips))
+		logging.Debugf(ctx, "importing ips %dth - %dth", i, end-1)
+		res, err := configuration.ImportIPs(ctx, ips[i:end])
+		s := processImportDatastoreRes(res, err)
+		if s.Err() != nil {
+			return s.Proto(), s.Err()
+		}
+		if i+pageSize >= len(ips) {
+			break
+		}
+	}
+
+	logging.Debugf(ctx, "Importing %d dhcps", len(dhcps))
+	for i := 0; ; i += pageSize {
+		end := min(i+pageSize, len(dhcps))
+		logging.Debugf(ctx, "importing dhcps %dth - %dth", i, end-1)
+		res, err := configuration.ImportDHCPConfigs(ctx, dhcps[i:end])
+		s := processImportDatastoreRes(res, err)
+		if s.Err() != nil {
+			return s.Proto(), s.Err()
+		}
+		if i+pageSize >= len(dhcps) {
+			break
+		}
+	}
+
 	return successStatus.Proto(), nil
 }
