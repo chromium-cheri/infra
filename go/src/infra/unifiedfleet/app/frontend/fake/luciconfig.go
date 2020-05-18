@@ -84,6 +84,21 @@ rack {
 }
 `
 
+const vlanContent = `
+vlan {
+  id: 1
+  alias: "MTV96 ChromeLab"
+  cidr_block: "70.32.137.128/25"
+  state: SERVING
+}
+vlan {
+  id: 2
+  alias: "ATL97_Chrome-Official"
+  cidr_block: "192.168.12.0/23"
+  state: SERVING
+}
+`
+
 // GetConfig returns a config at a path in a config set
 func (c *LuciConfigClient) GetConfig(ctx context.Context, configSet luciconfig.Set, path string, metaOnly bool) (*luciconfig.Config, error) {
 	switch path {
@@ -94,6 +109,10 @@ func (c *LuciConfigClient) GetConfig(ctx context.Context, configSet luciconfig.S
 	case "datacenters.cfg":
 		return &luciconfig.Config{
 			Content: dcsContent,
+		}, nil
+	case "fakeVlans.cfg":
+		return &luciconfig.Config{
+			Content: vlanContent,
 		}, nil
 	}
 	return nil, nil
