@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e678623_4c4ef3c9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:27:26Z",
+      "side": 1,
+      "message": "This remains string? or uint32?",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8687711_bd73b4db",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
         "patchSetId": 3
