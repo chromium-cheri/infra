@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4b67f3c_65cfaac1",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-issue-hotlists-dialog.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-18T18:21:03Z",
+      "side": 1,
+      "message": "\u003cmr-update-issue-dialog\u003e is a slightly confusing name since it sort of makes me think the dialog is updating the issues rather than the hotlists an issue is part of. (ie: I might expect something like a bulk edit dialog to have a similar name). \n\nI know \u003cmr-update-issue-hotlists-dialog\u003e was a really long name. And \u003cmr-update-hotlists-dialog\u003e has the same ambiguity but in another direction. :P \n\nI like \u003cmr-issue-hotlists-dialog\u003e as a name but that\u0027s the name of the base class, haha.\n\nHmm. I can\u0027t actually think of a better name though. I\u0027m okay with leaving this name as is given that. But will leave this comment just in case you have other ideas. :P",
+      "range": {
+        "startLine": 15,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "061ed5535a9f86f901be845655c06a536332fd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04d49079_7fdd4119",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-issue-hotlists-dialog.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-18T18:21:03Z",
+      "side": 1,
+      "message": "Would it make sense to have subclasses override render helpers instead of the whole render method? \n\nIf there\u0027s a lot of rendering code we expect each dialog subclass to share (eg. the logic for opening/closing a modal), it can be nicer to offer children the option to override rendering only the sections that change.",
+      "revId": "061ed5535a9f86f901be845655c06a536332fd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "706216dc_d68527fc",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-issue-hotlists-dialog.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-18T18:21:03Z",
+      "side": 1,
+      "message": "It could make sense to turn this inner map function into a helper function that can be overridden by subclasses.",
+      "range": {
+        "startLine": 73,
+        "startChar": 59,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "061ed5535a9f86f901be845655c06a536332fd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b699bf03_a661c082",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-issue-hotlists-dialog.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-18T18:21:03Z",
+      "side": 1,
+      "message": "Can we add and remove classes by specifying those classes inside Lit-Element\u0027s render() function instead of directly manipulating them? Manipulating classes outside of the render() loop risks having class changes get out of sync with the element\u0027s state.",
+      "revId": "061ed5535a9f86f901be845655c06a536332fd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07b29e0_c5f84af4",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-move-issue-dialog.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-18T18:21:03Z",
+      "side": 1,
+      "message": "Nit: Indent one more level?",
+      "revId": "061ed5535a9f86f901be845655c06a536332fd3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

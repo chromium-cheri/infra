@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ca8056e_b30141f5",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-move-issue-dialog.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-18T18:21:03Z",
+      "side": 1,
+      "message": "To inherit the parent\u0027s properties, I believe you can do: \n{\n  ...MrIssueHotlistsDialog.properties,\n  // child properties\n}",
+      "revId": "e619b22892f27f7f272d9ff02fc5e8366d057971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
