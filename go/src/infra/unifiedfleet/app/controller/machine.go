@@ -148,8 +148,7 @@ func ReplaceMachine(ctx context.Context, oldMachine *fleet.Machine, newMachine *
 
 // validateMachine validates if a machine can be created/updated in the datastore.
 func validateMachine(ctx context.Context, machine *fleet.Machine) error {
-	var NotFound bool = false
-	var resources []Resource
+	var resources []*Resource
 	var errorMsg strings.Builder
 	errorMsg.WriteString(fmt.Sprintf("Cannot create Machine %s:\n", machine.Name))
 
@@ -178,27 +177,7 @@ func validateMachine(ctx context.Context, machine *fleet.Machine) error {
 		resources = append(resources, GetChromePlatformResource(chromePlatformID))
 	}
 
-	if len(resources) == 0 {
-		return nil
-	}
-	checkEntities := make([]fleetds.FleetEntity, 0, len(resources))
-	for _, resource := range resources {
-		checkEntities = append(checkEntities, resource.Entity)
-	}
-	exists, err := fleetds.Exists(ctx, checkEntities)
-	if err == nil {
-		for i := range checkEntities {
-			if !exists[i] {
-				NotFound = true
-				errorMsg.WriteString(fmt.Sprintf(ErrorMessage, resources[i].Kind, resources[i].Kind, resources[i].ID))
-			}
-		}
-	}
-	if NotFound {
-		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
-	}
-	return nil
+	return ValidateResources(ctx, resources, &errorMsg)
 }
 
 //validateDeleteMachine validates if a Machine can be deleted
