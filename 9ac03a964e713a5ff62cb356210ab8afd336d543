@@ -46,6 +46,30 @@
       "revId": "9ac03a964e713a5ff62cb356210ab8afd336d543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5466be0c_f7235aa1",
+        "filename": "appengine/monorail/static_src/shared/experiments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-18T17:40:00Z",
+      "side": 1,
+      "message": "Thanks for responding! somehow I didn\u0027t see the comment\n\n1. for v0 this will be a hardcoded list of users. For the real phased rollouts implementation you\u0027re proposing, the experiment status should probably be passed down from the server in some way at page load time.\n \n2. For v0 I\u0027ve also updated my thinking that a simple on/off boolean is probably for the best. It\u0027s unlikely we\u0027ll really end up needing the complexity of arbitrary json experiment data. If we do, it won\u0027t end up being too big of a refactoring anyway.",
+      "parentUuid": "082b716e_3288ed79",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "9ac03a964e713a5ff62cb356210ab8afd336d543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
