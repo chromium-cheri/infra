@@ -86,15 +86,21 @@ rack {
 
 const vlanContent = `
 vlan {
-  id: 1
-  alias: "MTV96 ChromeLab"
-  cidr_block: "70.32.137.128/25"
+  id: 40
+  alias: "vlan-esx"
+  cidr_block: "192.168.40.0/22"
   state: SERVING
 }
 vlan {
-  id: 2
-  alias: "ATL97_Chrome-Official"
-  cidr_block: "192.168.12.0/23"
+  id: 20
+  alias: "vlan-dmz"
+  cidr_block: "192.168.20.0/24"
+  state: SERVING
+}
+vlan {
+  id: 144
+  alias: "vlan-master4"
+  cidr_block: "192.168.144.0/22"
   state: SERVING
 }
 `
