@@ -8,6 +8,7 @@ import (
 	"context"
 	fleet "infra/unifiedfleet/api/v1/proto"
 	fleetds "infra/unifiedfleet/app/model/datastore"
+	"strconv"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
@@ -24,8 +25,9 @@ const DHCPKind string = "DHCP"
 // DHCPEntity is a datastore entity that tracks dhcp.
 type DHCPEntity struct {
 	_kind string `gae:"$kind,DHCP"`
-	ID    string `gae:"$id"`
-	IPv4  string `gae:"ipv4"`
+	// refer to the hostname
+	ID   string `gae:"$id"`
+	IPv4 string `gae:"ipv4"`
 	// fleet.DHCPConfig cannot be directly used as it contains pointer (timestamp).
 	Dhcp []byte `gae:",noindex"`
 }
@@ -180,7 +182,17 @@ func newIPEntity(ctx context.Context, pm proto.Message) (fleetds.FleetEntity, er
 func QueryIPByPropertyName(ctx context.Context, propertyName, id string) ([]*fleet.IP, error) {
 	q := datastore.NewQuery(IPKind)
 	var entities []*IPEntity
-	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
+	switch propertyName {
+	case "ipv4":
+		u64, err := strconv.ParseUint(id, 10, 32)
+		if err != nil {
+			return nil, err
+		}
+		q = q.Eq(propertyName, uint32(u64))
+	default:
+		q = q.Eq(propertyName, id)
+	}
+	if err := datastore.GetAll(ctx, q, &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
 		return nil, status.Errorf(codes.Internal, fleetds.InternalError)
 	}
