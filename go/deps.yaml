@@ -143,7 +143,13 @@ import:
   - spanner
   - profiler
 - package: google.golang.org/genproto
-  version: master
+  # This package produces the following Go compilation error on master:
+  #
+  #   undefined: "github.com/golang/protobuf/proto".ProtoPackageIsVersion4
+  #
+  # To prevent the above error, this package is pinned to the last version on
+  # deps.lock before the compilation error started to occur.
+  version: b979b6f78d84775ef7a93ffc8034924947960f29
   repo: https://chromium.googlesource.com/external/github.com/googleapis/go-genproto.git
   subpackages:
   - googleapis/...
@@ -427,7 +433,7 @@ import:
   version: master
   repo: https://chromium.googlesource.com/external/github.com/go-warnings/warnings.git
 - package: go.skia.org/infra
-  version: 7c1249ec792f0b17a8603c6917b7b67f003219f5
+  version: 68437497a17744fceb3c6daf9c710c5a70d84316
   repo: https://skia.googlesource.com/buildbot.git
   subpackages:
   - gold-client/cmd/goldctl
