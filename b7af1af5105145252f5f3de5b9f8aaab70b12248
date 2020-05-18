@@ -22,6 +22,30 @@
       "revId": "b7af1af5105145252f5f3de5b9f8aaab70b12248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e34e18_06ed9fe9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T18:33:59Z",
+      "side": 1,
+      "message": "Create returns machine and Delete returns Empty. Right now, the idea is replace does a delete and create, so it returns newMachine. Replace is a custom method(aip.dev) and we can change the return to a custom object. I havent decided yet how the gRPC for replace will be. Open to changing the return object.",
+      "parentUuid": "444a06d7_81c825d5",
+      "range": {
+        "startLine": 146,
+        "startChar": 8,
+        "endLine": 146,
+        "endChar": 18
+      },
+      "revId": "b7af1af5105145252f5f3de5b9f8aaab70b12248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
