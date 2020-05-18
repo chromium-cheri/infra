@@ -94,6 +94,30 @@
       "revId": "b7e5f730a08a214e93327f9c1fc5c129a5f0f8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f388bd9d_b6990031",
+        "filename": "appengine/findit/handlers/test/code_coverage_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-18T21:06:03Z",
+      "side": 1,
+      "message": "I think this test is catching something. Did you mean to use \n```\n    row[\u0027component\u0027] \u003d comp_map[path[2:len(path) - 1]]\n    row[\u0027team\u0027] \u003d team_mapping[path[2:len(path) - 1]]\n```\nto get a part of path string? There should be a colon between start and end index instead of a comma.",
+      "parentUuid": "6253655c_23f48efb",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 76
+      },
+      "revId": "b7e5f730a08a214e93327f9c1fc5c129a5f0f8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
