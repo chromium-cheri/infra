@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db197eda_ce49d849",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:30:02Z",
+      "side": 1,
+      "message": "move all the logic to controller layer.",
+      "revId": "8ad7334e422b0d9c2b34f7eeda18a169a05c9468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d720d53_d6e672f8",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:30:02Z",
+      "side": 1,
+      "message": "log error and return -\u003e status.Errorf(codes.Internal, fleetds.InternalError)",
+      "revId": "8ad7334e422b0d9c2b34f7eeda18a169a05c9468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80796408_03aec5f7",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:30:02Z",
+      "side": 1,
+      "message": "whats the behavior for bool Occupied?",
+      "revId": "8ad7334e422b0d9c2b34f7eeda18a169a05c9468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
