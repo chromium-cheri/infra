@@ -46,6 +46,30 @@
       "revId": "b7e5f730a08a214e93327f9c1fc5c129a5f0f8fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "696658d3_fb7b1194",
+        "filename": "appengine/findit/handlers/test/code_coverage_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-18T17:13:12Z",
+      "side": 1,
+      "message": "The test passed before this change without the mock and now it won\u0027t pass. This should be a regression caused by this change. If there isn\u0027t a specific test for _CreateBigqueryRow, I think we should at least make this test pass as before, instead of mocking the changed method.",
+      "parentUuid": "c777650a_2bd68361",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 76
+      },
+      "revId": "b7e5f730a08a214e93327f9c1fc5c129a5f0f8fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
