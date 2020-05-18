@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dceb4e3d_fb794de4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "Since this is quite a long composite literal, consider putting each value on its own line.",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 153
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e479af_08d13743",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "Maybe reword this to include both functions or add a similar comment for the other function",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a855f3da_35d50475",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "should this be \"uuid\" instead of \"udid\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde16190_c862e48c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "nit: \"migrateAnnotationsForTree\"",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7cc7978_2a098e85",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "nit: this function doesn\u0027t do anything related to groups, so consider just calling it generateUUID()",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c885ef_fbba4e9b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "Consider moving this function up to where you define the function type",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4b59bd_88ce2e38",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "uuid?",
+      "range": {
+        "startLine": 104,
+        "startChar": 140,
+        "endLine": 104,
+        "endChar": 144
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "908e9830_a61eb4d8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "nit: builders",
+      "range": {
+        "startLine": 150,
+        "startChar": 49,
+        "endLine": 150,
+        "endChar": 56
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2309c697_11713dab",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-18T05:15:55Z",
+      "side": 1,
+      "message": "optional: for brevity, this could just be called GenerateKeyDigest",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 29
+      },
+      "revId": "adcaf8712daef2b24a548f5dfb3993faf539f78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
