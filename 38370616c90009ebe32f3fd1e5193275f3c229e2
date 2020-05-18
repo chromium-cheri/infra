@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8687711_bd73b4db",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:12:24Z",
+      "side": 1,
+      "message": "[(google.api.resource_reference) \u003d {\n        type: \"unified-fleet-system.appspot.com/Vlan\"\n    }];",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11109863_de5d2bca",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:12:24Z",
+      "side": 1,
+      "message": "nit:\"while\" importing.",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d500a07_6eedc124",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:12:24Z",
+      "side": 1,
+      "message": "Should we move all this logic to the controller layer? Keeps the gRPC layer clean only serving input/output.",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbb784d_d91b824e",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:12:24Z",
+      "side": 1,
+      "message": "Better to separate each entity as a different file. dhcp.go/ip.go.",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea961d7d_4f58c2da",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:12:24Z",
+      "side": 1,
+      "message": "indexing for Occupied and IPv4 needed?",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a115daa4_e255ea4a",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-18T17:12:24Z",
+      "side": 1,
+      "message": ".FirestoreMode(true)",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
