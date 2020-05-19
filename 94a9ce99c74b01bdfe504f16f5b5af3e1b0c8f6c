@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ec3becbb_040b2cf6",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T19:10:49Z",
+      "side": 1,
+      "message": "For other errors, yes we need to annotate and explain more. Ill add them in datastore.go where most of the errors are there.\n\nFor internal errors(500) we should not be exposing the implementation details and errors to the user. Its a server error and user doesn\u0027t have any control over it and cant do anything.",
+      "parentUuid": "3b756da2_308ab197",
+      "revId": "94a9ce99c74b01bdfe504f16f5b5af3e1b0c8f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "275cbefb_8ab8b3a1",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
         "patchSetId": 5
