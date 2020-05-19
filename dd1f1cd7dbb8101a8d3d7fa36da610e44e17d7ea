@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d77cde9_7fcc17e7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/helper.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T16:22:58Z",
+      "side": 1,
+      "message": "Done.It only checks for existence. changed the func name.",
+      "parentUuid": "04a13b9d_49560663",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 22
+      },
+      "revId": "dd1f1cd7dbb8101a8d3d7fa36da610e44e17d7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c08b62ee_f53a9b9d",
         "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dd1f1cd7dbb8101a8d3d7fa36da610e44e17d7ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "684db96e_6cc4f7bb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T16:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c08b62ee_f53a9b9d",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 76
+      },
+      "revId": "dd1f1cd7dbb8101a8d3d7fa36da610e44e17d7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
