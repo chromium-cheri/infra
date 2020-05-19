@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cd27ae3c_bb5fe3dd",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T19:32:27Z",
+      "side": 1,
+      "message": "Ok. Not sure if gRPC Internal maps to 500.\nhttps://github.com/grpc/grpc/blob/master/doc/http-grpc-status-mapping.md\n\nNeed to look more into it.",
+      "parentUuid": "ec3becbb_040b2cf6",
+      "revId": "94a9ce99c74b01bdfe504f16f5b5af3e1b0c8f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "275cbefb_8ab8b3a1",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
         "patchSetId": 5
