@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46e0cc89_2ba3b1fe",
+        "filename": "appengine/monorail/doc/userguide/concepts.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-05-19T20:53:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8de76c_bd9ef26c",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 325,
+        "endChar": 36
+      },
+      "revId": "98c0640f5bcb86fa32bfcb4f7da93448a7eeed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c574e1d_f5e66e89",
         "filename": "appengine/monorail/doc/userguide/project-owners.md",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "98c0640f5bcb86fa32bfcb4f7da93448a7eeed04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8134bcb_4a438ae2",
+        "filename": "appengine/monorail/doc/userguide/project-owners.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-05-19T20:53:50Z",
+      "side": 1,
+      "message": "Done. (also slightly rephrased another sentence that used the word \u0027group\u0027)",
+      "parentUuid": "6c574e1d_f5e66e89",
+      "range": {
+        "startLine": 190,
+        "startChar": 66,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "98c0640f5bcb86fa32bfcb4f7da93448a7eeed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
