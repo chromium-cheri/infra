@@ -7,6 +7,7 @@
 import json
 import logging
 
+from google.appengine.api import app_identity
 from google.appengine.ext import ndb
 import webapp2
 
@@ -61,6 +62,7 @@ def _create_invocations_async(builds_and_configs, hostname):
       builds_and_configs[0][0].proto.id, len(builds_and_configs) - 1
   )
   req = recorder_pb2.BatchCreateInvocationsRequest(request_id=request_id)
+  bb_host = app_identity.get_default_version_hostname()
   for build, cfg in builds_and_configs:
     req.requests.add(
         invocation_id='build-%d' % build.proto.id,
@@ -68,15 +70,9 @@ def _create_invocations_async(builds_and_configs, hostname):
             bigquery_exports=cfg.resultdb.bq_exports,
         ),
     )
-  response_metadata = {}
-  recorder = client.Client(
-      hostname,
-      recorder_prpc_pb2.RecorderServiceDescription,
-  )
-  ret = yield recorder.BatchCreateInvocationsAsync(
+  ret = yield _recorder_client(hostname).BatchCreateInvocationsAsync(
       req,
       credentials=client.service_account_credentials(),
-      response_metadata=response_metadata,
   )
   assert ret.update_tokens
   raise ndb.Return(ret)
@@ -128,11 +124,14 @@ def _finalize_invocation(build_id):
       raise  # Retry other errors.
 
 
-def _call_finalize_rpc(host, req, metadata):  # pragma: no cover
-  recorder = client.Client(
-      host,
-      recorder_prpc_pb2.RecorderServiceDescription,
-  )
-  return recorder.FinalizeInvocation(
+def _call_finalize_rpc(hostname, req, metadata):  # pragma: no cover
+  return _recorder_client(hostname).FinalizeInvocation(
       req, credentials=client.service_account_credentials(), metadata=metadata
+  )
+
+
+def _recorder_client(hostname):
+  return client.Client(
+      hostname,
+      recorder_prpc_pb2.RecorderServiceDescription,
   )
