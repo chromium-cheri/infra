@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24154e99_f88a4c1b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/migrate_to_ungrouped_alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-19T06:27:40Z",
+      "side": 1,
+      "message": "Yes, we should. Nice catch",
+      "parentUuid": "74c42451_e0ac328a",
+      "range": {
+        "startLine": 143,
+        "startChar": 43,
+        "endLine": 143,
+        "endChar": 46
+      },
+      "revId": "c2eae0f9fd810ec7ab9e858b4c1a429ef836b44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df5d3482_9e44c337",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fcedd07f_bd09642e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-19T06:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df5d3482_9e44c337",
+      "range": {
+        "startLine": 204,
+        "startChar": 21,
+        "endLine": 204,
+        "endChar": 27
+      },
+      "revId": "c2eae0f9fd810ec7ab9e858b4c1a429ef836b44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a119a54a_c88d0bdf",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "c2eae0f9fd810ec7ab9e858b4c1a429ef836b44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d577c1d5_36b10865",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-05-19T06:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a119a54a_c88d0bdf",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 24
+      },
+      "revId": "c2eae0f9fd810ec7ab9e858b4c1a429ef836b44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
