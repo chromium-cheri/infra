@@ -60,6 +60,7 @@ APPROVAL_VALUE_NAME_TMPL = '%s/approvalValues/{approval_name}' % ISSUE_NAME_TMPL
 
 USER_NAME_TMPL = 'users/{user_id}'
 PROJECT_STAR_NAME_TMPL = 'users/{user_id}/projectStars/{project_name}'
+PROJECT_SQ_NAME_TMPL = 'projects/{project_name}/savedQueries/{query_id}'
 
 ISSUE_TEMPLATE_TMPL = 'projects/{project_name}/templates/{template_name}'
 STATUS_DEF_TMPL = 'projects/{project_name}/statusDefs/{status}'
@@ -775,3 +776,35 @@ def ConvertProjectMemberName(cnxn, project_id, user_id, services):
 
   return PROJECT_MEMBER_NAME_TMPL.format(
       project_name=project_name, user_id=user_id)
+
+
+def ConvertProjectSavedQueryNames(cnxn, query_ids, project_id, services):
+  # type: (MonorailConnection, Collection[str], int, Services) ->
+  #     Mapping[int, str]
+  """Takes SavedQuery IDs and returns ProjectSavedQuery resource names.
+
+  We do not check for existence of input saved queries nor their relationships
+  with input project because that look up is not been optimized via caching.
+
+  Args:
+    cnxn: MonorailConnection object.
+    query_ids: List of SavedQuery ids
+    project_id: project id of project this belongs to
+    services: Services object.
+
+  Returns:
+    Dict of saved query ids to ProjectSavedQuery resource names.
+
+  Raises:
+    NoSuchProjectException if no project exists with given id.
+  """
+  project_name = services.project.LookupProjectNames(
+      cnxn, [project_id]).get(project_id)
+  if project_name is None:
+    raise exceptions.NoSuchProjectException(project_id)
+
+  ids_to_names = {}
+  for query_id in query_ids:
+    ids_to_names[query_id] = PROJECT_SQ_NAME_TMPL.format(
+        project_name=project_name, query_id=query_id)
+  return ids_to_names

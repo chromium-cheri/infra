@@ -510,3 +510,17 @@ class ResourceNameConverterTest(unittest.TestCase):
     with self.assertRaises(exceptions.NoSuchProjectException):
       rnc.ConvertProjectMemberName(
           self.cnxn, self.dne_project_id, 111, self.services)
+
+  def testConvertProjectSavedQueryNames(self):
+    query_id = 929292
+    outcome = rnc.ConvertProjectSavedQueryNames(
+        self.cnxn, [query_id], self.project_1.project_id, self.services)
+
+    expected_value = 'projects/{}/savedQueries/{}'.format(
+        self.project_1.project_name, query_id)
+    self.assertEqual(outcome, {query_id: expected_value})
+
+  def testConvertProjectSavedQueryNames_NoSuchProjectException(self):
+    with self.assertRaises(exceptions.NoSuchProjectException):
+      rnc.ConvertProjectSavedQueryNames(
+          self.cnxn, [929292], self.dne_project_id, self.services)
