@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb6b3c78_78886f58",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-19T18:56:34Z",
+      "side": 1,
+      "message": "Comment that says it\u0027s copied from g3",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 156
+      },
+      "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61a80e31_29c036e5",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
         "patchSetId": 1
@@ -67,6 +90,24 @@
       "side": 1,
       "message": "kk, comment with the link and some explanations here.",
       "parentUuid": "3106fa93_5ae1356e",
+      "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a3f5c67_cf15ee5e",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-19T18:56:34Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "dd2593b9_ff795e52",
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
