@@ -20,6 +20,12 @@ pretest_APPENGINE_ENV_PATH = os.path.join(
     'gcloud', 'platform', 'google_appengine')
 sys.path.append(pretest_APPENGINE_ENV_PATH)
 
+pretest_THIRD_PARTY = os.path.join(
+    os.path.dirname(
+            os.path.abspath('appengine')),
+    'appengine', 'monorail', 'third_party')
+sys.path.insert(0, pretest_THIRD_PARTY)
+
 # Crazy hack, because of appengine.
 # Importing dev_appserver is probably not officially supported and fix_sys_path
 # may be an implementation detail subject to change.
