@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3b756da2_308ab197",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T18:23:44Z",
+      "side": 1,
+      "message": "why? errors not being poped up harms the debuggability of the whole code. Instead I think every internal error needs to be annotated and returned.\n\nEspecially for debugging, users won\u0027t know what happened and what to do, and owners need to go back to check logs.",
+      "parentUuid": "701efb99_5ae0aab5",
+      "revId": "94a9ce99c74b01bdfe504f16f5b5af3e1b0c8f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "275cbefb_8ab8b3a1",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
         "patchSetId": 5
