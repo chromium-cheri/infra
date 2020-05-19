@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa9e974a_842f1c4c",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T16:46:56Z",
+      "side": 1,
+      "message": "This should be in inventory.go",
+      "revId": "b4929078ae4d85a661d823873b24059e05144499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ed5951_7784913e",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T16:46:56Z",
+      "side": 1,
+      "message": "Move to inventory",
+      "revId": "b4929078ae4d85a661d823873b24059e05144499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
