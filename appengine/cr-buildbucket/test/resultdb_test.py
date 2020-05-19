@@ -104,6 +104,11 @@ class ResultDBTest(testing.AppengineTestCase):
   def test_invocation_created(self):
     self.builds_and_configs = [_make_build_and_config(4)]
 
+    self.patch(
+      'google.appengine.api.app_identity.get_default_version_hostname',
+      return_value='buildbucket.example.com',
+    )
+
     client_factory = self.patch('resultdb._recorder_client', autospec=True)
     rpc = client_factory.return_value.BatchCreateInvocationsAsync
     rpc.return_value = future(recorder_pb2.BatchCreateInvocationsResponse(
@@ -124,6 +129,7 @@ class ResultDBTest(testing.AppengineTestCase):
               dataset='chromium',
               table='all_test_results',
             )],
+            producer_resource='//buildbucket.example.com/builds/4',
           ),
         )],
       ),
