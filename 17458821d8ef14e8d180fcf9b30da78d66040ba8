@@ -22,6 +22,30 @@
       "revId": "17458821d8ef14e8d180fcf9b30da78d66040ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b7dc67_ef33f77f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-19T22:16:24Z",
+      "side": 1,
+      "message": "Even though we are sure dir will be like `//some/dir/`, I think we can use something like `comp_map.get(path[2:len(path) - 1], \"Some default component value\")` to avoid potential KeyError from comp_map.",
+      "parentUuid": "9643c239_d0464602",
+      "range": {
+        "startLine": 480,
+        "startChar": 37,
+        "endLine": 480,
+        "endChar": 52
+      },
+      "revId": "17458821d8ef14e8d180fcf9b30da78d66040ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
