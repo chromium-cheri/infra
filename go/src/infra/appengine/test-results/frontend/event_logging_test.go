@@ -12,6 +12,7 @@ import (
 	"infra/appengine/test-results/model/gen"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestCreateEvent(t *testing.T) {
@@ -112,7 +113,16 @@ func TestCreateEvent(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(len(evts), ShouldEqual, 2)
 		for _, evt := range evts {
-			So(evt, ShouldBeIn, expected)
+			So(containsResults(evt, expected), ShouldBeTrue)
 		}
 	})
+}
+
+func containsResults(target *gen.TestResultEvent, results []*gen.TestResultEvent) bool {
+	for _, res := range results {
+		if ShouldResembleProto(target, res) == "" {
+			return true
+		}
+	}
+	return false
 }
