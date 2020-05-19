@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b6b93fd0_fd68cf6a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-19T22:37:09Z",
+      "side": 1,
+      "message": "I suspect that return status gets logged and this is not required. Could you confirm?.\n\nThis is true for GAE, I\u0027m not sure of GKE",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 60
+      },
+      "revId": "5717808b3fa836866bf3ede74579cb716914afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6dc5daf_86feb4bc",
         "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2020-05-19T20:06:14Z",
       "side": 1,
       "message": "Should this be a warning or error?",
+      "revId": "5717808b3fa836866bf3ede74579cb716914afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87aa5db1_f3d3422d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-19T22:37:09Z",
+      "side": 1,
+      "message": "Error. Because generally speaking, Warning is when the operation completes execution after the fact. Error if it causes operation to break off and exit. Alternatively, you could just not log this as I suspect it gets logged due to status.Errorf if the RPC fails due to auth.",
+      "parentUuid": "e6dc5daf_86feb4bc",
       "revId": "5717808b3fa836866bf3ede74579cb716914afc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
