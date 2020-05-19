@@ -165,7 +165,6 @@ func (b *buildUpdater) updateBuildBytes(ctx context.Context, annBytes []byte) er
 
 	req.Build.Status = buildbucketpb.Status_STARTED
 	req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.status")
-
 	return b.UpdateBuild(ctx, req)
 }
 
@@ -222,8 +221,7 @@ func (b *buildUpdater) ParseAnnotations(ctx context.Context, ann *milo.Step) (*b
 
 	tags := parseAdditionalTags(props)
 	if len(tags) > 0 {
-		// TODO(crbug/1040685): Update the tags once cr-buildbucket is ready.
-		logging.Errorf(ctx, "would have sent tags to cr-buildbucket: %v", tags)
+		updatePaths = append(updatePaths, "build.tags")
 	}
 
 	return &buildbucketpb.UpdateBuildRequest{
@@ -234,6 +232,7 @@ func (b *buildUpdater) ParseAnnotations(ctx context.Context, ann *milo.Step) (*b
 				Properties:    props,
 				GitilesCommit: outputCommit,
 			},
+			Tags: tags,
 		},
 		UpdateMask: &field_mask.FieldMask{Paths: updatePaths},
 	}, nil
