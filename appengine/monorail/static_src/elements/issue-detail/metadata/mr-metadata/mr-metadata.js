@@ -10,7 +10,9 @@ import 'elements/framework/links/mr-issue-link/mr-issue-link.js';
 import 'elements/framework/links/mr-user-link/mr-user-link.js';
 
 import * as issueV0 from 'reducers/issueV0.js';
+import * as userV0 from 'reducers/userV0.js';
 import './mr-field-values.js';
+import {isExperimentEnabled, SLO_EXPERIMENT} from 'shared/experiments.js';
 import {EMPTY_FIELD_VALUE} from 'shared/issue-fields.js';
 import {HARDCODED_FIELD_GROUPS, valuesForField, fieldDefsWithGroup,
   fieldDefsWithoutGroup} from 'shared/metadata-helpers.js';
@@ -72,6 +74,7 @@ export class MrMetadata extends connectStore(LitElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
             rel="stylesheet">
       ${this._renderBuiltInFields()}
+      ${this._renderExperimentalFields()}
       ${this._renderCustomFieldGroups()}
     `;
   }
@@ -121,6 +124,26 @@ export class MrMetadata extends connectStore(LitElement) {
         </tr>
       `;
     });
+  }
+
+  /**
+   * A helper to render one or more rows that only appear based on experiments.
+   *
+   * @return {TemplateResult|undefined}
+   */
+  _renderExperimentalFields() {
+    if (isExperimentEnabled(SLO_EXPERIMENT, this.currentUser)) {
+      // TODO(crbug.com/monorail/7740): SLO implementation in progress.
+      return html`
+        <tr class='row-slo'>
+          <th>SLO:</th>
+          <td>
+            ${EMPTY_FIELD_VALUE}
+          </td>
+        </tr>
+      `;
+    }
+    return;
   }
 
   /**
@@ -287,6 +310,7 @@ export class MrMetadata extends connectStore(LitElement) {
       isApproval: {type: Boolean},
       issueRef: {type: Object},
       fieldValueMap: {type: Object},
+      currentUser: {type: Object},
     };
   }
 
@@ -315,6 +339,7 @@ export class MrMetadata extends connectStore(LitElement) {
     this.mergedInto = undefined;
     this.owner = undefined;
     this.modifiedTimestamp = undefined;
+    this.currentUser = undefined;
   }
 
   /** @override */
@@ -331,6 +356,7 @@ export class MrMetadata extends connectStore(LitElement) {
     this.issueType = issueV0.type(state);
     this.issueRef = issueV0.viewedIssueRef(state);
     this.relatedIssues = issueV0.relatedIssues(state);
+    this.currentUser = userV0.currentUser(state);
   }
 }
 
