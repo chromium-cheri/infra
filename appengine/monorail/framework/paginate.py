@@ -50,7 +50,7 @@ def GeneratePageToken(request_contents, start):
 
 
 def ValidateAndParsePageToken(token, request_contents):
-  # bytes, secrets_pb2.ListRequestContents -> int
+  # str, secrets_pb2.ListRequestContents -> int
   """Returns the start index of the page if the token is valid.
 
   Args:
