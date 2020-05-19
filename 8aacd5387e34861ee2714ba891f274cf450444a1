@@ -22,6 +22,30 @@
       "revId": "8aacd5387e34861ee2714ba891f274cf450444a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251c84b8_e8de881f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-19T23:26:54Z",
+      "side": 0,
+      "message": "I had a conversation with them yesterday and they made a change. Looks they\u0027re using the new format now. https://ci.chromium.org/p/fuchsia/builders/ci/fuchsia-coverage/b8879876698981848080",
+      "parentUuid": "3a823a34_847541bc",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 878,
+        "endChar": 65
+      },
+      "revId": "8aacd5387e34861ee2714ba891f274cf450444a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
