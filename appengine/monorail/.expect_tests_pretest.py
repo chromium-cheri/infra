@@ -35,6 +35,12 @@ SDK_LIBRARY_PATHS = [
 ]
 sys.path.extend(SDK_LIBRARY_PATHS)
 
+pretest_THIRD_PARTY = os.path.join(
+    os.path.dirname(
+            os.path.abspath('appengine')),
+    'appengine', 'monorail', 'third_party')
+sys.path.insert(0, pretest_THIRD_PARTY)
+
 os.environ['SERVER_SOFTWARE'] = 'test ' + os.environ.get('SERVER_SOFTWARE', '')
 os.environ['CURRENT_VERSION_ID'] = 'test.123'
 os.environ.setdefault('NO_GCE_CHECK', 'True')
