@@ -201,6 +201,12 @@ func (a *Annotation) GetStepName() (string, error) {
 	return a.Key[index+1:], nil
 }
 
+// IsGroupAnnotation return whether an annotation is a group annotation or a normal annotation
+func (a *Annotation) IsGroupAnnotation() bool {
+	fields := strings.Split(a.Key, "-")
+	return len(fields) == 5
+}
+
 // Add adds some data to an annotation. Returns true if a refresh of annotation
 // metadata (currently monorail data) is required, and any errors encountered.
 func (a *Annotation) Add(c context.Context, r io.Reader) (bool, error) {
