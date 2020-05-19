@@ -52,6 +52,24 @@
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2593b9_ff795e52",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T18:27:24Z",
+      "side": 1,
+      "message": "kk, comment with the link and some explanations here.",
+      "parentUuid": "3106fa93_5ae1356e",
+      "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
