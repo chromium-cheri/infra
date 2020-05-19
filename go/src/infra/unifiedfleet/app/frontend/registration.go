@@ -991,3 +991,15 @@ func (fs *FleetServerImpl) ImportVlans(ctx context.Context, req *api.ImportVlans
 	}
 	return successStatus.Proto(), nil
 }
+
+// ImportMachineLSEs imports browser machines' LSE & related infos (e.g. IP)
+func (fs *FleetServerImpl) ImportMachineLSEs(ctx context.Context, req *api.ImportMachineLSEsRequest) (response *status.Status, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	source := req.GetMachineDbSource()
+	if err := api.ValidateMachineDBSource(source); err != nil {
+		return nil, err
+	}
+	return successStatus.Proto(), nil
+}

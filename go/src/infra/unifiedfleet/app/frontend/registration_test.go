@@ -1252,6 +1252,28 @@ func TestImportVlans(t *testing.T) {
 	})
 }
 
+func TestImportMachineLSEs(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	Convey("Import machine lses", t, func() {
+		Convey("happy path", func() {
+			req := &api.ImportMachineLSEsRequest{
+				Source: &api.ImportMachineLSEsRequest_MachineDbSource{
+					MachineDbSource: &api.MachineDBSource{
+						Host: "fake_host",
+					},
+				},
+			}
+			tf.Fleet.importPageSize = 25
+			res, err := tf.Fleet.ImportMachineLSEs(ctx, req)
+			So(err, ShouldBeNil)
+			So(res.Code, ShouldEqual, code.Code_OK)
+		})
+	})
+}
+
 func TestImportDatacenters(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
