@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "6c20ef9d_a745a729",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T16:27:05Z",
+      "side": 1,
+      "message": "Ack. Sure. Just thought if giving the resource_reference makes it mode readable that it references the vlan name.",
+      "parentUuid": "c84baf0e_71ed7c72",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11109863_de5d2bca",
         "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
         "patchSetId": 3
@@ -274,6 +292,24 @@
       "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa351cc_3deb99ef",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-19T16:27:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40d5fa0e_014d6c9f",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
