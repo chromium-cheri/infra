@@ -68,15 +68,9 @@ def _create_invocations_async(builds_and_configs, hostname):
             bigquery_exports=cfg.resultdb.bq_exports,
         ),
     )
-  response_metadata = {}
-  recorder = client.Client(
-      hostname,
-      recorder_prpc_pb2.RecorderServiceDescription,
-  )
-  ret = yield recorder.BatchCreateInvocationsAsync(
+  ret = yield _recorder_client(hostname).BatchCreateInvocationsAsync(
       req,
       credentials=client.service_account_credentials(),
-      response_metadata=response_metadata,
   )
   assert ret.update_tokens
   raise ndb.Return(ret)
@@ -128,11 +122,14 @@ def _finalize_invocation(build_id):
       raise  # Retry other errors.
 
 
-def _call_finalize_rpc(host, req, metadata):  # pragma: no cover
-  recorder = client.Client(
-      host,
-      recorder_prpc_pb2.RecorderServiceDescription,
-  )
-  return recorder.FinalizeInvocation(
+def _call_finalize_rpc(hostname, req, metadata):  # pragma: no cover
+  return _recorder_client(hostname).FinalizeInvocation(
       req, credentials=client.service_account_credentials(), metadata=metadata
+  )
+
+
+def _recorder_client(hostname):
+  return client.Client(
+      hostname,
+      recorder_prpc_pb2.RecorderServiceDescription,
   )
