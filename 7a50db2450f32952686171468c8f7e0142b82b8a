@@ -22,6 +22,30 @@
       "revId": "7a50db2450f32952686171468c8f7e0142b82b8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca14a096_c15c84cf",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-19T07:26:54Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_proto/go.chromium.org/luci/resultdb/proto/rpc/v1/invocation.proto;l\u003d130?q\u003dproducer_resource says builds and corresponds to https://google.aip.dev/122#resource-uris\n\nI assume you refer to buildbucket handler being at \"/build/\". Made \"/builds/\" also work.",
+      "parentUuid": "e6d99c99_db9adacd",
+      "range": {
+        "startLine": 71,
+        "startChar": 36,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "7a50db2450f32952686171468c8f7e0142b82b8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
