@@ -997,5 +997,25 @@ func (fs *FleetServerImpl) ImportMachineLSEs(ctx context.Context, req *api.Impor
 	if err := api.ValidateMachineDBSource(source); err != nil {
 		return nil, err
 	}
+	mdbClient, err := fs.newMachineDBInterfaceFactory(ctx, source.GetHost())
+	if err != nil {
+		return nil, machineDBConnectionFailureStatus.Err()
+	}
+	logging.Debugf(ctx, "Querying machine-db to list the physical hosts")
+	hosts, err := mdbClient.ListPhysicalHosts(ctx, &crimson.ListPhysicalHostsRequest{})
+	if err != nil {
+		return nil, machineDBServiceFailureStatus("ListPhysicalHosts").Err()
+	}
+	vms, err := mdbClient.ListVMs(ctx, &crimson.ListVMsRequest{})
+	if err != nil {
+		return nil, machineDBServiceFailureStatus("ListVMs").Err()
+	}
+
+	pageSize := fs.getImportPageSize()
+	res, err := controller.ImportMachineLSEs(ctx, hosts.GetHosts(), vms.GetVms(), pageSize)
+	s := processImportDatastoreRes(res, err)
+	if s.Err() != nil {
+		return s.Proto(), s.Err()
+	}
 	return successStatus.Proto(), nil
 }
