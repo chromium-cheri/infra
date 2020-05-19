@@ -60,16 +60,6 @@ def _make_build_and_config(
   return bundle.build, builder_cfg or _make_builder_cfg()
 
 
-def _mock_create_request_async(response, pb_update_tokens):
-
-  def inner(*_, **__):
-    response.update_tokens.extend(pb_update_tokens)
-    ret = future(response.SerializeToString())
-    return ret
-
-  return inner
-
-
 class ResultDBTest(testing.AppengineTestCase):
 
   def setUp(self):
@@ -113,13 +103,38 @@ class ResultDBTest(testing.AppengineTestCase):
 
   def test_invocation_created(self):
     self.builds_and_configs = [_make_build_and_config(4)]
-    response = recorder_pb2.BatchCreateInvocationsResponse(
-        invocations=[invocation_pb2.Invocation(name='invocations/build-4')]
+
+    client_factory = self.patch('resultdb._recorder_client', autospec=True)
+    rpc = client_factory.return_value.BatchCreateInvocationsAsync
+    rpc.return_value = future(
+        recorder_pb2.BatchCreateInvocationsResponse(
+            invocations=[invocation_pb2.Invocation(name='invocations/build-4')],
+            update_tokens=['FakeUpdateToken'],
+        )
     )
-    net.request_async.side_effect = _mock_create_request_async(
-        response, ['FakeUpdateToken']
-    )
+
     resultdb.create_invocations_async(self.builds_and_configs).get_result()
+
+    rpc.assert_called_with(
+        recorder_pb2.BatchCreateInvocationsRequest(
+            request_id='build-4+0',
+            requests=[
+                dict(
+                    invocation_id='build-4',
+                    invocation=dict(
+                        bigquery_exports=[
+                            dict(
+                                project='luci-resultdb',
+                                dataset='chromium',
+                                table='all_test_results',
+                            )
+                        ],
+                    ),
+                )
+            ],
+        ),
+        credentials=mock.ANY,
+    )
     self.assertEqual(self.builds[0].resultdb_update_token, 'FakeUpdateToken')
     self.assertEqual(
         self.builds[0].proto.infra.resultdb.invocation, 'invocations/build-4'
@@ -130,15 +145,19 @@ class ResultDBTest(testing.AppengineTestCase):
         _make_build_and_config(15),
         _make_build_and_config(16)
     ]
-    response = recorder_pb2.BatchCreateInvocationsResponse(
-        invocations=[
-            invocation_pb2.Invocation(name='invocations/build-15'),
-            invocation_pb2.Invocation(name='invocations/build-16'),
-        ]
+
+    client_factory = self.patch('resultdb._recorder_client', autospec=True)
+    rpc = client_factory.return_value.BatchCreateInvocationsAsync
+    rpc.return_value = future(
+        recorder_pb2.BatchCreateInvocationsResponse(
+            invocations=[
+                invocation_pb2.Invocation(name='invocations/build-15'),
+                invocation_pb2.Invocation(name='invocations/build-16'),
+            ],
+            update_tokens=['FakeUpdateToken', 'FakeUpdateToken2'],
+        )
     )
-    net.request_async.side_effect = _mock_create_request_async(
-        response, ['FakeUpdateToken', 'FakeUpdateToken2']
-    )
+
     resultdb.create_invocations_async(self.builds_and_configs).get_result()
     self.assertEqual(self.builds[0].resultdb_update_token, 'FakeUpdateToken')
     self.assertEqual(
