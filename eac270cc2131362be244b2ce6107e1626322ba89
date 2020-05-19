@@ -34,6 +34,24 @@
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3106fa93_5ae1356e",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-19T18:23:45Z",
+      "side": 1,
+      "message": "No, I can\u0027t. That would break the implementation. It\u0027s copied from https://source.corp.google.com/piper///depot/google3/java/com/google/chrome/crosbuilds/backend/hartapi/proto/pubsub/assetinfo/assetinfo.proto. I could request them to change it, then that change must be included in a new CL as this one is required to test included \u0027phase\u0027 field.",
+      "parentUuid": "d129669d_2427544b",
+      "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
