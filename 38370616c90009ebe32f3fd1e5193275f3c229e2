@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b7bd6bc7_31096aac",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "still want the string, which is more easy for dhcp servers to digest.",
+      "parentUuid": "5ae1d90b_8a05f02e",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8687711_bd73b4db",
         "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2020-05-18T17:12:24Z",
       "side": 1,
       "message": "[(google.api.resource_reference) \u003d {\n        type: \"unified-fleet-system.appspot.com/Vlan\"\n    }];",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c84baf0e_71ed7c72",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/network.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "IP is not an api stuff. It\u0027s an intermediate monitoring of IPs\u0027 occupation. Highlight it in docstring.",
+      "parentUuid": "c8687711_bd73b4db",
       "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9b7b6a8c_95abc60f",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/fleet.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11109863_de5d2bca",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d500a07_6eedc124",
         "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
         "patchSetId": 3
@@ -85,6 +139,24 @@
       "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca7a1cb_422574f1",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d500a07_6eedc124",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "240d70e7_e65fe7b7",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f4a7fc3_14e7d5a6",
+      "range": {
+        "startLine": 1247,
+        "startChar": 3,
+        "endLine": 1247,
+        "endChar": 58
+      },
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcbb784d_d91b824e",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
         "patchSetId": 3
@@ -125,6 +221,24 @@
       "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b6a03d_8fd11149",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcbb784d_d91b824e",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +259,24 @@
     },
     {
       "key": {
+        "uuid": "40d5fa0e_014d6c9f",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "yeah, need the search by ip and what\u0027s occupied later.",
+      "parentUuid": "ea961d7d_4f58c2da",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a115daa4_e255ea4a",
         "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
         "patchSetId": 3
@@ -159,6 +291,24 @@
       "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821d2888_7ec2be27",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/network.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-19T08:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a115daa4_e255ea4a",
+      "revId": "38370616c90009ebe32f3fd1e5193275f3c229e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
