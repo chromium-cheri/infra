@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b8de76c_bd9ef26c",
+        "filename": "appengine/monorail/doc/userguide/concepts.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-19T17:39:35Z",
+      "side": 1,
+      "message": "consider rewording\n\"Admins of a field can always edit the field\u0027s value(s) in an issue or template as long as they have permission to edit the issue or template.\"",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 325,
+        "endChar": 36
+      },
+      "revId": "98c0640f5bcb86fa32bfcb4f7da93448a7eeed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c574e1d_f5e66e89",
+        "filename": "appengine/monorail/doc/userguide/project-owners.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-19T17:39:35Z",
+      "side": 1,
+      "message": "\"to specific users or monorail user groups.\"\n\nI think we should try to only use \"group\" when talking about monorail groups in this user guide.",
+      "range": {
+        "startLine": 190,
+        "startChar": 66,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "98c0640f5bcb86fa32bfcb4f7da93448a7eeed04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
