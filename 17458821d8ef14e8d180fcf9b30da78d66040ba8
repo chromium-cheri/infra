@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9643c239_d0464602",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-19T00:47:05Z",
+      "side": 1,
+      "message": "Are we sure if |path| always has prefix \"//\" and suffix \"/\"? Might need some processing if this is not always true.",
+      "range": {
+        "startLine": 480,
+        "startChar": 37,
+        "endLine": 480,
+        "endChar": 52
+      },
+      "revId": "17458821d8ef14e8d180fcf9b30da78d66040ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
