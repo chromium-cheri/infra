@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8948dd6b_0a0a8c79",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-20T20:21:23Z",
+      "side": 1,
+      "message": "I thought so too, however I got a lint warning about this.\n\nIt looks like it can be used in param (indicating optional) but not returns.",
+      "parentUuid": "dd9c7797_84a8561a",
+      "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b063f80_8ee1f9f4",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 6
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "bbe1d14f_f208cc61",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-20T20:21:23Z",
+      "side": 1,
+      "message": "Great info! that makes sense to me.",
+      "parentUuid": "0f22056b_d759949c",
+      "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c1ed2cd_20e16f98",
         "filename": "appengine/monorail/static_src/shared/experiments.js",
         "patchSetId": 6
@@ -68,6 +104,24 @@
       "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99e63269_93c2cf9c",
+        "filename": "appengine/monorail/static_src/shared/experiments.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-20T20:21:23Z",
+      "side": 1,
+      "message": "Thank you! \n\nI was looking at https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set which makes it look like it has only a 0 arg constructor, but I see that if I click through this does take an optional iterable.",
+      "parentUuid": "6c1ed2cd_20e16f98",
+      "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
