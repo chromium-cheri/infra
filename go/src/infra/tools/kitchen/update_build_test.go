@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/milo"
 	"go.chromium.org/luci/logdog/common/types"
@@ -354,6 +355,21 @@ END
 
 			actual, err := bu.ParseAnnotations(ctx, ann)
 			So(err, ShouldBeNil)
+
+			// Because the order is undeterministic when iterating the dict during
+			// the process of converting to Tags proto in ParseAnnotations func.
+			actualTags := stringset.New(len(actual.Build.Tags))
+			expectedTags := stringset.New(len(expected.Build.Tags))
+			for _, v := range actual.Build.Tags {
+				actualTags.Add(v.String())
+			}
+			for _, v := range expected.Build.Tags {
+				expectedTags.Add(v.String())
+			}
+			So(actualTags, ShouldResemble, expectedTags)
+			actual.Build.Tags = nil
+			expected.Build.Tags = nil
+
 			So(actual, ShouldResembleProto, expected)
 		})
 	})
