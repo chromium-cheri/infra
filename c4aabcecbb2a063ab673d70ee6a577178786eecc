@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0eb252d_13b2ab78",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-20T01:38:07Z",
+      "side": 1,
+      "message": "does this change also need to be made in the go version?",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 29
+      },
+      "revId": "c4aabcecbb2a063ab673d70ee6a577178786eecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
