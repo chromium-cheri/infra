@@ -159,6 +159,24 @@
       "revId": "94a9ce99c74b01bdfe504f16f5b5af3e1b0c8f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9970193_448bd82d",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-20T17:14:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c48e71c1_10ca2d37",
+      "revId": "94a9ce99c74b01bdfe504f16f5b5af3e1b0c8f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

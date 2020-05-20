@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec38ba48_3d153c9b",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-20T17:14:03Z",
+      "side": 1,
+      "message": "Maybe you want to pass a different string fleetds.InvalidArgument instead of fleetds.InternalError.",
+      "revId": "fc90ecd8ffd365fe6712f367dbd154bd93a32d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88a8816_01fae36d",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/ip.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-20T17:14:03Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "fc90ecd8ffd365fe6712f367dbd154bd93a32d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
