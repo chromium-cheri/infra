@@ -7,6 +7,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"testing"
 	"time"
 
@@ -354,6 +355,21 @@ END
 
 			actual, err := bu.ParseAnnotations(ctx, ann)
 			So(err, ShouldBeNil)
+
+			// Because the order is undeterministic when iterating the dict during
+			// the process of converting to Tags proto.
+			So(len(actual.Build.Tags), ShouldEqual, len(expected.Build.Tags))
+			twoTagsEqual := false
+			if reflect.DeepEqual(actual.Build.Tags[0], expected.Build.Tags[0]) {
+				twoTagsEqual = reflect.DeepEqual(actual.Build.Tags[1], expected.Build.Tags[1])
+			} else {
+				twoTagsEqual = reflect.DeepEqual(actual.Build.Tags[0], expected.Build.Tags[1]) &&
+					reflect.DeepEqual(actual.Build.Tags[1], expected.Build.Tags[0])
+			}
+			So(twoTagsEqual, ShouldBeTrue)
+			actual.Build.Tags = nil
+			expected.Build.Tags = nil
+
 			So(actual, ShouldResembleProto, expected)
 		})
 	})
