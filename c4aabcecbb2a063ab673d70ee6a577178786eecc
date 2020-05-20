@@ -22,6 +22,30 @@
       "revId": "c4aabcecbb2a063ab673d70ee6a577178786eecc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5502e359_432f4777",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-20T08:54:53Z",
+      "side": 1,
+      "message": "go version of buildbucket? no, it handles only prpc today",
+      "parentUuid": "c0eb252d_13b2ab78",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 29
+      },
+      "revId": "c4aabcecbb2a063ab673d70ee6a577178786eecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
