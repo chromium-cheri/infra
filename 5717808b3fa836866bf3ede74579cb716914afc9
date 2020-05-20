@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eeeb537d_565b0baa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/rack.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-20T17:31:34Z",
+      "side": 1,
+      "message": "Im logging this error and not sending it back. I will check how GKE works and modify other logging later.",
+      "parentUuid": "b6b93fd0_fd68cf6a",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 60
+      },
+      "revId": "5717808b3fa836866bf3ede74579cb716914afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6dc5daf_86feb4bc",
         "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
         "patchSetId": 1
@@ -57,6 +81,24 @@
       "revId": "5717808b3fa836866bf3ede74579cb716914afc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eae0870b_19ff2827",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-20T17:31:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87aa5db1_f3d3422d",
+      "revId": "5717808b3fa836866bf3ede74579cb716914afc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
