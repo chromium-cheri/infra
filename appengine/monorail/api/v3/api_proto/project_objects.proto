@@ -124,7 +124,7 @@ message LabelDef {
 // Custom fields defined for the project.
 //
 // See monorail/doc/userguide/concepts.md#issue-fields-and-labels.
-// Next available tag: 10
+// Next available tag: 12
 message FieldDef {
   option (google.api.resource) = {
     type: "api.crbug.com/FieldDef"
@@ -202,11 +202,17 @@ message FieldDef {
   }
   EnumTypeSettings enum_settings = 9;
 
+  // Boolean indicating whether the field is restricted or not.
+  bool is_restricted_field = 10;
+  // Editors of this field.
+  repeated string editors = 11 [
+      (google.api.resource_reference) = { type: "api.crbug.com/User" }
+  ];
+
   // TODO(monorail:7594): Implement int min/max settings.
   // TODO(monorail:7595): Implement str regex settings.
   // TODO(monorail:7596): Implement user settings.
   // TODO(monorail:7597): Implement date settings.
-  // TODO(monorail:4993): Implement is_restricted_field.
 }
 
 // A high level definition of the part of the software affected by an issue.
