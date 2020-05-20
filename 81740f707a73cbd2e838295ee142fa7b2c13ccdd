@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "453416e5_5fb9b29b",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-20T19:16:24Z",
+      "side": 1,
+      "message": "I\u0027m guessing jrobbins wanted a clearer separation between user saved queries and project saved queries.\n\n\nI don\u0027t feel strongly between \"project saved queries + user saved queries\" vs \"canned queries + saved queries\".\nAlthough \"SaveQuery\" is the \"base\" of both so project saved queries and user saved queries feels more appropriate. \nIf we switch from \"project saved queries\" -\u003e \"canned queries\" that would still keep \"saved queries\" ambiguous. E.g. if someone says \"saved queries\" do they mean user saved queries or saved queries in general.\n\n\nThe services layer is already fully using the \u0027canned queries\u0027.\nFor now with this CL of adding caching, I\u0027ve just decided to follow that, for the sake of consistency within a file, and just not let that terminology proliferate to other places.\nIf we want to rename, a separate and larger change is needed anyways to update all the calls to these \"canned\"-named methods.",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 39
+      },
+      "revId": "81740f707a73cbd2e838295ee142fa7b2c13ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
