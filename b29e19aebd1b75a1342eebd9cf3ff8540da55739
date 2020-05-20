@@ -70,6 +70,30 @@
       "revId": "b29e19aebd1b75a1342eebd9cf3ff8540da55739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dea0b6c_89ec7992",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2020-05-20T03:05:40Z",
+      "side": 1,
+      "message": "Thanks! sort.Slice is much more neat.",
+      "parentUuid": "fa57b102_e3d7f4c2",
+      "range": {
+        "startLine": 361,
+        "startChar": 27,
+        "endLine": 361,
+        "endChar": 30
+      },
+      "revId": "b29e19aebd1b75a1342eebd9cf3ff8540da55739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
