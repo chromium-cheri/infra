@@ -16,6 +16,24 @@
       "revId": "e619b22892f27f7f272d9ff02fc5e8366d057971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c18531b2_85752e94",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-move-issue-dialog.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-20T00:06:16Z",
+      "side": 1,
+      "message": "Done.\n\nI added this (and in mr-update-issue-dialog) to be explicit, but this doesn\u0027t appear to make a difference in whether the property is accessible",
+      "parentUuid": "1ca8056e_b30141f5",
+      "revId": "e619b22892f27f7f272d9ff02fc5e8366d057971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
