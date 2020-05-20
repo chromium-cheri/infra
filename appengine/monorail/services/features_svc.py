@@ -269,8 +269,10 @@ class FeaturesService(object):
     self.hotlist2issue_tbl = sql.SQLTableManager(HOTLIST2ISSUE_TABLE_NAME)
     self.hotlist2user_tbl = sql.SQLTableManager(HOTLIST2USER_TABLE_NAME)
 
-    self.saved_query_cache = caches.RamCache(
+    self.user_saved_query_cache = caches.RamCache(
         cache_manager, 'user', max_size=1000)
+    self.project_saved_query_cache = caches.RamCache(
+        cache_manager, 'project', max_size=1000)
 
     self.hotlist_2lc = HotlistTwoLevelCache(cache_manager, self)
     self.hotlist_id_2lc = HotlistIDTwoLevelCache(cache_manager, self)
@@ -368,7 +370,7 @@ class FeaturesService(object):
 
   def _GetUsersSavedQueriesDict(self, cnxn, user_ids):
     """Return a dict of all SavedQuery PBs for the specified users."""
-    results_dict, missed_uids = self.saved_query_cache.GetAll(user_ids)
+    results_dict, missed_uids = self.user_saved_query_cache.GetAll(user_ids)
 
     if missed_uids:
       savedquery_rows = self.user2savedquery_tbl.Select(
@@ -389,7 +391,7 @@ class FeaturesService(object):
             executes_in_project_ids=sqeip_dict.get(query_id, []))
         results_dict.setdefault(uid, []).append(sq)
 
-    self.saved_query_cache.CacheAll(results_dict)
+    self.user_saved_query_cache.CacheAll(results_dict)
     return results_dict
 
   # TODO(jrobbins): change this termonology to "canned query" rather than
@@ -402,20 +404,21 @@ class FeaturesService(object):
 
   def GetCannedQueriesForProjects(self, cnxn, project_ids):
     """Return a dict {project_id: [saved_query]} for the specified projects."""
-    # TODO(jrobbins): caching
-    cannedquery_rows = self.project2savedquery_tbl.Select(
-        cnxn, cols=['project_id'] + SAVEDQUERY_COLS,
-        left_joins=[('SavedQuery ON query_id = id', [])],
-        order_by=[('rank', [])], project_id=project_ids)
+    results_dict, missed_pids = self.canned_query_cache.GetAll(project_ids)
 
-    result_dict = collections.defaultdict(list)
-    for cq_row in cannedquery_rows:
-      project_id = cq_row[0]
-      canned_query_tuple = cq_row[1:]
-      result_dict[project_id].append(
-          tracker_bizobj.MakeSavedQuery(*canned_query_tuple))
+    if missed_pids:
+      cannedquery_rows = self.project2savedquery_tbl.Select(
+          cnxn, cols=['project_id'] + SAVEDQUERY_COLS,
+          left_joins=[('SavedQuery ON query_id = id', [])],
+          order_by=[('rank', [])], project_id=project_ids)
 
-    return result_dict
+      for cq_row in cannedquery_rows:
+        project_id = cq_row[0]
+        canned_query_tuple = cq_row[1:]
+        results_dict[project_id].append(
+            tracker_bizobj.MakeSavedQuery(*canned_query_tuple))
+
+    return results_dict
 
   def GetCannedQueriesByProjectID(self, cnxn, project_id):
     """Return the list of SavedQueries for the specified project."""
@@ -461,6 +464,8 @@ class FeaturesService(object):
         commit=False)
     cnxn.Commit()
 
+    self.project_saved_query_cache.Invalidate(cnxn, project_id)
+
   def UpdateUserSavedQueries(self, cnxn, user_id, saved_queries):
     """Store the given saved_queries for the given user."""
     saved_query_ids = [sq.query_id for sq in saved_queries if sq.query_id]
@@ -486,7 +491,7 @@ class FeaturesService(object):
         cnxn, SAVEDQUERYEXECUTESINPROJECT_COLS, sqeip_rows, commit=False)
     cnxn.Commit()
 
-    self.saved_query_cache.Invalidate(cnxn, user_id)
+    self.user_saved_query_cache.Invalidate(cnxn, user_id)
 
   ### Subscriptions
 
