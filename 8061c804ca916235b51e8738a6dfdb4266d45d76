@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94fd58ec_4b1aa542",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-20T21:00:04Z",
+      "side": 1,
+      "message": "Looking at the function signature of `UpdateCannedQueries`, I think you may want something like:\n\n```\nself.services.features.UpdateCannedQueries(\n    self.cnxn, self.project_1.project_id, [self.psq_1, self.psq_2])\n```\n\nIt will produce the tuple for you when populating `self.saved_queries`",
+      "revId": "8061c804ca916235b51e8738a6dfdb4266d45d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
