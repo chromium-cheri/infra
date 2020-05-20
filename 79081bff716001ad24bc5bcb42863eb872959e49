@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dd9c7797_84a8561a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-20T18:46:08Z",
+      "side": 1,
+      "message": "Nit/question: Does it make sense to do {TemplateResult\u003d} to specify that the return value is nullable?",
+      "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b063f80_8ee1f9f4",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 6
@@ -16,6 +33,24 @@
       "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f22056b_d759949c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-20T18:46:08Z",
+      "side": 1,
+      "message": "SGTM for the purpose of not complicating things. \n\nThere is one additional case we should consider though - \u003cmr-metadata\u003e is re-used on approval issues to display metadata for approvals. builtInFieldSpec is intentionally overwritten for this case to prevent fields like \"Owner\" from showing up. ie: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js;l\u003d184?q\u003dmr-metadata\n\nI think SLOs would render in approvals as well given that. Is that expected behavior? If not, I\u0027m thinking one alternate way we could do this is: \n\n- Add SLOs to builtInFieldSpec by default, always\n- If an SLO field is specific in builtInFieldSpec, only render it if the user is in the experiment.",
+      "parentUuid": "8b063f80_8ee1f9f4",
+      "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
