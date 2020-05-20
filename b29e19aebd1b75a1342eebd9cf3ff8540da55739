@@ -46,6 +46,30 @@
       "revId": "b29e19aebd1b75a1342eebd9cf3ff8540da55739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa57b102_e3d7f4c2",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-05-20T02:30:26Z",
+      "side": 1,
+      "message": "nit; alternatively, you can just sort the slices.\n- https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/buildbucket/protoutil/tag.go;l\u003d44\n- https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/resultdb/pbutil/strpair.go;l\u003d66",
+      "parentUuid": "fdc42f5f_b3da7c81",
+      "range": {
+        "startLine": 361,
+        "startChar": 27,
+        "endLine": 361,
+        "endChar": 30
+      },
+      "revId": "b29e19aebd1b75a1342eebd9cf3ff8540da55739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
