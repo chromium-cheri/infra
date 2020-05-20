@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b65b4fd_e9688df1",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-20T20:21:46Z",
+      "side": 1,
+      "message": "this moved from swarming.py because it\u0027s needed in a couple places.",
+      "range": {
+        "startLine": 583,
+        "startChar": 4,
+        "endLine": 583,
+        "endChar": 19
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "598395bc_d00f93a4",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-20T20:21:46Z",
+      "side": 1,
+      "message": "I moved these after setting id/builder, since they\u0027re inputs to the function and don\u0027t depend on the global settings; apply_builder_config_async needs the builder.",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 26
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1700e831_a1c217a2",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-20T20:21:46Z",
+      "side": 1,
+      "message": "hey look, it\u0027s covered by tests now.",
+      "range": {
+        "startLine": 611,
+        "startChar": 27,
+        "endLine": 611,
+        "endChar": 33
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bd8e952_883c411b",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-20T20:21:46Z",
+      "side": 1,
+      "message": "At this point, build_proto.exe.cmd will be set:\n  * if it\u0027s \u0027recipes\u0027, then we\u0027re using kitchen\n  * all other values use bbagent\n\nAll recipe bundles already support both \u0027recipes\u0027 and \u0027luciexe\u0027 entrypoints.",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 0
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2364d9bb_867c960b",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-20T20:21:46Z",
+      "side": 1,
+      "message": "so much simpler than executable_path...",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 20
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b26f6e79_798a60ea",
+        "filename": "appengine/cr-buildbucket/test/config_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-20T20:21:46Z",
+      "side": 1,
+      "message": "this test moved",
+      "range": {
+        "startLine": 871,
+        "startChar": 6,
+        "endLine": 871,
+        "endChar": 24
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b741397_67ca30e8",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-20T20:21:46Z",
+      "side": 1,
+      "message": "this is unfortunate; unfortunately .decode(\u0027base64\u0027) is very particular about padding.",
+      "range": {
+        "startLine": 573,
+        "startChar": 4,
+        "endLine": 573,
+        "endChar": 13
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
