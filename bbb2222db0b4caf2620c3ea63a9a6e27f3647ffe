@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d57b712_d2a7f979",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-20T20:53:26Z",
+      "side": 1,
+      "message": "If test_location is None, seems not meaningful to log here. Can we log test_name/step_name here?",
+      "range": {
+        "startLine": 123,
+        "startChar": 52,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "bbb2222db0b4caf2620c3ea63a9a6e27f3647ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
