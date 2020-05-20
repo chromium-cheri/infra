@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8f4887d_b490345c",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-20T20:42:03Z",
+      "side": 1,
+      "message": "Minor nit: I only remembered this recently, but I think at one point we decided on {User\u003d} rather than {?User} for JSdocing optional parameters. This was because the Goole JS style guide used that format.",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "3dfe29991f8f61b547fa254ec5a24dbfb9e8ac30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f1d93a_28799b6f",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-20T20:42:03Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be in this CL and isn\u0027t high priority anyways, but it might make sense to eventually combine \u003cmr-hotlist-people-page\u003e back into one component based on the results of andrewjc@\u0027s doc: https://docs.google.com/document/d/112p44i1hJkb72JSWC4OHFA3gZoP1sRgH0o3o7w6wLlE/edit?ts\u003d5e90e0d6 \n\nI\u0027m not sure we came to a hard conclusion in that doc there but my overall impression from discussions was that: \n\n- Presentational/Container components probably aren\u0027t worth it for most components.\n- It\u0027s still helpful to have separate tests for connected vs. unconnected components. (We can do this without splitting up the components)\n- We may still want to use the Presentational/Container component pattern when we\u0027re explicitly trying to design shared components, to be used outside of Monorail. In these cases, we would probably be doing things like having presentational components fire events instead that container components would then attach event handlers to to do eg. Redux dispatches.",
+      "revId": "3dfe29991f8f61b547fa254ec5a24dbfb9e8ac30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00b70ff6_30b168b2",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-20T20:42:03Z",
+      "side": 1,
+      "message": "Side note/tangent: I wonder if there are ways we could structure our code to avoid this problem. ie: this is a bit of a weird idea, but as an example, if in our Ducks, we did: \n\nexport const issues \u003d {\n  // Selectors\n  viewedIssue: viewedIssue,\n  // Actions, reducers, action creators, etc\n};\n\nOur imports would not longer use import * as issues and instead would look something like:\n\nimport {issues} from \u0027reducers/issues.js\u0027;\n\nIn this world, I believe stubbing \"issue.viewIssue\" would work. We could potentially make a change like that if we refactor to use Reducks. ie: the individual files could still look the same but the index.js file that consolidates all imports into a Ducks together could add this layer.",
+      "revId": "3dfe29991f8f61b547fa254ec5a24dbfb9e8ac30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
