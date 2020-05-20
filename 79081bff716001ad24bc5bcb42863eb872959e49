@@ -51,6 +51,23 @@
       "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c1ed2cd_20e16f98",
+        "filename": "appengine/monorail/static_src/shared/experiments.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-20T18:47:40Z",
+      "side": 1,
+      "message": "Nit: I think you can do \n\nnew Set([\u0027jessan@google.com\u0027])\n\nWhich might be more readable as more users are added.",
+      "revId": "79081bff716001ad24bc5bcb42863eb872959e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
