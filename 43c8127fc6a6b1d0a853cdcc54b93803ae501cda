@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f406bbf1_6a98aee6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-21T01:44:00Z",
+      "side": 1,
+      "message": "STATE_UNSPECIFIED \u003d 0;",
+      "revId": "43c8127fc6a6b1d0a853cdcc54b93803ae501cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7e93e4e_665953d2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-21T01:44:00Z",
+      "side": 1,
+      "message": "extra space.",
+      "revId": "43c8127fc6a6b1d0a853cdcc54b93803ae501cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e529f79_9469969c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-21T01:44:00Z",
+      "side": 1,
+      "message": "extra space.",
+      "revId": "43c8127fc6a6b1d0a853cdcc54b93803ae501cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
