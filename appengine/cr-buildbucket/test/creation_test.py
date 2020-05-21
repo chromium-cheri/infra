@@ -206,6 +206,65 @@ class CreationTest(testing.AppengineTestCase):
     build = self.add(dict(builder=builder_id))
     self.assertEqual(build.proto.exe.cmd, ['luciexe', '-custom', '-flags'])
 
+  def test_add_custom_exe_default(self):
+    merge_try_bucket = test_util.parse_bucket_cfg(
+        '''
+        name: "luci.merge.try"
+            swarming {
+              builder_defaults {
+                exe {
+                  cipd_package: "infra/recipe_bundle"
+                  cipd_version: "refs/heads/master"
+                }
+              }
+              builders {
+                name: "a"
+                exe {
+                  cmd: "luciexe"
+                }
+              }
+              builders {
+                name: "b"
+                exe {
+                  cmd: "luciexe"
+                }
+              }
+              builders {
+                name: "c"
+                exe {
+                  cmd: "luciexe"
+                }
+              }
+            }
+        '''
+    )
+    config.put_bucket('merge', 'try', merge_try_bucket)
+    config.put_builders('merge', 'try', *merge_try_bucket.swarming.builders)
+    builder_id = build_pb2.BuilderID(
+        project='merge',
+        bucket='try',
+        builder='a',
+    )
+    build = self.add(dict(builder=builder_id))
+    self.assertEqual(build.proto.exe.cmd, ['luciexe'])
+
+    builder_id = build_pb2.BuilderID(
+        project='merge',
+        bucket='try',
+        builder='b',
+    )
+    build = self.add(dict(builder=builder_id))
+    self.assertEqual(build.proto.exe.cmd, ['luciexe'])
+
+    builder_id = build_pb2.BuilderID(
+        project='merge',
+        bucket='try',
+        builder='c',
+    )
+    build = self.add(dict(builder=builder_id))
+    self.assertEqual(build.proto.exe.cmd, ['luciexe'])
+
+
   def test_non_existing_builder(self):
     builder_id = build_pb2.BuilderID(
         project='chromium',
