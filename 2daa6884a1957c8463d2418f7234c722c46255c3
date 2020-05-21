@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c56d0ec_5508eacb",
+        "filename": "appengine/monorail/third_party/certifi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-21T22:35:00Z",
+      "side": 1,
+      "message": "This dep on 3rd party vendored packages in luci-py repo will likely bite us in the future:\n * if you have decent test coverage, this will block rolls of luci-py in infra and block releases of code like buildbucket\n * else, monorail will get silently broken, which will put pressure to just revert upgrades in luci-py code.\n\nI don\u0027t have great counter-proposal, unfortunately, i can only think of vendoring this within infra/infra repo itself, which can be done in a response to the above situation.\n\nSo, monorail folks, please:\n * ACK that you understand the implication\n * Commit to resolve ASAP the problem should it happen ASAP. A appengine/monorail/third_party/README.md with this would be nice 😉\n\n\nFinally, if you intend to depend on actual luci-py code (not just 3rd party), then we should talk. tl;dr Swarming \u0026\u0026 Foundation folks are trying to rm -rf it in the future by migrating to Go. Especially for Python auth components, we definitely don\u0027t want to commit to maintain them after our services aren\u0027t using them.",
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
