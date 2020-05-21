@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "635bab50_5d2bacc7",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-05-21T00:01:48Z",
+      "side": 1,
+      "message": "This seemed reasonable content for now. For UI2 we can think through better what we should show in the case of no applicable SLO\n\n(i.e. just the regular empty field value? something else?)",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 69
+      },
+      "revId": "2744093835d9525dc1bfb3eb3396843f5bb92138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
