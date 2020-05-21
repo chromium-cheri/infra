@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5471cf59_e1f90741",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-21T18:06:06Z",
+      "side": 1,
+      "message": "can you put the base query in front, so it\u0027s consistent to how we\u0027ve been doing it everywhere else?",
+      "range": {
+        "startLine": 1335,
+        "startChar": 31,
+        "endLine": 1335,
+        "endChar": 78
+      },
+      "revId": "25c46b8a1fc12e057ebcfba6271964afe3111c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
