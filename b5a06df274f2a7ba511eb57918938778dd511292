@@ -46,6 +46,30 @@
       "revId": "b5a06df274f2a7ba511eb57918938778dd511292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8867337b_e0def6e3",
+        "filename": "appengine/monorail/static_src/reducers/hotlists.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-21T20:43:33Z",
+      "side": 1,
+      "message": "Thanks for explaining - let\u0027s rename the action to something other than SET. \n\nRe: \"Avoid Dispatching Many Actions Sequentially\" I do think our UI does implicitly expect a fetch success and the data that fetch retrieved to be updated at the same time. The problems with this pattern *do* apply to us in that multiple Redux actions do still cause extra store updates. \n\nIn this case, I think we are saved by the fact that Lit-Element does batched async rendering. But if we were using React, which this guide is largely written around, I think this approach would actually decrease performance by causing an extra render cycle to happen. I\u0027m okay with accepting that our use case is a bit different because of a different underlying UI framework. \n\nRegarding decoupling request life cycle logic from data: I\u0027m going to have to think about this a bit more. I do think we need to think a bit more about our request lifecycle patterns a bit. I\u0027ve also noticed that we have a lot of places where we\u0027re creating request reducers even though the request data is never used. \n\nI\u0027m okay to say let\u0027s stick with splitting these actions up given that. I\u0027d like to come back and revisit this at a later point, if only so that our request patterns are consistent instead of made up of a bunch of small isolated improvements over time, but I definitely don\u0027t want to block this CL on that.",
+      "parentUuid": "fbf748e4_0a84b39e",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 51
+      },
+      "revId": "b5a06df274f2a7ba511eb57918938778dd511292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
