@@ -26,6 +26,9 @@ const (
 	rackLSEPrototypeCollection    string = "rackLSEPrototypes"
 	defaultPageSize               int32  = 100
 	maxPageSize                   int32  = 1000
+
+	// DefaultImporter refers to the user of the cron job importer
+	DefaultImporter string = "crimson-importer"
 )
 
 const separator string = "/"
