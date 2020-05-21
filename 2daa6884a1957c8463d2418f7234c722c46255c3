@@ -16,6 +16,24 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f96fe6_49dc37c2",
+        "filename": "appengine/monorail/third_party/certifi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-21T23:23:00Z",
+      "side": 1,
+      "message": "I was not aware of this implication and would like to avoid what your\u0027e describing.\n\nWe already have pyasn1 and pyasn1_modules symlinked from luci/client as well\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/third_party/pyasn1_modules\n\nWhat exactly does vendoring within the infra/infra repo mean? As in just add a third_party directory here: https://source.chromium.org/chromium/infra/infra/+/master:\n? \nWhy was the word \u0027unfortunately\u0027 used when talking about it?\n\nI don\u0027t have plans or see where we might want to depend on non-third party luci code in the future.",
+      "parentUuid": "6c56d0ec_5508eacb",
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
