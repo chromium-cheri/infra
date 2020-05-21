@@ -2741,6 +2741,14 @@ class FeaturesService(object):
   def GetFilterRules(self, cnxn, project_id):
     return []
 
+  def GetSavedQueries(self, cnxn, query_ids):
+    matching_ids = set(query_ids)
+    return {
+        sq.query_id: sq
+        for (_pid, _, sq) in self.saved_queries
+        if sq.query_id in matching_ids
+    }
+
   def GetCannedQueriesByProjectID(self, cnxn, project_id):
     return [sq for (pid, _, sq) in self.saved_queries if pid == project_id]
 
