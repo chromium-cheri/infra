@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8cd260b_b1fa8a83",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-21T17:02:14Z",
+      "side": 1,
+      "message": "We dont need machines/machineID format at the controller layer. Its only required at the AIP gRPC layer(The client adds the collection prefix and gRPC removes it). By the time it comes to controller/model we should only have ID as the name (no collection prefix required). Even in datastore we store only ID(without collection prefix).\n\nIn gRPC layer we remove the collection prefix.\nhttps://chromium.googlesource.com/infra/infra.git/+/refs/heads/master/go/src/infra/unifiedfleet/app/frontend/registration.go#53\n\nhttps://chromium.googlesource.com/infra/infra.git/+/refs/heads/master/go/src/infra/unifiedfleet/app/frontend/registration.go#35",
+      "revId": "76a90794af842091e9975c79f4663815525c4a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aabd7542_07350232",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-21T17:02:14Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "76a90794af842091e9975c79f4663815525c4a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
