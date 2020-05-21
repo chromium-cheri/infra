@@ -22,6 +22,30 @@
       "revId": "b5a06df274f2a7ba511eb57918938778dd511292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbf748e4_0a84b39e",
+        "filename": "appengine/monorail/static_src/reducers/hotlists.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-05-21T20:31:22Z",
+      "side": 1,
+      "message": "I see, it does make sense that we should adhere to the style guide, especially if \"strongly recommended\".\n\nThe goal is to deduplicate the logic in the reducer (line 112) without having to write a helper method. More broadly and conceptually, splitting it up decouples the request handling stuff from the \"real\" state change stuff. As in, if we ignored the request handling stuff (which we don\u0027t currently use anyway), it would make sense that `fetch()` and `update()` should both dispatch the same action.\n\n* For \"Avoid Dispatching Many Actions Sequentially\", I\u0027m not sure if it applies here. It\u0027s talking about transactions in particular, and these two actions are completely unrelated from each other.\n* For \"Model Actions as Events, Not Setters\", maybe the associated event is something like \"hotlistDataReceived\".",
+      "parentUuid": "5fe308d1_6a3eec18",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 51
+      },
+      "revId": "b5a06df274f2a7ba511eb57918938778dd511292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
