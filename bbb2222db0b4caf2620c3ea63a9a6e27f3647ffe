@@ -22,6 +22,30 @@
       "revId": "bbb2222db0b4caf2620c3ea63a9a6e27f3647ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d95efec4_a1ff88dd",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-21T00:25:49Z",
+      "side": 1,
+      "message": "Make sense. Will make changes.",
+      "parentUuid": "0d57b712_d2a7f979",
+      "range": {
+        "startLine": 123,
+        "startChar": 52,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "bbb2222db0b4caf2620c3ea63a9a6e27f3647ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
