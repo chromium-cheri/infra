@@ -12,6 +12,7 @@ import (
 
 	ufspb "infra/unifiedfleet/api/v1/proto"
 	"infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/model/state"
 	"infra/unifiedfleet/app/util"
 )
 
@@ -34,5 +35,6 @@ func ImportStates(ctx context.Context, machines []*crimson.Machine, vms []*crims
 			User:         util.DefaultImporter,
 		})
 	}
-	return nil, nil
+
+	return state.ImportStateRecords(ctx, states)
 }
