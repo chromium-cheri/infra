@@ -70,6 +70,30 @@
       "revId": "b5a06df274f2a7ba511eb57918938778dd511292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c076b4d6_c3bbb258",
+        "filename": "appengine/monorail/static_src/reducers/hotlists.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-21T20:50:55Z",
+      "side": 1,
+      "message": "Also, for naming, \"RECEIVE_HOTLIST\" SGTM. If we kept this pattern for endpoints that return multiple hotlists, we\u0027d want to add eg. \"RECEIVE_HOTLIST_LIST\" later on as well.",
+      "parentUuid": "8867337b_e0def6e3",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 51
+      },
+      "revId": "b5a06df274f2a7ba511eb57918938778dd511292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
