@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fe308d1_6a3eec18",
+        "filename": "appengine/monorail/static_src/reducers/hotlists.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-05-21T18:37:53Z",
+      "side": 1,
+      "message": "This change seems to break two of Redux\u0027s strongly recommended best practices: \n\n- \"Avoid Dispatching Many Actions Sequentially\" - https://redux.js.org/style-guide/style-guide#avoid-dispatching-many-actions-sequentially\n- \"Model Actions as Events, Not Setters\" - https://redux.js.org/style-guide/style-guide#model-actions-as-events-not-setters\n\nWhat are we gaining by splitting these actions up?",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 51
+      },
+      "revId": "b5a06df274f2a7ba511eb57918938778dd511292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
