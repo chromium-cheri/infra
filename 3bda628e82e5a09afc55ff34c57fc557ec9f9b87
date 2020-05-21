@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e98b7eb8_5ad0b617",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-21T00:30:53Z",
+      "side": 1,
+      "message": "uh, oops? Not sure how that happened... maybe bad autocomplete? Somehow?",
+      "parentUuid": "88c70568_b31659fb",
+      "range": {
+        "startLine": 588,
+        "startChar": 6,
+        "endLine": 588,
+        "endChar": 12
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a34d5c53_1dd9196a",
         "filename": "appengine/cr-buildbucket/creation.py",
         "patchSetId": 4
@@ -68,6 +92,30 @@
       "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b2c95a7_546d70d6",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-21T00:30:53Z",
+      "side": 1,
+      "message": "much nicer; for some reason I thought that field\u003dMessage() intialization didn\u0027t work.",
+      "parentUuid": "a34d5c53_1dd9196a",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 36
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -152,6 +200,30 @@
       "side": 1,
       "message": "this comment would be useful *in the code*",
       "parentUuid": "0bd8e952_883c411b",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 0
+      },
+      "revId": "3bda628e82e5a09afc55ff34c57fc557ec9f9b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "579ade2a_fc564aee",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-21T00:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f29f216a_a21a34b2",
       "range": {
         "startLine": 626,
         "startChar": 0,
