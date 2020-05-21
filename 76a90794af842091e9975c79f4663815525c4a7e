@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "53da1371_68f07d84",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-21T20:05:50Z",
+      "side": 1,
+      "message": "Set len to len(machines)+len(vms)?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "76a90794af842091e9975c79f4663815525c4a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8cd260b_b1fa8a83",
         "filename": "go/src/infra/unifiedfleet/app/controller/state.go",
         "patchSetId": 2
