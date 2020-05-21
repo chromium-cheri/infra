@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fb6a449_d2eec403",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-21T00:12:57Z",
+      "side": 1,
+      "message": "hm... why do we pass around hostname instead of a client?",
+      "range": {
+        "startLine": 71,
+        "startChar": 31,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "0389d5ca31f21d021cf3cccd916ead49be486b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
