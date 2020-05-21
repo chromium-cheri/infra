@@ -22,6 +22,30 @@
       "revId": "fe5adf91ac353ad4591db756c7414ad2b5fcedee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328e22ae_20006ae5",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-05-21T15:44:14Z",
+      "side": 1,
+      "message": "I checked the python logging levels and found below.\n\nWarning - An indication that something unexpected happened, or indicative of some problem in the near future (e.g. ‘disk space low’). The software is still working as expected.\n\nDebug - Detailed information, typically of interest only when diagnosing problems.\n\nShould this be Debug instead of Info or Warning ?",
+      "parentUuid": "8cde21a3_95279b72",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 16
+      },
+      "revId": "fe5adf91ac353ad4591db756c7414ad2b5fcedee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
