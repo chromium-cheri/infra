@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8122a73a_375f3186",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-21T02:57:34Z",
+      "side": 1,
+      "message": "base_query_ids are not real saved queries.\n\nThey are \"built_in\" default queries.\nhttp://shortn/_4OTgOP2ZB6\n\nSaved queries should not have any base_query_ids that don\u0027t match one of the default built in ones.\n\nWe should get them from here: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_constants.py;l\u003d99?q\u003dDEFAULT_CANNED_QUERY_CONDS\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nlike it\u0027s doing here:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/features/savedqueries_helpers.py;l\u003d104?q\u003dgetsavedquery\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nI don\u0027t know why we have versions of these in the DB but we should ignore them until we can be sure that we can delete them.",
+      "range": {
+        "startLine": 1326,
+        "startChar": 3,
+        "endLine": 1328,
+        "endChar": 71
+      },
+      "revId": "3564356c96ed696df0c0fa881bdaec0333268ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
