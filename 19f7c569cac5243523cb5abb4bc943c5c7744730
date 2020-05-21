@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1555aeb4_68dc23b4",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-21T17:05:50Z",
+      "side": 1,
+      "message": "no need of collection prefix.",
+      "revId": "19f7c569cac5243523cb5abb4bc943c5c7744730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
