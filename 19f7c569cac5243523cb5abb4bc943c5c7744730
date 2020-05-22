@@ -16,6 +16,24 @@
       "revId": "19f7c569cac5243523cb5abb4bc943c5c7744730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c46a2c21_495185bc",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-22T06:57:31Z",
+      "side": 1,
+      "message": "we need prefix for resource name in state record. Or we don\u0027t know if the resource named \"abc\" is a vm or a machine in state record.",
+      "parentUuid": "1555aeb4_68dc23b4",
+      "revId": "19f7c569cac5243523cb5abb4bc943c5c7744730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
