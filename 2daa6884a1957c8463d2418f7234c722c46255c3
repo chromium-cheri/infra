@@ -34,6 +34,24 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92b855ae_b7053758",
+        "filename": "appengine/monorail/third_party/certifi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-22T01:31:22Z",
+      "side": 1,
+      "message": "\u003crant\u003e\nthe \"unfortunately\" is that we have a complicated mess of Py dependencies:\n * luci-py just stores deps locally in third_party/, but it runs tests via vpython and I have no idea how or why it works.\n * infra/infra has python ENV (see bootstrap/README.md), which is sorta like a bad predecessor for vpython.\n   * but some GAE apps depend on some luci-py stuff\n   * some also can\u0027t depend on \"python ENV\" for reasons so they have third_party/ dirs\n   * and then we have a shared appengine/third_party/ dir\n     * but it doesn\u0027t contain only third_party code (WTF?!), likely because that was the easiest way to share common components.\n\nIf you add here a dimension of python3, and spice it with Python protobuf gotchas, and you complete recipe for madness if you try to be a good citizen 😞\n\nThis one of the reasons Foundation really prefers Go -- no madness, until go modules starting knocking on our door, but it\u0027s still small because we don\u0027t have to worry about runtime dependencies (thank you, Go, for static linking!)\n\n\u003c/rant\u003e\n\n\nSo, as you can see, vendoring into \"infra/infra\" doesn\u0027t have an obvious answer.\nI guess i\u0027m somewhat opposed to adding yet another top-level third_party directory. But if you can re-use an existing way, I guess it\u0027s fine.",
+      "parentUuid": "c0f96fe6_49dc37c2",
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
