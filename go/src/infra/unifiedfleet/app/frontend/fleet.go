@@ -39,7 +39,9 @@ const (
 	importPageSize int = 500
 	// DefaultMachineDBService indicates the default machineDB host for importing
 	DefaultMachineDBService string = "machine-db-dev"
-	datacenterConfigFile    string = "datacenters.cfg"
+	// ProdMachineDBService indicates the prod machine db service name
+	ProdMachineDBService string = "machine-db.appspot.com"
+	datacenterConfigFile string = "datacenters.cfg"
 )
 
 // CfgInterfaceFactory is a contsructor for a luciconfig.Interface
