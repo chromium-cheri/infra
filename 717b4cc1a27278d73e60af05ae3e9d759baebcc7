@@ -16,6 +16,24 @@
       "revId": "717b4cc1a27278d73e60af05ae3e9d759baebcc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75df01b_237cd4af",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-23T06:53:18Z",
+      "side": 1,
+      "message": "make sense.\n\n#1, call util.AddPrefix(util.RackCollection, entity), looks weird as it\u0027s calling a function with its inner variable but ok to accept.\n\n#2, call util.AddRackPrefix(entity), have separate functions for separate resource.\n\nWill go with #1 first",
+      "parentUuid": "3da14375_a389cf11",
+      "revId": "717b4cc1a27278d73e60af05ae3e9d759baebcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
