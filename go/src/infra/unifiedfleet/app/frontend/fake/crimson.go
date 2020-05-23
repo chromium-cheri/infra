@@ -15,7 +15,7 @@ import (
 
 // CrimsonClient mocks the crimsonClient
 type CrimsonClient struct {
-	MachineNames  []string
+	Machines      []*crimson.Machine
 	Nics          []*crimson.NIC
 	PhysicalHosts []*crimson.PhysicalHost
 	Vms           []*crimson.VM
@@ -81,14 +81,8 @@ func (c *CrimsonClient) DeleteMachine(ctx context.Context, in *crimson.DeleteMac
 
 // ListMachines mocks the ListMachines of crimsonClient
 func (c *CrimsonClient) ListMachines(ctx context.Context, in *crimson.ListMachinesRequest, opts ...grpc.CallOption) (*crimson.ListMachinesResponse, error) {
-	out := make([]*crimson.Machine, 0)
-	for _, n := range c.MachineNames {
-		out = append(out, &crimson.Machine{
-			Name: n,
-		})
-	}
 	return &crimson.ListMachinesResponse{
-		Machines: out,
+		Machines: c.Machines,
 	}, nil
 }
 
