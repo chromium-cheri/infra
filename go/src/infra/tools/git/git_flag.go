@@ -174,7 +174,8 @@ func (ga *BaseGitArgs) IsVersion() bool {
 func (ga *BaseGitArgs) MayBeRemote() bool {
 	switch ga.Subcommand {
 	case "clone", "fetch", "ls-remote", "pull", "push", "fetch-pack", "http-fetch",
-		"http-push", "send-pack", "upload-archive", "upload-pack":
+		"http-push", "send-pack", "upload-archive", "upload-pack", "checkout",
+		"diff", "rebase":
 		return true
 
 	default:
