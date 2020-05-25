@@ -40,7 +40,7 @@ func ImportDatacenter(ctx context.Context, dc *crimsonconfig.Datacenter, pageSiz
 				{
 					PeripheralType: ufspb.PeripheralType_PERIPHERAL_TYPE_SWITCH,
 					Min:            0,
-					Max:            2,
+					Max:            5,
 				},
 			},
 		},
