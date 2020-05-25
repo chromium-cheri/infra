@@ -6,6 +6,7 @@ package controller
 
 import (
 	"context"
+	"fmt"
 
 	"go.chromium.org/luci/common/logging"
 	crimson "go.chromium.org/luci/machine-db/api/crimson/v1"
@@ -27,6 +28,7 @@ func ImportStates(ctx context.Context, machines []*crimson.Machine, vms []*crims
 			User:         util.DefaultImporter,
 		})
 	}
+	fmt.Println("~~~~~~~~~~~~~~~  ", states)
 	logging.Debugf(ctx, "collecting states of vms")
 	for _, vm := range vms {
 		states = append(states, &ufspb.StateRecord{
