@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8512f10e_710839af",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/rack.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-26T22:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44f1655_a3b117e9",
+      "revId": "cd383a148b77238de88e508df7bf75da49b8e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "959063c3_34d8dc2c",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/rack_lse.go",
         "patchSetId": 3
