@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e9d5bf2_427e2a07",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-26T17:25:07Z",
+      "side": 1,
+      "message": "Make it more clear that wait-task is only expected to support tasks created with the skylab tool.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "ce2ce56480e511be1d54bebb34abe79e9de39f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
