@@ -1318,6 +1318,162 @@ class WorkEnv(object):
           issue.issue_id, hostport, self.mc.auth.user_id,
           send_email=send_email, comment_id=comment_pb.id)
 
+class _ImpactedIssues(): ...
+  def __init__(self):
+    all_iids = set()
+
+    removed_blocked_on = collections.defaultdict(list)
+    added_blocked_on = collections.defaultdict(list)
+    removed_blocking = collections.defaultdict(list)
+    added_blocking = collections.defaultdict(list)
+    added_merged_from = collections.defaultdict(list)
+    removed_merged_from = collections.defaultdict(list)
+
+  def TrackDelta(delta):
+    for impacted_issue_id in delta.blocked_on_add:
+      removed_blocked_on[impacted_issue_id].append(issue_id)
+    for impacted_issue_id in delta.blocked_on_remove:
+      # etc
+    for impacted_issue_id in delta.blocking_add:
+      # etc
+    for impacted_issue_id in delta.blocking_remove:
+      # etc
+    if delta.merged_into_remove:
+      # etc
+    if delta.merged_into_add:
+      # etc
+
+
+
+def _GroupDeltas():
+    # PHASE 2: Group issues by deltas, so we can identify when some group of changes
+  # are bulk edits (the same edits made to many issues) so we only send one bulk edit email
+  # rather than an email for each issue updated.
+  unique_deltas = []
+  issues_for_deltas = []
+  for issue_id, delta in deltas_by_issue_id.items():
+    try:
+      delta_index = unique_deltas.index(delta)
+      issues_for_deltas[delta_index].append(issue_id)
+    except ValueError:
+      unique_deltas.append(delta)
+      issues_for_deltas.append([issue_id])
+
+def _ProcessDelta(delta, issue_ids, impacted_issues, comment_content,
+    reporter_id):
+  amendments_by_issue = {}
+  old_owners_by_issue_id = {}
+  new_comments_by_issue_id = {}
+  issues_to_update = []
+  # PHASE 4.a: Update the issue PBs, not DB updates.
+  for issue_id in issue_ids:
+    issue = GetIssue(issue_id)
+    old_owners_by_issue_id[issue_id] = issue.owner_id
+    amendments, impacted_iids = ApplyIssueChanges(issue, delta)
+    issues_to_update.append(issue)
+    amendments_by_issue[issue_id] = amendments
+    TrackDelta(delta)
+    # Maybe could be handled by trackdelta?
+    # all_impacted_iids.update(impacted_iids)
+
+
+  # PHASE 4.b: Update all issues in DB and create comments
+  # TODO(accumulate new_project_bytes for all projects_impacted,
+  # check here before calling UpdateIssue)
+  # UpdateIssue commits and invalidates issues_to_update, and makes the issue relations updates
+  UpdateIssues(issues_to_update)
+  for issue in issues_to_update:
+    amendments = amendments_by_issue[issue.issue_id]
+    comment_pb = CreateIssueComment(issue, reporter_id, comment_content, amendments)
+    new_comments_by_id[issue_id] = comment_pb
+  for project in projects_impacted:
+    UpdateProject(project, new_used_bytes)
+
+  # PHASE 4.c: Send notifications
+  if len(issue_ids) == 1:
+    # Send one email to involved users for the issue.
+    issue_id = issue_ids[0]
+    old_owner = old_owners_by_issue_id[issue_id]
+    comment_pb = new_comments_by_issue_id[issue_id]
+    send_notifications.PrepareAndSendIssueChangeNotification(
+      issue_id, old_owner_id=old_owner_id, comment_id=comment_pb.id))
+  else:
+    # Send one bulk edit email for users involved in all updated issues.
+    old_owners = []  # Get owners from old_owners_by_issue_id
+    amendments = []  # get amendments from amendments_by_issue
+    send_notifications.PrepareAndSendBulkChangeNotification(
+      issue_ids, old_owners, comment_content, amendments)
+
+def _ProcessImpactedIssues(impacted_issues):
+    # PHASE 5: Update Impacted issues
+  # Apply filter rules to impacted issues, merge ccs and starrers for merged issues,
+  # create new comments for each, and send notifications.
+
+  # We need to invalidate the impacted issues here so when we fetch impacted issues
+  # they are up-to-date. Changes below
+  # are on top of changes made with deltas.
+  self.services.issue.InvalidateIIDs(mr.cnxn, impacted_issues.all_iids)
+  impacted_issues = []
+  amendments_by_issue_id = collections.defaultdict(list)
+  old_owners_by_issue_id =
+  for issue_id in impacted_issues.all_iids:
+    # issue should already include the relation changes.
+    # We should only be applying rules for all impacted issues
+    # and merging ccs and starrers for merged issues.
+    issue = GetIssue(issue_id)
+    # owner of impacted issues should not have been changed when updating
+    # the main issues, but they may change when we apply filter rules.
+    old_owners_by_issue_id[issue_id] = issue.owner_id
+
+    if added_merged_from[issue_id]:
+      # Changes issue PB and returns amendment PB
+      merge_amendment = MergeCcs(issue, added_merged_from[issue_id])
+      # Updates stars DB.
+      MergeIssueStarrers(issue, added_merged_from)
+      amendments.append(merge_amendment)
+    if removed_merged_from[issue_id]:
+      # We do not un-merge cc’s and starrers.
+      removed_merge_amendment = MakeMergeIntoAmendment(removed_refs=removed_merged_from)
+      amendments.append()
+    if removed_blocked_on[issue_id] or added_blocked_on[issue_id]:
+      # Creates an amendment PB only
+      blocking_amendment = tracker_bizobj.MakeBlockingAmendment(
+        removed_blocked_on[issue_id], added_blocked_on[issue_id])
+      amendments.append()
+    if removed_blocking_on[issue_id] or added_blocking_on[issue_id]:
+      # Creates an amendment PB only
+      blockedon_amendment = tracker_bizobj.MakeBlockedOnAmendment(
+        removed_blocking_on[issue_id], added_blocking_on[issue_id])
+      amendments.append()
+
+    ApplyFilterRules(issue)  # changes from filter rules don't result in amendments
+    impacted_issues.append(issue)
+  # Updates issue with filter rule changes and cc changes resulting from merged issues
+  UpdateIssues(impacted_issues)
+  for issue_id in all_impacted_iids:
+    amendments = amendments_by_issue_id[issue_id]
+    comment_pb = CreateIssueComment(issue, amendments=amendments)
+    send_notifications.PrepareAndSendIssueChangeNotification(
+        issue_id, old_owner_id=old_owner_id, comment_id=comment_pb.id))
+
+def ModifyIssues(
+  deltas_by_issue_id: Mapping[int: IssueDelta],
+  comment_content: str, reporter_id: int):
+
+  # PHASE 1: Permission checking and checking updates are valid for all issues.
+  AssertCanModifyIssues(delta_by_issue_id)
+
+  impacted_issues = _ImpactedIssues()
+  # PHASE 4: Update the main issues (not indirectly impacted issues)
+  for delta, issue_ids in _GroupDeltas(deltas_by_issue_id):
+    _ProcessDelta(delta, issue_ids, impacted_issues)
+
+  _ProcessImpactedIssues(impacted_issues)
+
+  # PHASE 6: Reindex everything for fulltext search.
+  tracker_fulltext.IndexIssues(cnxn, [all_issues_updated])
+
+
   def UpdateIssue(
       self, issue, delta, comment_content, attachments=None, send_email=True,
       is_description=False, kept_attachments=None, inbound_message=None):
