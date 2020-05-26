@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa3da52_31a5bd55",
+        "filename": "infra/config/lib/build.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-26T23:42:49Z",
+      "side": 1,
+      "message": "in this case you also need to set the $kitchen property on the returned recipe",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "67c4b79bbefe3ff6d5ad190683c7b2dbec8b30c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6119fd7a_030a734f",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-26T23:42:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "67c4b79bbefe3ff6d5ad190683c7b2dbec8b30c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
