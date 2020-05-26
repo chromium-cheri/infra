@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "864574cf_3737483c",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-26T00:46:01Z",
+      "side": 1,
+      "message": "IMO it\u0027s simpler to have a single message type of CTP which says \"hey, look at me\". The consumer of the message will have to call getBuild anyway, so it will know whether a build has finished without the message telling it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66533e76_df2ccd82",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-26T00:46:01Z",
+      "side": 1,
+      "message": "The preferred way to populate the environment config is via the builder config in infra/config, in which case the config should be encoded as a proto, e.g. https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/chromiumos/infra/proto/src/test_platform/skylab_test_runner/config.proto",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b463d08f_b8310072",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-26T00:46:01Z",
+      "side": 1,
+      "message": "The preferred way for auth is to set the service account on the builder level (via infra/config) and then let LUCI ctx+auth packages do all the auth work. That means that explicit references to the service account inside the binary are not needed.",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd9c600d_ac276206",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-26T00:46:01Z",
+      "side": 1,
+      "message": "IMO maps with obscure fields are hard to read and hard to debug. Instead, it\u0027s more readable to to aggregate all configs pertinent to a run type into a single struct and have a named field for every run type.\n\nE.g. \n\ntype Source {\n  Pubpub PubsubConfig\n  BuildBucket BuildBucketConfig\n  Fields []string\n}\n\ntype Target {\n  bigQuery BiqQueryConfig\n}\n\ntype Config {\n  CTP Source\n  Skylab Source\n  \n  TestPlanResult Target\n  TestRunResult Target\n  TestCaseResult Target\n}",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 37
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cefb731_b37604aa",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-26T00:46:01Z",
+      "side": 1,
+      "message": "I don\u0027t think this is every happening at this point, so the TODO is unlikely to be useful.\n\nInstead it would be useful to mention that this is only used for manual testing, as when the binary is triggered from a builder it will use the corresponding service account + lucictx instead.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "582ce783_4b9a4236",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-05-26T00:46:01Z",
+      "side": 1,
+      "message": "Do we also need something BQ-related here?",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
