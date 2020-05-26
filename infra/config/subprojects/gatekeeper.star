@@ -9,7 +9,7 @@ load('//lib/build.star', 'build')
 luci.builder(
     name = 'Chromium Gatekeeper',
     bucket = 'cron',
-    executable = build.recipe('gatekeeper'),
+    executable = build.recipe('gatekeeper', use_bbagent=False),
     service_account = 'gatekeeper-builder@chops-service-accounts.iam.gserviceaccount.com',
     dimensions = {
         'builder': 'Chromium Gatekeeper',
