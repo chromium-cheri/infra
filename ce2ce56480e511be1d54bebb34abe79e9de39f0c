@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "270c40bc_0682ed5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-05-26T17:26:10Z",
+      "side": 1,
+      "message": "nit: please fix.",
+      "parentUuid": "b9ae79a1_874c01a7",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "ce2ce56480e511be1d54bebb34abe79e9de39f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e9d5bf2_427e2a07",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/wait-task.go",
         "patchSetId": 1
