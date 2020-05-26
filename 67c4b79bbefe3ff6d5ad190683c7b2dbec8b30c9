@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64c85956_21a0140b",
+        "filename": "infra/config/lib/build.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-05-26T23:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa3da52_31a5bd55",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "67c4b79bbefe3ff6d5ad190683c7b2dbec8b30c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6119fd7a_030a734f",
         "filename": "infra/config/lib/infra.star",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "67c4b79bbefe3ff6d5ad190683c7b2dbec8b30c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c60ad715_85c19608",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-05-26T23:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6119fd7a_030a734f",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "67c4b79bbefe3ff6d5ad190683c7b2dbec8b30c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
