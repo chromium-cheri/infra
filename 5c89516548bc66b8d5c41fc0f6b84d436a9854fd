@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "95340e95_6b09e30a",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-move-issue-dialog.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-26T23:24:19Z",
+      "side": 1,
+      "message": "I don\u0027t love this message. I wanted to indicate to the user that they were moving issues as opposed to updating them. I\u0027d happily update this to anything else.",
+      "parentUuid": "d609923a_6b0092c4",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 57
+      },
+      "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "592a0bb6_43a30015",
         "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-move-issue-dialog.js",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8ec9f9_77eeb2f4",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-move-issue-dialog.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-26T23:24:19Z",
+      "side": 1,
+      "message": "Filed a TODO. This CL is pretty big 😞\n\nI\u0027ll follow up after this CL since I planned to have a CSS polish pass anyways",
+      "parentUuid": "592a0bb6_43a30015",
+      "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,54 @@
     },
     {
       "key": {
+        "uuid": "4905e1d9_268ffad3",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-update-issue-dialog.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-26T23:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec38ae00_f68508fd",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "225b76bc_d38a7ba2",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-update-issue-dialog.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-26T23:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b69c7c7a_8b216d48",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55563467_a063fcc2",
         "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-update-issue-dialog.js",
         "patchSetId": 7
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "a82baf72_b19cd7c5",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-update-issue-dialog.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-26T23:24:19Z",
+      "side": 1,
+      "message": "ah yes\n\nDone",
+      "parentUuid": "55563467_a063fcc2",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 30
+      },
+      "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b59854c_360c2a82",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
         "patchSetId": 7
@@ -131,6 +245,30 @@
       "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0aa0341_3ba5e3eb",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-26T23:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b59854c_360c2a82",
+      "range": {
+        "startLine": 24,
+        "startChar": 76,
+        "endLine": 24,
+        "endChar": 82
+      },
+      "revId": "5c89516548bc66b8d5c41fc0f6b84d436a9854fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
