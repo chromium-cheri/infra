@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f88420a_60b4c39c",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-26T23:57:05Z",
+      "side": 1,
+      "message": "is this a typo or does it mean something that I don\u0027t know about",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 11
+      },
+      "revId": "98ee311b02ba37590b2de2a72184329a2f0d1768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3693a2f6_3ccd9d62",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-05-26T23:57:05Z",
+      "side": 1,
+      "message": "\u003cyour_release_branch_name\u003e",
+      "range": {
+        "startLine": 207,
+        "startChar": 24,
+        "endLine": 207,
+        "endChar": 31
+      },
+      "revId": "98ee311b02ba37590b2de2a72184329a2f0d1768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
