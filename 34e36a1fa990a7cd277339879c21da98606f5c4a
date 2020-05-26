@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d85680d_5c11f2d8",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-05-26T19:48:39Z",
+      "side": 1,
+      "message": "this is ignored in bbagent, right?",
+      "range": {
+        "startLine": 800,
+        "startChar": 21,
+        "endLine": 800,
+        "endChar": 55
+      },
+      "revId": "34e36a1fa990a7cd277339879c21da98606f5c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7f764a_f391ecb7",
+        "filename": "infra/config/lib/build.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-05-26T19:48:39Z",
+      "side": 1,
+      "message": "nit: \u0027 \u003d \u0027",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "34e36a1fa990a7cd277339879c21da98606f5c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
