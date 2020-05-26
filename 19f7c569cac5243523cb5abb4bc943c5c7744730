@@ -52,6 +52,24 @@
       "revId": "19f7c569cac5243523cb5abb4bc943c5c7744730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c9eb92_1bc1e827",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-26T05:19:24Z",
+      "side": 1,
+      "message": "Just thought of this : If we go by machines/machineID and vms/vmID for resourceName in StateRecord entity. Will it not cause problems while joining tables in Big Query? Like joining Machine/VM table with StateRecord table?",
+      "parentUuid": "65d5ee19_2e7f757f",
+      "revId": "19f7c569cac5243523cb5abb4bc943c5c7744730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
