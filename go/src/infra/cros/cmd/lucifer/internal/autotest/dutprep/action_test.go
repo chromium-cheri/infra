@@ -15,12 +15,12 @@ func TestSortActions(t *testing.T) {
 		want []Action
 	}{
 		{
-			in:   []Action{StageUSB, InstallTestImage, InstallFirmware, VerifyRecoveryMode, SetupLabstation, UpdateLabel},
-			want: []Action{StageUSB, InstallTestImage, InstallFirmware, VerifyRecoveryMode, SetupLabstation, UpdateLabel},
+			in:   []Action{StageUSB, InstallTestImage, InstallFirmware, VerifyCCDTestlab, VerifyRecoveryMode, SetupLabstation, UpdateLabel},
+			want: []Action{StageUSB, InstallTestImage, InstallFirmware, VerifyCCDTestlab, VerifyRecoveryMode, SetupLabstation, UpdateLabel},
 		},
 		{
-			in:   []Action{InstallTestImage, SetupLabstation, InstallFirmware, UpdateLabel, VerifyRecoveryMode, StageUSB},
-			want: []Action{StageUSB, InstallTestImage, InstallFirmware, VerifyRecoveryMode, SetupLabstation, UpdateLabel},
+			in:   []Action{InstallTestImage, SetupLabstation, InstallFirmware, UpdateLabel, VerifyRecoveryMode, VerifyCCDTestlab, StageUSB},
+			want: []Action{StageUSB, InstallTestImage, InstallFirmware, VerifyCCDTestlab, VerifyRecoveryMode, SetupLabstation, UpdateLabel},
 		},
 		{
 			in:   []Action{InstallTestImage, StageUSB},

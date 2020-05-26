@@ -24,6 +24,8 @@ const (
 	InstallTestImage
 	// InstallFirmware action
 	InstallFirmware
+	// VerifyCCDTestlab action
+	VerifyCCDTestlab
 	// VerifyRecoveryMode action
 	VerifyRecoveryMode
 	// SetupLabstation action
@@ -76,6 +78,7 @@ var actionSequence = [...]Action{
 	StageUSB,
 	InstallTestImage,
 	InstallFirmware,
+	VerifyCCDTestlab,
 	VerifyRecoveryMode,
 	SetupLabstation,
 	UpdateLabel,
@@ -84,6 +87,7 @@ var actionArgumentSequence = [...]string{
 	"stage-usb",
 	"install-test-image",
 	"install-firmware",
+	"verify-ccd-testlab",
 	"verify-recovery-mode",
 	"setup-labstation",
 	"update-label",
