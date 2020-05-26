@@ -151,6 +151,8 @@ func (*Rack) XXX_OneofWrappers() []interface{} {
 }
 
 // ChromeBrowserRack refers to the rack in Chrome Browser lab
+//
+// TODO: the below rack info should be removed as they belong to rack LSE.
 type ChromeBrowserRack struct {
 	// RPMs in the rack
 	Rpms []string `protobuf:"bytes,1,rep,name=rpms,proto3" json:"rpms,omitempty"`
