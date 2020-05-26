@@ -16,6 +16,24 @@
       "revId": "84e33fc0000ede7b3b1b5365fb4f9542b51c0c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f705bf5_4b546236",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/vlan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-26T22:07:52Z",
+      "side": 0,
+      "message": "Yes. Will move it in next CL.",
+      "parentUuid": "442d737e_36df0b87",
+      "revId": "84e33fc0000ede7b3b1b5365fb4f9542b51c0c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
