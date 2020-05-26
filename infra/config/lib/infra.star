@@ -14,11 +14,12 @@ def poller():
   )
 
 
-def recipe(name):
+def recipe(name, use_bbagent=True):
   """Defines a recipe hosted in the infra.git recipe bundle."""
   return luci.recipe(
       name = name,
       cipd_package = 'infra/recipe_bundles/chromium.googlesource.com/infra/infra',
+      use_bbagent = use_bbagent,
   )
 
 

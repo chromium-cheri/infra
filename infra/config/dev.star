@@ -175,7 +175,8 @@ adhoc_builder(
     os = 'Ubuntu',
     executable = luci.recipe(
       name = 'futures:examples/background_helper',
-      cipd_package = 'infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py'
+      cipd_package = 'infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py',
+      use_bbagent = True,
     ),
     schedule = 'with 10m interval',
 )
@@ -184,7 +185,8 @@ adhoc_builder(
     os = 'Windows-10',
     executable = luci.recipe(
       name = 'futures:examples/background_helper',
-      cipd_package = 'infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py'
+      cipd_package = 'infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py',
+      use_bbagent = True,
     ),
     schedule = 'with 10m interval',
 )
