@@ -423,6 +423,9 @@ def _GetQuery(flake_type_enum):
 
 
 def _ExecuteQuery(flake_type_enum, parameters=None):
+  component_mapping = test_tag_util._GetChromiumDirectoryToComponentMapping()
+  team_mapping = test_tag_util._GetChromiumDirectoryToTeamMapping()
+  bigquery_rows = []
   flake_type_desc = FLAKE_TYPE_DESCRIPTIONS.get(flake_type_enum, 'N/A')
   query = _GetQuery(flake_type_enum)
   success, rows = bigquery_helper.ExecuteQuery(
@@ -436,7 +439,70 @@ def _ExecuteQuery(flake_type_enum, parameters=None):
 
   logging.info('Fetched %d rows for %s from BigQuery.', len(rows),
                flake_type_desc)
+
+  for row in rows:
+    bigquery_rows.append(
+        _CreateBigqueryRow(row, component_mapping, team_mapping))
+
+  bigquery_helper.ReportRowsToBigquery(bigquery_rows, 'findit-for-me',
+                                       'flaky_tests_summaries', 'flaky_tests')
   return rows
+
+
+def _CreateBigqueryRow(row, component_mapping, team_mapping):
+  """ Create a bigquery row for flaky tests.
+
+  Returns a dict whose keys are column names and values are column values
+  corresponding to the schema of the flaky tests bigquery table.
+  """
+  step_name = row['step_ui_name']
+  test_name = row['test_name']
+  build_id = row['build_id']
+  builder_name = row['luci_builder']
+  test_location = test_tag_util.GetTestLocation(
+      build_id, step_name, test_name,
+      Flake.NormalizeTestName(test_name, step_name))
+
+  if test_location is not None:
+    directory = test_tag_util.GetTestDirectoryFromLocation(test_location)
+    component = test_tag_util.GetTestComponentFromLocation(
+        test_location, component_mapping)
+    team = test_tag_util.GetTestTeamFromLocation(test_location, team_mapping)
+  else:
+    directory = ""
+    component = ""
+    team = ""
+    logging.debug("Failed to get test_name: %s and step_name: %s", test_name,
+                  step_name)
+
+  bqrow = {
+      'test_location':
+          test_location,
+      'step_name':
+          step_name,
+      'test_name':
+          test_name,
+      'build_id':
+          build_id,
+      'builder_name':
+          builder_name,
+      'bucket':
+          row['luci_bucket'],
+      'project':
+          row['luci_project'],
+      'OS':
+          step_util.GetOS(
+              build_id, builder_name, step_name, partial_match=True),
+      'directory':
+          directory,
+      'component':
+          component,
+      'team':
+          team,
+      'insert_time':
+          datetime.now()
+  }
+  return bqrow
 
 
 def _ExecuteQueryPaging(flake_type_enum,
