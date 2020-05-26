@@ -22,6 +22,30 @@
       "revId": "7411be5755aa977cdef684e12d3d7349658d08eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c1c12f_8b72f0be",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-26T21:53:17Z",
+      "side": 1,
+      "message": "Not yet, I was going to wait for this to stick. I could take these out though and add them when needed, however.",
+      "parentUuid": "b576bb16_2a59c1e0",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "7411be5755aa977cdef684e12d3d7349658d08eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
