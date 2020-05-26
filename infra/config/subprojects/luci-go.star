@@ -47,11 +47,12 @@ def try_builder(
       recipe=None,
       experiment_percentage=None,
       properties=None,
+      use_bbagent=True,
   ):
   infra.builder(
       name = name,
       bucket = 'try',
-      executable = infra.recipe(recipe or 'luci_go'),
+      executable = infra.recipe(recipe or 'luci_go', use_bbagent=use_bbagent),
       os = os,
       properties = properties,
   )
@@ -74,9 +75,15 @@ ci_builder(name = 'luci-go-continuous-win7-64', os = 'Windows', tree_closing = T
 ci_builder(name = 'luci-go-continuous-win10-64', os = 'Windows-10', tree_closing = True)
 
 try_builder(name = 'luci-go-try-trusty-64', os = 'Ubuntu-14.04')
-try_builder(name = 'luci-go-try-xenial-64', os = 'Ubuntu-16.04', properties = {
-    'run_integration_tests': True,
-})
+try_builder(
+    name = 'luci-go-try-xenial-64',
+    os = 'Ubuntu-16.04',
+    properties = {
+        '$kitchen': {'emulate_gce' : True},
+        'run_integration_tests': True,
+    },
+    use_bbagent=False,
+)
 # TODO(tandrii): bump to 10.15 once available.
 try_builder(name = 'luci-go-try-mac', os = 'Mac-10.13')
 try_builder(name = 'luci-go-try-win', os = 'Windows')
