@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8667417d_b2839ee2",
+        "filename": "go/src/infra/cros/tlsutil/fake.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-05-27T00:09:54Z",
+      "side": 1,
+      "message": "Should add a Port to the Fake just like DUTAddress",
+      "revId": "2dea8bf8d1d2d1f968d577c81fbff764b01365c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
