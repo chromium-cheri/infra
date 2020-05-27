@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29ea4158_3fe5a8a1",
+        "filename": "appengine/cr-buildbucket/validation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-05-27T01:23:04Z",
+      "side": 1,
+      "message": "This allows you to update output properties without sending them to their own entity, as well as updating output properties for scheduled builds. The former is fixed in https://chromium-review.googlesource.com/c/infra/infra/+/2216567.",
+      "revId": "98746fca065b81cb45ab288f3358129078d4d89e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
