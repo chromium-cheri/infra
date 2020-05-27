@@ -106,6 +106,24 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94bcd9ad_52d4d2f2",
+        "filename": "appengine/monorail/third_party/certifi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2020-05-27T23:54:11Z",
+      "side": 1,
+      "message": "I also prefer to vendor in monorail/third_party. So long as we use the third_party directory name convention, any automated tooling that we create for scanning for updates and vulnerabilities can look at code in these directories.",
+      "parentUuid": "a57d71bb_4bd35291",
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
