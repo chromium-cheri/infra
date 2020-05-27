@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa41bd30_4e68b413",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2020-05-27T01:24:39Z",
+      "side": 1,
+      "message": "I don\u0027t think tags are being cleared from the proto, so they\u0027re duplicated.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2216567",
+      "revId": "68d46bf0a9054564c1deb9d71084e2b042e11b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
