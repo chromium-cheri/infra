@@ -70,6 +70,24 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52a764b9_9288e417",
+        "filename": "appengine/monorail/third_party/certifi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-05-27T21:39:47Z",
+      "side": 1,
+      "message": "I\u0027m OK with this change under conditions I posted in the very first comment above, \nbut I\u0027d prefer copying code straight to third_party of monorail.",
+      "parentUuid": "1cf59a97_42bdfb73",
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
