@@ -958,9 +958,65 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     self.assertEqual(1, len(skipped_occurrences))
     self.assertEqual('t2', skipped_occurrences[0].test_name)
 
+
+  @mock.patch.object(test_tag_util, 'GetTestLocation', return_value='path/a.cc')
+  @mock.patch.object(step_util, 'GetOS', return_value='OS')
+  @mock.patch.object(Flake, 'NormalizeTestName')
+  @mock.patch.object(
+      test_tag_util, 'GetTestDirectoryFromLocation', return_value='base/')
+  @mock.patch.object(
+      test_tag_util, 'GetTestComponentFromLocation', return_value='root>a>b')
+  @mock.patch.object(
+      test_tag_util,
+      'GetTestTeamFromLocation',
+      return_value='infra-dev@chromium.org')
+  def testCreateBigqueryRow(self, *_):
+    row = {
+        'luci_builder': 'builder1',
+        'build_id': 123,
+        'step_ui_name': 'step_name',
+        'test_name': 'test_name1',
+        'luci_bucket': 'bucket',
+        'luci_project': 'chromium/src',
+        'legacy_master_name': 'legacy_master_name',
+        'legacy_build_number': 'legacy_build_number',
+        'gerrit_project': 'gerrit_project',
+        'test_start_msec': 'time_happened',
+        'gerrit_cl_id': 'gerrit_cl_id',
+    }
+    bqrow = detect_flake_occurrences._CreateBigqueryRow(row, {}, {})
+    bqrow["insert_time"] = datetime(2019, 6, 29, 0, 0, 0)
+    expected_bqrow = {
+        'test_location': 'path/a.cc',
+        'step_name': 'step_name',
+        'test_name': 'test_name1',
+        'build_id': 123,
+        'builder_name': 'builder1',
+        'bucket': 'bucket',
+        'project': 'chromium/src',
+        'legacy_master_name': 'legacy_master_name',
+        'legacy_build_number': 'legacy_build_number',
+        'gerrit_project': 'gerrit_project',
+        'time_happened': 'time_happened',
+        'gerrit_cl_id': 'gerrit_cl_id',
+        'OS': 'OS',
+        'directory': 'base/',
+        'component': 'root>a>b',
+        'team': 'infra-dev@chromium.org',
+        'insert_time': datetime(2019, 6, 29, 0, 0, 0)
+    }
+    self.assertEqual(expected_bqrow, bqrow)
+
+  @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
+  @mock.patch.object(
+      detect_flake_occurrences, '_CreateBigqueryRow', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToComponentMapping', return_value={})
+  @mock.patch.object(
+      test_tag_util, '_GetChromiumDirectoryToTeamMapping', return_value={})
   @mock.patch.object(taskqueue, 'add')
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
-  def testDetectFlakeBuilds(self, mocked_get_client, mock_add_task):
+  def testDetectFlakeBuilds(self, mocked_get_client, mock_add_task, *_):
     flake_type = FlakeType.CQ_FALSE_REJECTION
 
     query_response = self._GetEmptyBuildQueryResponse()
