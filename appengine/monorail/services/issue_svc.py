@@ -558,6 +558,22 @@ class IssueService(object):
 
   ### Issue ID lookups
 
+  def LookupIssueIDsFollowMoves(self, cnxn, project_local_id_pairs):
+    issue_id_dict, misses = self.issue_id_2lc.GetAll(
+        cnxn, project_local_id_pairs)
+    for miss in misses:
+      project_id, local_id = miss
+      issue_id = int(self.issueformerlocations_tbl.SelectValue(
+        cnxn, 'issue_id', default=0, project_id=project_id, local_id=local_id))
+      if issue_id:
+        misses.remove(miss)
+        issue_id_dict[miss] = issue_id
+    # Put the Issue IDs in the order specified by project_local_id_pairs
+    issue_ids = [issue_id_dict[pair] for pair in project_local_id_pairs
+                 if pair in issue_id_dict]
+
+    return issue_ids, misses
+
   def LookupIssueIDs(self, cnxn, project_local_id_pairs):
     """Find the global issue IDs given the project ID and local ID of each."""
     issue_id_dict, misses = self.issue_id_2lc.GetAll(
