@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ecedd2c1_1736cf83",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/rack_lse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-27T16:41:54Z",
+      "side": 1,
+      "message": "You are already ImportingRackLSE from Crimson with Kvms and Switches information. We are losing KVMIDs info here as we are accessing p.GetChromeosRackLse().GetKvms() instead of p.GetChromeBrowserRackLse().GetKvms(). You can make a change for now just for KVMIDs so that we dont lose data while importing.",
+      "parentUuid": "5c0234a3_742960e0",
+      "revId": "56097a74325d697f2a610c877e53964fa6cdeafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "156e8e58_6bd24018",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/rack_lse.go",
         "patchSetId": 7
