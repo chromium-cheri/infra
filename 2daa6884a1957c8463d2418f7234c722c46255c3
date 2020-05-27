@@ -52,6 +52,24 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf59a97_42bdfb73",
+        "filename": "appengine/monorail/third_party/certifi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-27T21:32:43Z",
+      "side": 1,
+      "message": "Andrii, do I understand correctly that you are OK with this change, or is there a better alternative? For example, would it better to copy these new deps directly into https://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/third_party ?",
+      "parentUuid": "92b855ae_b7053758",
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
