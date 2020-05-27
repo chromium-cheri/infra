@@ -117,7 +117,7 @@ func dumpVlans(ctx context.Context, bqClient *bigquery.Client, curTimeStr string
 	uploader := bqlib.InitBQUploaderWithClient(ctx, bqClient, ufsDatasetName, fmt.Sprintf("vlans$%s", curTimeStr))
 	msgs := make([]proto.Message, 0)
 	for startToken := ""; ; {
-		res, nextToken, err := registration.ListVlans(ctx, pageSize, startToken)
+		res, nextToken, err := configuration.ListVlans(ctx, pageSize, startToken)
 		if err != nil {
 			return errors.Annotate(err, "get all vlans").Err()
 		}
