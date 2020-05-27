@@ -593,6 +593,7 @@ func deployActionArgs(a *fleet.DutDeploymentActions) string {
 	}
 	if a.GetInstallFirmware() {
 		s = append(s, "install-firmware")
+		s = append(s, "verify-ccd-testlab")
 		s = append(s, "verify-recovery-mode")
 	}
 	if a.GetSetupLabstation() {
