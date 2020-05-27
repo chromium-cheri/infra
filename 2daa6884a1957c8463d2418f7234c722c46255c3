@@ -88,6 +88,24 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57d71bb_4bd35291",
+        "filename": "appengine/monorail/third_party/certifi",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-27T21:49:43Z",
+      "side": 1,
+      "message": "Joanna, any reasons not to copy? it is unlikely that monorail will use luci libraries that also need these deps, creating two versions of the same dep at runtime",
+      "parentUuid": "52a764b9_9288e417",
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
