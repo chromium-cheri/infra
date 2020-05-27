@@ -22,6 +22,30 @@
       "revId": "55dd631a0bce99380c62c32e9ef6b86b28de673b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3310a757_17328af9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-27T22:52:25Z",
+      "side": 1,
+      "message": "Yes. I usually run make test \u0026\u0026 make dev.\n\nmake dev(not sure how) worked but make test the error was only one line at the top and i missed it.",
+      "parentUuid": "b4f8b6cd_a37e2134",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "55dd631a0bce99380c62c32e9ef6b86b28de673b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
