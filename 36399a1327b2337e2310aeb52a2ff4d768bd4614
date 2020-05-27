@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7995c2b9_e58b0499",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-05-27T00:39:24Z",
+      "side": 1,
+      "message": "please add TODO\u0027s (ideally with links to bugs) here and for gatekeeper.\n\nI have a CL to fix gatekeeper (and the rest of build) too, btw: https://chromium-review.googlesource.com/c/chromium/tools/build/+/2217053",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 15
+      },
+      "revId": "36399a1327b2337e2310aeb52a2ff4d768bd4614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
