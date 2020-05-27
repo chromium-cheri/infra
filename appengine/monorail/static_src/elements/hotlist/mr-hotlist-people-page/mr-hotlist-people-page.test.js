@@ -63,9 +63,13 @@ describe('mr-hotlist-people-page (connected)', () => {
     // @ts-ignore
     element = document.createElement('mr-hotlist-people-page');
     document.body.appendChild(element);
+
+    // Stop Redux from overriding values being tested.
+    sinon.stub(element, 'stateChanged');
   });
 
   afterEach(() => {
+    element.stateChanged.restore();
     document.body.removeChild(element);
   });
 
@@ -74,13 +78,19 @@ describe('mr-hotlist-people-page (connected)', () => {
   });
 
   it('updates page title and header', async () => {
-    const hotlistWithName = {...example.HOTLIST, displayName: 'Hotlist-Name'};
-    store.dispatch(hotlists.select(example.NAME));
-    store.dispatch({type: hotlists.FETCH_SUCCESS, hotlist: hotlistWithName});
+    element._hotlist = {...example.HOTLIST, displayName: 'Hotlist-Name'};
     await element.updateComplete;
 
     const state = store.getState();
     assert.deepEqual(sitewide.pageTitle(state), 'People - Hotlist-Name');
     assert.deepEqual(sitewide.headerTitle(state), 'Hotlist Hotlist-Name');
   });
+});
+
+it('mr-hotlist-people-page (stateChanged)', () => {
+  // @ts-ignore
+  element = document.createElement('mr-hotlist-people-page');
+  document.body.appendChild(element);
+  assert.instanceOf(element, MrHotlistPeoplePage);
+  document.body.removeChild(element);
 });
