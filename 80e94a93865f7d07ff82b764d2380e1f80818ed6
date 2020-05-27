@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba409fcb_96958c46",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-issue-hotlists-dialog.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-27T17:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a543fb_38a424be",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 14
+      },
+      "revId": "80e94a93865f7d07ff82b764d2380e1f80818ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73637590_42f70dfb",
         "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-issue-hotlists-dialog.js",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0b274da2_834f528b",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-issue-hotlists-dialog.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-27T17:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73637590_42f70dfb",
+      "range": {
+        "startLine": 131,
+        "startChar": 43,
+        "endLine": 131,
+        "endChar": 44
+      },
+      "revId": "80e94a93865f7d07ff82b764d2380e1f80818ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "049211b5_0cacfa3b",
         "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-update-issue-hotlists-dialog.js",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "80e94a93865f7d07ff82b764d2380e1f80818ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6978e05_4596ca87",
+        "filename": "appengine/monorail/static_src/elements/framework/dialogs/mr-issue-hotlists-action/mr-update-issue-hotlists-dialog.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-05-27T17:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "049211b5_0cacfa3b",
+      "range": {
+        "startLine": 122,
+        "startChar": 53,
+        "endLine": 122,
+        "endChar": 54
+      },
+      "revId": "80e94a93865f7d07ff82b764d2380e1f80818ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
