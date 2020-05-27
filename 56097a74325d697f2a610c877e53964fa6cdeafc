@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba373ee_843fe41a",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/rack_lse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-27T00:43:43Z",
+      "side": 1,
+      "message": "Need extra logic here as kvms are present in both racklse and browserracklse now.",
+      "revId": "56097a74325d697f2a610c877e53964fa6cdeafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156e8e58_6bd24018",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/rack_lse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-05-27T00:43:43Z",
+      "side": 1,
+      "message": "Same here. Need to check for \"\" and then assign.",
+      "revId": "56097a74325d697f2a610c877e53964fa6cdeafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
