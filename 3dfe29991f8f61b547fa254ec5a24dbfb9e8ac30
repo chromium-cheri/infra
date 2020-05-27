@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e33b385_9e065d08",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-05-27T17:55:41Z",
+      "side": 1,
+      "message": "Subtle distinction: it\u0027s {User\u003d} for an optional argument and {?User} for a nullable argument. In this case, the argument is nullable and not optional. I think there are multiple JSDoc styles, but our source of truth is Closure type annotations. [1]\n\n[1] https://github.com/google/closure-compiler/wiki/Types-in-the-Closure-Type-System",
+      "parentUuid": "e8f4887d_b490345c",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "3dfe29991f8f61b547fa254ec5a24dbfb9e8ac30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82f1d93a_28799b6f",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "bccd55fc_88f818fa",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-05-27T17:55:41Z",
+      "side": 1,
+      "message": "sgtm.",
+      "parentUuid": "82f1d93a_28799b6f",
+      "revId": "3dfe29991f8f61b547fa254ec5a24dbfb9e8ac30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00b70ff6_30b168b2",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.test.js",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2020-05-20T20:42:03Z",
       "side": 1,
       "message": "Side note/tangent: I wonder if there are ways we could structure our code to avoid this problem. ie: this is a bit of a weird idea, but as an example, if in our Ducks, we did: \n\nexport const issues \u003d {\n  // Selectors\n  viewedIssue: viewedIssue,\n  // Actions, reducers, action creators, etc\n};\n\nOur imports would not longer use import * as issues and instead would look something like:\n\nimport {issues} from \u0027reducers/issues.js\u0027;\n\nIn this world, I believe stubbing \"issue.viewIssue\" would work. We could potentially make a change like that if we refactor to use Reducks. ie: the individual files could still look the same but the index.js file that consolidates all imports into a Ducks together could add this layer.",
+      "revId": "3dfe29991f8f61b547fa254ec5a24dbfb9e8ac30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51b4252c_f6793b06",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-05-27T17:55:41Z",
+      "side": 1,
+      "message": "This is an interesting idea, I like that it comes naturally with re-ducks. We can do this now and always change it back later if we come up with something else.",
+      "parentUuid": "00b70ff6_30b168b2",
       "revId": "3dfe29991f8f61b547fa254ec5a24dbfb9e8ac30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
