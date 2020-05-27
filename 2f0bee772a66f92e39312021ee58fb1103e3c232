@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebed3506_0345af4d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/alerts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-27T06:29:45Z",
+      "side": 1,
+      "message": "Is this a bug fix unrelated to the CL description?",
+      "range": {
+        "startLine": 277,
+        "startChar": 11,
+        "endLine": 277,
+        "endChar": 33
+      },
+      "revId": "2f0bee772a66f92e39312021ee58fb1103e3c232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1622b5_5013421e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-05-27T06:29:45Z",
+      "side": 1,
+      "message": "minor suggestion: instead of adding \".\" on line 201 and 1 here, how about:\n\ntreePrefix :\u003d a.Tree.StringID() + \".\"\nif !strings.HasPrefix(a.Key, treePrefix) {\n\treturn \"\", fmt.Errorf(\"invalid Key: %q\", a.Key)\n}\nreturn a.Key[len(treePrefix):], nil",
+      "range": {
+        "startLine": 204,
+        "startChar": 14,
+        "endLine": 204,
+        "endChar": 25
+      },
+      "revId": "2f0bee772a66f92e39312021ee58fb1103e3c232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
