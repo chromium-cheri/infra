@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "d3d64dd1_5329382b",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/rack_lse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-27T17:49:19Z",
+      "side": 1,
+      "message": "oops it\u0027s GetChromeosRackLse(), just found it. Will have a CL to fix it. Thanks!",
+      "parentUuid": "ecedd2c1_1736cf83",
+      "revId": "56097a74325d697f2a610c877e53964fa6cdeafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "156e8e58_6bd24018",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/rack_lse.go",
         "patchSetId": 7
