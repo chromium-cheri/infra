@@ -70,6 +70,24 @@
       "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3c6b69_ae97bb41",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/hart_assets.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-28T20:26:10Z",
+      "side": 1,
+      "message": "Assuming that 1 means the following,\n\n-\u003e HaRT pushes some data to this table \n-\u003e The data received from HaRT needs to be either a union of this table and assetinfo or we need to have a job to create the required data.\n-\u003e Lab can scan and get assetinfo from our copy.\n\nIn order to make this into asset info, the list of stuff that is missing is \n1. model\n2. build_target\n3. reference_board\n4. ethernet_mac_address\n5. phase\n\nThe list of stuff that is required here but missing in asset info\n1. assignee\n2. description\n3. gpn\n4. gpn_description\n5. form_factor\n6. project\n\nFrom this table assignee, project, description, form_factor is required for the dashboard that does inventory comparisons.\n\nSo my approach to this problem is as follows\n1. Use http://shortn/_BpyS45og26 to update the HaRTAssets table in bq.\n2. Create a experimental dashboard as POC.\n3. Setup a cron job to sync the assetinfo using asset tag from this table\n4. Create a new table to copy the union of assetinfo and HaRTAssets table in bq.\n\nMeanwhile, we need to discuss with HaRT to extend existing assetinfo pipeline to include extra stuff that was pointed out and hopefully use the same pipeline to trigger asynchronous updates to our assetinfo\n\nHopefully, this clarifies the approach",
+      "parentUuid": "6c98fa9d_3b969d80",
+      "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
