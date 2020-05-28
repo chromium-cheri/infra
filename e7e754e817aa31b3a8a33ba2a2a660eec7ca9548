@@ -106,6 +106,24 @@
       "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a56b19_cc3da0d2",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/hart_assets.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-28T23:07:04Z",
+      "side": 1,
+      "message": "Yes, We do not have a concrete timeline for HaRT support. So, this is a workaround until we do",
+      "parentUuid": "7eb026b7_2706c422",
+      "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
