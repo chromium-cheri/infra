@@ -34,6 +34,24 @@
       "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3c69a3_a4ef316d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/hart_assets.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-05-28T00:21:26Z",
+      "side": 1,
+      "message": "This is to hold the complete asset data that we are expecting from HaRT even ones the aren\u0027t deployed or reached our hands yet. The format for this table was taken from https://docs.google.com/spreadsheets/d/1b_TP6iS9-jRAc2CG1KR1DKAacyEaKpl4OavWAl2QOcM/edit#gid\u003d1980007103. It is also possible to get the phase, reference_board, model etc from this data through our existing API for this data, but I don\u0027t think its required now",
+      "parentUuid": "0843b33d_2f4e891f",
+      "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
