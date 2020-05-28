@@ -88,6 +88,24 @@
       "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eb026b7_2706c422",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/hart_assets.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-28T22:51:27Z",
+      "side": 1,
+      "message": "So, not sure my understanding is correct. In the future,\n* we will only have one table which contains everything from hart, including all fields in http://shortn/_BpyS45og26 plus model/build_target/blabla... \n* HaRT will send us everything once they have a new device or decom an old device.\n* We will use this only table for dashboarding\n\nCurrently you\u0027re making a temporary table to first get everything (plus model/...) to the final new table?",
+      "parentUuid": "7c3c6b69_ae97bb41",
+      "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
