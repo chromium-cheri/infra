@@ -51,16 +51,6 @@ _MAP_GPU_TEST_STEP_NAME_TO_COMPONENTS = {
 }
 
 
-def _GetChromiumDirectoryToComponentMapping():
-  """Returns a dict mapping from directories to components."""
-  return _GetChromiumMapping('dir-to-component')
-
-
-def _GetChromiumDirectoryToTeamMapping():
-  """Returns a dict mapping from directories to team."""
-  return _GetChromiumMapping('dir-to-team')
-
-
 @Cached(CompressedMemCache(), expire_time=3600)
 def _GetChromiumMapping(mapping_name):
   """Returns a dict mapping."""
@@ -115,6 +105,16 @@ def _NormalizePath(path):
       filtered_parts.append(part)
 
   return '/'.join(filtered_parts)
+
+
+def GetChromiumDirectoryToComponentMapping():
+  """Returns a dict mapping from directories to components."""
+  return _GetChromiumMapping('dir-to-component') or {}
+
+
+def GetChromiumDirectoryToTeamMapping():
+  """Returns a dict mapping from directories to team."""
+  return _GetChromiumMapping('dir-to-team') or {}
 
 
 def GetTestLocation(build_id, step_name, test_name, normalized_test_name):
