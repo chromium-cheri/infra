@@ -52,6 +52,24 @@
       "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c98fa9d_3b969d80",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/bigquery/hart_assets.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-05-28T05:00:10Z",
+      "side": 1,
+      "message": "I think we can get everything in assetInfo into this table? 2 possible workflows:\n\n1.\na. once hart get new devices, they push it to us, we save them into this table\nb. once lab scan some new devices, we query this table to get hart info instead of querying hart again.\n\n2. \na. once hart get new devices, they push it to us with very limited info (then probably we don\u0027t need that much fields here), we save them into this table.\nb. once lab scan some new devices, we query hart again to get all asset Info specified in this proto: https://source.corp.google.com/chromium_infra/go/src/infra/libs/fleet/protos/src/assetinfo.proto;l\u003d13\n\nwhich one is prefered? (I slightly prefer 1 actually as we can save one cummunication)",
+      "parentUuid": "2d3c69a3_a4ef316d",
+      "revId": "e7e754e817aa31b3a8a33ba2a2a660eec7ca9548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
