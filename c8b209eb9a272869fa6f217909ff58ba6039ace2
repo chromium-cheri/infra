@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5133eab_816e7eca",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-05-28T04:29:06Z",
+      "side": 1,
+      "message": "How about changing L60 and L63 above to return {} instead?\n\nBased on https://source.chromium.org/chromium/infra/infra/+/master:appengine/findit/libs/cache_decorator.py;l\u003d189, empty dict should not be cached as well",
+      "range": {
+        "startLine": 112,
+        "startChar": 48,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "c8b209eb9a272869fa6f217909ff58ba6039ace2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
