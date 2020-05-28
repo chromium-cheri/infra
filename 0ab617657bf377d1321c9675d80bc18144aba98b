@@ -22,6 +22,30 @@
       "revId": "0ab617657bf377d1321c9675d80bc18144aba98b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8d719b_d42d2439",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-05-28T20:35:27Z",
+      "side": 1,
+      "message": "Name update and reviewed by Garry in https://crrev.com/c/2216545",
+      "parentUuid": "98580dae_568161b4",
+      "range": {
+        "startLine": 596,
+        "startChar": 23,
+        "endLine": 596,
+        "endChar": 35
+      },
+      "revId": "0ab617657bf377d1321c9675d80bc18144aba98b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
