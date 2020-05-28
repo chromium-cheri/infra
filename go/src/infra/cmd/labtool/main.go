@@ -11,14 +11,15 @@ import (
 	"os"
 
 	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/auth/client/authcli"
+	//"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 
-	"infra/cmd/labtool/audit"
-	"infra/cmd/labtool/meta"
-	"infra/cmd/labtool/query"
-	"infra/cmd/labtool/site"
+	//"infra/cmd/labtool/audit"
+	//"infra/cmd/labtool/meta"
+	//"infra/cmd/labtool/query"
+	//"infra/cmd/labtool/site"
+	"infra/cmd/labtool/ufs/cmds/resources"
 )
 
 func getApplication() *cli.Application {
@@ -29,7 +30,7 @@ func getApplication() *cli.Application {
 			return ctx
 		},
 		Commands: []*subcommands.Command{
-			subcommands.CmdHelp,
+			/*subcommands.CmdHelp,
 			subcommands.Section("Meta"),
 			meta.Version,
 			meta.Update,
@@ -37,9 +38,41 @@ func getApplication() *cli.Application {
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
 			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
 			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
-			subcommands.Section("Asset Management"),
-			audit.AuditCmd,
-			query.GetAssetsCmd,
+			//subcommands.Section("Asset Management"),
+			//audit.AuditCmd,
+			//query.GetAssetsCmd,*/
+			subcommands.Section("UFS Management"),
+
+			subcommands.Section("Registration"),
+			resources.MachineCmd,
+			resources.RackCmd,
+			resources.SwitchCmd,
+			resources.KvmCmd,
+			resources.RpmCmd,
+			resources.DracCmd,
+			resources.NicCmd,
+
+			subcommands.Section("Inventory"),
+			resources.MachinelseCmd,
+			resources.RacklseCmd,
+
+			subcommands.Section("Configuration"),
+			resources.MachinelseprototypeCmd,
+			resources.RacklseprototypeCmd,
+			resources.PlatformCmd,
+			resources.VlanCmd,
+			//configuration.ImportPlatformsCmd,
+
+			/*machine.AddMachineCmd,
+			machine.SetMachineCmd,
+			machine.GetMachineCmd,
+			machine.DeleteMachineCmd,
+			machine.ListMachineCmd,
+			switches.AddSwitchCmd,
+			switches.SetSwitchCmd,
+			switches.GetSwitchCmd,
+			switches.DeleteSwitchCmd,
+			switches.ListSwitchCmd,*/
 		},
 	}
 }

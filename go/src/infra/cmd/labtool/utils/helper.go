@@ -7,6 +7,7 @@ package utils
 import (
 	"encoding/csv"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -14,6 +15,8 @@ import (
 	"text/tabwriter"
 	"time"
 
+	"github.com/golang/protobuf/jsonpb"
+	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/libs/fleet/protos"
@@ -340,4 +343,13 @@ func GetAssetsInOrder(logFile string) ([]*fleet.ChopsAsset, error) {
 		}
 	}
 	return assets, err
+}
+
+// PrintProtoJSON prints the output as json
+func PrintProtoJSON(w io.Writer, pm proto.Message) error {
+	m := jsonpb.Marshaler{
+		EnumsAsInts: false,
+		Indent:      "\t",
+	}
+	return m.Marshal(w, pm)
 }
