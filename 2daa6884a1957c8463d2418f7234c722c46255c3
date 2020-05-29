@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "e345feae_3d763d46",
+        "filename": "appengine/monorail/.expect_tests_pretest.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-29T17:02:03Z",
+      "side": 1,
+      "message": "Nit, and not a strongly held opinion so please push back if you aren\u0027t convinced: there are some benefits to using os.path.join() in terms of portability -- but given that we only support *nix derivatives, it might benefit us to keep this as a single token. I\u0027m mostly considering findability in codesearch.",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39c9a28_703e8f86",
+        "filename": "appengine/monorail/api/v3/monorail_servicer.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-29T17:02:03Z",
+      "side": 1,
+      "message": "Nit: Possible typo or copypasta?",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 151,
+        "endChar": 33
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509375ba_5688b2ec",
+        "filename": "appengine/monorail/api/v3/monorail_servicer.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-29T17:02:03Z",
+      "side": 1,
+      "message": "If I understand correctly, this will silently accept an authorization field that doesn\u0027t begin with \u0027Bearer\u0027. Is that intentional?\n\nIf not, maybe throw an exception if `not bearer.startswith(\u0027Bearer \u0027)` and accompanying tests. Meta: is there any more formal parser for authorization fields in one of the modules we\u0027re already importing?",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 19
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b182755_d16c011a",
+        "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-05-29T17:02:03Z",
+      "side": 1,
+      "message": "I am having a hard time understanding the use of \u0027Bearer\u0027 vs. \u0027bearer\u0027 in these tests.\n\nIf I\u0027m reading correctly, the \u0027bearer\u0027 would not be stripped and thus `{\u0027authorization\u0027: \u0027bearer non-whitelisted-user-id-token\u0027}` would be interpreted by `CheckIDToken` to have a token of `bearer non-whitelisted-user-id-token` rather than `non-whitelisted-user-id-token`.\n\nIf I\u0027m understanding correctly, is that the intended behavior? I don\u0027t see anywhere in the tests where that outcome is explicitly tested, so if yes it may be worth covering.",
+      "range": {
+        "startLine": 260,
+        "startChar": 34,
+        "endLine": 260,
+        "endChar": 40
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c56d0ec_5508eacb",
         "filename": "appengine/monorail/third_party/certifi",
         "patchSetId": 12
