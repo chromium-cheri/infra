@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c152948_763dfe84",
+        "filename": "appengine/cr-buildbucket/fix_builds.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2020-05-29T01:31:47Z",
+      "side": 1,
+      "message": "i think we should also check that build actually has out properties, otherwise, for example, it will create BuildOutputProperties for all canceled builds",
+      "revId": "df17f7104a12d77f16cda8b27b0146d70920f96b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
