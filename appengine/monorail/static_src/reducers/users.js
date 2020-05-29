@@ -26,6 +26,10 @@ export const BATCH_GET_START = 'user/BATCH_GET_START';
 export const BATCH_GET_SUCCESS = 'user/BATCH_GET_SUCCESS';
 export const BATCH_GET_FAILURE = 'user/BATCH_GET_FAILURE';
 
+export const FETCH_START = 'user/FETCH_START';
+export const FETCH_SUCCESS = 'user/FETCH_SUCCESS';
+export const FETCH_FAILURE = 'user/FETCH_FAILURE';
+
 export const GATHER_PROJECT_MEMBERSHIPS_START =
   'user/GATHER_PROJECT_MEMBERSHIPS_START';
 export const GATHER_PROJECT_MEMBERSHIPS_SUCCESS =
@@ -38,6 +42,7 @@ export const GATHER_PROJECT_MEMBERSHIPS_FAILURE =
   byName: Object<UserName, User>,
 
   requests: {
+    get: ReduxRequestState,
     batchGet: ReduxRequestState,
     gatherProjectMemberships: ReduxRequestState,
   },
@@ -61,6 +66,11 @@ export const byNameReducer = createReducer({}, {
     }
     return newState;
   },
+  [FETCH_SUCCESS]: (state, {user}) => ({...state, [user.name]: user}),
+});
+
+export const currentUserReducer = createReducer({}, {
+  [FETCH_SUCCESS]: (state, {user}) => ({...state, [user.name]: user}),
 });
 
 /**
@@ -90,6 +100,8 @@ export const projectMembershipsReducer = createReducer({}, {
 const requestsReducer = combineReducers({
   batchGet: createKeyedRequestReducer(
       BATCH_GET_START, BATCH_GET_SUCCESS, BATCH_GET_FAILURE),
+  fetch: createKeyedRequestReducer(
+      FETCH_START, FETCH_SUCCESS, FETCH_FAILURE),
   gatherProjectMemberships: createKeyedRequestReducer(
       GATHER_PROJECT_MEMBERSHIPS_START, GATHER_PROJECT_MEMBERSHIPS_SUCCESS,
       GATHER_PROJECT_MEMBERSHIPS_FAILURE),
@@ -97,6 +109,7 @@ const requestsReducer = combineReducers({
 
 export const reducer = combineReducers({
   byName: byNameReducer,
+  currentUser: currentUserReducer,
   projectMemberships: projectMembershipsReducer,
 
   requests: requestsReducer,
@@ -137,6 +150,23 @@ export const batchGet = (names) => async (dispatch) => {
   } catch (error) {
     dispatch({type: BATCH_GET_FAILURE, error});
   };
+};
+
+/**
+ * Action creator to fetch a single User object.
+ * @param {name} name The name of the User to fetch.
+ * @return {function(function): Promise<void>}
+ */
+export const fetch = (name) => async (dispatch) => {
+  dispatch({type: FETCH_START});
+
+  try {
+    /** @type {User} */
+    const user = await prpcClient.call('monorail.v3.Users', 'GetUser', name);
+    dispatch({type: FETCH_SUCCESS}, user);
+  } catch (error) {
+    dispatch({type: FETCH_FAILURE, error});
+  }
 };
 
 /**
