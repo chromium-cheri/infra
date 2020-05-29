@@ -1,0 +1,19 @@
+#!/bin/bash
+# Copyright 2020 The LUCI Authors. All rights reserved.
+# Use of this source code is governed under the Apache License, Version 2.0
+# that can be found in the LICENSE file.
+
+cd "$(dirname $0)" || exit
+
+if [ $# != 1 ]; then
+    echo "usage: $ $0 <version>"
+    echo "e.g. $ $0 1.24.1"
+    exit 1
+fi
+
+version="${1}"
+
+find . | grep -F '/' | grep -F -v './update.sh' | grep -F -v 'README.monorail' | \
+    sort -r | xargs rm -r
+curl -sL https://github.com/googleapis/google-auth-library-python/archive/v"${version}".tar.gz | \
+    tar xvz --strip-components 2 google-auth-library-python-"${version}"/google
