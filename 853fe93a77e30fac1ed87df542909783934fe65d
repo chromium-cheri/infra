@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23ef5939_70f28253",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-05-29T18:41:12Z",
+      "side": 1,
+      "message": "Can you move these two lines out of the for loops of processing data? Probably they are not recycled in time and kept in memory and caused out of memory.",
+      "range": {
+        "startLine": 683,
+        "startChar": 12,
+        "endLine": 684,
+        "endChar": 77
+      },
+      "revId": "853fe93a77e30fac1ed87df542909783934fe65d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
