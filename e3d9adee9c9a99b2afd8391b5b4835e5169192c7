@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b117880f_08d3064a",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2020-05-30T03:16:15Z",
+      "side": 1,
+      "message": "Ah, I noticed the yellow was more pale than the others now and at first I thought that meant those cells were inactive vs the others being active. Can you make this one more saturated also, like #FFFFA0?",
+      "revId": "e3d9adee9c9a99b2afd8391b5b4835e5169192c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
