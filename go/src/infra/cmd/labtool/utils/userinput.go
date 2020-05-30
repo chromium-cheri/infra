@@ -37,6 +37,8 @@ const (
 	ChooseRouter            string = "\n Choose a Router \n"
 	ChooseCableType         string = "\n Choose a Cable \n"
 	ChooseCameraboxFacing   string = "\n Choose a Facing for CameraBox \n"
+	ChoosePeripheralType    string = "\n Choose a PeripheralType \n"
+	ChooseVirtualType       string = "\n Choose a VirtualType \n"
 	BroswerOrOSLab          string = "1=\"Browser Lab\"\n2=\"OS Lab\"\n"
 	DutOrServer             string = "1=\"DUT\"\n2=\"Server\"\n"
 )
@@ -1064,6 +1066,219 @@ func GetMachinelseInteractiveInput(machinelse *fleet.MachineLSE) {
 	}
 }
 
+// GetMachinelsePrototypeInteractiveInput get MachineLSEPrototype input in interactive mode
+func GetMachinelsePrototypeInteractiveInput(mlseprototype *fleet.MachineLSEPrototype) {
+	input := &Input{
+		Key:      "Name",
+		Desc:     NameFormat,
+		Required: true,
+	}
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+
+			switch input.Key {
+			// MachineLSE
+			case "Name":
+				if !nameRegex.MatchString(value) {
+					break
+				}
+				mlseprototype.Name = value
+				input = &Input{
+					Key:  "PeripheralRequirement (y/n)",
+					Desc: fmt.Sprintf("%sPeripheralRequirement?", OptionToEnter),
+				}
+			// repeated PeripheralRequirements
+			case "PeripheralRequirement (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if mlseprototype.GetPeripheralRequirements() == nil {
+						mlseprototype.PeripheralRequirements = make([]*fleet.PeripheralRequirement, 0, 0)
+					}
+					input = &Input{
+						Key:  "PeripheralType",
+						Desc: fmt.Sprintf("%s%s", ChoosePeripheralType, createKeyValuePairs(fleet.PeripheralType_name)),
+					}
+				} else if value == "n" {
+					input = &Input{
+						Key:  "OccupiedCapacityRu",
+						Desc: "Rack Unit capacity of this setup",
+					}
+				} else {
+					input = &Input{
+						Key:      "PeripheralRequirement (y/n)",
+						Desc:     fmt.Sprintf("%s%sPeripheralRequirement?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			// enum PeripheralType
+			case "PeripheralType":
+				if value == "" {
+					value = "0"
+				}
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 8 {
+					input = &Input{
+						Key:  "PeripheralType",
+						Desc: fmt.Sprintf("%s%s%s", WrongInput, ChoosePeripheralType, createKeyValuePairs(fleet.PeripheralType_name)),
+					}
+					break
+				}
+				pr := &fleet.PeripheralRequirement{
+					PeripheralType: toPeripheralType(int32(i)),
+				}
+				mlseprototype.PeripheralRequirements = append(mlseprototype.GetPeripheralRequirements(), pr)
+				input = &Input{
+					Key:  "Minimum Peripherals",
+					Desc: "The minimum/maximum number of the peripherals that is needed by a LSE, e.g. A test needs 1-3 bluetooth bt peers to be set up.",
+				}
+			case "Minimum Peripherals":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "Minimum Peripherals",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					prs := mlseprototype.GetPeripheralRequirements()
+					pr := prs[len(prs)-1]
+					pr.Min = int32(i)
+				}
+				input = &Input{
+					Key: "Maximum Peripherals",
+				}
+			case "Maximum Peripherals":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "Maximum Peripherals",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					prs := mlseprototype.GetPeripheralRequirements()
+					pr := prs[len(prs)-1]
+					pr.Max = int32(i)
+				}
+				input = &Input{
+					Key:      "PeripheralRequirement (y/n)",
+					Desc:     fmt.Sprintf("%sPeripheralRequirement?", OptionToEnterMore),
+					Required: true,
+				}
+			case "OccupiedCapacityRu":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "OccupiedCapacityRu",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					mlseprototype.OccupiedCapacityRu = int32(i)
+				}
+				input = &Input{
+					Key:      "VirtualRequirement (y/n)",
+					Desc:     fmt.Sprintf("%sVirtualRequirement?", OptionToEnter),
+					Required: true,
+				}
+			// repeated VirtualRequirements
+			case "VirtualRequirement (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if mlseprototype.GetVirtualRequirements() == nil {
+						mlseprototype.VirtualRequirements = make([]*fleet.VirtualRequirement, 0, 0)
+					}
+					input = &Input{
+						Key:  "VirtualType",
+						Desc: fmt.Sprintf("%s%s", ChooseVirtualType, createKeyValuePairs(fleet.VirtualType_name)),
+					}
+				} else if value == "n" {
+					input = nil
+				} else {
+					input = &Input{
+						Key:      "VirtualRequirement (y/n)",
+						Desc:     fmt.Sprintf("%s%sVirtualRequirement?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			// enum VirtualType
+			case "VirtualType":
+				if value == "" {
+					value = "0"
+				}
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 1 {
+					input = &Input{
+						Key:  "VirtualType",
+						Desc: fmt.Sprintf("%s%s%s", WrongInput, ChooseVirtualType, createKeyValuePairs(fleet.VirtualType_name)),
+					}
+					break
+				}
+				pr := &fleet.VirtualRequirement{
+					VirtualType: toVirtualType(int32(i)),
+				}
+				mlseprototype.VirtualRequirements = append(mlseprototype.GetVirtualRequirements(), pr)
+				input = &Input{
+					Key:  "Minimum Virtuals",
+					Desc: "The minimum/maximum number of the vms that can be setup.",
+				}
+			case "Minimum Virtuals":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "Minimum Virtuals",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					prs := mlseprototype.GetVirtualRequirements()
+					pr := prs[len(prs)-1]
+					pr.Min = int32(i)
+				}
+				input = &Input{
+					Key: "Maximum Virtuals",
+				}
+			case "Maximum Virtuals":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "Maximum Virtuals",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					prs := mlseprototype.GetVirtualRequirements()
+					pr := prs[len(prs)-1]
+					pr.Max = int32(i)
+				}
+				input = &Input{
+					Key:      "VirtualRequirement (y/n)",
+					Desc:     fmt.Sprintf("%sVirtualRequirement?", OptionToEnterMore),
+					Required: true,
+				}
+			}
+			break
+		}
+	}
+}
+
 func createKeyValuePairs(m map[int32]string) string {
 	keys := make([]int32, 0, len(m))
 	for k := range m {
@@ -1184,6 +1399,38 @@ func toFacing(input int32) chromeos.Camerabox_Facing {
 		return chromeos.Camerabox_FACING_FRONT
 	default:
 		return chromeos.Camerabox_FACING_UNKNOWN
+	}
+}
+
+func toPeripheralType(input int32) fleet.PeripheralType {
+	switch input {
+	case 1:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_SERVO
+	case 2:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_LABSTATION
+	case 3:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_RPM
+	case 4:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_KVM
+	case 5:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_SWITCH
+	case 6:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_BLUETOOTH_BTPEERS
+	case 7:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_WIFICELL
+	case 8:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_CAMERA
+	default:
+		return fleet.PeripheralType_PERIPHERAL_TYPE_UNSPECIFIED
+	}
+}
+
+func toVirtualType(input int32) fleet.VirtualType {
+	switch input {
+	case 1:
+		return fleet.VirtualType_VIRTUAL_TYPE_VM
+	default:
+		return fleet.VirtualType_VIRTUAL_TYPE_UNSPECIFIED
 	}
 }
 
