@@ -10,6 +10,7 @@ import (
 	"io/ioutil"
 	"os"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -21,10 +22,16 @@ import (
 
 // Interactive mode messages for user input
 const (
-	NameFormat    string = "Name must contain only 4-63 characters, ASCII letters, numbers and special characters -._:"
-	InputDetails  string = "Please enter the details: "
-	RequiredField string = "is a required field. It cannot be blank/empty."
-	WrongInput    string = "\n  WRONG INPUT!!\n"
+	NameFormat        string = "Name must contain only 4-63 characters, ASCII letters, numbers and special characters -._:"
+	InputDetails      string = "Please enter the details: "
+	RequiredField     string = "is a required field. It cannot be blank/empty."
+	WrongInput        string = "\n  WRONG INPUT!!\n"
+	ChooseOption      string = "\n Choose an option\n"
+	OptionToEnter     string = "\nDo you want to enter a "
+	OptionToEnterMore string = "\nDo you want to enter one more "
+	ChooseLab         string = "\n Choose a Lab\n"
+	BroswerOrOSLab    string = "1=\"Browser Lab\"\n2=\"OS Lab\"\n"
+	DutOrServer       string = "1=\"DUT\"\n2=\"Server\"\n"
 )
 
 var nameRegex = regexp.MustCompile(`^[a-zA-Z0-9-_:.]{4,63}$`)
@@ -103,6 +110,291 @@ func GetSwitchInteractiveInput(s *fleet.Switch) {
 			}
 			break
 		}
+	}
+}
+
+// GetMachineInteractiveInput get Machine input in interactive mode
+func GetMachineInteractiveInput(machine *fleet.Machine) {
+	input := &Input{
+		Key:      "Name",
+		Desc:     NameFormat,
+		Required: true,
+	}
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+
+			switch input.Key {
+			case "Name":
+				if !nameRegex.MatchString(value) {
+					break
+				}
+				machine.Name = value
+				input = &Input{
+					Key:  "Lab",
+					Desc: fmt.Sprintf("%s%s", ChooseLab, createKeyValuePairs(fleet.Lab_name)),
+				}
+			case "Lab":
+				if value == "" {
+					value = "0"
+				}
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 12 {
+					input = &Input{
+						Key:  "Lab",
+						Desc: fmt.Sprintf("%s%s%s", WrongInput, ChooseLab, createKeyValuePairs(fleet.Lab_name)),
+					}
+					break
+				}
+				machine.Location = &fleet.Location{
+					Lab: toLab(int32(i)),
+				}
+				if machine.Location.Lab == fleet.Lab_LAB_UNSPECIFIED {
+					input = &Input{
+						Key:      "Browser/OS LAB",
+						Desc:     fmt.Sprintf("%s%s", ChooseLab, BroswerOrOSLab),
+						Required: true,
+					}
+				} else if i >= 7 && i <= 11 {
+					// Chorome Browser lab
+					input = &Input{
+						Key: "Rack Number",
+					}
+					machine.Device = &fleet.Machine_ChromeBrowserMachine{
+						ChromeBrowserMachine: &fleet.ChromeBrowserMachine{},
+					}
+				} else {
+					// ChromeOS lab
+					input = &Input{
+						Key: "Aisle",
+					}
+					machine.Device = &fleet.Machine_ChromeosMachine{
+						ChromeosMachine: &fleet.ChromeOSMachine{},
+					}
+				}
+			case "Browser/OS LAB":
+				if value == "1" {
+					input = &Input{
+						Key: "Rack Number",
+					}
+					machine.Device = &fleet.Machine_ChromeBrowserMachine{
+						ChromeBrowserMachine: &fleet.ChromeBrowserMachine{},
+					}
+				} else if value == "2" {
+					input = &Input{
+						Key: "Aisle",
+					}
+					machine.Device = &fleet.Machine_ChromeosMachine{
+						ChromeosMachine: &fleet.ChromeOSMachine{},
+					}
+				} else {
+					input = &Input{
+						Key:      "Browser/OS LAB",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseLab, BroswerOrOSLab),
+						Required: true,
+					}
+				}
+			case "Aisle":
+				machine.Location.Aisle = value
+				input = &Input{
+					Key: "Row",
+				}
+			case "Row":
+				machine.Location.Row = value
+				input = &Input{
+					Key: "Rack",
+				}
+			case "Rack":
+				machine.Location.Rack = value
+				input = &Input{
+					Key: "Shelf",
+				}
+			case "Shelf":
+				machine.Location.Shelf = value
+				input = &Input{
+					Key: "Position",
+				}
+			case "Position":
+				machine.Location.Position = value
+				input = &Input{
+					Key: "Realm",
+				}
+			case "Rack Number":
+				machine.Location.RackNumber = value
+				input = &Input{
+					Key: "DisplayName",
+				}
+			case "DisplayName":
+				machine.GetChromeBrowserMachine().DisplayName = value
+				input = &Input{
+					Key: "ChromePlatform",
+				}
+			case "ChromePlatform":
+				machine.GetChromeBrowserMachine().ChromePlatform = value
+				input = &Input{
+					Key: "Nic",
+				}
+			case "Nic":
+				machine.GetChromeBrowserMachine().Nic = value
+				input = &Input{
+					Key: "KVM",
+				}
+			case "KVM":
+				machine.GetChromeBrowserMachine().KvmInterface = &fleet.KVMInterface{}
+				machine.GetChromeBrowserMachine().KvmInterface.Kvm = value
+				if value != "" {
+					input = &Input{
+						Key: "KVM Port",
+					}
+				} else {
+					input = &Input{
+						Key: "RPM",
+					}
+				}
+			case "KVM Port":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "KVM Port",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					machine.GetChromeBrowserMachine().KvmInterface.Port = int32(i)
+				}
+				input = &Input{
+					Key: "RPM",
+				}
+			case "RPM":
+				machine.GetChromeBrowserMachine().RpmInterface = &fleet.RPMInterface{}
+				machine.GetChromeBrowserMachine().RpmInterface.Rpm = value
+				if value != "" {
+					input = &Input{
+						Key: "RPM Port",
+					}
+				} else {
+					input = &Input{
+						Key: "Switch",
+					}
+				}
+			case "RPM Port":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "RPM Port",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					machine.GetChromeBrowserMachine().RpmInterface.Port = int32(i)
+				}
+				input = &Input{
+					Key: "Switch",
+				}
+			case "Switch":
+				machine.GetChromeBrowserMachine().NetworkDeviceInterface = &fleet.SwitchInterface{}
+				machine.GetChromeBrowserMachine().NetworkDeviceInterface.Switch = value
+				if value != "" {
+					input = &Input{
+						Key: "Switch Port",
+					}
+				} else {
+					input = &Input{
+						Key: "Drac",
+					}
+				}
+			case "Switch Port":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "Switch Port",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					machine.GetChromeBrowserMachine().NetworkDeviceInterface.Port = int32(i)
+				}
+				input = &Input{
+					Key: "Drac",
+				}
+			case "Drac":
+				machine.GetChromeBrowserMachine().Drac = value
+				input = &Input{
+					Key: "DeploymentTicket",
+				}
+			case "DeploymentTicket":
+				machine.GetChromeBrowserMachine().DeploymentTicket = value
+				input = &Input{
+					Key: "Description",
+				}
+			case "Description":
+				machine.GetChromeBrowserMachine().Description = value
+				input = &Input{
+					Key: "Realm",
+				}
+			case "Realm":
+				machine.Realm = value
+				input = nil
+			}
+			break
+		}
+	}
+}
+
+func createKeyValuePairs(m map[int32]string) string {
+	keys := make([]int32, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool { return keys[i] < keys[j] })
+
+	var s string
+	for _, k := range keys {
+		s = fmt.Sprintf("%s%d=\"%s\"\n", s, k, m[k])
+	}
+	return s
+}
+
+func toLab(input int32) fleet.Lab {
+	switch input {
+	case 1:
+		return fleet.Lab_LAB_CHROME_ATLANTA
+	case 2:
+		return fleet.Lab_LAB_CHROMEOS_SANTIEM
+	case 3:
+		return fleet.Lab_LAB_CHROMEOS_DESTINY
+	case 4:
+		return fleet.Lab_LAB_CHROMEOS_PROMETHEUS
+	case 5:
+		return fleet.Lab_LAB_CHROMEOS_ATLANTIS
+	case 6:
+		return fleet.Lab_LAB_CHROMEOS_LINDAVISTA
+	case 7:
+		return fleet.Lab_LAB_DATACENTER_ATL97
+	case 8:
+		return fleet.Lab_LAB_DATACENTER_IAD97
+	case 9:
+		return fleet.Lab_LAB_DATACENTER_MTV96
+	case 10:
+		return fleet.Lab_LAB_DATACENTER_MTV97
+	case 11:
+		return fleet.Lab_LAB_DATACENTER_FUCHSIA
+	default:
+		return fleet.Lab_LAB_UNSPECIFIED
 	}
 }
 
