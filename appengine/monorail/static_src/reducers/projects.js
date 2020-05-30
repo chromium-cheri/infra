@@ -12,15 +12,10 @@
 
 import {combineReducers} from 'redux';
 import {createSelector} from 'reselect';
-import {createReducer, createRequestReducer} from './redux-helpers.js';
-import {prpcClient} from 'prpc-client-instance.js';
+import {createReducer, createPrpcDuckSlice} from './redux-helpers.js';
 import 'shared/typedef.js';
 
 /** @typedef {import('redux').AnyAction} AnyAction */
-
-export const LIST_START = 'projects/LIST_START';
-export const LIST_SUCCESS = 'projects/LIST_SUCCESS';
-export const LIST_FAILURE = 'projects/LIST_FAILURE';
 
 /* State Shape
 {
@@ -35,21 +30,18 @@ export const LIST_FAILURE = 'projects/LIST_FAILURE';
 }
 */
 
+const [listThunk, listReducer, listActions] = createPrpcDuckSlice(
+    'Projects', 'ListProjects', ({projects}) => ({projects}),
+);
+
 /**
- * All Project data indexed by Project name.
- * @param {Object<ProjectName, Project>} state Existing Project data.
- * @param {AnyAction} action
- * @param {Array<Project>} action.projects The Projects that were fetched.
- * @return {Object<ProjectName, Project>}
+ * Gets all projects hosted on Monorail.
+ * @return {function(function): Promise<void>}
  */
-export const byNameReducer = createReducer({}, {
-  [LIST_SUCCESS]: (state, {projects}) => {
-    const newProjects = {};
-    projects.forEach((proj) => {
-      newProjects[proj.name] = proj;
-    });
-    return {...state, ...newProjects};
-  },
+export const list = () => listThunk({});
+
+const requestsReducer = combineReducers({
+  list: listReducer,
 });
 
 /**
@@ -60,14 +52,26 @@ export const byNameReducer = createReducer({}, {
  * @return {Array<ProjectName>}
  */
 export const allNamesReducer = createReducer([], {
-  [LIST_SUCCESS]: (_state, {projects}) => {
+  [listActions.success]: (_state, {projects}) => {
     return projects.map((proj) => proj.name);
   },
 });
 
-const requestsReducer = combineReducers({
-  list: createRequestReducer(
-      LIST_START, LIST_SUCCESS, LIST_FAILURE),
+/**
+ * All Project data indexed by Project name.
+ * @param {Object<ProjectName, Project>} state Existing Project data.
+ * @param {AnyAction} action
+ * @param {Array<Project>} action.projects The Projects that were fetched.
+ * @return {Object<ProjectName, Project>}
+ */
+export const byNameReducer = createReducer({}, {
+  [listActions.success]: (state, {projects}) => {
+    const newProjects = {};
+    projects.forEach((proj) => {
+      newProjects[proj.name] = proj;
+    });
+    return {...state, ...newProjects};
+  },
 });
 
 export const reducer = combineReducers({
@@ -110,20 +114,3 @@ export const all = createSelector([byName, _allNames],
  * @return {Object.<string, ReduxRequestState>}
  */
 export const requests = (state) => state.projects.requests;
-
-/**
- * Gets all projects hosted on Monorail.
- * @return {function(function): Promise<void>}
- */
-export const list = () => async (dispatch) => {
-  dispatch({type: LIST_START});
-  try {
-    /** @type {{projects: Array<Project>}} */
-    const {projects} = await prpcClient.call(
-        'monorail.v3.Projects', 'ListProjects', {});
-
-    dispatch({type: LIST_SUCCESS, projects});
-  } catch (error) {
-    dispatch({type: LIST_FAILURE, error});
-  }
-};
