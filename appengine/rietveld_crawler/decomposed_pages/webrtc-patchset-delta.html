@@ -1,0 +1,712 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>
+    
+    talk/app/webrtc/objc/avfoundationvideocapturer.mm -
+    
+      Issue 52579004: Handle iOS devices with no rear-facing camera -
+    
+    Code Review
+  </title>
+<link href="/static/favicon.ico" rel="icon"/>
+<link href="/static/styles.css?v=245c2c2-tainted
+" rel="stylesheet" type="text/css"/>
+<script src="/static/autocomplete/lib/jquery.js" type="text/javascript"></script>
+<script src="/static/script.js?v=245c2c2-tainted
+" type="text/javascript"></script>
+
+
+
+
+
+<!-- head block to insert js/css for forms processing -->
+<!-- /head -->
+</head>
+<body onunload="M_unloadPage();">
+<!-- Begin help window -->
+<script type="text/javascript"><!--
+var xsrfToken = '74cb3d30ad576a459de02f4e158f878d';
+var helpDisplayed = false;
+document.onclick = M_clickCommon;
+var media_url = "/static/";
+var base_url = "/";
+
+var publish_link = "/52579004/publish";
+
+// -->
+</script>
+<div id="help" style="display: none;">
+<div style="font-size: medium; text-align: center;">Keyboard Shortcuts</div>
+<hr/>
+<table class="shortcuts">
+<tr valign="top">
+<td>
+<table>
+<tr>
+<td></td><th>File</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to issue</td>
+</tr>
+<tr>
+<td><span>m</span> <b>:</b></td><td>publish + mail comments</td>
+</tr>
+<tr>
+<td><span>M</span> <b>:</b></td><td>edit review message</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to file after / before current file</td>
+</tr>
+<tr>
+<td><span>J</span> / <span>K</span> <b>:</b></td><td>jump to next file with a comment after / before current file</td>
+</tr>
+<tr>
+<td></td><th>Side-by-side diff</th>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>toggle intra-line diffs</td>
+</tr>
+<tr>
+<td><span>e</span> <b>:</b></td><td>expand all comments</td>
+</tr>
+<tr>
+<td><span>c</span> <b>:</b></td><td>collapse all comments</td>
+</tr>
+<tr>
+<td><span>s</span> <b>:</b></td><td>toggle showing all comments</td>
+</tr>
+<tr>
+<td><span>n</span> / <span>p</span> <b>:</b></td><td>next / previous diff chunk or comment</td>
+</tr>
+<tr>
+<td><span>N</span> / <span>P</span> <b>:</b></td><td>next / previous comment</td>
+</tr>
+<tr>
+<td><span>&lt;Up&gt;</span> / <span>&lt;Down&gt;</span> <b>:</b></td><td>next / previous line</td>
+</tr>
+<tr>
+<td><span>&lt;Enter&gt;</span> <b>:</b></td><td>respond to / edit current comment</td>
+</tr>
+<tr>
+<td><span>d</span> <b>:</b></td><td>mark current comment as done</td>
+</tr>
+</table>
+</td>
+<td>
+<table>
+<tr>
+<td></td><th>Issue</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to list of issues</td>
+</tr>
+<tr>
+<td><span>m</span> <b>:</b></td><td>publish + mail comments</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to patch after / before current patch</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current patch in side-by-side view</td>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>open current patch in unified diff view</td>
+</tr>
+<tr><td> </td></tr>
+<tr><td></td><th>Issue List</th></tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to issue after / before current issue</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current issue</td>
+</tr>
+<tr>
+<td><span>#</span> <b>:</b></td>
+<td>close issue</td>
+</tr>
+<tr><td> </td></tr>
+<tr>
+<td></td><th>Comment/message editing</th>
+</tr>
+<tr>
+<td><span>&lt;Ctrl&gt;</span> + <span>s</span> or <span>&lt;Ctrl&gt;</span> + <span>Enter</span> <b>:</b></td><td>save comment</td>
+</tr>
+<tr>
+<td><span>&lt;Esc&gt;</span> <b>:</b></td><td>cancel edit</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<!-- End help window -->
+<div style="float:left; font-size:x-large"><img src="/static/chromium-24.png" style="vertical-align:middle"/> WebRTC Code Reviews</div>
+
+<br/>
+
+
+<div>
+<script language="JavaScript" type="text/javascript"><!--
+document.onkeydown = M_keyDown;
+
+logged_in = true;
+
+// -->
+</script>
+<!-- Form used by in-line comment JS; XXX filled in by JS code -->
+<form action="/inline_draft" id="dainlineform" method="post" style="display: none;">
+<div class="comment-border">
+<input name="snapshot" type="hidden" value="XXX"/>
+<input name="lineno" type="hidden" value="XXX"/>
+<input name="side" type="hidden" value="XXX"/>
+<input name="issue" type="hidden" value="52579004"/>
+<input name="ps_left" type="hidden" value="20001"/>
+<input name="patch_left" type="hidden" value="30003"/>
+<input name="ps_right" type="hidden" value="60001"/>
+<input name="patch_right" type="hidden" value="70003"/>
+<textarea cols="60" name="text" rows="5"></textarea><br/>
+<input name="save" onclick="return M_submitInlineComment(this.form);" type="submit" value="Save"/>
+<input name="cancel" onclick="M_removeTempInlineComment(this.form)" type="reset" value="Cancel"/>
+</div>
+<div class="comment-border" style="padding: 0pt;"></div>
+</form>
+<a id="resizer" style="display:none;cursor:pointer"><img src="/static/zippyplus.gif"/></a>
+<div style="float: left;">
+<h2 style="margin-bottom: 0em; margin-top: 0em;">Delta Between Two Patch Sets: talk/app/webrtc/objc/avfoundationvideocapturer.mm</h2>
+<div style="margin-top: .2em;">
+
+<b>Issue <a href="/52579004/" id="upCL" onmouseover="M_showPopUp(this, 'popup-issue');">52579004</a>:</b>
+  Handle iOS devices with no rear-facing camera 
+  <span class="extra">Base URL: https://chromium.googlesource.com/external/webrtc.git@master</span></div>
+<div style="margin-top: .4em;">
+<b>Left Patch Set: Updates from feedback</b>
+<span class="extra">
+    Created 4 years, 11 months ago
+    
+    </span>
+</div>
+<div style="margin-top: .4em;">
+<b>Right Patch Set: Updates based on feedback</b>
+<span class="extra">
+    Created 4 years, 8 months ago
+    
+    </span>
+</div>
+<div style="margin-top: .4em">
+<table>
+<tr>
+<td>Left:</td>
+<td>
+<select id="left" name="left">
+<option value="-1">Base</option>
+<option value="1">Patch Set 1: None</option>
+<option selected="selected" value="20001">Patch Set 2: Updates from feedback</option>
+<option value="40001">Patch Set 3: Update from feedback</option>
+<option value="60001">Patch Set 4: Updates based on feedback</option>
+</select>
+</td>
+<td rowspan="2"><input onclick="M_navigateDiff(52579004, 'talk/app/webrtc/objc/avfoundationvideocapturer.mm')" type="button" value="Go"/></td>
+</tr>
+<tr>
+<td>Right:</td>
+<td>
+<select id="right" name="right">
+<option value="1">Patch Set 1: None</option>
+<option value="20001">Patch Set 2: Updates from feedback</option>
+<option value="40001">Patch Set 3: Update from feedback</option>
+<option selected="selected" value="60001">Patch Set 4: Updates based on feedback</option>
+</select>
+</td>
+</tr>
+</table>
+</div>
+
+</div>
+<div style="float: right; color: #333333; background-color: #eeeeec; border: 1px solid lightgray; -moz-border-radius: 5px 5px 5px 5px; padding: 5px;">
+<div><form action="" hidden method="GET">
+<label for="id_context">Context:</label>
+<select id="id_context" name="context" onchange="this.form.submit()">
+<option value="3">
+      3 lines</option>
+<option selected="selected" value="10">
+      10 lines</option>
+<option value="25">
+      25 lines</option>
+<option value="50">
+      50 lines</option>
+<option value="75">
+      75 lines</option>
+<option value="100">
+      100 lines</option>
+<option value="">
+      Whole file</option>
+</select>
+<label for="id_column_width">Column Width:</label>
+<input id="id_column_width" name="column_width" size="2" type="text" value="80"/>
+<label for="id_tab_spaces">Tab Spaces:</label>
+<input id="id_tab_spaces" name="tab_spaces" size="2" type="text" value="8"/>
+<input type="submit" value="Adjust View"/>
+</form>
+</div>
+<div>
+    Jump to: <select onchange="M_jumpToPatch(this, 52579004, '20001:60001', false, 'diff2');">
+<option value="talk/app/webrtc/objc/RTCAVFoundationVideoSource.mm">talk/app/webrtc/objc/RTCAVFoundationVideoSource.mm</option>
+<option value="talk/app/webrtc/objc/avfoundationvideocapturer.h">talk/app/webrtc/objc/avfoundationvideocapturer.h</option>
+<option selected="selected" value="talk/app/webrtc/objc/avfoundationvideocapturer.mm">talk/app/webrtc/objc/avfoundationvideocapturer.mm</option>
+<option value="talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h">talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h</option>
+</select>
+</div>
+
+
+</div>
+<div style="clear: both;"></div>
+<div class="code" style="margin-top: 1.3em; display: table; margin-left: auto; margin-right: auto;">
+<div class="codenav">
+<span class="disabled">« no previous file with change/comment</span>
+|
+
+<a href="/52579004/diff2/20001:60001/talk/app/webrtc/objc/avfoundationvideocapturer.h?context=10&amp;column_width=80&amp;tab_spaces=8" id="prevFile">
+« talk/app/webrtc/objc/avfoundationvideocapturer.h</a> ('k')
+|
+
+<link href="/52579004/diff2/20001:60001/talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h?context=10&amp;column_width=80&amp;tab_spaces=8" rel="prerender"/>
+<a href="/52579004/diff2/20001:60001/talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h?context=10&amp;column_width=80&amp;tab_spaces=8" id="nextFile">
+talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h »</a> ('j')
+|
+
+<span class="disabled">no next file with change/comment »</span>
+<br/>
+<a href="javascript:if (intraLineDiff) intraLineDiff.toggle()">
+Toggle Intra-line Diffs</a> ('i')
+|
+<a href="javascript:M_expandAllInlineComments()">Expand Comments</a> ('e')
+|
+<a href="javascript:M_collapseAllInlineComments()">Collapse Comments</a> ('c')
+|
+<a href="javascript:M_showAllInlineComments()" name="show-all-inline" style="display:none">Show Comments</a>
+<a href="javascript:M_hideAllInlineComments()" name="hide-all-inline">Hide Comments</a> ('s')
+</div>
+<div id="table-top" style="position:relative">
+<span id="hook-sel" style="display:none;"></span>
+<table border="0" cellpadding="0" cellspacing="0" id="thecode" ondblclick="M_handleTableDblClick(event)" ontouchend="M_handleTableTouchEnd(event)" ontouchmove="M_handleTableTouchMove(event)" ontouchstart="M_handleTableTouchStart(event)" width="100%">
+<tr><th>LEFT</th><th>RIGHT</th></tr>
+<tr id="pair-1"><td class="oldequal" id="oldcode1">   1 /*</td><td class="newequal" id="newcode1">   1 /*</td></tr>
+<tr class="inline-comments"><td id="old-line-1"></td><td id="new-line-1"></td></tr>
+<tr id="pair-2"><td class="oldequal" id="oldcode2">   2  * libjingle</td><td class="newequal" id="newcode2">   2  * libjingle</td></tr>
+<tr class="inline-comments"><td id="old-line-2"></td><td id="new-line-2"></td></tr>
+<tr id="pair-3"><td class="oldequal" id="oldcode3">   3  * Copyright 2015 Google Inc.</td><td class="newequal" id="newcode3">   3  * Copyright 2015 Google Inc.</td></tr>
+<tr class="inline-comments"><td id="old-line-3"></td><td id="new-line-3"></td></tr>
+<tr id="pair-4"><td class="oldequal" id="oldcode4">   4  *</td><td class="newequal" id="newcode4">   4  *</td></tr>
+<tr class="inline-comments"><td id="old-line-4"></td><td id="new-line-4"></td></tr>
+<tr id="pair-5"><td class="oldequal" id="oldcode5">   5  * Redistribution and use in source and binary forms, with or without</td><td class="newequal" id="newcode5">   5  * Redistribution and use in source and binary forms, with or without</td></tr>
+<tr class="inline-comments"><td id="old-line-5"></td><td id="new-line-5"></td></tr>
+<tr id="pair-6"><td class="oldequal" id="oldcode6">   6  * modification, are permitted provided that the following conditions are met:</td><td class="newequal" id="newcode6">   6  * modification, are permitted provided that the following conditions are met:</td></tr>
+<tr class="inline-comments"><td id="old-line-6"></td><td id="new-line-6"></td></tr>
+<tr id="pair-7"><td class="oldequal" id="oldcode7">   7  *</td><td class="newequal" id="newcode7">   7  *</td></tr>
+<tr class="inline-comments"><td id="old-line-7"></td><td id="new-line-7"></td></tr>
+<tr id="pair-8"><td class="oldequal" id="oldcode8">   8  *  1. Redistributions of source code must retain the above copyright notice,</td><td class="newequal" id="newcode8">   8  *  1. Redistributions of source code must retain the above copyright notice,</td></tr>
+<tr class="inline-comments"><td id="old-line-8"></td><td id="new-line-8"></td></tr>
+<tr id="pair-9"><td class="oldequal" id="oldcode9">   9  *     this list of conditions and the following disclaimer.</td><td class="newequal" id="newcode9">   9  *     this list of conditions and the following disclaimer.</td></tr>
+<tr class="inline-comments"><td id="old-line-9"></td><td id="new-line-9"></td></tr>
+<tr id="pair-10"><td class="oldequal" id="oldcode10">  10  *  2. Redistributions in binary form must reproduce the above copyright notice,</td><td class="newequal" id="newcode10">  10  *  2. Redistributions in binary form must reproduce the above copyright notice,</td></tr>
+<tr class="inline-comments"><td id="old-line-10"></td><td id="new-line-10"></td></tr>
+<tr id="skip-10"><td align="center" colspan="2" style="background:lightblue">(...skipping <span id="skipcount-10">108</span> matching lines...) <span id="skiplinks-10"><a href="javascript:M_expandSkipped(11, 118, 'a', 10)">Expand all</a></span> <span id="skiploading-10" style="visibility:hidden;">Loading...</span></td></tr>
+<tr id="pair-119"><td class="oldequal" id="oldcode119"> 119 }</td><td class="newequal" id="newcode119"> 119 }</td></tr>
+<tr class="inline-comments"><td id="old-line-119"></td><td id="new-line-119"></td></tr>
+<tr id="pair-120"><td class="oldequal" id="oldcode120"> 120 </td><td class="newequal" id="newcode120"> 120 </td></tr>
+<tr class="inline-comments"><td id="old-line-120"></td><td id="new-line-120"></td></tr>
+<tr id="pair-121"><td class="oldequal" id="oldcode121"> 121 - (BOOL)canUseBackCamera {</td><td class="newequal" id="newcode121"> 121 - (BOOL)canUseBackCamera {</td></tr>
+<tr class="inline-comments"><td id="old-line-121"></td><td id="new-line-121"></td></tr>
+<tr id="pair-122"><td class="oldequal" id="oldcode122"> 122   return _backDeviceInput != nil;</td><td class="newequal" id="newcode122"> 122   return _backDeviceInput != nil;</td></tr>
+<tr class="inline-comments"><td id="old-line-122"></td><td id="new-line-122"></td></tr>
+<tr id="pair-123"><td class="oldequal" id="oldcode123"> 123 }</td><td class="newequal" id="newcode123"> 123 }</td></tr>
+<tr class="inline-comments"><td id="old-line-123"></td><td id="new-line-123"></td></tr>
+<tr id="pair-124"><td class="oldequal" id="oldcode124"> 124 </td><td class="newequal" id="newcode124"> 124 </td></tr>
+<tr class="inline-comments"><td id="old-line-124"></td><td id="new-line-124"></td></tr>
+<tr id="pair-125"><td class="oldequal" id="oldcode125"> 125 - (void)setUseBackCamera:(BOOL)useBackCamera {</td><td class="newequal" id="newcode125"> 125 - (void)setUseBackCamera:(BOOL)useBackCamera {</td></tr>
+<tr class="inline-comments"><td id="old-line-125"></td><td id="new-line-125"></td></tr>
+<tr id="pair-126"><td class="oldequal" id="oldcode126"> 126   if (_useBackCamera == useBackCamera) {</td><td class="newequal" id="newcode126"> 126   if (_useBackCamera == useBackCamera) {</td></tr>
+<tr class="inline-comments"><td id="old-line-126"></td><td id="new-line-126"></td></tr>
+<tr id="pair-127"><td class="oldequal" id="oldcode127"> 127     return;</td><td class="newequal" id="newcode127"> 127     return;</td></tr>
+<tr class="inline-comments"><td id="old-line-127"></td><td id="new-line-127"></td></tr>
+<tr id="pair-128"><td class="oldequal" id="oldcode128"> 128   }</td><td class="newequal" id="newcode128"> 128   }</td></tr>
+<tr class="inline-comments"><td id="old-line-128"></td><td id="new-line-128"></td></tr>
+<tr id="pair-129" name="hook"><td class="oldreplace" id="oldcode129"><span class="oldlight"> <u>129</u> </span><span class="oldlight">  if (!</span><span class="olddark">[</span><span class="oldlight">self</span><span class="olddark"> </span><span class="oldlight">canUseBackCamera</span><span class="olddark">]</span><span class="oldlight">) {</span></td><td class="newreplace" id="newcode129"><span class="newlight"> <u>129</u> </span><span class="newlight">  if (!self</span><span class="newdark">.</span><span class="newlight">canUseBackCamera) {</span></td></tr>
+<tr class="inline-comments"><td id="old-line-129"></td><td id="new-line-129"></td></tr>
+<tr id="pair-130"><td class="oldequal" id="oldcode130"> 130     NSLog(@"No rear-facing camera exists or it cannot be used; not switching.");</td><td class="newequal" id="newcode130"> 130     NSLog(@"No rear-facing camera exists or it cannot be used; not switching.");</td></tr>
+<tr class="inline-comments"><td id="old-line-130"></td><td id="new-line-130"></td></tr>
+<tr id="pair-131"><td class="oldequal" id="oldcode131"> 131     return;</td><td class="newequal" id="newcode131"> 131     return;</td></tr>
+<tr class="inline-comments"><td id="old-line-131"></td><td id="new-line-131"></td></tr>
+<tr id="pair-132"><td class="oldequal" id="oldcode132"> 132   }</td><td class="newequal" id="newcode132"> 132   }</td></tr>
+<tr class="inline-comments"><td id="old-line-132"></td><td id="new-line-132"></td></tr>
+<tr id="pair-133"><td class="oldequal" id="oldcode133"> 133   _useBackCamera = useBackCamera;</td><td class="newequal" id="newcode133"> 133   _useBackCamera = useBackCamera;</td></tr>
+<tr class="inline-comments"><td id="old-line-133"></td><td id="new-line-133"></td></tr>
+<tr id="pair-134"><td class="oldequal" id="oldcode134"> 134   [self updateSessionInput];</td><td class="newequal" id="newcode134"> 134   [self updateSessionInput];</td></tr>
+<tr class="inline-comments"><td id="old-line-134"></td><td id="new-line-134"></td></tr>
+<tr id="pair-135"><td class="oldequal" id="oldcode135"> 135 }</td><td class="newequal" id="newcode135"> 135 }</td></tr>
+<tr class="inline-comments"><td id="old-line-135"></td><td id="new-line-135"></td></tr>
+<tr id="pair-136"><td class="oldequal" id="oldcode136"> 136 </td><td class="newequal" id="newcode136"> 136 </td></tr>
+<tr class="inline-comments"><td id="old-line-136"></td><td id="new-line-136"></td></tr>
+<tr id="pair-137"><td class="oldequal" id="oldcode137"> 137 - (void)startCaptureAsync {</td><td class="newequal" id="newcode137"> 137 - (void)startCaptureAsync {</td></tr>
+<tr class="inline-comments"><td id="old-line-137"></td><td id="new-line-137"></td></tr>
+<tr id="pair-138"><td class="oldequal" id="oldcode138"> 138   if (_isRunning) {</td><td class="newequal" id="newcode138"> 138   if (_isRunning) {</td></tr>
+<tr class="inline-comments"><td id="old-line-138"></td><td id="new-line-138"></td></tr>
+<tr id="pair-139"><td class="oldequal" id="oldcode139"> 139     return;</td><td class="newequal" id="newcode139"> 139     return;</td></tr>
+<tr class="inline-comments"><td id="old-line-139"></td><td id="new-line-139"></td></tr>
+<tr id="pair-140"><td class="oldequal" id="oldcode140"> 140   }</td><td class="newequal" id="newcode140"> 140   }</td></tr>
+<tr class="inline-comments"><td id="old-line-140"></td><td id="new-line-140"></td></tr>
+<tr id="pair-141"><td class="oldequal" id="oldcode141"> 141   _orientationHasChanged = NO;</td><td class="newequal" id="newcode141"> 141   _orientationHasChanged = NO;</td></tr>
+<tr class="inline-comments"><td id="old-line-141"></td><td id="new-line-141"></td></tr>
+<tr id="pair-142"><td class="oldequal" id="oldcode142"> 142   [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];</td><td class="newequal" id="newcode142"> 142   [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];</td></tr>
+<tr class="inline-comments"><td id="old-line-142"></td><td id="new-line-142"></td></tr>
+<tr id="pair-143"><td class="oldequal" id="oldcode143"> 143   AVCaptureSession* session = _captureSession;</td><td class="newequal" id="newcode143"> 143   AVCaptureSession* session = _captureSession;</td></tr>
+<tr class="inline-comments"><td id="old-line-143"></td><td id="new-line-143"></td></tr>
+<tr id="pair-144"><td class="oldequal" id="oldcode144"> 144   dispatch_async(kBackgroundQueue, ^{</td><td class="newequal" id="newcode144"> 144   dispatch_async(kBackgroundQueue, ^{</td></tr>
+<tr class="inline-comments"><td id="old-line-144"></td><td id="new-line-144"></td></tr>
+<tr id="pair-145"><td class="oldequal" id="oldcode145"> 145     [session startRunning];</td><td class="newequal" id="newcode145"> 145     [session startRunning];</td></tr>
+<tr class="inline-comments"><td id="old-line-145"></td><td id="new-line-145"></td></tr>
+<tr id="pair-146"><td class="oldequal" id="oldcode146"> 146   });</td><td class="newequal" id="newcode146"> 146   });</td></tr>
+<tr class="inline-comments"><td id="old-line-146"></td><td id="new-line-146"></td></tr>
+<tr id="pair-147"><td class="oldequal" id="oldcode147"> 147   _isRunning = YES;</td><td class="newequal" id="newcode147"> 147   _isRunning = YES;</td></tr>
+<tr class="inline-comments"><td id="old-line-147"></td><td id="new-line-147"></td></tr>
+<tr id="pair-148"><td class="oldequal" id="oldcode148"> 148 }</td><td class="newequal" id="newcode148"> 148 }</td></tr>
+<tr class="inline-comments"><td id="old-line-148"></td><td id="new-line-148"></td></tr>
+<tr id="pair-149"><td class="oldequal" id="oldcode149"> 149 </td><td class="newequal" id="newcode149"> 149 </td></tr>
+<tr class="inline-comments"><td id="old-line-149"></td><td id="new-line-149"></td></tr>
+<tr id="pair-150"><td class="oldequal" id="oldcode150"> 150 - (void)stopCaptureAsync {</td><td class="newequal" id="newcode150"> 150 - (void)stopCaptureAsync {</td></tr>
+<tr class="inline-comments"><td id="old-line-150"></td><td id="new-line-150"></td></tr>
+<tr id="pair-151"><td class="oldequal" id="oldcode151"> 151   if (!_isRunning) {</td><td class="newequal" id="newcode151"> 151   if (!_isRunning) {</td></tr>
+<tr class="inline-comments"><td id="old-line-151"></td><td id="new-line-151"></td></tr>
+<tr id="pair-152"><td class="oldequal" id="oldcode152"> 152     return;</td><td class="newequal" id="newcode152"> 152     return;</td></tr>
+<tr class="inline-comments"><td id="old-line-152"></td><td id="new-line-152"></td></tr>
+<tr id="pair-153"><td class="oldequal" id="oldcode153"> 153   }</td><td class="newequal" id="newcode153"> 153   }</td></tr>
+<tr class="inline-comments"><td id="old-line-153"></td><td id="new-line-153"></td></tr>
+<tr id="pair-154" name="hook"><td class="oldblank"></td><td class="newinsert" id="newcode154"> <u>154</u>   [_videoOutput setSampleBufferDelegate:nil queue:nullptr];</td></tr>
+<tr class="inline-comments"><td></td><td id="new-line-154"></td></tr>
+<tr id="pair-155"><td class="oldequal" id="oldcode154"> 154   AVCaptureSession* session = _captureSession;</td><td class="newequal" id="newcode155"> 155   AVCaptureSession* session = _captureSession;</td></tr>
+<tr class="inline-comments"><td id="old-line-154"></td><td id="new-line-155"></td></tr>
+<tr id="pair-156"><td class="oldequal" id="oldcode155"> 155   dispatch_async(kBackgroundQueue, ^{</td><td class="newequal" id="newcode156"> 156   dispatch_async(kBackgroundQueue, ^{</td></tr>
+<tr class="inline-comments"><td id="old-line-155"></td><td id="new-line-156"></td></tr>
+<tr id="pair-157"><td class="oldequal" id="oldcode156"> 156     [session stopRunning];</td><td class="newequal" id="newcode157"> 157     [session stopRunning];</td></tr>
+<tr class="inline-comments"><td id="old-line-156"></td><td id="new-line-157"></td></tr>
+<tr id="pair-158"><td class="oldequal" id="oldcode157"> 157   });</td><td class="newequal" id="newcode158"> 158   });</td></tr>
+<tr class="inline-comments"><td id="old-line-157"></td><td id="new-line-158"></td></tr>
+<tr id="pair-159"><td class="oldequal" id="oldcode158"> 158   [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];</td><td class="newequal" id="newcode159"> 159   [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];</td></tr>
+<tr class="inline-comments"><td id="old-line-158"></td><td id="new-line-159"></td></tr>
+<tr id="pair-160"><td class="oldequal" id="oldcode159"> 159   _isRunning = NO;</td><td class="newequal" id="newcode160"> 160   _isRunning = NO;</td></tr>
+<tr class="inline-comments"><td id="old-line-159"></td><td id="new-line-160"></td></tr>
+<tr id="pair-161"><td class="oldequal" id="oldcode160"> 160 }</td><td class="newequal" id="newcode161"> 161 }</td></tr>
+<tr class="inline-comments"><td id="old-line-160"></td><td id="new-line-161"></td></tr>
+<tr id="pair-162"><td class="oldequal" id="oldcode161"> 161 </td><td class="newequal" id="newcode162"> 162 </td></tr>
+<tr class="inline-comments"><td id="old-line-161"></td><td id="new-line-162"></td></tr>
+<tr id="pair-163"><td class="oldequal" id="oldcode162"> 162 #pragma mark AVCaptureVideoDataOutputSampleBufferDelegate</td><td class="newequal" id="newcode163"> 163 #pragma mark AVCaptureVideoDataOutputSampleBufferDelegate</td></tr>
+<tr class="inline-comments"><td id="old-line-162"></td><td id="new-line-163"></td></tr>
+<tr id="pair-164"><td class="oldequal" id="oldcode163"> 163 </td><td class="newequal" id="newcode164"> 164 </td></tr>
+<tr class="inline-comments"><td id="old-line-163"></td><td id="new-line-164"></td></tr>
+<tr id="skip-164"><td align="center" colspan="2" style="background:lightblue">(...skipping <span id="skipcount-164">74</span> matching lines...) <span id="skiplinks-164"><a href="javascript:M_expandSkipped(165, 238, 'a', 164)">Expand all</a></span> <span id="skiploading-164" style="visibility:hidden;">Loading...</span></td></tr>
+<tr id="pair-239"><td class="oldequal" id="oldcode238"> 238                                             error:&amp;error];</td><td class="newequal" id="newcode239"> 239                                             error:&amp;error];</td></tr>
+<tr class="inline-comments"><td id="old-line-238"></td><td id="new-line-239"></td></tr>
+<tr id="pair-240"><td class="oldequal" id="oldcode239"> 239   if (!_frontDeviceInput) {</td><td class="newequal" id="newcode240"> 240   if (!_frontDeviceInput) {</td></tr>
+<tr class="inline-comments"><td id="old-line-239"></td><td id="new-line-240"></td></tr>
+<tr id="pair-241"><td class="oldequal" id="oldcode240"> 240     NSLog(@"Failed to get capture device input: %@",</td><td class="newequal" id="newcode241"> 241     NSLog(@"Failed to get capture device input: %@",</td></tr>
+<tr class="inline-comments"><td id="old-line-240"></td><td id="new-line-241"></td></tr>
+<tr id="pair-242"><td class="oldequal" id="oldcode241"> 241           error.localizedDescription);</td><td class="newequal" id="newcode242"> 242           error.localizedDescription);</td></tr>
+<tr class="inline-comments"><td id="old-line-241"></td><td id="new-line-242"></td></tr>
+<tr id="pair-243"><td class="oldequal" id="oldcode242"> 242     return NO;</td><td class="newequal" id="newcode243"> 243     return NO;</td></tr>
+<tr class="inline-comments"><td id="old-line-242"></td><td id="new-line-243"></td></tr>
+<tr id="pair-244"><td class="oldequal" id="oldcode243"> 243   }</td><td class="newequal" id="newcode244"> 244   }</td></tr>
+<tr class="inline-comments"><td id="old-line-243"></td><td id="new-line-244"></td></tr>
+<tr id="pair-245"><td class="oldequal" id="oldcode244"> 244   if (backCaptureDevice) {</td><td class="newequal" id="newcode245"> 245   if (backCaptureDevice) {</td></tr>
+<tr class="inline-comments"><td id="old-line-244"></td><td id="new-line-245"></td></tr>
+<tr id="pair-246"><td class="oldequal" id="oldcode245"> 245     _backDeviceInput =</td><td class="newequal" id="newcode246"> 246     _backDeviceInput =</td></tr>
+<tr class="inline-comments"><td id="old-line-245"></td><td id="new-line-246"></td></tr>
+<tr id="pair-247"><td class="oldequal" id="oldcode246"> 246         [AVCaptureDeviceInput deviceInputWithDevice:backCaptureDevice</td><td class="newequal" id="newcode247"> 247         [AVCaptureDeviceInput deviceInputWithDevice:backCaptureDevice</td></tr>
+<tr class="inline-comments"><td id="old-line-246"></td><td id="new-line-247"></td></tr>
+<tr id="pair-248"><td class="oldequal" id="oldcode247"> 247                                               error:&amp;error];</td><td class="newequal" id="newcode248"> 248                                               error:&amp;error];</td></tr>
+<tr class="inline-comments"><td id="old-line-247"></td><td id="new-line-248"></td></tr>
+<tr id="pair-249" name="hook"><td class="oldreplace1" id="oldcode248"><span class="oldlight"> <u>248</u> </span><span class="oldlight"> </span><span class="olddark">}</span></td><td class="newreplace" id="newcode249"><span class="newlight"> <u>249</u> </span><span class="newlight">    if (</span><span class="newdark">error</span><span class="newlight">) {</span></td></tr>
+<tr class="inline-comments"><td id="old-line-248"></td><td id="new-line-249"></td></tr>
+<tr id="pair-250"><td class="oldreplace" id="oldcode249"><span class="oldlight"> <u>249</u> </span><span class="oldlight">  if (</span><span class="olddark">!_backDeviceInput</span><span class="oldlight">) {</span></td><td class="newreplace" id="newcode250"><span class="newlight"> <u>250</u> </span><span class="newdark"> </span><span class="newlight">    NSLog(@"Failed to get capture device input: %@",</span></td></tr>
+<tr class="inline-comments" name="hook"><td id="old-line-249">
+<div class="comment-border" name="comment-border">
+<div class="inline-comment-title" onclick="M_switchInlineComment(0, 249, 'a')">
+<b>tkchin</b>
+
+2015/06/09 21:12:14
+<span class="extra" id="inline-preview-0-249-a" name="inline-preview">Suggest placing this block within the if (backCapt</span>
+</div>
+<div class="inline-comment" id="inline-comment-0-249-a" name="inline-comment" style="display: none">
+<div class="comment-text" id="comment-text-0-249-a-0" name="comment-text-0-249-a">Suggest placing this block within the if (backCaptureDevice) { block after
+trying to assign _backDeviceInput
+</div>
+<a href="javascript:M_replyToInlineComment('tkchin', '2015/06/09 21:12:14', 0, 249, 'a')" name="comment-reply"><b>Reply</b></a>
+<a href="javascript:M_replyToInlineComment('tkchin', '2015/06/09 21:12:14', 0, 249, 'a', 'Done.', true)" name="comment-done"><b>Done</b></a>
+<a href="javascript:M_replyToInlineComment('tkchin', '2015/06/09 21:12:14', 0, 249, 'a', 'Acknowledged.', true)" name="comment-ack"><b>Ack</b></a>
+</div>
+</div>
+<div class="comment-border" name="comment-border">
+<div class="inline-comment-title" onclick="M_switchInlineComment(1, 249, 'a')">
+<b>hjon</b>
+
+2015/06/11 01:54:40
+<span class="extra" id="inline-preview-1-249-a" name="inline-preview">I think I got this, but please double-check I unde</span>
+</div>
+<div class="inline-comment" id="inline-comment-1-249-a" name="inline-comment" style="display: none">
+<div name="comment-hide-1-249-a"><a class="comment-hide-link" href="javascript:M_switchQuotedText(1, 0, 249, 'a')" id="comment-hide-link-1-249-a-0">Show quoted text</a></div>
+<div class="comment-text-quoted" id="comment-text-1-249-a-0" name="comment-text-1-249-a" style="display: none">On 2015/06/09 21:12:14, tkchin wrote:
+&gt; Suggest placing this block within the if (backCaptureDevice) { block after
+&gt; trying to assign _backDeviceInput
+
+</div>
+<div class="comment-text" id="comment-text-1-249-a-1" name="comment-text-1-249-a">I think I got this, but please double-check I understood correctly.
+</div>
+<a href="javascript:M_replyToInlineComment('hjon', '2015/06/11 01:54:40', 1, 249, 'a')" name="comment-reply"><b>Reply</b></a>
+<a href="javascript:M_replyToInlineComment('hjon', '2015/06/11 01:54:40', 1, 249, 'a', 'Done.', true)" name="comment-done"><b>Done</b></a>
+<a href="javascript:M_replyToInlineComment('hjon', '2015/06/11 01:54:40', 1, 249, 'a', 'Acknowledged.', true)" name="comment-ack"><b>Ack</b></a>
+</div>
+</div>
+<div class="comment-border" name="comment-border">
+<div class="inline-comment-title" onclick="M_switchInlineComment(2, 249, 'a')">
+<b>tkchin</b>
+
+2015/06/12 17:53:23
+<span class="extra" id="inline-preview-2-249-a" name="inline-preview">Almost :)
+if (backCaptureDevice) {
+  _backDeviceIn</span>
+</div>
+<div class="inline-comment" id="inline-comment-2-249-a" name="inline-comment" style="display: none">
+<div name="comment-hide-2-249-a"><a class="comment-hide-link" href="javascript:M_switchQuotedText(2, 0, 249, 'a')" id="comment-hide-link-2-249-a-0">Show quoted text</a></div>
+<div class="comment-text-quoted" id="comment-text-2-249-a-0" name="comment-text-2-249-a" style="display: none">On 2015/06/11 01:54:40, hjon wrote:
+&gt; On 2015/06/09 21:12:14, tkchin wrote:
+&gt; &gt; Suggest placing this block within the if (backCaptureDevice) { block after
+&gt; &gt; trying to assign _backDeviceInput
+&gt; 
+&gt; I think I got this, but please double-check I understood correctly.
+
+</div>
+<div class="comment-text" id="comment-text-2-249-a-1" name="comment-text-2-249-a">Almost :)
+if (backCaptureDevice) {
+  _backDeviceInput =
+      [AVCaptureDeviceInput deviceInputWithDevice:backCaptureDevice
+                                            error:&amp;error];
+  if (error) {
+    NSLog(@"Failed to get capture device input: %@",
+          error.localizedDescription);
+    _backDeviceInput = nil;
+    error = nil;
+  }
+}
+</div>
+<a href="javascript:M_replyToInlineComment('tkchin', '2015/06/12 17:53:23', 2, 249, 'a')" name="comment-reply"><b>Reply</b></a>
+<a href="javascript:M_replyToInlineComment('tkchin', '2015/06/12 17:53:23', 2, 249, 'a', 'Done.', true)" name="comment-done"><b>Done</b></a>
+<a href="javascript:M_replyToInlineComment('tkchin', '2015/06/12 17:53:23', 2, 249, 'a', 'Acknowledged.', true)" name="comment-ack"><b>Ack</b></a>
+</div>
+</div>
+<div class="comment-border" style="padding: 0"></div>
+</td><td id="new-line-250"></td></tr>
+<tr id="pair-251"><td class="oldreplace" id="oldcode250"><span class="oldlight"> <u>250</u> </span><span class="oldlight">    NSLog(@"Failed to get capture device input: %@",</span></td><td class="newreplace" id="newcode251"><span class="newlight"> <u>251</u> </span><span class="newdark"> </span><span class="newlight">          error.localizedDescription);</span></td></tr>
+<tr class="inline-comments"><td id="old-line-250"></td><td id="new-line-251"></td></tr>
+<tr id="pair-252"><td class="oldreplace" id="oldcode251"><span class="oldlight"> <u>251</u> </span><span class="oldlight">          error.localizedDescription);</span></td><td class="newreplace1" id="newcode252"><span class="newlight"> <u>252</u> </span><span class="newdark">      _backDeviceInput = nil;</span></td></tr>
+<tr class="inline-comments"><td id="old-line-251"></td><td id="new-line-252"></td></tr>
+<tr id="pair-253"><td class="oldblank"></td><td class="newreplace1" id="newcode253"><span class="newlight"> <u>253</u> </span><span class="newdark">      error = nil;</span></td></tr>
+<tr class="inline-comments"><td></td><td id="new-line-253"></td></tr>
+<tr id="pair-254"><td class="oldblank"></td><td class="newreplace1" id="newcode254"><span class="newlight"> <u>254</u> </span><span class="newdark">    }</span></td></tr>
+<tr class="inline-comments"><td></td><td id="new-line-254"></td></tr>
+<tr id="pair-255"><td class="oldequal" id="oldcode252"> 252   }</td><td class="newequal" id="newcode255"> 255   }</td></tr>
+<tr class="inline-comments"><td id="old-line-252"></td><td id="new-line-255"></td></tr>
+<tr id="pair-256"><td class="oldequal" id="oldcode253"> 253 </td><td class="newequal" id="newcode256"> 256 </td></tr>
+<tr class="inline-comments"><td id="old-line-253"></td><td id="new-line-256"></td></tr>
+<tr id="pair-257"><td class="oldequal" id="oldcode254"> 254   // Add the inputs.</td><td class="newequal" id="newcode257"> 257   // Add the inputs.</td></tr>
+<tr class="inline-comments"><td id="old-line-254"></td><td id="new-line-257"></td></tr>
+<tr id="pair-258"><td class="oldequal" id="oldcode255"> 255   if (![_captureSession canAddInput:_frontDeviceInput] ||</td><td class="newequal" id="newcode258"> 258   if (![_captureSession canAddInput:_frontDeviceInput] ||</td></tr>
+<tr class="inline-comments"><td id="old-line-255"></td><td id="new-line-258"></td></tr>
+<tr id="pair-259"><td class="oldequal" id="oldcode256"> 256       (_backDeviceInput &amp;&amp; ![_captureSession canAddInput:_backDeviceInput])) {</td><td class="newequal" id="newcode259"> 259       (_backDeviceInput &amp;&amp; ![_captureSession canAddInput:_backDeviceInput])) {</td></tr>
+<tr class="inline-comments"><td id="old-line-256"></td><td id="new-line-259"></td></tr>
+<tr id="pair-260"><td class="oldequal" id="oldcode257"> 257     NSLog(@"Session does not support capture inputs.");</td><td class="newequal" id="newcode260"> 260     NSLog(@"Session does not support capture inputs.");</td></tr>
+<tr class="inline-comments"><td id="old-line-257"></td><td id="new-line-260"></td></tr>
+<tr id="pair-261"><td class="oldequal" id="oldcode258"> 258     return NO;</td><td class="newequal" id="newcode261"> 261     return NO;</td></tr>
+<tr class="inline-comments"><td id="old-line-258"></td><td id="new-line-261"></td></tr>
+<tr id="pair-262"><td class="oldequal" id="oldcode259"> 259   }</td><td class="newequal" id="newcode262"> 262   }</td></tr>
+<tr class="inline-comments"><td id="old-line-259"></td><td id="new-line-262"></td></tr>
+<tr id="pair-263"><td class="oldequal" id="oldcode260"> 260   [self updateSessionInput];</td><td class="newequal" id="newcode263"> 263   [self updateSessionInput];</td></tr>
+<tr class="inline-comments"><td id="old-line-260"></td><td id="new-line-263"></td></tr>
+<tr id="pair-264"><td class="oldequal" id="oldcode261"> 261 </td><td class="newequal" id="newcode264"> 264 </td></tr>
+<tr class="inline-comments"><td id="old-line-261"></td><td id="new-line-264"></td></tr>
+<tr id="pair-265"><td class="oldequal" id="oldcode262"> 262   return YES;</td><td class="newequal" id="newcode265"> 265   return YES;</td></tr>
+<tr class="inline-comments"><td id="old-line-262"></td><td id="new-line-265"></td></tr>
+<tr id="pair-266"><td class="oldequal" id="oldcode263"> 263 }</td><td class="newequal" id="newcode266"> 266 }</td></tr>
+<tr class="inline-comments"><td id="old-line-263"></td><td id="new-line-266"></td></tr>
+<tr id="pair-267"><td class="oldequal" id="oldcode264"> 264 </td><td class="newequal" id="newcode267"> 267 </td></tr>
+<tr class="inline-comments"><td id="old-line-264"></td><td id="new-line-267"></td></tr>
+<tr id="pair-268"><td class="oldequal" id="oldcode265"> 265 - (void)deviceOrientationDidChange:(NSNotification*)notification {</td><td class="newequal" id="newcode268"> 268 - (void)deviceOrientationDidChange:(NSNotification*)notification {</td></tr>
+<tr class="inline-comments"><td id="old-line-265"></td><td id="new-line-268"></td></tr>
+<tr id="pair-269"><td class="oldequal" id="oldcode266"> 266   _orientationHasChanged = YES;</td><td class="newequal" id="newcode269"> 269   _orientationHasChanged = YES;</td></tr>
+<tr class="inline-comments"><td id="old-line-266"></td><td id="new-line-269"></td></tr>
+<tr id="pair-270"><td class="oldequal" id="oldcode267"> 267   [self updateOrientation];</td><td class="newequal" id="newcode270"> 270   [self updateOrientation];</td></tr>
+<tr class="inline-comments"><td id="old-line-267"></td><td id="new-line-270"></td></tr>
+<tr id="pair-271"><td class="oldequal" id="oldcode268"> 268 }</td><td class="newequal" id="newcode271"> 271 }</td></tr>
+<tr class="inline-comments"><td id="old-line-268"></td><td id="new-line-271"></td></tr>
+<tr id="pair-272"><td class="oldequal" id="oldcode269"> 269 </td><td class="newequal" id="newcode272"> 272 </td></tr>
+<tr class="inline-comments"><td id="old-line-269"></td><td id="new-line-272"></td></tr>
+<tr id="pair-273"><td class="oldequal" id="oldcode270"> 270 - (void)updateOrientation {</td><td class="newequal" id="newcode273"> 273 - (void)updateOrientation {</td></tr>
+<tr class="inline-comments"><td id="old-line-270"></td><td id="new-line-273"></td></tr>
+<tr id="pair-274"><td class="oldequal" id="oldcode271"> 271   AVCaptureConnection* connection =</td><td class="newequal" id="newcode274"> 274   AVCaptureConnection* connection =</td></tr>
+<tr class="inline-comments"><td id="old-line-271"></td><td id="new-line-274"></td></tr>
+<tr id="pair-275"><td class="oldequal" id="oldcode272"> 272       [_videoOutput connectionWithMediaType:AVMediaTypeVideo];</td><td class="newequal" id="newcode275"> 275       [_videoOutput connectionWithMediaType:AVMediaTypeVideo];</td></tr>
+<tr class="inline-comments"><td id="old-line-272"></td><td id="new-line-275"></td></tr>
+<tr id="pair-276"><td class="oldequal" id="oldcode273"> 273   if (!connection.supportsVideoOrientation) {</td><td class="newequal" id="newcode276"> 276   if (!connection.supportsVideoOrientation) {</td></tr>
+<tr class="inline-comments"><td id="old-line-273"></td><td id="new-line-276"></td></tr>
+<tr id="pair-277"><td class="oldequal" id="oldcode274"> 274     // TODO(tkchin): set rotation bit on frames.</td><td class="newequal" id="newcode277"> 277     // TODO(tkchin): set rotation bit on frames.</td></tr>
+<tr class="inline-comments"><td id="old-line-274"></td><td id="new-line-277"></td></tr>
+<tr id="pair-278"><td class="oldequal" id="oldcode275"> 275     return;</td><td class="newequal" id="newcode278"> 278     return;</td></tr>
+<tr class="inline-comments"><td id="old-line-275"></td><td id="new-line-278"></td></tr>
+<tr id="pair-279"><td class="oldequal" id="oldcode276"> 276   }</td><td class="newequal" id="newcode279"> 279   }</td></tr>
+<tr class="inline-comments"><td id="old-line-276"></td><td id="new-line-279"></td></tr>
+<tr id="pair-280"><td class="oldequal" id="oldcode277"> 277   AVCaptureVideoOrientation orientation = AVCaptureVideoOrientationPortrait;</td><td class="newequal" id="newcode280"> 280   AVCaptureVideoOrientation orientation = AVCaptureVideoOrientationPortrait;</td></tr>
+<tr class="inline-comments"><td id="old-line-277"></td><td id="new-line-280"></td></tr>
+<tr id="pair-281"><td class="oldequal" id="oldcode278"> 278   switch ([UIDevice currentDevice].orientation) {</td><td class="newequal" id="newcode281"> 281   switch ([UIDevice currentDevice].orientation) {</td></tr>
+<tr class="inline-comments"><td id="old-line-278"></td><td id="new-line-281"></td></tr>
+<tr id="pair-282"><td class="oldequal" id="oldcode279"> 279     case UIDeviceOrientationPortrait:</td><td class="newequal" id="newcode282"> 282     case UIDeviceOrientationPortrait:</td></tr>
+<tr class="inline-comments"><td id="old-line-279"></td><td id="new-line-282"></td></tr>
+<tr id="pair-283" name="hook"><td class="oldblank"></td><td class="newinsert" id="newcode283"> <u>283</u>       orientation = AVCaptureVideoOrientationPortrait;</td></tr>
+<tr class="inline-comments"><td></td><td id="new-line-283"></td></tr>
+<tr id="pair-284"><td class="oldblank"></td><td class="newinsert" id="newcode284"> <u>284</u>       break;</td></tr>
+<tr class="inline-comments"><td></td><td id="new-line-284"></td></tr>
+<tr id="pair-285"><td class="oldblank"></td><td class="newinsert" id="newcode285"> <u>285</u>     case UIDeviceOrientationPortraitUpsideDown:</td></tr>
+<tr class="inline-comments"><td></td><td id="new-line-285"></td></tr>
+<tr id="pair-286"><td class="oldequal" id="oldcode280"> 280       orientation = AVCaptureVideoOrientationPortraitUpsideDown;</td><td class="newequal" id="newcode286"> 286       orientation = AVCaptureVideoOrientationPortraitUpsideDown;</td></tr>
+<tr class="inline-comments"><td id="old-line-280"></td><td id="new-line-286"></td></tr>
+<tr id="pair-287" name="hook"><td class="olddelete" id="oldcode281"> <u>281</u>     case UIDeviceOrientationPortraitUpsideDown:</td><td class="newblank"></td></tr>
+<tr class="inline-comments"><td id="old-line-281"></td><td></td></tr>
+<tr id="pair-288"><td class="olddelete" id="oldcode282"> <u>282</u>       orientation = AVCaptureVideoOrientationPortrait;</td><td class="newblank"></td></tr>
+<tr class="inline-comments"><td id="old-line-282"></td><td></td></tr>
+<tr id="pair-289"><td class="oldequal" id="oldcode283"> 283       break;</td><td class="newequal" id="newcode287"> 287       break;</td></tr>
+<tr class="inline-comments"><td id="old-line-283"></td><td id="new-line-287"></td></tr>
+<tr id="pair-290"><td class="oldequal" id="oldcode284"> 284     case UIDeviceOrientationLandscapeLeft:</td><td class="newequal" id="newcode288"> 288     case UIDeviceOrientationLandscapeLeft:</td></tr>
+<tr class="inline-comments"><td id="old-line-284"></td><td id="new-line-288"></td></tr>
+<tr id="pair-291"><td class="oldequal" id="oldcode285"> 285       orientation = AVCaptureVideoOrientationLandscapeRight;</td><td class="newequal" id="newcode289"> 289       orientation = AVCaptureVideoOrientationLandscapeRight;</td></tr>
+<tr class="inline-comments"><td id="old-line-285"></td><td id="new-line-289"></td></tr>
+<tr id="pair-292"><td class="oldequal" id="oldcode286"> 286       break;</td><td class="newequal" id="newcode290"> 290       break;</td></tr>
+<tr class="inline-comments"><td id="old-line-286"></td><td id="new-line-290"></td></tr>
+<tr id="pair-293"><td class="oldequal" id="oldcode287"> 287     case UIDeviceOrientationLandscapeRight:</td><td class="newequal" id="newcode291"> 291     case UIDeviceOrientationLandscapeRight:</td></tr>
+<tr class="inline-comments"><td id="old-line-287"></td><td id="new-line-291"></td></tr>
+<tr id="pair-294"><td class="oldequal" id="oldcode288"> 288       orientation = AVCaptureVideoOrientationLandscapeLeft;</td><td class="newequal" id="newcode292"> 292       orientation = AVCaptureVideoOrientationLandscapeLeft;</td></tr>
+<tr class="inline-comments"><td id="old-line-288"></td><td id="new-line-292"></td></tr>
+<tr id="pair-295"><td class="oldequal" id="oldcode289"> 289       break;</td><td class="newequal" id="newcode293"> 293       break;</td></tr>
+<tr class="inline-comments"><td id="old-line-289"></td><td id="new-line-293"></td></tr>
+<tr id="pair-296"><td class="oldequal" id="oldcode290"> 290     case UIDeviceOrientationFaceUp:</td><td class="newequal" id="newcode294"> 294     case UIDeviceOrientationFaceUp:</td></tr>
+<tr class="inline-comments"><td id="old-line-290"></td><td id="new-line-294"></td></tr>
+<tr id="pair-297"><td class="oldequal" id="oldcode291"> 291     case UIDeviceOrientationFaceDown:</td><td class="newequal" id="newcode295"> 295     case UIDeviceOrientationFaceDown:</td></tr>
+<tr class="inline-comments"><td id="old-line-291"></td><td id="new-line-295"></td></tr>
+<tr id="pair-298"><td class="oldequal" id="oldcode292"> 292     case UIDeviceOrientationUnknown:</td><td class="newequal" id="newcode296"> 296     case UIDeviceOrientationUnknown:</td></tr>
+<tr class="inline-comments"><td id="old-line-292"></td><td id="new-line-296"></td></tr>
+<tr id="skip-298"><td align="center" colspan="2" style="background:lightblue">(...skipping <span id="skipcount-298">163</span> matching lines...) <span id="skiplinks-298"><a href="javascript:M_expandSkipped(299, 461, 'a', 298)">Expand all</a></span> <span id="skiploading-298" style="visibility:hidden;">Loading...</span></td></tr>
+<tr id="pair-462"><td class="oldequal" id="oldcode456"> 456 </td><td class="newequal" id="newcode460"> 460 </td></tr>
+<tr class="inline-comments"><td id="old-line-456"></td><td id="new-line-460"></td></tr>
+<tr id="pair-463"><td class="oldequal" id="oldcode457"> 457 void AVFoundationVideoCapturer::SignalFrameCapturedOnStartThread(</td><td class="newequal" id="newcode461"> 461 void AVFoundationVideoCapturer::SignalFrameCapturedOnStartThread(</td></tr>
+<tr class="inline-comments"><td id="old-line-457"></td><td id="new-line-461"></td></tr>
+<tr id="pair-464"><td class="oldequal" id="oldcode458"> 458     const cricket::CapturedFrame* frame) {</td><td class="newequal" id="newcode462"> 462     const cricket::CapturedFrame* frame) {</td></tr>
+<tr class="inline-comments"><td id="old-line-458"></td><td id="new-line-462"></td></tr>
+<tr id="pair-465"><td class="oldequal" id="oldcode459"> 459   DCHECK(_startThread-&gt;IsCurrent());</td><td class="newequal" id="newcode463"> 463   DCHECK(_startThread-&gt;IsCurrent());</td></tr>
+<tr class="inline-comments"><td id="old-line-459"></td><td id="new-line-463"></td></tr>
+<tr id="pair-466"><td class="oldequal" id="oldcode460"> 460   // This will call a superclass method that will perform the frame conversion</td><td class="newequal" id="newcode464"> 464   // This will call a superclass method that will perform the frame conversion</td></tr>
+<tr class="inline-comments"><td id="old-line-460"></td><td id="new-line-464"></td></tr>
+<tr id="pair-467"><td class="oldequal" id="oldcode461"> 461   // to I420.</td><td class="newequal" id="newcode465"> 465   // to I420.</td></tr>
+<tr class="inline-comments"><td id="old-line-461"></td><td id="new-line-465"></td></tr>
+<tr id="pair-468"><td class="oldequal" id="oldcode462"> 462   SignalFrameCaptured(this, frame);</td><td class="newequal" id="newcode466"> 466   SignalFrameCaptured(this, frame);</td></tr>
+<tr class="inline-comments"><td id="old-line-462"></td><td id="new-line-466"></td></tr>
+<tr id="pair-469"><td class="oldequal" id="oldcode463"> 463 }</td><td class="newequal" id="newcode467"> 467 }</td></tr>
+<tr class="inline-comments"><td id="old-line-463"></td><td id="new-line-467"></td></tr>
+<tr id="pair-470"><td class="oldequal" id="oldcode464"> 464 </td><td class="newequal" id="newcode468"> 468 </td></tr>
+<tr class="inline-comments"><td id="old-line-464"></td><td id="new-line-468"></td></tr>
+<tr id="pair-471"><td class="oldequal" id="oldcode465"> 465 }  // namespace webrtc</td><td class="newequal" id="newcode469"> 469 }  // namespace webrtc</td></tr>
+<tr class="inline-comments"><td id="old-line-465"></td><td id="new-line-469"></td></tr>
+<tr><th>LEFT</th><th>RIGHT</th></tr>
+</table>
+</div>
+<div class="codenav">
+<a href="/52579004/diff2/20001:60001/talk/app/webrtc/objc/avfoundationvideocapturer.h?context=10&amp;column_width=80&amp;tab_spaces=8" id="prevFile">
+« talk/app/webrtc/objc/avfoundationvideocapturer.h</a> ('k')
+|
+
+<link href="/52579004/diff2/20001:60001/talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h?context=10&amp;column_width=80&amp;tab_spaces=8" rel="prerender"/>
+<a href="/52579004/diff2/20001:60001/talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h?context=10&amp;column_width=80&amp;tab_spaces=8" id="nextFile">
+talk/app/webrtc/objc/public/RTCAVFoundationVideoSource.h »</a> ('j')
+|
+<a href="javascript:if (intraLineDiff) intraLineDiff.toggle()">
+Toggle Intra-line Diffs</a> ('i')
+|
+<a href="javascript:M_expandAllInlineComments()">Expand Comments</a> ('e')
+|
+<a href="javascript:M_collapseAllInlineComments()">Collapse Comments</a> ('c')
+|
+<a href="javascript:M_toggleAllInlineComments()">
+Toggle Comments</a> ('s')
+</div>
+</div>
+<script language="JavaScript" type="text/javascript"><!--
+
+var old_snapshot = "new";
+
+var new_snapshot = "new";
+var intraLineDiff = new M_IntraLineDiff();
+var hookState = new M_HookState(window);
+hookState.updateHooks();
+
+
+var skipped_lines_url = ('/52579004/diff2_skipped_lines/20001:60001/70003/');
+
+// -->
+</script>
+<form>
+<div id="reviewmsgdlg" style="display:none;">
+<div class="title">Edit Message</div>
+<textarea id="reviewmsg"></textarea>
+<input id="reviewmsgorig" type="hidden"/>
+<div class="button">
+<input name="save" onclick="return draftMessage.dialog_save();" type="button" value="Save"/>
+<input onclick="return draftMessage.dialog_discard();" type="button" value="Discard"/>
+<input onclick="return draftMessage.dialog_hide(true);" type="button" value="Close"/>
+<span id="reviewmsgstatus"></span>
+</div>
+</div>
+</form>
+<script language="JavaScript" type="text/javascript"><!--
+  draftMessage = new M_draftMessage(52579004);
+// -->
+</script>
+</div>
+<div class="popup" id="popup-issue">
+<b>Issue 52579004: Handle iOS devices with no rear-facing camera
+    </b><br/>
+      Created 4 years, 11 months ago by hjon<br/>
+      Modified 4 years, 8 months ago<br/>
+      Reviewers: tkchin, Chuck<br/>
+      Base URL: https://chromium.googlesource.com/external/webrtc.git@master<br/>
+      Comments: 21
+      
+    </div>
+<p></p>
+<div style="float: left;">
+<a href="http://code.google.com/appengine/" target="_blank"><img alt="Powered by Google App Engine" border="0" src="/static/appengine-noborder-120x30.gif"/></a>
+</div>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-55762617-11', {
+    'allowLinker': true,
+    'siteSpeedSampleRate': 100
+  });
+  ga('require', 'linker');
+  ga('linker:autoLink',
+     ['chromiumcodereview.appspot.com', 'codereview.chromium.org'] );
+  ga('send', 'pageview');
+</script>
+</body>
+</html>

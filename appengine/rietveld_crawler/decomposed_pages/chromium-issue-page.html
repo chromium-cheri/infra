@@ -1,0 +1,3560 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>
+    
+    
+      
+    
+    
+      Issue 2996643002: BWE allocation strategy -
+    
+    Code Review
+  </title>
+<link href="/static/favicon.ico" rel="icon"/>
+<link href="/static/styles.css?v=408576698
+" rel="stylesheet" type="text/css"/>
+<script src="/static/autocomplete/lib/jquery.js" type="text/javascript"></script>
+<script src="/static/script.js?v=408576698
+" type="text/javascript"></script>
+<!-- head block to insert js/css for forms processing -->
+<!-- /head -->
+</head>
+<body onunload="M_unloadPage();">
+<!-- Begin help window -->
+<script type="text/javascript"><!--
+var xsrfToken = '7e65d36679f96a78743271726b94e95c';
+var helpDisplayed = false;
+document.onclick = M_clickCommon;
+var media_url = "/static/";
+var base_url = "/";
+// -->
+</script>
+<div id="help" style="display: none;">
+<div style="font-size: medium; text-align: center;">Keyboard Shortcuts</div>
+<hr/>
+<table class="shortcuts">
+<tr valign="top">
+<td>
+<table>
+<tr>
+<td></td><th>File</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to issue</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to file after / before current file</td>
+</tr>
+<tr>
+<td><span>J</span> / <span>K</span> <b>:</b></td><td>jump to next file with a comment after / before current file</td>
+</tr>
+<tr>
+<td></td><th>Side-by-side diff</th>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>toggle intra-line diffs</td>
+</tr>
+<tr>
+<td><span>e</span> <b>:</b></td><td>expand all comments</td>
+</tr>
+<tr>
+<td><span>c</span> <b>:</b></td><td>collapse all comments</td>
+</tr>
+<tr>
+<td><span>s</span> <b>:</b></td><td>toggle showing all comments</td>
+</tr>
+<tr>
+<td><span>n</span> / <span>p</span> <b>:</b></td><td>next / previous diff chunk or comment</td>
+</tr>
+<tr>
+<td><span>N</span> / <span>P</span> <b>:</b></td><td>next / previous comment</td>
+</tr>
+<tr>
+<td><span>&lt;Up&gt;</span> / <span>&lt;Down&gt;</span> <b>:</b></td><td>next / previous line</td>
+</tr>
+</table>
+</td>
+<td>
+<table>
+<tr>
+<td></td><th>Issue</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to list of issues</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to patch after / before current patch</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current patch in side-by-side view</td>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>open current patch in unified diff view</td>
+</tr>
+<tr><td> </td></tr>
+<tr><td></td><th>Issue List</th></tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to issue after / before current issue</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current issue</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<!-- End help window -->
+<div style="float:left; font-size:x-large"><img src="/static/chromium-24.png" style="vertical-align:middle"/> Chromium Code Reviews</div>
+
+<br/>
+
+
+<div>
+<h2>
+
+
+    Issue <a href="/2996643002/" onmouseover="M_showPopUp(this, 'popup-issue');">
+            2996643002</a>:
+    BWE allocation strategy 
+  </h2>
+<table border="0" class="issue-details" width="100%">
+<tr valign="top">
+<td class="meta" width="20%">
+<div class="issue_details_sidebar">
+<div><b>Created:</b><br/>
+            2 years, 9 months ago by alexnarest
+</div>
+<div><b>Modified:</b><br/>
+            2 years, 7 months ago
+          </div>
+<div><b>Reviewers:</b><br/>
+nisse-webrtc, <span class="disapproval">Taylor Brandstetter</span>, stefan-webrtc
+</div>
+<div><b>CC:</b><br/>
+            webrtc-reviews_webrtc.org, video-team_agora.io, yujie_mao (webrtc), zhengzhonghou_agora.io, stefan-webrtc, tterriberry_mozilla.com, kwiberg-webrtc, the sun, mflodman
+          </div>
+<div><b>Target Ref:</b><br/>
+            refs/heads/master
+          </div>
+<div><b>Project:</b><br/>
+
+              webrtc
+            
+</div>
+<div><b>Visibility:</b><br/>
+            
+                Public.
+            
+          </div>
+<div>
+</div>
+</div>
+</td>
+<td style="padding-left: .8em; padding-right: .8em;" width="80%">
+<h3><a class="toggled-section opentriangle" href="javascript:M_toggleSection('issue-description')" id="issue-description-pointer">
+    Description</a></h3>
+<div id="issue-description">BWE allocation strategy allows controlling of bitrate allocation with WEBRTC external logic.
+
+This CL implements the main logic and IOS appRTC integration.
+
+Unit tests and Android appRTC will be in separate CL.
+
+BUG=<a href="https://bugs.chromium.org/p/webrtc/issues/detail?id=8243">webrtc:8243</a>
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps1" id="ps-1-pointer" onclick="M_toggleSectionForPS('2996643002', '1')">
+      Patch Set 1
+      
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-1" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps20001" id="ps-20001-pointer" onclick="M_toggleSectionForPS('2996643002', '20001')">
+      Patch Set 2
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-20001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps40001" id="ps-40001-pointer" onclick="M_toggleSectionForPS('2996643002', '40001')">
+      Patch Set 3
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div>
+<i>Total comments:</i> 8
+      
+    </div>
+<div id="ps-40001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps60001" id="ps-60001-pointer" onclick="M_toggleSectionForPS('2996643002', '60001')">
+      Patch Set 4
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-60001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps80001" id="ps-80001-pointer" onclick="M_toggleSectionForPS('2996643002', '80001')">
+      Patch Set 5
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-80001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps100001" id="ps-100001-pointer" onclick="M_toggleSectionForPS('2996643002', '100001')">
+      Patch Set 6
+      : .
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div>
+<i>Total comments:</i> 16
+      
+    </div>
+<div id="ps-100001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps120001" id="ps-120001-pointer" onclick="M_toggleSectionForPS('2996643002', '120001')">
+      Patch Set 7
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-120001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps140001" id="ps-140001-pointer" onclick="M_toggleSectionForPS('2996643002', '140001')">
+      Patch Set 8
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-140001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps160001" id="ps-160001-pointer" onclick="M_toggleSectionForPS('2996643002', '160001')">
+      Patch Set 9
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-160001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps180001" id="ps-180001-pointer" onclick="M_toggleSectionForPS('2996643002', '180001')">
+      Patch Set 10
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-180001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps200001" id="ps-200001-pointer" onclick="M_toggleSectionForPS('2996643002', '200001')">
+      Patch Set 11
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div>
+<i>Total comments:</i> 1
+      
+    </div>
+<div id="ps-200001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps220001" id="ps-220001-pointer" onclick="M_toggleSectionForPS('2996643002', '220001')">
+      Patch Set 12
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-220001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps240001" id="ps-240001-pointer" onclick="M_toggleSectionForPS('2996643002', '240001')">
+      Patch Set 13
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div>
+<i>Total comments:</i> 23
+      
+    </div>
+<div id="ps-240001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps260001" id="ps-260001-pointer" onclick="M_toggleSectionForPS('2996643002', '260001')">
+      Patch Set 14
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-260001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps280001" id="ps-280001-pointer" onclick="M_toggleSectionForPS('2996643002', '280001')">
+      Patch Set 15
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div>
+<i>Total comments:</i> 2
+      
+    </div>
+<div id="ps-280001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps300001" id="ps-300001-pointer" onclick="M_toggleSectionForPS('2996643002', '300001')">
+      Patch Set 16
+      : BWE allocation strategy
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div>
+<i>Total comments:</i> 34
+      
+    </div>
+<div id="ps-300001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section" href="/2996643002/#ps320001" id="ps-320001-pointer" onclick="M_toggleSectionForPS('2996643002', '320001')">
+      Patch Set 17
+      : Documentation and comments handling
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div>
+<i>Total comments:</i> 6
+      
+    </div>
+<div id="ps-320001" style="display:none">
+</div>
+<h3>
+<a class="toggled-section opentriangle" href="/2996643002/#ps340001" id="ps-340001-pointer" onclick="M_toggleSectionForPS('2996643002', '340001')">
+      Patch Set 18
+      : Comments handling
+      <span class="anchor">#</span>
+</a>
+</h3>
+<div id="ps-340001" style="">
+<div class="issue-list">
+<div class="pagination">
+<div style="float: left;">
+<i>Created:</i> 2 years, 8 months ago
+    </div>
+
+<div style="clear:both;"></div>
+</div>
+<table id="queues" style="clear:both;">
+<tr align="left">
+<th colspan="2"></th>
+<th>Unified diffs</th>
+<th>Side-by-side diffs</th>
+
+<th colspan="3">Stats <font style="font-weight: normal">(<i>+510 lines, -21 lines</i>)</font></th>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350001">
+            webrtc/api/peerconnectioninterface.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/api/peerconnectioninterface.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+11 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350002">
+            webrtc/api/peerconnectionproxy.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/api/peerconnectionproxy.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+3 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350003">
+            webrtc/audio/audio_send_stream.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/audio/audio_send_stream.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+2 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350005">
+            webrtc/call/bitrate_allocator.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/call/bitrate_allocator.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">3 chunks</td>
+<td style="white-space: nowrap">+17 lines, -11 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350004">
+            webrtc/call/bitrate_allocator.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/call/bitrate_allocator.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">4 chunks</td>
+<td style="white-space: nowrap">+28 lines, -1 line</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350007">
+            webrtc/call/call.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/call/call.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+4 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350006">
+            webrtc/call/call.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/call/call.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+15 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350008">
+            webrtc/examples/BUILD.gn
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/examples/BUILD.gn">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+3 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350009">
+            webrtc/examples/objc/AppRTCMobile/ARDAppClient.m
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/examples/objc/AppRTCMobile/ARDAppClient.m">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">5 chunks</td>
+<td style="white-space: nowrap">+12 lines, -1 line</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">A</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350010">
+            webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+18 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">A</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350011">
+            webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+48 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350012">
+            webrtc/examples/objc/AppRTCMobile/ios/ARDAppDelegate.m
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/examples/objc/AppRTCMobile/ios/ARDAppDelegate.m">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+2 lines, -1 line</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350014">
+            webrtc/modules/pacing/paced_sender.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/modules/pacing/paced_sender.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+7 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350013">
+            webrtc/modules/pacing/paced_sender.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/modules/pacing/paced_sender.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">3 chunks</td>
+<td style="white-space: nowrap">+8 lines, -4 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350015">
+            webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+6 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350017">
+            webrtc/pc/peerconnection.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/pc/peerconnection.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+3 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350016">
+            webrtc/pc/peerconnection.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/pc/peerconnection.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+13 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350018">
+            webrtc/rtc_base/BUILD.gn
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/rtc_base/BUILD.gn">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+2 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">A</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350020">
+            webrtc/rtc_base/bitrateallocationstrategy.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/rtc_base/bitrateallocationstrategy.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+101 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">A</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350019">
+            webrtc/rtc_base/bitrateallocationstrategy.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/rtc_base/bitrateallocationstrategy.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+124 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350021">
+            webrtc/sdk/BUILD.gn
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/sdk/BUILD.gn">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+2 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">A</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350022">
+            webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+28 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350023">
+            webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCPeerConnection.mm
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCPeerConnection.mm">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+9 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">A</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350024">
+            webrtc/sdk/objc/Framework/Headers/WebRTC/RTCBitrateAllocationStrategy.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/sdk/objc/Framework/Headers/WebRTC/RTCBitrateAllocationStrategy.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+33 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350025">
+            webrtc/sdk/objc/Framework/Headers/WebRTC/RTCPeerConnection.h
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/sdk/objc/Framework/Headers/WebRTC/RTCPeerConnection.h">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">2 chunks</td>
+<td style="white-space: nowrap">+4 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350026">
+            webrtc/video/video_send_stream.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/video/video_send_stream.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">3 chunks</td>
+<td style="white-space: nowrap">+3 lines, -3 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+<tr name="patch">
+<td class="first" width="14"><img height="9" src="/static/closedtriangle.gif" style="visibility: hidden;" width="12"/></td>
+<td style="white-space: nowrap">M</td>
+<td>
+<a class="noul" href="/2996643002/patch/340001/350027">
+            webrtc/voice_engine/channel.cc
+          </a>
+</td>
+<td>
+<a class="noul" href="/2996643002/diff/340001/webrtc/voice_engine/channel.cc">
+            View
+          </a>
+</td>
+
+<td style="white-space: nowrap">1 chunk</td>
+<td style="white-space: nowrap">+4 lines, -0 lines</td>
+<td style="white-space: nowrap">
+          
+            0 comments
+            
+            
+          
+        </td>
+
+</tr>
+</table>
+<p>
+<i>Depends on Patchset:</i>
+</p><div>
+<a href="/2954903002#ps60001">
+            Issue 2954903002 Patch 60001
+          </a>
+</div>
+</div>
+</div>
+<script language="JavaScript" type="text/javascript">
+         <!--
+         var lastPSId = 340001;
+         // -->
+       </script>
+<h3>
+<a class="toggled-section opentriangle" href="javascript:M_toggleSection('messages')" id="messages-pointer">
+      Messages
+    </a>
+</h3>
+<div><i>
+    Total messages: 31 (7 generated)
+    </i></div>
+<div id="messages">
+<div style="margin-bottom: .5em;">
+<a href="javascript:M_expandAllVisibleComments('cl', 31)">
+        Expand Messages</a>
+      |
+      <a href="javascript:M_collapseAllVisibleComments('cl', 31)">
+        Collapse Messages</a>
+      
+      |
+      <a href="javascript:M_showGeneratedComments(31)">
+        Show Generated Messages</a>
+      |
+      <a href="javascript:M_hideGeneratedComments(31)">
+        Hide Generated Messages</a>
+</div>
+<div class="message generated" id="generated-msg1" name="0" style="display: none">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(0)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-0" style="white-space: nowrap; overflow: hidden;">
+                          Description was changed from ========== BWE allocation strategy BUG=None ========== to ========== BWE allocation strategy ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 9 months ago
+		(2017-08-08 15:08:23 UTC)
+                <a href="#msg1">#1</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-0" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-0">Description was changed from
+
+==========
+BWE allocation strategy
+
+BUG=None
+==========
+
+to
+
+==========
+BWE allocation strategy allows controlling of bitrate allocation with WEBRTC
+external logic.
+
+BUG=None
+==========</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message generated" id="generated-msg2" name="1" style="display: none">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(1)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-1" style="white-space: nowrap; overflow: hidden;">
+                          Description was changed from ========== BWE allocation strategy allows controlling of bitrate allocation with WEBRTC ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 9 months ago
+		(2017-08-11 11:06:50 UTC)
+                <a href="#msg2">#2</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-1" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-1">Description was changed from
+
+==========
+BWE allocation strategy allows controlling of bitrate allocation with WEBRTC
+external logic.
+
+BUG=None
+==========
+
+to
+
+==========
+BWE allocation strategy allows controlling of bitrate allocation with WEBRTC
+external logic.
+
+This CL implements the main logic and IOS appRTC integration.
+
+Unit tests and Android appRTC will be in separate CL.
+
+BUG=None
+==========</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message generated" id="generated-msg3" name="2" style="display: none">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(2)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-2" style="white-space: nowrap; overflow: hidden;">
+                          alexnarest@webrtc.org changed reviewers: + stefan@webrtc.org
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 9 months ago
+		(2017-08-11 11:09:32 UTC)
+                <a href="#msg3">#3</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-2" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-2"><a href="mailto:alexnarest@webrtc.org">alexnarest@webrtc.org</a> changed reviewers:
++ <a href="mailto:stefan@webrtc.org">stefan@webrtc.org</a></pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg4" name="3">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(3)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>stefan-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-3" style="white-space: nowrap; overflow: hidden;">
+                          I've taken a look at the high level and have some early comments. https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnectioninterface.h File ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 9 months ago
+		(2017-08-14 07:46:03 UTC)
+                <a href="#msg4">#4</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-3" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-3">I've taken a look at the high level and have some early comments.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnectioninterface.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnection...</a>
+File webrtc/api/peerconnectioninterface.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnectioninterface.h#newcode765" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnection...</a>
+webrtc/api/peerconnectioninterface.h:765: virtual RTCError
+SetBitrateAllocationStrategy(
+I would prefer if we could pass the allocation strategy to PeerConnection and
+Call upon creation via the constructor instead of using a setter. It's easier to
+see life time, and doesn't require locks.
+
+It should be doable by adding an argument to this method:
+<a href="https://cs.chromium.org/chromium/src/third_party/webrtc/pc/peerconnectionfactory.cc?sq=package:chromium&amp;dr=CSs&amp;l=242" rel="nofollow">https://cs.chromium.org/chromium/src/third_party/webrtc/pc/peerconnectionfact...</a>
+
+WDYT?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/i...</a>
+File webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h#newcode459" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/i...</a>
+webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h:459: virtual void
+AccountForAudioPackets(bool account_for_audio) = 0;
+SetAccountForAudioPackets
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework...</a>
+File
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm
+(right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm#newcode2" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework...</a>
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm:2:
+*  Copyright 2015 The WebRTC project authors. All Rights Reserved.
+2017
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/channel.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/chann...</a>
+File webrtc/voice_engine/channel.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/channel.cc#newcode324" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/chann...</a>
+webrtc/voice_engine/channel.cc:324: void AccountForAudioPackets(bool
+account_for_audio) override {
+I don't think this should ever be called as it's a proxy that only RtpRtcp uses
+to access the real RtpPacketSender once it's available. RtpRtcp never calls this
+method.
+
+Maybe change to RTC_NOTREACHED() instead?</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg5" name="4">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(4)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-4" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnectioninterface.h File webrtc/api/peerconnectioninterface.h (right): https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnectioninterface.h#newcode765 webrtc/api/peerconnectioninterface.h:765: virtual RTCError SetBitrateAllocationStrategy( On 2017/08/14 07:46:03, stefan-webrtc wrote: &gt; ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 9 months ago
+		(2017-08-15 06:02:37 UTC)
+                <a href="#msg5">#5</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-4" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-4"><a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnectioninterface.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnection...</a>
+File webrtc/api/peerconnectioninterface.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnectioninterface.h#newcode765" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/api/peerconnection...</a>
+webrtc/api/peerconnectioninterface.h:765: virtual RTCError
+SetBitrateAllocationStrategy(
+On 2017/08/14 07:46:03, stefan-webrtc wrote:
+&gt; I would prefer if we could pass the allocation strategy to PeerConnection and
+&gt; Call upon creation via the constructor instead of using a setter. It's easier
+to
+&gt; see life time, and doesn't require locks.
+&gt; 
+&gt; It should be doable by adding an argument to this method:
+&gt;
+<a href="https://cs.chromium.org/chromium/src/third_party/webrtc/pc/peerconnectionfactory.cc?sq=package:chromium&amp;dr=CSs&amp;l=242" rel="nofollow">https://cs.chromium.org/chromium/src/third_party/webrtc/pc/peerconnectionfact...</a>
+&gt; 
+&gt; WDYT?
+
+Helper would let users to change strategies during a call. For example audio
+only hangout session may not need a custom strategy but as soon as video/screen
+share tracks are added it may want to change allocations. Having strategy
+allocated in constructor will require users to implement allocations even for
+the cases the default implementation is ok.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/i...</a>
+File webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h#newcode459" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/modules/rtp_rtcp/i...</a>
+webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h:459: virtual void
+AccountForAudioPackets(bool account_for_audio) = 0;
+On 2017/08/14 07:46:03, stefan-webrtc wrote:
+&gt; SetAccountForAudioPackets
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework...</a>
+File
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm
+(right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm#newcode2" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/sdk/objc/Framework...</a>
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm:2:
+*  Copyright 2015 The WebRTC project authors. All Rights Reserved.
+On 2017/08/14 07:46:03, stefan-webrtc wrote:
+&gt; 2017
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/channel.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/chann...</a>
+File webrtc/voice_engine/channel.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/channel.cc#newcode324" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/40001/webrtc/voice_engine/chann...</a>
+webrtc/voice_engine/channel.cc:324: void AccountForAudioPackets(bool
+account_for_audio) override {
+On 2017/08/14 07:46:03, stefan-webrtc wrote:
+&gt; I don't think this should ever be called as it's a proxy that only RtpRtcp
+uses
+&gt; to access the real RtpPacketSender once it's available. RtpRtcp never calls
+this
+&gt; method.
+&gt; 
+&gt; Maybe change to RTC_NOTREACHED() instead?
+
+Done.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message generated" id="generated-msg6" name="5" style="display: none">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(5)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>stefan-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-5" style="white-space: nowrap; overflow: hidden;">
+                          stefan@webrtc.org changed reviewers: + nisse@webrtc.org
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 9 months ago
+		(2017-08-17 13:49:43 UTC)
+                <a href="#msg6">#6</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-5" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-5"><a href="mailto:stefan@webrtc.org">stefan@webrtc.org</a> changed reviewers:
++ <a href="mailto:nisse@webrtc.org">nisse@webrtc.org</a></pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg7" name="6">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(6)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>stefan-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-6" style="white-space: nowrap; overflow: hidden;">
+                          Nisse, would you mind helping out with the review of this?
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 9 months ago
+		(2017-08-17 13:49:44 UTC)
+                <a href="#msg7">#7</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-6" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-6">Nisse, would you mind helping out with the review of this?</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg8" name="7">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(7)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>nisse-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-7" style="white-space: nowrap; overflow: hidden;">
+                          I've had a first look at webrtc/rtc_base/bitrateallocationstrategy.h. I think I need to understand the interfaces ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-08-22 11:46:06 UTC)
+                <a href="#msg8">#8</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-7" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-7">I've had a first look at webrtc/rtc_base/bitrateallocationstrategy.h. I think I
+need to understand the interfaces before I can give any useful feedback on the
+rest of the code.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode34" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:34: TrackConfig(const TrackConfig&amp;
+track_config)
+Use "= default" for the copy constructor, if possible.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode44" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:44: std::string track_id;
+Track ids are unclear to me. How are they assigned, and at which level do they
+belong?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode49" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:49: typedef std::map&lt;std::string,
+TrackConfig&gt; TrackConfigs;
+Seems redundant to have track_ids inside TrackConfig, and also as keys in this
+mapping. If the ids are just to associate passed in config with returned
+allocation, it would be simpler to pass and return vectors, and drop the ids.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode56" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:56: : public
+RefCountedObject&lt;BitrateAllocationStrategyConfig&gt; {
+This inheritance is puzzling to me, a strategy and a strategy conf sounds like
+very different things.
+
+I would have expected a BitrateAllocationStrategyInterface, one or two
+implementations of that interface, and perhaps some convenience base class in
+between, for code sharing.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg9" name="8">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(8)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-8" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h File webrtc/rtc_base/bitrateallocationstrategy.h (right): https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode34 webrtc/rtc_base/bitrateallocationstrategy.h:34: TrackConfig(const TrackConfig&amp; track_config) On 2017/08/22 11:46:05, nisse-webrtc wrote: &gt; ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-08-22 14:52:18 UTC)
+                <a href="#msg9">#9</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-8" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-8"><a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode34" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:34: TrackConfig(const TrackConfig&amp;
+track_config)
+On 2017/08/22 11:46:05, nisse-webrtc wrote:
+&gt; Use "= default" for the copy constructor, if possible.
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode44" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:44: std::string track_id;
+On 2017/08/22 11:46:06, nisse-webrtc wrote:
+&gt; Track ids are unclear to me. How are they assigned, and at which level do they
+&gt; belong?
+
+Track IDs are assigned by the app, for example please look at
+<a href="https://cs.corp.google.com/piper///depot/google3/third_party/webrtc/files/stable/webrtc/examples/objc/AppRTCMobile/ARDAppClient.m?rcl=162934206&amp;l=50" rel="nofollow">https://cs.corp.google.com/piper///depot/google3/third_party/webrtc/files/sta...</a>.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode49" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:49: typedef std::map&lt;std::string,
+TrackConfig&gt; TrackConfigs;
+On 2017/08/22 11:46:05, nisse-webrtc wrote:
+&gt; Seems redundant to have track_ids inside TrackConfig, and also as keys in this
+&gt; mapping. If the ids are just to associate passed in config with returned
+&gt; allocation, it would be simpler to pass and return vectors, and drop the ids.
+
+It can be done with the vectors but the map saves few lines at
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+line 276
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode56" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:56: : public
+RefCountedObject&lt;BitrateAllocationStrategyConfig&gt; {
+On 2017/08/22 11:46:06, nisse-webrtc wrote:
+&gt; This inheritance is puzzling to me, a strategy and a strategy conf sounds like
+&gt; very different things.
+&gt; 
+&gt; I would have expected a BitrateAllocationStrategyInterface, one or two
+&gt; implementations of that interface, and perhaps some convenience base class in
+&gt; between, for code sharing.
+
+Will renaming BitrateAllocationStrategyConfig to
+BitrateAllocationStrategyInterface and BitrateAllocationStrategy to
+BitrateAllocationStrategyBase make things clear?</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg10" name="9">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(9)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>nisse-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-9" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc File webrtc/call/bitrate_allocator.cc (right): https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc#newcode272 webrtc/call/bitrate_allocator.cc:272: (std::stringstream() Converting a pointer to a string and using ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-08-22 15:23:34 UTC)
+                <a href="#msg10">#10</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-9" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-9"><a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc#newcode272" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:272: (std::stringstream()
+Converting a pointer to a string and using it as id seems awkward. Can't we
+leave the id empty if the application didn't assign it?
+
+Also use of std::stringstream is discouraged.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc#newcode276" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:276: track_configs[observer_config.track_id] =
+Could we rearrange the code to eliminate this copying into track_configs? Can we
+rearrange things so that a reference to |bitrate_observer_configs_| is passed
+directly to -&gt;AllocateBitrates below? 
+
+To me, it seems that using vectors rather than mappings as input and output to
+AllocateBitrates would make things simpler.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode49" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:49: typedef std::map&lt;std::string,
+TrackConfig&gt; TrackConfigs;
+On 2017/08/22 14:52:17, alexnarest wrote:
+&gt; On 2017/08/22 11:46:05, nisse-webrtc wrote:
+&gt; &gt; Seems redundant to have track_ids inside TrackConfig, and also as keys in
+this
+&gt; &gt; mapping. If the ids are just to associate passed in config with returned
+&gt; &gt; allocation, it would be simpler to pass and return vectors, and drop the
+ids.
+&gt; 
+&gt; It can be done with the vectors but the map saves few lines at
+&gt;
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+&gt; line 276
+
+Not sure. See my comments on that place.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode56" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:56: : public
+RefCountedObject&lt;BitrateAllocationStrategyConfig&gt; {
+On 2017/08/22 14:52:17, alexnarest wrote:
+&gt; On 2017/08/22 11:46:06, nisse-webrtc wrote:
+&gt; &gt; This inheritance is puzzling to me, a strategy and a strategy conf sounds
+like
+&gt; &gt; very different things.
+&gt; &gt; 
+&gt; &gt; I would have expected a BitrateAllocationStrategyInterface, one or two
+&gt; &gt; implementations of that interface, and perhaps some convenience base class
+in
+&gt; &gt; between, for code sharing.
+&gt; 
+&gt; Will renaming BitrateAllocationStrategyConfig to
+&gt; BitrateAllocationStrategyInterface and BitrateAllocationStrategy to
+&gt; BitrateAllocationStrategyBase make things clear?
+
+Sounds good. But don't do the Base class unless there really is a lot code it
+makes sense to share between implementations of the interface.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg11" name="10">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(10)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-10" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc File webrtc/call/bitrate_allocator.cc (right): https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc#newcode272 webrtc/call/bitrate_allocator.cc:272: (std::stringstream() On 2017/08/22 15:23:33, nisse-webrtc wrote: &gt; Converting a ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-08-31 18:40:27 UTC)
+                <a href="#msg11">#11</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-10" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-10"><a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc#newcode272" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:272: (std::stringstream()
+On 2017/08/22 15:23:33, nisse-webrtc wrote:
+&gt; Converting a pointer to a string and using it as id seems awkward. Can't we
+&gt; leave the id empty if the application didn't assign it?
+&gt; 
+&gt; Also use of std::stringstream is discouraged.
+
+Track ID should not be empty because strategies do not know observers and the
+track ID is the only way for them address a specific track.
+
+Track ID uniqueness check added and pointer is not used.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc#newcode276" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:276: track_configs[observer_config.track_id] =
+On 2017/08/22 15:23:33, nisse-webrtc wrote:
+&gt; Could we rearrange the code to eliminate this copying into track_configs? Can
+we
+&gt; rearrange things so that a reference to |bitrate_observer_configs_| is passed
+&gt; directly to -&gt;AllocateBitrates below? 
+&gt; 
+&gt; To me, it seems that using vectors rather than mappings as input and output to
+&gt; AllocateBitrates would make things simpler.
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode49" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:49: typedef std::map&lt;std::string,
+TrackConfig&gt; TrackConfigs;
+On 2017/08/22 15:23:34, nisse-webrtc wrote:
+&gt; On 2017/08/22 14:52:17, alexnarest wrote:
+&gt; &gt; On 2017/08/22 11:46:05, nisse-webrtc wrote:
+&gt; &gt; &gt; Seems redundant to have track_ids inside TrackConfig, and also as keys in
+&gt; this
+&gt; &gt; &gt; mapping. If the ids are just to associate passed in config with returned
+&gt; &gt; &gt; allocation, it would be simpler to pass and return vectors, and drop the
+&gt; ids.
+&gt; &gt; 
+&gt; &gt; It can be done with the vectors but the map saves few lines at
+&gt; &gt;
+&gt;
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/call/bitrate_allo...</a>
+&gt; &gt; line 276
+&gt; 
+&gt; Not sure. See my comments on that place.
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode56" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/100001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:56: : public
+RefCountedObject&lt;BitrateAllocationStrategyConfig&gt; {
+On 2017/08/22 15:23:34, nisse-webrtc wrote:
+&gt; On 2017/08/22 14:52:17, alexnarest wrote:
+&gt; &gt; On 2017/08/22 11:46:06, nisse-webrtc wrote:
+&gt; &gt; &gt; This inheritance is puzzling to me, a strategy and a strategy conf sounds
+&gt; like
+&gt; &gt; &gt; very different things.
+&gt; &gt; &gt; 
+&gt; &gt; &gt; I would have expected a BitrateAllocationStrategyInterface, one or two
+&gt; &gt; &gt; implementations of that interface, and perhaps some convenience base class
+&gt; in
+&gt; &gt; &gt; between, for code sharing.
+&gt; &gt; 
+&gt; &gt; Will renaming BitrateAllocationStrategyConfig to
+&gt; &gt; BitrateAllocationStrategyInterface and BitrateAllocationStrategy to
+&gt; &gt; BitrateAllocationStrategyBase make things clear?
+&gt; 
+&gt; Sounds good. But don't do the Base class unless there really is a lot code it
+&gt; makes sense to share between implementations of the interface.
+
+Done.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg12" name="11">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(11)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-11" style="white-space: nowrap; overflow: hidden;">
+                          TrackAllocations changed to vector.
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-04 15:46:08 UTC)
+                <a href="#msg12">#12</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-11" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-11">TrackAllocations changed to vector.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg13" name="12">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(12)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>stefan-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-12" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/200001/webrtc/audio/audio_send_stream.cc File webrtc/audio/audio_send_stream.cc (right): https://codereview.webrtc.org/2996643002/diff/200001/webrtc/audio/audio_send_stream.cc#newcode238 webrtc/audio/audio_send_stream.cc:238: // Audio BWE is enabled End with . https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-05 10:42:48 UTC)
+                <a href="#msg13">#13</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-12" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-12"><a href="https://codereview.webrtc.org/2996643002/diff/200001/webrtc/audio/audio_send_stream.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/200001/webrtc/audio/audio_send_...</a>
+File webrtc/audio/audio_send_stream.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/200001/webrtc/audio/audio_send_stream.cc#newcode238" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/200001/webrtc/audio/audio_send_...</a>
+webrtc/audio/audio_send_stream.cc:238: // Audio BWE is enabled
+End with .
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode270" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:270: allocation[observer_config-&gt;observer] =
+*track_allocations_it++;
+Increment on a separate line for better readability.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/App...</a>
+File webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm#newcode25" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/App...</a>
+webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm:25:
+std::string(audioTrackId.UTF8String),
+These lines look too long.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection.cc</a>
+File webrtc/pc/peerconnection.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection.cc#newcode1291" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection...</a>
+webrtc/pc/peerconnection.cc:1291: rtc::Thread* worker_thread =
+factory_-&gt;worker_thread();
+Do we have to invoke SetBitrateAllocationStrategy on the worker thread if we
+anyway make sure to do all the work on the worker_queue_ inside that method?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode28" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:28:
+BitrateAllocationStrategy::DistributeBitratesEvenly(
+This code is coming from BitrateAllocator, right? Just so that I know whether to
+review it in detail or not.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode24" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:24: // Plugable strategy allows
+configuration of bitrate allocation per media track
+End with .
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framewor...</a>
+File
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm
+(right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm#newcode20" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framewor...</a>
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm:20:
+-
+(instancetype)initWith:(rtc::scoped_refptr&lt;rtc::BitrateAllocationStrategy&gt;)strategy
+{
+Line length. Or perhaps longer lines are allowed in the objc style guide?</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg14" name="13">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(13)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>nisse-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-13" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc File webrtc/call/bitrate_allocator.cc (right): https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92 webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config = static_cast&lt;ObserverConfig*&gt;(track_config.get()); It not so nice to ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-05 11:03:46 UTC)
+                <a href="#msg14">#14</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-13" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-13"><a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config =
+static_cast&lt;ObserverConfig*&gt;(track_config.get());
+It not so nice to have these static casts everywhere bitrate_observer_configs_
+is accessed. If it is safe, then you should be able to change the type of
+|bitrate_observer_configs_| to a std::vector&lt;std::unique_ptr&lt;ObserverConfig&gt;&gt;.
+
+Hmm, or would you need to convert it to a
+std::vector&lt;std::unique_ptr&lt;TrackConfig&gt;&gt; elsewhere? If there's a problem with
+that, I think we should consult one one of our C++ experts to see if we can find
+a reasonable way to avoid the type casts.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode262" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:262: bitrate, bitrate_observer_configs_);
+You could consider using ArrayView as argument type for AllocateBitrates (see
+rtc_base/array_view.h). Not sure whether or not that would help with the typing,
+though.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/paced_sender.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/pa...</a>
+File webrtc/modules/pacing/paced_sender.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/paced_sender.h#newcode121" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/pa...</a>
+webrtc/modules/pacing/paced_sender.h:121: void SetAccountForAudioPackets(bool
+account_for_audio) override;
+Unclear to me how this change is related to the BWE strategy?
+
+It's preferable to split out independent changes to their own cls, to ease
+review and testing, but I don't insist that you do that here.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode47" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:47: typedef
+std::vector&lt;std::unique_ptr&lt;TrackConfig&gt;&gt; TrackConfigs;
+It's recommended to avoid convenience aliases. See go/totw/137</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message generated" id="generated-msg15" name="14" style="display: none">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(14)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-14" style="white-space: nowrap; overflow: hidden;">
+                          alexnarest@webrtc.org changed reviewers: + deadbeef@webrtc.org
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-05 13:37:44 UTC)
+                <a href="#msg15">#15</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-14" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-14"><a href="mailto:alexnarest@webrtc.org">alexnarest@webrtc.org</a> changed reviewers:
++ <a href="mailto:deadbeef@webrtc.org">deadbeef@webrtc.org</a></pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg16" name="15">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(15)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-15" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc File webrtc/call/bitrate_allocator.cc (right): https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92 webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config = static_cast&lt;ObserverConfig*&gt;(track_config.get()); On 2017/09/05 11:03:46, nisse-webrtc wrote: ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-05 13:37:46 UTC)
+                <a href="#msg16">#16</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-15" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-15"><a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config =
+static_cast&lt;ObserverConfig*&gt;(track_config.get());
+On 2017/09/05 11:03:46, nisse-webrtc wrote:
+&gt; It not so nice to have these static casts everywhere bitrate_observer_configs_
+&gt; is accessed. If it is safe, then you should be able to change the type of
+&gt; |bitrate_observer_configs_| to a std::vector&lt;std::unique_ptr&lt;ObserverConfig&gt;&gt;.
+&gt; 
+&gt; Hmm, or would you need to convert it to a
+&gt; std::vector&lt;std::unique_ptr&lt;TrackConfig&gt;&gt; elsewhere? If there's a problem with
+&gt; that, I think we should consult one one of our C++ experts to see if we can
+find
+&gt; a reasonable way to avoid the type casts.
+
+TrackConfig is visible at BitrateAllocationStrategy and does not have observer
+field. ObserverConfig inherits TrackConfig to reuse common fields and add
+observer. The collection bitrate_observer_configs_ is passed to
+BitrateAllocationStrategy as it is. This is the reason the collection is
+TrackConfig based.
+I'm not aware of a way to downcast without a cast.
+
+We could hide cast into some utility class that would implement the conversion
+but it still would cast. I do not think this would be nice to hide the cast.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode262" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:262: bitrate, bitrate_observer_configs_);
+On 2017/09/05 11:03:46, nisse-webrtc wrote:
+&gt; You could consider using ArrayView as argument type for AllocateBitrates (see
+&gt; rtc_base/array_view.h). Not sure whether or not that would help with the
+typing,
+&gt; though.
+
+ArrayView does not implement the needed conversion
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode270" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:270: allocation[observer_config-&gt;observer] =
+*track_allocations_it++;
+On 2017/09/05 10:42:47, stefan-webrtc wrote:
+&gt; Increment on a separate line for better readability.
+
+git CL format does not like it on the separate line and LINT Is getting
+confused, so I'll keep it as format likes it.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/App...</a>
+File webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm#newcode25" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/examples/objc/App...</a>
+webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm:25:
+std::string(audioTrackId.UTF8String),
+On 2017/09/05 10:42:47, stefan-webrtc wrote:
+&gt; These lines look too long.
+
+git CL format and presubmit checks did not complain about it. Probably it is ok.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/paced_sender.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/pa...</a>
+File webrtc/modules/pacing/paced_sender.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/paced_sender.h#newcode121" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/modules/pacing/pa...</a>
+webrtc/modules/pacing/paced_sender.h:121: void SetAccountForAudioPackets(bool
+account_for_audio) override;
+On 2017/09/05 11:03:46, nisse-webrtc wrote:
+&gt; Unclear to me how this change is related to the BWE strategy?
+&gt; 
+&gt; It's preferable to split out independent changes to their own cls, to ease
+&gt; review and testing, but I don't insist that you do that here.
+
+The strategy allows us to enable audio BWE for video calls and as soon as it
+will be enabled it will make sense to account for audio packets.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection.cc</a>
+File webrtc/pc/peerconnection.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection.cc#newcode1291" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/pc/peerconnection...</a>
+webrtc/pc/peerconnection.cc:1291: rtc::Thread* worker_thread =
+factory_-&gt;worker_thread();
+On 2017/09/05 10:42:47, stefan-webrtc wrote:
+&gt; Do we have to invoke SetBitrateAllocationStrategy on the worker thread if we
+&gt; anyway make sure to do all the work on the worker_queue_ inside that method?
+
+It looks like worker_thread and worker_queue_ are two different things. It could
+be worker_thread is still needed here because of RTC_DCHECK(call_.get())
+
+Probably deadbeef@ will know better.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode28" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:28:
+BitrateAllocationStrategy::DistributeBitratesEvenly(
+On 2017/09/05 10:42:47, stefan-webrtc wrote:
+&gt; This code is coming from BitrateAllocator, right? Just so that I know whether
+to
+&gt; review it in detail or not.
+
+It is not copy/paste but the logic is similar.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode24" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:24: // Plugable strategy allows
+configuration of bitrate allocation per media track
+On 2017/09/05 10:42:48, stefan-webrtc wrote:
+&gt; End with .
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode47" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:47: typedef
+std::vector&lt;std::unique_ptr&lt;TrackConfig&gt;&gt; TrackConfigs;
+On 2017/09/05 11:03:46, nisse-webrtc wrote:
+&gt; It's recommended to avoid convenience aliases. See go/totw/137
+
+I agree about TrackAllocations and removed it.
+I think TrackConfigs somewhere on the borderline  and would prefer to keep it if
+you do not mind.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framewor...</a>
+File
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm
+(right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm#newcode20" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/sdk/objc/Framewor...</a>
+webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm:20:
+-
+(instancetype)initWith:(rtc::scoped_refptr&lt;rtc::BitrateAllocationStrategy&gt;)strategy
+{
+On 2017/09/05 10:42:48, stefan-webrtc wrote:
+&gt; Line length. Or perhaps longer lines are allowed in the objc style guide?
+
+Seems OK for Obj-C</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg17" name="16">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(16)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>kwiberg-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-16" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc File webrtc/call/bitrate_allocator.cc (right): https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92 webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config = static_cast&lt;ObserverConfig*&gt;(track_config.get()); On 2017/09/05 13:37:45, alexnarest wrote: ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-06 08:49:46 UTC)
+                <a href="#msg17">#17</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-16" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-16"><a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config =
+static_cast&lt;ObserverConfig*&gt;(track_config.get());
+On 2017/09/05 13:37:45, alexnarest wrote:
+&gt; On 2017/09/05 11:03:46, nisse-webrtc wrote:
+&gt; &gt; It not so nice to have these static casts everywhere
+bitrate_observer_configs_
+&gt; &gt; is accessed. If it is safe, then you should be able to change the type of
+&gt; &gt; |bitrate_observer_configs_| to a
+std::vector&lt;std::unique_ptr&lt;ObserverConfig&gt;&gt;.
+&gt; &gt; 
+&gt; &gt; Hmm, or would you need to convert it to a
+&gt; &gt; std::vector&lt;std::unique_ptr&lt;TrackConfig&gt;&gt; elsewhere? If there's a problem
+with
+&gt; &gt; that, I think we should consult one one of our C++ experts to see if we can
+&gt; find
+&gt; &gt; a reasonable way to avoid the type casts.
+&gt; 
+&gt; TrackConfig is visible at BitrateAllocationStrategy and does not have observer
+&gt; field. ObserverConfig inherits TrackConfig to reuse common fields and add
+&gt; observer. The collection bitrate_observer_configs_ is passed to
+&gt; BitrateAllocationStrategy as it is. This is the reason the collection is
+&gt; TrackConfig based.
+&gt; I'm not aware of a way to downcast without a cast.
+&gt; 
+&gt; We could hide cast into some utility class that would implement the conversion
+&gt; but it still would cast. I do not think this would be nice to hide the cast.
+
++1 to what nisse@ said about downcasting. It's really nice to not have to do it.
+Also, having a unique_ptr&lt;BitrateAllocationStrategy::TrackConfig&gt; owning an
+ObserverConfig is not safe, since BitrateAllocationStrategy::TrackConfig's
+destructor is not virtual; the unique_ptr will destroy just the base class, not
+the derived class. Currently, it happens to be the case that the fields added by
+ObserverConfig are all trivially destructible so that it works anyway, but as
+soon as a non-trivially destructible field is added, its destructor will
+silently not get called.
+
+I would propose that bitrate_observer_configs_ should be e.g. an
+std::vector&lt;ObserverConfig&gt;; you can then *up*cast pointers to its elements to
+BitrateAllocationStrategy::TrackConfig* when you need to.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg18" name="17">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(17)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>nisse-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-17" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc File webrtc/call/bitrate_allocator.cc (right): https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92 webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config = static_cast&lt;ObserverConfig*&gt;(track_config.get()); On 2017/09/06 08:49:46, kwiberg-webrtc wrote: ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-06 09:04:02 UTC)
+                <a href="#msg18">#18</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-17" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-17"><a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config =
+static_cast&lt;ObserverConfig*&gt;(track_config.get());
+On 2017/09/06 08:49:46, kwiberg-webrtc wrote:
+&gt; On 2017/09/05 13:37:45, alexnarest wrote:
+&gt; &gt; On 2017/09/05 11:03:46, nisse-webrtc wrote:
+&gt; &gt; &gt; It not so nice to have these static casts everywhere
+&gt; bitrate_observer_configs_
+&gt; &gt; &gt; is accessed. If it is safe, then you should be able to change the type of
+&gt; &gt; &gt; |bitrate_observer_configs_| to a
+&gt; std::vector&lt;std::unique_ptr&lt;ObserverConfig&gt;&gt;.
+&gt; &gt; &gt; 
+&gt; &gt; &gt; Hmm, or would you need to convert it to a
+&gt; &gt; &gt; std::vector&lt;std::unique_ptr&lt;TrackConfig&gt;&gt; elsewhere? If there's a problem
+&gt; with
+&gt; &gt; &gt; that, I think we should consult one one of our C++ experts to see if we
+can
+&gt; &gt; find
+&gt; &gt; &gt; a reasonable way to avoid the type casts.
+&gt; &gt; 
+&gt; &gt; TrackConfig is visible at BitrateAllocationStrategy and does not have
+observer
+&gt; &gt; field. ObserverConfig inherits TrackConfig to reuse common fields and add
+&gt; &gt; observer. The collection bitrate_observer_configs_ is passed to
+&gt; &gt; BitrateAllocationStrategy as it is. This is the reason the collection is
+&gt; &gt; TrackConfig based.
+&gt; &gt; I'm not aware of a way to downcast without a cast.
+&gt; &gt; 
+&gt; &gt; We could hide cast into some utility class that would implement the
+conversion
+&gt; &gt; but it still would cast. I do not think this would be nice to hide the cast.
+&gt; 
+&gt; +1 to what nisse@ said about downcasting. It's really nice to not have to do
+it.
+&gt; Also, having a unique_ptr&lt;BitrateAllocationStrategy::TrackConfig&gt; owning an
+&gt; ObserverConfig is not safe, since BitrateAllocationStrategy::TrackConfig's
+&gt; destructor is not virtual; the unique_ptr will destroy just the base class,
+not
+&gt; the derived class. Currently, it happens to be the case that the fields added
+by
+&gt; ObserverConfig are all trivially destructible so that it works anyway, but as
+&gt; soon as a non-trivially destructible field is added, its destructor will
+&gt; silently not get called.
+&gt; 
+&gt; I would propose that bitrate_observer_configs_ should be e.g. an
+&gt; std::vector&lt;ObserverConfig&gt;; you can then *up*cast pointers to its elements to
+&gt; BitrateAllocationStrategy::TrackConfig* when you need to.
+
+And we'd then need to change the signature of the AllocateBitrates method. I see
+two reasonable options:
+
+1. Take an ArrayView&lt;const TrackConfig*&gt;. Has the drawback that we'd 
+   need to construct an array or vector of pointers, either for each
+   call, or cached in some way. But at least we wouldn't need to copy
+   the objects.
+
+2. A pointer to an interface a method GetTrackConfig(int index), 
+   which could be implemented by returning a pointer directly into
+   the std::Vector&lt;ObserverConfig&gt;.
+
+There's also a third alternative: keep a std::vector&lt;TrackConfig&gt;, pass a
+reference to it as an ArrayView&lt;TrackConfig&gt;, and use a *separate* vector for
+storing the additional per-track information.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode25" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:25: class BitrateAllocationStrategy
+: public RefCountedObject&lt;RefCountInterface&gt; {
+Just spotted this, you should not inherit RefCountedObject, if you do, that
+blocks cl <a href="https://codereview.webrtc.org/3007973002/" rel="nofollow">https://codereview.webrtc.org/3007973002/</a> which tries to mark it as a
+final class.
+
+Also, not sure this really needs to be refcounted at all. Shouldn't it be owned
+by the application, to manage ownership in any way it sees fit?</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg19" name="18">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(18)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-18" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc File webrtc/call/bitrate_allocator.cc (right): https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92 webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config = static_cast&lt;ObserverConfig*&gt;(track_config.get()); On 2017/09/06 09:04:02, nisse-webrtc wrote: ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-08 17:09:23 UTC)
+                <a href="#msg19">#19</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-18" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-18"><a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allocator.cc#newcode92" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/240001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:92: ObserverConfig* config =
+static_cast&lt;ObserverConfig*&gt;(track_config.get());
+On 2017/09/06 09:04:02, nisse-webrtc wrote:
+&gt; On 2017/09/06 08:49:46, kwiberg-webrtc wrote:
+&gt; &gt; On 2017/09/05 13:37:45, alexnarest wrote:
+&gt; &gt; &gt; On 2017/09/05 11:03:46, nisse-webrtc wrote:
+&gt; &gt; &gt; &gt; It not so nice to have these static casts everywhere
+&gt; &gt; bitrate_observer_configs_
+&gt; &gt; &gt; &gt; is accessed. If it is safe, then you should be able to change the type
+of
+&gt; &gt; &gt; &gt; |bitrate_observer_configs_| to a
+&gt; &gt; std::vector&lt;std::unique_ptr&lt;ObserverConfig&gt;&gt;.
+&gt; &gt; &gt; &gt; 
+&gt; &gt; &gt; &gt; Hmm, or would you need to convert it to a
+&gt; &gt; &gt; &gt; std::vector&lt;std::unique_ptr&lt;TrackConfig&gt;&gt; elsewhere? If there's a
+problem
+&gt; &gt; with
+&gt; &gt; &gt; &gt; that, I think we should consult one one of our C++ experts to see if we
+&gt; can
+&gt; &gt; &gt; find
+&gt; &gt; &gt; &gt; a reasonable way to avoid the type casts.
+&gt; &gt; &gt; 
+&gt; &gt; &gt; TrackConfig is visible at BitrateAllocationStrategy and does not have
+&gt; observer
+&gt; &gt; &gt; field. ObserverConfig inherits TrackConfig to reuse common fields and add
+&gt; &gt; &gt; observer. The collection bitrate_observer_configs_ is passed to
+&gt; &gt; &gt; BitrateAllocationStrategy as it is. This is the reason the collection is
+&gt; &gt; &gt; TrackConfig based.
+&gt; &gt; &gt; I'm not aware of a way to downcast without a cast.
+&gt; &gt; &gt; 
+&gt; &gt; &gt; We could hide cast into some utility class that would implement the
+&gt; conversion
+&gt; &gt; &gt; but it still would cast. I do not think this would be nice to hide the
+cast.
+&gt; &gt; 
+&gt; &gt; +1 to what nisse@ said about downcasting. It's really nice to not have to do
+&gt; it.
+&gt; &gt; Also, having a unique_ptr&lt;BitrateAllocationStrategy::TrackConfig&gt; owning an
+&gt; &gt; ObserverConfig is not safe, since BitrateAllocationStrategy::TrackConfig's
+&gt; &gt; destructor is not virtual; the unique_ptr will destroy just the base class,
+&gt; not
+&gt; &gt; the derived class. Currently, it happens to be the case that the fields
+added
+&gt; by
+&gt; &gt; ObserverConfig are all trivially destructible so that it works anyway, but
+as
+&gt; &gt; soon as a non-trivially destructible field is added, its destructor will
+&gt; &gt; silently not get called.
+&gt; &gt; 
+&gt; &gt; I would propose that bitrate_observer_configs_ should be e.g. an
+&gt; &gt; std::vector&lt;ObserverConfig&gt;; you can then *up*cast pointers to its elements
+to
+&gt; &gt; BitrateAllocationStrategy::TrackConfig* when you need to.
+&gt; 
+&gt; And we'd then need to change the signature of the AllocateBitrates method. I
+see
+&gt; two reasonable options:
+&gt; 
+&gt; 1. Take an ArrayView&lt;const TrackConfig*&gt;. Has the drawback that we'd 
+&gt;    need to construct an array or vector of pointers, either for each
+&gt;    call, or cached in some way. But at least we wouldn't need to copy
+&gt;    the objects.
+&gt; 
+&gt; 2. A pointer to an interface a method GetTrackConfig(int index), 
+&gt;    which could be implemented by returning a pointer directly into
+&gt;    the std::Vector&lt;ObserverConfig&gt;.
+&gt; 
+&gt; There's also a third alternative: keep a std::vector&lt;TrackConfig&gt;, pass a
+&gt; reference to it as an ArrayView&lt;TrackConfig&gt;, and use a *separate* vector for
+&gt; storing the additional per-track information. 
+
+I'm not fully agree with the tradeoff between performance (creation of the array
+of pointers on every call) and code beauty (static_cast) but will accept your
+suggestion because in my view the potential impact is small either way.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode25" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/280001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:25: class BitrateAllocationStrategy
+: public RefCountedObject&lt;RefCountInterface&gt; {
+On 2017/09/06 09:04:02, nisse-webrtc wrote:
+&gt; Just spotted this, you should not inherit RefCountedObject, if you do, that
+&gt; blocks cl <a href="https://codereview.webrtc.org/3007973002/" rel="nofollow">https://codereview.webrtc.org/3007973002/</a> which tries to mark it as
+a
+&gt; final class.
+&gt; 
+&gt; Also, not sure this really needs to be refcounted at all. Shouldn't it be
+owned
+&gt; by the application, to manage ownership in any way it sees fit?
+
+I think it is more convenient to app to create the strategy and pass it to API
+rather than maintain it explicitly by setting strategy to null before releasing
+it.  App does not have a lot to do with the strategy on its own.
+
+But it is too small to discuss, I removed ref pointer and added setting to null
+on disconnect.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg20" name="19">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(19)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>Taylor Brandstetter</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-19" style="white-space: nowrap; overflow: hidden;">
+                          I think the code could use some more comments, but overall this looks good. A ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-11 16:55:07 UTC)
+                <a href="#msg20">#20</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-19" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-19">I think the code could use some more comments, but overall this looks good.
+
+A couple process-related comments: can you add unique descriptions when you
+upload patchsets, to help reviewers keep track of which is which? Also, I think
+this is large enough that it deserves its own bug entry (instead of Bug=NONE).
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+File webrtc/api/peerconnectioninterface.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h#newcode776" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+webrtc/api/peerconnectioninterface.h:776: // WEBRTC allocator will be used. May
+be changed during an active session.
+nit: "WebRTC"
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h#newcode778" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+webrtc/api/peerconnectioninterface.h:778: virtual RTCError
+SetBitrateAllocationStrategy(
+nit: "Should be set to null before the strategy is destroyed."
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode44" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:44: return track_allocations;
+Where is "enforce_min_bitrate" used?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode46" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:46: std::multimap&lt;uint32_t, size_t&gt;
+max_bitrate_sorted_configs;
+This logic is a little confusing at first glance; can you add comments where
+applicable?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode95" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:95: sufficient_audio_bitrate_ &lt;=
+audio_track_config-&gt;max_bitrate_bps);
+Is it possible that this DCHECK could be hit due to certain SDP being set? If so
+this situation should be handled more gracefully.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:1: /*
+Not sure if this has been discussed before, but does this belong in rtc_base/ or
+call/?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode25" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:25: // Plugable strategy allows
+configuration of bitrate allocation per media track.
+Would be nice to have a more detailed explanation here.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode27" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:27: public:
+Can you document the arguments to TrackConfig's constructor? I assume
+"enforce_min_bitrate" means "must allocate at least min_bitrate_bps", and
+"track_id" is a MediaStreamTrack ID, but it would be help if this were
+clarified.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode51" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:51: uint32_t available_bitrate);
+If these methods aren't virtual, do they need to be here, or could they be
+implemented in Call internally? Or, if you want to re-use them elsewhere, they
+could just be BitrateAllocationStrategy subclasses.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode53" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:53: virtual std::vector&lt;uint32_t&gt;
+AllocateBitrates(
+Some comments around this would be helpful. Some questions that come to mind:
+What happens if a subclass allocates more than available_bitrate? Or less than
+it? Or violates the minimum, when enforce_min_bitrate is true?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode60" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:60: // Simple allocation strategy
+giving priority to audio at low bitrates.
+Can this comment elaborate a bit more? I'd summarize it as "prioritize audio
+bitrate 100% until sufficient_audio_bitrate is reached, then follow normal
+bitrate allocation algorithm".</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg21" name="20">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(20)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>nisse-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-20" style="white-space: nowrap; overflow: hidden;">
+                          Looks pretty good now. I'd like to see the additional documentation suggested by Taylor. I ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-12 10:39:05 UTC)
+                <a href="#msg21">#21</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-20" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-20">Looks pretty good now. I'd like to see the additional documentation suggested by
+Taylor.
+
+I have one question about the type used to represent a bit rate, we use uint32_t
+almost everywhere, except that call/bitrate_allocator.{h,cc} uses int in a few
+places. Stefan, do you know if there's any good reason for one or the other, or
+if some decision has been made on which type to prefer?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+File webrtc/api/peerconnectioninterface.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h#newcode778" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+webrtc/api/peerconnectioninterface.h:778: virtual RTCError
+SetBitrateAllocationStrategy(
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; nit: "Should be set to null before the strategy is destroyed."
+
+Maybe these comments could make ownership clearer. As far as I understand, the
+current version of this cl, ownership of the strategy stays with the
+application, and the application is responsible for keeping it alive as long as
+any of its peerconnections are using it.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allocator.cc#newcode254" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:254: track_configs;
+Consider allocating a vector of size bitrate_observer_configs_.size() up-front,
+instead of growing it an element at a time. But don't do that now, if it makes
+the code longer or harder to read. There's also std::transform, but unclear to
+me how useful that is.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allocator.cc#newcode262" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:262: ObserverAllocation allocation;
+Not for this cl to fix, but I dislike both the ObserverAllocation alias, and the
+use of a mapping. I think BitrateAllocator::AllocateBitrates could just return a
+vector of integer rates.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message generated" id="generated-msg22" name="21" style="display: none">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(21)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-21" style="white-space: nowrap; overflow: hidden;">
+                          Description was changed from ========== BWE allocation strategy allows controlling of bitrate allocation with WEBRTC ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-13 15:15:03 UTC)
+                <a href="#msg22">#22</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-21" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-21">Description was changed from
+
+==========
+BWE allocation strategy allows controlling of bitrate allocation with WEBRTC
+external logic.
+
+This CL implements the main logic and IOS appRTC integration.
+
+Unit tests and Android appRTC will be in separate CL.
+
+BUG=None
+==========
+
+to
+
+==========
+BWE allocation strategy allows controlling of bitrate allocation with WEBRTC
+external logic.
+
+This CL implements the main logic and IOS appRTC integration.
+
+Unit tests and Android appRTC will be in separate CL.
+
+BUG=8243
+==========</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg23" name="22">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(22)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-22" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h File webrtc/api/peerconnectioninterface.h (right): https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h#newcode776 webrtc/api/peerconnectioninterface.h:776: // WEBRTC allocator will be used. May be changed ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-14 13:08:34 UTC)
+                <a href="#msg23">#23</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-22" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-22"><a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+File webrtc/api/peerconnectioninterface.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h#newcode776" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+webrtc/api/peerconnectioninterface.h:776: // WEBRTC allocator will be used. May
+be changed during an active session.
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; nit: "WebRTC"
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h#newcode778" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+webrtc/api/peerconnectioninterface.h:778: virtual RTCError
+SetBitrateAllocationStrategy(
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; nit: "Should be set to null before the strategy is destroyed."
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectioninterface.h#newcode778" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/api/peerconnectio...</a>
+webrtc/api/peerconnectioninterface.h:778: virtual RTCError
+SetBitrateAllocationStrategy(
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; nit: "Should be set to null before the strategy is destroyed."
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allocator.cc#newcode254" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:254: track_configs;
+On 2017/09/12 10:39:05, nisse-webrtc wrote:
+&gt; Consider allocating a vector of size bitrate_observer_configs_.size()
+up-front,
+&gt; instead of growing it an element at a time. But don't do that now, if it makes
+&gt; the code longer or harder to read. There's also std::transform, but unclear to
+&gt; me how useful that is.
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allocator.cc#newcode262" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:262: ObserverAllocation allocation;
+On 2017/09/12 10:39:05, nisse-webrtc wrote:
+&gt; Not for this cl to fix, but I dislike both the ObserverAllocation alias, and
+the
+&gt; use of a mapping. I think BitrateAllocator::AllocateBitrates could just return
+a
+&gt; vector of integer rates.
+
+Acknowledged.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode44" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:44: return track_allocations;
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; Where is "enforce_min_bitrate" used?
+
+Current implementation does not pause tracks.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode46" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:46: std::multimap&lt;uint32_t, size_t&gt;
+max_bitrate_sorted_configs;
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; This logic is a little confusing at first glance; can you add comments where
+&gt; applicable?
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode95" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:95: sufficient_audio_bitrate_ &lt;=
+audio_track_config-&gt;max_bitrate_bps);
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; Is it possible that this DCHECK could be hit due to certain SDP being set? If
+so
+&gt; this situation should be handled more gracefully.
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:1: /*
+On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; Not sure if this has been discussed before, but does this belong in rtc_base/
+or
+&gt; call/?
+
+I thought rtc_base/ is relevant because this provides both API and basic
+implementation.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode25" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:25: // Plugable strategy allows
+configuration of bitrate allocation per media track.
+On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; Would be nice to have a more detailed explanation here.
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode27" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:27: public:
+On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; Can you document the arguments to TrackConfig's constructor? I assume
+&gt; "enforce_min_bitrate" means "must allocate at least min_bitrate_bps", and
+&gt; "track_id" is a MediaStreamTrack ID, but it would be help if this were
+&gt; clarified.
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode51" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:51: uint32_t available_bitrate);
+On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; If these methods aren't virtual, do they need to be here, or could they be
+&gt; implemented in Call internally? Or, if you want to re-use them elsewhere, they
+&gt; could just be BitrateAllocationStrategy subclasses. 
+
+These are utility methods. Future strategies will use them similarly to
+AudioPriorityBitrateAllocationStrategy.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode53" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:53: virtual std::vector&lt;uint32_t&gt;
+AllocateBitrates(
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; Some comments around this would be helpful. Some questions that come to mind:
+&gt; What happens if a subclass allocates more than available_bitrate? Or less than
+&gt; it? Or violates the minimum, when enforce_min_bitrate is true?
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode60" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:60: // Simple allocation strategy
+giving priority to audio at low bitrates.
+On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; Can this comment elaborate a bit more? I'd summarize it as "prioritize audio
+&gt; bitrate 100% until sufficient_audio_bitrate is reached, then follow normal
+&gt; bitrate allocation algorithm".
+
+Done.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg24" name="23">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(23)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>Taylor Brandstetter</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-23" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc File webrtc/rtc_base/bitrateallocationstrategy.cc (right): https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode44 webrtc/rtc_base/bitrateallocationstrategy.cc:44: return track_allocations; On 2017/09/14 13:08:33, alexnarest wrote: &gt; On ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-15 01:24:41 UTC)
+                <a href="#msg24">#24</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-23" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-23"><a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode44" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:44: return track_allocations;
+On 2017/09/14 13:08:33, alexnarest wrote:
+&gt; On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; &gt; Where is "enforce_min_bitrate" used?
+&gt; 
+&gt; Current implementation does not pause tracks.
+
+Should that be documented in a comment?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode51" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:51: uint32_t available_bitrate);
+On 2017/09/14 13:08:34, alexnarest wrote:
+&gt; On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; &gt; If these methods aren't virtual, do they need to be here, or could they be
+&gt; &gt; implemented in Call internally? Or, if you want to re-use them elsewhere,
+they
+&gt; &gt; could just be BitrateAllocationStrategy subclasses. 
+&gt; 
+&gt; These are utility methods. Future strategies will use them similarly to
+&gt; AudioPriorityBitrateAllocationStrategy. 
+
+I understand. I just think it would be cleaner if they were standalone
+functions, or subclasses of BitrateAllocationStrategy, so that
+BitrateAllocationStrategy can be a pure virtual interface. I don't see the
+reason for them being member functions.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allocator.cc#newcode258" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:258: }
+nit: I think a foreach style loop would still be more readable:
+
+int i = 0;
+for (const auto&amp; c : bitrate_observer_configs_) {
+  track_configs[i++] = &amp;c;
+}
+
+Or you could even do this if you wanna be fancy:
+
+std::transform(bitrate_observer_configs_.begin(), 
+               bitrate_observer_configs_.end(),
+               track_configs.begin(),
+               [](const rtc::BitrateAllocationStrategy::TrackConfig&amp; c) { return
+&amp;c; });
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode46" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:46: // If sum_min_bitrates &lt;
+available_bitrate &gt; sum_max_bitrates allocate
+Is the "&gt;" meant to be a "&lt;"?
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode69" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:69: // enforce_min_bitrate set to
+true are expecting to get min_bitrate_bps.
+nit: Paragraph break here?</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg25" name="24">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(24)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>Taylor Brandstetter</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-24" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h File webrtc/rtc_base/bitrateallocationstrategy.h (right): https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1 webrtc/rtc_base/bitrateallocationstrategy.h:1: /* On 2017/09/14 13:08:34, alexnarest wrote: &gt; On 2017/09/11 ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-15 01:26:21 UTC)
+                <a href="#msg25">#25</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-24" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-24"><a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:1: /*
+On 2017/09/14 13:08:34, alexnarest wrote:
+&gt; On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; &gt; Not sure if this has been discussed before, but does this belong in
+rtc_base/
+&gt; or
+&gt; &gt; call/?
+&gt; 
+&gt; I thought rtc_base/ is relevant because this provides both API and basic
+&gt; implementation.
+
+Something I forgot from the round of comments I just sent: Since this is exposed
+from PeerConnectionInterface, it should actually go in api/. Our end goal is
+make api/ self-contained (not include anything from other directories, even
+rtc_base).</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg26" name="25">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(25)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>nisse-webrtc</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-25" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h File webrtc/rtc_base/bitrateallocationstrategy.h (right): https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1 webrtc/rtc_base/bitrateallocationstrategy.h:1: /* On 2017/09/15 01:26:21, Taylor Brandstetter wrote: &gt; On ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-15 07:05:45 UTC)
+                <a href="#msg26">#26</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-25" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-25"><a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:1: /*
+On 2017/09/15 01:26:21, Taylor Brandstetter wrote:
+&gt; On 2017/09/14 13:08:34, alexnarest wrote:
+&gt; &gt; On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; &gt; &gt; Not sure if this has been discussed before, but does this belong in
+&gt; rtc_base/
+&gt; &gt; or
+&gt; &gt; &gt; call/?
+&gt; &gt; 
+&gt; &gt; I thought rtc_base/ is relevant because this provides both API and basic
+&gt; &gt; implementation.
+&gt; 
+&gt; Something I forgot from the round of comments I just sent: Since this is
+exposed
+&gt; from PeerConnectionInterface, it should actually go in api/. Our end goal is
+&gt; make api/ self-contained (not include anything from other directories, even
+&gt; rtc_base).
+
+Agreed. When moving to api/, be extra careful about good naming. In particular,
+|enforce_min_bitrate| is a bit confusing. Maybe something like |can_pause| (with
+opposite meaning) would be clearer? If this affects code before this cl (I think
+it does), it may make things easier to do it in a separate cl, to be landed
+first.
+
+If the other reviewrs agree, it's also ok with me to leave file in rtc_base in
+this cl, and do a followup cl moving to api/ and tweaking the naming and other
+api cleanup.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode51" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:51: uint32_t available_bitrate);
+On 2017/09/15 01:24:41, Taylor Brandstetter wrote:
+&gt; On 2017/09/14 13:08:34, alexnarest wrote:
+&gt; &gt; On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; &gt; &gt; If these methods aren't virtual, do they need to be here, or could they be
+&gt; &gt; &gt; implemented in Call internally? Or, if you want to re-use them elsewhere,
+&gt; they
+&gt; &gt; &gt; could just be BitrateAllocationStrategy subclasses. 
+&gt; &gt; 
+&gt; &gt; These are utility methods. Future strategies will use them similarly to
+&gt; &gt; AudioPriorityBitrateAllocationStrategy. 
+&gt; 
+&gt; I understand. I just think it would be cleaner if they were standalone
+&gt; functions, or subclasses of BitrateAllocationStrategy, so that
+&gt; BitrateAllocationStrategy can be a pure virtual interface. I don't see the
+&gt; reason for them being member functions.
+
+Are they intended as internal utility functions, or do we really want to
+advertise them to applications?
+
+I think it would be more appropriate with functions or static methods (a static
+method is just a function which is grouped with the class for namespace
+purposes).</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg27" name="26">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(26)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-26" style="white-space: nowrap; overflow: hidden;">
+                          On 2017/09/15 07:05:45, nisse-webrtc wrote: &gt; https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h &gt; File webrtc/rtc_base/bitrateallocationstrategy.h (right): &gt; &gt; https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1 &gt; ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-15 08:29:01 UTC)
+                <a href="#msg27">#27</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-26" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-26">On 2017/09/15 07:05:45, nisse-webrtc wrote:
+&gt;
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+&gt; File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+&gt; 
+&gt;
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode1" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+&gt; webrtc/rtc_base/bitrateallocationstrategy.h:1: /*
+&gt; On 2017/09/15 01:26:21, Taylor Brandstetter wrote:
+&gt; &gt; On 2017/09/14 13:08:34, alexnarest wrote:
+&gt; &gt; &gt; On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; &gt; &gt; &gt; Not sure if this has been discussed before, but does this belong in
+&gt; &gt; rtc_base/
+&gt; &gt; &gt; or
+&gt; &gt; &gt; &gt; call/?
+&gt; &gt; &gt; 
+&gt; &gt; &gt; I thought rtc_base/ is relevant because this provides both API and basic
+&gt; &gt; &gt; implementation.
+&gt; &gt; 
+&gt; &gt; Something I forgot from the round of comments I just sent: Since this is
+&gt; exposed
+&gt; &gt; from PeerConnectionInterface, it should actually go in api/. Our end goal is
+&gt; &gt; make api/ self-contained (not include anything from other directories, even
+&gt; &gt; rtc_base).
+&gt; 
+&gt; Agreed. When moving to api/, be extra careful about good naming. In
+particular,
+&gt; |enforce_min_bitrate| is a bit confusing. Maybe something like |can_pause|
+(with
+&gt; opposite meaning) would be clearer? If this affects code before this cl (I
+think
+&gt; it does), it may make things easier to do it in a separate cl, to be landed
+&gt; first.
+&gt; 
+&gt; If the other reviewrs agree, it's also ok with me to leave file in rtc_base in
+&gt; this cl, and do a followup cl moving to api/ and tweaking the naming and other
+&gt; api cleanup.
+&gt; 
+&gt;
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode51" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+&gt; webrtc/rtc_base/bitrateallocationstrategy.h:51: uint32_t available_bitrate);
+&gt; On 2017/09/15 01:24:41, Taylor Brandstetter wrote:
+&gt; &gt; On 2017/09/14 13:08:34, alexnarest wrote:
+&gt; &gt; &gt; On 2017/09/11 16:55:07, Taylor Brandstetter wrote:
+&gt; &gt; &gt; &gt; If these methods aren't virtual, do they need to be here, or could they
+be
+&gt; &gt; &gt; &gt; implemented in Call internally? Or, if you want to re-use them
+elsewhere,
+&gt; &gt; they
+&gt; &gt; &gt; &gt; could just be BitrateAllocationStrategy subclasses. 
+&gt; &gt; &gt; 
+&gt; &gt; &gt; These are utility methods. Future strategies will use them similarly to
+&gt; &gt; &gt; AudioPriorityBitrateAllocationStrategy. 
+&gt; &gt; 
+&gt; &gt; I understand. I just think it would be cleaner if they were standalone
+&gt; &gt; functions, or subclasses of BitrateAllocationStrategy, so that
+&gt; &gt; BitrateAllocationStrategy can be a pure virtual interface. I don't see the
+&gt; &gt; reason for them being member functions.
+&gt; 
+&gt; Are they intended as internal utility functions, or do we really want to
+&gt; advertise them to applications?
+&gt; 
+&gt; I think it would be more appropriate with functions or static methods (a
+static
+&gt; method is just a function which is grouped with the class for namespace
+&gt; purposes).
+
+I think the applications implementing strategies may find these functions
+useful. Changed to static methods.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message" id="msg28" name="27">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(27)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-27" style="white-space: nowrap; overflow: hidden;">
+                          https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc File webrtc/rtc_base/bitrateallocationstrategy.cc (right): https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode44 webrtc/rtc_base/bitrateallocationstrategy.cc:44: return track_allocations; On 2017/09/15 01:24:41, Taylor Brandstetter wrote: &gt; ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-15 08:29:42 UTC)
+                <a href="#msg28">#28</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-27" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-27"><a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode44" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/300001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:44: return track_allocations;
+On 2017/09/15 01:24:41, Taylor Brandstetter wrote:
+&gt; On 2017/09/14 13:08:33, alexnarest wrote:
+&gt; &gt; On 2017/09/11 16:55:06, Taylor Brandstetter wrote:
+&gt; &gt; &gt; Where is "enforce_min_bitrate" used?
+&gt; &gt; 
+&gt; &gt; Current implementation does not pause tracks.
+&gt; 
+&gt; Should that be documented in a comment?
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allocator.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allo...</a>
+File webrtc/call/bitrate_allocator.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allocator.cc#newcode258" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/call/bitrate_allo...</a>
+webrtc/call/bitrate_allocator.cc:258: }
+On 2017/09/15 01:24:41, Taylor Brandstetter wrote:
+&gt; nit: I think a foreach style loop would still be more readable:
+&gt; 
+&gt; int i = 0;
+&gt; for (const auto&amp; c : bitrate_observer_configs_) {
+&gt;   track_configs[i++] = &amp;c;
+&gt; }
+&gt; 
+&gt; Or you could even do this if you wanna be fancy:
+&gt; 
+&gt; std::transform(bitrate_observer_configs_.begin(), 
+&gt;                bitrate_observer_configs_.end(),
+&gt;                track_configs.begin(),
+&gt;                [](const rtc::BitrateAllocationStrategy::TrackConfig&amp; c) {
+return
+&gt; &amp;c; });
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.cc" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.cc (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.cc#newcode46" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.cc:46: // If sum_min_bitrates &lt;
+available_bitrate &gt; sum_max_bitrates allocate
+On 2017/09/15 01:24:41, Taylor Brandstetter wrote:
+&gt; Is the "&gt;" meant to be a "&lt;"?
+
+Done.
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.h" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+File webrtc/rtc_base/bitrateallocationstrategy.h (right):
+
+<a href="https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitrateallocationstrategy.h#newcode69" rel="nofollow">https://codereview.webrtc.org/2996643002/diff/320001/webrtc/rtc_base/bitratea...</a>
+webrtc/rtc_base/bitrateallocationstrategy.h:69: // enforce_min_bitrate set to
+true are expecting to get min_bitrate_bps.
+On 2017/09/15 01:24:41, Taylor Brandstetter wrote:
+&gt; nit: Paragraph break here?
+
+Done.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message approval" id="msg29" name="28">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(28)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>Taylor Brandstetter</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-28" style="white-space: nowrap; overflow: hidden;">
+                          lgtm, assuming files will be moved to api/ in a separate CL
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-15 17:34:20 UTC)
+                <a href="#msg29">#29</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-28" style="display: none;">
+<div class="message-body">
+<pre name="cl-message-28">lgtm, assuming files will be moved to api/ in a separate CL</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message disapproval" id="msg30" name="29">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(29)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>Taylor Brandstetter</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-29" style="white-space: nowrap; overflow: hidden; display: none;">
+                          Actually, not lgtm. I just noticed that BitrateAllocationStrategy still needs tests.
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 8 months ago
+		(2017-09-15 17:35:38 UTC)
+                <a href="#msg30">#30</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-29">
+<div class="message-body">
+<pre name="cl-message-29">Actually, not lgtm. I just noticed that BitrateAllocationStrategy still needs
+tests.</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div class="message generated" id="generated-msg31" name="30" style="display: none">
+<div class="header">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr class="comment_title" onclick="M_switchChangelistComment(30)">
+<td style="padding-left: 5px; white-space: nowrap;">
+<b>alexnarest</b>
+</td>
+<td style="overflow:hidden;" width="100%">
+<table style="table-layout:fixed; white-space: nowrap;" width="100%">
+<tr>
+<td>
+<span class="extra" id="cl-preview-30" style="white-space: nowrap; overflow: hidden; display: none;">
+                          Description was changed from ========== BWE allocation strategy allows controlling of bitrate allocation with WEBRTC ...
+                      </span>
+</td>
+</tr>
+</table>
+</td>
+<td align="right" style="white-space: nowrap; padding-right: 5px; padding-left: 3px;">
+                2 years, 7 months ago
+		(2017-09-21 08:37:17 UTC)
+                <a href="#msg31">#31</a>
+</td>
+</tr>
+</table>
+</div>
+<div id="cl-comment-30">
+<div class="message-body">
+<pre name="cl-message-30">Description was changed from
+
+==========
+BWE allocation strategy allows controlling of bitrate allocation with WEBRTC
+external logic.
+
+This CL implements the main logic and IOS appRTC integration.
+
+Unit tests and Android appRTC will be in separate CL.
+
+BUG=8243
+==========
+
+to
+
+==========
+BWE allocation strategy allows controlling of bitrate allocation with WEBRTC
+external logic.
+
+This CL implements the main logic and IOS appRTC integration.
+
+Unit tests and Android appRTC will be in separate CL.
+
+BUG=webrtc:8243
+==========</pre>
+</div>
+<div class="message-footer"></div>
+</div>
+</div>
+<div>
+<a href="javascript:M_expandAllVisibleComments('cl', 31)">
+        Expand Messages</a>
+      |
+      <a href="javascript:M_collapseAllVisibleComments('cl', 31)">
+        Collapse Messages</a>
+      
+      |
+      <a href="javascript:M_showGeneratedComments(31)">
+        Show Generated Messages</a>
+      |
+      <a href="javascript:M_hideGeneratedComments(31)">
+        Hide Generated Messages</a>
+</div>
+</div>
+<script language="JavaScript" type="text/javascript">
+<!--
+var lastMsgID = 31;
+// -->
+</script>
+<script language="JavaScript" type="text/javascript">
+  <!--
+    document.onkeydown = M_changelistKeyDown;
+    var dashboardState = new M_DashboardState(window, 'patch', 'M_CLPatchMarker');
+    var issueId = 2996643002;
+    M_toggleIssueOverviewByAnchor();
+  // -->
+</script>
+</td>
+</tr>
+</table>
+</div>
+<div class="popup" id="popup-issue">
+<b>Issue 2996643002: BWE allocation strategy
+    </b><br/>
+      Created 2 years, 9 months ago by alexnarest<br/>
+      Modified 2 years, 7 months ago<br/>
+      Reviewers: stefan-webrtc, nisse-webrtc, Taylor Brandstetter<br/>
+      Base URL: <br/>
+      Comments: 90
+      
+    </div>
+<p></p>
+<div style="float: left;">
+<a href="http://code.google.com/appengine/" target="_blank"><img alt="Powered by Google App Engine" border="0" src="/static/appengine-noborder-120x30.gif"/></a>
+</div>
+
+<script>
+  // Google Analytics.
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-55762617-11', {
+    'allowLinker': true,
+    'siteSpeedSampleRate': 100
+  });
+  ga('require', 'linker');
+  ga('linker:autoLink',
+     ['chromiumcodereview.appspot.com', 'codereview.chromium.org'] );
+  ga('send', 'pageview');
+
+  // CRDX Feedback button.
+  (function(i,s,o,g,r,a,m){i['CrDXObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://storage.googleapis.com/crdx-feedback.appspot.com/feedback.js','crdx');
+
+  crdx('setFeedbackButtonLink',
+      'https://bugs.chromium.org/p/chromium/issues/entry?cc=andybons@chromium.org&components=Infra%3ECodereview%3ERietveld&labels=Infra-DX');
+</script>
+</body>
+</html>
