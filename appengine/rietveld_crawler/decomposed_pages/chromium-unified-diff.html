@@ -1,0 +1,300 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>
+    
+    
+      webrtc/pc/peerconnection.h -
+    
+    
+      Issue 2996643002: BWE allocation strategy -
+    
+    Code Review
+  </title>
+<link href="/static/favicon.ico" rel="icon"/>
+<link href="/static/styles.css?v=408576698
+" rel="stylesheet" type="text/css"/>
+<script src="/static/autocomplete/lib/jquery.js" type="text/javascript"></script>
+<script src="/static/script.js?v=408576698
+" type="text/javascript"></script>
+<!-- head block to insert js/css for forms processing -->
+<!-- /head -->
+</head>
+<body onunload="M_unloadPage();">
+<!-- Begin help window -->
+<script type="text/javascript"><!--
+var xsrfToken = '92f64c5fc8db8645dbbc93d938781036';
+var helpDisplayed = false;
+document.onclick = M_clickCommon;
+var media_url = "/static/";
+var base_url = "/";
+// -->
+</script>
+<div id="help" style="display: none;">
+<div style="font-size: medium; text-align: center;">Keyboard Shortcuts</div>
+<hr/>
+<table class="shortcuts">
+<tr valign="top">
+<td>
+<table>
+<tr>
+<td></td><th>File</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to issue</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to file after / before current file</td>
+</tr>
+<tr>
+<td><span>J</span> / <span>K</span> <b>:</b></td><td>jump to next file with a comment after / before current file</td>
+</tr>
+<tr>
+<td></td><th>Side-by-side diff</th>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>toggle intra-line diffs</td>
+</tr>
+<tr>
+<td><span>e</span> <b>:</b></td><td>expand all comments</td>
+</tr>
+<tr>
+<td><span>c</span> <b>:</b></td><td>collapse all comments</td>
+</tr>
+<tr>
+<td><span>s</span> <b>:</b></td><td>toggle showing all comments</td>
+</tr>
+<tr>
+<td><span>n</span> / <span>p</span> <b>:</b></td><td>next / previous diff chunk or comment</td>
+</tr>
+<tr>
+<td><span>N</span> / <span>P</span> <b>:</b></td><td>next / previous comment</td>
+</tr>
+<tr>
+<td><span>&lt;Up&gt;</span> / <span>&lt;Down&gt;</span> <b>:</b></td><td>next / previous line</td>
+</tr>
+</table>
+</td>
+<td>
+<table>
+<tr>
+<td></td><th>Issue</th>
+</tr>
+<tr>
+<td><span>u</span> <b>:</b></td><td>up to list of issues</td>
+</tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to patch after / before current patch</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current patch in side-by-side view</td>
+</tr>
+<tr>
+<td><span>i</span> <b>:</b></td><td>open current patch in unified diff view</td>
+</tr>
+<tr><td> </td></tr>
+<tr><td></td><th>Issue List</th></tr>
+<tr>
+<td><span>j</span> / <span>k</span> <b>:</b></td><td>jump to issue after / before current issue</td>
+</tr>
+<tr>
+<td><span>o</span> / <span>&lt;Enter&gt;</span> <b>:</b></td><td>open current issue</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+<!-- End help window -->
+<div style="float:left; font-size:x-large"><img src="/static/chromium-24.png" style="vertical-align:middle"/> Chromium Code Reviews</div>
+
+<br/>
+
+
+<div>
+<script language="JavaScript" type="text/javascript"><!--
+document.onkeydown = M_keyDown;
+
+logged_in = true;
+
+// -->
+</script>
+<div style="float: left;">
+<h2 style="margin-bottom: 0em; margin-top: 0em;">Unified Diff: webrtc/pc/peerconnection.h</h2>
+<div style="margin-top: .2em;">
+<b>Issue <a href="/2996643002/" id="upCL" onmouseover="M_showPopUp(this, 'popup-issue');">2996643002</a>:</b>
+  BWE allocation strategy 
+  </div>
+<div style="margin-top: .4em;">
+<b>Patch Set: .</b>
+<span class="extra">
+    Created 2 years, 9 months ago
+    
+    </span>
+</div>
+<div class="help" style="margin-top: .4em;">
+    Use n/p to move between diff chunks;
+    N/P to move between comments.
+    
+    
+</div>
+</div>
+<div style="float: right; color: #333333; background-color: #eeeeec; border: 1px solid lightgray; -moz-border-radius: 5px 5px 5px 5px; padding: 5px;">
+<div>
+    Jump to: <select onchange="M_jumpToPatch(this, 2996643002, 100001, true);">
+<option value="110001">webrtc/api/peerconnectioninterface.h</option>
+<option value="110002">webrtc/api/peerconnectionproxy.h</option>
+<option value="110003">webrtc/audio/audio_send_stream.cc</option>
+<option value="110005">webrtc/call/bitrate_allocator.h</option>
+<option value="110004">webrtc/call/bitrate_allocator.cc</option>
+<option value="110007">webrtc/call/call.h</option>
+<option value="110006">webrtc/call/call.cc</option>
+<option value="110008">webrtc/examples/BUILD.gn</option>
+<option value="110009">webrtc/examples/objc/AppRTCMobile/ARDAppClient.m</option>
+<option value="110010">webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.h</option>
+<option value="110011">webrtc/examples/objc/AppRTCMobile/ARDBitrateAllocationStrategy.mm</option>
+<option value="110012">webrtc/examples/objc/AppRTCMobile/ios/ARDAppDelegate.m</option>
+<option value="110014">webrtc/modules/pacing/paced_sender.h</option>
+<option value="110013">webrtc/modules/pacing/paced_sender.cc</option>
+<option value="110015">webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h</option>
+<option selected="selected" value="110017">webrtc/pc/peerconnection.h</option>
+<option value="110016">webrtc/pc/peerconnection.cc</option>
+<option value="110018">webrtc/rtc_base/BUILD.gn</option>
+<option value="110020">webrtc/rtc_base/bitrateallocationstrategy.h</option>
+<option value="110019">webrtc/rtc_base/bitrateallocationstrategy.cc</option>
+<option value="110021">webrtc/sdk/BUILD.gn</option>
+<option value="110022">webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCBitrateAllocationStrategy.mm</option>
+<option value="110023">webrtc/sdk/objc/Framework/Classes/PeerConnection/RTCPeerConnection.mm</option>
+<option value="110024">webrtc/sdk/objc/Framework/Headers/WebRTC/RTCBitrateAllocationStrategy.h</option>
+<option value="110025">webrtc/sdk/objc/Framework/Headers/WebRTC/RTCPeerConnection.h</option>
+<option value="110026">webrtc/video/video_send_stream.cc</option>
+<option value="110027">webrtc/voice_engine/channel.cc</option>
+</select>
+</div>
+<div style="margin-top: 5px;">
+<a href="/2996643002/diff/100001/webrtc/pc/peerconnection.h">
+    View side-by-side diff with in-line comments</a>
+</div>
+
+</div>
+<div style="clear: both;"></div>
+<div class="code" style="margin-top: 1.3em; display: table; margin-left: auto; margin-right: auto;">
+<div class="codenav">
+<a href="/2996643002/patch/100001/110004" id="prevFileWithComment">
+« webrtc/call/bitrate_allocator.cc</a> ('K')
+|
+
+<a href="/2996643002/patch/100001/110015" id="prevFile">
+« webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h</a> ('k')
+|
+
+<link href="/2996643002/patch/100001/110016" rel="prerender"/>
+<a href="/2996643002/patch/100001/110016" id="nextFile">
+webrtc/pc/peerconnection.cc »</a> ('j')
+|
+
+<a href="/2996643002/patch/100001/110020" id="nextFileWithComment">
+webrtc/rtc_base/bitrateallocationstrategy.h »</a> ('J')
+ <br/>
+<a href="javascript:M_expandAllInlineComments()">Expand Comments</a> ('e')
+|
+<a href="javascript:M_collapseAllInlineComments()">Collapse Comments</a> ('c')
+|
+<a href="javascript:M_showAllInlineComments()" name="show-all-inline" style="display:none">Show Comments</a>
+<a href="javascript:M_hideAllInlineComments()" name="hide-all-inline">Hide Comments</a> ('s')
+</div>
+<div id="table-top" style="position:relative">
+<span id="hook-sel" style="display:none;"></span>
+<table cellpadding="0" cellspacing="0" id="thecode" style="padding: 5px;">
+<tr><td class="udiff">Index: webrtc/pc/peerconnection.h
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff">diff --git a/webrtc/pc/peerconnection.h b/webrtc/pc/peerconnection.h
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff">index 48e9628d8bc13006be0a7061f2d3cd4848a81829..dfbb5f5b566de04e3c3a6fe1229cdc3482f39ab6 100644
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff udiffremove">--- a/webrtc/pc/peerconnection.h
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff udiffadd">+++ b/webrtc/pc/peerconnection.h
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff">@@ -132,6 +132,9 @@ class PeerConnection : public PeerConnectionInterface,
+</td></tr><tr class="inline-comments"><td></td></tr><tr><td class="udiff" id="oldcode132">
+</td></tr><tr class="inline-comments"><td id="old-line-132"></td></tr><tr><td class="udiff" id="oldcode133">   RTCError SetBitrate(const BitrateParameters&amp; bitrate) override;
+</td></tr><tr class="inline-comments"><td id="old-line-133"></td></tr><tr><td class="udiff" id="oldcode134">
+</td></tr><tr class="inline-comments"><td id="old-line-134"></td></tr><tr><td class="udiff udiffadd" id="newcode135">+  RTCError SetBitrateAllocationStrategy(
+</td></tr><tr class="inline-comments"><td id="new-line-135"></td></tr><tr><td class="udiff udiffadd" id="newcode136">+      rtc::BitrateAllocationStrategy* bitrate_allocation_strategy) override;
+</td></tr><tr class="inline-comments"><td id="new-line-136"></td></tr><tr><td class="udiff udiffadd" id="newcode137">+
+</td></tr><tr class="inline-comments"><td id="new-line-137"></td></tr><tr><td class="udiff" id="oldcode135">   bool StartRtcEventLog(rtc::PlatformFile file,
+</td></tr><tr class="inline-comments"><td id="old-line-135"></td></tr><tr><td class="udiff" id="oldcode136">                         int64_t max_size_bytes) override;
+</td></tr><tr class="inline-comments"><td id="old-line-136"></td></tr><tr><td class="udiff" id="oldcode137">   void StopRtcEventLog() override;
+</td></tr><tr class="inline-comments"><td id="old-line-137"></td></tr><tr><td class="udiff">
+</td></tr><tr class="inline-comments"><td></td></tr>
+</table>
+</div>
+<div class="codenav">
+<a href="/2996643002/patch/100001/110004" id="prevFileWithComment">
+« webrtc/call/bitrate_allocator.cc</a> ('K')
+|
+
+<a href="/2996643002/patch/100001/110015" id="prevFile">
+« webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.h</a> ('k')
+|
+
+<link href="/2996643002/patch/100001/110016" rel="prerender"/>
+<a href="/2996643002/patch/100001/110016" id="nextFile">
+webrtc/pc/peerconnection.cc »</a> ('j')
+|
+
+<a href="/2996643002/patch/100001/110020" id="nextFileWithComment">
+webrtc/rtc_base/bitrateallocationstrategy.h »</a> ('J')
+
+</div>
+</div>
+<script language="JavaScript" type="text/javascript"><!--
+var old_snapshot = "old";
+var new_snapshot = "new";
+var intraLineDiff = new M_IntraLineDiff();
+var hookState = new M_HookState(window);
+hookState.updateHooks();
+
+
+// -->
+</script>
+</div>
+<div class="popup" id="popup-issue">
+<b>Issue 2996643002: BWE allocation strategy
+    </b><br/>
+      Created 2 years, 9 months ago by alexnarest<br/>
+      Modified 2 years, 7 months ago<br/>
+      Reviewers: stefan-webrtc, nisse-webrtc, Taylor Brandstetter<br/>
+      Base URL: <br/>
+      Comments: 90
+      
+    </div>
+<p></p>
+<div style="float: left;">
+<a href="http://code.google.com/appengine/" target="_blank"><img alt="Powered by Google App Engine" border="0" src="/static/appengine-noborder-120x30.gif"/></a>
+</div>
+
+<script>
+  // Google Analytics.
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-55762617-11', {
+    'allowLinker': true,
+    'siteSpeedSampleRate': 100
+  });
+  ga('require', 'linker');
+  ga('linker:autoLink',
+     ['chromiumcodereview.appspot.com', 'codereview.chromium.org'] );
+  ga('send', 'pageview');
+
+  // CRDX Feedback button.
+  (function(i,s,o,g,r,a,m){i['CrDXObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://storage.googleapis.com/crdx-feedback.appspot.com/feedback.js','crdx');
+
+  crdx('setFeedbackButtonLink',
+      'https://bugs.chromium.org/p/chromium/issues/entry?cc=andybons@chromium.org&components=Infra%3ECodereview%3ERietveld&labels=Infra-DX');
+</script>
+</body>
+</html>
