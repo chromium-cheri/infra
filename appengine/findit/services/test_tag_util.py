@@ -139,13 +139,19 @@ def GetTestLocation(build_id, step_name, test_name, normalized_test_name):
   # For Gtest, we read the test location from the output.json
   step_metadata = step_util.GetStepMetadata(
       build_id, step_name, partial_match=True)
-  task_ids = step_metadata.get('swarm_task_ids')
-  for task_id in task_ids:
-    test_path = swarmed_test_util.GetTestLocation(task_id, test_name)
-    if test_path:
-      return TestLocation(
-          file_path=_NormalizePath(test_path.file), line_number=test_path.line)
-  return None
+
+  if step_metadata is not None:
+    task_ids = step_metadata.get('swarm_task_ids')
+    for task_id in task_ids:
+      test_path = swarmed_test_util.GetTestLocation(task_id, test_name)
+      if test_path:
+        return TestLocation(
+            file_path=_NormalizePath(test_path.file),
+            line_number=test_path.line)
+  else:
+    logging.debug("The value of build_id is : %s and step_name is : %s",
+                  build_id, step_name)
+    return None
 
 
 def GetTestComponentFromLocation(test_location, component_mapping):
