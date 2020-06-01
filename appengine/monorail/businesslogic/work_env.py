@@ -72,6 +72,7 @@ from search import frontendsearchpipeline
 from services import features_svc
 from services import tracker_fulltext
 from sitewide import sitewide_helpers
+from tracker import field_helpers
 from tracker import rerank_helpers
 from tracker import tracker_bizobj
 from tracker import tracker_constants
@@ -363,6 +364,8 @@ class WorkEnv(object):
       None if the user can create a field with that name, or a string with
       the reason the name can't be used.
     """
+    # TODO(crbug/monorail/6988): Delete this when v1 is deprecated.
+
     # Check that the project exists and the user can view it.
     self.GetProject(project_id)
     config = self.GetProjectConfig(project_id)
@@ -792,6 +795,83 @@ class WorkEnv(object):
   ### Field methods
 
   # FUTURE: All other field methods.
+
+  def CreateFieldDef(self, project_id, field, choices_text):
+    # type: (int, proto.tracker_pb2.FieldDef) -> None
+    """Create a custom field.
+
+    Args:
+      project_id: ID from the project where the field will be created.
+      field: FieldDef object to be created.
+      choices_text : string with one label and optional docstring per line.
+
+    Returns:
+      None.
+
+    Raises:
+      FieldDefAlreadyExists: A hotlist with the given name already exists.
+      InputException: There was a problem with the input.
+      PermissionException: If the user cannot edit the project.
+    """
+
+    project = self.GetProject(project_id)
+    self._AssertPermInProject(permissions.EDIT_PROJECT, project)
+    config = self.GetProjectConfig(project_id)
+
+    with self.mc.profiler.Phase('checking field name %r' % field.field_name):
+      field_helpers.CheckFieldName(config, field.field_name)
+
+    if not (field.is_restricted_field) and field.editor_ids:
+      raise exceptions.InputException('Editors are only for restricted fields.')
+    if (field.is_required and field.is_niche):
+      raise exceptions.InputException(
+          'A field cannot be both required and niche.')
+    if (field.min_value is not None and field.max_value is not None):
+      if not field.field_type is tracker_pb2.FieldTypes.INT_TYPE:
+        raise exceptions.InputException(
+            'Min/Max values should only happen on int_type fields.')
+      if field.min_value > field.max_value:
+        raise exceptions.InputException(
+            'Minimum value must be less than maximum.')
+    if field.regex:
+      if not field.field_type is tracker_pb2.FieldTypes.STR_TYPE:
+        raise exceptions.InputException(
+            'Regex value should only happen on string_type fields.')
+      try:
+        re.compile(parsed.regex)
+      except re.error:
+        raise exceptions.InputException('Invalid regular expression.')
+
+    self.services.config.CreateFieldDef(
+        self.mc.cnxn,
+        project_id,
+        field.field_name,
+        field_helpers.ComputeFieldTypeStr(field.field_type),
+        field.applicable_type,
+        '',  # applicable_predicate is not a feature yet
+        field.is_required,
+        field.is_niche,
+        field.is_multivalued,
+        field.min_value,
+        field.max_value,
+        field.regex,
+        field.needs_member,
+        field.needs_perm,
+        field.grants_perm,
+        field.notify_on,
+        field_helpers.ComputeDateActionStr(field.date_action),
+        field.docstring,
+        field.admin_ids,
+        field.editor_ids,
+        field.approval_id,
+        field.is_phase_field,
+        is_restricted_field=field.is_restricted_field)
+
+    if choices_text and field.field_type is tracker_pb2.FieldTypes.ENUM_TYPE:
+      revised_labels = field_helpers.ParseChoicesIntoWellKnownLabels(
+          choices_text, field.field_name, config, 'enum_type')
+      self.services.config.UpdateConfig(
+          self.mc.cnxn, project, well_known_labels=revised_labels)
 
   def GetFieldDef(self, field_id, project):
     # type (int, Project) -> FieldDef

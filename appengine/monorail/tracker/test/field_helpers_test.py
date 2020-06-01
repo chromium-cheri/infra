@@ -8,9 +8,11 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import logging
 import time
 import unittest
 
+from framework import exceptions
 from framework import permissions
 from framework import template_helpers
 from proto import project_pb2
@@ -132,7 +134,7 @@ class FieldHelpersTest(unittest.TestCase):
   def testParseChoicesIntoWellKnownLabels_NewFieldDef(self):
     choices_text = 'Hot = Lots of activity\nCold = Not much activity'
     field_name = 'somefield'
-    revised_labels = field_helpers._ParseChoicesIntoWellKnownLabels(
+    revised_labels = field_helpers.ParseChoicesIntoWellKnownLabels(
         choices_text, field_name, self.config, 'enum_type')
     unchanged_labels = [
         (label_def.label, label_def.label_docstring, label_def.deprecated)
@@ -145,7 +147,7 @@ class FieldHelpersTest(unittest.TestCase):
   def testParseChoicesIntoWellKnownLabels_ConvertExistingLabel(self):
     choices_text = 'High = Must be fixed\nMedium = Might slip'
     field_name = 'Priority'
-    revised_labels = field_helpers._ParseChoicesIntoWellKnownLabels(
+    revised_labels = field_helpers.ParseChoicesIntoWellKnownLabels(
         choices_text, field_name, self.config, 'enum_type')
     kept_labels = [
         (label_def.label, label_def.label_docstring, label_def.deprecated)
@@ -162,7 +164,7 @@ class FieldHelpersTest(unittest.TestCase):
     self.config.field_defs.append(tracker_pb2.FieldDef(
         field_id=13, field_name='Priority',
         field_type=tracker_pb2.FieldTypes.ENUM_TYPE))
-    revised_labels = field_helpers._ParseChoicesIntoWellKnownLabels(
+    revised_labels = field_helpers.ParseChoicesIntoWellKnownLabels(
         choices_text, field_name, self.config, None)
     self.assertEqual(kept_labels + new_labels, revised_labels)
 
@@ -172,7 +174,7 @@ class FieldHelpersTest(unittest.TestCase):
     self.config.well_known_labels = [
         tracker_pb2.LabelDef(label='NotEnum-Should'),
         tracker_pb2.LabelDef(label='NotEnum-Not-Be-Masked')]
-    revised_labels = field_helpers._ParseChoicesIntoWellKnownLabels(
+    revised_labels = field_helpers.ParseChoicesIntoWellKnownLabels(
         choices_text, field_name, self.config, 'str_type')
     new_labels = [
         ('NotEnum-Should', None, False),
@@ -184,7 +186,7 @@ class FieldHelpersTest(unittest.TestCase):
     self.config.field_defs.append(tracker_pb2.FieldDef(
         field_id=13, field_name='NotEnum',
         field_type=tracker_pb2.FieldTypes.STR_TYPE))
-    revised_labels = field_helpers._ParseChoicesIntoWellKnownLabels(
+    revised_labels = field_helpers.ParseChoicesIntoWellKnownLabels(
         choices_text, field_name, self.config, None)
     self.assertEqual(revised_labels, new_labels)
 
@@ -1038,3 +1040,124 @@ class FieldHelpersTest(unittest.TestCase):
     self.assertEqual(
         self.mr.errors.min_value, 'Minimum value must be less than maximum.')
     self.assertEqual(self.mr.errors.regex, 'Invalid regular expression.')
+
+  def testCheckFieldName_OK(self):
+    self.assertIsNone(field_helpers.CheckFieldName(self.config, 'Field'))
+
+  def testCheckFieldName_InvalidFieldName(self):
+    self.assertRaises(
+        exceptions.InputException, field_helpers.CheckFieldName, self.config,
+        '**Field**')
+
+  def testCheckFieldName_FieldAlreadyExists(self):
+    fd = tracker_bizobj.MakeFieldDef(
+        7, 789, 'Field', tracker_pb2.FieldTypes.STR_TYPE, None, '', False,
+        False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'Field', False)
+    self.config.field_defs = [fd]
+    self.assertRaises(
+        exceptions.FieldDefAlreadyExists, field_helpers.CheckFieldName,
+        self.config, 'Field')
+
+  def testCheckFieldName_FieldIsPrefixOfAnother(self):
+    fd_1 = tracker_bizobj.MakeFieldDef(
+        1, 789, 'Foo', tracker_pb2.FieldTypes.STR_TYPE, None, '', False, False,
+        False, None, None, '', False, '', '', tracker_pb2.NotifyTriggers.NEVER,
+        'no_action', 'Field', False)
+    fd_2 = tracker_bizobj.MakeFieldDef(
+        2, 789, 'Field-Foo', tracker_pb2.FieldTypes.STR_TYPE, None, '', False,
+        False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'Field', False)
+    self.config.field_defs = [fd_1, fd_2]
+    self.assertRaises(
+        exceptions.FieldDefAlreadyExists, field_helpers.CheckFieldName,
+        self.config, 'Field')
+
+  def testCheckFieldName_AnotherFieldIsPrefix(self):
+    fd = tracker_bizobj.MakeFieldDef(
+        7, 789, 'Field', tracker_pb2.FieldTypes.STR_TYPE, None, '', False,
+        False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'Field', False)
+    self.config.field_defs = [fd]
+    self.assertRaises(
+        exceptions.FieldDefAlreadyExists, field_helpers.CheckFieldName,
+        self.config, 'Field-Foo')
+
+  def testCheckFieldName_ReservedPrefix(self):
+    self.assertRaises(
+        exceptions.ReservedWordException, field_helpers.CheckFieldName,
+        self.config, 'Summary')
+
+  def testCheckFieldName_ReservedSuffix(self):
+    self.assertRaises(
+        exceptions.ReservedWordException, field_helpers.CheckFieldName,
+        self.config, 'Chicken-ApproveR')
+
+  def testComputeFieldTypeStr(self):
+    """We can convert from protorpc FieldType to the corresponding str"""
+    input_type = tracker_pb2.FieldTypes.ENUM_TYPE
+    actual = field_helpers.ComputeFieldTypeStr(input_type)
+    expected = 'ENUM_TYPE'
+    self.assertEqual(expected, actual)
+
+    input_type = tracker_pb2.FieldTypes.INT_TYPE
+    actual = field_helpers.ComputeFieldTypeStr(input_type)
+    expected = 'INT_TYPE'
+    self.assertEqual(expected, actual)
+
+    input_type = tracker_pb2.FieldTypes.STR_TYPE
+    actual = field_helpers.ComputeFieldTypeStr(input_type)
+    expected = 'STR_TYPE'
+    self.assertEqual(expected, actual)
+
+    input_type = tracker_pb2.FieldTypes.USER_TYPE
+    actual = field_helpers.ComputeFieldTypeStr(input_type)
+    expected = 'USER_TYPE'
+    self.assertEqual(expected, actual)
+
+    input_type = tracker_pb2.FieldTypes.DATE_TYPE
+    actual = field_helpers.ComputeFieldTypeStr(input_type)
+    expected = 'DATE_TYPE'
+    self.assertEqual(expected, actual)
+
+    input_type = tracker_pb2.FieldTypes.URL_TYPE
+    actual = field_helpers.ComputeFieldTypeStr(input_type)
+    expected = 'URL_TYPE'
+    self.assertEqual(expected, actual)
+
+  def test_ConvertFieldDefType_BOOL(self):
+    """We raise exception for unsupported input type BOOL"""
+    input_type = tracker_pb2.FieldTypes.BOOL_TYPE
+    with self.assertRaises(exceptions.InputException) as cm:
+      field_helpers.ComputeFieldTypeStr(input_type)
+    self.assertEqual(
+        'Unsupported tracker_pb2.FieldType enum. Boolean types '
+        'are unsupported and approval types are found in ApprovalDefs',
+        str(cm.exception))
+
+  def test_ConvertFieldDefType_APPROVAL(self):
+    """We raise exception for input type APPROVAL"""
+    input_type = tracker_pb2.FieldTypes.APPROVAL_TYPE
+    with self.assertRaises(exceptions.InputException) as cm:
+      field_helpers.ComputeFieldTypeStr(input_type)
+    self.assertEqual(
+        'Unsupported tracker_pb2.FieldType enum. Boolean types '
+        'are unsupported and approval types are found in ApprovalDefs',
+        str(cm.exception))
+
+  def testComputeDateActionStr(self):
+    """We can convert from protorpc DateAction to the corresponding str."""
+    input_type = tracker_pb2.DateAction.NO_ACTION
+    actual = field_helpers.ComputeDateActionStr(input_type)
+    expected = 'no_action'
+    self.assertEqual(expected, actual)
+
+    input_type = tracker_pb2.DateAction.PING_OWNER_ONLY
+    actual = field_helpers.ComputeDateActionStr(input_type)
+    expected = 'ping_owner_only'
+    self.assertEqual(expected, actual)
+
+    input_type = tracker_pb2.DateAction.PING_PARTICIPANTS
+    actual = field_helpers.ComputeDateActionStr(input_type)
+    expected = 'ping_participants'
+    self.assertEqual(expected, actual)
