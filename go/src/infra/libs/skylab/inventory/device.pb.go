@@ -24,27 +24,55 @@ const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 type PeripheralState int32
 
 const (
-	PeripheralState_UNKNOWN       PeripheralState = 0
-	PeripheralState_WORKING       PeripheralState = 1
-	PeripheralState_NOT_CONNECTED PeripheralState = 2
-	PeripheralState_BROKEN        PeripheralState = 3
-	PeripheralState_WRONG_CONFIG  PeripheralState = 4
+	PeripheralState_UNKNOWN          PeripheralState = 0
+	PeripheralState_WORKING          PeripheralState = 1
+	PeripheralState_NOT_CONNECTED    PeripheralState = 2
+	PeripheralState_BROKEN           PeripheralState = 3
+	PeripheralState_WRONG_CONFIG     PeripheralState = 4
+	PeripheralState_MISSING_CONFIG   PeripheralState = 5
+	PeripheralState_NO_SSH           PeripheralState = 6
+	PeripheralState_NEED_REPLACEMENT PeripheralState = 7
+	PeripheralState_NEEDS_REDEPLOY   PeripheralState = 8
+	// Servo specific states
+	PeripheralState_CCD_TESTLAB_ISSUE PeripheralState = 9
+	PeripheralState_SERVOD_ISSUE      PeripheralState = 10
+	PeripheralState_LID_OPEN_FAILED   PeripheralState = 11
+	PeripheralState_BAD_RIBBON_CABLE  PeripheralState = 12
+	PeripheralState_EC_BROKEN         PeripheralState = 13
 )
 
 var PeripheralState_name = map[int32]string{
-	0: "UNKNOWN",
-	1: "WORKING",
-	2: "NOT_CONNECTED",
-	3: "BROKEN",
-	4: "WRONG_CONFIG",
+	0:  "UNKNOWN",
+	1:  "WORKING",
+	2:  "NOT_CONNECTED",
+	3:  "BROKEN",
+	4:  "WRONG_CONFIG",
+	5:  "MISSING_CONFIG",
+	6:  "NO_SSH",
+	7:  "NEED_REPLACEMENT",
+	8:  "NEEDS_REDEPLOY",
+	9:  "CCD_TESTLAB_ISSUE",
+	10: "SERVOD_ISSUE",
+	11: "LID_OPEN_FAILED",
+	12: "BAD_RIBBON_CABLE",
+	13: "EC_BROKEN",
 }
 
 var PeripheralState_value = map[string]int32{
-	"UNKNOWN":       0,
-	"WORKING":       1,
-	"NOT_CONNECTED": 2,
-	"BROKEN":        3,
-	"WRONG_CONFIG":  4,
+	"UNKNOWN":           0,
+	"WORKING":           1,
+	"NOT_CONNECTED":     2,
+	"BROKEN":            3,
+	"WRONG_CONFIG":      4,
+	"MISSING_CONFIG":    5,
+	"NO_SSH":            6,
+	"NEED_REPLACEMENT":  7,
+	"NEEDS_REDEPLOY":    8,
+	"CCD_TESTLAB_ISSUE": 9,
+	"SERVOD_ISSUE":      10,
+	"LID_OPEN_FAILED":   11,
+	"BAD_RIBBON_CABLE":  12,
+	"EC_BROKEN":         13,
 }
 
 func (x PeripheralState) Enum() *PeripheralState {
