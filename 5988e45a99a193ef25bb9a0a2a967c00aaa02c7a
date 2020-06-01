@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c79da306_0d38c3dd",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-01T19:05:00Z",
+      "side": 1,
+      "message": "Ah I understand the name now.",
+      "parentUuid": "25004ebe_c2692c6c",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4d73660_2eaa48b2",
         "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b48bea7_b22d5918",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-01T19:05:00Z",
+      "side": 1,
+      "message": "The raised points are good and seem like reasonable benefits at this time.\n\nI initially assumed that our boilerplate would also contain details that would differ per code path, but given that our action creators are currently behaving all the same, then this is seems like a better path forward.",
+      "parentUuid": "86decfe5_01aee6e9",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
