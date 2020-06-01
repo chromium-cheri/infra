@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "0a3557ac_1647347c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-06-01T00:39:41Z",
+      "side": 1,
+      "message": "Suggested wording:\n\"Monorail only returns a maximum of 100 bugs at a time, so we need to break queries into chunks.\"",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 93
+      },
+      "revId": "0bcf71deae5f9b5cac256e14574df37320fa8496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23fdd9c4_aa1f90f2",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 2
