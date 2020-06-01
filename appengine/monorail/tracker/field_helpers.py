@@ -24,6 +24,7 @@ from framework import validate
 from proto import tracker_pb2
 from services import config_svc
 from tracker import tracker_bizobj
+from tracker import tracker_constants
 
 
 INVALID_USER_ID = -1
@@ -70,7 +71,7 @@ def ParseFieldDefRequest(post_data, config):
   choices_text = post_data.get('choices', '')
   applicable_type = post_data.get('applicable_type', '')
   applicable_predicate = ''  # TODO(jrobbins): placeholder for future feature
-  revised_labels = _ParseChoicesIntoWellKnownLabels(
+  revised_labels = ParseChoicesIntoWellKnownLabels(
       choices_text, field_name, config, field_type_str)
   date_action_str = post_data.get('date_action')
   approvers_str = post_data.get('approver_names', '').strip().rstrip(',')
@@ -90,7 +91,7 @@ def ParseFieldDefRequest(post_data, config):
       survey, parent_approval_name, is_phase_field, is_restricted_field)
 
 
-def _ParseChoicesIntoWellKnownLabels(
+def ParseChoicesIntoWellKnownLabels(
     choices_text, field_name, config, field_type_str):
   """Parse a field's possible choices and integrate them into the config.
 
@@ -454,3 +455,97 @@ def ParsedFieldDefAssertions(mr, parsed):
       re.compile(parsed.regex)
     except re.error:
       mr.errors.regex = 'Invalid regular expression.'
+
+
+### Helper functions for v3 API path.
+
+
+def CheckFieldName(config, field_name):
+  # type: (ProjectIssueConfig, str) -> None
+  """Check that the field name is valid and not already in use.
+
+  Args:
+    config: ProjectIssueConfig PB of the current project.
+    field_name: str with the name of the proposed field.
+
+  Raises:
+    FieldDefAlreadyExists: Tried to create a field that already exists.
+  """
+
+  field_name = field_name.lower()
+  if not tracker_constants.FIELD_NAME_RE.match(field_name):
+    raise exceptions.InputException(
+        '"%s" is not a valid field name.' % field_name)
+  if field_name in tracker_constants.RESERVED_PREFIXES:
+    raise exceptions.ReservedWordException('The field name is reserved.')
+  if field_name.endswith(tuple(tracker_constants.RESERVED_COL_NAME_SUFFIXES)):
+    raise exceptions.ReservedWordException('That suffix is reserved.')
+  for fd in config.field_defs:
+    fn = fd.field_name.lower()
+    if field_name == fn:
+      raise exceptions.FieldDefAlreadyExists(
+          'Tried to create a field that already exists.')
+    if field_name.startswith(fn + '-'):
+      raise exceptions.FieldDefAlreadyExists(
+          'An existing field is a prefix of that name.')
+    if fn.startswith(field_name + '-'):
+      raise exceptions.FieldDefAlreadyExists(
+          'That name is a prefix of an existing field name.')
+
+  return None
+
+
+def ComputeFieldTypeStr(field_type):
+  # type: (proto.tracker_pb2.FieldTypes) -> str
+  """Convert protorpc FieldType to a corresponding str.
+
+  Args:
+    field_type: protorpc FieldType
+
+  Returns:
+    Corresponding field_type string.
+
+  Raises:
+    ValueError if input `field_type` has no suitable corresponding string,
+    or input `field_type` is not a recognized enum option.
+  """
+  if field_type == tracker_pb2.FieldTypes.ENUM_TYPE:
+    return 'ENUM_TYPE'
+  elif field_type == tracker_pb2.FieldTypes.INT_TYPE:
+    return 'INT_TYPE'
+  elif field_type == tracker_pb2.FieldTypes.STR_TYPE:
+    return 'STR_TYPE'
+  elif field_type == tracker_pb2.FieldTypes.USER_TYPE:
+    return 'USER_TYPE'
+  elif field_type == tracker_pb2.FieldTypes.DATE_TYPE:
+    return 'DATE_TYPE'
+  elif field_type == tracker_pb2.FieldTypes.URL_TYPE:
+    return 'URL_TYPE'
+  else:
+    raise exceptions.InputException(
+        'Unsupported tracker_pb2.FieldType enum. Boolean types '
+        'are unsupported and approval types are found in ApprovalDefs')
+
+
+def ComputeDateActionStr(date_action):
+  # type: (proto.tracker_pb2.DateAction) -> str
+  """Convert protorpc DateAction to a corresponding str.
+
+  Args:
+    date_action: protorpc DateAction
+
+  Returns:
+    Corresponding date_action string.
+
+  Raises:
+    ValueError if input `date_action` has no suitable corresponding string,
+    or input `date_action` is not a recognized enum option.
+  """
+  if date_action == tracker_pb2.DateAction.NO_ACTION:
+    return 'no_action'
+  if date_action == tracker_pb2.DateAction.PING_OWNER_ONLY:
+    return 'ping_owner_only'
+  if date_action == tracker_pb2.DateAction.PING_PARTICIPANTS:
+    return 'ping_participants'
+  else:
+    raise exceptions.InputException('Unsupported tracker_pb2.DateAction enum.')
