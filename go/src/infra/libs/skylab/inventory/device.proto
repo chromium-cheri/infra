@@ -413,6 +413,17 @@ enum PeripheralState {
   NOT_CONNECTED = 2;
   BROKEN = 3;
   WRONG_CONFIG = 4;
+  MISSING_CONFIG = 5;
+  NO_SSH = 6;
+  NEED_REPLACEMENT = 7;
+  NEEDS_REDEPLOY = 8;
+
+  // Servo specific states
+  CCD_TESTLAB_ISSUE = 9;
+  SERVOD_ISSUE = 10;
+  LID_OPEN_FAILED = 11;
+  BAD_RIBBON_CABLE = 12;
+  EC_BROKEN = 13;
 }
 
 // copy of enum from dut_state.proto
