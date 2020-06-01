@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57317a07_e9f955ae",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-01T23:52:44Z",
+      "side": 1,
+      "message": "Assuming we will have some converters.IngestFieldDef()\nthat needs to return two things: 1)a tracker_pb2.FieldDef and 2)the choices text in some form\nand assuming the choices info(label-value and docstring) do not come from the API request in the form expected here of \u003ckey-value \u003d docstring\u003e\n\nI think our IngestFieldDef() should return Tuple[FieldDef, Sequence[LabelDef]]\n\nthe choices_text and ParseChoicesIntoWellKnownLabels is very specific to ezt so we shouldn\u0027t use that.\n\nconfig_svc.UpdateConfig should really take a list of LabelDefs rather than tuples, but we can\u0027t do that w/out disrupting other use-cases of UpdateCOnfig which we still need because of old ezt code.\n\nUpdateConfig also expects well_known_labels to be the full list of well_known_labels, not just the new ones, which is also a very ezt-esque thing. We really need to move away from ezt code and not let it affect how we structure new code.\n\nI think the complete implementation for saving the enum field choices would be\n1) converters.IngestFieldDef() -\u003e Tuple[FieldDef, Sequence[LabelDef]]\n   a) I think IngestFieldDef should handle the canonicalizing of the labels: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/tracker_bizobj.py;l\u003d490?q\u003dSetConfigLabels\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n2) work_env.CreateFieldDef(FieldDef, Sequence[LabelDef]) which calls UpdateConfigLabels()\n\n\nConfigService.UpdateConfigLabels(project_id, label_defs_add, label_defs_remove):\n    config \u003d self.GetConfig(project_id)\n    # TODO: consolidate label_defs_add+label_defs_remove with config.well_known_labels\n    # TODO: call config_svc._UpdateWellKnownLabels(config)\n\n  \n    # invalidate all the config cache like we do in config_svc.UpdateConfig()\n    self.config_2lc.InvalidateKeys(cnxn, [project_id])\n    self.InvalidateMemcacheForEntireProject(project_id)\n    # Invalidate all issue caches in all frontends to clear out\n    # sorting.art_values_cache which now has wrong sort orders.\n    cache_manager \u003d self.config_2lc.cache.cache_manager\n    cache_manager.StoreInvalidateAll(cnxn, \u0027issue\u0027)\n\n\nUpdateConfigLabels will definitely be called elsewhere in the future like for UpdateFieldDef, DeleteFieldDef. So it\u0027s own method seems warranted.",
+      "range": {
+        "startLine": 799,
+        "startChar": 46,
+        "endLine": 799,
+        "endChar": 58
+      },
+      "revId": "eda5b4baf14fe8b5689fd03125771835070626ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
