@@ -16,6 +16,24 @@
       "revId": "8c0e5f8683eb5ad43703497545e48de70e7d1ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "497da204_8b1da895",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test/dut_constraint/config/wrong_return_type.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-01T21:56:53Z",
+      "side": 1,
+      "message": "May be, but it changed when I updated cel-go library. So it may be just a change in cel-go library.",
+      "parentUuid": "6a1a4a24_ed74c21a",
+      "revId": "8c0e5f8683eb5ad43703497545e48de70e7d1ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
