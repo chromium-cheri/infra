@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4310d339_d7257d9e",
+        "filename": "go/src/infra/cmd/labtool/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4dbe12d_ddec16c2",
+        "filename": "go/src/infra/cmd/labtool/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f864102a_6612a59b",
+        "filename": "go/src/infra/cmd/labtool/ufs/cmds/resources/switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "Feel we don\u0027t need to limit the command to the crud operations for any resources to mimic the corresponding APIs. Probably rephrase this.\n\nSame for other CLs",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031dfa8c_7b05b203",
+        "filename": "go/src/infra/cmd/labtool/ufs/cmds/resources/switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "update? as it\u0027s more common",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02b90bc2_45c205eb",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "I think we probably don\u0027t need this.\n\nFrom the experience of ChromeOS lab, they don\u0027t like to pass in a spec file which contains proto info. They either want to do it interactively, or do sth in a batch with a csv-format file. The specs file is not user-friendly for them.\n\nsame for other CLs",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 127
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25187837_e268735a",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "do we need to remove the prefix for printing? more clear if users can see it\u0027s a switch/***",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "692190ac_c3d95582",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/get_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "switch name? not sure if user know what\u0027s switch ID",
+      "range": {
+        "startLine": 82,
+        "startChar": 57,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae03ccdb_5d340f47",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/list_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "for listing, I think users want a table-like view, instead of several protos",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae92c2a_c12f60e5",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/set_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-01T06:52:57Z",
+      "side": 1,
+      "message": "description should include the cases when the command is allowed or not allowed to execute, same for other commands",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
