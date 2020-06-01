@@ -22,6 +22,30 @@
       "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5224bc6b_0b03ca21",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-06-01T23:22:43Z",
+      "side": 1,
+      "message": "I was getting the error - AttributeError: \u0027NoneType\u0027 object has no attribute \u0027get\u0027\nat GetTestLocation (/base/data/home/apps/s~findit-for-me/disabled-test-detection-backend:31939-eac01b7.426999508946263333/services/test_tag_util.py:142)\n\nIn this error - step_metadata was None and hence I added the check for step_metadata.\n\n\nI want the code to execute the below code only when step_metadata is not None or else log the build_id and step_name and return None. \n\ntask_ids \u003d step_metadata.get(\u0027swarm_task_ids\u0027)\n    for task_id in task_ids:\n      test_path \u003d swarmed_test_util.GetTestLocation(task_id, test_name)\n      if test_path:\n        return TestLocation(\n            file_path\u003d_NormalizePath(test_path.file),\n            line_number\u003dtest_path.line) \n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nWhat I think you are suggesting is adding a check for task_ids. Alternatively what I can do is below\n\nif step_metadata is not None:\n    task_ids \u003d step_metadata.get(\u0027swarm_task_ids\u0027,\"\")\n    for task_id in task_ids:\n      test_path \u003d swarmed_test_util.GetTestLocation(task_id, test_name)\n      if test_path:\n        return TestLocation(\n            file_path\u003d_NormalizePath(test_path.file),\n            line_number\u003dtest_path.line)\nelse:\n    logging.debug(\"The value of build_id is : %s and step_name is : %s\",\n                  build_id, step_name)\n    return None",
+      "parentUuid": "b6468fb5_18a560d0",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 15
+      },
+      "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
