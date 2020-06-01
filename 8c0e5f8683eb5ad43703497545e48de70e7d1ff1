@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1a4a24_ed74c21a",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/testdata/test/dut_constraint/config/wrong_return_type.golden",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-01T20:48:00Z",
+      "side": 1,
+      "message": "ugh this is annoying; this is the proto error swizzling nonsense, right?",
+      "revId": "8c0e5f8683eb5ad43703497545e48de70e7d1ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
