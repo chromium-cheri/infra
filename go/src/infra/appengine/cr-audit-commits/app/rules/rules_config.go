@@ -26,6 +26,7 @@ var RuleMap = map[string]*RefConfig{
 					fileFreeTypeOptionH,
 					fileFuchsiaSDKLinux,
 					fileFuchsiaSDKMac,
+					filePerfettoBinDeps,
 					filePgoMac,
 					filePgoWin32,
 					filePgoWin64,
