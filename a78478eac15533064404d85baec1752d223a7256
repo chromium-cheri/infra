@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b266f69b_3c487cfe",
+        "filename": "go/src/infra/cmd/labtool/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Ack. Was not sure if anyone is using it. Ill remove it as no one replied back from OS lab that they are using it.",
+      "parentUuid": "4310d339_d7257d9e",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4dbe12d_ddec16c2",
         "filename": "go/src/infra/cmd/labtool/main.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a78478eac15533064404d85baec1752d223a7256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250bc22a_c4f416e3",
+        "filename": "go/src/infra/cmd/labtool/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4dbe12d_ddec16c2",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "328b1c02_4510f334",
+        "filename": "go/src/infra/cmd/labtool/ufs/cmds/resources/switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Ack. Ill do it for switch command first. Once it is reviewed will do it for other commands.",
+      "parentUuid": "f864102a_6612a59b",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "031dfa8c_7b05b203",
         "filename": "go/src/infra/cmd/labtool/ufs/cmds/resources/switch.go",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-01T06:52:57Z",
       "side": 1,
       "message": "update? as it\u0027s more common",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ff35a35_ab7269d6",
+        "filename": "go/src/infra/cmd/labtool/ufs/cmds/resources/switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Command option is ./labtool switch SET.\nSo the filename SetSwitchCmd. Will change it to Update.\n\nnamed the command as \"set\" on Nodir\u0027s input that most of the chops use set for update. and set is shorter with 3 letter word to type.",
+      "parentUuid": "031dfa8c_7b05b203",
       "range": {
         "startLine": 42,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c273fab2_56137575",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "This will be a json file input. Let me rephrase the words.\nInitially im planning to provide input format with json file and interactive mode. After first iteration may be support csv?",
+      "parentUuid": "02b90bc2_45c205eb",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 127
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25187837_e268735a",
         "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "a78478eac15533064404d85baec1752d223a7256",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "226f3596_e769e845",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Ack. \nWe can try it out and see how the user responds. It it is confusing then we can remove the prefix.\nIn Bigquery table they wont see the prefix.",
+      "parentUuid": "25187837_e268735a",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4cd88817_9289fe5b",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/get_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "692190ac_c3d95582",
+      "range": {
+        "startLine": 82,
+        "startChar": 57,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae03ccdb_5d340f47",
         "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/list_switch.go",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "e55a2605_427ecd07",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/list_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Let me try it out for table view.\n\nThis is where having browser/OS lab info for peripherals like switch will be useful. We need to store the lab info in them so that we can list only browser switches or OS switches.\nThoughts?",
+      "parentUuid": "ae03ccdb_5d340f47",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ae92c2a_c12f60e5",
         "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/set_switch.go",
         "patchSetId": 1
@@ -197,6 +389,30 @@
       "writtenOn": "2020-06-01T06:52:57Z",
       "side": 1,
       "message": "description should include the cases when the command is allowed or not allowed to execute, same for other commands",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "a78478eac15533064404d85baec1752d223a7256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46302421_f0ad9474",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/set_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-01T17:38:28Z",
+      "side": 1,
+      "message": "Can you explain more?",
+      "parentUuid": "8ae92c2a_c12f60e5",
       "range": {
         "startLine": 31,
         "startChar": 0,
