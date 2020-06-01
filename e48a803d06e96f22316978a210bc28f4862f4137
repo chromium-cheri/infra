@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8f8ff89c_28d3319d",
+        "filename": "go/src/infra/appengine/rotation-proxy/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-06-01T05:25:34Z",
+      "side": 1,
+      "message": "I think it is the convention that \"name\" is a parameter name, for example https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/appengine/sheriff-o-matic/frontend/main.go;l\u003d273",
+      "parentUuid": "50c31f4b_caf2c15f",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "e48a803d06e96f22316978a210bc28f4862f4137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0a3e3a4_2f88d00e",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e48a803d06e96f22316978a210bc28f4862f4137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdb563b5_1c123a8f",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-06-01T05:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a3e3a4_2f88d00e",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "e48a803d06e96f22316978a210bc28f4862f4137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6e89bc31_31c6cbe9",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-06-01T05:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2eee4b_cba51e94",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "e48a803d06e96f22316978a210bc28f4862f4137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8697236b_04aab844",
         "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e48a803d06e96f22316978a210bc28f4862f4137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a4eb70e_6ae9e9a0",
+        "filename": "go/src/infra/appengine/rotation-proxy/rotation_proxy_server_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-06-01T05:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8697236b_04aab844",
+      "range": {
+        "startLine": 245,
+        "startChar": 16,
+        "endLine": 245,
+        "endChar": 29
+      },
+      "revId": "e48a803d06e96f22316978a210bc28f4862f4137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
