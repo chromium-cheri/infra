@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d05dd2b_bb5d75d9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-06-01T23:08:35Z",
+      "side": 1,
+      "message": "Open question, should we keep extend this string here while we adding new actions, or we just specify weekly-aduit as an action here, and define weekly aduit in aduit tool?",
+      "revId": "2ac971e452aed6e3a2b12c45f2e14effb6815c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
