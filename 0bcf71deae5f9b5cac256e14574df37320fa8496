@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac31d811_0a79c24f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-06-01T01:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b17748_6a34c615",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "0bcf71deae5f9b5cac256e14574df37320fa8496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a3557ac_1647347c",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cbc6df42_04dbd196",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-06-01T01:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a3557ac_1647347c",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 93
+      },
+      "revId": "0bcf71deae5f9b5cac256e14574df37320fa8496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23fdd9c4_aa1f90f2",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "0bcf71deae5f9b5cac256e14574df37320fa8496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "201ab8f5_2ea14b4e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2020-06-01T01:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fdd9c4_aa1f90f2",
+      "range": {
+        "startLine": 262,
+        "startChar": 5,
+        "endLine": 262,
+        "endChar": 18
+      },
+      "revId": "0bcf71deae5f9b5cac256e14574df37320fa8496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
