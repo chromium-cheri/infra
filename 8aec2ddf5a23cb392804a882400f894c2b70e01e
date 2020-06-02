@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "492d1ae5_089de0c4",
+        "filename": "analysis/Presubmit_data.ipynb",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2020-06-02T00:13:24Z",
+      "side": 1,
+      "message": "As a general rule, I don\u0027t like to put colabs in revision control with outputs in them. It makes the codereview harder, since there\u0027s a bunch of garbage of the encoded image. You should be able to clear the outputs by going to \"Edit -\u003e Clear all outputs\". If you wanted to leave them in for a particular reason that\u0027s fine. Curious if you have one.",
+      "revId": "8aec2ddf5a23cb392804a882400f894c2b70e01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
