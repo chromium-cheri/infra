@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bebb0aff_70e1601c",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-02T19:10:52Z",
+      "side": 1,
+      "message": "update labstation with device",
+      "range": {
+        "startLine": 361,
+        "startChar": 10,
+        "endLine": 361,
+        "endChar": 32
+      },
+      "revId": "541be1814367f866929ccc87d6cd87b27ac46dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc6a49d_946121a3",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-02T19:10:52Z",
+      "side": 1,
+      "message": "add comments that using a new dev7 is to avoid other functions to insert/delete it.\n\nMove dev7 definition here to be close to the codes which really use it. Then you can have a simple name for it like dev",
+      "range": {
+        "startLine": 362,
+        "startChar": 53,
+        "endLine": 362,
+        "endChar": 57
+      },
+      "revId": "541be1814367f866929ccc87d6cd87b27ac46dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
