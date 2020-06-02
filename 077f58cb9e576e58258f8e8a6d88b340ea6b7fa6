@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1d6f3e_a89e0ddc",
+        "filename": "appengine/monorail/third_party/certifi/README.monorail",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-06-02T20:00:55Z",
+      "side": 1,
+      "message": "How did you choose which metadata fields to include here, apart from URL? Were you following some standardized format?\n\nCould we consolidate these into a top level third_party/METADATA or equivalent, allowing us to simplify the `rm -r` in the install.sh?",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55641ccb_178a50d4",
+        "filename": "appengine/monorail/third_party/certifi/update.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-06-02T20:00:55Z",
+      "side": 1,
+      "message": "`set -e` lets you avoid these manual checks and will ensure that the script exits with non-zero if any step fails. A common incantation I\u0027ve seen is: set -Eeuo pipefail\n\nSee also go/bash-tropes",
+      "range": {
+        "startLine": 6,
+        "startChar": 24,
+        "endLine": 6,
+        "endChar": 28
+      },
+      "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
