@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "044488ad_219e122a",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-02T22:48:35Z",
+      "side": 1,
+      "message": "Ok, but it is just a waste of my time. This config is not so important that it needs an extra precisely blamelist.",
+      "parentUuid": "e6227ba8_7a4230d8",
+      "revId": "2c7a6afd0e15961d5dabdfd24b95d3dc7b116662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2f56913_4de2bedd",
         "filename": "infra/config/generated/realms-dev.cfg",
         "patchSetId": 1
