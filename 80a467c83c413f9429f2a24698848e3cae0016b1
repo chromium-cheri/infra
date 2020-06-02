@@ -141,6 +141,30 @@
       "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75bdee68_b68d41d4",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-06-02T19:02:35Z",
+      "side": 1,
+      "message": "What I am saying is - the line which was suggested - \"task_ids \u003d step_metadata.get(\u0027swarm_task_ids\u0027) if step_metadata else []\"\n\nwill not serve the purpose to avoid None Type Error. \n\nInstead it should be \"if step_metadata is not None:\"",
+      "parentUuid": "a9029b34_54add6bc",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 15
+      },
+      "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
