@@ -16,6 +16,24 @@
       "revId": "2ac971e452aed6e3a2b12c45f2e14effb6815c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f54d78_a9c8de4d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-02T18:57:56Z",
+      "side": 1,
+      "message": "That is only for weekly audit task. to run action which is not weekly we can just add them to the Skylab., I think so",
+      "parentUuid": "2d05dd2b_bb5d75d9",
+      "revId": "2ac971e452aed6e3a2b12c45f2e14effb6815c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
