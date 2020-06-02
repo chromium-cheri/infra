@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e351cae6_d0ad4d2e",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-02T07:16:34Z",
+      "side": 1,
+      "message": "add comments for these states (I remembered I put this comment yesterday somewhere...)",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 17
+      },
+      "revId": "f7981913eb0414813bebd63a29d7f5c434110124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
