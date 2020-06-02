@@ -22,6 +22,30 @@
       "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c98eb9f_62d64398",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2020-06-02T10:48:18Z",
+      "side": 1,
+      "message": "I think so. See dev.star.\nBut want to confirm with Vadim.\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/changes/55/2223555/2/infra/config/dev.star",
+      "parentUuid": "a5fc40d3_0f187bc1",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
