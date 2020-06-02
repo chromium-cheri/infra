@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9357d782_0c93ff64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-02T21:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "972a32ef_53271b53",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "a94e2ba76cb50632bcecd33bd9767c41ea81ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd6b4e62_3228b8a3",
         "filename": "go/src/infra/cmd/shivas/audit/scanner.go",
         "patchSetId": 1
