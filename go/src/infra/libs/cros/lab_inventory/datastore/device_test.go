@@ -365,10 +365,10 @@ func TestUpdateDeviceID(t *testing.T) {
 			So(ret.Failed(), ShouldHaveLength, 0)
 			err = UpdateDeviceID(ctx, dev7.Id.Value, dev5.Id.Value)
 			So(err, ShouldNotBeNil)
-			// Verify that dev3 wasn't deleted
-			res := GetDevicesByIds(ctx, []string{dev3.Id.Value, dev5.Id.Value})
+			// Verify that dev7 wasn't deleted
+			res := GetDevicesByIds(ctx, []string{dev7.Id.Value, dev5.Id.Value})
 			So(res, ShouldHaveLength, 2)
-			So(res[0].Err, ShouldEqual, datastore.ErrNoSuchEntity)
+			So(res[0].Err, ShouldBeNil)
 			So(res[1].Err, ShouldNotBeNil)
 		})
 		Convey("Update non-existent devices", func() {
