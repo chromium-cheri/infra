@@ -93,6 +93,30 @@
       "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefa1660_9e22fda9",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327522
+      },
+      "writtenOn": "2020-06-02T16:55:55Z",
+      "side": 1,
+      "message": "Please read the article - https://amir.rachum.com/blog/2012/08/25/you-cant-handle-the-truth/\n\nwhere Booleans and None are compared. According to the article \n\nif x and if x is not None are not the same!\ncorollary: if not x and if x is None are also quite different, obviously.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nSo \"if step_metadata\" and \"if step_metadata is not None\" is not the same and cannot be replaced. For readability purposes I think I can change the code to below. For me this seems easy to understand and interpret. \n\nstep_metadata.get(\u0027swarm_task_ids\u0027,\"\") returns the value for \u0027swarm_task_ids\u0027 or empty and then I add a check for task_ids being empty. \n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n\nif step_metadata is not None:\n  task_ids \u003d step_metadata.get(\u0027swarm_task_ids\u0027,\"\")\n    if not task_ids\n      logging.debug(\"Failed to get step_metadata for build_id : %s and step_name : %s\",\n                  build_id, step_name)\n      return None\n    for task_id in task_ids:\n      test_path \u003d swarmed_test_util.GetTestLocation(task_id, test_name)\n      if test_path:\n        return TestLocation(\n            file_path\u003d_NormalizePath(test_path.file),\n            line_number\u003dtest_path.line)\n\nreturn None",
+      "parentUuid": "285c87b3_09171583",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 15
+      },
+      "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
