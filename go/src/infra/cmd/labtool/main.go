@@ -36,6 +36,7 @@ func getApplication() *cli.Application {
 			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
 			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
 			subcommands.Section("Registration"),
+			resources.MachineCmd,
 			resources.SwitchCmd,
 		},
 	}
