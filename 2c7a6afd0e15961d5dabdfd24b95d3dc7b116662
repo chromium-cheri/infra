@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2f56913_4de2bedd",
+        "filename": "infra/config/generated/realms-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-02T20:02:00Z",
+      "side": 1,
+      "message": "This includes role/swarming.taskServiceAccount, see https://chromium.googlesource.com/infra/luci/luci-py/+/707dce9821a7a188c84e67cb623d9c719b1e18d7/appengine/auth_service/realms/permissions.py#121\n\n(Also I renamed swarming.taskAccount to swarming.taskServiceAccount for consistency with other role names).\n\nThis is a replacement for \n\n  allowed_service_account: \"adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com\"\n\nThere two more such entries in pools.cfg (for chromium-tester-dev@ and chrome-gold-dev@). These accounts should be defined in a realm that actually uses them (somewhere in chromium/src), that\u0027s why they don\u0027t appear here.\n\nAlso notice that the account is defined in `infra:ci` realm. This is because Buildbucket will be creating Swarming tasks as CreateTask(pool\u003d\u0027chromium.tests\u0027, realm\u003d\u0027infra:ci\u0027, service_account\u003d\u0027adhoc-testing@...\u0027). Swarming will check that\n  * \u0027project:infra\u0027 has swarming.pools.createTask permission in \u0027infra:pool/chromium.tests\u0027 realm (it does due to [1]).\n  * \u0027project:infra\u0027 has swarming.tasks.createInRealm permission in \u0027infra:ci\u0027 realm (it does due to the same reason).\n  * \u0027user:adhoc_testing@...\u0027 has swarming.tasks.runAs in \u0027infra.ci\u0027 realm (it does via buildbucket.builderServiceAccount role).\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-py/+/4c2e78602ccb887fdd4ae6280f6a197c1683b0d2",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "2c7a6afd0e15961d5dabdfd24b95d3dc7b116662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
