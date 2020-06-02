@@ -93,6 +93,7 @@ def RunSteps(api):
             venv=True)
       else:
         api.step('skipping slow cipd packaging tests', cmd=None)
+  api.buildbucket.hide_current_build_in_gerrit()
 
 
 def GenTests(api):
