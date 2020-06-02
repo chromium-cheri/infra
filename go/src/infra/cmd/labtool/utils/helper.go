@@ -15,7 +15,6 @@ import (
 	"time"
 
 	"go.chromium.org/luci/common/errors"
-
 	"infra/libs/fleet/protos"
 	ufs "infra/libs/fleet/protos/go"
 )
