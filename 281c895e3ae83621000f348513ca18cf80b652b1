@@ -46,6 +46,121 @@
       "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328b6e41_b5596d06",
+        "filename": "infra/config/generated/realms-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-02T11:25:26Z",
+      "side": 1,
+      "message": "nit: test",
+      "range": {
+        "startLine": 1,
+        "startChar": 60,
+        "endLine": 1,
+        "endChar": 71
+      },
+      "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7a6d97_7d95d883",
+        "filename": "infra/config/generated/realms-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-02T11:25:26Z",
+      "side": 1,
+      "message": "created?",
+      "range": {
+        "startLine": 1,
+        "startChar": 49,
+        "endLine": 1,
+        "endChar": 55
+      },
+      "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95f7c8d7_a71242b1",
+        "filename": "infra/config/generated/realms-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-02T11:25:26Z",
+      "side": 1,
+      "message": "this?",
+      "range": {
+        "startLine": 2,
+        "startChar": 9,
+        "endLine": 2,
+        "endChar": 11
+      },
+      "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "500a42db_67f2aea0",
+        "filename": "infra/config/generated/realms-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-02T11:25:26Z",
+      "side": 1,
+      "message": "implementation of what?",
+      "range": {
+        "startLine": 2,
+        "startChar": 28,
+        "endLine": 2,
+        "endChar": 47
+      },
+      "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c616a45c_29193975",
+        "filename": "infra/config/generated/realms-dev.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-02T11:25:26Z",
+      "side": 1,
+      "message": "link to issue is preferred over ldap.",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "281c895e3ae83621000f348513ca18cf80b652b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
