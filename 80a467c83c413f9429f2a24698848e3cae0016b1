@@ -165,6 +165,30 @@
       "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3491e13b_1e47d97c",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-02T23:49:07Z",
+      "side": 1,
+      "message": "\"task_ids \u003d step_metadata.get(\u0027swarm_task_ids\u0027) if step_metadata else []\" will set task_ids to an empty list when step_metadata is None or empty. And code similar to this us widely used in Findit code. I don\u0027t understand why do you say \"will not serve the purpose to avoid None Type Error. \"",
+      "parentUuid": "75bdee68_b68d41d4",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 15
+      },
+      "revId": "80a467c83c413f9429f2a24698848e3cae0016b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
