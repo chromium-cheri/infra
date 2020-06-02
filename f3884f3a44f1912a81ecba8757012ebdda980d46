@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de406bf0_9abd6409",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-02T07:12:52Z",
+      "side": 1,
+      "message": "switch currently doesn\u0027t have asset tag, it\u0027s name only",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9679f986_b80a365f",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-02T07:12:52Z",
+      "side": 1,
+      "message": "ack, I\u0027m afraid no one want to use json file and it\u0027s a waste of your time to support json format first. Probably you want to discuss it in the forum.",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340b928f_0730fad8",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-02T07:12:52Z",
+      "side": 1,
+      "message": "add more details",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
