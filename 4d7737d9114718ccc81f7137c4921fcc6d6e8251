@@ -22,6 +22,30 @@
       "revId": "4d7737d9114718ccc81f7137c4921fcc6d6e8251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4cde291_bbc9766b",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/list_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-02T13:40:07Z",
+      "side": 1,
+      "message": "Nodir mentioned they use json with https://jqplay.org/#.\nIf the feedback is they dont use it, ill remove the json option.",
+      "parentUuid": "9ead7abc_1f52a58f",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "4d7737d9114718ccc81f7137c4921fcc6d6e8251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
