@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "103c931f_29cf77d7",
+        "filename": "go/src/infra/cmd/labtool/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-02T19:41:46Z",
+      "side": 1,
+      "message": "If you are trying to catch SIGTERM. The golang way of doing it is https://golang.org/pkg/os/signal/#Notify",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "8c76d29a7fd6eeb48e61a7b9c255023cc2e6fb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
