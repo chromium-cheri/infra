@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac7d4e4_4ed8dc96",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/signal.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-02T19:52:48Z",
+      "side": 1,
+      "message": "It\u0027s better to implement this in runBotForDUT.  You need to be very careful about what things are blocking, and that cmd.Wait is only called once.  By adding a sleep here and also calling cmd.Wait(), you\u0027re going to break some things.",
+      "revId": "3ecd604cd758330ddd7562915709655741c2c2c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
