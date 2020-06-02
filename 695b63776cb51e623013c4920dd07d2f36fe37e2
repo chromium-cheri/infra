@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f93aa355_74f559c9",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/delete_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-02T07:14:17Z",
+      "side": 1,
+      "message": "name",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "695b63776cb51e623013c4920dd07d2f36fe37e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2d27ad0_45d84e33",
         "filename": "go/src/infra/cmd/labtool/utils/prompt.go",
         "patchSetId": 1
