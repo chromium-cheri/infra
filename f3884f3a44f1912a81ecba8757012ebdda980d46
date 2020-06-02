@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef36b937_e64df68d",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-02T14:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de406bf0_9abd6409",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9679f986_b80a365f",
         "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f11bac19_ae40faa0",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-02T14:03:02Z",
+      "side": 1,
+      "message": "Nodir mentioned they use this tool with json - https://jqplay.org/#\n\nInitially ill give commands for 4 resources with these options as POC release and collect the feedback.\nThen implement depending on the feedback for other resources.",
+      "parentUuid": "9679f986_b80a365f",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "340b928f_0730fad8",
         "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-02T07:12:52Z",
       "side": 1,
       "message": "add more details",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1dd69b2_551b4131",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-02T14:03:02Z",
+      "side": 1,
+      "message": "It displays the LongDesc along with this line.",
+      "parentUuid": "340b928f_0730fad8",
       "range": {
         "startLine": 106,
         "startChar": 40,
