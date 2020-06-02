@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e6227ba8_7a4230d8",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-02T22:22:56Z",
+      "side": 1,
+      "message": "could you do format change in separate CL?",
+      "revId": "2c7a6afd0e15961d5dabdfd24b95d3dc7b116662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2f56913_4de2bedd",
         "filename": "infra/config/generated/realms-dev.cfg",
         "patchSetId": 1
