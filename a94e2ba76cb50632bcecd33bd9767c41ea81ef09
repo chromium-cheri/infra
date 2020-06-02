@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "786c8c1f_95b1be21",
+        "filename": "go/src/infra/cmd/shivas/audit/scanner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-02T21:03:57Z",
+      "side": 1,
+      "message": "We can add a comment. Only one or 2 people in lab have used it apart from us.",
+      "parentUuid": "fd6b4e62_3228b8a3",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 38
+      },
+      "revId": "a94e2ba76cb50632bcecd33bd9767c41ea81ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5baf68b4_b020e730",
         "filename": "go/src/infra/cmd/shivas/utils/output.go",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "a94e2ba76cb50632bcecd33bd9767c41ea81ef09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61bf23e_71fee53b",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-02T21:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5baf68b4_b020e730",
+      "range": {
+        "startLine": 23,
+        "startChar": 44,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "a94e2ba76cb50632bcecd33bd9767c41ea81ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
