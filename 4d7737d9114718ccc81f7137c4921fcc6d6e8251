@@ -70,6 +70,30 @@
       "revId": "4d7737d9114718ccc81f7137c4921fcc6d6e8251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f07c0d30_c5967c46",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/list_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T17:24:31Z",
+      "side": 1,
+      "message": "They pipe or paste json message in jqplay and play around with json data. I will ask in the forum again today if they need json output.",
+      "parentUuid": "6fd6e415_86923a45",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "4d7737d9114718ccc81f7137c4921fcc6d6e8251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
