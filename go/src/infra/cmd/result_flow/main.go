@@ -8,6 +8,7 @@ package main
 import (
 	"context"
 	"infra/cmd/labtool/site"
+	"infra/cmd/result_flow/internal/cmd"
 	"os"
 
 	"github.com/maruel/subcommands"
@@ -35,6 +36,7 @@ func getApplication() *cli.Application {
 
 			subcommands.Section("Steps"),
 			// TODO(lxn): The subcommands will be added in following CLs.
+			cmd.Publish,
 		},
 	}
 }
