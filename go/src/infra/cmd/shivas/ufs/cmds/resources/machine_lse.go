@@ -41,6 +41,7 @@ func (c machinelseApp) GetCommands() []*subcommands.Command {
 		m.AddMachinelseCmd,
 		m.UpdateMachinelseCmd,
 		m.GetMachinelseCmd,
+		m.ListMachinelseCmd,
 		m.DeleteMachinelseCmd,
 	}
 }
