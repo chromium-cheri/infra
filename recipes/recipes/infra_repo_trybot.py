@@ -18,6 +18,10 @@ DEPS = [
 
 
 def RunSteps(api):
+  api.buildbucket.hide_current_build_in_gerrit()
+  api.buildbucket.hide_current_build_in_gerrit()
+  tags = api.buildbucket.tags(k1='v1', k2=['v2', 'v2', 'v2_1'])
+  api.buildbucket.add_tags_to_current_build(tags)
   cl = api.buildbucket.build.input.gerrit_changes[0]
   project = cl.project
   assert project in ('infra/infra', 'infra/infra_internal'), (
