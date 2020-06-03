@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72d73e89_469ae5a7",
+        "filename": "appengine/monorail/static_src/reducers/projects.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:50:18Z",
+      "side": 0,
+      "message": "The constants are used in testing. Curious how the new tests would look.",
+      "revId": "eac01b71d4a84446a40683ee662e941584362348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

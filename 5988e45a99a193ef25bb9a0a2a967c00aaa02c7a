@@ -73,6 +73,47 @@
     },
     {
       "key": {
+        "uuid": "ef6b5c68_fcec200e",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:50:18Z",
+      "side": 1,
+      "message": "🦆🥩",
+      "parentUuid": "c79da306_0d38c3dd",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ae6b18_3cd1530a",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:50:18Z",
+      "side": 1,
+      "message": "Definitely needs a JSDoc.",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4d73660_2eaa48b2",
         "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
         "patchSetId": 2
@@ -141,6 +182,64 @@
       "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e0b2a24_50bce01b",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:50:18Z",
+      "side": 1,
+      "message": "I agree that our action creators and their tests are very repetitive. One action creator has to have copy+pasted tests for both success and failure scenarios, which ends up being ~30 lines per action creator. If we were to make a single change to them, we\u0027d have to modify a dozen files. Either generating or delegating the work sounds like the right call.",
+      "parentUuid": "7b48bea7_b22d5918",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9693de7a_4dbf44c0",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:50:18Z",
+      "side": 1,
+      "message": "It should re-raise the exception so the caller can handle errors.",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c54dc2f_2ace5ce3",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:50:18Z",
+      "side": 1,
+      "message": "I worry that this function is trying to do too much at once. Having 3 return values (especially with very different types and at different abstraction levels) seems like a code smell to me. Maybe we should have separate: createActionConstants, createRequestReducer, createActionCreator? (but maybe not with those names)",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
