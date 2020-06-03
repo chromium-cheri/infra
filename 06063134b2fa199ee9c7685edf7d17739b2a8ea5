@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d8ad3559_5b1e813d",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T23:47:55Z",
+      "side": 1,
+      "message": "Not sure what you mean by step by step?\nThere are many repeated fields, so having a chain relation of variables doesn\u0027t work. For repeated fields we need to keep on taking the value for the same variable to form an array.\n\nI tried to see if proto.Reflect works to get the variable names. But for Reflect to work on protos, the variables names must be Capitalized(First letter).\n\nI can try separating out the Browser/ATL/ACS lab route into different functions.\n\nOnly MahcineLSE is the most painful one. since it has Dut config!!\nThe other one will be RackLSE, but that will be short as well.\nAll other resources are short and should be easy.",
+      "parentUuid": "03f10d93_b74a29e0",
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5efc9a09_4dfddd4d",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "4a2ee89d_6a22a811",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T23:47:55Z",
+      "side": 1,
+      "message": "Ack. Client only generates the UUID?\nOr is it the server?\n\nThoughts?\n\nAccording to AIP - Client has to generate and send the ID.\nhttps://google.aip.dev/133#user-specified-ids",
+      "parentUuid": "5efc9a09_4dfddd4d",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 19
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c05cc56_161d255d",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e66fc18_7e68159e",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T23:47:55Z",
+      "side": 1,
+      "message": "Ack. Im enlisting all the enums. I can do it for Prototypes as well. Thought it will be too huge list. Also we dont differentiate between Browser/ATL/ACS prototypes. So we list all of them.",
+      "parentUuid": "9c05cc56_161d255d",
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "ab51f2de_87e8fb39",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T23:47:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99a0de7c_443d9ae8",
+      "range": {
+        "startLine": 413,
+        "startChar": 3,
+        "endLine": 413,
+        "endChar": 25
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b708a07a_4d5bffbb",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 1
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "6f674d1f_3cc066be",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T23:47:55Z",
+      "side": 1,
+      "message": "We have this in the proto - https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto#100\n\nAnd also Server path takes only Vlan and exits. So ill just let it be for now.",
+      "parentUuid": "b708a07a_4d5bffbb",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 32
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ddc0095_cb315bb1",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 1
@@ -116,6 +224,30 @@
       "writtenOn": "2020-06-03T08:58:36Z",
       "side": 1,
       "message": "the sequence is a little bit weird for me that we first set hostname, then set machineID..., and without VM we set machines but with VM we don\u0027t?\n\nCould you put a decision tree in the docstring?",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 452,
+        "endChar": 34
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17dbfe1_f2734911",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T23:47:55Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto#61\n\nrepeated vms is the last field in ChromeBrowserMachineLSE. After that its repeated machines.\nSo when user doesnt want to enter any more vms, it will go to take Machines(MachineID) input.\n\nIs repeated vms a Required field? - Since it not a required field rightnow, the user has an option not to enter any vms and skip to repeated Machines(MachineID)\n\nFor repeated fields i loop back to take more input for the same field.\n\nSince this is a MachineLSE - we are associating Machines(MachineID) with the MachineLSE.\n\nIll change the MachineID to Machine.\n\n\nDecision Tree is the sequence of fields in the protos. Ill see what i can do to make it more simple. Writing a diagram in docstring is going to be painful.",
+      "parentUuid": "8ddc0095_cb315bb1",
       "range": {
         "startLine": 452,
         "startChar": 6,
