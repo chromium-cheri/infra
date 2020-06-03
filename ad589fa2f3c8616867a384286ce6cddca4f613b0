@@ -22,6 +22,30 @@
       "revId": "ad589fa2f3c8616867a384286ce6cddca4f613b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f70ba683_e16f334b",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-03T18:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dadff499_9ed056c3",
+      "range": {
+        "startLine": 566,
+        "startChar": 63,
+        "endLine": 566,
+        "endChar": 67
+      },
+      "revId": "ad589fa2f3c8616867a384286ce6cddca4f613b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
