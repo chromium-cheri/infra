@@ -244,6 +244,24 @@
     },
     {
       "key": {
+        "uuid": "9f62c2be_3b1fa100",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-03T19:29:21Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll make sure to demo how this would work with arguments in future iterations.",
+      "parentUuid": "c23d00a1_5231e094",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9693de7a_4dbf44c0",
         "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
         "patchSetId": 2
