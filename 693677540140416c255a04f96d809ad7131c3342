@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d295832c_a8cf6c81",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-03T04:41:05Z",
+      "side": 1,
+      "message": "prefer we don\u0027t have there to cut down on unnecessary code.\n\nSee below comments.",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 607,
+        "endChar": 72
+      },
+      "revId": "693677540140416c255a04f96d809ad7131c3342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c05550_3f685fd5",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-03T04:41:05Z",
+      "side": 1,
+      "message": "1) For the sake of cutting down on code size and simplifying code\nand 2) because we will soon be in a world of Python3 with type annotations and \n3) because this is a private method where we don\u0027t expect any given parameters to be user given parameters\n\nI think we can remove this check of `if needs_member is None:`\n\nSince this is a very simple method, we can also remove the long docstring format. IOW, no \"Args, Returns, etc.\" just a simple comment on what this method does.",
+      "range": {
+        "startLine": 637,
+        "startChar": 3,
+        "endLine": 638,
+        "endChar": 58
+      },
+      "revId": "693677540140416c255a04f96d809ad7131c3342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b6f86c_5bd38915",
+        "filename": "appengine/monorail/api/v3/converters.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-03T04:41:05Z",
+      "side": 1,
+      "message": "Same as above comment.\nIt\u0027s a private method. We don\u0027t expect `notify_trigger` to be filled with some user given parameter that may be in the incorrect format.\nAlso the expected types will soon be enforced when we get to python 3.\n\nI would just keep the docstring to a simple sentence.\n\nI would keep the ValueError here because we could add another NotifyTriggers enum one day and forget to support converting it here.",
+      "revId": "693677540140416c255a04f96d809ad7131c3342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
