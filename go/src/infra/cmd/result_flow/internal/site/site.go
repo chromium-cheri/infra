@@ -15,9 +15,10 @@ import (
 
 // PubSubConfig contains the config to interact with Pub/Sub.
 type PubSubConfig struct {
-	Project      string
-	Topic        string
-	Subscription string
+	Project              string
+	Topic                string
+	Subscription         string
+	MaxReceivingMessages int
 }
 
 // BuildbucketConfig contains the config to interact with Buildbucket.
@@ -52,7 +53,6 @@ type Target struct {
 // result flow is ready to run in Recipe.
 type Environment struct {
 	// Pubsub-specific settings
-	MaxReceivingMessages int
 
 	// Source of the flow.
 	CTP    Source
@@ -62,6 +62,146 @@ type Environment struct {
 	TestPlanResult Target
 	TestRunResult  Target
 	TestCaseResult Target
+}
+
+var (
+	defaultProject    = "chromeos-test-platform-data"
+	defaultDataset    = "analytics"
+	defaultMaxMessage = 50
+	ctpBuildbucket    = BuildbucketConfig{
+		"cr-buildbucket.appspot.com",
+		"chromeos",
+		"testplatform",
+		"cros_test_platform",
+	}
+
+	skylabBuildbucket = BuildbucketConfig{
+		"cr-buildbucket.appspot.com",
+		"chromeos",
+		"testplatform",
+		"test_runner",
+	}
+
+	ctpPubsub = PubSubConfig{
+		defaultProject,
+		"result_flow_topic_ctp",
+		"result_flow_sub_ctp",
+		defaultMaxMessage,
+	}
+
+	skylabPubsub = PubSubConfig{
+		defaultProject,
+		"result_flow_topic_skylab",
+		"result_flow_sub_skylab",
+		defaultMaxMessage,
+	}
+
+	ctpFields = []string{
+		"id",
+		"status",
+		"input.properties",
+		"output.properties",
+	}
+
+	skylabFields = []string{
+		"id",
+		"status",
+		"output.properties",
+	}
+
+	testPlanResultBigquery = BigqueryConfig{
+		defaultProject,
+		defaultDataset,
+		"TestPlanResult",
+	}
+
+	testRunResultBigquery = BigqueryConfig{
+		defaultProject,
+		defaultDataset,
+		"TestRunResult",
+	}
+
+	testCaseResultBigquery = BigqueryConfig{
+		defaultProject,
+		defaultDataset,
+		"TestCaseResult",
+	}
+)
+
+// Prod is the environment for prod.
+var Prod = Environment{
+	CTP: Source{
+		PubSub: ctpPubsub,
+		BB:     ctpBuildbucket,
+		Fields: ctpFields,
+	},
+
+	Skylab: Source{
+		PubSub: skylabPubsub,
+		BB:     skylabBuildbucket,
+		Fields: skylabFields,
+	},
+
+	TestPlanResult: Target{testPlanResultBigquery},
+	TestRunResult:  Target{testRunResultBigquery},
+	TestCaseResult: Target{testCaseResultBigquery},
+}
+
+var (
+	// Dev handles the prod CTP/test runner build, but insert
+	// their results to dev tables.
+	ctpPubsubDev = PubSubConfig{
+		defaultProject,
+		"result_flow_topic_ctp-dev",
+		"result_flow_sub_ctp-dev",
+		defaultMaxMessage,
+	}
+
+	skylabPubsubDev = PubSubConfig{
+		defaultProject,
+		"result_flow_topic_skylab-dev",
+		"result_flow_sub_skylab-dev",
+		defaultMaxMessage,
+	}
+
+	defaultDatasetDev = "analytics-dev"
+
+	testPlanResultBigqueryDev = BigqueryConfig{
+		defaultProject,
+		defaultDatasetDev,
+		"TestPlanResult",
+	}
+
+	testRunResultBigqueryDev = BigqueryConfig{
+		defaultProject,
+		defaultDatasetDev,
+		"TestRunResult",
+	}
+
+	testCaseResultBigqueryDev = BigqueryConfig{
+		defaultProject,
+		defaultDatasetDev,
+		"TestCaseResult",
+	}
+)
+
+// Dev is the environment for dev.
+var Dev = Environment{
+	CTP: Source{
+		PubSub: ctpPubsubDev,
+		BB:     ctpBuildbucket,
+		Fields: ctpFields,
+	},
+
+	Skylab: Source{
+		PubSub: skylabPubsubDev,
+		BB:     skylabBuildbucket,
+		Fields: skylabFields,
+	},
+
+	TestPlanResult: Target{testPlanResultBigqueryDev},
+	TestRunResult:  Target{testRunResultBigqueryDev},
+	TestCaseResult: Target{testCaseResultBigqueryDev},
 }
 
 const (
