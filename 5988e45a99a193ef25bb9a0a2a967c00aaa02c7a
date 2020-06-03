@@ -329,6 +329,24 @@
       "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "649b3b7e_a579b88f",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-03T19:28:00Z",
+      "side": 1,
+      "message": "I think I need to try writing it out in code to be sure, but my mental model of what these helpers will eventually do makes me think it will get really complicated if we don\u0027t share state between them. \n\nI\u0027m going to work on a separate CL that does what this CL does with a class-based approach with more functionality added. In the process, if it seems that state sharing isn\u0027t gaining us much, we can drop the classes.",
+      "parentUuid": "6bd44608_66ca0fb1",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
