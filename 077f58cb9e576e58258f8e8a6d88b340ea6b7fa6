@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cad2e30b_d3585abd",
+        "filename": "appengine/monorail/third_party/certifi/README.monorail",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-03T18:59:18Z",
+      "side": 1,
+      "message": "yes, was following the template dave linked to and following what i see in luci\u0027s third_party/ with adding the \"How to update\" part.\n\n`Could we consolidate these into a top level third_party/METADATA or equivalent, allowing us to simplify the `rm -r` in the install.sh?`\nI think I\u0027m lacking context on some popular/well-known process to understand this fully.\nIs this saying \"can we keep track in some third_party/METADATA of what packages we have copied directly in third_party/ so we can easily remove all of them with a script in the future?\"",
+      "parentUuid": "293e9a4a_8f3d0f3f",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55641ccb_178a50d4",
         "filename": "appengine/monorail/third_party/certifi/update.sh",
         "patchSetId": 5
@@ -93,6 +117,30 @@
       "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9b9c1c_3cb45fa0",
+        "filename": "appengine/monorail/third_party/certifi/update.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-03T18:59:18Z",
+      "side": 1,
+      "message": "thanks\n\nreplaced with `set -Eeuo`",
+      "parentUuid": "fc8bf97d_ad18583c",
+      "range": {
+        "startLine": 6,
+        "startChar": 24,
+        "endLine": 6,
+        "endChar": 28
+      },
+      "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
