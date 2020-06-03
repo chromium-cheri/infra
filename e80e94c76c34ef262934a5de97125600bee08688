@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2104959_e5cb08f3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/delete_machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-03T23:48:45Z",
+      "side": 1,
+      "message": "Will Hostname be unique? We can have a quick chat.",
+      "parentUuid": "f25fca4b_6a45755e",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "e80e94c76c34ef262934a5de97125600bee08688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d651428_a3a5c477",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/get_machine_lse.go",
         "patchSetId": 1
