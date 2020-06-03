@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "885b505a_1a0adb8c",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-03T20:41:43Z",
+      "side": 1,
+      "message": "Partially accept. I can integrate CTPPreprocess and CTPPostprocess into one type. Then the subscriber only has to check the getBuild return.\nHowever, I am still prefer to have two topics for CTP and Skylab test runner, because the usage of the messages is different. Test runner\u0027s message is from Buildbucket(we will attach the topic with the BB call to test runner), while the message for CTP is crafted by us.\n\nFollowing the below comment, and remove this run type.",
+      "parentUuid": "864574cf_3737483c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66533e76_df2ccd82",
         "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29aa0703_5c1ac9b6",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-03T20:41:43Z",
+      "side": 1,
+      "message": "Add a todo here. Move the env config to infra/config before we could run it in recipe.\nJustification:\n1 I am still not 100% sure if the config is shaped well. Make it local so that easy to modify in the following dev cycle.\n2 Keep it here to unblock my next CL.",
+      "parentUuid": "66533e76_df2ccd82",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "97f7581e_56ccf93d",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-03T20:41:43Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b463d08f_b8310072",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd9c600d_ac276206",
         "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "956cfe36_a2389b03",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-03T20:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9c600d_ac276206",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 37
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "fa6e27c3_906f6aef",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-03T20:41:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6cefb731_b37604aa",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "582ce783_4b9a4236",
         "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
         "patchSetId": 5
@@ -137,6 +257,30 @@
       "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa73b1e_a9d4731e",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-03T20:41:43Z",
+      "side": 1,
+      "message": "Yes. We need the bot to have BQ related role to insert records to the tables.\nThanks for reminding.",
+      "parentUuid": "582ce783_4b9a4236",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 44
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
