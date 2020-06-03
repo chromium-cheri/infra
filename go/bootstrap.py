@@ -491,6 +491,9 @@ def get_go_environ(layout):
   # Prepend paths_to_add to PATH.
   env['PATH'] = os.pathsep.join(paths_to_add + path)
 
+  # Inherit GOCACHE if it is given.
+  env['GOCACHE'] = os.environ.get('GOCACHE', env['GOCACHE'])
+
   # Add a tag to the prompt
   infra_prompt_tag = env.get('INFRA_PROMPT_TAG')
   if infra_prompt_tag is None:
