@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dadff499_9ed056c3",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-03T18:23:52Z",
+      "side": 1,
+      "message": "nit: has",
+      "range": {
+        "startLine": 566,
+        "startChar": 63,
+        "endLine": 566,
+        "endChar": 67
+      },
+      "revId": "ad589fa2f3c8616867a384286ce6cddca4f613b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
