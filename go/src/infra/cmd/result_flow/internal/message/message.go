@@ -8,9 +8,13 @@ import (
 	"context"
 	"fmt"
 	"infra/cmd/result_flow/internal/site"
+	"time"
 
 	"cloud.google.com/go/pubsub"
+	"go.chromium.org/luci/common/errors"
 	"google.golang.org/api/option"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // Client presents a message client.
@@ -49,4 +53,20 @@ func (c *Client) PushMessage(bid int64) (string, error) {
 		},
 	})
 	return res.Get(c.ctx)
+}
+
+// PullMessages catches messages from the specified subscription.
+func (c *Client) PullMessages() ([]*pubsub.Message, error) {
+	received := make([]*pubsub.Message, 0, c.sub.ReceiveSettings.MaxOutstandingMessages)
+	// Receive messages for 5 seconds.
+	cctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	err := c.sub.Receive(cctx, func(cctx context.Context, msg *pubsub.Message) {
+		received = append(received, msg)
+	})
+	if err != nil && status.Code(err) != codes.Canceled {
+		return nil, errors.Annotate(err, "failed to pull messages from pub/sub").Err()
+	}
+	return received, nil
 }

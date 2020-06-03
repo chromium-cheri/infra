@@ -5,9 +5,14 @@
 package cmd
 
 import (
+	"context"
 	"flag"
+	"strconv"
 
 	"infra/cmd/result_flow/internal/site"
+
+	"cloud.google.com/go/pubsub"
+	"go.chromium.org/luci/common/logging"
 )
 
 const progName = "result_flow"
@@ -25,4 +30,18 @@ func (f envFlags) Env() site.Environment {
 		return site.Dev
 	}
 	return site.Prod
+}
+
+func loadMessages(ctx context.Context, msgs []*pubsub.Message) map[int64]*pubsub.Message {
+	bmsg := make(map[int64]*pubsub.Message, len(msgs))
+	for _, msg := range msgs {
+		bid, err := strconv.ParseInt(msg.Attributes["bid"], 10, 64)
+		if err != nil || bid == 0 {
+			logging.Infof(ctx, "Failed to parse build ID from: %s", msg.Attributes["bid"])
+			msg.Ack()
+			continue
+		}
+		bmsg[bid] = msg
+	}
+	return bmsg
 }
