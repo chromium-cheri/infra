@@ -46,6 +46,30 @@
       "revId": "4d7737d9114718ccc81f7137c4921fcc6d6e8251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd6e415_86923a45",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/list_switch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:34:04Z",
+      "side": 1,
+      "message": "what\u0027s the relationship between jqplay and this tool?",
+      "parentUuid": "b4cde291_bbc9766b",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "4d7737d9114718ccc81f7137c4921fcc6d6e8251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
