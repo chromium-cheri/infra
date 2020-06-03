@@ -18,20 +18,27 @@ import (
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
 	fleet "infra/unifiedfleet/api/v1/proto"
+	chromeos "infra/unifiedfleet/api/v1/proto/chromeos/lab"
 )
 
 // Interactive mode messages for user input
 const (
-	NameFormat        string = "Name must contain only 4-63 characters, ASCII letters, numbers and special characters -._:"
-	InputDetails      string = "Please enter the details: "
-	RequiredField     string = "is a required field. It cannot be blank/empty."
-	WrongInput        string = "\n  WRONG INPUT!!\n"
-	ChooseOption      string = "\n Choose an option\n"
-	OptionToEnter     string = "\nDo you want to enter a "
-	OptionToEnterMore string = "\nDo you want to enter one more "
-	ChooseLab         string = "\n Choose a Lab\n"
-	BroswerOrOSLab    string = "1=\"Browser Lab\"\n2=\"OS Lab\"\n"
-	DutOrServer       string = "1=\"DUT\"\n2=\"Server\"\n"
+	NameFormat              string = "Name must contain only 4-63 characters, ASCII letters, numbers and special characters -._:"
+	InputDetails            string = "Please enter the details: "
+	RequiredField           string = "is a required field. It cannot be blank/empty."
+	WrongInput              string = "\n  WRONG INPUT!!\n"
+	ChooseOption            string = "\n Choose an option\n"
+	OptionToEnter           string = "\nDo you want to enter a "
+	OptionToEnterMore       string = "\nDo you want to enter one more "
+	ChooseLab               string = "\n Choose a Lab\n"
+	ChooseChameleonType     string = "\n Choose a ChameleonType \n"
+	ChooseCameraType        string = "\n Choose a CameraType \n"
+	ChooseAntennaConnection string = "\n Choose an AntennaConnection \n"
+	ChooseRouter            string = "\n Choose a Router \n"
+	ChooseCableType         string = "\n Choose a Cable \n"
+	ChooseCameraboxFacing   string = "\n Choose a Facing for CameraBox \n"
+	BroswerOrOSLab          string = "1=\"Browser Lab\"\n2=\"OS Lab\"\n"
+	DutOrServer             string = "1=\"DUT\"\n2=\"Server\"\n"
 )
 
 var nameRegex = regexp.MustCompile(`^[a-zA-Z0-9-_:.]{4,63}$`)
@@ -359,6 +366,708 @@ func GetMachineInteractiveInput(machine *fleet.Machine) {
 	}
 }
 
+// GetMachinelseInteractiveInput get MachineLSE input in interactive mode
+func GetMachinelseInteractiveInput(machinelse *fleet.MachineLSE) {
+	input := &Input{
+		Key:      "Name",
+		Desc:     NameFormat,
+		Required: true,
+	}
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+
+			switch input.Key {
+			// MachineLSE
+			case "Name":
+				if !nameRegex.MatchString(value) {
+					break
+				}
+				machinelse.Name = value
+				input = &Input{
+					Key: "MachineLSEPrototype",
+				}
+			case "MachineLSEPrototype":
+				machinelse.MachineLsePrototype = value
+				input = &Input{
+					Key: "Hostname",
+				}
+			case "Hostname":
+				machinelse.Hostname = value
+				input = &Input{
+					Key:      "Browser/OS LAB",
+					Desc:     fmt.Sprintf("%s%s", ChooseLab, BroswerOrOSLab),
+					Required: true,
+				}
+			case "Browser/OS LAB":
+				if value == "1" {
+					input = &Input{
+						Key:      "VM (y/n)",
+						Desc:     fmt.Sprintf("%sVM?", OptionToEnter),
+						Required: true,
+					}
+					machinelse.Lse = &fleet.MachineLSE_ChromeBrowserMachineLse{
+						ChromeBrowserMachineLse: &fleet.ChromeBrowserMachineLSE{},
+					}
+				} else if value == "2" {
+					input = &Input{
+						Key:      "DUT or Server",
+						Desc:     fmt.Sprintf("%s%s", ChooseOption, DutOrServer),
+						Required: true,
+					}
+					machinelse.Lse = &fleet.MachineLSE_ChromeosMachineLse{
+						ChromeosMachineLse: &fleet.ChromeOSMachineLSE{},
+					}
+				} else {
+					input = &Input{
+						Key:      "Browser/OS LAB",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseLab, BroswerOrOSLab),
+						Required: true,
+					}
+				}
+			// ChromeBrowserMachineLSE
+			// repeated VMs
+			case "VM (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if machinelse.GetChromeBrowserMachineLse().GetVms() == nil {
+						machinelse.GetChromeBrowserMachineLse().Vms = make([]*fleet.VM, 0, 0)
+					}
+					input = &Input{
+						Key: "VM Name",
+					}
+				} else if value == "n" {
+					input = &Input{
+						Key:      "MachineID (y/n)",
+						Desc:     fmt.Sprintf("%sMachineID?", OptionToEnter),
+						Required: true,
+					}
+				} else {
+					input = &Input{
+						Key:      "VM (y/n)",
+						Desc:     fmt.Sprintf("%s%sVM?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "VM Name":
+				vm := &fleet.VM{
+					Name: value,
+				}
+				vms := machinelse.GetChromeBrowserMachineLse().GetVms()
+				vms = append(vms, vm)
+				machinelse.GetChromeBrowserMachineLse().Vms = vms
+				input = &Input{
+					Key: "VM OS Version",
+				}
+			case "VM OS Version":
+				vms := machinelse.GetChromeBrowserMachineLse().GetVms()
+				vm := vms[len(vms)-1]
+				vm.OsVersion = &fleet.OSVersion{
+					Value: value,
+				}
+				input = &Input{
+					Key: "VM OS Description",
+				}
+			case "VM OS Description":
+				vms := machinelse.GetChromeBrowserMachineLse().GetVms()
+				vm := vms[len(vms)-1]
+				vm.GetOsVersion().Description = value
+				input = &Input{
+					Key: "VM Mac Address",
+				}
+			case "VM Mac Address":
+				vms := machinelse.GetChromeBrowserMachineLse().GetVms()
+				vm := vms[len(vms)-1]
+				vm.MacAddress = value
+				input = &Input{
+					Key: "VM Hostname",
+				}
+			case "VM Hostname":
+				vms := machinelse.GetChromeBrowserMachineLse().GetVms()
+				vm := vms[len(vms)-1]
+				vm.Hostname = value
+				input = &Input{
+					Key:      "VM (y/n)",
+					Desc:     fmt.Sprintf("%sVM?", OptionToEnterMore),
+					Required: true,
+				}
+			// ChromeOSMachineLSE
+			case "DUT or Server":
+				if value == "1" {
+					input = &Input{
+						Key: "RPM",
+					}
+					machinelse.GetChromeosMachineLse().ChromeosLse = &fleet.ChromeOSMachineLSE_Dut{
+						Dut: &fleet.ChromeOSDeviceLSE{},
+					}
+				} else if value == "2" {
+					input = &Input{
+						Key: "Vlan",
+					}
+					machinelse.GetChromeosMachineLse().ChromeosLse = &fleet.ChromeOSMachineLSE_Server{
+						Server: &fleet.ChromeOSServerLSE{},
+					}
+				} else {
+					input = &Input{
+						Key:      "DUT or Server",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseOption, DutOrServer),
+						Required: true,
+					}
+				}
+			// ChromeOSDeviceLSE
+			// RPMInterface
+			case "RPM":
+				machinelse.GetChromeosMachineLse().GetDut().RpmInterface = &fleet.RPMInterface{
+					Rpm: value,
+				}
+				if value != "" {
+					input = &Input{
+						Key: "RPM Port",
+					}
+				} else {
+					input = &Input{
+						Key: "Switch",
+					}
+				}
+			case "RPM Port":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "RPM Port",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetRpmInterface().Port = int32(i)
+				}
+				input = &Input{
+					Key: "Switch",
+				}
+			// SwitchInterface
+			case "Switch":
+				machinelse.GetChromeosMachineLse().GetDut().NetworkDeviceInterface = &fleet.SwitchInterface{
+					Switch: value,
+				}
+				if value != "" {
+					input = &Input{
+						Key: "Switch Port",
+					}
+				} else {
+					input = &Input{
+						Key:      "DUT Config (y/n)",
+						Desc:     fmt.Sprintf("%sDUT Config info?", OptionToEnter),
+						Required: true,
+					}
+				}
+			case "Switch Port":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "Switch Port",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetNetworkDeviceInterface().Port = int32(i)
+				}
+				input = &Input{
+					Key:      "DUT Config (y/n)",
+					Desc:     fmt.Sprintf("%sDUT Config info?", OptionToEnter),
+					Required: true,
+				}
+			// DeviceUnderTest
+			case "DUT Config (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					input = &Input{
+						Key: "DUT Hostname",
+					}
+				} else if value == "n" {
+					input = &Input{
+						Key:      "MachineID (y/n)",
+						Desc:     fmt.Sprintf("%sMachineID?", OptionToEnter),
+						Required: true,
+					}
+				} else {
+					input = &Input{
+						Key:      "DUT Config (y/n)",
+						Desc:     fmt.Sprintf("%s%sDUT Config info?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "DUT Hostname":
+				machinelse.GetChromeosMachineLse().GetDut().Config = &chromeos.DeviceUnderTest{
+					Hostname: value,
+				}
+				input = &Input{
+					Key: "Servo Hostname",
+				}
+			// Pheripherals
+			// Servo
+			case "Servo Hostname":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().Peripherals = &chromeos.Peripherals{
+					Servo: &chromeos.Servo{
+						ServoHostname: value,
+					},
+					Rpm: &chromeos.RPM{
+						PowerunitName:   machinelse.GetChromeosMachineLse().GetDut().GetRpmInterface().GetRpm(),
+						PowerunitOutlet: fmt.Sprint(machinelse.GetChromeosMachineLse().GetDut().GetRpmInterface().GetPort()),
+					},
+				}
+				input = &Input{
+					Key: "Servo Port",
+				}
+			case "Servo Port":
+				if value != "" {
+					i, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						input = &Input{
+							Key:  "Servo Port",
+							Desc: fmt.Sprintf("%s", WrongInput),
+						}
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetServo().ServoPort = int32(i)
+				}
+				input = &Input{
+					Key: "Servo Serial",
+				}
+			case "Servo Serial":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetServo().ServoSerial = value
+				input = &Input{
+					Key: "Servo Type",
+				}
+			case "Servo Type":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetServo().ServoType = value
+				input = &Input{
+					Key:      "Pools (y/n)",
+					Desc:     fmt.Sprintf("%sPool?", OptionToEnter),
+					Required: true,
+				}
+			// repeated pools
+			case "Pools (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPools() == nil {
+						machinelse.GetChromeosMachineLse().GetDut().GetConfig().Pools = make([]string, 0, 0)
+					}
+					input = &Input{
+						Key: "Pools",
+					}
+				} else if value == "n" {
+					input = &Input{
+						Key:      "ACS Lab (y/n)",
+						Desc:     fmt.Sprintf("%sACS lab info?", OptionToEnter),
+						Required: true,
+					}
+				} else {
+					input = &Input{
+						Key:      "Pools (y/n)",
+						Desc:     fmt.Sprintf("%s%sPool?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "Pools":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().Pools = append(machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPools(), value)
+				input = &Input{
+					Key:      "Pools (y/n)",
+					Desc:     fmt.Sprintf("%sPool?", OptionToEnterMore),
+					Required: true,
+				}
+			case "ACS Lab (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					input = &Input{
+						Key:      "Chameleon Peripherals (y/n)",
+						Desc:     fmt.Sprintf("%sChameleon Peripheral?", OptionToEnter),
+						Required: true,
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Chameleon = &chromeos.Chameleon{}
+				} else if value == "n" {
+					input = &Input{
+						Key:      "MachineID (y/n)",
+						Desc:     fmt.Sprintf("%sMachineID?", OptionToEnter),
+						Required: true,
+					}
+				} else {
+					input = &Input{
+						Key:      "ACS Lab (y/n)",
+						Desc:     fmt.Sprintf("%s%sACS lab info?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			// repeated enum Chameleon Peripherals
+			case "Chameleon Peripherals (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().ChameleonPeripherals == nil {
+						machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().ChameleonPeripherals = make([]chromeos.ChameleonType, 0, 0)
+					}
+					input = &Input{
+						Key:      "Chameleon Peripheral",
+						Desc:     fmt.Sprintf("%s%s", ChooseChameleonType, createKeyValuePairs(chromeos.ChameleonType_name)),
+						Required: true,
+					}
+				} else if value == "n" {
+					input = &Input{
+						Key:      "Audio Board (y/n)",
+						Required: true,
+					}
+				} else {
+					input = &Input{
+						Key:      "Chameleon Peripherals (y/n)",
+						Desc:     fmt.Sprintf("%s%sChameleon Peripheral?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "Chameleon Peripheral":
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 8 {
+					input = &Input{
+						Key:      "Chameleon Peripheral",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseChameleonType, createKeyValuePairs(chromeos.ChameleonType_name)),
+						Required: true,
+					}
+					break
+				}
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().ChameleonPeripherals =
+					append(machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().GetChameleonPeripherals(), toChameleonType(int32(i)))
+				input = &Input{
+					Key:      "Chameleon Peripherals (y/n)",
+					Desc:     fmt.Sprintf("%sChameleon Peripheral?", OptionToEnterMore),
+					Required: true,
+				}
+			// bool Audio Board
+			case "Audio Board (y/n)":
+				input = &Input{
+					Key:      "Camera (y/n)",
+					Desc:     fmt.Sprintf("%sCamera?", OptionToEnter),
+					Required: true,
+				}
+				value = strings.ToLower(value)
+				if value == "y" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().AudioBoard = true
+				} else if value == "n" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().AudioBoard = false
+				} else {
+					input = &Input{
+						Key:      "Audio Board (y/n)",
+						Desc:     fmt.Sprintf("%s", WrongInput),
+						Required: true,
+					}
+				}
+			// repeated enum Camera
+			case "Camera (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().ConnectedCamera == nil {
+						machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().ConnectedCamera = make([]*chromeos.Camera, 0, 0)
+					}
+					input = &Input{
+						Key:      "Camera",
+						Desc:     fmt.Sprintf("%s%s", ChooseCameraType, createKeyValuePairs(chromeos.CameraType_name)),
+						Required: true,
+					}
+				} else if value == "n" {
+					input = &Input{
+						Key:      "Audio Box (y/n)",
+						Required: true,
+					}
+				} else {
+					input = &Input{
+						Key:      "Camera (y/n)",
+						Desc:     fmt.Sprintf("%s%sCamera?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "Camera":
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 2 {
+					input = &Input{
+						Key:      "Camera",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseCameraType, createKeyValuePairs(chromeos.CameraType_name)),
+						Required: true,
+					}
+					break
+				}
+				camera := &chromeos.Camera{
+					CameraType: toCameraType(int32(i)),
+				}
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().ConnectedCamera =
+					append(machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetConnectedCamera(), camera)
+				input = &Input{
+					Key:      "Camera (y/n)",
+					Desc:     fmt.Sprintf("%sCamera?", OptionToEnterMore),
+					Required: true,
+				}
+			// bool Audio Box
+			case "Audio Box (y/n)":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Audio = &chromeos.Audio{
+					AudioBox: false,
+					Atrus:    false,
+				}
+				input = &Input{
+					Key:      "Atrus (y/n)",
+					Required: true,
+				}
+				value = strings.ToLower(value)
+				if value == "y" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetAudio().AudioBox = true
+				} else if value != "n" {
+					input = &Input{
+						Key:      "Audio Box (y/n)",
+						Desc:     fmt.Sprintf("%s", WrongInput),
+						Required: true,
+					}
+				}
+			// bool Artus
+			case "Atrus (y/n)":
+				value = strings.ToLower(value)
+				input = &Input{
+					Key:      "Wificell (y/n)",
+					Required: true,
+				}
+				if value == "y" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetAudio().Atrus = true
+				} else if value != "n" {
+					input = &Input{
+						Key:      "Atrus (y/n)",
+						Desc:     fmt.Sprintf("%s", WrongInput),
+						Required: true,
+					}
+				}
+			// bool Wificell
+			case "Wificell (y/n)":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Wifi = &chromeos.Wifi{
+					Wificell: false,
+				}
+				input = &Input{
+					Key:  "AntennaConnection",
+					Desc: fmt.Sprintf("%s%s", ChooseAntennaConnection, createKeyValuePairs(chromeos.Wifi_AntennaConnection_name)),
+				}
+				value = strings.ToLower(value)
+				if value == "y" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetWifi().Wificell = true
+				} else if value != "n" {
+					input = &Input{
+						Key:      "Wificell (y/n)",
+						Desc:     fmt.Sprintf("%s", WrongInput),
+						Required: true,
+					}
+				}
+			// enum AntennaConnection
+			case "AntennaConnection":
+				if value == "" {
+					value = "0"
+				}
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 2 {
+					input = &Input{
+						Key:  "AntennaConnection",
+						Desc: fmt.Sprintf("%s%s%s", WrongInput, ChooseAntennaConnection, createKeyValuePairs(chromeos.Wifi_AntennaConnection_name)),
+					}
+					break
+				}
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetWifi().AntennaConn = toAntennaConnection(int32(i))
+				input = &Input{
+					Key:  "Router",
+					Desc: fmt.Sprintf("%s%s", ChooseRouter, createKeyValuePairs(chromeos.Wifi_Router_name)),
+				}
+			// enum Router
+			case "Router":
+				if value == "" {
+					value = "0"
+				}
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 2 {
+					input = &Input{
+						Key:  "Router",
+						Desc: fmt.Sprintf("%s%s%s", WrongInput, ChooseRouter, createKeyValuePairs(chromeos.Wifi_Router_name)),
+					}
+					break
+				}
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetWifi().Router = toRouter(int32(i))
+				input = &Input{
+					Key:      "Touch Mimo (y/n)",
+					Required: true,
+				}
+			// bool Touch Mimo
+			case "Touch Mimo (y/n)":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Touch = &chromeos.Touch{
+					Mimo: false,
+				}
+				input = &Input{
+					Key: "Carrier",
+				}
+				value = strings.ToLower(value)
+				if value == "y" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetTouch().Mimo = true
+				} else if value != "n" {
+					input = &Input{
+						Key:      "Touch Mimo (y/n)",
+						Desc:     fmt.Sprintf("%s", WrongInput),
+						Required: true,
+					}
+				}
+			case "Carrier":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Carrier = value
+				input = &Input{
+					Key: "Camerabox (y/n)",
+				}
+			// bool CameraBox
+			case "Camerabox (y/n)":
+				input = &Input{
+					Key: "Chaos (y/n)",
+				}
+				value = strings.ToLower(value)
+				if value == "y" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Camerabox = true
+				} else if value == "n" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Camerabox = false
+				} else {
+					input = &Input{
+						Key:      "Camerabox (y/n)",
+						Desc:     fmt.Sprintf("%s", WrongInput),
+						Required: true,
+					}
+				}
+			// bool chaos
+			case "Chaos (y/n)":
+				input = &Input{
+					Key:      "Cable (y/n)",
+					Desc:     fmt.Sprintf("%sCable?", OptionToEnter),
+					Required: true,
+				}
+				value = strings.ToLower(value)
+				if value == "y" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Chaos = true
+				} else if value == "n" {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Chaos = false
+				} else {
+					input = &Input{
+						Key:      "Chaos (y/n)",
+						Desc:     fmt.Sprintf("%s", WrongInput),
+						Required: true,
+					}
+				}
+			// repeated enum Cable
+			case "Cable (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Cable == nil {
+						machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Cable = make([]*chromeos.Cable, 0, 0)
+					}
+					input = &Input{
+						Key:      "Cable",
+						Desc:     fmt.Sprintf("%s%s", ChooseCableType, createKeyValuePairs(chromeos.CableType_name)),
+						Required: true,
+					}
+				} else if value == "n" {
+					input = &Input{
+						Key:  "Camerabox Info",
+						Desc: fmt.Sprintf("%s%s", ChooseCameraboxFacing, createKeyValuePairs(chromeos.Camerabox_Facing_name)),
+					}
+				} else {
+					input = &Input{
+						Key:      "Cable (y/n)",
+						Desc:     fmt.Sprintf("%s%sCable?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "Cable":
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 4 {
+					input = &Input{
+						Key:      "Cable",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseCableType, createKeyValuePairs(chromeos.CableType_name)),
+						Required: true,
+					}
+					break
+				}
+				cable := &chromeos.Cable{
+					Type: toCableType(int32(i)),
+				}
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Cable =
+					append(machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetCable(), cable)
+				input = &Input{
+					Key:      "Cable (y/n)",
+					Desc:     fmt.Sprintf("%sCable?", OptionToEnterMore),
+					Required: true,
+				}
+			// enum CameraBox Info
+			case "Camerabox Info":
+				if value == "" {
+					value = "0"
+				}
+				i, err := strconv.ParseInt(value, 10, 32)
+				if err != nil || i < 0 || i > 2 {
+					input = &Input{
+						Key:  "Camerabox Info",
+						Desc: fmt.Sprintf("%s%s%s", WrongInput, ChooseCameraboxFacing, createKeyValuePairs(chromeos.Camerabox_Facing_name)),
+					}
+					break
+				}
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().CameraboxInfo = &chromeos.Camerabox{
+					Facing: toFacing(int32(i)),
+				}
+				input = &Input{
+					Key:      "MachineID (y/n)",
+					Desc:     fmt.Sprintf("%sMachineID?", OptionToEnter),
+					Required: true,
+				}
+			// ChromeOSServerLSE
+			case "Vlan":
+				machinelse.GetChromeosMachineLse().GetServer().SupportedRestrictedVlan = value
+				input = &Input{
+					Key:      "MachineID (y/n)",
+					Desc:     fmt.Sprintf("%sMachineID?", OptionToEnter),
+					Required: true,
+				}
+			// repeated Machines
+			case "MachineID (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					if machinelse.GetMachines() == nil {
+						machinelse.Machines = make([]string, 0, 0)
+					}
+					input = &Input{
+						Key: "MachineID",
+					}
+				} else if value == "n" {
+					input = nil
+				} else {
+					input = &Input{
+						Key:      "MachineID (y/n)",
+						Desc:     fmt.Sprintf("%s%sMachineID?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "MachineID":
+				machinelse.Machines = append(machinelse.GetMachines(), value)
+				input = &Input{
+					Key:      "MachineID (y/n)",
+					Desc:     fmt.Sprintf("%sMachineID?", OptionToEnterMore),
+					Required: true,
+				}
+			}
+			break
+		}
+	}
+}
+
 func createKeyValuePairs(m map[int32]string) string {
 	keys := make([]int32, 0, len(m))
 	for k := range m {
@@ -398,6 +1107,86 @@ func toLab(input int32) fleet.Lab {
 		return fleet.Lab_LAB_DATACENTER_FUCHSIA
 	default:
 		return fleet.Lab_LAB_UNSPECIFIED
+	}
+}
+
+func toChameleonType(input int32) chromeos.ChameleonType {
+	switch input {
+	case 1:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_BT_HID
+	case 2:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_DP
+	case 3:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_DP_HDMI
+	case 4:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_VGA
+	case 5:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_HDMI
+	case 6:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_BT_BLE_HID
+	case 7:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_BT_A2DP_SINK
+	case 8:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_BT_PEER
+	default:
+		return chromeos.ChameleonType_CHAMELEON_TYPE_INVALID
+	}
+}
+
+func toCameraType(input int32) chromeos.CameraType {
+	switch input {
+	case 1:
+		return chromeos.CameraType_CAMERA_HUDDLY
+	case 2:
+		return chromeos.CameraType_CAMERA_PTZPRO2
+	default:
+		return chromeos.CameraType_CAMERA_INVALID
+	}
+}
+
+func toAntennaConnection(input int32) chromeos.Wifi_AntennaConnection {
+	switch input {
+	case 1:
+		return chromeos.Wifi_CONN_CONDUCTIVE
+	case 2:
+		return chromeos.Wifi_CONN_OTA
+	default:
+		return chromeos.Wifi_CONN_UNKNOWN
+	}
+}
+
+func toRouter(input int32) chromeos.Wifi_Router {
+	switch input {
+	case 1:
+		return chromeos.Wifi_ROUTER_802_11AX
+	default:
+		return chromeos.Wifi_ROUTER_UNSPECIFIED
+	}
+}
+
+func toCableType(input int32) chromeos.CableType {
+	switch input {
+	case 1:
+		return chromeos.CableType_CABLE_AUDIOJACK
+	case 2:
+		return chromeos.CableType_CABLE_USBAUDIO
+	case 3:
+		return chromeos.CableType_CABLE_USBPRINTING
+	case 4:
+		return chromeos.CableType_CABLE_HDMIAUDIO
+	default:
+		return chromeos.CableType_CABLE_INVALID
+	}
+}
+
+func toFacing(input int32) chromeos.Camerabox_Facing {
+	switch input {
+	case 1:
+		return chromeos.Camerabox_FACING_BACK
+	case 2:
+		return chromeos.Camerabox_FACING_FRONT
+	default:
+		return chromeos.Camerabox_FACING_UNKNOWN
 	}
 }
 
