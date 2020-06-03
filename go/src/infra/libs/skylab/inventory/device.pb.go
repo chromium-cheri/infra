@@ -24,27 +24,65 @@ const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 type PeripheralState int32
 
 const (
-	PeripheralState_UNKNOWN       PeripheralState = 0
-	PeripheralState_WORKING       PeripheralState = 1
+	// keep for all unknown states.
+	PeripheralState_UNKNOWN PeripheralState = 0
+	// device and software on it is working as expected.
+	PeripheralState_WORKING PeripheralState = 1
+	// configuration for device is not provided.
+	PeripheralState_MISSING_CONFIG PeripheralState = 5
+	// configuration contains incorrect information.
+	PeripheralState_WRONG_CONFIG PeripheralState = 4
+	// the device is not connected/plugged.
 	PeripheralState_NOT_CONNECTED PeripheralState = 2
-	PeripheralState_BROKEN        PeripheralState = 3
-	PeripheralState_WRONG_CONFIG  PeripheralState = 4
+	// cannodevice is not reachable by ssh connection.
+	PeripheralState_NO_SSH PeripheralState = 6
+	// device is broken or not working as expected. the state used if no specified state for the issue.
+	PeripheralState_BROKEN PeripheralState = 3
+	// Device cannot be repaired or required manual attention to fix/replace it.
+	PeripheralState_NEED_REPLACEMENT PeripheralState = 7
+	// Servo specific states.
+	// Servod deamon cannot start on servo-host because cr50 testlab not enabled.
+	PeripheralState_CCD_TESTLAB_ISSUE PeripheralState = 8
+	// Servod deamon cannot start on servo-host.
+	PeripheralState_SERVOD_ISSUE PeripheralState = 9
+	// device lid is not open.
+	PeripheralState_LID_OPEN_FAILED PeripheralState = 10
+	// the ribbon cable between servo and DUT is broken or not connected.
+	PeripheralState_BAD_RIBBON_CABLE PeripheralState = 11
+	// the EC on the DUT has issue.
+	PeripheralState_EC_BROKEN PeripheralState = 12
 )
 
 var PeripheralState_name = map[int32]string{
-	0: "UNKNOWN",
-	1: "WORKING",
-	2: "NOT_CONNECTED",
-	3: "BROKEN",
-	4: "WRONG_CONFIG",
+	0:  "UNKNOWN",
+	1:  "WORKING",
+	5:  "MISSING_CONFIG",
+	4:  "WRONG_CONFIG",
+	2:  "NOT_CONNECTED",
+	6:  "NO_SSH",
+	3:  "BROKEN",
+	7:  "NEED_REPLACEMENT",
+	8:  "CCD_TESTLAB_ISSUE",
+	9:  "SERVOD_ISSUE",
+	10: "LID_OPEN_FAILED",
+	11: "BAD_RIBBON_CABLE",
+	12: "EC_BROKEN",
 }
 
 var PeripheralState_value = map[string]int32{
-	"UNKNOWN":       0,
-	"WORKING":       1,
-	"NOT_CONNECTED": 2,
-	"BROKEN":        3,
-	"WRONG_CONFIG":  4,
+	"UNKNOWN":           0,
+	"WORKING":           1,
+	"MISSING_CONFIG":    5,
+	"WRONG_CONFIG":      4,
+	"NOT_CONNECTED":     2,
+	"NO_SSH":            6,
+	"BROKEN":            3,
+	"NEED_REPLACEMENT":  7,
+	"CCD_TESTLAB_ISSUE": 8,
+	"SERVOD_ISSUE":      9,
+	"LID_OPEN_FAILED":   10,
+	"BAD_RIBBON_CABLE":  11,
+	"EC_BROKEN":         12,
 }
 
 func (x PeripheralState) Enum() *PeripheralState {
