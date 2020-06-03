@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "293e9a4a_8f3d0f3f",
+        "filename": "appengine/monorail/third_party/certifi/README.monorail",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:17:30Z",
+      "side": 1,
+      "message": "This is Chromium\u0027s standard third_party format.\n\nhttps://chromium.googlesource.com/chromium/src/+/master/docs/adding_to_third_party.md#Add-a-README_chromium\nhttps://chromium.googlesource.com/chromium/src/+/master/third_party/README.chromium.template",
+      "parentUuid": "5b1d6f3e_a89e0ddc",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55641ccb_178a50d4",
         "filename": "appengine/monorail/third_party/certifi/update.sh",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-02T20:00:55Z",
       "side": 1,
       "message": "`set -e` lets you avoid these manual checks and will ensure that the script exits with non-zero if any step fails. A common incantation I\u0027ve seen is: set -Eeuo pipefail\n\nSee also go/bash-tropes",
+      "range": {
+        "startLine": 6,
+        "startChar": 24,
+        "endLine": 6,
+        "endChar": 28
+      },
+      "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc8bf97d_ad18583c",
+        "filename": "appengine/monorail/third_party/certifi/update.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-03T18:17:30Z",
+      "side": 1,
+      "message": "Haha I love that you\u0027re familiar with bash.",
+      "parentUuid": "55641ccb_178a50d4",
       "range": {
         "startLine": 6,
         "startChar": 24,
