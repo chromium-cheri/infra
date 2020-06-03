@@ -18,6 +18,7 @@ DEPS = [
 
 
 def RunSteps(api):
+  api.buildbucket.hide_current_build_in_gerrit()
   cl = api.buildbucket.build.input.gerrit_changes[0]
   project = cl.project
   assert project in ('infra/infra', 'infra/infra_internal'), (
@@ -93,6 +94,7 @@ def RunSteps(api):
             venv=True)
       else:
         api.step('skipping slow cipd packaging tests', cmd=None)
+  api.buildbucket.hide_current_build_in_gerrit()
 
 
 def GenTests(api):
