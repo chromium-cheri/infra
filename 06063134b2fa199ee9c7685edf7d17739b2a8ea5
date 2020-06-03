@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03f10d93_b74a29e0",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:58:36Z",
+      "side": 1,
+      "message": "It\u0027s too long to tell the relationship, can we add the mapping step by step?\n\n* add the browser lab\u0027s route\n* add ATL lab\u0027s\n* add ACS lab\u0027s\n\nOr even make it more fine-grained.",
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5efc9a09_4dfddd4d",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:58:36Z",
+      "side": 1,
+      "message": "we want user to input machine lse name?",
+      "range": {
+        "startLine": 372,
+        "startChar": 2,
+        "endLine": 372,
+        "endChar": 19
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c05cc56_161d255d",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:58:36Z",
+      "side": 1,
+      "message": "Probably in the following CLs, but I feel we need some realtime checks in this mode, imagine I type in a non-existing prototype and then iteratively input 10 fields, and finally I get \"your LSE prototype is invalid!\"... I probably will cry...\n\nAlso for some pre-defined static stuff in UFS like prototypes, consider to list it instead of expecting user random input?",
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a0de7c_443d9ae8",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:58:36Z",
+      "side": 1,
+      "message": "this should be the very first question, to either be used for identifying prototype in the real time.",
+      "range": {
+        "startLine": 413,
+        "startChar": 3,
+        "endLine": 413,
+        "endChar": 25
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b708a07a_4d5bffbb",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:58:36Z",
+      "side": 1,
+      "message": "why for OS, there\u0027s DUT \u0026 server?  we don\u0027t support server now right?\n\nCould we save this path for now? as this file is pretty long and hard to tell the parent-child relationship...",
+      "range": {
+        "startLine": 425,
+        "startChar": 6,
+        "endLine": 425,
+        "endChar": 32
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddc0095_cb315bb1",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:58:36Z",
+      "side": 1,
+      "message": "the sequence is a little bit weird for me that we first set hostname, then set machineID..., and without VM we set machines but with VM we don\u0027t?\n\nCould you put a decision tree in the docstring?",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 452,
+        "endChar": 34
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
