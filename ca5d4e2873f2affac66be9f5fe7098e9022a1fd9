@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4be2722f_bee6827a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-06-03T05:12:34Z",
+      "side": 1,
+      "message": "nitty nit: s/could/can/",
+      "range": {
+        "startLine": 175,
+        "startChar": 31,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "ca5d4e2873f2affac66be9f5fe7098e9022a1fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bffa281_f2720749",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-06-03T05:12:34Z",
+      "side": 1,
+      "message": "Stray comment?",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 24
+      },
+      "revId": "ca5d4e2873f2affac66be9f5fe7098e9022a1fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
