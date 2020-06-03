@@ -22,6 +22,52 @@
       "revId": "98e83f794a77617aa680b0724f929f21b7b0a9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "521ae326_1afbdc38",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-03T18:30:39Z",
+      "side": 1,
+      "message": "TIP: Use goimports to fix the imports of the complete project",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "98e83f794a77617aa680b0724f929f21b7b0a9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5068347_7383d4d2",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-03T18:30:39Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/api/v1/proto/location.pb.go;l\u003d26?originalUrl\u003dhttps:%2F%2Fcs.chromium.org%2F\n\nfleet.Lab is of type int32. Is it possible that all you have to check for is that input is in range and typecast instead of switch copy-pasta",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 1
+      },
+      "revId": "98e83f794a77617aa680b0724f929f21b7b0a9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
