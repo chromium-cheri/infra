@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36b77ece_e119994e",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/list_machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T09:04:05Z",
+      "side": 1,
+      "message": "it\u0027s more used after specifying some parameter probably, instead of directly listing the lses (which I cannot think of a case that someone want to simply list 50 lses...)\n\nWe can hold it until we find use case? especially for real-time use case as they can always list sth by some fields in bq or in dashboard.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "7ddf262dfe94a59b0c720ecd8c152c1c901a3606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
