@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55e72079_d63c4a97",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/adapter_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T08:34:53Z",
+      "side": 1,
+      "message": "presubmit warning: go/src/infra/appengine/cros/lab_inventory/api/v1/adapter_test.go:508:15: assignment copies lock value to dataCopy: infra/appengine/cros/lab_inventory/api/v1.ExtendedDeviceData contains google.golang.org/protobuf/internal/impl.MessageState contains sync.Mutex",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 54
+      },
+      "revId": "71bbafdbc8d42e7734871db5a8cc03b3a8ac9692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
