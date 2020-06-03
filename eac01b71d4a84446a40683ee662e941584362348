@@ -16,6 +16,24 @@
       "revId": "eac01b71d4a84446a40683ee662e941584362348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f40f13_0eaa7bda",
+        "filename": "appengine/monorail/static_src/reducers/projects.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-03T19:04:01Z",
+      "side": 0,
+      "message": "The generated action names are returned by the helper method, so it\u0027s still possible for the file to re-export the action names and to have those used by tests. \n\nIt\u0027s a bit weird, but my thinking was that in most cases, the majority of tests would be covered by testing the shared helpers, so it seems like a reasonable tradeoff. \n\nThough we could also always just keep the constants around if we don\u0027t think reducing the boilerplate of having to hardcode constants is worth it. Generating these constant names is just one idea here.",
+      "parentUuid": "72d73e89_469ae5a7",
+      "revId": "eac01b71d4a84446a40683ee662e941584362348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

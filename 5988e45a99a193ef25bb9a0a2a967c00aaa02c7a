@@ -114,6 +114,24 @@
     },
     {
       "key": {
+        "uuid": "cc1be0db_2e1a88af",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-03T19:04:01Z",
+      "side": 1,
+      "message": "Agreed. Didn\u0027t write a JS doc for now because the goal of this CL is to get feedback on this idea/how we should approach the code structure, not to be submitted. I expect this will not be the final format of this helper.",
+      "parentUuid": "c1ae6b18_3cd1530a",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4d73660_2eaa48b2",
         "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
         "patchSetId": 2
@@ -226,6 +244,24 @@
     },
     {
       "key": {
+        "uuid": "5fb5e169_d0b60ee6",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-03T19:04:01Z",
+      "side": 1,
+      "message": "This is just copying what the old code did. I agree we should not catch all exceptions. \n\nI\u0027d like to avoid making that improvement for now because I\u0027d rather focus on the structure of this helper right now. My goal is not to submit this CL but to get feedback on the idea.",
+      "parentUuid": "9693de7a_4dbf44c0",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c54dc2f_2ace5ce3",
         "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
         "patchSetId": 2
@@ -237,6 +273,24 @@
       "writtenOn": "2020-06-03T18:50:18Z",
       "side": 1,
       "message": "I worry that this function is trying to do too much at once. Having 3 return values (especially with very different types and at different abstraction levels) seems like a code smell to me. Maybe we should have separate: createActionConstants, createRequestReducer, createActionCreator? (but maybe not with those names)",
+      "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c6fd94_20190669",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-03T19:04:01Z",
+      "side": 1,
+      "message": "I don\u0027t like this either, but I felt like having separate methods for each would require a lot of repetitive parameters to be passed around. \n\nI generally don\u0027t like classes, but I\u0027m actually thinking right now that a class-based approach might be fitting for this. \n\nie: right now, I\u0027m thinking about a different approach where we create a DuckSlice class that\u0027s responsible for generating reducers/action creators for a specific kind of state (ie: Hotlist state). It would have helper methods to generate eg. a normalized reducer, action creators for standard get, update, delete, etc methods.",
+      "parentUuid": "9c54dc2f_2ace5ce3",
       "revId": "5988e45a99a193ef25bb9a0a2a967c00aaa02c7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
