@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f25fca4b_6a45755e",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/delete_machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T09:01:40Z",
+      "side": 1,
+      "message": "especially for machine lse, probably we want to discuss first, then implement. To me I don\u0027t know how I get the machine lse name before I delete it, it\u0027s probably more proper to input the hostname that I want to delete the lse for.",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "e80e94c76c34ef262934a5de97125600bee08688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d651428_a3a5c477",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/get_machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-03T09:01:40Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "e80e94c76c34ef262934a5de97125600bee08688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
