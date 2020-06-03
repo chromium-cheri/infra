@@ -16,6 +16,24 @@
       "revId": "cbed4c043cc191a15bca8738d3d51b4400d8e0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343ae6fa_973868ee",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-03T01:29:10Z",
+      "side": 1,
+      "message": "realms.proto describes internal representation (how realms are serialized by chrome-infra-auth and passed to other services). Configs are described by https://source.chromium.org/chromium/infra/infra/+/master:luci/appengine/auth_service/proto/realms_config.proto RealmsCfg is already scoped to a single project (a project where realms.cfg is located).",
+      "parentUuid": "680a7787_8cfcc5b2",
+      "revId": "cbed4c043cc191a15bca8738d3d51b4400d8e0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
