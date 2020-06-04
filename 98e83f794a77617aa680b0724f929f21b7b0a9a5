@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c535558_6f2c12c1",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/registration/machine/add_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-04T05:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3351c54b_75a59cba",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 55
+      },
+      "revId": "98e83f794a77617aa680b0724f929f21b7b0a9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "521ae326_1afbdc38",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 1
