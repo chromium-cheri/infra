@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed325d79_96e84bc1",
+        "filename": "go/src/infra/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:59:01Z",
+      "side": 1,
+      "message": "Constructing CLI calls with a lot of args in recipes is really painful and error prone. Therefore the recommended way to interact with go binaries from recipes is to have a single JSONpb file input and a single JSONpb file output (see comment on the earlier CL).\n\nI would rather not introduce other CLI args as they are very hard to get rid of later and only start with the proto-valued ones.\n\nI also recommend adding a proto for the output and a flag for it even if it\u0027s empty in the beginning. It\u0027s a lot more effort to add later (speaking from experience 😊).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 119
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae40b0c3_de44e34e",
+        "filename": "go/src/infra/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:59:01Z",
+      "side": 1,
+      "message": "bID\nOtherwise it sounds like an auction.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d338f955_3e5a7df1",
+        "filename": "go/src/infra/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:59:01Z",
+      "side": 1,
+      "message": "In the proto interface scenario, it makes the most sense to have a single validate method that will do all the checks.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353a7adc_729326d5",
+        "filename": "go/src/infra/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:59:01Z",
+      "side": 1,
+      "message": "Implementation details of a client should generally be private. Thus, the recommendation is to hide the actual struct\n\ntype client struct {...\n} \n\nand have NewClient return a\n\ntype Client interface {\n  PushMessage(bid int64) (string, error)\n}\n\ninstead. This has an added benefit of being able to easily create a fake Client.\n\nHere\u0027s a simple example: https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/libs/skylab/cloudkms/client.go\n\n(Yes, there are a lot of instances of public Client types in our codebase. We didn\u0027t know better before. 😊)",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c8e3958_9144ccd0",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:59:01Z",
+      "side": 1,
+      "message": "I would rather refer to all the fields by name (particularly when they\u0027re string-valued), otherwise it\u0027s really easy to mix up different fields.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0a81704_ce0222f5",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:59:01Z",
+      "side": 1,
+      "message": "test_runner",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62e24455_568be6c3",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:59:01Z",
+      "side": 1,
+      "message": "ctpPubsubDev (as well as the most of vars in the laundry list) are only used once. It\u0027s more readable to inline them (including defaultDatasetDev) as their names don\u0027t provide much extra information and only keep vars for reused things (e.g. fields, bb).\n\nWhat could be useful instead is helper functions that are reused, e.g. \nfunc _dev_target(string table) Target {\n  return Target{\n    BigqueryConfig{\n\tdefaultProject,\n\t\"analytics-dev\",\n\t\"TestCaseResult\",\n    }\n  }\n}",
+      "range": {
+        "startLine": 191,
+        "startChar": 10,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
