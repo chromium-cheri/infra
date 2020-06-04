@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6fb75875_f8273d3a",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-04T04:38:44Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "521ae326_1afbdc38",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 40
+      },
+      "revId": "98e83f794a77617aa680b0724f929f21b7b0a9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5068347_7383d4d2",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "98e83f794a77617aa680b0724f929f21b7b0a9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da00340_7e55eb1c",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-04T04:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5068347_7383d4d2",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 1
+      },
+      "revId": "98e83f794a77617aa680b0724f929f21b7b0a9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
