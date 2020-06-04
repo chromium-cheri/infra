@@ -21,10 +21,6 @@ import (
 )
 
 func checkAPIAccess(ctx context.Context, methodName string, req proto.Message) (context.Context, error) {
-	// TODO(crbug.com/1081112): Remove the if condition when I figure out a way to authenticate from borg.
-	if methodName == "BatchUpdateRotations" {
-		return ctx, nil
-	}
 	hasAccess, err := auth.IsMember(ctx, "rotation-proxy-access")
 	if err != nil {
 		return nil, err
