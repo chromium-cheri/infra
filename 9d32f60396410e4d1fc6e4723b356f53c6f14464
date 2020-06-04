@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cdf5d7b9_e92467dc",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-06-04T17:38:12Z",
+      "side": 1,
+      "message": "I\u0027d see your point for \nfor ..  spec.RemoteTestDrivers {\n  l.lintRTDName(rtd)\n}\nl.verifyUniqueRemoteTestDriverNames...\nfor ..  spec.RemoteTestDrivers {\n  l.lintRTDContent(rtd)\n}\nbut since lintRTD includes both name and content this is confusing. (And likewise for lintTest below.)",
+      "parentUuid": "894f4dce_d65f595a",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1408618_83752982",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
         "patchSetId": 5
@@ -128,6 +152,30 @@
       "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0556d6_a073109d",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-06-04T17:38:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "27218e4b_e510680e",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -554,6 +602,30 @@
     },
     {
       "key": {
+        "uuid": "3b6608f7_e892da2a",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-06-04T17:38:12Z",
+      "side": 1,
+      "message": "\u003e If we instead expose PopContext(), we give up control of matched push/pop calls.\n\nWe\u0027re already giving that up. As I said before, if a user pushes a new context they then have the ability to pop all pre-existing contexts. The reason I said the method should be exposed is that if we\u0027re giving up that control we should make it as explicit as possible that we\u0027re doing so.\n\nIf we want to regain control of matched push/pop calls, the best way is probably \n```\nreturn func() {\n  var o sync.Once\n  o.Do(r.popContext)\n}\n```\nWhich is an off-label use of a Once but covers this case nicely. That still allows shenanigans with pops being called out of order, so it\u0027s not a perfect solution, but it covers the majority of cases correctly and hides the complexity well enough that it probably wouldn\u0027t tempt anyone into finding the cases where it doesn\u0027t work right.",
+      "parentUuid": "e52364e5_78af98f1",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2bfce7e_fda4835a",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/result.go",
         "patchSetId": 5
@@ -598,6 +670,30 @@
       "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412364a5_5b6f4f8a",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-06-04T17:38:12Z",
+      "side": 1,
+      "message": "dropContext SGTM",
+      "parentUuid": "b87d26b4_4b5661d0",
+      "range": {
+        "startLine": 67,
+        "startChar": 17,
+        "endLine": 67,
+        "endChar": 29
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
