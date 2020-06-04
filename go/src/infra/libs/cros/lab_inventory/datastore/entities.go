@@ -191,6 +191,9 @@ type AssetInfoEntity struct {
 	Info     ufs.AssetInfo `gae:",noindex"`
 }
 
+// AssetInfoEntityName is the datastore entity kind for AssetInfo entities.
+const AssetInfoEntityName = "AssetInfo"
+
 // NewAssetInfo creates an AssetInfoEntity object from AssetInfo object
 func NewAssetInfo(a *ufs.AssetInfo) (*AssetInfoEntity, error) {
 	if a.GetAssetTag() == "" {
