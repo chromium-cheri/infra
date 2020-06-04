@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3c79f1e6_5a42260d",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:58:17Z",
+      "side": 1,
+      "message": "Agree regarding different topics for CTP and test_runner.",
+      "parentUuid": "885b505a_1a0adb8c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66533e76_df2ccd82",
         "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
         "patchSetId": 5
@@ -93,6 +117,30 @@
       "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d25e34a7_d22c6d95",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-04T06:58:17Z",
+      "side": 1,
+      "message": "I recommend switching to a proto structure sooner rather than later as it may be a lot harder to do later than seems now.\n\nSorry for not being clear about infra/config. From the perspective of the go binary the proto comes from a JSONpb file (in the recipe it\u0027s usually /dev/stdin), e.g. https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go;l\u003d38;drc\u003d722de747486640b0fbe939229c8c2bed38a5abdc\nThe passing of the config from infra/config to the binary will happen on the recipe level and you don\u0027t need to worry about that yet.\n\nThus, the recommendation is to *initially* populate the environment proto structs from site.go (with the only difference from the current CLs being that the struct definitions came from generated proto bindings) and *eventually* take the entire environment as a CLI arg via a JSONpb file. The switch from the initial to the eventual will only involve site.go and Env() and won\u0027t touch any actual business logic.\n\nThe config proto doesn\u0027t have to be shaped super well as it\u0027s for internal purposes - feel free to have a high churn and deprecate fields without hesitation.\n\nAlso, you can force binary to use unsubmitted proto changes by making local changes in $INFRA/go/src/go.chromium.org/chromiumos/infra/proto.",
+      "parentUuid": "29aa0703_5c1ac9b6",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
