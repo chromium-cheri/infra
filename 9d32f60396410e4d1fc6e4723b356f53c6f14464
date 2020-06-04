@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0bcff881_f211f063",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-06-04T18:01:40Z",
+      "side": 1,
+      "message": "I would like to not split lintRTDName() and lintRTDContent() here.\n\nGiven that the end result is the same, I don\u0027t see a big difference. Punting.",
+      "parentUuid": "cdf5d7b9_e92467dc",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1408618_83752982",
         "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint.go",
         "patchSetId": 5
@@ -623,6 +647,30 @@
       "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f298f57_09b5cc4f",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/result.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-06-04T18:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b6608f7_e892da2a",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "9d32f60396410e4d1fc6e4723b356f53c6f14464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
