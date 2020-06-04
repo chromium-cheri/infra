@@ -22,6 +22,30 @@
       "revId": "5ed60e971631fc1a36c5068d1ad55205933191e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8fc294_b8ad267a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-04T00:20:39Z",
+      "side": 1,
+      "message": "Based on https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/lucicfg/doc/README.md#swarming.cache\n\nI think adding this will help:\n\nswarming.cache(\u0027builder\u0027, name\u003d\"do-not-use\", wait_for_warm_cache\u003dNone) # disable waiting for default builder cache.",
+      "parentUuid": "3686305a_3b168ee2",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "5ed60e971631fc1a36c5068d1ad55205933191e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
