@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3686305a_3b168ee2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-04T00:12:34Z",
+      "side": 1,
+      "message": "oh, so we have 3 task slices:\n\n[builder_cache, infra_gclient_with_go]\n[builder_cache]\n[]\n\nHowever, builder_cache is never used by these builders, so, as a result, only 3 rd task slice will ever run.\n\nI guess what you were trying to achieve with bot_update patch was to ensure that builder_cache is always \"used\" by a placeholder file. Yeah, this would work, but IMO you should write such file as a separate step called from \"infra_checkout\" recipe module, not from bot_update.\n\n\nHowever, I think overall this is bad UX. I never poked into how bb translates named caches to task slices, but what my ideal UX is to get\n[infra_gclient_with_go]\n[]\n\nmeaning, we have to tell BB to NOT use the default builder cache.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "5ed60e971631fc1a36c5068d1ad55205933191e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
