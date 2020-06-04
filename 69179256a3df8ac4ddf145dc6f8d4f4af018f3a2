@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "937eb7fb_277f5ce2",
+        "filename": "go/src/infra/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-04T23:21:46Z",
+      "side": 1,
+      "message": "ACK. Hold off this CL. I will reform it to read env and args from a proto json.",
+      "parentUuid": "ed325d79_96e84bc1",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 119
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae40b0c3_de44e34e",
         "filename": "go/src/infra/cmd/result_flow/internal/cmd/publish.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f77f4f_21e3b71f",
+        "filename": "go/src/infra/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-04T23:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae40b0c3_de44e34e",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f9fe0a_fb85061e",
+        "filename": "go/src/infra/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-04T23:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "353a7adc_729326d5",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "69179256a3df8ac4ddf145dc6f8d4f4af018f3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
