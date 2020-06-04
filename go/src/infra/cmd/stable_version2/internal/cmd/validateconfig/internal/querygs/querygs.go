@@ -15,8 +15,9 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/luci/common/gcloud/gs"
 
-	labPlatform "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	gslib "infra/cmd/stable_version2/internal/gs"
+
+	labPlatform "go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 )
 
 // BoardModel is a combined build target and model. It is used for models that aren't present
@@ -50,6 +51,7 @@ type ValidationResult struct {
 func (r *ValidationResult) RemoveWhitelistedDUTs() {
 	var newMissingBoards []string
 	var newFailedToLookup []*BoardModel
+	var newInvalidVersions []*VersionMismatch
 	if len(r.MissingBoards) != 0 {
 		for _, item := range r.MissingBoards {
 			if !missingBoardWhitelist[item] {
@@ -64,8 +66,16 @@ func (r *ValidationResult) RemoveWhitelistedDUTs() {
 			}
 		}
 	}
+	if len(r.InvalidVersions) != 0 {
+		for _, item := range r.InvalidVersions {
+			if !invalidVersionWhiteList[fmt.Sprintf("%s;%s", item.BuildTarget, item.Model)] {
+				newInvalidVersions = append(newInvalidVersions, item)
+			}
+		}
+	}
 	r.MissingBoards = newMissingBoards
 	r.FailedToLookup = newFailedToLookup
+	r.InvalidVersions = newInvalidVersions
 }
 
 // AnomalyCount counts the total number of issues found in the results summary.
