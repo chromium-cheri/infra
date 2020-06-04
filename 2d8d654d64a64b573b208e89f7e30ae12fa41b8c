@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "0964e305_f26fabb8",
+        "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-04T16:17:41Z",
+      "side": 1,
+      "message": "Ack. I will add it along this CL chain, probably the 5th or 6th one.\n\nHuge thanks for the detailed introduction!",
+      "parentUuid": "d25e34a7_d22c6d95",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 25
+      },
+      "revId": "2d8d654d64a64b573b208e89f7e30ae12fa41b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b463d08f_b8310072",
         "filename": "go/src/infra/cmd/result_flow/internal/site/site.go",
         "patchSetId": 5
