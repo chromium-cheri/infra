@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d6db082_5de0a520",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/whitelist.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2020-06-04T18:27:51Z",
+      "side": 1,
+      "message": "Zork is the program, Dalboz and Trembyle are variants. Should this be trembyle;dalboz?",
+      "revId": "ce32f0e3b5f953a1932a423786f1b059317e2dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
