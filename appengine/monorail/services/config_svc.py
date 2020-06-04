@@ -1018,6 +1018,45 @@ class ConfigService(object):
 
     return project_config
 
+  def UpdateConfigLabels(
+      self, cnxn, project_id, label_defs_add, label_defs_remove, config=None):
+    # type: (sql.MonorailConnection, int, Sequence[LabelDef],
+    #       Sequence[LabelDef]) -> None
+    """Updates the well known labels of a project's issue tracker configuration
+       with the given info.
+
+    Args:
+      cnxn: connection to SQL database.
+      project_id: ID of the project in which to update the issue tracker config.
+      label_defs_add: [(label_name, docstring, deprecated),...] to add.
+      label_defs_remove: [(label_name, docstring, deprecated),...] to remove.
+      config: The config can be provided optionally.
+
+    Returns:
+      None
+    """
+    if config is None:
+      config = self.GetProjectConfig(cnxn, project_id, use_cache=False)
+
+    # Adding labels overrides removing labels.
+    # Also keep in mind that the label from the label_defs is what we really
+    #     take into account when deciding about adding or removing wkls.
+    labels_remove = {wkl.label for wkl in label_defs_remove}
+    config.well_known_labels = [
+        wkl for wkl in config.well_known_labels
+        if wkl.label not in labels_remove
+    ]
+    config.well_known_labels += label_defs_add
+
+    self._UpdateWellKnownLabels(cnxn, config)
+
+    self.config_2lc.InvalidateKeys(cnxn, [project_id])
+    self.InvalidateMemcacheForEntireProject(project_id)
+    # Invalidate all issue caches in all frontends to clear out
+    # sorting.art_values_cache which now has wrong sort orders.
+    cache_manager = self.config_2lc.cache.cache_manager
+    cache_manager.StoreInvalidateAll(cnxn, 'issue')
+
   def ExpungeConfig(self, cnxn, project_id):
     """Completely delete the specified project config from the database."""
     logging.info('expunging the config for %r', project_id)

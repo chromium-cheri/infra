@@ -24,8 +24,16 @@ class InputException(Error):
   pass
 
 
+class ReservedWordException(Error):
+  """Wrong usage of a reserved word."""
+
+
 class ProjectAlreadyExists(Error):
   """Tried to create a project that already exists."""
+
+
+class FieldDefAlreadyExists(Error):
+  """Tried to create a custom field that already exists."""
 
 
 class NoSuchProjectException(Error):
