@@ -140,6 +140,13 @@ func (r servoHostRegistry) amendServoToLabstation(ctx context.Context, d *lab.De
 			return err
 		}
 		servo.ServoPort = int32(p)
+	} else {
+		if err := checkDuplicatePort(servo, servos); err != nil {
+			return err
+		}
+		if err := checkDuplicateSerial(servo, servos); err != nil {
+			return err
+		}
 	}
 
 	servoHost.Servos = mergeServo(servos, servo)
@@ -200,6 +207,28 @@ func firstFreePort(servos []*lab.Servo) (int, error) {
 		}
 	}
 	return 0, errors.Reason("no free servo port available").Err()
+}
+
+// checkDuplicatePort verify that labstation does not have servo with the same port
+func checkDuplicatePort(servo *lab.Servo, servos []*lab.Servo) error {
+	port := servo.GetServoPort()
+	for _, s := range servos {
+		if port == s.GetServoPort() {
+			return errors.Reason("the servo port: '%d' is already used in %q", port, servo.GetServoHostname()).Err()
+		}
+	}
+	return nil
+}
+
+// checkDuplicateSerial verify that labstation does not have servo with the same serial number
+func checkDuplicateSerial(servo *lab.Servo, servos []*lab.Servo) error {
+	serial := servo.GetServoSerial()
+	for _, s := range servos {
+		if serial == s.GetServoSerial() {
+			return errors.Reason("the servo serial number: %q is already used in %q", serial, servo.GetServoHostname()).Err()
+		}
+	}
+	return nil
 }
 
 // A servo is identified by its serial number. If the SN of servo to be merged
