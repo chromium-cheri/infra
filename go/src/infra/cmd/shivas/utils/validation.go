@@ -12,6 +12,20 @@ const (
 	notFound string = "Entity not found."
 )
 
+// MachineLSEExists checks if the given MachineLSE exists in the system
+func MachineLSEExists(ctx context.Context, ic UfleetAPI.FleetClient, name string) bool {
+	if len(name) == 0 {
+		return false
+	}
+	_, err := ic.GetMachineLSE(ctx, &UfleetAPI.GetMachineLSERequest{
+		Name: UfleetUtil.AddPrefix(UfleetUtil.MachineLSECollection, name),
+	})
+	if err != nil && (strings.Contains(err.Error(), notFound) || strings.Contains(err.Error(), UfleetAPI.InvalidCharacters)) {
+		return false
+	}
+	return true
+}
+
 // MachineExists checks if the given Machine exists in the system
 func MachineExists(ctx context.Context, ic UfleetAPI.FleetClient, name string) bool {
 	if len(name) == 0 {
@@ -117,6 +131,20 @@ func DracExists(ctx context.Context, ic UfleetAPI.FleetClient, name string) bool
 	}
 	_, err := ic.GetDrac(ctx, &UfleetAPI.GetDracRequest{
 		Name: UfleetUtil.AddPrefix(UfleetUtil.DracCollection, name),
+	})
+	if err != nil && (strings.Contains(err.Error(), notFound) || strings.Contains(err.Error(), UfleetAPI.InvalidCharacters)) {
+		return false
+	}
+	return true
+}
+
+// VlanExists checks if the given Vlan exists in the system
+func VlanExists(ctx context.Context, ic UfleetAPI.FleetClient, name string) bool {
+	if len(name) == 0 {
+		return false
+	}
+	_, err := ic.GetVlan(ctx, &UfleetAPI.GetVlanRequest{
+		Name: UfleetUtil.AddPrefix(UfleetUtil.VlanCollection, name),
 	})
 	if err != nil && (strings.Contains(err.Error(), notFound) || strings.Contains(err.Error(), UfleetAPI.InvalidCharacters)) {
 		return false
