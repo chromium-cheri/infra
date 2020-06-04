@@ -28,6 +28,11 @@ cron:
   schedule: every day 00:00
   timezone: America/Los_Angeles
 
+- description: Dump AssetInfo
+  url: /internal/cron/dump-asset-info-to-bq
+  schedule: every 1 hours
+  timezone: America/Los_Angeles
+
 - description: Dump inventory snapshot
   url: /internal/cron/dump-inventory-snapshot
   schedule: every day 00:00
