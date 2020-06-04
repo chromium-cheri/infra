@@ -10,10 +10,12 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/prettyconfig"
 
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 )
+
+var pretty = prettyconfig.PrettyConfigIgnoreUnexported
 
 const fullDeviceConfig = `
 {

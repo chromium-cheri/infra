@@ -9,10 +9,12 @@ import (
 	"testing"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/prettyconfig"
 
 	"infra/libs/skylab/inventory"
 )
+
+var pretty = prettyconfig.PrettyConfigIgnoreUnexported
 
 const fullTextProto = `
 variant: "somevariant"
@@ -207,7 +209,7 @@ var servoStateConvertStateCases = []struct {
 	{2, false, "NOT_CONNECTED"},
 	{3, false, "BROKEN"},
 	{4, false, "WRONG_CONFIG"},
-	{5, true, ""}, //wrong value
+	{99, true, ""}, //wrong value
 }
 
 func TestConvertServoStateWorking(t *testing.T) {
