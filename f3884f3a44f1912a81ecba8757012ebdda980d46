@@ -164,6 +164,30 @@
       "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71640169_6e05db54",
+        "filename": "go/src/infra/cmd/labtool/ufs/subcmds/registration/switches/add_switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-04T04:34:23Z",
+      "side": 1,
+      "message": "Will address it in the future CL.",
+      "parentUuid": "fb3a1039_760ca8f7",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "f3884f3a44f1912a81ecba8757012ebdda980d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
