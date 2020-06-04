@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e137be2a_434d7ecb",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T20:00:49Z",
+      "side": 1,
+      "message": "i think we want `or` ?",
+      "range": {
+        "startLine": 829,
+        "startChar": 36,
+        "endLine": 829,
+        "endChar": 39
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e120c710_d5332fb6",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T20:00:49Z",
+      "side": 1,
+      "message": "i find\n`if field.field_type is not tracker_pb2.FieldTypes.INT_TYPE` more understandble.\nbut also see team chat 😄",
+      "range": {
+        "startLine": 830,
+        "startChar": 9,
+        "endLine": 830,
+        "endChar": 64
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b181f75_3cc67d8c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T20:00:49Z",
+      "side": 1,
+      "message": "can you add TODO(crbug.com/monorail/7826): ...",
+      "range": {
+        "startLine": 851,
+        "startChar": 13,
+        "endLine": 851,
+        "endChar": 15
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4386e042_5404396a",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T20:00:49Z",
+      "side": 1,
+      "message": "you can do\n`set(config.well_known_labels)`\ninstead\n\n\nBut also, I\u0027m missing why we need to make old_labels a set.\nit looks like we are only using it to check if enum choices already exists in old labels",
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289b4394_91f6cadd",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T20:00:49Z",
+      "side": 1,
+      "message": "I think this would only check if \nLabelDef(value\u003d\u0027hey\u0027, docstring\u003d\u0027a greeting\u0027) is in the list\nwhereas we want to check if\nany LabelDef with value\u003d\u0027hey\u0027 is in the list, regardless of the docstring.",
+      "range": {
+        "startLine": 877,
+        "startChar": 52,
+        "endLine": 877,
+        "endChar": 78
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43bfa918_aded013a",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T20:00:49Z",
+      "side": 1,
+      "message": "add `Optional[ProjectConfig]`",
+      "range": {
+        "startLine": 1024,
+        "startChar": 30,
+        "endLine": 1024,
+        "endChar": 32
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c290fc85_103e17ee",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T20:00:49Z",
+      "side": 1,
+      "message": "rm extra spaces",
+      "range": {
+        "startLine": 1043,
+        "startChar": 6,
+        "endLine": 1043,
+        "endChar": 10
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
