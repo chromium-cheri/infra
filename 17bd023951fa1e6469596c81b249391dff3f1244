@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b1b2805_83ee27d1",
+        "filename": "appengine/monorail/static_src/reducers/projects.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "My thinking was that generated request action creators would always take in a message that\u0027s the exact format that our pRPC API expects. \n\nAnd, in order to translate that format into function arguments that are convenient for the rest of the codebase, Ducks would just wrap another function around the generated async action creator.",
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce6f447_9464344b",
+        "filename": "appengine/monorail/static_src/reducers/projects.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "This code section was just moved in the file. Not much to see here.",
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "400d7f21_203bf2c6",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "Open to bikeshedding on what our \"deleted resource\" flag should be. I don\u0027t feel strongly about -1, I just don\u0027t really know of alternatives that feel more standard.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5692f01a_0a6cc071",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "I\u0027m thinking that forcing our response actions to use standard action payloads like \"resource\" instead of eg. \"hotlist\" is the easiest way to go about standardizing this data transfer. \n\nBut it\u0027s also viable for us to have these functions take in an argument for which action key they should look at. It\u0027s just a bit more complex.",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d9eecc_f25744bf",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "Definitely not convinced that having a class for this case is a good idea, but it was what I ended up doing in my first coding pass.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a11a61e8_52c1adaf",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "Still thinking about how we would handle custom methods. \n\nMy thinking is partially that most custom methods will be very similar to standard resource-oriented methods, so maybe we could actually accept eg. multiple create methods and take in an Array of create methods. Then, maybe have some sort of additional special casing for methods that don\u0027t fit into any of the above. \n\nAnother way I was thinking about it was that maybe different method kinds could specify how they act in reducers, we could have different subclasses with standard methods and custom methods could override standard functionality.",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 63
+      },
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401f70af_b1839195",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "This would also be the place where caching metadata lived, if we added that. ie: didInvalidate",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2365a9fe_73789ba8",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "Thinking about it more, I think I\u0027m probably against per-resource request state, at least as the only request state. \n\nI realized that resources have a lot more request states that just whether they are fetching or not and trying to capture all of those in once place seems like it would get pretty inconvenient. \n\nI\u0027m thinking our original abstraction with requestReducer might still be right - ie: decoupling  request state from the data being requested. \n\nI think the place where we would have exceptions to this would be places where request state is tied to the data rather than the request. ie: for example, an issue can be either \"loaded\" or \"not loaded\", independently of whether it was loaded by \"GetIssue\" or \"ListIssues\".",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 44
+      },
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dedfe473_b1f52dd4",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "I actually kind of like the class-based interface for generating PrpcDuckSlices, just for readability if nothing else but curious if others feel the same way.",
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1bf23e8_4d775dad",
+        "filename": "appengine/monorail/static_src/reducers/redux-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-04T17:32:59Z",
+      "side": 1,
+      "message": "One place where I\u0027m unsure is how to incorporate the \"fetchDataIfNeeded\" pattern from Redux\u0027s caching example: https://redux.js.org/advanced/example-reddit-api (see: fetchPostsIfNeeded)\n\nThe problem is that this sort of action creator is coupled heavily with state shape whereas these methods to generate an action creator exist outside of how they\u0027re attached to the Redux state.\n\nMy current thinking is that this would probably have to be another helper that exists independently from either the logic to generate Redux state shape or the action creator.",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 23
+      },
+      "revId": "17bd023951fa1e6469596c81b249391dff3f1244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
