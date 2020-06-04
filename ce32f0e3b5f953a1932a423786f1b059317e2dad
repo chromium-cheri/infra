@@ -16,6 +16,24 @@
       "revId": "ce32f0e3b5f953a1932a423786f1b059317e2dad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d0361f1_6ed49af6",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/whitelist.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-06-04T18:39:48Z",
+      "side": 1,
+      "message": "No. We use the format `build_target;model_name`. The `build_target` (or board) is fairly close to the program name, and the model name is similar to the variant.\n\nI\u0027m not sure exactly how the mapping works.\n\nThe semicolon-delimited identifiers in the string above separate the coarse-grained thing from the fine-grained thing, largely out of convenience.",
+      "parentUuid": "2d6db082_5de0a520",
+      "revId": "ce32f0e3b5f953a1932a423786f1b059317e2dad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
