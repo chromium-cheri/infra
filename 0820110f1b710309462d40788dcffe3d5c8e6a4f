@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa27358a_251b6411",
+        "filename": "appengine/monorail/api/v3/api_proto/projects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T18:09:14Z",
+      "side": 1,
+      "message": "we opted not to include the format above every single resource name field because it takes up too much space and seems redundant. \nputting this information in more than one place can also cause problems in the future. If the format ever needs to be changed or clarified, we would have to update it everywhere and it would be very easy to miss some.\n\n\nAs long as the format can be found here: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v3/api_proto/project_objects.proto;l\u003d26\n\nwe shouldn\u0027t need to give it anywhere else.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "0820110f1b710309462d40788dcffe3d5c8e6a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb9696f3_c194840d",
+        "filename": "appengine/monorail/api/v3/api_proto/projects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T18:09:14Z",
+      "side": 1,
+      "message": "Sorry, I think my own usage of `resource_reference \u003d child_type:...` in ListHotlistItems was wrong\n\nIt seems child_type is only there to use for cases where a resource may have multiple parents.\nFor cases where there\u0027s only one parent type I think we should use\n\n`    (google.api.resource_reference) \u003d {type: \"api.crbug.com/Project\" }];`\n\nhttps://google.aip.dev/client-libraries/4231\n\ni will send in a CL to fix this in my ListHotlistItems code",
+      "range": {
+        "startLine": 43,
+        "startChar": 66,
+        "endLine": 43,
+        "endChar": 74
+      },
+      "revId": "0820110f1b710309462d40788dcffe3d5c8e6a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "154f4469_06d8df9e",
+        "filename": "appengine/monorail/api/v3/api_proto/projects.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-04T18:09:14Z",
+      "side": 1,
+      "message": "2?",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "0820110f1b710309462d40788dcffe3d5c8e6a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
