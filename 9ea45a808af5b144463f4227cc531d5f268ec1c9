@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f920f928_a926db66",
+        "filename": "go/src/infra/appengine/rotation-proxy/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-06-04T05:39:48Z",
+      "side": 0,
+      "message": "Ideally this endpoint should *only* be accessible by the borg job (i.e. not all Googlers).",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "9ea45a808af5b144463f4227cc531d5f268ec1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
