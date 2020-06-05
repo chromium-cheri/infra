@@ -517,8 +517,11 @@ describe('hotlist action creators', () => {
         displayName: example.HOTLIST.displayName + 'foo',
         summary: example.HOTLIST.summary + 'abc',
       };
-      await hotlists.update(
-          example.HOTLIST.name, hotlistOnlyWithUpdates)(dispatch);
+      try {
+        // TODO: Use Chai Promises plugin to assert promise rejected.
+        await hotlists.update(
+            example.HOTLIST.name, hotlistOnlyWithUpdates)(dispatch);
+      } catch {}
 
       const action = {
         type: hotlists.UPDATE_FAILURE,
