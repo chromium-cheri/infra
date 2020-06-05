@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d7cb340_a9312e07",
+        "filename": "appengine/monorail/api/v3/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-05T16:49:58Z",
+      "side": 1,
+      "message": "project",
+      "range": {
+        "startLine": 21,
+        "startChar": 65,
+        "endLine": 21,
+        "endChar": 69
+      },
+      "revId": "fcb3a8690df3f8c3f4cc2de019c9bde70f5955ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34bb8932_4d907c4f",
+        "filename": "appengine/monorail/api/v3/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-05T16:49:58Z",
+      "side": 1,
+      "message": "INVALID_INPUT\n\nTHe errors we include here should be standard http status error, different from the exceptions we use internally.\n\nWe have stage where we are processing the exceptions into status code errors\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v3/monorail_servicer.py;l\u003d298?q\u003dmonorail_servicer\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "fcb3a8690df3f8c3f4cc2de019c9bde70f5955ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d32d898_769f080e",
+        "filename": "appengine/monorail/api/v3/api_proto/projects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-05T16:49:58Z",
+      "side": 1,
+      "message": "PERMISSION_DENIED",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "fcb3a8690df3f8c3f4cc2de019c9bde70f5955ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
