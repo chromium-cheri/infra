@@ -33,46 +33,46 @@ import 'shared/typedef.js';
 /** @typedef {import('redux').AnyAction} AnyAction */
 
 /** @type {Array<IssuesListColumn>} */
-export const DEFAULT_COLUMNS = [
+const DEFAULT_COLUMNS = [
   {column: 'Rank'}, {column: 'ID'}, {column: 'Status'}, {column: 'Owner'},
   {column: 'Summary'}, {column: 'Modified'},
 ];
 
 // Permissions
-export const EDIT = 'HOTLIST_EDIT';
-export const ADMINISTER = 'HOTLIST_ADMINISTER';
+const EDIT = 'HOTLIST_EDIT';
+const ADMINISTER = 'HOTLIST_ADMINISTER';
 
 // Actions
-export const SELECT = 'hotlist/SELECT';
-export const RECEIVE_HOTLIST = 'hotlist/RECEIVE_HOTLIST';
+const SELECT = 'hotlist/SELECT';
+const RECEIVE_HOTLIST = 'hotlist/RECEIVE_HOTLIST';
 
-export const DELETE_START = 'hotlist/DELETE_START';
-export const DELETE_SUCCESS = 'hotlist/DELETE_SUCCESS';
-export const DELETE_FAILURE = 'hotlist/DELETE_FAILURE';
+const DELETE_START = 'hotlist/DELETE_START';
+const DELETE_SUCCESS = 'hotlist/DELETE_SUCCESS';
+const DELETE_FAILURE = 'hotlist/DELETE_FAILURE';
 
-export const FETCH_START = 'hotlist/FETCH_START';
-export const FETCH_SUCCESS = 'hotlist/FETCH_SUCCESS';
-export const FETCH_FAILURE = 'hotlist/FETCH_FAILURE';
+const FETCH_START = 'hotlist/FETCH_START';
+const FETCH_SUCCESS = 'hotlist/FETCH_SUCCESS';
+const FETCH_FAILURE = 'hotlist/FETCH_FAILURE';
 
-export const FETCH_ITEMS_START = 'hotlist/FETCH_ITEMS_START';
-export const FETCH_ITEMS_SUCCESS = 'hotlist/FETCH_ITEMS_SUCCESS';
-export const FETCH_ITEMS_FAILURE = 'hotlist/FETCH_ITEMS_FAILURE';
+const FETCH_ITEMS_START = 'hotlist/FETCH_ITEMS_START';
+const FETCH_ITEMS_SUCCESS = 'hotlist/FETCH_ITEMS_SUCCESS';
+const FETCH_ITEMS_FAILURE = 'hotlist/FETCH_ITEMS_FAILURE';
 
-export const REMOVE_EDITORS_START = 'hotlist/REMOVE_EDITORS_START';
-export const REMOVE_EDITORS_SUCCESS = 'hotlist/REMOVE_EDITORS_SUCCESS';
-export const REMOVE_EDITORS_FAILURE = 'hotlist/REMOVE_EDITORS_FAILURE';
+const REMOVE_EDITORS_START = 'hotlist/REMOVE_EDITORS_START';
+const REMOVE_EDITORS_SUCCESS = 'hotlist/REMOVE_EDITORS_SUCCESS';
+const REMOVE_EDITORS_FAILURE = 'hotlist/REMOVE_EDITORS_FAILURE';
 
-export const REMOVE_ITEMS_START = 'hotlist/REMOVE_ITEMS_START';
-export const REMOVE_ITEMS_SUCCESS = 'hotlist/REMOVE_ITEMS_SUCCESS';
-export const REMOVE_ITEMS_FAILURE = 'hotlist/REMOVE_ITEMS_FAILURE';
+const REMOVE_ITEMS_START = 'hotlist/REMOVE_ITEMS_START';
+const REMOVE_ITEMS_SUCCESS = 'hotlist/REMOVE_ITEMS_SUCCESS';
+const REMOVE_ITEMS_FAILURE = 'hotlist/REMOVE_ITEMS_FAILURE';
 
-export const RERANK_ITEMS_START = 'hotlist/RERANK_ITEMS_START';
-export const RERANK_ITEMS_SUCCESS = 'hotlist/RERANK_ITEMS_SUCCESS';
-export const RERANK_ITEMS_FAILURE = 'hotlist/RERANK_ITEMS_FAILURE';
+const RERANK_ITEMS_START = 'hotlist/RERANK_ITEMS_START';
+const RERANK_ITEMS_SUCCESS = 'hotlist/RERANK_ITEMS_SUCCESS';
+const RERANK_ITEMS_FAILURE = 'hotlist/RERANK_ITEMS_FAILURE';
 
-export const UPDATE_START = 'hotlist/UPDATE_START';
-export const UPDATE_SUCCESS = 'hotlist/UPDATE_SUCCESS';
-export const UPDATE_FAILURE = 'hotlist/UPDATE_FAILURE';
+const UPDATE_START = 'hotlist/UPDATE_START';
+const UPDATE_SUCCESS = 'hotlist/UPDATE_SUCCESS';
+const UPDATE_FAILURE = 'hotlist/UPDATE_FAILURE';
 
 /* State Shape
 {
@@ -97,7 +97,7 @@ export const UPDATE_FAILURE = 'hotlist/UPDATE_FAILURE';
  * @param {AnyAction} action
  * @return {?string}
  */
-export const nameReducer = createReducer(null, {
+const nameReducer = createReducer(null, {
   [SELECT]: (_state, {name}) => name,
 });
 
@@ -108,7 +108,7 @@ export const nameReducer = createReducer(null, {
  * @param {Hotlist} action.hotlist The Hotlist that was fetched.
  * @return {Object<string, Hotlist>}
  */
-export const byNameReducer = createReducer({}, {
+const byNameReducer = createReducer({}, {
   [RECEIVE_HOTLIST]: (state, {hotlist}) => {
     if (!hotlist.defaultColumns) hotlist.defaultColumns = DEFAULT_COLUMNS;
     if (!hotlist.editors) hotlist.editors = [];
@@ -124,7 +124,7 @@ export const byNameReducer = createReducer({}, {
  * @param {Array<HotlistItem>} action.items The Hotlist items fetched.
  * @return {Object<string, Array<HotlistItem>>}
  */
-export const hotlistItemsReducer = createReducer({}, {
+const hotlistItemsReducer = createReducer({}, {
   [FETCH_ITEMS_SUCCESS]: (state, {name, items}) => ({...state, [name]: items}),
 });
 
@@ -145,7 +145,7 @@ const requestsReducer = combineReducers({
       UPDATE_START, UPDATE_SUCCESS, UPDATE_FAILURE),
 });
 
-export const reducer = combineReducers({
+const reducer = combineReducers({
   name: nameReducer,
 
   byName: byNameReducer,
@@ -161,14 +161,14 @@ export const reducer = combineReducers({
  * @param {any} state
  * @return {?string}
  */
-export const name = (state) => state.hotlists.name;
+const name = (state) => state.hotlists.name;
 
 /**
  * Returns all the Hotlist data in the store as a mapping from name to Hotlist.
  * @param {any} state
  * @return {Object<string, Hotlist>}
  */
-export const byName = (state) => state.hotlists.byName;
+const byName = (state) => state.hotlists.byName;
 
 /**
  * Returns all the Hotlist items in the store as a mapping from a
@@ -176,14 +176,14 @@ export const byName = (state) => state.hotlists.byName;
  * @param {any} state
  * @return {Object<string, Array<HotlistItem>>}
  */
-export const hotlistItems = (state) => state.hotlists.hotlistItems;
+const hotlistItems = (state) => state.hotlists.hotlistItems;
 
 /**
  * Returns the currently viewed Hotlist, or null if there is none.
  * @param {any} state
  * @return {?Hotlist}
  */
-export const viewedHotlist = createSelector(
+const viewedHotlist = createSelector(
     [byName, name],
     (byName, name) => name && byName[name] || null);
 
@@ -192,7 +192,7 @@ export const viewedHotlist = createSelector(
  * @param {any} state
  * @return {?User}
  */
-export const viewedHotlistOwner = createSelector(
+const viewedHotlistOwner = createSelector(
     [viewedHotlist, users.byName],
     (hotlist, usersByName) => {
       return hotlist && usersByName[hotlist.owner] || null;
@@ -205,7 +205,7 @@ export const viewedHotlistOwner = createSelector(
  * @param {any} state
  * @return {Array<User>}
  */
-export const viewedHotlistEditors = createSelector(
+const viewedHotlistEditors = createSelector(
     [viewedHotlist, users.byName],
     (hotlist, usersByName) => {
       if (!hotlist) return null;
@@ -218,7 +218,7 @@ export const viewedHotlistEditors = createSelector(
  * @param {any} state
  * @return {Array<HotlistItem>}
  */
-export const viewedHotlistItems = createSelector(
+const viewedHotlistItems = createSelector(
     [hotlistItems, name],
     (hotlistItems, name) => name && hotlistItems[name] || []);
 
@@ -229,7 +229,7 @@ export const viewedHotlistItems = createSelector(
  * @param {any} state
  * @return {Array<HotlistIssue>}
  */
-export const viewedHotlistIssues = createSelector(
+const viewedHotlistIssues = createSelector(
     [viewedHotlistItems, issueV0.issue, users.byName],
     (items, getIssue, usersByName) => {
       // Filter out issues that haven't been fetched yet or failed to fetch.
@@ -248,7 +248,7 @@ export const viewedHotlistIssues = createSelector(
  * @param {any} state
  * @return {Array<Permission>}
  */
-export const viewedHotlistPermissions = createSelector(
+const viewedHotlistPermissions = createSelector(
     [viewedHotlist, permissions.byName],
     (hotlist, permissionsByName) => {
       if (!hotlist) return [];
@@ -262,7 +262,7 @@ export const viewedHotlistPermissions = createSelector(
  * @param {any} state
  * @return {Object.<string, ReduxRequestState>}
  */
-export const requests = (state) => state.hotlists.requests;
+const requests = (state) => state.hotlists.requests;
 
 // Action Creators
 
@@ -272,7 +272,7 @@ export const requests = (state) => state.hotlists.requests;
  * @param {string} name The resource name of the Hotlist to delete.
  * @return {function(function): Promise<void>}
  */
-export const deleteHotlist = (name) => async (dispatch) => {
+const deleteHotlist = (name) => async (dispatch) => {
   dispatch({type: DELETE_START});
 
   try {
@@ -290,7 +290,7 @@ export const deleteHotlist = (name) => async (dispatch) => {
  * @param {string} name The resource name of the Hotlist to fetch.
  * @return {function(function): Promise<void>}
  */
-export const fetch = (name) => async (dispatch) => {
+const fetch = (name) => async (dispatch) => {
   dispatch({type: FETCH_START});
 
   try {
@@ -313,7 +313,7 @@ export const fetch = (name) => async (dispatch) => {
  * @param {string} name The resource name of the Hotlist to fetch.
  * @return {function(function): Promise<Array<HotlistItem>>}
  */
-export const fetchItems = (name) => async (dispatch) => {
+const fetchItems = (name) => async (dispatch) => {
   dispatch({type: FETCH_ITEMS_START});
 
   try {
@@ -346,7 +346,7 @@ export const fetchItems = (name) => async (dispatch) => {
  * @param {Array<string>} editors The resource names of the Users to remove.
  * @return {function(function): Promise<void>}
  */
-export const removeEditors = (name, editors) => async (dispatch) => {
+const removeEditors = (name, editors) => async (dispatch) => {
   dispatch({type: REMOVE_EDITORS_START});
 
   try {
@@ -367,7 +367,7 @@ export const removeEditors = (name, editors) => async (dispatch) => {
  * @param {Array<string>} issues The resource names of the Issues to remove.
  * @return {function(function): Promise<void>}
  */
-export const removeItems = (name, issues) => async (dispatch) => {
+const removeItems = (name, issues) => async (dispatch) => {
   dispatch({type: REMOVE_ITEMS_START});
 
   try {
@@ -389,7 +389,7 @@ export const removeItems = (name, issues) => async (dispatch) => {
  * @param {number} index The index to insert the moved items.
  * @return {function(function): Promise<void>}
  */
-export const rerankItems = (name, items, index) => async (dispatch) => {
+const rerankItems = (name, items, index) => async (dispatch) => {
   dispatch({type: RERANK_ITEMS_START});
 
   try {
@@ -409,7 +409,7 @@ export const rerankItems = (name, items, index) => async (dispatch) => {
  * @param {string} name The resource name of the Hotlist to select.
  * @return {AnyAction}
  */
-export const select = (name) => ({type: SELECT, name});
+const select = (name) => ({type: SELECT, name});
 
 /**
  * Action creator to update the Hotlist metadata.
@@ -418,7 +418,7 @@ export const select = (name) => ({type: SELECT, name});
  *    with only the fields that need to be updated.
  * @return {function(function): Promise<void>}
  */
-export const update = (name, hotlist) => async (dispatch) => {
+const update = (name, hotlist) => async (dispatch) => {
   dispatch({type: UPDATE_START});
   try {
     const paths = pathsToFieldMask(Object.keys(hotlist));
@@ -443,7 +443,7 @@ export const update = (name, hotlist) => async (dispatch) => {
  * @param {string} hotlist The Hotlist's id or display name.
  * @return {Promise<?string>}
  */
-export const getHotlistName = async (owner, hotlist) => {
+const getHotlistName = async (owner, hotlist) => {
   const hotlistRef = {
     owner: userIdOrDisplayNameToUserRef(owner),
     name: hotlist,
@@ -457,4 +457,63 @@ export const getHotlistName = async (owner, hotlist) => {
   } catch (error) {
     return null;
   };
+};
+
+export const hotlists = {
+  DEFAULT_COLUMNS,
+
+  EDIT,
+  ADMINISTER,
+
+  SELECT,
+  RECEIVE_HOTLIST,
+  DELETE_START,
+  DELETE_SUCCESS,
+  DELETE_FAILURE,
+  FETCH_START,
+  FETCH_SUCCESS,
+  FETCH_FAILURE,
+  FETCH_ITEMS_START,
+  FETCH_ITEMS_SUCCESS,
+  FETCH_ITEMS_FAILURE,
+  REMOVE_EDITORS_START,
+  REMOVE_EDITORS_SUCCESS,
+  REMOVE_EDITORS_FAILURE,
+  REMOVE_ITEMS_START,
+  REMOVE_ITEMS_SUCCESS,
+  REMOVE_ITEMS_FAILURE,
+  RERANK_ITEMS_START,
+  RERANK_ITEMS_SUCCESS,
+  RERANK_ITEMS_FAILURE,
+  UPDATE_START,
+  UPDATE_SUCCESS,
+  UPDATE_FAILURE,
+
+  nameReducer,
+  byNameReducer,
+  hotlistItemsReducer,
+  requestsReducer,
+  reducer,
+
+  name,
+  byName,
+  hotlistItems,
+  viewedHotlist,
+  viewedHotlistOwner,
+  viewedHotlistEditors,
+  viewedHotlistItems,
+  viewedHotlistIssues,
+  viewedHotlistPermissions,
+  requests,
+
+  deleteHotlist,
+  fetch,
+  fetchItems,
+  removeEditors,
+  removeItems,
+  rerankItems,
+  select,
+  update,
+
+  getHotlistName,
 };

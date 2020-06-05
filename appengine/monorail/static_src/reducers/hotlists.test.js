@@ -5,7 +5,7 @@
 import {assert} from 'chai';
 import sinon from 'sinon';
 
-import * as hotlists from './hotlists.js';
+import {hotlists} from './hotlists.js';
 import * as example from 'shared/test/constants-hotlists.js';
 import * as exampleIssues from 'shared/test/constants-issueV0.js';
 import * as exampleUsers from 'shared/test/constants-users.js';
