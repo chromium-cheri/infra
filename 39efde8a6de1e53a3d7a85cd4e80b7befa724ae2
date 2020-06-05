@@ -57,6 +57,30 @@
       "revId": "39efde8a6de1e53a3d7a85cd4e80b7befa724ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0211a214_69a9027e",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/util/difftests/difftests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-06-05T21:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd39c268_094b0242",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 104
+      },
+      "revId": "39efde8a6de1e53a3d7a85cd4e80b7befa724ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
