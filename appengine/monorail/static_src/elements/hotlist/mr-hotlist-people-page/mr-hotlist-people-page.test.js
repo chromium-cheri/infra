@@ -100,16 +100,29 @@ describe('mr-hotlist-people-page (connected)', () => {
     assert.deepEqual(sitewide.headerTitle(state), 'Hotlist Hotlist-Name');
   });
 
+  it('adds editors', async () => {
+    element._hotlist = example.HOTLIST;
+
+    const update = sinon.spy(hotlists, 'update');
+    try {
+      await element._addEditor(exampleUsers.NAME_2);
+
+      sinon.assert.calledWith(
+          update, example.HOTLIST.name, {editors: [exampleUsers.NAME_2]});
+    } finally {
+      update.restore();
+    }
+  });
+
   it('removes editors', async () => {
     element._hotlist = example.HOTLIST;
-    element._editors = [exampleUsers.USER_2];
 
     const removeEditors = sinon.spy(hotlists, 'removeEditors');
     try {
       await element._removeEditor(exampleUsers.NAME_2);
 
       sinon.assert.calledWith(
-          removeEditors, example.NAME, [exampleUsers.NAME_2]);
+          removeEditors, example.HOTLIST.name, [exampleUsers.NAME_2]);
     } finally {
       removeEditors.restore();
     }
