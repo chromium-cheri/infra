@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0452dedc_b7d0097d",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T06:20:52Z",
+      "side": 1,
+      "message": "why check serial number? It should come from HaRT after lab audit and cannot be duplicated at all. Plus user shouldn\u0027t pass in serial number in deployment I think",
+      "range": {
+        "startLine": 147,
+        "startChar": 12,
+        "endLine": 147,
+        "endChar": 32
+      },
+      "revId": "250856d937b944f9b3df764d4837a821913a9f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
