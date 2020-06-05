@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03362b41_9f0f0908",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/update_machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "same here, move the proto formats to separate variables.",
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81938830_9481603c",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "probably a special format of name is easy to remember, also for user to input it when they want to update it, e.g. lse-chromeosA-rackB-hostC. user can input the location information for this lse (they should know the lab/row/rack/position at least). Otherwise user needs to input a UUID for updating a lse.",
+      "range": {
+        "startLine": 500,
+        "startChar": 20,
+        "endLine": 500,
+        "endChar": 73
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4045457_82517030",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "to helper function",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 646,
+        "endChar": 5
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "266ded0a_822945db",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "we can skip server support first. Let\u0027s talk with devserver team to see if they need support next week.",
+      "range": {
+        "startLine": 648,
+        "startChar": 23,
+        "endLine": 648,
+        "endChar": 29
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "950d4fbe_886954ce",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "it\u0027s the same as hostname in lse",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 770,
+        "endChar": 23
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de5b1192_a69553db",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "not sure if this can be fetched from HaRT? I guess serial number probably is achievable, not sure about the servo type. Could you talk with Anu?",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 818,
+        "endChar": 5
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1931fdf_80ef1992",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "too long for comments? probably resize it to 80 chars per line",
+      "range": {
+        "startLine": 1238,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 124
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd63930c_15982d6d",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "filter by lab? I currently use some prefix in the prototype name actually, like browser-lab:no-vm \u0026 browser-lab:vm",
+      "range": {
+        "startLine": 1245,
+        "startChar": 1,
+        "endLine": 1245,
+        "endChar": 21
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6245b913_be5f887f",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "you probably want to check if the vm\u0027s account is already larger than the maximum of vms defined in this LSE prototype.",
+      "range": {
+        "startLine": 1284,
+        "startChar": 4,
+        "endLine": 1284,
+        "endChar": 21
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f56ad637_28fdc1b0",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "you can append a pointer variable here, and modify the variable below",
+      "range": {
+        "startLine": 1285,
+        "startChar": 5,
+        "endLine": 1287,
+        "endChar": 6
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "356fa01b_7f713080",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:45:13Z",
+      "side": 1,
+      "message": "use an intermediate pointer variable instead of getVms() everytime?",
+      "range": {
+        "startLine": 1311,
+        "startChar": 4,
+        "endLine": 1312,
+        "endChar": 25
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
