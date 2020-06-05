@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc76cc0c_243753cb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-05T07:04:36Z",
+      "side": 1,
+      "message": "For legacy pools, aka managed pools, do we need to respect the user specified QS account?\nI think we could just overwrite it here. We only allow the unmanaged pools to attach QS account in the request.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "4dba79d4ef6699614012f72107ec44c0bec86485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
