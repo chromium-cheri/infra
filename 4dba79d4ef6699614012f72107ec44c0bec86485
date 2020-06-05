@@ -22,6 +22,30 @@
       "revId": "4dba79d4ef6699614012f72107ec44c0bec86485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a43a562_d29c3d8e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-05T07:33:30Z",
+      "side": 1,
+      "message": "tl;dr: Yes.\nThat\u0027s the crux of the issue here: bvt-installer should use a separate QS account (\"bvt-sync\") from the rest of the bvt suites while going through the same legacy release architecture (where it picks up pool:bvt along the way). Disentangling that infrastructure is neither quick nor safe.",
+      "parentUuid": "cc76cc0c_243753cb",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "4dba79d4ef6699614012f72107ec44c0bec86485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
