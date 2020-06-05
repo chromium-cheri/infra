@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "877d350f_ec8aa1c4",
+        "filename": "appengine/monorail/third_party/certifi/README.monorail",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-06-05T16:47:53Z",
+      "side": 1,
+      "message": "Please disregard the METADATA name recommendation. When I first started my reply, I assumed we were parsing URL information out of README.monorail in install.sh so thought it might make sense to name it something other than README. I forgot to fix this before sending my reply.\n\nMy more salient point is that we are jumping through some hoops to avoid removing install.sh and README.monorail because they are stored inside the third party package directory. Moving those files up a level would let us avoid all the pipes and composition in install.sh and simply `rm -r \u003cpackage\u003e`.\n\nI\u0027m okay with you submitting this CL as is with the understanding that we are modeling this off existing Chromium best practices.",
+      "parentUuid": "cad2e30b_d3585abd",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "077f58cb9e576e58258f8e8a6d88b340ea6b7fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55641ccb_178a50d4",
         "filename": "appengine/monorail/third_party/certifi/update.sh",
         "patchSetId": 5
