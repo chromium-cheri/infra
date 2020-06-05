@@ -46,6 +46,30 @@
       "revId": "eed3106fb3d380acae998bbdb7bad613f0fcf9d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03e49010_e5728bcd",
+        "filename": "recipes/recipes/gerrit_hello_world.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-05T21:08:51Z",
+      "side": 1,
+      "message": "nit: add comment to end of line\n  # noop\nto help future readers.",
+      "parentUuid": "192f9189_6a7b2d59",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "eed3106fb3d380acae998bbdb7bad613f0fcf9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
