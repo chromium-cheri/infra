@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "595b1680_30ace764",
+        "filename": "go/src/infra/libs/prettyconfig/configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-05T08:12:38Z",
+      "side": 1,
+      "message": "move this to go/src/infra/libs/cros? I assume it will only be used by our codes, instead of the whole chops. Each chops project may have customized prettyConfig, without using this one.",
+      "revId": "c5ee31fa06bb363caf15ba7e36cc48c4805018ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
