@@ -34,14 +34,19 @@ class _MrHotlistPeoplePage extends LitElement {
       li {
         list-style-type: none;
       }
-      p, li {
+      p, li, form {
         display: flex;
       }
-      p, ul, li {
+      p, ul, li, form {
         margin: 12px 0;
       }
 
+      input {
+        width: 320px;
+      }
+
       button {
+        background-color: transparent;
         border: 0;
         cursor: pointer;
         display: inline-flex;
@@ -82,6 +87,13 @@ class _MrHotlistPeoplePage extends LitElement {
       <section>
         <h2>Editors</h2>
         ${this._renderEditors(this._editors)}
+
+        ${this._permissions.includes(hotlists.ADMINISTER) ? html`
+          <form @submit=${this._addEditors}>
+            <input id="add"></input>
+            <button><i class="material-icons">add</i></button>
+          </form>
+        ` : html``}
       </section>
     `;
   }
@@ -149,6 +161,11 @@ class _MrHotlistPeoplePage extends LitElement {
     /** @type {Array<Permission>} */ this._permissions = [];
   }
 
+  /** Adds a hotlist editor.
+   * @param {Event} event
+   */
+  async _addEditors(event) {}
+
   /**
    * Removes a hotlist editor.
    * @param {string} name A User resource name.
@@ -176,6 +193,20 @@ export class MrHotlistPeoplePage extends connectStore(_MrHotlistPeoplePage) {
       const headerTitle = 'Hotlist ' + this._hotlist.displayName;
       store.dispatch(sitewide.setHeaderTitle(headerTitle));
     }
+  }
+
+  /** @override */
+  async _addEditors(event) {
+    event.preventDefault();
+
+    const input =
+      /** @type {HTMLInputElement} */ (this.shadowRoot.getElementById('add'));
+    const emails = input.value.split(/[\s,;]/).filter((e) => e);
+    const editors = emails.map((email) => 'users/' + email);
+    try {
+      await store.dispatch(hotlists.update(this._hotlist.name, {editors}));
+      input.value = '';
+    } catch (error) {}
   }
 
   /** @override */
