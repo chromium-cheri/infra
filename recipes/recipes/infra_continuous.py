@@ -123,6 +123,10 @@ PUBLIC_REPO = 'https://chromium.googlesource.com/infra/infra'
 
 
 def RunSteps(api):
+  api.buildbucket.hide_current_build_in_gerrit()
+  api.buildbucket.hide_current_build_in_gerrit()
+  tags = api.buildbucket.tags(k1='v1', k2=['v2', 'v2', 'v2_1'])
+  api.buildbucket.add_tags_to_current_build(tags)
   if not api.runtime.is_luci:  # pragma: no cover
     raise ValueError('This recipe is not supported outside of LUCI.')
 
