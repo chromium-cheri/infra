@@ -1,0 +1,44 @@
+version: "3"
+
+# Expects an existing depot checkout of the //infra or //infra_internal
+#
+# Modify the user id in the `adduser` command in Dockerfile.monorail to be
+# the id of your primary user found by `id -u`
+#
+# chmod -R a+rX schema/
+# docker-compose build
+# docker-compose run --rm app make config_local
+# docker-compose run --rm app npm install
+# docker-compose up
+#
+# MySQL database data will be stored in ../../../docker_volumes/monorail_mysql_data/
+# You can safely wipe this away at any time.
+
+services:
+        mysql:
+                image: "mysql:5.6"
+                expose: ["3306"]
+                command: mysqld --sql_mode="ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION"
+                environment:
+                        - "MYSQL_ALLOW_EMPTY_PASSWORD=true"
+                        - "MYSQL_DATABASE=monorail"
+                volumes:
+                        - "../../../docker_volumes/monorail_mysql_data/:/var/lib/mysql/"
+                        - "./schema/:/docker-entrypoint-initdb.d/:ro"  # this directory must be chmod -R a+rX
+
+        webpack:
+                build:
+                        context: .
+                        dockerfile: Dockerfile.monorail  # gae.py chokes when ./Dockerfile present
+                command: /app/infra/appengine/monorail/node_modules/webpack-cli/bin/cli.js --watch
+                volumes:
+                        - "../../../:/app/"
+        app:
+                build:
+                        context: .
+                        dockerfile: Dockerfile.monorail  # gae.py chokes when ./Dockerfile present
+                depends_on: ["mysql", "webpack"]
+                links: ["mysql"]
+                ports: ["8000:8000", "8080:8080", "8081:8081"]
+                volumes:
+                        - "../../../:/app/"
