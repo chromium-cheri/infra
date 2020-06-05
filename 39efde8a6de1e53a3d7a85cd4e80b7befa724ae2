@@ -16,6 +16,47 @@
       "revId": "39efde8a6de1e53a3d7a85cd4e80b7befa724ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bce83c_a9bfbc24",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/metadata/lint_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-06-05T19:58:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "addbbb5a_2e1e2ec3",
+      "revId": "39efde8a6de1e53a3d7a85cd4e80b7befa724ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd39c268_094b0242",
+        "filename": "go/src/infra/cros/cmd/tclint/internal/util/difftests/difftests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2020-06-05T19:58:35Z",
+      "side": 1,
+      "message": "nit: move this definition to just before UpdateGoldenIfRequested. Seeing the random `!*update` at the top of that function was confusing.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 104
+      },
+      "revId": "39efde8a6de1e53a3d7a85cd4e80b7befa724ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
