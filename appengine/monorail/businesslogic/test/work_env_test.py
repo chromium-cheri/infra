@@ -695,6 +695,84 @@ class WorkEnvTest(unittest.TestCase):
 
   # FUTURE: All other field methods.
 
+  def testCreateFieldDef_Normal(self):
+    """We can create a custom field."""
+    self.SignIn(user_id=self.admin_user.user_id)
+    field = tracker_bizobj.MakeFieldDef(
+        1, 789, 'Foo', tracker_pb2.FieldTypes.STR_TYPE, None, '', False, False,
+        False, None, None, '', False, '', '', tracker_pb2.NotifyTriggers.NEVER,
+        'no_action', 'Field', False)
+    with self.work_env as we:
+      we.CreateFieldDef(789, field, [])
+      actual = we.GetFieldDef(123, self.project)
+
+    config = self.services.config.GetProjectConfig(self.cnxn, 789)
+    self.assertEqual(config.field_defs[0], actual)
+
+  def testCreateFieldDef_NoPermissionsToCreate(self):
+    """We can need EDIT_PROJECT permission to be able create custom fields."""
+    field = tracker_bizobj.MakeFieldDef(
+        1, 789, 'Foo', tracker_pb2.FieldTypes.STR_TYPE, None, '', False, False,
+        False, None, None, '', False, '', '', tracker_pb2.NotifyTriggers.NEVER,
+        'no_action', 'Field', False)
+    self.SignIn(user_id=self.user_1.user_id)
+    with self.assertRaises(permissions.PermissionException):
+      with self.work_env as we:
+        we.CreateFieldDef(789, field, [])
+
+  def testCreateFieldDef_InputExceptionRaised(self):
+    """All the assertions over the input should work."""
+    field = tracker_bizobj.MakeFieldDef(
+        1, 789, 'Foo', tracker_pb2.FieldTypes.INT_TYPE, None, '', False, False,
+        False, 10, 5, '', False, '', '', tracker_pb2.NotifyTriggers.NEVER,
+        'no_action', 'Field', False)
+    self.SignIn(user_id=self.admin_user.user_id)
+    with self.assertRaises(exceptions.InputException):
+      with self.work_env as we:
+        we.CreateFieldDef(789, field, [])
+
+  def testCreateFieldDef_EnumType(self):
+    """We can create a custom field of enum_type with choices."""
+    self.SignIn(user_id=self.admin_user.user_id)
+    enum_choices = [
+        tracker_pb2.LabelDef(
+            label=u'Foo-Chicken',
+            label_docstring='Monkeyrail',
+            deprecated=False),
+        tracker_pb2.LabelDef(
+            label='Foo-Rail', label_docstring='Not a rail', deprecated=True),
+        tracker_pb2.LabelDef(
+            label=u'Foo-Monkey',
+            label_docstring='Not a chicken',
+            deprecated=False)
+    ]
+    field = tracker_bizobj.MakeFieldDef(
+        1, 789, 'Foo', tracker_pb2.FieldTypes.ENUM_TYPE, None, '', False, False,
+        False, None, None, '', False, '', '', tracker_pb2.NotifyTriggers.NEVER,
+        'no_action', 'Field', False)
+    with self.work_env as we:
+      we.CreateFieldDef(789, field, enum_choices)
+
+    config = self.services.config.GetProjectConfig(self.cnxn, 789)
+    self.assertEqual(config.well_known_labels[-1].label, u'Foo-Monkey')
+    self.assertEqual(config.well_known_labels[-2].label, u'Foo-Rail')
+    self.assertEqual(config.well_known_labels[-3].label_docstring, 'Monkeyrail')
+
+  def testCreateFieldDef_AlreadyExists(self):
+    """Can't create a field with the same name of an already created field."""
+    self.services.config.CreateFieldDef(
+        self.cnxn, self.project.project_id, 'Field', 'STR_TYPE', None, None,
+        None, None, None, None, None, None, None, None, None, None, None, None,
+        [], [])
+    field = tracker_bizobj.MakeFieldDef(
+        1, 789, 'Field', tracker_pb2.FieldTypes.INT_TYPE, None, '', False,
+        False, False, None, None, '', False, '', '',
+        tracker_pb2.NotifyTriggers.NEVER, 'no_action', 'Field', False)
+    self.SignIn(user_id=self.admin_user.user_id)
+    with self.assertRaises(exceptions.FieldDefAlreadyExists):
+      with self.work_env as we:
+        we.CreateFieldDef(789, field, [])
+
   def testGetFieldDef_Normal(self):
     """We can get an existing fielddef by field_id."""
     field_id = self.services.config.CreateFieldDef(

@@ -843,6 +843,35 @@ class ConfigServiceTest(unittest.TestCase):
   def testUpdateConfig(self):
     pass  # TODO(jrobbins): add a test for this
 
+  @mock.patch('services.config_svc.ConfigService._UpdateWellKnownLabels')
+  def testUpdateConfigLabels(self, fake_uwkls):
+    config = tracker_bizobj.MakeDefaultProjectIssueConfig(789)
+    config.well_known_labels = [
+        tracker_pb2.LabelDef(
+            label='Foo-Rail', label_docstring='AnyDocString', deprecated=False)
+    ]
+
+    # Effect: Foo-Rail should be removed and Foo-Chicken added.
+    label_defs_add = [
+        tracker_pb2.LabelDef(
+            label='Foo-Chicken', label_docstring='Monkeyrail', deprecated=False)
+    ]
+    label_defs_remove = [
+        tracker_pb2.LabelDef(
+            label='Foo-Rail', label_docstring='Not a rail', deprecated=True),
+        tracker_pb2.LabelDef(
+            label='Foo-Monkey',
+            label_docstring='Not a chicken',
+            deprecated=True)
+    ]
+
+    self.mox.ReplayAll()
+    self.config_service.UpdateConfigLabels(
+        self.cnxn, 789, label_defs_add, label_defs_remove, config=config)
+    self.mox.VerifyAll()
+    fake_uwkls.assert_called_once()
+    self.assertEqual(label_defs_add, config.well_known_labels)
+
   def SetUpExpungeConfig(self, project_id):
     self.config_service.statusdef_tbl.Delete(self.cnxn, project_id=project_id)
     self.config_service.labeldef_tbl.Delete(self.cnxn, project_id=project_id)

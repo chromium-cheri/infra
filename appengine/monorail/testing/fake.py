@@ -1281,6 +1281,21 @@ class ConfigService(object):
     self.StoreConfig(cnxn, project_config)
     return project_config
 
+  def UpdateConfigLabels(
+      self, cnxn, project_id, label_defs_add, label_defs_remove, config=None):
+    if config is None:
+      config = self.GetProjectConfig(cnxn, project_id, use_cache=False)
+
+    # Adding labels overrides removing labels.
+    labels_remove = {wkl.label for wkl in label_defs_remove}
+    config.well_known_labels = [
+        wkl for wkl in config.well_known_labels
+        if wkl.label not in labels_remove
+    ]
+    config.well_known_labels += label_defs_add
+
+    self.StoreConfig(cnxn, config)
+
   def CreateFieldDef(
       self,
       cnxn,
