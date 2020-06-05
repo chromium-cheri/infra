@@ -79,7 +79,7 @@ def cnxn_ctor(instance, database):
     if settings.local_mode:
       start_time = time.time()
       cnxn = MySQLdb.connect(
-        host='127.0.0.1', port=3306, db=database, user='root', charset='utf8')
+          host='mysql', port=3306, db=database, user='root', charset='utf8')
     else:
       start_time = time.time()
       cnxn = MySQLdb.connect(
