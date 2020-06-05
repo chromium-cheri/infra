@@ -7,10 +7,15 @@ package message
 import (
 	"context"
 	"fmt"
-	"infra/cros/cmd/result_flow/internal/site"
+	"time"
 
 	"cloud.google.com/go/pubsub"
+	"go.chromium.org/luci/common/errors"
 	"google.golang.org/api/option"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	"infra/cros/cmd/result_flow/internal/site"
 )
 
 // BuildIDKeyName is the key name to store Build ID in message attributes.
@@ -19,6 +24,7 @@ const BuildIDKeyName = "build_id"
 // Client presents a high level message interface.
 type Client interface {
 	PushMessage(bid int64) (string, error)
+	PullMessages() ([]*pubsub.Message, error)
 }
 
 type client struct {
@@ -56,4 +62,20 @@ func (c *client) PushMessage(bid int64) (string, error) {
 		},
 	})
 	return res.Get(c.ctx)
+}
+
+// PullMessages catches messages from the specified subscription.
+func (c *client) PullMessages() ([]*pubsub.Message, error) {
+	received := make([]*pubsub.Message, 0, c.sub.ReceiveSettings.MaxOutstandingMessages)
+	// Receive messages for 5 seconds.
+	cctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	err := c.sub.Receive(cctx, func(cctx context.Context, msg *pubsub.Message) {
+		received = append(received, msg)
+	})
+	if err != nil && status.Code(err) != codes.Canceled {
+		return nil, errors.Annotate(err, "failed to pull messages from pub/sub").Err()
+	}
+	return received, nil
 }
