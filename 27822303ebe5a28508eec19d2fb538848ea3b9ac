@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76f1382b_5fcb9fda",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-06-05T03:14:34Z",
+      "side": 1,
+      "message": "Done. (It was an \u0027and\u0027 for the second if and an \u0027or\u0027 for the first one. My bad, I split them)",
+      "parentUuid": "e137be2a_434d7ecb",
+      "range": {
+        "startLine": 829,
+        "startChar": 36,
+        "endLine": 829,
+        "endChar": 39
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e120c710_d5332fb6",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba54cbc_fde18d3c",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-06-05T03:14:34Z",
+      "side": 1,
+      "message": "(Done) Hahahah, when I was doing this code, for some reason I forgot that \u0027is not\u0027 is the python way to do it and wrote the \u0027not ... is\u0027 way. Then I remembered the right way to do it, and I looked for the lines where I wrote \u0027not ... is\u0027 and fixed them (e.g., line 871). But I didn\u0027t notice line 830. I still wonder what sounds more natural in english.",
+      "parentUuid": "e120c710_d5332fb6",
+      "range": {
+        "startLine": 830,
+        "startChar": 9,
+        "endLine": 830,
+        "endChar": 64
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1cdf516e_babfd144",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-06-05T03:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b181f75_3cc67d8c",
+      "range": {
+        "startLine": 851,
+        "startChar": 13,
+        "endLine": 851,
+        "endChar": 15
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4386e042_5404396a",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c11a57_3ff87470",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-06-05T03:14:34Z",
+      "side": 1,
+      "message": "Yes, my idea for the set is to make the check for every label in O(1) time, so that the whole process is O(n) instead of O(n2).",
+      "parentUuid": "4386e042_5404396a",
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "804545ce_353308d1",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-06-05T03:14:34Z",
+      "side": 1,
+      "message": "Done. My bad, it was wkl.label instead of wkl in the condition and the set.",
+      "parentUuid": "289b4394_91f6cadd",
+      "range": {
+        "startLine": 877,
+        "startChar": 52,
+        "endLine": 877,
+        "endChar": 78
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43bfa918_aded013a",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 3
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "0d02df0d_7383105e",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-06-05T03:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43bfa918_aded013a",
+      "range": {
+        "startLine": 1024,
+        "startChar": 30,
+        "endLine": 1024,
+        "endChar": 32
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c290fc85_103e17ee",
         "filename": "appengine/monorail/services/config_svc.py",
         "patchSetId": 3
@@ -154,6 +292,30 @@
       "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c6491a_a40ad1c9",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1395067
+      },
+      "writtenOn": "2020-06-05T03:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c290fc85_103e17ee",
+      "range": {
+        "startLine": 1043,
+        "startChar": 6,
+        "endLine": 1043,
+        "endChar": 10
+      },
+      "revId": "27822303ebe5a28508eec19d2fb538848ea3b9ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
