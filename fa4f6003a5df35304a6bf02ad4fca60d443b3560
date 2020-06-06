@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "dac769ee_fd48145a",
+        "filename": "go/src/infra/libs/prettyconfig/configs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-06T21:52:08Z",
+      "side": 1,
+      "message": "add godoc (assuming you keep this package)\n\nalso, better to have this package in infra/libs/testing/prettyconfig\nsince the expectation is to use these in tests only, right?",
+      "revId": "fa4f6003a5df35304a6bf02ad4fca60d443b3560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9df193ce_36c9eba7",
         "filename": "go/src/infra/libs/prettyconfig/configs.go",
         "patchSetId": 4
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "Is it better copy whole the context of the PrettyConfig everywhere to avoid it?",
       "parentUuid": "9df193ce_36c9eba7",
+      "revId": "fa4f6003a5df35304a6bf02ad4fca60d443b3560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5050cc_db291c24",
+        "filename": "go/src/infra/libs/prettyconfig/configs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-06T21:52:08Z",
+      "side": 1,
+      "message": "I personally would in a big enough codebase, since it\u0027s just 4 lines, kinda the spirit of Go ;-)\n\nAlternatively, keep re-usable constants but add a loud disclaimers next to each one *here* that no new options to make comparisons less strict should be added to them, instead the new variable should be made.",
+      "parentUuid": "360a606f_39aa5e04",
       "revId": "fa4f6003a5df35304a6bf02ad4fca60d443b3560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
