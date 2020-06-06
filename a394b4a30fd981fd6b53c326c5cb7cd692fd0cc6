@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "454d9bfb_a4c51093",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-06T08:53:51Z",
+      "side": 1,
+      "message": "*always*, not just for pretty.Compare.\n\nProtobuf intentionally added a mutex to ensure govet complains. In internal google3 codebase, linter automatically flags any by-value copies of proto messages already.",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "a394b4a30fd981fd6b53c326c5cb7cd692fd0cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
