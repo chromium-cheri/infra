@@ -13,7 +13,7 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/prettyconfig"
 )
 
 func TestWriteAndLoadLab(t *testing.T) {
@@ -55,7 +55,7 @@ func TestWriteAndLoadLab(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if diff := pretty.Compare(lab, got); diff != "" {
+			if diff := prettyconfig.PrettyConfig.Compare(lab, got); diff != "" {
 				t.Errorf("Loaded Lab differs -want +got, %s", diff)
 			}
 		})
@@ -92,7 +92,7 @@ func TestWriteLabPythonifies(t *testing.T) {
     }
 	}`, "\n")
 	want = stripWhitespace(want)
-	if diff := pretty.Compare(want, lines); diff != "" {
+	if diff := prettyconfig.PrettyConfig.Compare(want, lines); diff != "" {
 		t.Errorf("Loaded Lab differs -want +got, %s", diff)
 	}
 }

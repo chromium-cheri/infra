@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/prettyconfig"
 
 	"infra/libs/skylab/inventory"
 )
@@ -192,7 +192,7 @@ func TestConvertFull(t *testing.T) {
 		t.Fatalf("Error unmarshalling example text: %s", err)
 	}
 	got := Convert(&ls)
-	if diff := pretty.Compare(fullDimensions, got); diff != "" {
+	if diff := prettyconfig.PrettyConfig.Compare(fullDimensions, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
@@ -225,7 +225,7 @@ func TestConvertServoStateWorking(t *testing.T) {
 				dims = Dimensions{"label-servo_state": {testCase.expectValue}}
 			}
 			got := Convert(&ls)
-			if diff := pretty.Compare(dims, got); diff != "" {
+			if diff := prettyconfig.PrettyConfig.Compare(dims, got); diff != "" {
 				t.Errorf(
 					"Convert state from %d got labels differ -want +got, %s",
 					testCase.stateValue,
@@ -239,7 +239,7 @@ func TestRevertEmpty(t *testing.T) {
 	t.Parallel()
 	want := inventory.NewSchedulableLabels()
 	got := Revert(make(Dimensions))
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := prettyconfig.PrettyConfig.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
@@ -270,7 +270,7 @@ func TestRevertServoStateInCaseEffect(t *testing.T) {
 				"label-servo_state": {testCase.labelValue},
 			}
 			got := Revert(dims)
-			if diff := pretty.Compare(want, *got); diff != "" {
+			if diff := prettyconfig.PrettyConfig.Compare(&want, got); diff != "" {
 				t.Errorf(
 					"Revert value from %v made labels differ -want +got, %s",
 					testCase.labelValue,
@@ -287,7 +287,7 @@ func TestRevertFull(t *testing.T) {
 		t.Fatalf("Error unmarshalling example text: %s", err)
 	}
 	got := Revert(cloneDimensions(fullDimensions))
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := prettyconfig.PrettyConfig.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
@@ -314,7 +314,7 @@ func TestConvertSpecial(t *testing.T) {
 		t.Fatalf("Error unmarshalling example text: %s", err)
 	}
 	got := Convert(&ls)
-	if diff := pretty.Compare(fullDimensionsSpecial, got); diff != "" {
+	if diff := prettyconfig.PrettyConfig.Compare(fullDimensionsSpecial, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
