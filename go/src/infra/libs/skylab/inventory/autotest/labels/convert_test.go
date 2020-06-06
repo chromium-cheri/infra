@@ -10,10 +10,12 @@ import (
 	"testing"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/cros/prettyconfig"
 
 	"infra/libs/skylab/inventory"
 )
+
+var pretty = prettyconfig.PrettyConfig
 
 const fullTextProto = `
 variant: "somevariant"

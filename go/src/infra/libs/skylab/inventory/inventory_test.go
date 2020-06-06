@@ -12,8 +12,6 @@ import (
 	"strings"
 	"testing"
 	"unicode"
-
-	"github.com/kylelemons/godebug/pretty"
 )
 
 func TestWriteAndLoadLab(t *testing.T) {
