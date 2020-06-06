@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9df193ce_36c9eba7",
+        "filename": "go/src/infra/libs/prettyconfig/configs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-06T08:51:45Z",
+      "side": 1,
+      "message": "^this^ flag is the example of potential danger lurking for any downstream test that uses `PrettyConfig` from above:\n  someone may enable an option on `PrettyConfig` that will disable some checks which were important for downstream test.\n\nThis is why I wrote https://chromium-review.googlesource.com/c/infra/infra/+/2230795/4/go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go#18",
+      "revId": "fa4f6003a5df35304a6bf02ad4fca60d443b3560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
