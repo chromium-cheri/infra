@@ -9,10 +9,12 @@ import (
 	"testing"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/prettyconfig"
 
 	"infra/libs/skylab/inventory"
 )
+
+var pretty = prettyconfig.PrettyConfig
 
 const fullTextProto = `
 variant: "somevariant"
@@ -239,7 +241,7 @@ func TestRevertEmpty(t *testing.T) {
 	t.Parallel()
 	want := inventory.NewSchedulableLabels()
 	got := Revert(make(Dimensions))
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := pretty.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
@@ -270,7 +272,7 @@ func TestRevertServoStateInCaseEffect(t *testing.T) {
 				"label-servo_state": {testCase.labelValue},
 			}
 			got := Revert(dims)
-			if diff := pretty.Compare(want, *got); diff != "" {
+			if diff := pretty.Compare(&want, got); diff != "" {
 				t.Errorf(
 					"Revert value from %v made labels differ -want +got, %s",
 					testCase.labelValue,
@@ -287,7 +289,7 @@ func TestRevertFull(t *testing.T) {
 		t.Fatalf("Error unmarshalling example text: %s", err)
 	}
 	got := Revert(cloneDimensions(fullDimensions))
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := pretty.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }

@@ -10,10 +10,12 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/prettyconfig"
 
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 )
+
+var pretty = prettyconfig.PrettyConfig
 
 const fullDeviceConfig = `
 {
@@ -127,7 +129,7 @@ func TestConvertDeviceConfig(t *testing.T) {
 		t.Fatalf("error unmarshalling testing common specs: %s", err.Error())
 	}
 	ConvertDeviceConfig(allConfigs.Configs[0], &got)
-	if diff := pretty.Compare(want, got); diff != "" {
+	if diff := pretty.Compare(&want, &got); diff != "" {
 		t.Errorf("device config differ -want +got, %s", diff)
 	}
 }
@@ -142,7 +144,7 @@ func TestCopyDCAmongLabels(t *testing.T) {
 		t.Fatalf("error unmarshalling testing common specs: %s", err.Error())
 	}
 	CopyDCAmongLabels(got.Labels, want.Labels)
-	if diff := pretty.Compare(want, got); diff != "" {
+	if diff := pretty.Compare(&want, &got); diff != "" {
 		t.Errorf("device config differ -want +got, %s", diff)
 	}
 }
@@ -159,7 +161,7 @@ func TestCopyDCAmongEmptyLabels(t *testing.T) {
 	got.Labels.Capabilities = nil
 	got.Labels.Peripherals = nil
 	CopyDCAmongLabels(got.Labels, want.Labels)
-	if diff := pretty.Compare(want, got); diff != "" {
+	if diff := pretty.Compare(&want, &got); diff != "" {
 		t.Errorf("device config differ -want +got, %s", diff)
 	}
 }
