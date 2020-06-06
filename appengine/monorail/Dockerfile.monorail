@@ -1,0 +1,26 @@
+FROM debian:buster AS base
+
+RUN adduser --quiet --home=/app/ --uid=53813 --disabled-password --disabled-login prodsrv
+
+RUN apt-get -y update && \
+	DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+		automake \
+		build-essential \
+		mariadb-client \
+		nodejs \
+		npm \
+		python-colorama \
+		python-flask \
+		python-mysqldb \
+		python-six \
+		git \
+	&& apt-get clean && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
+
+USER prodsrv
+
+WORKDIR /app/infra/appengine/monorail/
+
+#CMD [ "/usr/bin/make", "serve" ]
+
+CMD [ "/usr/bin/python", "./gae.py", "devserver", "--", "--admin_host=0.0.0.0", "--api_host=0.0.0.0", "--host=0.0.0.0", "--mysql_host=db", "--enable_host_checking=false"]
+
