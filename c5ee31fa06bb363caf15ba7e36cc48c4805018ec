@@ -16,6 +16,24 @@
       "revId": "c5ee31fa06bb363caf15ba7e36cc48c4805018ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a95cd736_058e7d2b",
+        "filename": "go/src/infra/libs/prettyconfig/configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-06T02:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595b1680_30ace764",
+      "revId": "c5ee31fa06bb363caf15ba7e36cc48c4805018ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
