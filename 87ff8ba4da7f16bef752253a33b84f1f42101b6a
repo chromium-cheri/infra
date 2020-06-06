@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8473aefe_61d1656e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-06T09:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c57da70_3829797e",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "87ff8ba4da7f16bef752253a33b84f1f42101b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72827704_9a366712",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "631b8887_5ad10b35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-06T09:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72827704_9a366712",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 245
+      },
+      "revId": "87ff8ba4da7f16bef752253a33b84f1f42101b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bbdb586_5634712d",
         "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "87ff8ba4da7f16bef752253a33b84f1f42101b6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91dc593b_4a81a5a1",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-06T09:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbdb586_5634712d",
+      "revId": "87ff8ba4da7f16bef752253a33b84f1f42101b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
