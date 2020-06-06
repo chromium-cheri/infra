@@ -10,10 +10,12 @@ import (
 	"testing"
 
 	"github.com/golang/protobuf/proto"
-	"github.com/kylelemons/godebug/pretty"
+	"infra/libs/prettyconfig"
 
 	"infra/libs/skylab/inventory"
 )
+
+var pretty = prettyconfig.PrettyConfig
 
 const fullTextProto = `
 variant: "somevariant"
@@ -335,7 +337,7 @@ func TestRevertEmpty(t *testing.T) {
 	t.Parallel()
 	want := inventory.NewSchedulableLabels()
 	got := Revert(nil)
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := pretty.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
@@ -346,7 +348,7 @@ func TestRevertServoStateWithWrongCase(t *testing.T) {
 	*want.Peripherals.ServoState = inventory.PeripheralState_NOT_CONNECTED
 	labels := []string{"servo_state:Not_Connected"}
 	got := Revert(labels)
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := pretty.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
@@ -375,7 +377,7 @@ func TestRevertServoStateWithWrongValue(t *testing.T) {
 			*want.Peripherals.ServoState = testCase.expectState
 			labels := []string{fmt.Sprintf("servo_state:%s", testCase.labelValue)}
 			got := Revert(labels)
-			if diff := pretty.Compare(want, *got); diff != "" {
+			if diff := pretty.Compare(&want, got); diff != "" {
 				t.Errorf(
 					"Revert servo_state from %v made labels differ -want +got, %s",
 					testCase.labelValue,
@@ -408,7 +410,7 @@ func TestRevertServoTypeValues(t *testing.T) {
 				labels = []string{fmt.Sprintf("servo_type:%s", testCase.labelValue)}
 			}
 			got := Revert(labels)
-			if diff := pretty.Compare(want, *got); diff != "" {
+			if diff := pretty.Compare(&want, got); diff != "" {
 				t.Errorf(
 					"Revert servo_type from %v made labels differ -want +got, %s",
 					testCase.labelValue,
@@ -427,7 +429,7 @@ func TestRevertFull(t *testing.T) {
 	labels := make([]string, len(fullLabels))
 	copy(labels, fullLabels)
 	got := Revert(labels)
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := pretty.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
@@ -610,7 +612,7 @@ func TestRevertSpecial(t *testing.T) {
 	labels := make([]string, len(fullLabelsSpecial))
 	copy(labels, fullLabelsSpecial)
 	got := Revert(labels)
-	if diff := pretty.Compare(want, *got); diff != "" {
+	if diff := pretty.Compare(&want, got); diff != "" {
 		t.Errorf("labels differ -want +got, %s", diff)
 	}
 }
