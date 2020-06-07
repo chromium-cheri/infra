@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2a0828b3_1605fe4b",
+        "filename": "go/src/infra/libs/prettyconfig/configs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-07T02:37:40Z",
+      "side": 1,
+      "message": "applied in https://chromium-review.googlesource.com/c/infra/infra/+/2230795/9/go/src/infra/libs/skylab/inventory/pretty_configs.go",
+      "parentUuid": "dac769ee_fd48145a",
+      "revId": "fa4f6003a5df35304a6bf02ad4fca60d443b3560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9df193ce_36c9eba7",
         "filename": "go/src/infra/libs/prettyconfig/configs.go",
         "patchSetId": 4
