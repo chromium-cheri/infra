@@ -13,11 +13,12 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	"go.chromium.org/gae/service/datastore"
 	fleet "infra/unifiedfleet/api/v1/proto"
 	fleetds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
+
+	"go.chromium.org/gae/service/datastore"
 )
 
 // CreateMachine creates a new machine in datastore.
@@ -158,8 +159,7 @@ func validateMachine(ctx context.Context, machine *fleet.Machine) error {
 
 	kvmID := machine.GetChromeBrowserMachine().GetKvmInterface().GetKvm()
 	rpmID := machine.GetChromeBrowserMachine().GetRpmInterface().GetRpm()
-	switchID := machine.GetChromeBrowserMachine().GetNetworkDeviceInterface().GetSwitch()
-	nicID := machine.GetChromeBrowserMachine().GetNic()
+	nicIDs := machine.GetChromeBrowserMachine().GetNics()
 	dracID := machine.GetChromeBrowserMachine().GetDrac()
 	chromePlatformID := machine.GetChromeBrowserMachine().GetChromePlatform()
 	if kvmID != "" {
@@ -168,11 +168,10 @@ func validateMachine(ctx context.Context, machine *fleet.Machine) error {
 	if rpmID != "" {
 		resources = append(resources, GetRPMResource(rpmID))
 	}
-	if switchID != "" {
-		resources = append(resources, GetSwitchResource(switchID))
-	}
-	if nicID != "" {
-		resources = append(resources, GetNicResource(nicID))
+	if nicIDs != nil {
+		for _, nid := range nicIDs {
+			resources = append(resources, GetNicResource(nid))
+		}
 	}
 	if dracID != "" {
 		resources = append(resources, GetDracResource(dracID))
