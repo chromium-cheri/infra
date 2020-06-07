@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "add30e90_9e2ccdc0",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-07T03:53:17Z",
+      "side": 1,
+      "message": "Thanks. Done",
+      "parentUuid": "b7835818_fc3ea27e",
+      "range": {
+        "startLine": 80,
+        "startChar": 30,
+        "endLine": 80,
+        "endChar": 38
+      },
+      "revId": "7e4c563c7b0a733fc69a6b01f9379833c90a8e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "266e2967_fad39361",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a5746a36_6de51531",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-07T03:53:17Z",
+      "side": 1,
+      "message": "Thanks, moved inside checker. Done",
+      "parentUuid": "266e2967_fad39361",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 53
+      },
+      "revId": "7e4c563c7b0a733fc69a6b01f9379833c90a8e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cea2915_c7a73e8c",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-06T06:43:48Z",
       "side": 1,
       "message": "why check serial number? user shouldn\u0027t pass in serial number in deployment I think...",
+      "range": {
+        "startLine": 228,
+        "startChar": 5,
+        "endLine": 228,
+        "endChar": 25
+      },
+      "revId": "7e4c563c7b0a733fc69a6b01f9379833c90a8e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda0335d_2dc55e32",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-07T03:53:17Z",
+      "side": 1,
+      "message": "for servo_v4 we need serial number to find the servo device connected to the servo-host. \nfor servo_v3 it will be skipped because new and old value is empty. \nMoved skip condition to the check method to better describe logic",
+      "parentUuid": "1cea2915_c7a73e8c",
       "range": {
         "startLine": 228,
         "startChar": 5,
