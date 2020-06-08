@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72964d47_5dc1dc8c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-08T23:03:15Z",
+      "side": 1,
+      "message": "Nit: Issues -\u003e Issues\u0027",
+      "range": {
+        "startLine": 6,
+        "startChar": 34,
+        "endLine": 6,
+        "endChar": 35
+      },
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ddabf4_50502ee7",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-08T23:03:15Z",
+      "side": 1,
+      "message": "Great JS docs!",
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbd988b8_694f5d80",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-08T23:03:15Z",
+      "side": 1,
+      "message": "Nit: Could it make sense to move this function to the bottom after the specific rules used are defined? \n\nIt took me a little bit of time at first to trace through the file to figure out where the rules were defined vs. where the function to use those rules was defined.",
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380e59b8_1174b591",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-08T23:03:15Z",
+      "side": 1,
+      "message": "Nit: Although it\u0027s not what the Google style guide says, we explicitly put underscores as prefixes instead of suffixes to mark variables as private, per alignment with conventions used by Polymer/Lit-Element team. \n\nSee: \"Exceptions\" in http://go/monorail-frontend-practices#Follow-the-Google-JavaScript-Style-Guide",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff1a89e_81f24ae5",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-08T23:03:15Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d?",
+      "range": {
+        "startLine": 77,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
