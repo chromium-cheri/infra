@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a0bdfba_227de910",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T23:48:58Z",
+      "side": 1,
+      "message": "based on the code, oldServo can be nil, so...oldServo.GetServoHostname() may cause problem.",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 42
+      },
+      "revId": "fa4eaa7c38fb75d21468dcacdfeae74b4aebe008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "320fa81a_f820b5fb",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T23:48:58Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 227,
+        "startChar": 36,
+        "endLine": 227,
+        "endChar": 44
+      },
+      "revId": "fa4eaa7c38fb75d21468dcacdfeae74b4aebe008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
