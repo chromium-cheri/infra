@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "845dcf6d_c3a15670",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-08T23:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72964d47_5dc1dc8c",
+      "range": {
+        "startLine": 6,
+        "startChar": 34,
+        "endLine": 6,
+        "endChar": 35
+      },
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4ddabf4_50502ee7",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2020-06-08T23:03:15Z",
       "side": 1,
       "message": "Great JS docs!",
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27331a44_b48595a6",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-08T23:45:03Z",
+      "side": 1,
+      "message": "I\u0027m so glad 😊",
+      "parentUuid": "f4ddabf4_50502ee7",
       "revId": "65b444979c177711273cd72228dd7929bccd02cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -56,6 +98,24 @@
       "revId": "65b444979c177711273cd72228dd7929bccd02cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0fc852_7f6dab1a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-08T23:45:03Z",
+      "side": 1,
+      "message": "Thanks for the feedback. I was thinking to put the only \"public\" interface at the top. \n\nSince it felt confusing, I\u0027m going to take this advice.",
+      "parentUuid": "cbd988b8_694f5d80",
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "489c63e2_5c3a56fe",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-08T23:45:03Z",
+      "side": 1,
+      "message": "Ah! Thank you. I thought there was a good reason we were using prefixes, but I couldn\u0027t remember what it was (so I went with the style guide)",
+      "parentUuid": "380e59b8_1174b591",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ff1a89e_81f24ae5",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
         "patchSetId": 3
@@ -102,6 +186,30 @@
       "revId": "65b444979c177711273cd72228dd7929bccd02cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7ff07de_3023ae55",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-08T23:45:03Z",
+      "side": 1,
+      "message": "thank you",
+      "parentUuid": "0ff1a89e_81f24ae5",
+      "range": {
+        "startLine": 77,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "65b444979c177711273cd72228dd7929bccd02cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
