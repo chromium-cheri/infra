@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b038220_ae87edb8",
+        "filename": "appengine/monorail/api/v3/api_proto/hotlists.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-08T23:16:02Z",
+      "side": 0,
+      "message": "context: \nChild_type is there to use for cases where a resource may have multiple parents.\nhttps://google.aip.dev/client-libraries/4231\nIt\u0027s NOT meant to be used whenever the field is representing some parent field, as I previously thought.",
+      "range": {
+        "startLine": 138,
+        "startChar": 41,
+        "endLine": 138,
+        "endChar": 51
+      },
+      "revId": "7d6482453bbf9df1d62328127e164e648eb9cbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
