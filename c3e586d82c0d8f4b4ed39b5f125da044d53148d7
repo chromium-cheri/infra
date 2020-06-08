@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bff821cd_b4b1e5f7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "Extra space in front of //",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488d6d1b_bd102752",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "You only need to use GetNics() once, so you can omit this line and do it in the for loop.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 54
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bed1aec_e7f341dc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "No need to do a nil check against nicIDs. The \"for range\" will just work. A nil slice will simply produce no results for the loop to process.\n\n\tfor _, nid :\u003d range machine.GetChromeBrowserMachine().GetNics() {\n\t\tresources \u003d append(resources, GetNicResource(nid))\n\t}",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bb016d_879bc40e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "Switch this from \"proto\" to something like fleet, fleetpb, or ufspb.\n\nThis confused me for a moment since this is using the same name as the commonly known proto package. In other files this import is renamed \"fleet\". In the package files, it is named \"ufspb.\" The \"pb\" suffix is common for named imports of protos to designate them as protos. In google3 it is required. I do not know the chromium rules for this though.\n\nFeel free to wait to do this in another CL.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "614d5c9d_f57f4a73",
+        "filename": "go/src/infra/unifiedfleet/app/controller/switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "Here and below.\n\nShould this be \"referring to this switch\" and/or \"referring to the switch\"?",
+      "range": {
+        "startLine": 92,
+        "startChar": 108,
+        "endLine": 92,
+        "endChar": 129
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736d0d41_966ec4fb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "s/Machines/NICs/",
+      "range": {
+        "startLine": 94,
+        "startChar": 39,
+        "endLine": 94,
+        "endChar": 47
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9781c278_62dca49a",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "Simplify to...\n\tbm :\u003d m.GetChromeBrowserMachine()\n\tswitch m.GetName() {",
+      "range": {
+        "startLine": 445,
+        "startChar": 4,
+        "endLine": 445,
+        "endChar": 17
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9967e851_5cd73506",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "Either...\n\n\tvar switches []*proto.SwitchInterface\n\tfor _, nic :\u003d range nics {\n\t\tswitches \u003d append(switches, nic.GetSwitchInterface())\n\t}\n\nOr...\n\n\tswitches :\u003d make([]*proto.SwitchInterface, len(nics))\n\tfor i, nic :\u003d range nics {\n\t\tswitches[i] \u003d nic.GetSwitchInterface()\n\t}",
+      "range": {
+        "startLine": 1198,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 4
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38f74b1_8c620ce6",
+        "filename": "go/src/infra/unifiedfleet/app/util/crimson_to_ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T17:54:15Z",
+      "side": 1,
+      "message": "Is machineToSwitch still needed with these changes?",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 18
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
