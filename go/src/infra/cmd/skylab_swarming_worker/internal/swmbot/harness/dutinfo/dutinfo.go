@@ -165,8 +165,10 @@ func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc,
 	if err := proto.Unmarshal(resp.Spec, &d); err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
-
-	log.Printf("Comparison between V1 & V2: \n%s", pretty.Compare(dutV2, &d))
+	var prettyConfig = &pretty.Config{
+		TrackCycles: true,
+	}
+	log.Printf("Comparison between V1 & V2: \n%s", prettyConfig.Compare(dutV2, &d))
 	// TODO(gregorynisbet): should failure to get the stableversion information
 	// cause the entire request to error out?
 	hostname := d.GetCommon().GetHostname()
