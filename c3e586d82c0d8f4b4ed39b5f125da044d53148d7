@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c2b5020c_c9b3bf3b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff821cd_b4b1e5f7",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "488d6d1b_bd102752",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a96ee72_416db38d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "oops yeah, just be lazy to copy other variables here...change all variables here to inline",
+      "parentUuid": "488d6d1b_bd102752",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 54
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b0033b08_d65c261d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bed1aec_e7f341dc",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 18
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9bb016d_879bc40e",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-08T17:54:15Z",
       "side": 1,
       "message": "Switch this from \"proto\" to something like fleet, fleetpb, or ufspb.\n\nThis confused me for a moment since this is using the same name as the commonly known proto package. In other files this import is renamed \"fleet\". In the package files, it is named \"ufspb.\" The \"pb\" suffix is common for named imports of protos to designate them as protos. In google3 it is required. I do not know the chromium rules for this though.\n\nFeel free to wait to do this in another CL.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60dcea3e_43fb0773",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "exactly, will do it in next CL",
+      "parentUuid": "a9bb016d_879bc40e",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b3fbd475_9206e768",
+        "filename": "go/src/infra/unifiedfleet/app/controller/switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614d5c9d_f57f4a73",
+      "range": {
+        "startLine": 92,
+        "startChar": 108,
+        "endLine": 92,
+        "endChar": 129
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "736d0d41_966ec4fb",
         "filename": "go/src/infra/unifiedfleet/app/controller/switch.go",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94731304_964eff75",
+        "filename": "go/src/infra/unifiedfleet/app/controller/switch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "736d0d41_966ec4fb",
+      "range": {
+        "startLine": 94,
+        "startChar": 39,
+        "endLine": 94,
+        "endChar": 47
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5adc0d1e_4d36798d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9781c278_62dca49a",
+      "range": {
+        "startLine": 445,
+        "startChar": 4,
+        "endLine": 445,
+        "endChar": 17
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9967e851_5cd73506",
         "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
         "patchSetId": 2
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "0fcc617c_ca70cb43",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "it\u0027s the same as the first implementation now\n\nswitch to the second one.",
+      "parentUuid": "9967e851_5cd73506",
+      "range": {
+        "startLine": 1198,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 4
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d38f74b1_8c620ce6",
         "filename": "go/src/infra/unifiedfleet/app/util/crimson_to_ufs.go",
         "patchSetId": 2
@@ -206,6 +398,30 @@
       "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e11a9540_02293c51",
+        "filename": "go/src/infra/unifiedfleet/app/util/crimson_to_ufs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-08T19:00:34Z",
+      "side": 1,
+      "message": "nice catch, yeah, not needed. removed",
+      "parentUuid": "d38f74b1_8c620ce6",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 18
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
