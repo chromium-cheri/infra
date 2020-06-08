@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d7f9856a_ac708526",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T19:25:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60dcea3e_43fb0773",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "614d5c9d_f57f4a73",
         "filename": "go/src/infra/unifiedfleet/app/controller/switch.go",
         "patchSetId": 2
@@ -366,6 +390,30 @@
       "side": 1,
       "message": "it\u0027s the same as the first implementation now\n\nswitch to the second one.",
       "parentUuid": "9967e851_5cd73506",
+      "range": {
+        "startLine": 1198,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 4
+      },
+      "revId": "c3e586d82c0d8f4b4ed39b5f125da044d53148d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9219fd1e_bc941184",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-08T19:25:42Z",
+      "side": 1,
+      "message": "There is a slight difference between a var declaration of a slice without an assignment and a make call with 0 length and 0 capacity. Using var without an assignment results in a nil slice. Using make results in a non-nil slice. For the purposes of this code, it does not matter much, but it is a good habit to be explicit about the intention.\n\nhttps://play.golang.org/p/GOSQu-Fq6_4",
+      "parentUuid": "0fcc617c_ca70cb43",
       "range": {
         "startLine": 1198,
         "startChar": 0,
