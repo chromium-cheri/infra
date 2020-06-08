@@ -14,6 +14,10 @@ import (
 	"infra/cmd/skylab_swarming_worker/internal/lucifer"
 )
 
+var prettyConfig = &pretty.Config{
+	TrackCycles: true,
+}
+
 func TestInfo_LuciferConfig(t *testing.T) {
 	t.Parallel()
 	b := &Info{
@@ -21,11 +25,11 @@ func TestInfo_LuciferConfig(t *testing.T) {
 		LuciferBinDir: "/opt/lucifer",
 	}
 	got := b.LuciferConfig()
-	want := lucifer.Config{
+	want := &lucifer.Config{
 		AutotestPath: "/usr/local/autotest",
 		BinDir:       "/opt/lucifer",
 	}
-	if diff := pretty.Compare(want, got); diff != "" {
+	if diff := prettyConfig.Compare(want, &got); diff != "" {
 		t.Errorf("LuciferConfig() differs -want +got:\n %s", diff)
 	}
 }
