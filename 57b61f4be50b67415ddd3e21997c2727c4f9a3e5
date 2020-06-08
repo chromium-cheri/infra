@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d435c81a_989ce40e",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-08T16:21:18Z",
+      "side": 1,
+      "message": "Do we need any kind of rate limiting on this form request? I notice that I can make a lot of requests really quickly and I wonder if this would be too easily misused. Maybe that\u0027s on our API to limit the number of requests?",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df54e661_5a94f2b7",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-08T16:21:18Z",
+      "side": 1,
+      "message": "I wonder if we should only allow form submission when the input has changed or if it includes non-empty input? I noticed I could hold down \"enter\" on the input and see unlimited queries being sent off.",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 75
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e364e6_054e6d57",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-08T16:21:18Z",
+      "side": 1,
+      "message": "Are errors caught by the snackbar? Maybe we could leave a comment about where to look for errors?",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
