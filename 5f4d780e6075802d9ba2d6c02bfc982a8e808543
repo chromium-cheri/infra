@@ -22,6 +22,30 @@
       "revId": "5f4d780e6075802d9ba2d6c02bfc982a8e808543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ad30d4_c094aa38",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2020-06-08T18:52:47Z",
+      "side": 1,
+      "message": "Thought no one is using it in infra 😞",
+      "parentUuid": "c2a37cc8_73019f5f",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "5f4d780e6075802d9ba2d6c02bfc982a8e808543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
