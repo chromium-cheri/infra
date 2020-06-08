@@ -8,6 +8,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import unittest
+from mock import patch
 
 from api.v3 import frontend_servicer
 from api.v3 import converters
@@ -16,6 +17,7 @@ from api.v3.api_proto import project_objects_pb2
 from framework import exceptions
 from framework import monorailcontext
 from testing import fake
+from tracker import tracker_constants
 from services import service_manager
 
 
@@ -39,13 +41,18 @@ class FrontendServicerTest(unittest.TestCase):
     self.project_1_resource_name = 'projects/proj'
     self.project_1 = self.services.project.TestAddProject(
         'proj', project_id=789)
+    self.template_0 = self.services.template.TestAddIssueTemplateDef(
+        11110, self.project_1.project_id, 'template0')
 
   def CallWrapped(self, wrapped_handler, mc, *args, **kwargs):
     self.frontend_svcr.converter = converters.Converter(mc, self.services)
     return wrapped_handler.wrapped(self.frontend_svcr, mc, *args, **kwargs)
 
-  def testGatherProjectEnvironment(self):
-    """We can list a project's IssueTemplates."""
+  @patch('project.project_helpers.GetThumbnailUrl')
+  def testGatherProjectEnvironment(self, mock_GetThumbnailUrl):
+    """We can fetch all project related parameters for web frontend."""
+    mock_GetThumbnailUrl.return_value = 'xyz'
+
     request = frontend_pb2.GatherProjectEnvironmentRequest(
         parent=self.project_1_resource_name)
     mc = monorailcontext.MonorailContext(
@@ -53,7 +60,48 @@ class FrontendServicerTest(unittest.TestCase):
     response = self.CallWrapped(
         self.frontend_svcr.GatherProjectEnvironment, mc, request)
 
-    self.assertEqual(response, frontend_pb2.GatherProjectEnvironmentResponse())
+    self.assertEqual(
+        response.project,
+        self.frontend_svcr.converter.ConvertProject(self.project_1))
+    project_config = self.services.config.GetProjectConfig(
+        self.cnxn, self.project_1.project_id)
+    self.assertEqual(
+        response.project_config,
+        self.frontend_svcr.converter.ConvertProjectConfig(project_config))
+
+    self.assertEqual(
+        len(response.statuses),
+        len(tracker_constants.DEFAULT_WELL_KNOWN_STATUSES))
+    self.assertEqual(
+        response.statuses[0],
+        project_objects_pb2.StatusDef(
+            name='projects/{project_name}/statusDefs/{status}'.format(
+                project_name=self.project_1.project_name,
+                status=tracker_constants.DEFAULT_WELL_KNOWN_STATUSES[0][0]),
+            value=tracker_constants.DEFAULT_WELL_KNOWN_STATUSES[0][0],
+            type=project_objects_pb2.StatusDef.StatusDefType.Value('OPEN'),
+            rank=0,
+            docstring=tracker_constants.DEFAULT_WELL_KNOWN_STATUSES[0][1],
+            state=project_objects_pb2.StatusDef.StatusDefState.Value('ACTIVE'),
+        ))
+
+    self.assertEqual(
+        len(response.well_known_labels),
+        len(tracker_constants.DEFAULT_WELL_KNOWN_LABELS))
+    self.assertEqual(
+        response.well_known_labels[0],
+        project_objects_pb2.LabelDef(
+            name='projects/{project_name}/labelDefs/{label}'.format(
+                project_name=self.project_1.project_name,
+                label=tracker_constants.DEFAULT_WELL_KNOWN_LABELS[0][0]),
+            value=tracker_constants.DEFAULT_WELL_KNOWN_LABELS[0][0],
+            docstring=tracker_constants.DEFAULT_WELL_KNOWN_LABELS[0][1],
+            state=project_objects_pb2.LabelDef.LabelDefState.Value('ACTIVE'),
+        ))
+
+    self.assertEqual(len(response.components), 0)
+    self.assertEqual(len(response.fields), 0)
+    self.assertEqual(len(response.approval_fields), 0)
 
   def testGatherProjectMembershipsForUser(self):
     """We can list a user's project memberships."""
