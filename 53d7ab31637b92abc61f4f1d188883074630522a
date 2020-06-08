@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62868519_9b6ff5fe",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-08T16:47:47Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/app/model/datastore/datastore.go#110\n\nYou can use datastore.IsErrNoSuchEntity to get the device not exist error and log it. Else log general error. Similar to above code snippet.",
+      "revId": "53d7ab31637b92abc61f4f1d188883074630522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
