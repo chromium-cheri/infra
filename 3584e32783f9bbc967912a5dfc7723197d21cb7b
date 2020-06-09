@@ -81,6 +81,30 @@
       "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05150849_175949b0",
+        "filename": "appengine/monorail/api/v3/test/frontend_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-09T22:23:07Z",
+      "side": 1,
+      "message": "you\u0027re right, i forgot about that\nThe following is an option: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v3/test/converters_test.py;l\u003d1249?q\u003d%22%20%20%5Bav%20for%20av%20in%20actual.approval_values%5D%22\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\nBut, mainly I think asserting the length of input data is confusing and not something I think we\u0027ve done elsewhere in monorail. Is this so, if we add more components to the project_config in future tests, then this test will fail and remind us to add the new components to \u0027expected\u0027?\nIf so could we consider doing the option above instead and remove this line that checks length of an input that we\u0027re not testing for? This would also mean fewer lines to update when we do add more components to the config.",
+      "parentUuid": "9559d308_d258d1e9",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 59
+      },
+      "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
