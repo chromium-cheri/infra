@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d37404f4_5a611a53",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000373
+      },
+      "writtenOn": "2020-06-09T18:42:47Z",
+      "side": 1,
+      "message": "veyron_mickey, _speedy, _jack\n\nEntire Rambi device family (just to double check): https://screenshot.googleplex.com/EUq3uJERihp.png",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "7819174bb090219d7a07ef02f95cb54add8724e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
