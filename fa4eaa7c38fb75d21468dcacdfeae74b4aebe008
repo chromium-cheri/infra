@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37a3104b_ad8b59a3",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-09T00:08:40Z",
+      "side": 1,
+      "message": "it is safe based on https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/proto/chromeos/lab/servo.pb.go;l\u003d79\n\nI like this part in Go 😊",
+      "parentUuid": "0a0bdfba_227de910",
+      "range": {
+        "startLine": 213,
+        "startChar": 34,
+        "endLine": 213,
+        "endChar": 42
+      },
+      "revId": "fa4eaa7c38fb75d21468dcacdfeae74b4aebe008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "320fa81a_f820b5fb",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "fa4eaa7c38fb75d21468dcacdfeae74b4aebe008",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d067bfba_fb439c0a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-09T00:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320fa81a_f820b5fb",
+      "range": {
+        "startLine": 227,
+        "startChar": 36,
+        "endLine": 227,
+        "endChar": 44
+      },
+      "revId": "fa4eaa7c38fb75d21468dcacdfeae74b4aebe008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
