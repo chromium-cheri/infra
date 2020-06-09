@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c33bb4d2_30fa411c",
+        "filename": "appengine/monorail/api/v3/monorail_servicer.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-09T01:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39c9a28_703e8f86",
+      "range": {
+        "startLine": 151,
+        "startChar": 30,
+        "endLine": 151,
+        "endChar": 33
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "509375ba_5688b2ec",
         "filename": "appengine/monorail/api/v3/monorail_servicer.py",
         "patchSetId": 12
@@ -68,6 +92,30 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc61223_3a68c957",
+        "filename": "appengine/monorail/api/v3/monorail_servicer.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-09T01:38:11Z",
+      "side": 1,
+      "message": "The intention was that we would only accept \"Bearer\". (based on my understanding of https://tools.ietf.org/html/rfc6750)\nAnd while we didn\u0027t explicitly check for it here, we expect that a \"bearer \u003ctoken\u003e\" string would have caused an exception at the verify_oauth2_token() stage.\nSorry my tests caused confusions. They should have used \"Bearer\" everywhere.\n\nBut after looking around more, I think it would be better to accept lower case \"bearer\" as well.\nAssuming I\u0027m not missing anything, I agree with this comment: https://github.com/lexik/LexikJWTAuthenticationBundle/issues/411#issuecomment-343180181\n\nAnother case where they\u0027re accepting \"bearer\"\nhttps://sgeb.io/posts/2015/05/fix-go-oauth2-case-sensitive-bearer-auth-headers/#:~:text\u003dThe%20most%20common%20token%20type,bearer%E2%80%9D%20(lowercase)%20instead.",
+      "parentUuid": "509375ba_5688b2ec",
+      "range": {
+        "startLine": 165,
+        "startChar": 18,
+        "endLine": 165,
+        "endChar": 19
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
