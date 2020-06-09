@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "628d3000_75b1903d",
+        "filename": "appengine/monorail/api/v3/frontend_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-09T21:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a4789e_235d6a2d",
+      "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22b3d691_25ab8d9b",
         "filename": "appengine/monorail/api/v3/test/frontend_servicer_test.py",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2020-06-09T20:21:34Z",
       "side": 1,
       "message": "to reduce lines, I feel like we could accomplish the same \nwithout this line and with:\n\n```\nexpected \u003d self.frontend_svcr.converter.ConvertComponentDefs(\n        project_config.component_defs, self.project_1.project_id)\nself.assertEqual(len(response.components), 1)\nself.assertEqual(response.components, expected_components)\n\n```\n\nsame for below two chunks with approval_defs and field_defs",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 59
+      },
+      "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9559d308_d258d1e9",
+        "filename": "appengine/monorail/api/v3/test/frontend_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-09T21:58:48Z",
+      "side": 1,
+      "message": "I haven\u0027t found a convenient way to compare repeated proto messages: https://developers.google.com/protocol-buffers/docs/reference/python-generated#repeated-fields, \n\nYour suggestion would throw an error:\nTypeError: Can only compare repeated composite fields against other repeated composite fields.",
+      "parentUuid": "22b3d691_25ab8d9b",
       "range": {
         "startLine": 193,
         "startChar": 4,
