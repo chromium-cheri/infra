@@ -22,6 +22,30 @@
       "revId": "74f894bfbd7251995473c0a87a77da0c09033190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c787045_8fd61c78",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/autotest/testspec/parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-06-09T23:15:39Z",
+      "side": 1,
+      "message": "Any trailing non-whitespace on a line will result in no match (we\u0027re not saying it\u0027s a coomment. We\u0027re just saying that it ain\u0027t an ATTRIBUTE. That is correct).\n\nThis is different from others because it\u0027s used in a multi-line match whereas others only search for patterns on a single line.",
+      "parentUuid": "4430f5b8_d236c515",
+      "range": {
+        "startLine": 256,
+        "startChar": 50,
+        "endLine": 256,
+        "endChar": 58
+      },
+      "revId": "74f894bfbd7251995473c0a87a77da0c09033190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
