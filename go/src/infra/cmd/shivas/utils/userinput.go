@@ -17,33 +17,45 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+	"github.com/google/uuid"
 	"go.chromium.org/luci/common/errors"
 	fleet "infra/unifiedfleet/api/v1/proto"
+	chromeos "infra/unifiedfleet/api/v1/proto/chromeos/lab"
 	UfleetAPI "infra/unifiedfleet/api/v1/rpc"
 	UfleetUtil "infra/unifiedfleet/app/util"
 )
 
 // Interactive mode messages for user input
 const (
-	NameFormat           string = "Name must contain only 4-63 characters, ASCII letters, numbers and special characters -._:"
-	InputDetails         string = "Please enter the details: "
-	RequiredField        string = "is a required field. It cannot be blank/empty."
-	WrongInput           string = "\n  WRONG INPUT!!\n"
-	ChooseOption         string = "\n Choose an option\n"
-	ChooseChromePlatform string = "\n Choose a ChromePlatform\n"
-	OptionToEnter        string = "\nDo you want to enter a "
-	OptionToEnterMore    string = "\nDo you want to enter one more "
-	ChooseLab            string = "\n Choose a Lab\n"
-	BroswerOrOSLab       string = "1=\"Browser Lab\"\n2=\"OS Lab\"\n"
-	DutOrServer          string = "1=\"DUT\"\n2=\"Server\"\n"
-	DoesNotExist         string = " doesnt not exist in the system. Please check and enter again."
-	AlreadyExists        string = " already exists in the system. Please check and enter again."
-	ATL                  string = "ATL"
-	ACS                  string = "ACS"
-	Browser              string = "Browser"
-	Unknown              string = "Unknown"
-	maxPageSize          int32  = 1000
-	YesNo                string = " (y/n)"
+	NameFormat                string = "Name must contain only 4-63 characters, ASCII letters, numbers and special characters -._:"
+	InputDetails              string = "Please enter the details: "
+	RequiredField             string = "is a required field. It cannot be blank/empty."
+	WrongInput                string = "\n  WRONG INPUT!!\n"
+	ChooseOption              string = "\n Choose an option\n"
+	OptionToEnter             string = "\nDo you want to enter a "
+	OptionToEnterMore         string = "\nDo you want to enter one more "
+	ChooseLab                 string = "\n Choose a Lab\n"
+	ChooseChromePlatform      string = "\n Choose a ChromePlatform\n"
+	ChooseMachineLSEPrototype string = "\n Choose a MachineLSE Prototype\n"
+	ChooseChameleonType       string = "\n Choose a ChameleonType \n"
+	ChooseCameraType          string = "\n Choose a CameraType \n"
+	ChooseAntennaConnection   string = "\n Choose an AntennaConnection \n"
+	ChooseRouter              string = "\n Choose a Router \n"
+	ChooseCableType           string = "\n Choose a Cable \n"
+	ChooseCameraboxFacing     string = "\n Choose a Facing for CameraBox \n"
+	BroswerOrOSLab            string = "1=\"Browser Lab\"\n2=\"OS Lab\"\n"
+	BrowserOrATLOrACSLab      string = "1=\"Browser Lab\"\n2=\"ATL Lab\"\n3=\"ACS Lab\"\n"
+	DutOrServer               string = "1=\"DUT\"\n2=\"Server\"\n"
+	DoesNotExist              string = " doesnt not exist in the system. Please check and enter again."
+	AlreadyExists             string = " already exists in the system. Please check and enter again."
+	ATL                       string = "ATL"
+	ACS                       string = "ACS"
+	Browser                   string = "Browser"
+	Unknown                   string = "Unknown"
+	YesNo                     string = " (y/n)"
+	maxPageSize               int32  = 1000
+	// UUIDPrefix is the prefix we used to identify the system generated ID.
+	UUIDPrefix = "UUID"
 )
 
 var nameRegex = regexp.MustCompile(`^[a-zA-Z0-9-_:.]{4,63}$`)
@@ -437,6 +449,659 @@ func getBrowserMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetCl
 	}
 }
 
+// GetMachinelseInteractiveInput get MachineLSE input in interactive mode
+//
+// Name(string) -> Broswer/ATL/ACS LAB(choice to branch) ->
+// -> getBrowserMachinelseInteractiveInput()/getOSMachinelseInteractiveInput() ->
+// -> Machine(repeated string, resource)
+func GetMachinelseInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, machinelse *fleet.MachineLSE, update bool) {
+	var input *Input
+	if update {
+		input = &Input{
+			Key:      "Name",
+			Desc:     NameFormat,
+			Required: true,
+		}
+	} else {
+		machinelse.Name = fmt.Sprintf("%s:%s", UUIDPrefix, uuid.New().String())
+		input = &Input{
+			Key:      "Broswer/ATL/ACS LAB",
+			Desc:     fmt.Sprintf("%s%s", ChooseLab, BrowserOrATLOrACSLab),
+			Required: true,
+		}
+	}
+	scanner := bufio.NewScanner(os.Stdin)
+	fmt.Println(InputDetails)
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			case "Name":
+				if !nameRegex.MatchString(value) {
+					break
+				}
+				exists := MachineLSEExists(ctx, ic, value)
+				if update && !exists {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				if !update && exists {
+					input.Desc = fmt.Sprintf("%s%s", value, AlreadyExists)
+					break
+				}
+				machinelse.Name = value
+				input = &Input{
+					Key:      "Broswer/ATL/ACS LAB",
+					Desc:     fmt.Sprintf("%s%s", ChooseLab, BrowserOrATLOrACSLab),
+					Required: true,
+				}
+			case "Broswer/ATL/ACS LAB":
+				input = &Input{
+					Key:      "Machines (y/n)",
+					Desc:     fmt.Sprintf("%sMachine?", OptionToEnter),
+					Required: true,
+				}
+				if value == "1" {
+					// Browser lab
+					machinelse.Lse = &fleet.MachineLSE_ChromeBrowserMachineLse{
+						ChromeBrowserMachineLse: &fleet.ChromeBrowserMachineLSE{},
+					}
+					getBrowserMachinelseInteractiveInput(ctx, ic, scanner, machinelse)
+				} else if value == "2" || value == "3" {
+					// ChromeOS lab
+					machinelse.Lse = &fleet.MachineLSE_ChromeosMachineLse{
+						ChromeosMachineLse: &fleet.ChromeOSMachineLSE{},
+					}
+					if value == "2" {
+						// ATL lab
+						getOSMachinelseInteractiveInput(ctx, ic, scanner, machinelse, false)
+					} else {
+						// ACS lab
+						getOSMachinelseInteractiveInput(ctx, ic, scanner, machinelse, true)
+					}
+				} else {
+					input = &Input{
+						Key:      "Broswer/ATL/ACS LAB",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseLab, BrowserOrATLOrACSLab),
+						Required: true,
+					}
+				}
+			// repeated Machines
+			case "Machines (y/n)":
+				vals, done := getRepeatedStringInput(ctx, ic, scanner, value, "Machine", input, true)
+				if done {
+					machinelse.Machines = vals
+					input = nil
+				}
+			}
+			break
+		}
+	}
+}
+
+// getOSMachinelseInteractiveInput get ChormeOS MachineLSE input in interactive mode
+//
+// Hostname(string) -> MachineLSEPrototype(string, resource) ->
+// -> DUT or Server(choice to branch) ->
+// -> getOSDevicelseInteractiveInput()/getOSServerlseInteractiveInput()
+func getOSMachinelseInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, machinelse *fleet.MachineLSE, acs bool) {
+	input := &Input{
+		Key: "Hostname",
+	}
+	var machineLSEPrototypes map[int32]string
+	if acs {
+		machineLSEPrototypes = getAllMachineLSEPrototypes(ctx, ic, "acs-lab:")
+	} else {
+		machineLSEPrototypes = getAllMachineLSEPrototypes(ctx, ic, "atl-lab:")
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+
+			switch input.Key {
+			case "Hostname":
+				machinelse.Hostname = value
+				input = &Input{
+					Key:  "MachineLSEPrototype",
+					Desc: fmt.Sprintf("%s%s", ChooseMachineLSEPrototype, createKeyValuePairs(machineLSEPrototypes)),
+				}
+			case "MachineLSEPrototype":
+				if value != "" {
+					option := getSelectionInput(value, machineLSEPrototypes, input)
+					if option == -1 {
+						break
+					}
+					machinelse.MachineLsePrototype = machineLSEPrototypes[option]
+				}
+				input = &Input{
+					Key:      "DUT or Server",
+					Desc:     fmt.Sprintf("%s%s", ChooseOption, DutOrServer),
+					Required: true,
+				}
+			// ChromeOSMachineLSE
+			case "DUT or Server":
+				input = nil
+				if value == "1" {
+					// ChromeOSDeviceLse
+					machinelse.GetChromeosMachineLse().ChromeosLse = &fleet.ChromeOSMachineLSE_Dut{
+						Dut: &fleet.ChromeOSDeviceLSE{},
+					}
+					getOSDevicelseInteractiveInput(ctx, ic, scanner, machinelse, acs)
+				} else if value == "2" {
+					// ChromeOSServerLse
+					machinelse.GetChromeosMachineLse().ChromeosLse = &fleet.ChromeOSMachineLSE_Server{
+						Server: &fleet.ChromeOSServerLSE{},
+					}
+					getOSServerlseInteractiveInput(ctx, ic, scanner, machinelse)
+				} else {
+					input = &Input{
+						Key:      "DUT or Server",
+						Desc:     fmt.Sprintf("%s%s%s", WrongInput, ChooseOption, DutOrServer),
+						Required: true,
+					}
+				}
+			}
+			break
+		}
+	}
+}
+
+// getOSDevicelseInteractiveInput get ChromeOSDeviceLSE input in interactive mode
+//
+// RPM(string, resource) -> RPM Port(int) -> Switch(string, resource) ->
+// -> Switch Port(int) -> Servo Hostname(string) ->
+// -> Servo Port(int) -> Servo Serial(string) -> Servo Type(string) ->
+// -> Pools(repeated string) -> getACSLabConfig()
+func getOSDevicelseInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, machinelse *fleet.MachineLSE, acs bool) {
+	input := &Input{
+		Key: "RPM",
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			// ChromeOSDeviceLSE
+			// RPMInterface
+			case "RPM":
+				if value != "" && !RPMExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				machinelse.GetChromeosMachineLse().GetDut().RpmInterface = &fleet.RPMInterface{
+					Rpm: value,
+				}
+				if value != "" {
+					input = &Input{
+						Key: "RPM Port",
+					}
+				} else {
+					input = &Input{
+						Key: "Switch",
+					}
+				}
+			case "RPM Port":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetRpmInterface().Port = port
+				}
+				input = &Input{
+					Key: "Switch",
+				}
+			// SwitchInterface
+			case "Switch":
+				if value != "" && !SwitchExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				machinelse.GetChromeosMachineLse().GetDut().NetworkDeviceInterface = &fleet.SwitchInterface{
+					Switch: value,
+				}
+				if value != "" {
+					input = &Input{
+						Key: "Switch Port",
+					}
+				} else {
+					input = &Input{
+						Key: "Servo Hostname",
+					}
+				}
+			case "Switch Port":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetNetworkDeviceInterface().Port = port
+				}
+				input = &Input{
+					Key: "Servo Hostname",
+				}
+			// DeviceUnderTest Dut Config
+			// Pheripherals
+			// Servo
+			case "Servo Hostname":
+				machinelse.GetChromeosMachineLse().GetDut().Config = &chromeos.DeviceUnderTest{
+					Hostname: machinelse.Hostname,
+				}
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().Peripherals = &chromeos.Peripherals{
+					Servo: &chromeos.Servo{
+						ServoHostname: value,
+					},
+					Rpm: &chromeos.RPM{
+						PowerunitName:   machinelse.GetChromeosMachineLse().GetDut().GetRpmInterface().GetRpm(),
+						PowerunitOutlet: fmt.Sprint(machinelse.GetChromeosMachineLse().GetDut().GetRpmInterface().GetPort()),
+					},
+				}
+				input = &Input{
+					Key: "Servo Port",
+				}
+			case "Servo Port":
+				if value != "" {
+					port := getIntInput(value, input)
+					if port == -1 {
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetServo().ServoPort = port
+				}
+				input = &Input{
+					Key: "Servo Serial",
+				}
+			case "Servo Serial":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetServo().ServoSerial = value
+				input = &Input{
+					Key: "Servo Type",
+				}
+			case "Servo Type":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetServo().ServoType = value
+				input = &Input{
+					Key:      "Pools (y/n)",
+					Desc:     fmt.Sprintf("%sPool?", OptionToEnter),
+					Required: true,
+				}
+			// repeated pools
+			case "Pools (y/n)":
+				vals, done := getRepeatedStringInput(ctx, ic, scanner, value, "Pool", input, false)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().Pools = vals
+					if acs {
+						getACSLabConfig(scanner, machinelse)
+					}
+					input = nil
+				}
+			}
+			break
+		}
+	}
+}
+
+// getACSLabConfig get ACSLab Config input in interactive mode
+//
+// Chameleon Peripherals(repeated enum) -> Audio Board(bool) ->
+// -> Cameras(repeated enum) -> Audio Box(bool) -> Atrus(bool) ->
+// -> Wificell(bool) -> AntennaConnection(enum) -> Router(enum) ->
+// -> Touch Mimo(bool) -> Carrier(string) -> Camerabox(bool) ->
+// -> Chaos(bool) -> Cable(repeated enum) -> Camerabox Info(enum)
+func getACSLabConfig(scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
+	machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Chameleon = &chromeos.Chameleon{}
+	input := &Input{
+		Key:      "Chameleon Peripherals (y/n)",
+		Desc:     fmt.Sprintf("%sChameleon Peripheral?", OptionToEnter),
+		Required: true,
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+
+			switch input.Key {
+			// repeated enum Chameleon Peripherals
+			case "Chameleon Peripherals (y/n)":
+				vals, done := getRepeatedEnumInput(scanner, value, "Chameleon Peripheral", chromeos.ChameleonType_name, input)
+				if done {
+					cps := make([]chromeos.ChameleonType, 0, len(vals))
+					for _, val := range vals {
+						cps = append(cps, chromeos.ChameleonType(val))
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().ChameleonPeripherals = cps
+					input = &Input{
+						Key:      "Audio Board (y/n)",
+						Required: true,
+					}
+				}
+			// bool Audio Board
+			case "Audio Board (y/n)":
+				flag, done := getBoolInput(value, input)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetChameleon().AudioBoard = flag
+					input = &Input{
+						Key:      "Cameras (y/n)",
+						Desc:     fmt.Sprintf("%sCamera?", OptionToEnter),
+						Required: true,
+					}
+				}
+			// repeated enum Camera
+			case "Cameras (y/n)":
+				vals, done := getRepeatedEnumInput(scanner, value, "Camera", chromeos.CameraType_name, input)
+				if done {
+					cameras := make([]*chromeos.Camera, 0, len(vals))
+					for _, val := range vals {
+						camera := &chromeos.Camera{
+							CameraType: chromeos.CameraType(val),
+						}
+						cameras = append(cameras, camera)
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().ConnectedCamera = cameras
+					input = &Input{
+						Key:      "Audio Box (y/n)",
+						Required: true,
+					}
+				}
+			// bool Audio Box
+			case "Audio Box (y/n)":
+				flag, done := getBoolInput(value, input)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Audio = &chromeos.Audio{
+						AudioBox: flag,
+					}
+					input = &Input{
+						Key:      "Atrus (y/n)",
+						Required: true,
+					}
+				}
+			// bool Artus
+			case "Atrus (y/n)":
+				flag, done := getBoolInput(value, input)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetAudio().Atrus = flag
+					input = &Input{
+						Key:      "Wificell (y/n)",
+						Required: true,
+					}
+				}
+			// bool Wificell
+			case "Wificell (y/n)":
+				flag, done := getBoolInput(value, input)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Wifi = &chromeos.Wifi{
+						Wificell: flag,
+					}
+					input = &Input{
+						Key:  "AntennaConnection",
+						Desc: fmt.Sprintf("%s%s", ChooseAntennaConnection, createKeyValuePairs(chromeos.Wifi_AntennaConnection_name)),
+					}
+				}
+			// enum AntennaConnection
+			case "AntennaConnection":
+				if value != "" {
+					option := getSelectionInput(value, chromeos.Wifi_AntennaConnection_name, input)
+					if option == -1 {
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetWifi().AntennaConn = chromeos.Wifi_AntennaConnection(option)
+				}
+				input = &Input{
+					Key:  "Router",
+					Desc: fmt.Sprintf("%s%s", ChooseRouter, createKeyValuePairs(chromeos.Wifi_Router_name)),
+				}
+			// enum Router
+			case "Router":
+				if value != "" {
+					option := getSelectionInput(value, chromeos.Wifi_Router_name, input)
+					if option == -1 {
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().GetWifi().Router = chromeos.Wifi_Router(option)
+				}
+				input = &Input{
+					Key:      "Touch Mimo (y/n)",
+					Required: true,
+				}
+			// bool Touch Mimo
+			case "Touch Mimo (y/n)":
+				flag, done := getBoolInput(value, input)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Touch = &chromeos.Touch{
+						Mimo: flag,
+					}
+					input = &Input{
+						Key: "Carrier",
+					}
+				}
+			case "Carrier":
+				machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Carrier = value
+				input = &Input{
+					Key: "Camerabox (y/n)",
+				}
+			// bool CameraBox
+			case "Camerabox (y/n)":
+				flag, done := getBoolInput(value, input)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Camerabox = flag
+					input = &Input{
+						Key: "Chaos (y/n)",
+					}
+				}
+			// bool chaos
+			case "Chaos (y/n)":
+				flag, done := getBoolInput(value, input)
+				if done {
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Chaos = flag
+					input = &Input{
+						Key:      "Cable (y/n)",
+						Desc:     fmt.Sprintf("%sCable?", OptionToEnter),
+						Required: true,
+					}
+				}
+			// repeated enum Cable
+			case "Cable (y/n)":
+				vals, done := getRepeatedEnumInput(scanner, value, "Cable", chromeos.CableType_name, input)
+				if done {
+					cables := make([]*chromeos.Cable, 0, len(vals))
+					for _, val := range vals {
+						cable := &chromeos.Cable{
+							Type: chromeos.CableType(val),
+						}
+						cables = append(cables, cable)
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().Cable = cables
+					input = &Input{
+						Key:  "Camerabox Info",
+						Desc: fmt.Sprintf("%s%s", ChooseCameraboxFacing, createKeyValuePairs(chromeos.Camerabox_Facing_name)),
+					}
+				}
+			// enum CameraBox Info
+			case "Camerabox Info":
+				if value != "" {
+					option := getSelectionInput(value, chromeos.Camerabox_Facing_name, input)
+					if option == -1 {
+						break
+					}
+					machinelse.GetChromeosMachineLse().GetDut().GetConfig().GetPeripherals().CameraboxInfo = &chromeos.Camerabox{
+						Facing: chromeos.Camerabox_Facing(option),
+					}
+				}
+				input = nil
+			}
+			break
+		}
+	}
+}
+
+// getOSServerlseInteractiveInput get ChromeOSDeviceLSE input in interactive mode
+//
+// Vlan(string, resource) ->
+func getOSServerlseInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
+	input := &Input{
+		Key: "Vlan",
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+
+			switch input.Key {
+			// ChromeOSServerLSE
+			// Vlan
+			case "Vlan":
+				if value != "" && !VlanExists(ctx, ic, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				machinelse.GetChromeosMachineLse().GetServer().SupportedRestrictedVlan = value
+				input = nil
+			}
+			break
+		}
+	}
+}
+
+// getBrowserMachinelseInteractiveInput get Browser MachineLSE input in interactive mode
+//
+// Hostname(string) -> MachineLSEPrototype(string, resource) ->
+// -> VMs(repeated) -> VM Name(string) -> VM OS Version(string) ->
+// -> VM OS Description(string) -> VM Mac Address(string) -> VM Hostname(string)
+func getBrowserMachinelseInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, machinelse *fleet.MachineLSE) {
+	input := &Input{
+		Key: "Hostname",
+	}
+	machineLSEPrototypes := getAllMachineLSEPrototypes(ctx, ic, "browser-lab:")
+	vms := make([]*fleet.VM, 0, 0)
+	var vm *fleet.VM
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+
+			switch input.Key {
+			case "Hostname":
+				machinelse.Hostname = value
+				input = &Input{
+					Key:  "MachineLSEPrototype",
+					Desc: fmt.Sprintf("%s%s", ChooseMachineLSEPrototype, createKeyValuePairs(machineLSEPrototypes)),
+				}
+			case "MachineLSEPrototype":
+				if value != "" {
+					option := getSelectionInput(value, machineLSEPrototypes, input)
+					if option == -1 {
+						break
+					}
+					machinelse.MachineLsePrototype = machineLSEPrototypes[option]
+				}
+				input = &Input{
+					Key:      "VMs (y/n)",
+					Desc:     fmt.Sprintf("%sVM?", OptionToEnter),
+					Required: true,
+				}
+			// ChromeBrowserMachineLSE
+			// repeated VMs
+			case "VMs (y/n)":
+				value = strings.ToLower(value)
+				if value == "y" {
+					input = &Input{
+						Key: "VM Name",
+					}
+				} else if value == "n" {
+					machinelse.GetChromeBrowserMachineLse().Vms = vms
+					input = nil
+				} else {
+					input = &Input{
+						Key:      "VMs (y/n)",
+						Desc:     fmt.Sprintf("%s%sVM?", WrongInput, OptionToEnter),
+						Required: true,
+					}
+				}
+			case "VM Name":
+				vm = &fleet.VM{
+					Name: value,
+				}
+				input = &Input{
+					Key: "VM OS Version",
+				}
+			case "VM OS Version":
+				vm.OsVersion = &fleet.OSVersion{
+					Value: value,
+				}
+				input = &Input{
+					Key: "VM OS Description",
+				}
+			case "VM OS Description":
+				vm.GetOsVersion().Description = value
+				input = &Input{
+					Key: "VM Mac Address",
+				}
+			case "VM Mac Address":
+				vm.MacAddress = value
+				input = &Input{
+					Key: "VM Hostname",
+				}
+			case "VM Hostname":
+				vm.Hostname = value
+				vms = append(vms, vm)
+				input = &Input{
+					Key:      "VMs (y/n)",
+					Desc:     fmt.Sprintf("%sVM?", OptionToEnterMore),
+					Required: true,
+				}
+			}
+			break
+		}
+	}
+}
+
 func getIntInput(value string, input *Input) int32 {
 	i, err := strconv.ParseInt(value, 10, 32)
 	if err != nil {
@@ -444,6 +1109,19 @@ func getIntInput(value string, input *Input) int32 {
 		return -1
 	}
 	return int32(i)
+}
+
+func getBoolInput(value string, input *Input) (bool, bool) {
+	value = strings.ToLower(value)
+	if value != "y" && value != "n" {
+		input.Desc = fmt.Sprintf("%s", WrongInput)
+		return false, false
+	}
+	// User has entered some valid input so we can go to the next input field
+	if value == "y" {
+		return true, true
+	}
+	return false, true
 }
 
 func getSelectionInput(value string, m map[int32]string, input *Input) int32 {
@@ -512,6 +1190,65 @@ func getRepeatedStringInput(ctx context.Context, ic UfleetAPI.FleetClient, scann
 	return values, true
 }
 
+func getRepeatedEnumInput(scanner *bufio.Scanner, yn, key string, m map[int32]string, input *Input) ([]int32, bool) {
+	yn = strings.ToLower(yn)
+	if yn != "y" && yn != "n" {
+		input.Desc = fmt.Sprintf("%s%s%s?", WrongInput, OptionToEnter, key)
+		return nil, false
+	}
+	if yn == "n" {
+		return nil, true
+	}
+	values := make([]int32, 0, 0)
+	input = &Input{
+		Key:      key,
+		Desc:     fmt.Sprintf("%s%s", "\nChoose a "+key+"\n", createKeyValuePairs(m)),
+		Required: true,
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			case key + YesNo:
+				value = strings.ToLower(value)
+				if value == "y" {
+					input = &Input{
+						Key:      key,
+						Desc:     fmt.Sprintf("%s%s", "\nChoose a "+key+"\n", createKeyValuePairs(m)),
+						Required: true,
+					}
+				} else if value == "n" {
+					input = nil
+				} else {
+					input.Desc = fmt.Sprintf("%s%s%s?", WrongInput, OptionToEnter, key)
+				}
+			case key:
+				option := getSelectionInput(value, m, input)
+				if option == -1 {
+					break
+				}
+				values = append(values, option)
+				input = &Input{
+					Key:      key + YesNo,
+					Desc:     fmt.Sprintf("%s%s?", OptionToEnterMore, key),
+					Required: true,
+				}
+			}
+			break
+		}
+	}
+	return values, true
+}
+
 func createKeyValuePairs(m map[int32]string) string {
 	keys := make([]int32, 0, len(m))
 	for k := range m {
@@ -562,6 +1299,35 @@ func getAllChromePlatforms(ctx context.Context, ic UfleetAPI.FleetClient) map[in
 		for _, cp := range res.GetChromePlatforms() {
 			m[index] = UfleetUtil.RemovePrefix(cp.GetName())
 			index++
+		}
+		pageToken = res.GetNextPageToken()
+		if pageToken == "" {
+			break
+		}
+	}
+	return m
+}
+
+// getAllMachineLSEPrototypes gets all MachineLSEPrototypes in the system
+func getAllMachineLSEPrototypes(ctx context.Context, ic UfleetAPI.FleetClient, lab string) map[int32]string {
+	m := make(map[int32]string)
+	var pageToken string
+	var index int32
+	for {
+		req := &UfleetAPI.ListMachineLSEPrototypesRequest{
+			PageSize:  int32(maxPageSize),
+			PageToken: pageToken,
+		}
+		res, err := ic.ListMachineLSEPrototypes(ctx, req)
+		if err != nil {
+			return m
+		}
+		for _, cp := range res.GetMachineLSEPrototypes() {
+			name := UfleetUtil.RemovePrefix(cp.GetName())
+			if strings.Contains(name, lab) {
+				m[index] = name
+				index++
+			}
 		}
 		pageToken = res.GetNextPageToken()
 		if pageToken == "" {
