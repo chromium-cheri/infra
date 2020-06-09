@@ -134,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "91144f4c_f70d2caf",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-09T04:11:34Z",
+      "side": 1,
+      "message": "I doubt it too. From https://chromium.googlesource.com/chromiumos/third_party/hdctools/+/refs/heads/master/docs/servo_v4.md it  gives the impression that it is an in-house project. I don\u0027t know if we get manufacturing done through HaRT. prarthanarao@ might know, I\u0027ll ask tomorrow",
+      "parentUuid": "de5b1192_a69553db",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 818,
+        "endChar": 5
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1931fdf_80ef1992",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 2
