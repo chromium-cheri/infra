@@ -22,6 +22,30 @@
       "revId": "1eeb4a6650d86721112cd0a93d26fde47850a705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a67bff0d_fad9288d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-09T00:39:12Z",
+      "side": 1,
+      "message": "it was the first idea when i started update protos. after cha with tandrii@ i think it is better to keep it local per package to avoid mistaken change for some cases.",
+      "parentUuid": "1f189c55_5e896138",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "1eeb4a6650d86721112cd0a93d26fde47850a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
