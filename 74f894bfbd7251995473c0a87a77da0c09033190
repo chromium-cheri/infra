@@ -46,6 +46,30 @@
       "revId": "74f894bfbd7251995473c0a87a77da0c09033190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75bbaa46_4c1066ba",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/autotest/testspec/parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2020-06-09T23:16:08Z",
+      "side": 1,
+      "message": "This is ugly code.\n\nTests are the best documentation.",
+      "parentUuid": "5c787045_8fd61c78",
+      "range": {
+        "startLine": 256,
+        "startChar": 50,
+        "endLine": 256,
+        "endChar": 58
+      },
+      "revId": "74f894bfbd7251995473c0a87a77da0c09033190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
