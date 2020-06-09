@@ -5,16 +5,27 @@
 package deviceconfig
 
 import (
+	"fmt"
+	"net/http"
 	"strings"
 	"time"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/config/go/payload"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/chromiumos/infra/proto/go/project_mgmt"
 	"go.chromium.org/gae/service/datastore"
+	authclient "go.chromium.org/luci/auth"
+	gitilesapi "go.chromium.org/luci/common/api/gitiles"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/gitiles"
+	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
 
+	"infra/appengine/cros/lab_inventory/app/config"
+	"infra/libs/cros/git"
 	"infra/libs/cros/lab_inventory/cfg2datastore"
 )
 
@@ -82,6 +93,80 @@ func UpdateDatastore(ctx context.Context, client gitiles.GitilesClient, project,
 	}
 
 	return cfg2datastore.SyncProtoToDatastore(ctx, cfgs, newDevCfgEntity)
+}
+
+// UpdateDatastoreFromBoxter updates the datastore catch for device configs from boxter
+//
+// go/cros-boxster
+func UpdateDatastoreFromBoxter(ctx context.Context) error {
+	logging.Infof(ctx, "Reading project config")
+	bpCfg := config.Get(ctx).GetBoxsterProjectSource()
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(authclient.OAuthScopeEmail, gitilesapi.OAuthScope))
+	if err != nil {
+		return errors.Annotate(err, "new gitiles client as self").Err()
+	}
+	hc := &http.Client{Transport: t}
+	gitClient, err := git.NewClient(ctx, hc, "", bpCfg.Host, bpCfg.Project, bpCfg.Committish)
+	if err != nil {
+		return errors.Annotate(err, "fail to create git client").Err()
+	}
+	content, err := gitClient.GetFile(ctx, bpCfg.Path)
+	if err != nil {
+		return errors.Annotate(err, "fail to download file %s", bpCfg.Path).Err()
+	}
+	var programs project_mgmt.ProgramList
+	unmarshaller := jsonpb.Unmarshaler{AllowUnknownFields: true}
+	if err := unmarshaller.Unmarshal(strings.NewReader(content), &programs); err != nil {
+		return errors.Annotate(err, "fail to parse file %s", bpCfg.Path).Err()
+	}
+
+	for _, pg := range programs.Value {
+		for _, pj := range pg.GetProjects().Value {
+			host, project, err := parseRepo(pj.GetRepo())
+			if err != nil {
+				logging.Errorf(ctx, "Invalid repo path: %s", err.Error())
+				continue
+			}
+			gc, err := git.NewClient(ctx, hc, "", host, project, "refs/heads/master")
+			if err != nil {
+				return nil, err
+			}
+			fp := parseConfigPath(pj.GetConfigPath())
+			content, err := gc.GetFile(ctx, fp)
+			if err != nil {
+				return nil, err
+			}
+			var payload payload.ConfigBundle
+			if err := unmarshaller.Unmarshal(strings.NewReader(content), &payload); err != nil {
+				return nil, errors.Annotate(err, "fail to unmarshal %s", fp).Err()
+			}
+			parseConfigBundle(payload)
+		}
+	}
+}
+
+type ProjectRepo struct {
+	
+}
+
+func getProjectRepos(ctx context.Context) []
+
+func parseRepo(repo string) (string, string, error) {
+	host := "chrome-internal.googlesource.com"
+	if !strings.Contains(repo, host) {
+		return "", "", errors.New(fmt.Sprintf("%s is not a valid gitiles host, should contain %s", repo, host))
+	}
+	// Example paths: "https://chrome-internal.googlesource.com/chromeos/project/galaxy/milkyway"
+	paths := strings.SplitAfter(repo, host)
+	// Return "project/galaxy/milkyway" as project name
+	return host, paths[1][1:], nil
+}
+
+func parseConfigPath(p string) string {
+	if strings.HasSuffix(p, ".binaryproto") {
+		return strings.Replace(p, ".binaryproto", ".cfg", 1)
+	}
+	return p
 }
 
 // GetCachedConfig gets the device config data from datastore.

@@ -15,6 +15,7 @@ message LuciAuthGroup {
 }
 
 // Config is the configuration data served by luci-config for this app.
+// Next tag: 17
 message Config {
   reserved 1;
 
@@ -30,6 +31,7 @@ message Config {
   string hwid_secret = 7;
 
   Gitiles device_config_source = 8;
+  Gitiles boxster_project_source = 16;
   Gitiles manufacturing_config_source = 9;
 
   // The git repo information of inventory v1.
