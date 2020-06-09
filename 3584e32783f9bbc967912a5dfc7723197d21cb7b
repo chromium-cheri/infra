@@ -105,6 +105,30 @@
       "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0227cee3_e1e7ff98",
+        "filename": "appengine/monorail/api/v3/test/frontend_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-09T22:33:03Z",
+      "side": 1,
+      "message": "I see your point. Removed assertion on input length. Apparently a list-comprehension is sufficient to break up the comparison to each element.",
+      "parentUuid": "05150849_175949b0",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 59
+      },
+      "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
