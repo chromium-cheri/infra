@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f826eed_447576ab",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-09T23:57:50Z",
+      "side": 1,
+      "message": "Nit: Could we call this `deploy_demo` or similar instead? For brevity/ease of remembering mostly.",
+      "revId": "63a26410dee86483d1431b3c7e7175d01624eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b654335_072ca832",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-09T23:57:50Z",
+      "side": 1,
+      "message": "Thanks for adding this!",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 46
+      },
+      "revId": "63a26410dee86483d1431b3c7e7175d01624eb61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
