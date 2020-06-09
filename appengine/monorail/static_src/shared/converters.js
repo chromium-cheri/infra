@@ -2,6 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'shared/typedef.js';
+
+// Note: Although the API accepts user resource names with an email
+// address embedded, the API will never return resource names in this format.
+// As a result, the frontend should generally not need to parse user
+// resource names containing emails.
+const USER_NAME_REGEX = /^users\/(\d+)/i;
+const PROJECT_STAR_NAME_REGEX = /^users\/(\d+)\/projectStars\/(\d+)/i;
+
 /**
  * Returns a FieldMask given an array of string paths.
  * https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/field-mask#paths
@@ -12,4 +21,16 @@
  */
 export function pathsToFieldMask(paths) {
   return paths.join(',');
+}
+
+/**
+ * Extracts the resource name for a user from
+ * @param {ProjectStarName} projectStar The resource name of the ProjectStar.
+ * @return {UserName} The resource name of the User who starred the project.
+ */
+export function userFromProjectStarName(projectStar) {
+  if (!projectStar || !projectStar.match(PROJECT_STAR_NAME_REGEX)) return;
+  const match = projectStar.match(USER_NAME_REGEX);
+  if (!match) return;
+  return match[0];
 }
