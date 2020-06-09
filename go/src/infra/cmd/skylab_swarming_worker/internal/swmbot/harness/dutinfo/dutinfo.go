@@ -24,6 +24,10 @@ import (
 	"infra/libs/skylab/inventory"
 )
 
+var prettyConfig = &pretty.Config{
+	TrackCycles: true,
+}
+
 // Store holds a DUT's inventory info and adds a Close method.
 type Store struct {
 	DUT            *inventory.DeviceUnderTest
@@ -166,7 +170,7 @@ func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc,
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
 
-	log.Printf("Comparison between V1 & V2: \n%s", pretty.Compare(dutV2, &d))
+	log.Printf("Comparison between V1 & V2: \n%s", prettyConfig.Compare(dutV2, &d))
 	// TODO(gregorynisbet): should failure to get the stableversion information
 	// cause the entire request to error out?
 	hostname := d.GetCommon().GetHostname()
