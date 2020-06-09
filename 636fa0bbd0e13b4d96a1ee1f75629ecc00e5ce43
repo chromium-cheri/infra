@@ -34,6 +34,24 @@
       "revId": "636fa0bbd0e13b4d96a1ee1f75629ecc00e5ce43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a055da3_bcf7e20e",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T22:15:43Z",
+      "side": 1,
+      "message": "Even if a.Lab \u003d\u003d \"\" \nTrimming it will not do anything right?",
+      "parentUuid": "43cd8dc2_2beb38e6",
+      "revId": "636fa0bbd0e13b4d96a1ee1f75629ecc00e5ce43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
