@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a4789e_235d6a2d",
+        "filename": "appengine/monorail/api/v3/frontend_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-09T20:21:34Z",
+      "side": 1,
+      "message": "Can you add the possible exceptions here \n\nI think we have just have InputException, NoSuchProjectException, and PermissionDenied\n\nand the corresponding \nerror statuses here:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v3/api_proto/frontend.proto;l\u003d17?q\u003dGatherProjectEn\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F\n\ncorresponding \u003d mapping found here:\nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/api/v3/monorail_servicer.py;l\u003d297?q\u003dmonorail_serv\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2F",
+      "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b3d691_25ab8d9b",
+        "filename": "appengine/monorail/api/v3/test/frontend_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-09T20:21:34Z",
+      "side": 1,
+      "message": "to reduce lines, I feel like we could accomplish the same \nwithout this line and with:\n\n```\nexpected \u003d self.frontend_svcr.converter.ConvertComponentDefs(\n        project_config.component_defs, self.project_1.project_id)\nself.assertEqual(len(response.components), 1)\nself.assertEqual(response.components, expected_components)\n\n```\n\nsame for below two chunks with approval_defs and field_defs",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 59
+      },
+      "revId": "3584e32783f9bbc967912a5dfc7723197d21cb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
