@@ -14,8 +14,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/cmd/result_flow/internal/bb"
 	"infra/cros/cmd/result_flow/internal/message"
 	"infra/cros/cmd/result_flow/internal/site"
+
+	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 // CTP subcommand: process a CTP build and uploads its metadata.
@@ -38,7 +41,9 @@ type ctpFlowRun struct {
 	authFlags authcli.Flags
 	envFlags  envFlags
 
-	bmsg map[int64]*pubsub.Message
+	bIDs   []int64
+	bmsg   map[int64]*pubsub.Message
+	bbuild map[int64]*pb.Build
 }
 
 func (c *ctpFlowRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -51,6 +56,7 @@ func (c *ctpFlowRun) Run(a subcommands.Application, args []string, env subcomman
 
 func (c *ctpFlowRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := context.Background()
+
 	m, err := message.NewClient(ctx, c.envFlags.Env().CTP.PubSub)
 	if err != nil {
 		return errors.Annotate(err, "failed to create pub/sub client").Err()
@@ -60,13 +66,30 @@ func (c *ctpFlowRun) innerRun(a subcommands.Application, args []string, env subc
 		return errors.Annotate(err, "failed to pull Build IDs from Pub/Sub").Err()
 	}
 	c.bmsg = loadMessages(ctx, msgs)
+	c.bIDs = getBuildIDList(c.bmsg)
+
+	authOpts, err := c.authFlags.Options()
+	if err != nil {
+		return errors.Annotate(err, "failed to initialize Buildbucket client").Err()
+	}
+	bc, err := bb.NewResultFlowBBClients(
+		ctx,
+		c.envFlags.Env().CTP.BB,
+		c.envFlags.Env().CTP.Fields,
+		authOpts,
+	)
+	if err != nil {
+		return errors.Annotate(err, "failed to create Buildbucket client").Err()
+	}
+	builds, err := bc.GetTargetBuilds(c.bIDs)
+	c.bbuild = loadBuilds(ctx, builds)
 	// TODO(linxinan): Next CL will call BB to get those builds.
-	// At this stage, the subcommand print out the build ID pulled
-	// from Pub/Sub.
-	fmt.Fprintf(a.GetOut(), "Pulled below builds from Pub/Sub: \n")
-	for bid, msg := range c.bmsg {
-		fmt.Fprintf(a.GetOut(), "%d\n", bid)
-		msg.Ack()
+	// At this stage, the subcommand print out the build ID and
+	// its status from Buildbucket.
+	fmt.Fprintf(a.GetOut(), "Get below builds from Buildbucket: \n")
+	for bID, build := range c.bbuild {
+		fmt.Fprintf(a.GetOut(), "CTP build %d, status: %s\n", bID, build.Status)
+		c.bmsg[bID].Ack()
 	}
 	return nil
 }
