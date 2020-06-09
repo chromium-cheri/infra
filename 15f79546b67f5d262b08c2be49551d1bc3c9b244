@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bb6e96a_4435b5fd",
+        "filename": "bootstrap/custom_builds/protobuf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-09T00:02:12Z",
+      "side": 1,
+      "message": "is this paranoia, or does setup.py actually require protoc?",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "15f79546b67f5d262b08c2be49551d1bc3c9b244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
