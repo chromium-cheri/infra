@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d67330e_01ea84e1",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-09T23:17:53Z",
+      "side": 1,
+      "message": "Because this will only be enabled for a few people, I didn\u0027t bother checking issue\u0027s project for now (even though it\u0027s theoretically possible for some other project to have these components).",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 50
+      },
+      "revId": "a3f6acc8c6d23170ba2fc4efd44032961f93500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
