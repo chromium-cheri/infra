@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "cdf17960_15f8bffc",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "So we stick to user supplied Name instead of uuid? uuid is not practical to use with CLI.",
+      "parentUuid": "81938830_9481603c",
+      "range": {
+        "startLine": 500,
+        "startChar": 20,
+        "endLine": 500,
+        "endChar": 73
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4045457_82517030",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd0bf1b_16c97713",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4045457_82517030",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 646,
+        "endChar": 5
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +156,30 @@
       "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3cc0fc_93bdddd3",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "950d4fbe_886954ce",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 770,
+        "endChar": 23
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -181,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "f182fccd_aa691bbd",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1931fdf_80ef1992",
+      "range": {
+        "startLine": 1238,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 124
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd63930c_15982d6d",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 2
@@ -204,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "4dc27526_70881129",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd63930c_15982d6d",
+      "range": {
+        "startLine": 1245,
+        "startChar": 1,
+        "endLine": 1245,
+        "endChar": 21
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6245b913_be5f887f",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 2
@@ -215,6 +335,30 @@
       "writtenOn": "2020-06-05T08:45:13Z",
       "side": 1,
       "message": "you probably want to check if the vm\u0027s account is already larger than the maximum of vms defined in this LSE prototype.",
+      "range": {
+        "startLine": 1284,
+        "startChar": 4,
+        "endLine": 1284,
+        "endChar": 21
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "294f3552_22a468d6",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "in the lse_prototype, the VirtualRequirement is a repeated field. \nCan you explain more why is that the case? If so, im not sure we ll be able to use min/max.",
+      "parentUuid": "6245b913_be5f887f",
       "range": {
         "startLine": 1284,
         "startChar": 4,
@@ -250,6 +394,30 @@
     },
     {
       "key": {
+        "uuid": "bf5d87bd_ea96a539",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56ad637_28fdc1b0",
+      "range": {
+        "startLine": 1285,
+        "startChar": 5,
+        "endLine": 1287,
+        "endChar": 6
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "356fa01b_7f713080",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 2
@@ -270,6 +438,30 @@
       "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3fe990b_84bdd87a",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "356fa01b_7f713080",
+      "range": {
+        "startLine": 1311,
+        "startChar": 4,
+        "endLine": 1312,
+        "endChar": 25
+      },
+      "revId": "2c291aae0931f53f88b527bfa85cddbaae0a0d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "116e9970_aa39db46",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/add_machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Can you explain more?",
+      "parentUuid": "c553a71e_7c80916a",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03f10d93_b74a29e0",
         "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
         "patchSetId": 1
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "you can have separate CLs to separate this long function, (just move your separated functions to each CL) e.g.\n\n1. only to add the very basic decision tree here. user just need to choose lab.\n2. add the workflow that what user want to choose for browser lab.\n3. add the workflow for what user want to choose very basically for OS lab, e.g. servo, rpm.\n4. add the special workflow for ACS lab.\n\nIt\u0027s also more easy for writing unittest, the logic is too complicated here so we\u0027d better have unittest for this.",
       "parentUuid": "57ef4a1c_1b7987bc",
+      "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ce9b3b_883b7169",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-09T07:41:17Z",
+      "side": 1,
+      "message": "Let me split them with helper func and separate CLs.",
+      "parentUuid": "8fdb35f3_5c6bbe2f",
       "revId": "06063134b2fa199ee9c7685edf7d17739b2a8ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
