@@ -16,6 +16,24 @@
       "revId": "636fa0bbd0e13b4d96a1ee1f75629ecc00e5ce43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43cd8dc2_2beb38e6",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-09T21:15:16Z",
+      "side": 1,
+      "message": "Sanitize ChopsAsset should only remove the whitespace. If the data is invalid, i.e, non-existent Lab. It\u0027s not required to throw an error from here as it confuses debugging. For invalid data the existing error paths should be used.\n\nException to this rule is that no empty/nil check is made for id. This is because that means that we messed up our code somewhere as Id is the key",
+      "parentUuid": "54944d95_f6dae832",
+      "revId": "636fa0bbd0e13b4d96a1ee1f75629ecc00e5ce43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
