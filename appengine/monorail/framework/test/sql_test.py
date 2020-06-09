@@ -618,6 +618,13 @@ class StatementTest(unittest.TestCase):
         stmt_str)
     self.assertEqual([], args)
 
+  def testAddWhereTerms_EmptyArray(self):
+    """Add empty array should throw an exception."""
+    stmt = sql.Statement.MakeUpdate('SpamVerdict', {'user_id': 1})
+    # See https://crbug.com/monorail/6735.
+    with self.assertRaises(exceptions.InputException):
+      stmt.AddWhereTerms([], user_id=[])
+
   def testAddWhereTerms_MulitpleTerms(self):
     stmt = sql.Statement.MakeSelect('Employee', ['emp_id', 'fulltime'])
     stmt.AddWhereTerms(

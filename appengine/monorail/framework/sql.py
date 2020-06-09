@@ -734,7 +734,9 @@ class Statement(object):
       if isinstance(val, set):
         val = list(val)  # MySQL inteface cannot handle sets.
 
-      if val is None or val == []:
+      if val == []:
+        raise exceptions.InputException('Empty array value for %r' % (col,))
+      elif val is None:
         op = 'IS' if eq else 'IS NOT'
         self.where_conds.append(col + ' ' + op + ' NULL')
       elif isinstance(val, list):
