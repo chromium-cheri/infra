@@ -45,6 +45,10 @@ service Issues {
   //   PERMISSION_DENIED if the requester is not allowed to make the
   //     requested change.
   rpc ModifyIssues (ModifyIssuesRequest) returns (ModifyIssuesResponse) {}
+  // Makes an issue from an IssueTemplate and deltas.
+  //
+  // Raises: TODO
+  rpc MakeIssueFromTemplate (MakeIssueFromTemplateRequest) returns (Issue) {}
 }
 
 
@@ -199,4 +203,15 @@ message ModifyIssuesRequest {
 message ModifyIssuesResponse {
   // The updated issues.
   repeated Issue issues = 1;
+}
+
+// The request message for MakeIssueFromTemplate
+// Next available tag: 3
+message MakeIssueFromTemplateRequest {
+  // Resource name of the template to use for filling in default values.
+  // and adding approvals and phases.
+  string template = 1;
+  // The issue differences relative to template default.
+  IssueDelta template_issue_delta = 2;
+  // TODO (add approval delta after defining approval delta)
 }
