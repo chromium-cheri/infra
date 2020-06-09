@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9913fa4f_d0532040",
+        "filename": "appengine/monorail/.expect_tests_pretest.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2020-06-09T18:42:32Z",
+      "side": 1,
+      "message": "Sorry for the confusion, I meant simply `\u0027appengine/monorail/third_party\u0027` rather than using continuations or joins, so that it\u0027s easier to search for that token in code search, eg. if someone moves the directory and needs to update all references to \"apppengine/monorail/third_party\", it will be hard for them to find the path here.",
+      "parentUuid": "d2b5d557_32cae813",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a39c9a28_703e8f86",
         "filename": "appengine/monorail/api/v3/monorail_servicer.py",
         "patchSetId": 12
