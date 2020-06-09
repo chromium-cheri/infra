@@ -43,6 +43,7 @@ const (
 	Browser              string = "Browser"
 	Unknown              string = "Unknown"
 	maxPageSize          int32  = 1000
+	YesNo                string = " (y/n)"
 )
 
 var nameRegex = regexp.MustCompile(`^[a-zA-Z0-9-_:.]{4,63}$`)
@@ -125,7 +126,9 @@ func GetSwitchInteractiveInput(s *fleet.Switch) {
 
 // GetMachineInteractiveInput get Machine input in interactive mode
 //
-// Name(string) -> Lab(enum) -> Browser/OS LAB(choice to branch) -> getBrowserMachineInteractiveInput()/getOSMachineInteractiveInput() -> Realm(string)
+// Name(string) -> Lab(enum) -> Browser/OS LAB(choice to branch) ->
+// -> getBrowserMachineInteractiveInput()/getOSMachineInteractiveInput() ->
+// -> Realm(string)
 func GetMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, machine *fleet.Machine) {
 	input := &Input{
 		Key:      "Name",
@@ -173,33 +176,29 @@ func GetMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, m
 						Required: true,
 					}
 				} else {
-					i, err := strconv.ParseInt(value, 10, 32)
-					if err != nil || i < 0 || int(i) >= len(fleet.Lab_name) {
-						input = &Input{
-							Key:  "Lab",
-							Desc: fmt.Sprintf("%s%s%s", WrongInput, ChooseLab, createKeyValuePairs(fleet.Lab_name)),
-						}
+					option := getSelectionInput(value, fleet.Lab_name, input)
+					if option == -1 {
+						break
+					}
+					machine.Location = &fleet.Location{
+						Lab: fleet.Lab(option),
+					}
+					input = &Input{
+						Key: "Realm",
+					}
+					if getLab(machine.Location.Lab) == Browser {
+						// Chorome Browser lab
+						getBrowserMachineInteractiveInput(ctx, ic, scanner, machine)
+					} else if getLab(machine.Location.Lab) == ACS ||
+						getLab(machine.Location.Lab) == ATL {
+						// ChromeOS lab
+						getOSMachineInteractiveInput(ctx, ic, scanner, machine)
 					} else {
-						machine.Location = &fleet.Location{
-							Lab: fleet.Lab(int32(i)),
-						}
+						// Unknown or fleet.Lab_LAB_CHROMEOS_SANTIEM
 						input = &Input{
-							Key: "Realm",
-						}
-						if getLab(machine.Location.Lab) == Browser {
-							// Chorome Browser lab
-							getBrowserMachineInteractiveInput(ctx, ic, scanner, machine)
-						} else if getLab(machine.Location.Lab) == ACS ||
-							getLab(machine.Location.Lab) == ATL {
-							// ChromeOS lab
-							getOSMachineInteractiveInput(ctx, ic, scanner, machine)
-						} else {
-							// Unknown or fleet.Lab_LAB_CHROMEOS_SANTIEM
-							input = &Input{
-								Key:      "Browser/OS LAB",
-								Desc:     fmt.Sprintf("%s%s", ChooseLab, BroswerOrOSLab),
-								Required: true,
-							}
+							Key:      "Browser/OS LAB",
+							Desc:     fmt.Sprintf("%s%s", ChooseLab, BroswerOrOSLab),
+							Required: true,
 						}
 					}
 				}
@@ -230,7 +229,8 @@ func GetMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, m
 
 // getOSMachineInteractiveInput get Chrome OS Machine input in interactive mode
 //
-// Rack(string) -> Aisle(string) -> Row(string) -> Rack Number(string) -> Shelf(string) -> Position(string)
+// Rack(string) -> Aisle(string) -> Row(string) -> Rack Number(string) ->
+// -> Shelf(string) -> Position(string)
 func getOSMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, machine *fleet.Machine) {
 	machine.Device = &fleet.Machine_ChromeosMachine{
 		ChromeosMachine: &fleet.ChromeOSMachine{},
@@ -293,8 +293,11 @@ func getOSMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient,
 
 // getBrowserMachineInteractiveInput get Browser Machine input in interactive mode
 //
-// Rack(string, resource) -> DisplayName(string) -> ChromePlatform(string, resource) -> Nic(string, resource) -> KVM(string, resource) -> KVM Port(int) ->
-// -> RPM(string, resource) -> RPM Port(int) -> Switch(string, resource) -> Switch Port(int) -> Drac(string, resource) -> DeploymentTicket(string) -> Description(string)
+// Rack(string, resource) -> DisplayName(string) ->
+// -> ChromePlatform(string, resource) -> Nics(repeated string, resource) ->
+// -> KVM(string, resource) -> KVM Port(int) -> RPM(string, resource) ->
+// -> RPM Port(int) -> Switch(string, resource) -> Switch Port(int) ->
+// -> Drac(string, resource) -> DeploymentTicket(string) -> Description(string)
 func getBrowserMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, machine *fleet.Machine) {
 	machine.Device = &fleet.Machine_ChromeBrowserMachine{
 		ChromeBrowserMachine: &fleet.ChromeBrowserMachine{},
@@ -335,21 +338,22 @@ func getBrowserMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetCl
 				}
 			case "ChromePlatform":
 				if value != "" {
-					i, err := strconv.ParseInt(value, 10, 32)
-					if err != nil || i < 0 || int(i) >= len(chromePlatforms) {
-						input.Desc = fmt.Sprintf("%s%s%s", WrongInput, ChooseChromePlatform, createKeyValuePairs(chromePlatforms))
+					option := getSelectionInput(value, chromePlatforms, input)
+					if option == -1 {
 						break
 					}
-					machine.GetChromeBrowserMachine().ChromePlatform = chromePlatforms[int32(i)]
+					machine.GetChromeBrowserMachine().ChromePlatform = chromePlatforms[option]
 				}
 				input = &Input{
-					Key: "Nic",
+					Key:      "Nics (y/n)",
+					Desc:     fmt.Sprintf("%s%s?", OptionToEnter, "Nic"),
+					Required: true,
 				}
-			case "Nic":
-				if value != "" && !NicExists(ctx, ic, value) {
-					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
-				} else {
-					machine.GetChromeBrowserMachine().Nic = value
+			// repeated Nic
+			case "Nics (y/n)":
+				vals, done := getRepeatedStringInput(ctx, ic, scanner, value, "Nic", input, true)
+				if done {
+					machine.GetChromeBrowserMachine().Nics = vals
 					input = &Input{
 						Key: "KVM",
 					}
@@ -373,15 +377,11 @@ func getBrowserMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetCl
 				}
 			case "KVM Port":
 				if value != "" {
-					i, err := strconv.ParseInt(value, 10, 32)
-					if err != nil {
-						input = &Input{
-							Key:  "KVM Port",
-							Desc: fmt.Sprintf("%s", WrongInput),
-						}
+					port := getIntInput(value, input)
+					if port == -1 {
 						break
 					}
-					machine.GetChromeBrowserMachine().KvmInterface.Port = int32(i)
+					machine.GetChromeBrowserMachine().KvmInterface.Port = port
 				}
 				input = &Input{
 					Key: "RPM",
@@ -400,52 +400,16 @@ func getBrowserMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetCl
 					}
 				} else {
 					input = &Input{
-						Key: "Switch",
+						Key: "Drac",
 					}
 				}
 			case "RPM Port":
 				if value != "" {
-					i, err := strconv.ParseInt(value, 10, 32)
-					if err != nil {
-						input = &Input{
-							Key:  "RPM Port",
-							Desc: fmt.Sprintf("%s", WrongInput),
-						}
+					port := getIntInput(value, input)
+					if port == -1 {
 						break
 					}
-					machine.GetChromeBrowserMachine().RpmInterface.Port = int32(i)
-				}
-				input = &Input{
-					Key: "Switch",
-				}
-			case "Switch":
-				if value != "" && !SwitchExists(ctx, ic, value) {
-					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
-					break
-				}
-				machine.GetChromeBrowserMachine().NetworkDeviceInterface = &fleet.SwitchInterface{
-					Switch: value,
-				}
-				if value != "" {
-					input = &Input{
-						Key: "Switch Port",
-					}
-				} else {
-					input = &Input{
-						Key: "Drac",
-					}
-				}
-			case "Switch Port":
-				if value != "" {
-					i, err := strconv.ParseInt(value, 10, 32)
-					if err != nil {
-						input = &Input{
-							Key:  "Switch Port",
-							Desc: fmt.Sprintf("%s", WrongInput),
-						}
-						break
-					}
-					machine.GetChromeBrowserMachine().NetworkDeviceInterface.Port = int32(i)
+					machine.GetChromeBrowserMachine().RpmInterface.Port = port
 				}
 				input = &Input{
 					Key: "Drac",
@@ -471,6 +435,81 @@ func getBrowserMachineInteractiveInput(ctx context.Context, ic UfleetAPI.FleetCl
 			break
 		}
 	}
+}
+
+func getIntInput(value string, input *Input) int32 {
+	i, err := strconv.ParseInt(value, 10, 32)
+	if err != nil {
+		input.Desc = fmt.Sprintf("%s", WrongInput)
+		return -1
+	}
+	return int32(i)
+}
+
+func getSelectionInput(value string, m map[int32]string, input *Input) int32 {
+	i, err := strconv.ParseInt(value, 10, 32)
+	if err != nil || i < 0 || int(i) >= len(m) {
+		input.Desc = fmt.Sprintf("%s%s%s", WrongInput, "\nChoose a "+input.Key+"\n", createKeyValuePairs(m))
+		return -1
+	}
+	return int32(i)
+}
+
+func getRepeatedStringInput(ctx context.Context, ic UfleetAPI.FleetClient, scanner *bufio.Scanner, yn, key string, input *Input, isResource bool) ([]string, bool) {
+	yn = strings.ToLower(yn)
+	if yn != "y" && yn != "n" {
+		input.Desc = fmt.Sprintf("%s%s%s?", WrongInput, OptionToEnter, input.Key)
+		return nil, false
+	}
+	if yn == "n" {
+		return nil, true
+	}
+	values := make([]string, 0, 0)
+	input = &Input{
+		Key: key,
+	}
+	for input != nil {
+		if input.Desc != "" {
+			fmt.Println(input.Desc)
+		}
+		fmt.Print(input.Key, ": ")
+		for scanner.Scan() {
+			value := scanner.Text()
+			if value == "" && input.Required {
+				fmt.Println(input.Key, RequiredField)
+				fmt.Print(input.Key, ": ")
+				continue
+			}
+			switch input.Key {
+			case key + YesNo:
+				value = strings.ToLower(value)
+				if value == "y" {
+					input = &Input{
+						Key: key,
+					}
+				} else if value == "n" {
+					input = nil
+				} else {
+					input.Desc = fmt.Sprintf("%s%s%s?", WrongInput, OptionToEnter, key)
+				}
+			case key:
+				if isResource && value != "" && !EntityExists(ctx, ic, key, value) {
+					input.Desc = fmt.Sprintf("%s%s", value, DoesNotExist)
+					break
+				}
+				if value != "" {
+					values = append(values, value)
+				}
+				input = &Input{
+					Key:      key + YesNo,
+					Desc:     fmt.Sprintf("%s%s?", OptionToEnterMore, key),
+					Required: true,
+				}
+			}
+			break
+		}
+	}
+	return values, true
 }
 
 func createKeyValuePairs(m map[int32]string) string {
