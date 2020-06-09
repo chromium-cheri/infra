@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2b5d557_32cae813",
+        "filename": "appengine/monorail/.expect_tests_pretest.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-09T17:44:22Z",
+      "side": 1,
+      "message": "done,\ni think\nmy understanding is fuzzy.",
+      "parentUuid": "e345feae_3d763d46",
+      "range": {
+        "startLine": 45,
+        "startChar": 20,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a39c9a28_703e8f86",
         "filename": "appengine/monorail/api/v3/monorail_servicer.py",
         "patchSetId": 12
@@ -139,6 +163,30 @@
       "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a56b7f_0da85660",
+        "filename": "appengine/monorail/api/v3/test/monorail_servicer_test.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-09T17:44:22Z",
+      "side": 1,
+      "message": "Added explicit tests and see comment in monorail_servicer.",
+      "parentUuid": "5b182755_d16c011a",
+      "range": {
+        "startLine": 260,
+        "startChar": 34,
+        "endLine": 260,
+        "endChar": 40
+      },
+      "revId": "2daa6884a1957c8463d2418f7234c722c46255c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
