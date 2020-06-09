@@ -52,6 +52,24 @@
       "revId": "636fa0bbd0e13b4d96a1ee1f75629ecc00e5ce43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ccc848b_5aca9a69",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-09T22:21:55Z",
+      "side": 1,
+      "message": "Removed 😊",
+      "parentUuid": "5a055da3_bcf7e20e",
+      "revId": "636fa0bbd0e13b4d96a1ee1f75629ecc00e5ce43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
