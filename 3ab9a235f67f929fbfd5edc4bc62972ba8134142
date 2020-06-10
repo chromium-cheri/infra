@@ -22,6 +22,30 @@
       "revId": "3ab9a235f67f929fbfd5edc4bc62972ba8134142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765cd55b_b044a15f",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/add_machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-10T19:38:56Z",
+      "side": 1,
+      "message": "Ack. Will do it next CL.",
+      "parentUuid": "29f8cf67_1aad7287",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "3ab9a235f67f929fbfd5edc4bc62972ba8134142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
