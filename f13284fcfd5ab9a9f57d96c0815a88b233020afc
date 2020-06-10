@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f7153b4_893d71e7",
+        "filename": "infra/tools/dockerbuild/resources/install-06-libffi.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-06-10T08:31:13Z",
+      "side": 1,
+      "message": "Not relevant here as the script runs inside the container.",
+      "revId": "f13284fcfd5ab9a9f57d96c0815a88b233020afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "464674b1_c54fd278",
+        "filename": "infra/tools/dockerbuild/resources/install-07-python3.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-06-10T08:31:13Z",
+      "side": 1,
+      "message": "Not relevant here as the script runs inside the container.",
+      "revId": "f13284fcfd5ab9a9f57d96c0815a88b233020afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
