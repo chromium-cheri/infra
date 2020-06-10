@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf4600a3_f9bf9b5e",
+        "filename": "go/src/infra/cmd/shivas/utils/userinput.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-10T06:19:48Z",
+      "side": 1,
+      "message": "the maximum \u0026 minimum may not be relate to VM, can refer to any virtual type",
+      "range": {
+        "startLine": 1310,
+        "startChar": 17,
+        "endLine": 1310,
+        "endChar": 20
+      },
+      "revId": "1ed128b33338d0e8dfc9511de02482ffa6411ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
