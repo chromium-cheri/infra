@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4093dbec_7c9896de",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T23:28:47Z",
+      "side": 1,
+      "message": "nit: consider defining this as a variable with a short name so that we can avoid the long line and resulting weird autoformatting.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "adadcecba3dfa91163755f3ac286a8b4f4eef8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a24c5ab7_d349d592",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T23:28:47Z",
+      "side": 1,
+      "message": "do we need these other users here?",
+      "range": {
+        "startLine": 141,
+        "startChar": 32,
+        "endLine": 141,
+        "endChar": 73
+      },
+      "revId": "adadcecba3dfa91163755f3ac286a8b4f4eef8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd193b51_6595e75b",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T23:28:47Z",
+      "side": 1,
+      "message": "one too many spaces indent",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 9
+      },
+      "revId": "adadcecba3dfa91163755f3ac286a8b4f4eef8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
