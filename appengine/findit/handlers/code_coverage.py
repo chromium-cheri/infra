@@ -475,7 +475,8 @@ def _CreateBigqueryRow(commit, commit_timestamp, builder, path, summaries,
       'commit_timestamp': commit_timestamp.strftime('%Y-%m-%d %H:%M:%S.%f%z'),
       'path': path,
   }
-
+  if path is not None:
+    logging.info("Part of the path is %s ", path[2:len(path) - 1])
   if actual_data_type == 'dirs':
     row['component'] = comp_map.get(path[2:len(path) - 1], "")
     row['team'] = team_mapping.get(path[2:len(path) - 1], "")
@@ -645,6 +646,8 @@ class ProcessCodeCoverageData(BaseHandler):
       total = 0
 
       component_summaries = []
+      comp_map = test_tag_util.GetChromiumDirectoryToComponentMapping()
+      team_mapping = test_tag_util.GetChromiumDirectoryToTeamMapping()
       for dataset in data_iterator:
         for group_data in dataset:
           if actual_data_type == 'components':
@@ -680,9 +683,8 @@ class ProcessCodeCoverageData(BaseHandler):
                 builder=mimic_builder_name,
                 data=group_data)
 
-            comp_map = test_tag_util.GetChromiumDirectoryToComponentMapping()
-            team_mapping = test_tag_util.GetChromiumDirectoryToTeamMapping()
-
+            path = group_data['path']
+            logging.info("Path value is %s ", path)
             bq_row = _CreateBigqueryRow(
                 commit, change_log.committer.time, builder, group_data['path'],
                 group_data['summaries'], mimic_builder_name, comp_map,
