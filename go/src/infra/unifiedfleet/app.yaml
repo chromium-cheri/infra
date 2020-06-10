@@ -9,7 +9,7 @@ luci_gae_vars:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
   unified-fleet-system-staging:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
-  unified-fleet-system-prod:
+  unified-fleet-system:
     AUTH_SERVICE_HOST: chrome-infra-auth.appspot.com
 
 # Following https://groups.google.com/a/google.com/g/prometheus-discuss/c/vIZLu2hMPGY/m/ddK-5K0xBwAJ
