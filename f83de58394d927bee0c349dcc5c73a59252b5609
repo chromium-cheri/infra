@@ -22,6 +22,30 @@
       "revId": "f83de58394d927bee0c349dcc5c73a59252b5609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee1c7934_fd02e393",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-10T16:15:57Z",
+      "side": 1,
+      "message": "We decided to wait until after the audit to move the protos to new path. You can read more about it at crbug.com/1090289",
+      "parentUuid": "180903ac_b485bbf7",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "f83de58394d927bee0c349dcc5c73a59252b5609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
