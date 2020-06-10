@@ -22,6 +22,30 @@
       "revId": "9574d9d9afa3c99d5987fc1d309632a2b181a406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8c28c6_f787625d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/configuration/machinelseprototype/delete_machine_lse_prototype.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-10T18:55:41Z",
+      "side": 1,
+      "message": "Ill add this to the delete command feature request.(Future CL)\nFor now, user can list all the items and then delete.",
+      "parentUuid": "dc1d77c1_a22ba498",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "9574d9d9afa3c99d5987fc1d309632a2b181a406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
