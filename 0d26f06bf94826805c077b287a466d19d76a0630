@@ -22,6 +22,30 @@
       "revId": "0d26f06bf94826805c077b287a466d19d76a0630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252d93f3_077b6b77",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-10T17:28:36Z",
+      "side": 1,
+      "message": "Let me think of it. We have bug for this - crbug.com/1059027",
+      "parentUuid": "2dbca5c5_1445ecae",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "0d26f06bf94826805c077b287a466d19d76a0630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
