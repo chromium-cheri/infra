@@ -22,6 +22,30 @@
       "revId": "ac1558799044e1ccacd1635bb9769f0c4d09486f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea03e626_51c1a574",
+        "filename": "appengine/monorail/static_src/reducers/stars.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-10T23:57:08Z",
+      "side": 1,
+      "message": "This is based on the pattern dtu@ established in https://chromium-review.googlesource.com/c/infra/infra/+/2233080 to make testing Redux stuff easier. Eventually these exports will be used by other files.",
+      "parentUuid": "c186e9f8_1485a54d",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 2
+      },
+      "revId": "ac1558799044e1ccacd1635bb9769f0c4d09486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
