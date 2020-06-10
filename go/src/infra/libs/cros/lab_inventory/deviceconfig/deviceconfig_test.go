@@ -5,6 +5,7 @@
 package deviceconfig
 
 import (
+	"infra/appengine/cros/lab_inventory/app/config"
 	"testing"
 
 	"github.com/golang/mock/gomock"
@@ -68,6 +69,35 @@ var deviceConfigJSON = `
 	]
 }
 `
+
+func TestUpdateDatastoreFromBoxter(t *testing.T) {
+	Convey("Test update device config from boxster", t, func() {
+		ctx := gaetesting.TestingContextWithAppID("go-test")
+		ctx = config.Use(ctx, &config.Config{
+			BoxsterProjectSource: &config.Gitiles{
+				Host:       "https://fake-host.appspot.com",
+				Project:    "fake-project",
+				Committish: "master",
+				Path:       "fake-path",
+			},
+		})
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+
+		gitilesMock := gitiles.NewMockGitilesClient(ctl)
+		mockDownloadFile(gitilesMock, "fake-project", "fake-path", "generated/project_mgmt.cfg")
+		Convey("Happy path", func() {
+			err := UpdateDatastoreFromBoxter(ctx)
+			So(err, ShouldBeNil)
+			// There should be 2 entities created in datastore.
+			//var cfgs []*devcfgEntity
+			//datastore.GetTestable(ctx).Consistent(true)
+			//err = datastore.GetAll(ctx, datastore.NewQuery(entityKind), &cfgs)
+			//So(err, ShouldBeNil)
+			//So(cfgs, ShouldHaveLength, 2)
+		})
+	})
+}
 
 func TestUpdateDatastore(t *testing.T) {
 	Convey("Test update device config cache", t, func() {
@@ -255,4 +285,18 @@ func TestDeviceConfigsExists(t *testing.T) {
 			So(exists[1], ShouldBeTrue)
 		})
 	})
+}
+
+func mockDownloadFile(gitilesMock *gitiles.MockGitilesClient, project, path, content string) {
+	gitilesMock.EXPECT().DownloadFile(gomock.Any(), &gitiles.DownloadFileRequest{
+		Project:    project,
+		Committish: "",
+		Path:       path,
+		Format:     gitiles.DownloadFileRequest_TEXT,
+	}).Return(
+		&gitiles.DownloadFileResponse{
+			Contents: content,
+		},
+		nil,
+	)
 }
