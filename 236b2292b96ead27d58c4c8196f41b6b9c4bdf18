@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a406ca2a_408fc269",
+        "filename": "appengine/findit/services/test_tag_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2020-06-10T23:48:07Z",
+      "side": 1,
+      "message": "Please alphabetize.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "236b2292b96ead27d58c4c8196f41b6b9c4bdf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
