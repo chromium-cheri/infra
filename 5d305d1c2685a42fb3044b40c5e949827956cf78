@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7856020_5842eb74",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2020-06-10T02:26:58Z",
+      "side": 1,
+      "message": "better to use chromium-swarm-dev-users ?",
+      "range": {
+        "startLine": 107,
+        "startChar": 13,
+        "endLine": 107,
+        "endChar": 34
+      },
+      "revId": "5d305d1c2685a42fb3044b40c5e949827956cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
