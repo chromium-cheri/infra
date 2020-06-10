@@ -22,6 +22,30 @@
       "revId": "ee678486ac94515d0f723ef18197b61256683f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffddcddb_7c7d13cc",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-slo/slo-rules.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T23:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd8b50f_9d13f93e",
+      "range": {
+        "startLine": 144,
+        "startChar": 30,
+        "endLine": 144,
+        "endChar": 32
+      },
+      "revId": "ee678486ac94515d0f723ef18197b61256683f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
