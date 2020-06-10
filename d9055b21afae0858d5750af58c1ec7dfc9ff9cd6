@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3d0301c_73b3e6f1",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T16:48:49Z",
+      "side": 1,
+      "message": "any tracking bug here and elsewhere in the CL? (Can be useful so that in the end you can search the codebase and make sure all TODOs are gone).",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76afc6f_2b027509",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T16:48:49Z",
+      "side": 1,
+      "message": "super nit: period at the end.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 48
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a1d1610_b4a70aa6",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T16:48:49Z",
+      "side": 1,
+      "message": "no period here",
+      "range": {
+        "startLine": 211,
+        "startChar": 71,
+        "endLine": 211,
+        "endChar": 72
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881a5832_03bfa93e",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T16:48:49Z",
+      "side": 1,
+      "message": "I believe this needs an annotation",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 22
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6dc13c_23f1b8a6",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-10T16:48:49Z",
+      "side": 1,
+      "message": "Is it an error to have this be omitted? if it is omitted, what\u0027s the behavior?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
