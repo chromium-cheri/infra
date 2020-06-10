@@ -25,6 +25,7 @@ import (
 	"infra/cmd/cros_test_platform/internal/execution/bb"
 	"infra/cmd/cros_test_platform/internal/execution/skylab"
 	"infra/cmd/cros_test_platform/internal/execution/swarming"
+	"infra/cmd/cros_test_platform/internal/execution/timeout"
 	"infra/libs/skylab/common/errctx"
 )
 
@@ -260,20 +261,18 @@ func (c *skylabExecuteRun) updateWithEnumerationErrors(ctx context.Context, resp
 	}
 }
 
-var timeoutTag = errors.BoolTag{Key: errors.NewTagKey("this error occurred because of timeout")}
-
 // runWithDeadline runs f() with the given deadline.
 //
 // In case of a timeout, the error is returned as timeoutError. All other errors
 // are returned as fErr.
 func runWithDeadline(ctx context.Context, f func(context.Context) error, deadline time.Time) (timeoutError error, fErr error) {
 	tErr := fmt.Errorf("hit cros_test_platform request deadline (%s)", deadline)
-	tErr = timeoutTag.Apply(tErr)
+	tErr = timeout.AddTag(tErr)
 	ctx, cancel := errctx.WithDeadline(ctx, deadline, tErr)
 	defer cancel(context.Canceled)
 
 	ierr := f(ctx)
-	if timeoutTag.In(ierr) {
+	if timeout.IsTimeoutError(ierr) {
 		return ierr, nil
 	}
 	return nil, ierr

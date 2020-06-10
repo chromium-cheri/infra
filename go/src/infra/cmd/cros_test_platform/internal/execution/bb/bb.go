@@ -14,6 +14,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
@@ -29,6 +30,7 @@ import (
 
 	"infra/cmd/cros_test_platform/internal/execution/skylab"
 	"infra/cmd/cros_test_platform/internal/execution/swarming"
+	"infra/cmd/cros_test_platform/internal/execution/timeout"
 	"infra/libs/skylab/request"
 )
 
@@ -122,6 +124,8 @@ func (c *bbSkylabClient) LaunchTask(ctx context.Context, args *request.Args) (sk
 		return "", errors.Annotate(err, "launch task for %s", args.TestRunnerRequest.GetTest().GetAutotest().GetName()).Err()
 	}
 	resp, err := c.bbClient.ScheduleBuild(ctx, req)
+	// BB RPC calls remove error tags, so these have to be readded.
+	err = timeout.AddTagIfPastDeadline(ctx, time.Now(), err)
 	if err != nil {
 		return "", errors.Annotate(err, "launch task for %s", args.TestRunnerRequest.GetTest().GetAutotest().GetName()).Err()
 	}
@@ -153,6 +157,8 @@ func (c *bbSkylabClient) FetchResults(ctx context.Context, t skylab.TaskReferenc
 		Fields: &field_mask.FieldMask{Paths: getBuildFieldMask},
 	}
 	b, err := c.bbClient.GetBuild(ctx, req)
+	// BB RPC calls remove error tags, so these have to be readded.
+	err = timeout.AddTagIfPastDeadline(ctx, time.Now(), err)
 	if err != nil {
 		return nil, errors.Annotate(err, "fetch results for build %d", task.bbID).Err()
 	}
