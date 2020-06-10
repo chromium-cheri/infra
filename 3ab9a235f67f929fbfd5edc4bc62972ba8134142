@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f8cf67_1aad7287",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/inventory/machinelse/add_machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-10T05:36:56Z",
+      "side": 1,
+      "message": "Could we separate these jsons to variables? it\u0027s tooooo long which makes normal code reading is a little bit hard.",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "3ab9a235f67f929fbfd5edc4bc62972ba8134142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
