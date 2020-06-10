@@ -474,7 +474,6 @@ def _CreateBigqueryRow(commit, commit_timestamp, builder, path, summaries,
       'commit_timestamp': commit_timestamp.strftime('%Y-%m-%d %H:%M:%S.%f%z'),
       'path': path,
   }
-
   if actual_data_type == 'dirs':
     row['component'] = component
     row['team'] = team
