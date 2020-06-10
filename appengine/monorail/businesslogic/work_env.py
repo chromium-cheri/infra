@@ -170,6 +170,44 @@ class WorkEnv(object):
       raise permissions.PermissionException(
         'User lacks permission %r in issue' % perm)
 
+  def _AssertUserCanModifyIssues(
+      self, issue_delta_pairs, is_description_change, comment_content=None):
+    # type: (Tuple[Issue, IssueDelta], Boolean, Optional[str]) -> None
+    """Make sure the user may make the delta changes for each paired issue."""
+    for issue, delta in issue_delta_pairs:
+      if self._UserCanUserPermInIssue(issue, permissions.EDIT_ISSUE):
+        continue
+
+      # The user does not have general EDIT_ISSUE permissions, but may
+      # have perms to modify certain issue parts/fields.
+
+      # Description changes can only be made by users with EDIT_ISSUE.
+      if is_description_change:
+        raise permissions.PermissionException(
+            'Users lack permission edit description in issue')
+
+      if comment_content:
+        self._AssertPermInIssue(issue, permissions.ADD_ISSUE_COMMENT)
+
+      if delta.status:
+        self._AssertPermInIssue(issue, permissions.EDIT_ISSUE_STATUS)
+
+      if delta.summary:
+        self._AssertPermInIssue(issue, permissions.EDIT_ISSUE_SUMMARY)
+
+      if delta.owner_id:
+        self._AssertPermInIssue(issue, permissions.EDIT_ISSUE_OWNER)
+
+      if delta.cc_ids_add or delta.cc_ids_remove:
+        self._AssertPermInIssue(issue, permissions.EDIT_ISSUE_CC)
+
+      # Reject attempts to merge an issue into an issue we cannot view and edit.
+      if delta.merged_into:
+        merged_into_issue = self.GetIssue(
+            delta.merged_into, use_cache=False, allow_viewing_deleted=True)
+        self._AssertPermInIssue(merged_into_issue, permissions.EDIT_ISSUE)
+
+
   def _AssertUserCanDeleteComment(self, issue, comment):
     issue_perms = self._AssertUserCanViewIssue(
        issue, allow_viewing_deleted=True)
