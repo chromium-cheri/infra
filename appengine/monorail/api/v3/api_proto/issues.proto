@@ -167,6 +167,24 @@ message IssueDelta {
   // TODO(crbug.com/monorail/7657): add Attachment uploading and removing.
 }
 
+// The differences to an approval field. Used to update or make issue.
+// Next available tag: 7
+message ApprovalDelta {
+  // Parent Issue of the `approval_value`.
+  string parent = 1 [(google.api.resource_reference) = { type: "api.crbug.com/Issue" }];
+  // The ApprovalValue we want to update.
+  ApprovalValue approval_value = 2;
+  // Repeated fields found in `update_mask` will be appended to.
+  google.protobuf.FieldMask update_mask = 3;
+  // Resource names of the approvers we want to remove.
+  repeated string approvers_remove = 4 [(google.api.resource_reference) = { type: "api.crbug.com/User" }];
+  // FieldValues that do not belong to `approval_value` will be ignored.
+  repeated FieldValue field_vals_add = 5;
+  // FieldValues that do not belong to `approval_value` will be ignored.
+  repeated FieldValue field_vals_remove = 6;
+  // TODO(crbug.com/monorail/7657): add Attachment uploading and removing.
+}
+
 
 // The type of notification a change should trigger.
 // See monorail/doc/userguide/email.md
