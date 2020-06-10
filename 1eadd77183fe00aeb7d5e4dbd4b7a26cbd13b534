@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12a80fdb_d5d97895",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-10T21:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d64698_f30c2057",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "1eadd77183fe00aeb7d5e4dbd4b7a26cbd13b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a72ff6b_ab3539b7",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "148f894a_44cb409f",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-10T21:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a72ff6b_ab3539b7",
+      "range": {
+        "startLine": 235,
+        "startChar": 39,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "revId": "1eadd77183fe00aeb7d5e4dbd4b7a26cbd13b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f6e282c_c50e8b04",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "1eadd77183fe00aeb7d5e4dbd4b7a26cbd13b534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44406935_445eecfc",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-10T21:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6e282c_c50e8b04",
+      "range": {
+        "startLine": 238,
+        "startChar": 12,
+        "endLine": 238,
+        "endChar": 24
+      },
+      "revId": "1eadd77183fe00aeb7d5e4dbd4b7a26cbd13b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
