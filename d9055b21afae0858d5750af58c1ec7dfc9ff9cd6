@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65fdd48b_66f41568",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-10T17:39:52Z",
+      "side": 1,
+      "message": "I haven\u0027t separated the tracking bug to be so finely grained. The bug I am working on will resolve this TODO.",
+      "parentUuid": "a3d0301c_73b3e6f1",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e76afc6f_2b027509",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
         "patchSetId": 4
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "81570605_1133c918",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-10T17:39:52Z",
+      "side": 1,
+      "message": "Ah yeah, calling out the resource type. Will do",
+      "parentUuid": "881a5832_03bfa93e",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 22
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f6dc13c_23f1b8a6",
         "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
         "patchSetId": 4
@@ -105,6 +153,30 @@
       "writtenOn": "2020-06-10T16:48:49Z",
       "side": 1,
       "message": "Is it an error to have this be omitted? if it is omitted, what\u0027s the behavior?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c188738b_5ec0fb23",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-10T17:39:52Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure, but I think it\u0027s acceptable to have no delta.\n\nFrom an API perspective, there\u0027s no reason why someone can\u0027t create a bug using all defaults.\n\nFrom an existing product \"setting\" perspective: we do have templates that allow summary to not be edited.\nFrom an existing implementation perspective: we do not allow the content, or first comment, to be unchanged from template.\n\nWhat are your thoughts?",
+      "parentUuid": "1f6dc13c_23f1b8a6",
       "range": {
         "startLine": 215,
         "startChar": 0,
