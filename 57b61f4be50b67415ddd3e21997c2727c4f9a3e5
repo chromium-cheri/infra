@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4026eaa1_6916ec9c",
+        "filename": "appengine/monorail/api/v3/test/hotlists_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-10T18:16:39Z",
+      "side": 1,
+      "message": "The Hotlist already has these values for owner and editors.\ncould we make these users different from the original?\nThen update lines 327, 328",
+      "range": {
+        "startLine": 308,
+        "startChar": 12,
+        "endLine": 309,
+        "endChar": 64
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d435c81a_989ce40e",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
         "patchSetId": 4
