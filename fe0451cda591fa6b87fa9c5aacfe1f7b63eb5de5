@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0a4097f_50e16334",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-10T00:20:05Z",
+      "side": 1,
+      "message": "I don\u0027t know why i added this in the design doc and i\u0027ve removed it.\nbut info on the parent issue can be found in approval_value.name\njust like the parent project of `issue` in IssueDelta is found in `issue.name`\nSo we shouldn\u0027t need this.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 88
+      },
+      "revId": "fe0451cda591fa6b87fa9c5aacfe1f7b63eb5de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
