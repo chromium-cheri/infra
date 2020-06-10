@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "009cb642_bfff940b",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2020-06-10T13:49:41Z",
+      "side": 1,
+      "message": "We\u0027re moving to read this metadata about what projects exist from go/chromeos-dlm. This project_mgmt proto was meant as an intermediate step until the data from DLM was ready.\n\nAn example of the DLM data: https://storage.cloud.google.com/chromeos-device-lifecycle-config-dev/all_programs_config.json (you might not have read access on that right now).\n\nIt should be pretty similar in field names / content though, so this code shouldn\u0027t need to change too much. Sorry, we probably should\u0027ve included you on some of these conversations.",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "0f74a6ded08e0d95c5444747d94c9e9a2d10c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
