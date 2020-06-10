@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a2b2049_992c4537",
+        "filename": "appengine/monorail/tracker/field_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-10T18:11:04Z",
+      "side": 1,
+      "message": "i think it\u0027s hard to track below which one is `fn` and which one is `field_name`\n\ncould you change from `fn` \u003d\u003e `existing_field_name`",
+      "range": {
+        "startLine": 484,
+        "startChar": 4,
+        "endLine": 484,
+        "endChar": 6
+      },
+      "revId": "ced5cbb30db8ccc9087ba18d2eaa6408454cd2bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
