@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47d64698_f30c2057",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-10T21:31:37Z",
+      "side": 1,
+      "message": "I think people are doing\n\n`crbug.com/monorail/7197` these days so it\u0027s linkified in certain codesearch views",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "1eadd77183fe00aeb7d5e4dbd4b7a26cbd13b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a72ff6b_ab3539b7",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-10T21:31:37Z",
+      "side": 1,
+      "message": "nit\n\n\"the `template.issue` default.\"",
+      "range": {
+        "startLine": 235,
+        "startChar": 39,
+        "endLine": 235,
+        "endChar": 55
+      },
+      "revId": "1eadd77183fe00aeb7d5e4dbd4b7a26cbd13b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f6e282c_c50e8b04",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-10T21:31:37Z",
+      "side": 1,
+      "message": "ApprovalDelta has several other fields that we don\u0027t want people using when creating a new issue.\n\nSo we should probs call out that we will only look at template_approval_deltas.field_vals_add and tempalte_approval_deltas.field_vals_remove and all other field in teh delta will be ignored",
+      "range": {
+        "startLine": 238,
+        "startChar": 12,
+        "endLine": 238,
+        "endChar": 24
+      },
+      "revId": "1eadd77183fe00aeb7d5e4dbd4b7a26cbd13b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
