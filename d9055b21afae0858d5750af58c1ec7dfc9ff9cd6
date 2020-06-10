@@ -210,6 +210,30 @@
       "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "159f3959_6355c52c",
+        "filename": "appengine/monorail/api/v3/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-10T18:06:23Z",
+      "side": 1,
+      "message": "sg, i can\u0027t find any reason to require this.",
+      "parentUuid": "dc7b9507_3c2d0ee0",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "d9055b21afae0858d5750af58c1ec7dfc9ff9cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
