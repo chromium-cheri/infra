@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "1fa4dd23_f4d3f3f3",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-10T20:23:16Z",
+      "side": 1,
+      "message": "imo reformat in a separate CL; makes the diff hard to read.\n\nIIUC you\u0027re just adding python 3.8.3 here without any other changes?",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 379,
+        "endChar": 11
+      },
+      "revId": "f13284fcfd5ab9a9f57d96c0815a88b233020afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4364566f_de3bd613",
+        "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-10T20:23:16Z",
+      "side": 1,
+      "message": "I thought that the install*python.sh script does its own build of libffi statically? Maybe that\u0027s not necessary for the host one... I\u0027d hate for a python C extension to gain a dynamic reference to the global libffi library.",
+      "range": {
+        "startLine": 133,
+        "startChar": 34,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "f13284fcfd5ab9a9f57d96c0815a88b233020afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f7153b4_893d71e7",
         "filename": "infra/tools/dockerbuild/resources/install-06-libffi.sh",
         "patchSetId": 4
