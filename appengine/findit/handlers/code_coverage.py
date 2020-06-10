@@ -474,7 +474,8 @@ def _CreateBigqueryRow(commit, commit_timestamp, builder, path, summaries,
       'commit_timestamp': commit_timestamp.strftime('%Y-%m-%d %H:%M:%S.%f%z'),
       'path': path,
   }
-
+  if path is not None:
+    logging.info("Part of the path is %s ", path[2:len(path) - 1])
   if actual_data_type == 'dirs':
     row['component'] = component
     row['team'] = team
@@ -682,6 +683,7 @@ class ProcessCodeCoverageData(BaseHandler):
                 data=group_data)
 
             path = group_data['path']
+            logging.info("Path value is %s ", path)
             bq_row = _CreateBigqueryRow(
                 commit, change_log.committer.time, builder, group_data['path'],
                 group_data['summaries'], mimic_builder_name,
