@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc1d77c1_a22ba498",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/configuration/machinelseprototype/delete_machine_lse_prototype.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-10T06:21:16Z",
+      "side": 1,
+      "message": "Users like me want to specify the lab and then get a list of recommendations..., it\u0027s hard to remember the prototype name",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "9574d9d9afa3c99d5987fc1d309632a2b181a406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
