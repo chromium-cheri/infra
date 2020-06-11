@@ -209,3 +209,20 @@ func (s *DecoratedInventory) DeviceConfigsExists(ctx context.Context, req *Devic
 	}
 	return
 }
+
+func (s *DecoratedInventory) ListCrosDevices(ctx context.Context, req *ListCrosDevicesRequest) (rsp *ListCrosDevicesResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "ListCrosDevices", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.ListCrosDevices(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "ListCrosDevices", rsp, err)
+	}
+	return
+}
