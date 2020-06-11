@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "394dc5e5_52f8d6c1",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-11T06:52:15Z",
+      "side": 1,
+      "message": "ListCrosDevices, you can specify hostname-specific in Request if you want",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "cfa81fdd844f77d920b66422e4f7182cbf166bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e29b307_95cf1aac",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-11T06:52:15Z",
+      "side": 1,
+      "message": "if you only want to get hostnames, you can get the full hostnames in dronecfg:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go;l\u003d244?q\u003dcron.go\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Fappengine%2Fcros%2Flab_inventory%2F",
+      "range": {
+        "startLine": 635,
+        "startChar": 31,
+        "endLine": 635,
+        "endChar": 54
+      },
+      "revId": "cfa81fdd844f77d920b66422e4f7182cbf166bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
