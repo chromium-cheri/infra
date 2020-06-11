@@ -46,6 +46,23 @@
       "revId": "ac1558799044e1ccacd1635bb9769f0c4d09486f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba999f4_661ee60e",
+        "filename": "appengine/monorail/static_src/shared/test/constants-stars.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-11T00:05:20Z",
+      "side": 1,
+      "message": "In more recent tests I\u0027ve favored using example.PROJECT_STAR.name over example.PROJECT_STAR_NAME because it makes the connection more explicit. So maybe we don\u0027t need PROJECT_START_NAME?",
+      "revId": "ac1558799044e1ccacd1635bb9769f0c4d09486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
