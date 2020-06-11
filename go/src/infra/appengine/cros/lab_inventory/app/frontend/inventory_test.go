@@ -5,6 +5,7 @@
 package frontend
 
 import (
+	"sort"
 	"testing"
 	"time"
 
@@ -945,6 +946,45 @@ func TestDeviceConfigsExists(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(resp.Exists[0], ShouldBeFalse)
 			So(resp.Exists[1], ShouldBeTrue)
+		})
+	})
+}
+
+func TestGetCrosDevicesHostnames(t *testing.T) {
+	t.Parallel()
+	dut1 := lab.ChromeOSDevice{
+		Id: &lab.ChromeOSDeviceID{},
+		Device: &lab.ChromeOSDevice_Dut{
+			Dut: &lab.DeviceUnderTest{Hostname: "dut1"},
+		},
+	}
+	dut2 := lab.ChromeOSDevice{
+		Id: &lab.ChromeOSDeviceID{},
+		Device: &lab.ChromeOSDevice_Dut{
+			Dut: &lab.DeviceUnderTest{Hostname: "dut2"},
+		},
+	}
+
+	Convey("get empty list of hostnames from storage", t, func() {
+		ctx := testingContext()
+		tf, validate := newTestFixtureWithContext(ctx, t)
+		defer validate()
+		Convey("Add new devices", func() {
+			resp, err := tf.Inventory.GetCrosDevicesHostnames(tf.C, &api.CrosDevicesHostnamesRequest{})
+			So(err, ShouldBeNil)
+			So(resp.Hostnames, ShouldHaveLength, 0)
+		})
+		Convey("Add existing devices", func() {
+			req := &api.AddCrosDevicesRequest{
+				Devices: []*lab.ChromeOSDevice{&dut1, &dut2},
+			}
+			tf.Inventory.AddCrosDevices(tf.C, req)
+			resp, err := tf.Inventory.GetCrosDevicesHostnames(tf.C, &api.CrosDevicesHostnamesRequest{})
+			So(err, ShouldBeNil)
+			So(resp.Hostnames, ShouldHaveLength, 2)
+			sort.Strings(resp.Hostnames)
+			So(resp.Hostnames[0], ShouldEqual, "dut1")
+			So(resp.Hostnames[1], ShouldEqual, "dut2")
 		})
 	})
 }

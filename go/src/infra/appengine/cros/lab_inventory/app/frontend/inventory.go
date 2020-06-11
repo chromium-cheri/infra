@@ -630,3 +630,24 @@ func (is *InventoryServerImpl) DeviceConfigsExists(ctx context.Context, req *api
 	}
 	return response, err
 }
+
+// GetCrosDevicesHostnames return hostname of the devices from inventory
+func (is *InventoryServerImpl) GetCrosDevicesHostnames(ctx context.Context, req *api.CrosDevicesHostnamesRequest) (rsp *api.CrosDevicesHostnamesResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	assets, err := datastore.GetAllDevices(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var hostnames []string
+	for _, a := range assets {
+		hostnames = append(hostnames, a.Entity.Hostname)
+	}
+	response := &api.CrosDevicesHostnamesResponse{
+		Hostnames: hostnames,
+	}
+	return response, err
+}
