@@ -22,6 +22,30 @@
       "revId": "cafc0509b06911dda35d071ea8c7b98ec539353a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac09293_a2f9b552",
+        "filename": "go/src/infra/cmd/stable_version2/internal/cmd/validateconfig/internal/querygs/whitelist.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-06-11T05:41:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "431ed817_ada00e1e",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "cafc0509b06911dda35d071ea8c7b98ec539353a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
