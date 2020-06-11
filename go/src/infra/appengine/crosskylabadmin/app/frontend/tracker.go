@@ -16,16 +16,23 @@ package frontend
 
 import (
 	"fmt"
+	"net/http"
 	"sync"
 
+	"go.chromium.org/gae/service/info"
+	authclient "go.chromium.org/luci/auth"
+	gitilesapi "go.chromium.org/luci/common/api/gitiles"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
 
+	invV2_api "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
@@ -95,31 +102,38 @@ func (tsi *TrackerServerImpl) PushBotsForAdminAuditTasks(ctx context.Context, re
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
-
-	cfg := config.Get(ctx)
-	sc, err := tsi.newSwarmingClient(ctx, cfg.Swarming.Host)
+	ic, err := getInventoryV2Client(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+		return nil, err
 	}
-
-	// Schedule audit tasks to ready DUTs.
-	dims := make(strpair.Map)
-	dims[clients.DutStateDimensionKey] = []string{"ready"}
-	bots, err := sc.ListAliveBotsInPool(ctx, cfg.Swarming.BotPool, dims)
+	err = pushBotsForAdminAuditTasks(ctx, ic)
 	if err != nil {
-		reason := fmt.Sprintf("failed to list alive cros bots")
-		return nil, errors.Annotate(err, reason).Err()
+		return nil, err
 	}
-	logging.Infof(ctx, "successfully get %d alive cros bots.", len(bots))
+	return &fleet.PushBotsForAdminAuditTasksResponse{}, nil
+}
+
+func pushBotsForAdminAuditTasks(ctx context.Context, ic invV2_api.InventoryClient) (err error) {
+	devices, err := ic.ListCrosDevices(ctx, &invV2_api.ListCrosDevicesRequest{})
+	if err != nil {
+		return errors.Annotate(err, "failed to get list of devices").Err()
+	}
+	const botIDPrefix = "crossk-"
+	botIDs := make([]string, len(devices.Hostnames))
+	for i, hostname := range devices.Hostnames {
+		id := botIDPrefix + hostname
+		logging.Infof(ctx, "BOT: %s - Will be audited", id)
+		botIDs[i] = id
+	}
+	logging.Infof(ctx, "successfully get %d alive cros bots.", len(botIDs))
 
 	// Parse BOT id to schedule tasks for readability.
-	botIDs := identifyBotsForAudit(ctx, bots)
 	err = clients.PushAuditDUTs(ctx, botIDs)
 	if err != nil {
 		logging.Infof(ctx, "failed push audit bots: %v", err)
-		return nil, errors.New("failed to push audit bots")
+		return errors.New("failed to push audit bots")
 	}
-	return &fleet.PushBotsForAdminAuditTasksResponse{}, nil
+	return nil
 }
 
 // PushRepairJobsForLabstations implements the fleet.Tracker.pushLabstationsForRepair() method.
@@ -283,25 +297,6 @@ func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) (re
 	return repairBOTs, resetBOTs
 }
 
-// identifyBotsForAudit identifies duts to run admin audit.
-func identifyBotsForAudit(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) []string {
-	botIDs := make([]string, 0, len(bots))
-	for _, b := range bots {
-		dims := swarming_utils.DimensionsMap(b.Dimensions)
-		os, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.DutOSDimensionKey)
-		if err != nil || os == "OS_TYPE_LABSTATION" {
-			continue
-		}
-		id, err := swarming_utils.ExtractSingleValuedDimension(dims, clients.BotIDDimensionKey)
-		if err != nil {
-			logging.Warningf(ctx, "failed to obtain BOT id for bot %q", b.BotId)
-			continue
-		}
-		botIDs = append(botIDs, id)
-	}
-	return botIDs
-}
-
 // identifyLabstationsForRepair identifies labstations that need repair.
 func identifyLabstationsForRepair(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) []string {
 	botIDs := make([]string, 0, len(bots))
@@ -324,4 +319,24 @@ func identifyLabstationsForRepair(ctx context.Context, bots []*swarming.Swarming
 		botIDs = append(botIDs, id)
 	}
 	return botIDs
+}
+
+func getInventoryV2Client(ctx context.Context) (invV2_api.InventoryClient, error) {
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(authclient.OAuthScopeEmail, gitilesapi.OAuthScope))
+	if err != nil {
+		return nil, errors.Annotate(err, "new gitiles client as self").Err()
+	}
+	// t, err := auth.GetRPCTransport(ctx, auth.AsCredentialsForwarder)
+	// if err != nil {
+	// 	return nil, errors.Annotate(err, "failed to get RPC transport to inventory service").Err()
+	// }
+	host := config.Get(ctx).InventoryProvider.GetHost()
+	ic := invV2_api.NewInventoryPRPCClient(&prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: host,
+		Options: &prpc.Options{
+			UserAgent: fmt.Sprintf("%s/%s", info.AppID(ctx), info.VersionID(ctx)),
+		},
+	})
+	return ic, nil
 }
