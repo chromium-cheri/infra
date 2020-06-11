@@ -1,0 +1,46 @@
+Path to a file containing Machine specification in JSON format.
+This file must contain one Machine JSON message
+
+Example Browser Lab Machine:
+{
+	"name": "machine-BROWSERLAB-example",
+	"location": {
+		"lab": "LAB_DATACENTER_MTV97",
+		"rack": "RackName"
+	},
+	"chromeBrowserMachine": {
+		"displayName": "ax105-34-230",
+		"chromePlatform": "Dell R230",
+		"nics": ["ax105-34-230-eth0"],
+		"kvmInterface": {
+			"kvm": "kvm.mtv97",
+			"port": 34
+		},
+		"rpmInterface": {
+			"rpm": "rpm.mtv97",
+			"port": 65
+		},
+		"drac": "ax105-34-230-drac",
+		"deploymentTicket": "846026"
+	},
+	"realm": "Browserlab"
+}
+
+Example OS Lab Machine:
+{
+	"name": "machine-OSLAB-example",
+	"location": {
+		"lab": "LAB_CHROME_ATLANTA",
+		"aisle": "1",
+		"row": "2",
+		"rack": "Rack-42",
+		"rackNumber": "42",
+		"shelf": "3",
+		"position": "5"
+	},
+	"chromeosMachine": {},
+	"realm": "OSlab"
+}
+
+The protobuf definition of Machine is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/machine.proto#19
