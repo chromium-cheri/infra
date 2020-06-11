@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28e16058_de723f0c",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-11T16:29:03Z",
+      "side": 1,
+      "message": "hm... I\u0027m wonder if it would make sense to just have a separate set of docker containers rather than shoehorning everything into one? Mucking with the pythonpath inside the container feels a bit circuitous 😊",
+      "range": {
+        "startLine": 203,
+        "startChar": 20,
+        "endLine": 203,
+        "endChar": 27
+      },
+      "revId": "481e3bca0246f61464af7d03a64a9ac9b7db8d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
