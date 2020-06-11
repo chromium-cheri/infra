@@ -13,6 +13,7 @@ import unittest
 
 import settings
 
+from framework import exceptions
 from framework import framework_constants
 from framework import framework_helpers
 from framework import permissions
@@ -535,6 +536,33 @@ class HelpersTest(unittest.TestCase):
     self.assertEqual('2, b/123, 3, b/789', parsed_blockers.entered_str)
     self.assertEqual([100002, 100003], parsed_blockers.iids)
     self.assertEqual(['b/123', 'b/789'], parsed_blockers.federated_ref_strings)
+
+  def testAssertValidIssueChanges_Valid(self):
+    """We can assert when deltas are valid for issues."""
+    issue_1 = _Issue('chicken', 1, 'summary', 'Available')
+    delta_1 = tracker_pb2.IssueDelta(merged_into=78901)
+
+    issue_2 = _Issue('chicken', 2, 'summary', 'Available')
+    delta_2 = tracker_pb2.IssueDelta(blocked_on_add=[78901])
+
+    issue_delta_pairs = [(issue_1, delta_1), (issue_2, delta_2)]
+    tracker_helpers.AssertValidIssueChanges(issue_delta_pairs)
+
+  def testAssertValidIssueChanges_Invalid(self):
+    """We can raise exceptions when deltas are not valid for issues. """
+    issue_1 = _Issue('chicken', 1, 'summary', 'Available')
+    delta_1 = tracker_pb2.IssueDelta(merged_into=issue_1.issue_id)
+
+    issue_2 = _Issue('chicken', 2, 'summary', 'Available')
+    delta_2 = tracker_pb2.IssueDelta(blocked_on_add=[issue_2.issue_id])
+
+    issue_delta_pairs = [(issue_1, delta_1)]
+    with self.assertRaises(exceptions.InputException):
+      tracker_helpers.AssertValidIssueChanges(issue_delta_pairs)
+
+    issue_delta_pairs = [(issue_2, delta_2)]
+    with self.assertRaises(exceptions.InputException):
+      tracker_helpers.AssertValidIssueChanges(issue_delta_pairs)
 
   def testIsValidIssueOwner(self):
     project = project_pb2.Project()
