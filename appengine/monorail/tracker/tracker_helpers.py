@@ -481,6 +481,18 @@ def PairDerivedValuesWithRuleExplanations(
           warnings_and_why, errors_and_why)
 
 
+def AssertValidIssueChanges(issue_delta_pairs):
+  # type: (Tuple[Issue, IssueDelta]) -> None
+  """Assert that the delta changes are valid for each paired issue."""
+
+  for issue, delta in issue_delta_pairs:
+    if delta.merged_into and issue.issue_id == delta.merged_into:
+      raise exceptions.InputException('Cannot merge an issue into itself')
+    if (issue.issue_id in set(delta.blocked_on_add)) or (issue.issue_id in set(
+        delta.blocking_add)):
+      raise exceptions.InputException('Cannot block an issue on itself')
+
+
 def IsValidIssueOwner(cnxn, project, owner_id, services):
   """Return True if the given user ID can be an issue owner.
 
