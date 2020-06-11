@@ -14,6 +14,8 @@ import (
 
 	"cloud.google.com/go/pubsub"
 	"go.chromium.org/luci/common/logging"
+
+	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
 const progName = "result_flow"
@@ -45,4 +47,20 @@ func loadMessages(ctx context.Context, msgs []*pubsub.Message) map[int64]*pubsub
 		bmsg[bID] = msg
 	}
 	return bmsg
+}
+
+func loadBuilds(ctx context.Context, builds []*pb.Build) map[int64]*pb.Build {
+	bbuild := make(map[int64]*pb.Build, len(builds))
+	for _, v := range builds {
+		bbuild[v.Id] = v
+	}
+	return bbuild
+}
+
+func getBuildIDList(bmsg map[int64]*pubsub.Message) []int64 {
+	var res []int64
+	for k := range bmsg {
+		res = append(res, k)
+	}
+	return res
 }
