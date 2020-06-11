@@ -12,11 +12,13 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/result_flow/internal/bb"
 	"infra/cros/cmd/result_flow/internal/message"
 	"infra/cros/cmd/result_flow/internal/site"
+	"infra/cros/cmd/result_flow/internal/transform"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
@@ -83,12 +85,20 @@ func (c *ctpFlowRun) innerRun(a subcommands.Application, args []string, env subc
 	}
 	builds, err := bc.GetTargetBuilds(c.bIDs)
 	c.bbuild = loadBuilds(ctx, builds)
+
 	// TODO(linxinan): Next CL will call BB to get those builds.
 	// At this stage, the subcommand print out the build ID and
 	// its status from Buildbucket.
 	fmt.Fprintf(a.GetOut(), "Get below builds from Buildbucket: \n")
 	for bID, build := range c.bbuild {
 		fmt.Fprintf(a.GetOut(), "CTP build %d, status: %s\n", bID, build.Status)
+		cBuild, err := transform.LoadRawBuildBucketResp(ctx, build)
+		if err != nil {
+			logging.Errorf(ctx, "Failed to extract data from build: %v", err)
+		}
+		for _, t := range cBuild.ToTestPlanRuns(ctx) {
+			fmt.Fprintf(a.GetOut(), "CTP build %d: %v", bID, t)
+		}
 		c.bmsg[bID].Ack()
 	}
 	return nil
