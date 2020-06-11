@@ -1,0 +1,11 @@
+Path to a file containing Switch specification in JSON format.
+This file must contain one Switch JSON message
+
+Switch Example :
+{
+    "name": "switch-test-example",
+    "capacityPort": 456
+}
+
+The protobuf definition of Switch is part of
+https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto#71

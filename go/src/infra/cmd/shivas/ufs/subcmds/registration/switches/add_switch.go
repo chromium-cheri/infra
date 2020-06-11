@@ -11,6 +11,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
+	"infra/cmd/shivas/files"
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
@@ -32,16 +33,7 @@ var AddSwitchCmd = &subcommands.Command{
 		c := &addSwitch{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
-		c.Flags.StringVar(&c.newSpecsFile, "f", "",
-			`Path to a file containing Switch specification in JSON format.
-This file must contain one Switch JSON message.
- Example : {
-	"name": "switch-test-example",
-	"capacityPort": 456
- }
-
-The protobuf definition of Switch is part of
-https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/peripherals.proto#71`)
+		c.Flags.StringVar(&c.newSpecsFile, "f", "", files.GetAssetString("switch.txt"))
 		c.Flags.BoolVar(&c.json, "j", false, `interpret the input file as a JSON file.`)
 		c.Flags.BoolVar(&c.interactive, "i", false, "enable interactive mode for input")
 		return c
