@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50694398_36798b42",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-11T23:00:34Z",
+      "side": 1,
+      "message": "yes, I did not put thought into naming in the outline CL.",
+      "parentUuid": "c898cb0c_27e9690b",
+      "range": {
+        "startLine": 1262,
+        "startChar": 4,
+        "endLine": 1262,
+        "endChar": 26
+      },
+      "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d90e22c2_c7331b66",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2020-06-11T21:50:24Z",
       "side": 1,
       "message": "Just providing a readability datapoint of me: I\u0027m struggling to understand why the second element in the returned tuple is an array of array of issues.",
+      "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63a6eaf6_557f2609",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-11T23:00:34Z",
+      "side": 1,
+      "message": "as in \"for what reason do we need to group them\"?\nWe need to be able to know which group of issues is associated with which unique IssueDelta",
+      "parentUuid": "d90e22c2_c7331b66",
       "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -56,6 +98,24 @@
       "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c103daa7_e2625d46",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-11T23:00:34Z",
+      "side": 1,
+      "message": "yeah \npretty sure these work because of the __eq__ methods that come with the message classes",
+      "parentUuid": "a75f7770_2ac5a9ab",
+      "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
