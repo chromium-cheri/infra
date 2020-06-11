@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "3d926c73_b130ba36",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T23:55:32Z",
+      "side": 1,
+      "message": "Yeah, GroupIssueDelta sounds like issue deltas are grouped, but instead we\u0027re grouping issues, hence my confusion.\nMaybe naming the method `GroupIssuesByDeltas` would help?\nI\u0027m getting to be too rambly.",
+      "parentUuid": "63a6eaf6_557f2609",
+      "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a75f7770_2ac5a9ab",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 3
