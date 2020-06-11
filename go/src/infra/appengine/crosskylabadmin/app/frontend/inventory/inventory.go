@@ -442,6 +442,7 @@ func (is *ServerImpl) PushInventoryToQueen(ctx context.Context, req *fleet.PushI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+
 	cfg := config.Get(ctx).Inventory
 	if cfg.QueenService == "" {
 		return &fleet.PushInventoryToQueenResponse{}, nil
