@@ -123,6 +123,11 @@ func (c *bbSkylabClient) LaunchTask(ctx context.Context, args *request.Args) (sk
 	}
 	resp, err := c.bbClient.ScheduleBuild(ctx, req)
 	if err != nil {
+		// Prefer context.DeadlineExceeded to status.Error(codes.DeadlineExceeded)
+		// to be consistent with methods that use non-grpc Swarming client.
+		if ctx.Err() != nil {
+			err = ctx.Err()
+		}
 		return "", errors.Annotate(err, "launch task for %s", args.TestRunnerRequest.GetTest().GetAutotest().GetName()).Err()
 	}
 	tr := skylab.NewTaskReference()
@@ -154,6 +159,11 @@ func (c *bbSkylabClient) FetchResults(ctx context.Context, t skylab.TaskReferenc
 	}
 	b, err := c.bbClient.GetBuild(ctx, req)
 	if err != nil {
+		// Prefer context.DeadlineExceeded to status.Error(codes.DeadlineExceeded)
+		// to be consistent with methods that use non-grpc Swarming client.
+		if ctx.Err() != nil {
+			err = ctx.Err()
+		}
 		return nil, errors.Annotate(err, "fetch results for build %d", task.bbID).Err()
 	}
 
