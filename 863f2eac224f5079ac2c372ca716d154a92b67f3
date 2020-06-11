@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c898cb0c_27e9690b",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T21:50:24Z",
+      "side": 1,
+      "message": "Is this the name you want to stick with? Just calling out that it\u0027s different from the outline CL.",
+      "range": {
+        "startLine": 1262,
+        "startChar": 4,
+        "endLine": 1262,
+        "endChar": 26
+      },
+      "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d90e22c2_c7331b66",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T21:50:24Z",
+      "side": 1,
+      "message": "Just providing a readability datapoint of me: I\u0027m struggling to understand why the second element in the returned tuple is an array of array of issues.",
+      "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a75f7770_2ac5a9ab",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1283,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T21:50:24Z",
+      "side": 1,
+      "message": "Question mostly due to my non-expertise in PythoN:\nIssueDelta can be directly compared despite being a proto message? We don\u0027t need to hash into primitive before comparing and finding?",
+      "revId": "863f2eac224f5079ac2c372ca716d154a92b67f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
