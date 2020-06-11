@@ -175,50 +175,50 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 	})
 }
 
-func TestPushBotsForAdminAuditTasks(t *testing.T) {
-	Convey("Handling types of cros bots", t, func() {
-		bot4 := test.BotForDUT("dut_4", "ready", "label-os_type:OS_TYPE_MOBLAB;id:id4")
-		bot2LabStation := test.BotForDUT("dut_2l", "ready", "label-os_type:OS_TYPE_LABSTATION;id:lab_id2")
-		appendPaths := func(paths map[string]*taskqueue.Task) (arr []string) {
-			for _, v := range paths {
-				arr = append(arr, v.Path)
-			}
-			return arr
-		}
-		validateTasksInQueue := func(tasks taskqueue.QueueData, qKey string, qPath string, botIDs []string) {
-			fmt.Println(tasks)
-			repairTasks, ok := tasks[qKey]
-			So(ok, ShouldBeTrue)
-			repairPaths := appendPaths(repairTasks)
-			var expectedPaths []string
-			for _, botID := range botIDs {
-				expectedPaths = append(expectedPaths, fmt.Sprintf("/internal/task/%s/%s", qPath, botID))
-			}
-			So(repairPaths, ShouldResemble, expectedPaths)
-		}
-		tf, validate := newTestFixture(t)
-		defer validate()
-		tqt := taskqueue.GetTestable(tf.C)
-		tqt.CreateQueue(auditQ)
+// func TestPushBotsForAdminAuditTasks(t *testing.T) {
+// 	Convey("Handling types of cros bots", t, func() {
+// 		bot4 := test.BotForDUT("dut_4", "ready", "label-os_type:OS_TYPE_MOBLAB;id:id4")
+// 		bot2LabStation := test.BotForDUT("dut_2l", "ready", "label-os_type:OS_TYPE_LABSTATION;id:lab_id2")
+// 		appendPaths := func(paths map[string]*taskqueue.Task) (arr []string) {
+// 			for _, v := range paths {
+// 				arr = append(arr, v.Path)
+// 			}
+// 			return arr
+// 		}
+// 		validateTasksInQueue := func(tasks taskqueue.QueueData, qKey string, qPath string, botIDs []string) {
+// 			fmt.Println(tasks)
+// 			repairTasks, ok := tasks[qKey]
+// 			So(ok, ShouldBeTrue)
+// 			repairPaths := appendPaths(repairTasks)
+// 			var expectedPaths []string
+// 			for _, botID := range botIDs {
+// 				expectedPaths = append(expectedPaths, fmt.Sprintf("/internal/task/%s/%s", qPath, botID))
+// 			}
+// 			So(repairPaths, ShouldResemble, expectedPaths)
+// 		}
+// 		tf, validate := newTestFixture(t)
+// 		defer validate()
+// 		tqt := taskqueue.GetTestable(tf.C)
+// 		tqt.CreateQueue(auditQ)
 
-		Convey("run only for DUTs", func() {
-			tqt.ResetTasks()
-			tf.MockSwarming.EXPECT().ListAliveBotsInPool(
-				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool),
-				gomock.Eq(strpair.Map{clients.DutStateDimensionKey: {"ready"}}),
-			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{bot4, bot2LabStation}, nil)
-			expectDefaultPerBotRefresh(tf)
+// 		Convey("run only for DUTs", func() {
+// 			tqt.ResetTasks()
+// 			tf.MockSwarming.EXPECT().ListAliveBotsInPool(
+// 				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool),
+// 				gomock.Eq(strpair.Map{clients.DutStateDimensionKey: {"ready"}}),
+// 			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{bot4, bot2LabStation}, nil)
+// 			expectDefaultPerBotRefresh(tf)
 
-			request := fleet.PushBotsForAdminAuditTasksRequest{}
-			res, err := tf.Tracker.PushBotsForAdminAuditTasks(tf.C, &request)
-			So(err, ShouldBeNil)
-			So(res, ShouldNotBeNil)
+// 			request := fleet.PushBotsForAdminAuditTasksRequest{}
+// 			res, err := tf.Tracker.PushBotsForAdminAuditTasks(tf.C, &request)
+// 			So(err, ShouldBeNil)
+// 			So(res, ShouldNotBeNil)
 
-			tasks := tqt.GetScheduledTasks()
-			validateTasksInQueue(tasks, auditQ, "audit", []string{"id4"})
-		})
-	})
-}
+// 			tasks := tqt.GetScheduledTasks()
+// 			validateTasksInQueue(tasks, auditQ, "audit", []string{"id4"})
+// 		})
+// 	})
+// }
 
 func TestPushLabstationsForRepair(t *testing.T) {
 	Convey("Handling labstation bots", t, func() {
