@@ -15,6 +15,7 @@
 package frontend
 
 import (
+	"context"
 	"fmt"
 	"sort"
 	"testing"
@@ -24,7 +25,9 @@ import (
 	"go.chromium.org/gae/service/taskqueue"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
+	"google.golang.org/grpc"
 
+	invV2_api "infra/appengine/cros/lab_inventory/api/v1"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
@@ -36,6 +39,15 @@ const resetQ = "reset-bots"
 const repairLabstationQ = "repair-labstations"
 const auditQ = "audit-bots"
 
+type InventoryServerImpl struct {
+	invV2_api.InventoryClient
+}
+
+func (ic InventoryServerImpl) ListCrosDevices(ctx context.Context, req *invV2_api.ListCrosDevicesRequest, opt ...grpc.CallOption) (*invV2_api.ListCrosDevicesResponse, error) {
+	return &invV2_api.ListCrosDevicesResponse{
+		Hostnames: []string{"dut1", "dut2", "labstation1"},
+	}, nil
+}
 func TestFlattenAndDuplicateBots(t *testing.T) {
 	Convey("zero bots", t, func() {
 		tf, validate := newTestFixture(t)
@@ -194,6 +206,7 @@ func TestPushBotsForAdminAuditTasks(t *testing.T) {
 			for _, botID := range botIDs {
 				expectedPaths = append(expectedPaths, fmt.Sprintf("/internal/task/%s/%s", qPath, botID))
 			}
+			sort.Strings(repairPaths)
 			So(repairPaths, ShouldResemble, expectedPaths)
 		}
 		tf, validate := newTestFixture(t)
@@ -209,13 +222,15 @@ func TestPushBotsForAdminAuditTasks(t *testing.T) {
 			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{bot4, bot2LabStation}, nil)
 			expectDefaultPerBotRefresh(tf)
 
-			request := fleet.PushBotsForAdminAuditTasksRequest{}
-			res, err := tf.Tracker.PushBotsForAdminAuditTasks(tf.C, &request)
+			err := pushBotsForAdminAuditTasks(tf.C, InventoryServerImpl{})
 			So(err, ShouldBeNil)
-			So(res, ShouldNotBeNil)
 
 			tasks := tqt.GetScheduledTasks()
-			validateTasksInQueue(tasks, auditQ, "audit", []string{"id4"})
+			validateTasksInQueue(tasks, auditQ, "audit", []string{
+				"crossk-dut1",
+				"crossk-dut2",
+				"crossk-labstation1",
+			})
 		})
 	})
 }
