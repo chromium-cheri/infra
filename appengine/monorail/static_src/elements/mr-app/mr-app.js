@@ -226,8 +226,11 @@ export class MrApp extends connectStore(LitElement) {
       // TODO(https://crbug.com/monorail/7238): Migrate userv0 calls to v3 API.
       store.dispatch(userv0.fetch(this.userDisplayName));
 
-      // Typically we would prefer 'users/<userId>' instead.
-      store.dispatch(users.fetch(`users/${this.userDisplayName}`));
+      // We only want to send the V3 request if there is a non-empty value.
+      if (this.userDisplayName) {
+        // Typically we would prefer 'users/<userId>' instead.
+        store.dispatch(users.fetch(`users/${this.userDisplayName}`));
+      }
     }
 
     if (changedProperties.has('pageTitle')) {
