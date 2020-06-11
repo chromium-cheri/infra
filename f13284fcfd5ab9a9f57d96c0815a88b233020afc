@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "83e15d56_9daa9ae3",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-11T16:38:14Z",
+      "side": 1,
+      "message": "No problem; avoiding round-trip is understandable, timezones are hard, sleep is for weak flesh creatures.",
+      "parentUuid": "ee05a43e_ac064788",
+      "range": {
+        "startLine": 379,
+        "startChar": 5,
+        "endLine": 379,
+        "endChar": 11
+      },
+      "revId": "f13284fcfd5ab9a9f57d96c0815a88b233020afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4364566f_de3bd613",
         "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I don\u0027t see that the install*python script builds libffi. We do build a _target_ libffi up on line 77, but that doesn\u0027t help with making it available to the host python3 build.\n\nI did run into an issue right away when I built libffi as dynamic, which is why I added --disable-shared to the configure invocation in install-06-libffi.sh.",
       "parentUuid": "4364566f_de3bd613",
+      "range": {
+        "startLine": 133,
+        "startChar": 34,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "f13284fcfd5ab9a9f57d96c0815a88b233020afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbc5adf_1c94f043",
+        "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2020-06-11T16:38:14Z",
+      "side": 1,
+      "message": "Ah, ok, I missed --disable-shared somehow. This sounds fine.",
+      "parentUuid": "9d466048_075a8bbd",
       "range": {
         "startLine": 133,
         "startChar": 34,
