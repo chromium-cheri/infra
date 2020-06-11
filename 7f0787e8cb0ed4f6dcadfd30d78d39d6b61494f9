@@ -22,6 +22,30 @@
       "revId": "7f0787e8cb0ed4f6dcadfd30d78d39d6b61494f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "460a772e_d5e0ee31",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/configuration/machinelseprototype/list_machine_lse_prototype.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-11T18:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f5b643_413c9961",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 15
+      },
+      "revId": "7f0787e8cb0ed4f6dcadfd30d78d39d6b61494f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
