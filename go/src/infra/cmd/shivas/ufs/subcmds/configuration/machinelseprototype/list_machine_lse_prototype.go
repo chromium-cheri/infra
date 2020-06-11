@@ -29,11 +29,11 @@ var ListMachinelsePrototypeCmd = &subcommands.Command{
 	./shivas machinelseprototype ls -n 50
 	Fetches 50 items and prints the output in table format
 
+	./shivas machinelseprototype ls -lab acs
+	Fetches only ACS lab items and prints the output in table format
+
 	./shivas machinelseprototype ls -json
 	Fetches 100 items and prints the output in JSON format
-
-	./shivas machinelseprototype ls -n 50 -json
-	Fetches 50 items and prints the output in JSON format
 	`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &listMachinelsePrototype{}
@@ -43,6 +43,10 @@ var ListMachinelsePrototypeCmd = &subcommands.Command{
 			`number of items to get. The service may return fewer than this value. If unspecified, at most 100 items will be returned.
 The maximum value is 1000; values above 1000 will be coerced to 1000.`)
 		c.Flags.BoolVar(&c.json, "json", false, `print output in JSON format`)
+		c.Flags.StringVar(&c.labFilter, "lab", "", "lab name to filter the results.\n"+
+			"acs for ACS lab MachineLSEPrototypes\n"+
+			"atl for ATL lab MachineLSEPrototypes\n"+
+			"browser for Browser lab MachineLSEPrototytpes")
 		return c
 	},
 }
@@ -53,6 +57,7 @@ type listMachinelsePrototype struct {
 	envFlags  site.EnvFlags
 	pageSize  int
 	json      bool
+	labFilter string
 }
 
 func (c *listMachinelsePrototype) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -75,11 +80,16 @@ func (c *listMachinelsePrototype) innerRun(a subcommands.Application, args []str
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions,
 	})
+	var filter string
+	if c.labFilter != "" {
+		filter = "lab" + ":" + c.labFilter
+	}
 	var pageToken string
 	for {
 		req := &UfleetAPI.ListMachineLSEPrototypesRequest{
 			PageSize:  int32(c.pageSize),
 			PageToken: pageToken,
+			Filter:    filter,
 		}
 		res, err := ic.ListMachineLSEPrototypes(ctx, req)
 		if err != nil {
