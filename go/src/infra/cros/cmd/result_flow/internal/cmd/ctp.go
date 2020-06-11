@@ -5,17 +5,20 @@
 package cmd
 
 import (
-	"fmt"
+	"context"
 
+	"cloud.google.com/go/bigquery"
 	"cloud.google.com/go/pubsub"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
+	lbq "go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/result_flow/internal/bb"
+	"infra/cros/cmd/result_flow/internal/bq"
 	"infra/cros/cmd/result_flow/internal/message"
 	"infra/cros/cmd/result_flow/internal/site"
 	"infra/cros/cmd/result_flow/internal/transform"
@@ -86,20 +89,33 @@ func (c *ctpFlowRun) innerRun(a subcommands.Application, args []string, env subc
 	builds, err := bc.GetTargetBuilds(c.bIDs)
 	c.bbuild = loadBuilds(ctx, builds)
 
-	// TODO(linxinan): Next CL will call BB to get those builds.
-	// At this stage, the subcommand print out the build ID and
-	// its status from Buildbucket.
-	fmt.Fprintf(a.GetOut(), "Get below builds from Buildbucket: \n")
+	bqClient := bq.NewInserter(ctx, c.envFlags.Env().TestPlanResult.BQ, authOpts)
+	if err != nil {
+		return errors.Annotate(err, "failed to Bigquery client").Err()
+	}
 	for bID, build := range c.bbuild {
-		fmt.Fprintf(a.GetOut(), "CTP build %d, status: %s\n", bID, build.Status)
-		cBuild, err := transform.LoadRawBuildBucketResp(ctx, build)
-		if err != nil {
-			logging.Errorf(ctx, "Failed to extract data from build: %v", err)
+		ctpBuild, err := transform.LoadRawBuildBucketResp(ctx, build)
+		if ctpBuild == nil {
+			logging.Errorf(ctx, "Failed to transform build: %d, error: %v", bID, err)
+			c.bmsg[bID].Ack()
+			continue
 		}
-		for _, t := range cBuild.ToTestPlanRuns(ctx) {
-			fmt.Fprintf(a.GetOut(), "CTP build %d: %v", bID, t)
+		if err := toBigquery(ctx, bqClient, ctpBuild); err != nil {
+			logging.Errorf(ctx, "failed to upload build data to Bigquery: %v", err)
+			continue
 		}
+		logging.Infof(ctx, "Ack build %d", bID)
 		c.bmsg[bID].Ack()
 	}
 	return nil
+}
+
+func toBigquery(ctx context.Context, c bq.Inserter, b transform.Build) error {
+	var rows []bigquery.ValueSaver
+	c.NewChannel(ctx)
+	for _, t := range b.ToTestPlanRuns(ctx) {
+		rows = append(rows, &lbq.Row{Message: t, InsertID: t.GetUid()})
+	}
+	defer c.CloseAndDrain(ctx)
+	return c.Insert(ctx, rows...)
 }
