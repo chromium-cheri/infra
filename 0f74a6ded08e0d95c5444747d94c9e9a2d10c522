@@ -22,6 +22,30 @@
       "revId": "0f74a6ded08e0d95c5444747d94c9e9a2d10c522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cfbd64e_9590020b",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-11T06:53:55Z",
+      "side": 1,
+      "message": "Is there a proto to define this all_programs_config.json?",
+      "parentUuid": "009cb642_bfff940b",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "0f74a6ded08e0d95c5444747d94c9e9a2d10c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
