@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19038a0e_ffc58848",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T20:29:52Z",
+      "side": 1,
+      "message": "About method naming:\nIIUC the outline names this method `ValidateIssueChanges`\nThough I like that it starts with `Assert` similar to `_AssertUserCanModifyIssues`\n\nI don\u0027t have a GREAT suggestion, but perhaps something like `assert changes are valid`. I\u0027m suggesting that for consistency sake with `assert user can modify issues`: assert-subject-verb action/adjective",
+      "range": {
+        "startLine": 1262,
+        "startChar": 4,
+        "endLine": 1262,
+        "endChar": 27
+      },
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0343a2a6_9cbe289f",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T20:29:52Z",
+      "side": 1,
+      "message": "The `Implementing ModifyIssues` doc does not talk about the specifics of validating issue change, but this seems relevant here:\n`# If the owner changed, it must be a project member` \nhttps://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/businesslogic/work_env.py;l\u003d1484",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d1b681_dca41d14",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T20:29:52Z",
+      "side": 1,
+      "message": "Just a thought, no necessary action, but do want to hear your response:\nIn both the current world and your proposal applying filter rules happen AFTER validating change and during the actual change itself.\nI would think that any filter rules that result in an error should be used in a method titled *validate*.",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
