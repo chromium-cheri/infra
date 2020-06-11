@@ -116,6 +116,24 @@
       "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101f8475_dc24704d",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-11T23:05:09Z",
+      "side": 1,
+      "message": "I probably didn\u0027t phrase my original statement correctly:\nI believe (not strongthly though) that checking filter rules that raise exceptions should be included in  this validate method. What do you think?",
+      "parentUuid": "4e7f160f_5302205c",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
