@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "681a8a8e_dc77335a",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-11T22:58:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19038a0e_ffc58848",
+      "range": {
+        "startLine": 1262,
+        "startChar": 4,
+        "endLine": 1262,
+        "endChar": 27
+      },
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0343a2a6_9cbe289f",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "a772738c_8b4d9570",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-11T22:58:25Z",
+      "side": 1,
+      "message": "nice catch, thanks",
+      "parentUuid": "0343a2a6_9cbe289f",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15d1b681_dca41d14",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7f160f_5302205c",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-11T22:58:25Z",
+      "side": 1,
+      "message": "if it\u0027s checking something and raising an exception I would name it Assert...()\nI don\u0027t see a difference between assert/validate. But I\u0027ve mostly seen Monorail codebase use \"assert\"",
+      "parentUuid": "15d1b681_dca41d14",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
