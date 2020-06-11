@@ -13,6 +13,7 @@ import unittest
 
 import settings
 
+from framework import exceptions
 from framework import framework_constants
 from framework import framework_helpers
 from framework import permissions
@@ -1508,3 +1509,41 @@ class EnumFieldHelpersTest(unittest.TestCase):
         ('basket', 'ld_3_docstring')
     ]
     self.assertEqual(expected, actual)
+
+
+class ModifyIssuesHelpersTest(unittest.TestCase):
+
+  def testAssertValidIssueChanges_Valid(self):
+    """We can assert when deltas are valid for issues."""
+    issue_1 = _Issue('chicken', 1, 'summary', 'Available')
+    delta_1 = tracker_pb2.IssueDelta(merged_into=78901)
+
+    issue_2 = _Issue('chicken', 2, 'summary', 'Available')
+    delta_2 = tracker_pb2.IssueDelta(blocked_on_add=[78901])
+
+    issue_3 = _Issue('chicken', 3, 'summary', 'Available')
+    delta_3 = tracker_pb2.IssueDelta()
+
+    issue_delta_pairs = [
+        (issue_1, delta_1), (issue_2, delta_2), (issue_3, delta_3)
+    ]
+    tracker_helpers.AssertValidIssueChanges(issue_delta_pairs)
+
+  def testAssertValidIssueChanges_Invalid(self):
+    """We can raise exceptions when deltas are not valid for issues. """
+    issue = _Issue('chicken', 1, 'summary', 'Available')
+
+    delta_1 = tracker_pb2.IssueDelta(merged_into=issue.issue_id)
+    issue_delta_pairs = [(issue, delta_1)]
+    with self.assertRaises(exceptions.InputException):
+      tracker_helpers.AssertValidIssueChanges(issue_delta_pairs)
+
+    delta_2 = tracker_pb2.IssueDelta(blocked_on_add=[issue.issue_id])
+    issue_delta_pairs = [(issue, delta_2)]
+    with self.assertRaises(exceptions.InputException):
+      tracker_helpers.AssertValidIssueChanges(issue_delta_pairs)
+
+    delta_3 = tracker_pb2.IssueDelta(blocking_add=[issue.issue_id])
+    issue_delta_pairs = [(issue, delta_3)]
+    with self.assertRaises(exceptions.InputException):
+      tracker_helpers.AssertValidIssueChanges(issue_delta_pairs)
