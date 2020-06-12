@@ -66,8 +66,8 @@ func CreateAuditTask(ctx context.Context, botID string) (string, error) {
 	if err != nil {
 		return "", errors.Annotate(err, "failed to obtain swarming client").Err()
 	}
-	expSec := int64(7200)          // 2 hours
-	execTimeoutSecs := int64(7200) // 2 hours
+	expSec := int64(14400)          // 4 hours
+	execTimeoutSecs := int64(21600) // 6 hours
 	taskURL, err := runTaskByBotID(ctx, at, sc, botID, expSec, execTimeoutSecs)
 	if err != nil {
 		return "", errors.Annotate(err, "fail to create audit task for %s", botID).Err()
