@@ -170,6 +170,24 @@
       "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a34143d_1c27d39e",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-12T01:30:48Z",
+      "side": 1,
+      "message": "ahh sorry!\nI did not realize we were talking about filter rule errors.\nYup I forgot about those, thanks for bringing up.\n\nWe\u0027ve never actually enforced them and we\u0027ve only used it to show some message below the form.\nSo IIUC currently rule errors are functionally equivalent to warnings.\n\nI agree v3 would be a great time to actually start enforcing this.\n\nSo response to your very first comment:\nI was initially leaning towards putting that rule error enforcement under this method.\nBut that requires calculating whether or not a rule applies to an issue twice, once during AssertValidIssueChanges and once when we actually want to ApplyFilterRules.\nAlso ApplyFilterRules expects an issue that already has the `delta` applied to it first.\nSo checking for rule errors in this order would be even more complicated.\n\nSo I\u0027m leaning very strongly towards doing this enforcement at the ApplyFilterRules stage. I think the small con of \"we\u0027re separating issue change validating into two places\" is greatly outweighed by the two pros I see:\n1) less complicated code\n2) we get to group code for Rule code in one place rather than have it happen in both the ValidateIssueChange and ApplytFilterRules\n\n\nI\u0027ve added a not in the docstring to call out that we don\u0027t consider FilterRules in this method.",
+      "parentUuid": "4a0f3f9c_abe29659",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
