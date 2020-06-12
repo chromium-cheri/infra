@@ -16,6 +16,29 @@
       "revId": "9e6db82766f58ae47d978b65c914e36532fe9a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a074e47_9aea3610",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-12T00:00:05Z",
+      "side": 1,
+      "message": "Ideally, it should be one parameter here, user can specify if they want hostnames only or the full devices, e.g. \n\nmessage  ListCrosDevicesRequest{\n    bool hostname_only \u003d 1;\n}\n\nThen in implementation, highlight that hostname_only\u003dfalse is not implemented.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 32
+      },
+      "revId": "9e6db82766f58ae47d978b65c914e36532fe9a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
