@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "196dbcc9_f1c80073",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/common_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-12T04:29:34Z",
+      "side": 1,
+      "message": "goimports keeps adding these 😐",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "18626797cbf0aa63aefe25ce344f6ab74b176b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c57ff10b_128622d2",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-12T04:29:34Z",
+      "side": 1,
+      "message": "This is a preferred pattern in our code.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "18626797cbf0aa63aefe25ce344f6ab74b176b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
