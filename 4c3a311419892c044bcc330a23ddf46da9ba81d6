@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f899346_16699af5",
+        "filename": "go/src/infra/cmd/shivas/meta/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-12T20:21:34Z",
+      "side": 1,
+      "message": "Don\u0027t really need Sprintf here. Printf does formatting. Also could you make the timestamp format more readable? Add hypens, colons,. etc.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 120
+      },
+      "revId": "4c3a311419892c044bcc330a23ddf46da9ba81d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
