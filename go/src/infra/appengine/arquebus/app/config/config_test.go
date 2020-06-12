@@ -14,9 +14,10 @@ import (
 
 	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config/cfgclient"
 	cfgmem "go.chromium.org/luci/config/impl/memory"
-	"go.chromium.org/luci/config/server/cfgclient/backend/testconfig"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/arquebus/app/util"
 
@@ -55,13 +56,13 @@ func TestConfigUpdate(t *testing.T) {
 
 	Convey("config update works", t, func() {
 		configs := map[config.Set]cfgmem.Files{
-			"services/dev": {
+			"services/${appid}": {
 				configFile: `access_group: "a"`,
 			},
 		}
 
-		c := memory.UseWithAppID(context.Background(), "dev")
-		c = testconfig.WithCommonClient(c, cfgmem.New(configs))
+		c := memory.Use(context.Background())
+		c = cfgclient.Use(c, cfgmem.New(configs))
 
 		// No config yet.
 		_, _, err := fetch(c)
@@ -85,7 +86,7 @@ func TestConfigUpdate(t *testing.T) {
 		So(rev, ShouldEqual, "52dc3b8a9c7ba411119878adb83eadc1ea75d4f1")
 
 		// Config has changed.
-		configs["services/dev"][configFile] = `access_group: "b"`
+		configs["services/${appid}"][configFile] = `access_group: "b"`
 		So(Update(c), ShouldBeNil)
 
 		// Have the new config now.
@@ -93,6 +94,26 @@ func TestConfigUpdate(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(rev, ShouldEqual, "5216d18118d74e5913517b08178eb3d785a55f1d")
 		So(cfg.AccessGroup, ShouldEqual, "b")
+	})
+}
+
+func TestMiddleware(t *testing.T) {
+	t.Parallel()
+
+	Convey("loads config and updates context", t, func() {
+		c := memory.Use(context.Background())
+		c = cfgclient.Use(c, cfgmem.New(map[config.Set]cfgmem.Files{
+			"services/${appid}": {
+				configFile: `access_group: "a"`,
+			},
+		}))
+
+		So(Update(c), ShouldBeNil)
+
+		Middleware(&router.Context{Context: c}, func(c *router.Context) {
+			So(Get(c.Context).AccessGroup, ShouldEqual, "a")
+			So(GetConfigRevision(c.Context), ShouldEqual, "52dc3b8a9c7ba411119878adb83eadc1ea75d4f1")
+		})
 	})
 }
 

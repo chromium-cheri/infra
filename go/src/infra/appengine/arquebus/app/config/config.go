@@ -25,8 +25,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/config/server/cfgclient"
-	"go.chromium.org/luci/config/server/cfgclient/textproto"
+	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/router"
 
@@ -37,13 +36,14 @@ const (
 	configFile = "config.cfg"
 )
 
-// unique type to prevent assignment.
-type ctxKeyTypeConfig struct{}
-type ctxKeyTypeConfigMeta struct{}
+// A string with unique address used to store and retrieve context values.
+var ctxKeyConfig = "arquebus.config"
 
-// unique key used to store and retrieve context.
-var ctxKeyConfig = ctxKeyTypeConfig{}
-var ctxKeyConfigMeta = ctxKeyTypeConfigMeta{}
+// contextState is stored in the context under &ctxKeyConfig.
+type contextState struct {
+	config   *Config
+	revision string
+}
 
 // storedConfig holds a binary serialized copy of Config proto.
 type storedConfig struct {
@@ -63,10 +63,9 @@ func Update(c context.Context) error {
 	var meta config.Meta
 	err := cfgclient.Get(
 		c,
-		cfgclient.AsService,
-		cfgclient.CurrentServiceConfigSet(c),
+		"services/${appid}",
 		configFile,
-		textproto.Message(&cfg),
+		cfgclient.ProtoText(&cfg),
 		&meta,
 	)
 	if err != nil {
@@ -113,48 +112,34 @@ func fetch(c context.Context) (cfg *Config, rev string, err error) {
 	return cfg, ent.Revision, nil
 }
 
-// Get returns the config stored in the context.
+// Get returns the config stored in the context or panics.
 func Get(c context.Context) *Config {
-	return c.Value(ctxKeyConfig).(*Config)
+	return c.Value(&ctxKeyConfig).(*contextState).config
 }
 
 // Middleware loads the service config and installs it into the context.
 func Middleware(c *router.Context, next router.Handler) {
-	var cfg Config
-	var meta config.Meta
-	err := cfgclient.Get(
-		c.Context,
-		cfgclient.AsService,
-		cfgclient.CurrentServiceConfigSet(c.Context),
-		configFile,
-		textproto.Message(&cfg),
-		&meta,
-	)
+	cfg, rev, err := fetch(c.Context)
 	if err != nil {
 		logging.WithError(err).Errorf(c.Context, "could not load application config")
 		http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
 		return
 	}
-
-	c.Context = SetConfig(c.Context, &cfg)
-	c.Context = SetConfigMeta(c.Context, &meta)
+	c.Context = SetConfig(c.Context, cfg, rev)
 	next(c)
 }
 
-// SetConfig installs cfg into c.
-func SetConfig(c context.Context, cfg *Config) context.Context {
-	return context.WithValue(c, ctxKeyConfig, cfg)
+// SetConfig installs cfg and rev into c.
+func SetConfig(c context.Context, cfg *Config, rev string) context.Context {
+	return context.WithValue(c, &ctxKeyConfig, &contextState{
+		config:   cfg,
+		revision: rev,
+	})
 }
 
-// SetConfigMeta installs the Config.Meta into c.
-func SetConfigMeta(c context.Context, meta *config.Meta) context.Context {
-	return context.WithValue(c, ctxKeyConfigMeta, meta)
-}
-
-// GetConfigRevision returns the revision of the current config.
+// GetConfigRevision returns the revision of the current config or panics.
 func GetConfigRevision(c context.Context) string {
-	meta := c.Value(ctxKeyConfigMeta).(*config.Meta)
-	return meta.Revision
+	return c.Value(&ctxKeyConfig).(*contextState).revision
 }
 
 // SetupValidation adds validation rules for configuration data pushed via
