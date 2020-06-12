@@ -10,7 +10,10 @@ import (
 	"infra/cros/cmd/result_flow/internal/site"
 )
 
-const progName = "result_flow"
+const (
+	progName       = "result_flow"
+	buildIDKeyName = "build_id"
+)
 
 type envFlags struct {
 	dev bool
