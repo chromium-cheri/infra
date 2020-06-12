@@ -171,15 +171,21 @@ func AddDevices(ctx context.Context, devices []*lab.ChromeOSDevice, assignServoP
 // DeleteDevicesByIds deletes entities by specified Ids.
 // The datastore implementation doesn't raise error when deleting non-existing
 // entities: https://github.com/googleapis/google-cloud-go/issues/501
+//
+// As additional deleting servo from labstation for deleted device.
 func DeleteDevicesByIds(ctx context.Context, ids []string) DeviceOpResults {
-	removingResults := make(DeviceOpResults, len(ids))
-	entities := make([]*DeviceEntity, len(ids))
-	for i, id := range ids {
-		entities[i] = &DeviceEntity{
-			ID:     DeviceEntityID(id),
-			Parent: fakeAcestorKey(ctx),
+	removingResults := GetDevicesByIds(ctx, ids)
+	var entities []*DeviceEntity
+	for _, deviceResult := range removingResults {
+		if deviceResult.Err != nil || deviceResult.Entity == nil {
+			continue
 		}
-		removingResults[i].Entity = entities[i]
+		entity := deviceResult.Entity
+		if err := deleteDeviceServoFromLabstation(ctx, entity); err != nil {
+			deviceResult.logError(errors.Reason("Fail to delete device servo from labstation for hostname: %s", entity.Hostname).Err())
+			continue
+		}
+		entities = append(entities, entity)
 	}
 	if err := datastore.Delete(ctx, entities); err != nil {
 		for i, e := range err.(errors.MultiError) {
@@ -210,6 +216,8 @@ func logLifeCycleEvent(ctx context.Context, event changehistory.LifeCycleEvent, 
 }
 
 // DeleteDevicesByHostnames deletes entities by specified hostnames.
+//
+// As additional deleting servo from labstation for deleted device.
 func DeleteDevicesByHostnames(ctx context.Context, hostnames []string) DeviceOpResults {
 	q := datastore.NewQuery(DeviceKind).Ancestor(fakeAcestorKey(ctx))
 	removingResults := make(DeviceOpResults, len(hostnames))
@@ -232,6 +240,10 @@ func DeleteDevicesByHostnames(ctx context.Context, hostnames []string) DeviceOpR
 			removingResults[i].logError(errors.Reason("multiple entities found with hostname %s: %v", hostname, devs).Err())
 			continue
 		}
+		if err := deleteDeviceServoFromLabstation(ctx, devs[0]); err != nil {
+			removingResults[i].logError(errors.Reason("Fail to delete device servo from labstation for hostname: %s", hostname).Err())
+			continue
+		}
 		removingResults[i].Entity = devs[0]
 		entities = append(entities, devs[0])
 		entityResults = append(entityResults, &removingResults[i])
@@ -243,6 +255,22 @@ func DeleteDevicesByHostnames(ctx context.Context, hostnames []string) DeviceOpR
 	}
 	logLifeCycleEvent(ctx, changehistory.LifeCycleDecomm, removingResults)
 	return removingResults
+}
+
+func deleteDeviceServoFromLabstation(ctx context.Context, entity *DeviceEntity) error {
+	var labConfig lab.ChromeOSDevice
+	if err := entity.GetCrosDeviceProto(&labConfig); err != nil {
+		return errors.Annotate(err, "failed to unmarshal lab config data for %s", entity.Hostname).Err()
+	}
+	dut := labConfig.GetDut()
+	if dut != nil {
+		r := newServoHostRegistryFromProtoMsgs(ctx, nil)
+		err := r.removeDeviceFromLabstation(ctx, dut)
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // GetDevicesByIds returns entities by specified ids.
