@@ -22,6 +22,30 @@
       "revId": "481e3bca0246f61464af7d03a64a9ac9b7db8d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be097e64_2ed22a6c",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2020-06-12T01:29:53Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s explore this as a future improvement.",
+      "parentUuid": "28e16058_de723f0c",
+      "range": {
+        "startLine": 203,
+        "startChar": 20,
+        "endLine": 203,
+        "endChar": 27
+      },
+      "revId": "481e3bca0246f61464af7d03a64a9ac9b7db8d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
