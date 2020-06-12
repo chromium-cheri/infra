@@ -134,6 +134,24 @@
       "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dea90015_63d69ce9",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-12T00:26:35Z",
+      "side": 1,
+      "message": "I don\u0027t think applying filter rules should be raising exceptions. And currently they don\u0027t.\nIt\u0027s something out of the control of the user who\u0027s making the changes. \n\nIf changes that result from applying issue rules result in something that should not happen ApplyFilterRules should not apply that change and then we proceed with making all the changes the user requested.",
+      "parentUuid": "101f8475_dc24704d",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
