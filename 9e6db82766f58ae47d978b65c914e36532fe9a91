@@ -39,6 +39,30 @@
       "revId": "9e6db82766f58ae47d978b65c914e36532fe9a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd20ed69_99ba54f3",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-12T00:13:34Z",
+      "side": 1,
+      "message": "If you are going by this approach, you can have a\n\nmessage  ListCrosDevicesRequest{\n  repeated string project \u003d 1;\n}\n\nUser can specify all the columns needed. If it is empty just return back the complete Device.\nhttps://cloud.google.com/datastore/docs/concepts/queries#projection_queries\n\nsince dronecfg has a single row with all the hostnames, you need not implement projection query for hostnames.\n\nYou also need to modify your ListCrosDevicesResponse to have a Device instead of hostnames.",
+      "parentUuid": "2a074e47_9aea3610",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 32
+      },
+      "revId": "9e6db82766f58ae47d978b65c914e36532fe9a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
