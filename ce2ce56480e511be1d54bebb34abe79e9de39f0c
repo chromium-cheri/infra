@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "1db975e0_3ecfb108",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-12T06:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "270c40bc_0682ed5e",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "ce2ce56480e511be1d54bebb34abe79e9de39f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e9d5bf2_427e2a07",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/wait-task.go",
         "patchSetId": 1
@@ -46,6 +70,30 @@
       "revId": "ce2ce56480e511be1d54bebb34abe79e9de39f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba1a906_00043fca",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-12T06:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e9d5bf2_427e2a07",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "ce2ce56480e511be1d54bebb34abe79e9de39f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
