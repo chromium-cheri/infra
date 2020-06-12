@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31dae6ca_e86aa83a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-12T00:09:14Z",
+      "side": 1,
+      "message": "there\u0027s already a inventory client creator:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go;l\u003d170?q\u003dnewInventoryClient\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Fappengine%2Fcrosskylabadmin%2F\n\nwhich is used by deployXXX/getXXX, please use that with some modifications.",
+      "range": {
+        "startLine": 324,
+        "startChar": 5,
+        "endLine": 324,
+        "endChar": 25
+      },
+      "revId": "d35d7d348285ec949703f8fd64a9c1500654b6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047eb434_a0657c2b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-12T00:09:14Z",
+      "side": 1,
+      "message": "it should be added here:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/test_common.go;l\u003d36\n\nlike trackServer:\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/appengine/crosskylabadmin/app/frontend/test_common.go;l\u003d69\n\nso that in the future any tests which call newTestFixture(), they automatically get a InventoryServerImpl. instead of only this test.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "d35d7d348285ec949703f8fd64a9c1500654b6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
