@@ -51,6 +51,21 @@ func (mr *MockSwarmingClientMockRecorder) ListAliveIdleBotsInPool(c, pool, dims 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAliveIdleBotsInPool", reflect.TypeOf((*MockSwarmingClient)(nil).ListAliveIdleBotsInPool), c, pool, dims)
 }
 
+// ListDimensionValues mocks base method.
+func (m *MockSwarmingClient) ListDimensionValues(c context.Context, key string) ([]string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListDimensionValues", c, key)
+	ret0, _ := ret[0].([]string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListDimensionValues indicates an expected call of ListDimensionValues.
+func (mr *MockSwarmingClientMockRecorder) ListDimensionValues(c, key interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListDimensionValues", reflect.TypeOf((*MockSwarmingClient)(nil).ListDimensionValues), c, key)
+}
+
 // ListAliveBotsInPool mocks base method.
 func (m *MockSwarmingClient) ListAliveBotsInPool(arg0 context.Context, arg1 string, arg2 strpair.Map) ([]*swarming.SwarmingRpcsBotInfo, error) {
 	m.ctrl.T.Helper()

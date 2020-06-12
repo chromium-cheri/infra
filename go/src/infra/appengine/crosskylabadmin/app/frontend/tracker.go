@@ -101,23 +101,35 @@ func (tsi *TrackerServerImpl) PushBotsForAdminAuditTasks(ctx context.Context, re
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
 	}
-
-	// Schedule audit tasks to ready DUTs.
-	dims := make(strpair.Map)
-	dims[clients.DutStateDimensionKey] = []string{"ready"}
-	bots, err := sc.ListAliveBotsInPool(ctx, cfg.Swarming.BotPool, dims)
+	boardDim := "label-board"
+	boards, err := sc.ListDimensionValues(ctx, boardDim)
 	if err != nil {
-		reason := fmt.Sprintf("failed to list alive cros bots")
-		return nil, errors.Annotate(err, reason).Err()
+		return nil, errors.Annotate(err, "failed to get list of boards from Swarming client").Err()
 	}
-	logging.Infof(ctx, "successfully get %d alive cros bots.", len(bots))
+	logging.Infof(ctx, "Available Boards: %s", boards)
 
-	// Parse BOT id to schedule tasks for readability.
-	botIDs := identifyBotsForAudit(ctx, bots)
-	err = clients.PushAuditDUTs(ctx, botIDs)
-	if err != nil {
-		logging.Infof(ctx, "failed push audit bots: %v", err)
-		return nil, errors.New("failed to push audit bots")
+	hadErr := false
+	for _, board := range boards {
+		dims := make(strpair.Map)
+		dims[boardDim] = []string{board}
+		bots, err := sc.ListAliveBotsInPool(ctx, cfg.Swarming.BotPool, dims)
+		if err != nil {
+			hadErr = true
+			logging.Infof(ctx, "failed to list alive cros bots for board: %s", board)
+			continue
+		}
+		logging.Infof(ctx, "successfully get %d alive cros bots for board: %s", len(bots), board)
+
+		// Parse BOT id to schedule tasks for readability.
+		botIDs := identifyBotsForAudit(ctx, bots)
+		err = clients.PushAuditDUTs(ctx, botIDs)
+		if err != nil {
+			hadErr = true
+			logging.Infof(ctx, "failed push audit bots for board: %s ; %v", board, err)
+		}
+	}
+	if hadErr {
+		return nil, errors.New("failed to push audit tasks")
 	}
 	return &fleet.PushBotsForAdminAuditTasksResponse{}, nil
 }

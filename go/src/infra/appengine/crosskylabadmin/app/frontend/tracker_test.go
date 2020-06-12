@@ -203,10 +203,18 @@ func TestPushBotsForAdminAuditTasks(t *testing.T) {
 
 		Convey("run only for DUTs", func() {
 			tqt.ResetTasks()
+			tf.MockSwarming.EXPECT().ListDimensionValues(
+				gomock.Any(),
+				gomock.Eq("label-board"),
+			).AnyTimes().Return([]string{"board1"}, nil)
 			tf.MockSwarming.EXPECT().ListAliveBotsInPool(
 				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool),
-				gomock.Eq(strpair.Map{clients.DutStateDimensionKey: {"ready"}}),
+				gomock.Eq(strpair.Map{"label-board": {"board1"}}),
 			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{bot4, bot2LabStation}, nil)
+			tf.MockSwarming.EXPECT().ListAliveBotsInPool(
+				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool),
+				gomock.Eq(strpair.Map{"label-board": {"board2"}}),
+			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{}, nil)
 			expectDefaultPerBotRefresh(tf)
 
 			request := fleet.PushBotsForAdminAuditTasksRequest{}
