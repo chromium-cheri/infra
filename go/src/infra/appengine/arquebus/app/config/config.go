@@ -16,15 +16,19 @@
 package config
 
 import (
+	"context"
 	"net/http"
 
+	"github.com/golang/protobuf/proto"
+
+	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgclient"
 	"go.chromium.org/luci/config/server/cfgclient/textproto"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/router"
-	"golang.org/x/net/context"
 
 	"infra/appengine/arquebus/app/util"
 )
@@ -40,6 +44,74 @@ type ctxKeyTypeConfigMeta struct{}
 // unique key used to store and retrieve context.
 var ctxKeyConfig = ctxKeyTypeConfig{}
 var ctxKeyConfigMeta = ctxKeyTypeConfigMeta{}
+
+// storedConfig holds a binary serialized copy of Config proto.
+type storedConfig struct {
+	_kind  string                `gae:"$kind,StoredConfig"`
+	_extra datastore.PropertyMap `gae:"-,extra"`
+
+	ID       string `gae:"$id"`
+	Config   []byte `gae:",noindex"`
+	Revision string `gae:",noindex"`
+}
+
+// Update fetches the config and puts it into the datastore.
+//
+// It is then used by all requests that go through Middleware.
+func Update(c context.Context) error {
+	var cfg Config
+	var meta config.Meta
+	err := cfgclient.Get(
+		c,
+		cfgclient.AsService,
+		cfgclient.CurrentServiceConfigSet(c),
+		configFile,
+		textproto.Message(&cfg),
+		&meta,
+	)
+	if err != nil {
+		return errors.Annotate(err, "failed to fetch the config").Err()
+	}
+
+	blob, err := proto.Marshal(&cfg)
+	if err != nil {
+		return errors.Annotate(err, "failed to marshal the config").Err()
+	}
+
+	err = datastore.RunInTransaction(c, func(c context.Context) error {
+		cur := storedConfig{ID: configFile}
+		if err := datastore.Get(c, &cur); err != nil && err != datastore.ErrNoSuchEntity {
+			return err
+		}
+		if cur.Revision == meta.Revision {
+			logging.Infof(c, "Config is up-to-date at rev %q", cur.Revision)
+			return nil
+		}
+		logging.Infof(c, "Updating config %q -> %q", cur.Revision, meta.Revision)
+		return datastore.Put(c, &storedConfig{
+			ID:       configFile,
+			Config:   blob,
+			Revision: meta.Revision,
+		})
+	}, nil)
+	if err != nil {
+		return errors.Annotate(err, "datastore error when saving the config").Err()
+	}
+	return nil
+}
+
+// fetch fetches the config stored in the datastore.
+func fetch(c context.Context) (cfg *Config, rev string, err error) {
+	ent := storedConfig{ID: configFile}
+	if err := datastore.Get(c, &ent); err != nil {
+		return nil, "", errors.Annotate(err, "failed to fetch the config").Err()
+	}
+	cfg = &Config{}
+	if err := proto.Unmarshal(ent.Config, cfg); err != nil {
+		return nil, "", errors.Annotate(err, "failed to unmarshal the stored config").Err()
+	}
+	return cfg, ent.Revision, nil
+}
 
 // Get returns the config stored in the context.
 func Get(c context.Context) *Config {
