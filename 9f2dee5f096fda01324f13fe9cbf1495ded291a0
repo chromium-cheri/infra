@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd3a8737_f8fd9441",
+        "filename": "go/src/infra/appengine/arquebus/app/appengine/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2020-06-12T19:53:37Z",
+      "side": 1,
+      "message": "I think it\u0027s OK to update the cached config every 10 mins. In an emergency case, we can manually trigger this cron in console.",
+      "range": {
+        "startLine": 4,
+        "startChar": 18,
+        "endLine": 4,
+        "endChar": 19
+      },
+      "revId": "9f2dee5f096fda01324f13fe9cbf1495ded291a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
