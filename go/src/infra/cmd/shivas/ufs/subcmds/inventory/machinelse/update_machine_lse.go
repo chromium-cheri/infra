@@ -11,6 +11,8 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/grpc/prpc"
+	"google.golang.org/grpc/metadata"
+	"infra/cmd/shivas/meta"
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
@@ -164,6 +166,8 @@ func (c *updateMachinelse) innerRun(a subcommands.Application, args []string, en
 		return err
 	}
 	ctx := cli.GetContext(a, c, env)
+	md := metadata.Pairs(meta.ClientVersion, fmt.Sprintf("%d", meta.Major))
+	ctx = metadata.NewOutgoingContext(ctx, md)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
 		return err
