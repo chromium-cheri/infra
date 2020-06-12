@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "878e997d_e82c4082",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-12T00:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e129de4a_92147df4",
+      "revId": "48e3819a23ab26321ce3a14bd23a102cc7468340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9191285b_db0e1c97",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 6
@@ -33,6 +51,24 @@
       "revId": "48e3819a23ab26321ce3a14bd23a102cc7468340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6767c144_8b7e3998",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-12T00:52:34Z",
+      "side": 1,
+      "message": "rollback to hostnames only",
+      "parentUuid": "9191285b_db0e1c97",
+      "revId": "48e3819a23ab26321ce3a14bd23a102cc7468340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

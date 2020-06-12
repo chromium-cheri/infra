@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dd0252b3_a625bbab",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-12T00:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9850318_2f72f991",
+      "revId": "9e6db82766f58ae47d978b65c914e36532fe9a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a074e47_9aea3610",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 5
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "If you are going by this approach, you can have a\n\nmessage  ListCrosDevicesRequest{\n  repeated string project \u003d 1;\n}\n\nUser can specify all the columns needed. If it is empty just return back the complete Device.\nhttps://cloud.google.com/datastore/docs/concepts/queries#projection_queries\n\nsince dronecfg has a single row with all the hostnames, you need not implement projection query for hostnames.\n\nYou also need to modify your ListCrosDevicesResponse to have a Device instead of hostnames.",
       "parentUuid": "2a074e47_9aea3610",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 32
+      },
+      "revId": "9e6db82766f58ae47d978b65c914e36532fe9a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b3f7d1_70674c55",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-12T00:52:34Z",
+      "side": 1,
+      "message": "Based on recommendations and requirements. I think to rename method to \u0027ListCrosDeviceHostnames\u0027 with empty requiest and simplify usage.\nIn case we need get all devices we can update api \u0027GetCrosDevices\u0027 to return all of them.\n\nI do not see the reason to create two method with the same functionality.",
+      "parentUuid": "fd20ed69_99ba54f3",
       "range": {
         "startLine": 221,
         "startChar": 0,
