@@ -152,6 +152,24 @@
       "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0f3f9c_abe29659",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-12T00:40:02Z",
+      "side": 1,
+      "message": "Filter rules can be defined to \"show error\". Chromium has a filter rule that if a bug does not have a component, show error: \"Please add a component\"\nIt seems like the API should surface that rather than ignore the update to component.",
+      "parentUuid": "dea90015_63d69ce9",
+      "revId": "b45be01b2845366768428aba3b5b5db9a29768d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
