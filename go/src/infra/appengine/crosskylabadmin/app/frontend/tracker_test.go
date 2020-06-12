@@ -205,7 +205,7 @@ func TestPushBotsForAdminAuditTasks(t *testing.T) {
 			tqt.ResetTasks()
 			tf.MockSwarming.EXPECT().ListAliveBotsInPool(
 				gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool),
-				gomock.Eq(strpair.Map{clients.DutStateDimensionKey: {"ready"}}),
+				gomock.Eq(strpair.Map{}),
 			).AnyTimes().Return([]*swarming.SwarmingRpcsBotInfo{bot4, bot2LabStation}, nil)
 			expectDefaultPerBotRefresh(tf)
 
