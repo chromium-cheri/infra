@@ -1,4 +1,8 @@
 cron:
+- description: Loads config.cfg from luci-config into datastore
+  url: /internal/cron/update-config
+  schedule: every 1 minutes
+
 - description: Update assigner configs from luci-config
   url: /internal/cron/update-assigners
   schedule: every 10 minutes

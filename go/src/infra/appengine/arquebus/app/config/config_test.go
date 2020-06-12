@@ -11,11 +11,17 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes/duration"
-	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
+
+	"go.chromium.org/gae/impl/memory"
+	"go.chromium.org/luci/config"
+	cfgmem "go.chromium.org/luci/config/impl/memory"
+	"go.chromium.org/luci/config/server/cfgclient/backend/testconfig"
 	"go.chromium.org/luci/config/validation"
 
 	"infra/appengine/arquebus/app/util"
+
+	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func createConfig(id string) *Config {
@@ -42,6 +48,52 @@ func createRotationSource(rotation string) *UserSource_Rotation {
 	return &UserSource_Rotation{
 		Rotation: &Oncall{Rotation: rotation, Position: Oncall_PRIMARY},
 	}
+}
+
+func TestConfigUpdate(t *testing.T) {
+	t.Parallel()
+
+	Convey("config update works", t, func() {
+		configs := map[config.Set]cfgmem.Files{
+			"services/dev": {
+				configFile: `access_group: "a"`,
+			},
+		}
+
+		c := memory.UseWithAppID(context.Background(), "dev")
+		c = testconfig.WithCommonClient(c, cfgmem.New(configs))
+
+		// No config yet.
+		_, _, err := fetch(c)
+		So(err, ShouldNotBeNil)
+
+		// Fetch it.
+		So(Update(c), ShouldBeNil)
+
+		// Have it now.
+		cfg, rev, err := fetch(c)
+		So(err, ShouldBeNil)
+		So(rev, ShouldEqual, "52dc3b8a9c7ba411119878adb83eadc1ea75d4f1")
+		So(cfg.AccessGroup, ShouldEqual, "a")
+
+		// Noop fetch, the config hasn't changed.
+		So(Update(c), ShouldBeNil)
+
+		// Same config.
+		_, rev, err = fetch(c)
+		So(err, ShouldBeNil)
+		So(rev, ShouldEqual, "52dc3b8a9c7ba411119878adb83eadc1ea75d4f1")
+
+		// Config has changed.
+		configs["services/dev"][configFile] = `access_group: "b"`
+		So(Update(c), ShouldBeNil)
+
+		// Have the new config now.
+		cfg, rev, err = fetch(c)
+		So(err, ShouldBeNil)
+		So(rev, ShouldEqual, "5216d18118d74e5913517b08178eb3d785a55f1d")
+		So(cfg.AccessGroup, ShouldEqual, "b")
+	})
 }
 
 func TestConfigValidator(t *testing.T) {
