@@ -223,9 +223,7 @@ func TestDeleteCrosDevices(t *testing.T) {
 				removedDeviceNames[i] = r.Hostname
 			}
 			So("dut1", ShouldBeIn, removedDeviceNames)
-			// "labstation1" won't be in the removed device names
-			// since it was removed by its id.
-			So("", ShouldBeIn, removedDeviceNames)
+			So("labstation1", ShouldBeIn, removedDeviceNames)
 
 			So(rsp.FailedDevices, ShouldHaveLength, 0)
 		})
