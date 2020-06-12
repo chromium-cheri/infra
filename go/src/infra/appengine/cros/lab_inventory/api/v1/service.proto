@@ -53,6 +53,9 @@ service Inventory {
 
   // DeviceConfigsExists checks if the device_configs exists in the datastore
   rpc DeviceConfigsExists(DeviceConfigsExistsRequest) returns (DeviceConfigsExistsResponse);
+
+  // ListCrosDevices return list of hostname or device from inventory
+  rpc ListCrosDevices(ListCrosDevicesRequest) returns (ListCrosDevicesResponse);
 }
 
 message DeviceConfigsExistsRequest {
@@ -213,4 +216,12 @@ message AssetIDResult {
 message AssetIDResponse {
   repeated AssetIDResult passed = 1;
   repeated AssetIDResult failed = 2;
+}
+
+message ListCrosDevicesRequest {
+  bool hostname_only = 1;
+}
+
+message ListCrosDevicesResponse {
+  repeated string hostnames = 1;
 }
