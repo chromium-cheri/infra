@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e129de4a_92147df4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-12T00:15:59Z",
+      "side": 1,
+      "message": "Change comment",
+      "revId": "48e3819a23ab26321ce3a14bd23a102cc7468340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9191285b_db0e1c97",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-12T00:15:59Z",
+      "side": 1,
+      "message": "This should be repeated Device.",
+      "revId": "48e3819a23ab26321ce3a14bd23a102cc7468340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
