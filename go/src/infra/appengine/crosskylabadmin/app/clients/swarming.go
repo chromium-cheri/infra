@@ -89,6 +89,7 @@ type SwarmingClient interface {
 	ListSortedRecentTasksForBot(c context.Context, botID string, limit int) ([]*swarming.SwarmingRpcsTaskResult, error)
 	CreateTask(c context.Context, name string, args *SwarmingCreateTaskArgs) (string, error)
 	GetTaskResult(ctx context.Context, tid string) (*swarming.SwarmingRpcsTaskResult, error)
+	ListAvailableBoards(ctx context.Context) ([]string, error)
 }
 
 // SwarmingCreateTaskArgs contains the arguments to SwarmingClient.CreateTask.
@@ -174,6 +175,23 @@ func (sc *swarmingClientImpl) ListAliveBotsInPool(c context.Context, pool string
 		call = call.Cursor(response.Cursor)
 	}
 	return bis, nil
+}
+
+// ListAvailableBoards list boards from Swarming.
+//
+// All available values for the dimension: 'label-board'
+func (sc *swarmingClientImpl) ListAvailableBoards(c context.Context) ([]string, error) {
+	res, err := sc.Bots.Dimensions().Do()
+	if err != nil {
+		return nil, err
+	}
+
+	for _, dim := range res.BotsDimensions {
+		if dim.Key == "label-board" {
+			return dim.Value, nil
+		}
+	}
+	return nil, nil
 }
 
 // CreateTask creates a Swarming task.

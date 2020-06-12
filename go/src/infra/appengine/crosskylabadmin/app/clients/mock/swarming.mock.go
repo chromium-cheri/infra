@@ -51,6 +51,21 @@ func (mr *MockSwarmingClientMockRecorder) ListAliveIdleBotsInPool(c, pool, dims 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAliveIdleBotsInPool", reflect.TypeOf((*MockSwarmingClient)(nil).ListAliveIdleBotsInPool), c, pool, dims)
 }
 
+// ListAvailableBoards mocks base method.
+func (m *MockSwarmingClient) ListAvailableBoards(c context.Context) ([]string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListAvailableBoards", c)
+	ret0, _ := ret[0].([]string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListAvailableBoards indicates an expected call of ListAvailableBoards.
+func (mr *MockSwarmingClientMockRecorder) ListAvailableBoards(c interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListAvailableBoards", reflect.TypeOf((*MockSwarmingClient)(nil).ListAvailableBoards), c)
+}
+
 // ListAliveBotsInPool mocks base method.
 func (m *MockSwarmingClient) ListAliveBotsInPool(arg0 context.Context, arg1 string, arg2 strpair.Map) ([]*swarming.SwarmingRpcsBotInfo, error) {
 	m.ctrl.T.Helper()
