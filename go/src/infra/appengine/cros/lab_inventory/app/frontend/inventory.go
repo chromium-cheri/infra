@@ -630,3 +630,24 @@ func (is *InventoryServerImpl) DeviceConfigsExists(ctx context.Context, req *api
 	}
 	return response, err
 }
+
+// ListCrosDeviceHostnames return list of hostnames from inventory
+func (is *InventoryServerImpl) ListCrosDeviceHostnames(ctx context.Context, req *api.ListCrosDeviceHostnamesRequest) (rsp *api.ListCrosDeviceHostnamesResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	record, err := dronecfg.Get(ctx, dronecfg.QueenDroneName(config.Get(ctx).Environment))
+	if err != nil {
+		return nil, err
+	}
+
+	hostnames := make([]string, len(record.DUTs))
+	for i, d := range record.DUTs {
+		hostnames[i] = d.Hostname
+	}
+	response := &api.ListCrosDeviceHostnamesResponse{
+		Hostnames: hostnames,
+	}
+	return response, err
+}
