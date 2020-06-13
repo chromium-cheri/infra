@@ -443,6 +443,11 @@ def get_go_environ_diff(layout):
           # Don't use default cache in '~'.
           'GOCACHE': os.path.join(layout.workspace, '.cache'),
 
+          # Infra Go workspace doesn't use advanced build systems,
+          # which inject custom `gopackagesdriver` binary. See also
+          # https://github.com/golang/tools/blob/3e83d1e96d0ebd9214473d1ffd554af6d15da96d/internal/testenv/testenv.go#L191
+          'GOPACKAGESDRIVER': 'off',
+
           # Infra Go workspace is not ready for modules yet, attempting to use
           # them will cause pain.
           'GOPROXY': 'off',
