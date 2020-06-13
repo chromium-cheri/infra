@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c4fd98a_0bc2ab04",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-13T07:05:10Z",
+      "side": 1,
+      "message": "This is a weird link. This one is more approriate imo, this is how I discovered the env var https://github.com/golang/tools/blob/54c614fe050cac95ace393a63f164149942ecbde/go/packages/external.go#L49",
+      "range": {
+        "startLine": 448,
+        "startChar": 12,
+        "endLine": 448,
+        "endChar": 122
+      },
+      "revId": "1109b7f008d6a02a99db8851e653f4c85585d7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
