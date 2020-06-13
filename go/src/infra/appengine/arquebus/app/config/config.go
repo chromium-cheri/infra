@@ -16,21 +16,20 @@
 package config
 
 import (
+	"context"
 	"net/http"
+
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config/server/cfgcache"
 	"go.chromium.org/luci/config/server/cfgclient"
 	"go.chromium.org/luci/config/server/cfgclient/textproto"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/router"
-	"golang.org/x/net/context"
 
 	"infra/appengine/arquebus/app/util"
-)
-
-const (
-	configFile = "config.cfg"
 )
 
 // unique type to prevent assignment.
@@ -40,6 +39,23 @@ type ctxKeyTypeConfigMeta struct{}
 // unique key used to store and retrieve context.
 var ctxKeyConfig = ctxKeyTypeConfig{}
 var ctxKeyConfigMeta = ctxKeyTypeConfigMeta{}
+
+var cachedCfg = cfgcache.Register(&cfgcache.Entry{
+	Path: "config.cfg",
+	Type: (*Config)(nil),
+	Validator: func(ctx *validation.Context, msg proto.Message) error {
+		validateConfig(ctx, msg.(*Config))
+		return nil
+	},
+})
+
+// Update fetches the config and puts it into the datastore.
+//
+// It is then used by all requests that go through Middleware.
+func Update(c context.Context) error {
+	_, err := cachedCfg.Update(c, nil)
+	return err
+}
 
 // Get returns the config stored in the context.
 func Get(c context.Context) *Config {
@@ -54,7 +70,7 @@ func Middleware(c *router.Context, next router.Handler) {
 		c.Context,
 		cfgclient.AsService,
 		cfgclient.CurrentServiceConfigSet(c.Context),
-		configFile,
+		cachedCfg.Path,
 		textproto.Message(&cfg),
 		&meta,
 	)
@@ -83,12 +99,6 @@ func SetConfigMeta(c context.Context, meta *config.Meta) context.Context {
 func GetConfigRevision(c context.Context) string {
 	meta := c.Value(ctxKeyConfigMeta).(*config.Meta)
 	return meta.Revision
-}
-
-// SetupValidation adds validation rules for configuration data pushed via
-// luci-config.
-func SetupValidation(rules *validation.RuleSet) {
-	rules.Add("services/${appid}", configFile, validateConfig)
 }
 
 // IsEqual returns whether the IssueQuery objects are equal.
