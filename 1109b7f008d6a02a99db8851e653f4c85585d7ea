@@ -22,6 +22,30 @@
       "revId": "1109b7f008d6a02a99db8851e653f4c85585d7ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b4500f_d9f1ae64",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-13T09:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4fd98a_0bc2ab04",
+      "range": {
+        "startLine": 448,
+        "startChar": 12,
+        "endLine": 448,
+        "endChar": 122
+      },
+      "revId": "1109b7f008d6a02a99db8851e653f4c85585d7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
