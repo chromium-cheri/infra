@@ -217,12 +217,8 @@ func TestRemoveDevices(t *testing.T) {
 
 		datastore.GetTestable(ctx).Consistent(true)
 
-		Convey("Remove non-existing devices by Ids and hostnames", func() {
+		Convey("Remove non-existing devices by Ids", func() {
 			resp := DeleteDevicesByIds(ctx, []string{"1234", "abcd"})
-			So(resp.Passed(), ShouldHaveLength, 2)
-			So(resp.Failed(), ShouldHaveLength, 0)
-
-			resp = DeleteDevicesByHostnames(ctx, []string{"dutX", "labstationX"})
 			So(resp.Passed(), ShouldHaveLength, 0)
 			So(resp.Failed(), ShouldHaveLength, 2)
 
@@ -232,8 +228,18 @@ func TestRemoveDevices(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(devs, ShouldHaveLength, 3)
 		})
+		Convey("Remove non-existing devices by hostnames", func() {
+			resp := DeleteDevicesByHostnames(ctx, []string{"dutX", "labstationX"})
+			So(resp.Passed(), ShouldHaveLength, 0)
+			So(resp.Failed(), ShouldHaveLength, 2)
 
-		Convey("Happy path", func() {
+			// There are still 3 device entities unchanged.
+			var devs []*DeviceEntity
+			err = datastore.GetAll(ctx, datastore.NewQuery(DeviceKind), &devs)
+			So(err, ShouldBeNil)
+			So(devs, ShouldHaveLength, 3)
+		})
+		Convey("Happy path to delete by IDs", func() {
 			var devs []*DeviceEntity
 			err = datastore.GetAll(ctx, datastore.NewQuery(DeviceKind), &devs)
 			So(err, ShouldBeNil)
@@ -246,14 +252,20 @@ func TestRemoveDevices(t *testing.T) {
 			err = datastore.GetAll(ctx, datastore.NewQuery(DeviceKind), &devs)
 			So(err, ShouldBeNil)
 			So(devs, ShouldHaveLength, 2)
+		})
+		Convey("Happy path to delete by hostnames", func() {
+			var devs []*DeviceEntity
+			err = datastore.GetAll(ctx, datastore.NewQuery(DeviceKind), &devs)
+			So(err, ShouldBeNil)
+			So(devs, ShouldHaveLength, 3)
 
-			resp = DeleteDevicesByHostnames(ctx, []string{"dut1", "dut2"})
+			resp := DeleteDevicesByHostnames(ctx, []string{"dut1", "dut2"})
 			So(resp.Passed(), ShouldHaveLength, 2)
 			So(resp.Failed(), ShouldHaveLength, 0)
 			devs = nil
 			err = datastore.GetAll(ctx, datastore.NewQuery(DeviceKind), &devs)
 			So(err, ShouldBeNil)
-			So(devs, ShouldHaveLength, 0)
+			So(devs, ShouldHaveLength, 1) //labstation
 		})
 	})
 }
