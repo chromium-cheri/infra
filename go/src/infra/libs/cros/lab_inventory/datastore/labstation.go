@@ -103,6 +103,28 @@ func (r servoHostRegistry) getServoHost(ctx context.Context, hostname string) (*
 	return labstation, nil
 }
 
+func getLabstation(ctx context.Context, hostname string) (*lab.Labstation, error) {
+	q := datastore.NewQuery(DeviceKind).Ancestor(fakeAcestorKey(ctx)).Eq("Hostname", hostname)
+	var servoHosts []*DeviceEntity
+	if err := datastore.GetAll(ctx, q, &servoHosts); err != nil {
+		return nil, errors.Annotate(err, "get servo host when add devices").Err()
+	}
+	switch len(servoHosts) {
+	case 0:
+		return nil, nil
+	case 1:
+		entity := servoHosts[0]
+		var crosDev lab.ChromeOSDevice
+		if err := proto.Unmarshal(entity.LabConfig, &crosDev); err != nil {
+			return nil, errors.Annotate(err, "unmarshal labstation message").Err()
+		}
+		return crosDev.GetLabstation(), nil
+	default:
+		logging.Errorf(ctx, "multiple servo host with name '%s'", hostname)
+		return nil, errors.Reason("multiple servo host with same name '%s'", hostname).Err()
+	}
+}
+
 func looksLikeLabstation(hostname string) bool {
 	return strings.Contains(hostname, "labstation")
 }
@@ -150,6 +172,31 @@ func (r servoHostRegistry) amendServoToLabstation(ctx context.Context, d *lab.De
 	}
 
 	servoHost.Servos = mergeServo(servos, servo)
+	return nil
+}
+
+// When we delete a DUT, we must also delete the servo information to the
+// associated labstation.
+func removeDeviceFromLabstation(ctx context.Context, d *lab.DeviceUnderTest) error {
+	servo := d.GetPeripherals().GetServo()
+	if servo == nil || servo.GetServoSerial() == "" {
+		return nil
+	}
+	servoHostname := servo.GetServoHostname()
+
+	// Skip the deleting when the servo host is a servo v3
+	if !looksLikeLabstation(servoHostname) {
+		return nil
+	}
+
+	// For labstation, we need to delete the current servo information from the labstation servo list.
+	servoHost, err := getLabstation(ctx, servoHostname)
+	if err != nil {
+		return err
+	}
+	servos := servoHost.GetServos()
+
+	servoHost.Servos = deleteServo(servos, servo)
 	return nil
 }
 
@@ -249,6 +296,20 @@ func mergeServo(servos []*lab.Servo, servo *lab.Servo) []*lab.Servo {
 	result := make([]*lab.Servo, 0, len(mapping))
 	for _, v := range mapping {
 		result = append(result, v)
+	}
+	return result
+}
+
+// A servo is identified by its serial number. If the SN of servo to be delete is existing, then overwrite the existing record.
+func deleteServo(servos []*lab.Servo, servo *lab.Servo) []*lab.Servo {
+	var result []*lab.Servo
+	serial := servo.GetServoSerial()
+	for _, s := range servos {
+		if s.GetServoSerial() == serial {
+			// that is servo we need to delete
+			continue
+		}
+		result = append(result, s)
 	}
 	return result
 }
