@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f9a6170_329bfae4",
+        "filename": "go/src/infra/appengine/drone-queen/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-14T19:22:58Z",
+      "side": 0,
+      "message": "This is now builtin into cfgcache.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "c0d297ec3fda2d3a86be127b248544f13bc9f325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
