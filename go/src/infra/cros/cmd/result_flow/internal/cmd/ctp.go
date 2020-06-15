@@ -19,6 +19,7 @@ import (
 	"infra/cros/cmd/result_flow/internal/bb"
 	"infra/cros/cmd/result_flow/internal/message"
 	"infra/cros/cmd/result_flow/internal/site"
+	"infra/cros/cmd/result_flow/internal/transform"
 )
 
 // CTP subcommand: process a CTP build and uploads its metadata.
@@ -123,11 +124,14 @@ func (c *ctpFlowRun) pipelineRun(ctx context.Context, ch chan resultError) {
 		ch <- resultError{result_flow.State_FAILED, err}
 		return
 	}
-	// TODO(linxinan): Next CL will call BB to get those builds.
-	// At this stage, the subcommand print out the build ID pulled
-	// from Pub/Sub.
+
 	for _, build := range builds {
-		logging.Infof(ctx, "Fetched Build from Buildbucket: %v", build.GetStatus())
+		cBuild, err := transform.LoadRawBuildBucketResp(ctx, build)
+		if err != nil {
+			logging.Errorf(ctx, "Failed to extract data from build: %v", err)
+		}
+		// TODO(linxinan): Next CL will insert the TestPlanRun to BQ.
+		logging.Infof(ctx, "Fetched Build from Buildbucket: %v", cBuild.ToTestPlanRuns(ctx))
 	}
 
 	if err = mClient.AckMessages(msgs); err != nil {
