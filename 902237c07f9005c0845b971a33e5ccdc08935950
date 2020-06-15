@@ -70,6 +70,30 @@
       "revId": "902237c07f9005c0845b971a33e5ccdc08935950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c11b25_c725c6d3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-15T23:08:26Z",
+      "side": 1,
+      "message": "sorry my bad. I moved limit to the proper function :)",
+      "parentUuid": "5465fd14_52f92be0",
+      "range": {
+        "startLine": 143,
+        "startChar": 85,
+        "endLine": 143,
+        "endChar": 95
+      },
+      "revId": "902237c07f9005c0845b971a33e5ccdc08935950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
