@@ -5,16 +5,25 @@
 package cmd
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"time"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes/timestamp"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/proto/google"
 )
 
 const progName = "result_flow"
+
+type resultError struct {
+	r result_flow.State
+	e error
+}
 
 // readJSONPb reads a JSON string from inFile and unpacks it as a proto.
 // Unexpected fields are ignored.
@@ -53,7 +62,74 @@ func writeJSONPb(outFile string, payload proto.Message) error {
 	return nil
 }
 
-type resultError struct {
-	r result_flow.State
-	e error
+func setDeadline(rq *timestamp.Timestamp, predef int) time.Time {
+	if rq != nil {
+		return google.TimeFromProto(rq)
+	}
+	return time.Now().Add(time.Second * time.Duration(predef))
+}
+
+func verifySource(s *result_flow.Source) (*result_flow.Source, error) {
+	if s.GetPubsub() == nil {
+		return nil, fmt.Errorf("Pubsub config should be set")
+	}
+	if err := verifySubscription(s.GetPubsub()); err != nil {
+		return nil, err
+	}
+	if s.GetBb() == nil {
+		return nil, fmt.Errorf("Buildbucket config should be set")
+	}
+	if err := verifyBuildbucket(s.GetBb()); err != nil {
+		return nil, err
+	}
+	return s, nil
+}
+
+func verifyTarget(t *result_flow.Target) (*result_flow.Target, error) {
+	if t.GetBq() == nil {
+		return nil, fmt.Errorf("Bigquery config should be set")
+	}
+	if err := verifyBigquery(t.GetBq()); err != nil {
+		return nil, err
+	}
+	return t, nil
+}
+
+func verifySubscription(ps *result_flow.PubSubConfig) error {
+	if ps.GetProject() == "" {
+		return fmt.Errorf("Pubsub project should be set")
+	}
+	if ps.GetSubscription() == "" {
+		return fmt.Errorf("Pubsub topic should be set")
+	}
+	return nil
+}
+
+func verifyBuildbucket(bc *result_flow.BuildbucketConfig) error {
+	if bc.GetHost() == "" {
+		return fmt.Errorf("Buildbucket host should be set")
+	}
+	if bc.GetProject() == "" {
+		return fmt.Errorf("Buildbucket project should be set")
+	}
+	if bc.GetBucket() == "" {
+		return fmt.Errorf("Buildbucket bucket should be set")
+	}
+	if bc.GetBuilder() == "" {
+		return fmt.Errorf("Buildbucket builder should be set")
+	}
+	return nil
+}
+
+func verifyBigquery(bc *result_flow.BigqueryConfig) error {
+	if bc.GetProject() == "" {
+		return fmt.Errorf("Bigquery project should be set")
+	}
+	if bc.GetDataset() == "" {
+		return fmt.Errorf("Bigquery dataset should be set")
+	}
+	if bc.GetTable() == "" {
+		return fmt.Errorf("Bigquery table should be set")
+	}
+	return nil
 }
