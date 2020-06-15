@@ -469,8 +469,11 @@ func (is *InventoryServerImpl) DeleteCrosDevices(ctx context.Context, req *api.D
 	}
 	ctxWithRemovalReason := changehistory.Use(ctx, getRemovalReason(req))
 	hostnames, ids := extractHostnamesAndDeviceIDs(ctxWithRemovalReason, req)
+	fmt.Println("extract", hostnames, ids)
 	deletingResults := datastore.DeleteDevicesByIds(ctxWithRemovalReason, ids)
+	fmt.Println("IDS", deletingResults)
 	deletingResultsByHostname := datastore.DeleteDevicesByHostnames(ctxWithRemovalReason, hostnames)
+	fmt.Println("hostnames", deletingResultsByHostname)
 	deletingResults = append(deletingResults, deletingResultsByHostname...)
 
 	removedDevices := getPassedResults(ctxWithRemovalReason, deletingResults)
