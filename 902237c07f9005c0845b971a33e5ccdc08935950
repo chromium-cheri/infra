@@ -46,6 +46,30 @@
       "revId": "902237c07f9005c0845b971a33e5ccdc08935950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5465fd14_52f92be0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-15T06:24:28Z",
+      "side": 1,
+      "message": "it should be separated to another CL then, not related to this CL and the commit message...",
+      "parentUuid": "229df5c5_a401ebde",
+      "range": {
+        "startLine": 143,
+        "startChar": 85,
+        "endLine": 143,
+        "endChar": 95
+      },
+      "revId": "902237c07f9005c0845b971a33e5ccdc08935950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
