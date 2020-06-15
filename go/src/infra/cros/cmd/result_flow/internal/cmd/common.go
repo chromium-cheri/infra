@@ -5,15 +5,19 @@
 package cmd
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"path/filepath"
 	"time"
 
+	"cloud.google.com/go/pubsub"
+
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/google"
 )
@@ -132,4 +136,20 @@ func verifyBigquery(bc *result_flow.BigqueryConfig) error {
 		return fmt.Errorf("Bigquery table should be set")
 	}
 	return nil
+}
+
+func loadBuilds(ctx context.Context, builds []*pb.Build) map[int64]*pb.Build {
+	bbuild := make(map[int64]*pb.Build, len(builds))
+	for _, v := range builds {
+		bbuild[v.Id] = v
+	}
+	return bbuild
+}
+
+func getBuildIDList(bmsg map[int64]*pubsub.Message) []int64 {
+	var res []int64
+	for k := range bmsg {
+		res = append(res, k)
+	}
+	return res
 }
