@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54d78fac_6c920680",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-15T22:53:53Z",
+      "side": 1,
+      "message": "added test to check that servo deleted when delete dut\n\nOpen question: do we allowed to delete the labstation if it has servos?",
+      "parentUuid": "1ebf2aa1_1f5d875e",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 54
+      },
+      "revId": "0768a1a33d6589f6fcbca191b4e43155cb38ea74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4630693_ce245f96",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 5
@@ -57,6 +81,24 @@
       "revId": "0768a1a33d6589f6fcbca191b4e43155cb38ea74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb7d8df_d7dfb0ef",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-15T22:53:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "273418d3_957550c7",
+      "revId": "0768a1a33d6589f6fcbca191b4e43155cb38ea74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
