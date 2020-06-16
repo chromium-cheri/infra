@@ -22,6 +22,29 @@
       "revId": "4c3a311419892c044bcc330a23ddf46da9ba81d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d752a18_078d6747",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/registration/machine/list_machine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-16T06:35:00Z",
+      "side": 1,
+      "message": "these should be merged to a context helper, in case that any modification to this part will leads to multiple-file changes.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "4c3a311419892c044bcc330a23ddf46da9ba81d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
