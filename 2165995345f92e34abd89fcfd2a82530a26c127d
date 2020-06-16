@@ -22,6 +22,30 @@
       "revId": "2165995345f92e34abd89fcfd2a82530a26c127d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1949186c_c3fbd92d",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-16T16:09:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4fe20d8_16badb08",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "2165995345f92e34abd89fcfd2a82530a26c127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
