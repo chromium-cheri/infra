@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0adf10d9_e6973fef",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T18:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6308933e_b8dbf3f0",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6602bd5_7bcfb69f",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb2b1b8_dc7ee70e",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T18:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6602bd5_7bcfb69f",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "001ac325_da9b119f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T18:27:50Z",
+      "side": 1,
+      "message": "Seems not. Since I already checked the deadline while loading the request from json, d should never be zero. \nThis check does not add any value. Remove it.",
+      "parentUuid": "34c346dc_e652e79c",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcb047d5_40e8d8a9",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
         "patchSetId": 18
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7560a7aa_e0465318",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T18:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb047d5_40e8d8a9",
+      "range": {
+        "startLine": 73,
+        "startChar": 68,
+        "endLine": 73,
+        "endChar": 69
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0955927_2e1c878e",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
         "patchSetId": 18
@@ -114,6 +210,30 @@
       "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44009a62_dcc7d37b",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T18:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0955927_2e1c878e",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 39
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
