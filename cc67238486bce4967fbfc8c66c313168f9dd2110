@@ -33,6 +33,24 @@
       "revId": "cc67238486bce4967fbfc8c66c313168f9dd2110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dbe49d7_b568c207",
+        "filename": "go/src/infra/cmd/shivas/files/machine.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2020-06-16T18:13:00Z",
+      "side": 1,
+      "message": "There is usually a good reason to separate string resources and code. Mostly its done to support localization, which doesn\u0027t seem to be the case. However, if you still want to separate code and language, the fact that you cannot describe what a string is for, is a problem. I propose the following alternatives\n\n1. Use XML to store the strings (like android). This allows you to easily load the strings using \u0027encoding/xml\u0027 and it allows for comments.\n2. Use JSON to store the strings and use \u0027encoding/json\u0027 to read, This gives us the same advantages. However, as JSON doesn\u0027t support comments it means that whatever comments you write will be loaded into the binary (Just don\u0027t display them). This shouldn\u0027t be a problem as the shivas binary is not running on a resource constrained device.\n\nMoving all these to a single resource go file could work too. But, I don\u0027t think it helps  readability any better, over time.",
+      "parentUuid": "e0431591_dcad7b05",
+      "revId": "cc67238486bce4967fbfc8c66c313168f9dd2110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
