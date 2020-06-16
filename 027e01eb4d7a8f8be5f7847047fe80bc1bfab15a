@@ -16,6 +16,24 @@
       "revId": "027e01eb4d7a8f8be5f7847047fe80bc1bfab15a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671aacf3_b89bf21a",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-16T06:23:43Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a1095f7d_c5e5837d",
+      "revId": "027e01eb4d7a8f8be5f7847047fe80bc1bfab15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
