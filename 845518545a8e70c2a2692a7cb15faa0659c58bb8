@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c7dfafd_60a7ad86",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T23:33:52Z",
+      "side": 1,
+      "message": "TODO: move it to common.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "845518545a8e70c2a2692a7cb15faa0659c58bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8620a17b_9badab6c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T23:33:52Z",
+      "side": 1,
+      "message": "surface the parameters we want to compare.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "845518545a8e70c2a2692a7cb15faa0659c58bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
