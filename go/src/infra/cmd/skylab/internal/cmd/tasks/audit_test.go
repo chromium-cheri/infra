@@ -20,15 +20,16 @@ func TestActions(t *testing.T) {
 		{
 			"all",
 			auditRun{},
-			"verify-dut-storage,verify-servo-usb-drive",
+			"verify-dut-storage,verify-servo-usb-drive,verify-servo-fw",
 		},
 		{
 			"all-2",
 			auditRun{
 				runOnlyVerifyServoUSB:   true,
 				runOnlyVerifyDUTStorage: true,
+				runOnlyVerifyServoFw:    true,
 			},
-			"verify-dut-storage,verify-servo-usb-drive",
+			"verify-dut-storage,verify-servo-usb-drive,verify-servo-fw",
 		},
 		{
 			"runOnlyVerifyServoUSB",
@@ -43,6 +44,13 @@ func TestActions(t *testing.T) {
 				runOnlyVerifyDUTStorage: true,
 			},
 			"verify-dut-storage",
+		},
+		{
+			"runOnlyVerifyServoFw",
+			auditRun{
+				runOnlyVerifyServoFw: true,
+			},
+			"verify-servo-fw",
 		},
 	}
 	for _, tt := range actionsCases {

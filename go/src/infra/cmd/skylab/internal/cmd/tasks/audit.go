@@ -33,6 +33,7 @@ This command does not wait for the tasks to start running.`,
 		c.Flags.IntVar(&c.expirationMins, "expiration-mins", 10, "The expiration minutes of the repair request.")
 		c.Flags.BoolVar(&c.runOnlyVerifyServoUSB, "run-verify-servo-usb", false, "Run only verifyer for servo usb drive.")
 		c.Flags.BoolVar(&c.runOnlyVerifyDUTStorage, "run-verify-dut-storage", false, "Run only verifyer for DUT storage.")
+		c.Flags.BoolVar(&c.runOnlyVerifyServoFw, "run-verify-servo-fw", false, "Run only verifyer for servo firmware update.")
 		return c
 	},
 }
@@ -45,6 +46,7 @@ type auditRun struct {
 	expirationMins          int
 	runOnlyVerifyServoUSB   bool
 	runOnlyVerifyDUTStorage bool
+	runOnlyVerifyServoFw    bool
 }
 
 func (c *auditRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -112,15 +114,19 @@ func (c *auditRun) validateArgs(args []string) error {
 
 func (c *auditRun) actions() string {
 	var a []string
-	if !(c.runOnlyVerifyDUTStorage || c.runOnlyVerifyServoUSB) {
+	if !(c.runOnlyVerifyDUTStorage || c.runOnlyVerifyServoUSB || c.runOnlyVerifyServoFw) {
 		c.runOnlyVerifyDUTStorage = true
 		c.runOnlyVerifyServoUSB = true
+		c.runOnlyVerifyServoFw = true
 	}
 	if c.runOnlyVerifyDUTStorage {
 		a = append(a, "verify-dut-storage")
 	}
 	if c.runOnlyVerifyServoUSB {
 		a = append(a, "verify-servo-usb-drive")
+	}
+	if c.runOnlyVerifyServoFw {
+		a = append(a, "verify-servo-fw")
 	}
 	return strings.Join(a, ",")
 }
