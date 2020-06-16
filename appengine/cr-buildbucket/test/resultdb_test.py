@@ -18,7 +18,7 @@ import mock
 
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import project_config_pb2
-from go.chromium.org.luci.buildbucket.proto import rpc_pb2
+from go.chromium.org.luci.buildbucket.proto import builds_service_pb2
 from go.chromium.org.luci.buildbucket.proto import service_config_pb2
 from go.chromium.org.luci.resultdb.proto.rpc.v1 import invocation_pb2
 from go.chromium.org.luci.resultdb.proto.rpc.v1 import recorder_pb2

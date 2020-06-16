@@ -9,12 +9,17 @@ import logging
 
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto.build_pb2 import Build
-from go.chromium.org.luci.buildbucket.proto.build_pb2 import BuilderID
-from go.chromium.org.luci.buildbucket.proto.rpc_pb2 import BuildPredicate
-from go.chromium.org.luci.buildbucket.proto.rpc_pb2 import GetBuildRequest
-from go.chromium.org.luci.buildbucket.proto.rpc_pb2 import ScheduleBuildRequest
-from go.chromium.org.luci.buildbucket.proto.rpc_pb2 import SearchBuildsRequest
-from go.chromium.org.luci.buildbucket.proto.rpc_pb2 import SearchBuildsResponse
+from go.chromium.org.luci.buildbucket.proto.builder_pb2 import BuilderID
+from go.chromium.org.luci.buildbucket.proto.builds_service_pb2 import (
+    BuildPredicate)
+from go.chromium.org.luci.buildbucket.proto.builds_service_pb2 import (
+    GetBuildRequest)
+from go.chromium.org.luci.buildbucket.proto.builds_service_pb2 import (
+    ScheduleBuildRequest)
+from go.chromium.org.luci.buildbucket.proto.builds_service_pb2 import (
+    SearchBuildsRequest)
+from go.chromium.org.luci.buildbucket.proto.builds_service_pb2 import (
+    SearchBuildsResponse)
 from common.findit_http_client import FinditHttpClient
 from libs.math.integers import constrain
 
@@ -345,7 +350,7 @@ def SearchV2BuildsOnBuilder(builder,
   """Searches builds on a builder.
 
   Args:
-    builder (build_pb2.BuilderID): Id of the builder, with project, bucket and
+    builder (builder_pb2.BuilderID): Id of the builder, with project, bucket and
       builder_name.
     status (common_pb2.Status): Status of searched builds, like
       common_pb2.FAILURE. common_pb2.ENDED_MASK can be used when search for all
@@ -404,7 +409,7 @@ def TriggerV2Build(builder,
   """Triggers a build using buildbucket v2 API.
 
   Args:
-    builder (build_pb2.BuilderID): Information about the builder the
+    builder (builder_pb2.BuilderID): Information about the builder the
       build runs on.
     gitiles_commit (common_pb2.GitilesCommit): Input commit the build runs.
     properties (dict): Input properties of the build.

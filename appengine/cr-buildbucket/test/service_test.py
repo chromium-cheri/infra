@@ -11,7 +11,6 @@ from google.appengine.ext import ndb
 from testing_utils import testing
 import mock
 
-from go.chromium.org.luci.buildbucket.proto import build_pb2
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import service_config_pb2
 from test import test_util

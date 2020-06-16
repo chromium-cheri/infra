@@ -29,6 +29,7 @@ import webapp2
 
 from legacy import api_common
 from go.chromium.org.luci.buildbucket.proto import build_pb2
+from go.chromium.org.luci.buildbucket.proto import builder_pb2
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import launcher_pb2
 from go.chromium.org.luci.buildbucket.proto import project_config_pb2
@@ -405,7 +406,7 @@ class TaskDefTest(BaseTest):
         number=1,
         scheduling_timeout=dict(seconds=3600),
         execution_timeout=dict(seconds=3600),
-        builder=build_pb2.BuilderID(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux'
         ),
         exe=dict(
@@ -586,7 +587,7 @@ class TaskDefTest(BaseTest):
 
   def test_legacy_kitchen(self):
     build = self._test_build(
-        builder=build_pb2.BuilderID(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux_kitchen'
         ),
     )

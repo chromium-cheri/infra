@@ -16,8 +16,9 @@ from testing_utils import testing
 import mock
 
 from go.chromium.org.luci.buildbucket.proto import build_pb2
+from go.chromium.org.luci.buildbucket.proto import builder_pb2
 from go.chromium.org.luci.buildbucket.proto import common_pb2
-from go.chromium.org.luci.buildbucket.proto import rpc_pb2
+from go.chromium.org.luci.buildbucket.proto import builds_service_pb2
 from go.chromium.org.luci.buildbucket.proto import notification_pb2
 from test import test_util
 import api
@@ -80,7 +81,7 @@ class RpcImplTests(BaseTestCase):
       raise ex
 
     ctx = prpc_context.ServicerContext()
-    req = rpc_pb2.GetBuildRequest(id=1)
+    req = builds_service_pb2.GetBuildRequest(id=1)
     res = build_pb2.Build()
     # pylint: disable=no-value-for-parameter
     get_build_async(req, res, ctx).get_result()
@@ -98,7 +99,7 @@ class RpcImplTests(BaseTestCase):
     )
 
   def test_invalid_field_mask(self):
-    req = rpc_pb2.GetBuildRequest(fields=dict(paths=['invalid']))
+    req = builds_service_pb2.GetBuildRequest(fields=dict(paths=['invalid']))
     self.call(
         self.api.GetBuild,
         req,
@@ -117,7 +118,7 @@ class RpcImplTests(BaseTestCase):
             input=dict(properties=bbutil.dict_to_struct({'a': 'b'}))
         ),
     )
-    req = rpc_pb2.GetBuildRequest(id=1)
+    req = builds_service_pb2.GetBuildRequest(id=1)
     res = self.call(self.api.GetBuild, req)
     self.assertFalse(res.input.HasField('properties'))
 
@@ -128,7 +129,9 @@ class RpcImplTests(BaseTestCase):
     )
     bundle.put()
     get_async.return_value = future(bundle.build)
-    req = rpc_pb2.GetBuildRequest(id=1, fields=dict(paths=['input.properties']))
+    req = builds_service_pb2.GetBuildRequest(
+        id=1, fields=dict(paths=['input.properties'])
+    )
     res = self.call(self.api.GetBuild, req)
     self.assertEqual(res.input.properties.items(), [('a', 'b')])
 
@@ -139,19 +142,19 @@ class GetBuildTests(BaseTestCase):
   @mock.patch('service.get_async', autospec=True)
   def test_by_id(self, get_async):
     get_async.return_value = future(test_util.build(id=54))
-    req = rpc_pb2.GetBuildRequest(id=54)
+    req = builds_service_pb2.GetBuildRequest(id=54)
     res = self.call(self.api.GetBuild, req)
     self.assertEqual(res.id, 54)
     get_async.assert_called_once_with(54)
 
   @mock.patch('search.search_async', autospec=True)
   def test_by_number(self, search_async):
-    builder_id = build_pb2.BuilderID(
+    builder_id = builder_pb2.BuilderID(
         project='chromium', bucket='try', builder='linux-try'
     )
     build = test_util.build(id=1, builder=builder_id, number=2)
     search_async.return_value = future(([build], None))
-    req = rpc_pb2.GetBuildRequest(builder=builder_id, build_number=2)
+    req = builds_service_pb2.GetBuildRequest(builder=builder_id, build_number=2)
     res = self.call(self.api.GetBuild, req)
     self.assertEqual(res.id, 1)
     self.assertEqual(res.builder, builder_id)
@@ -166,24 +169,24 @@ class GetBuildTests(BaseTestCase):
     )
 
   def test_not_found_by_id(self):
-    req = rpc_pb2.GetBuildRequest(id=54)
+    req = builds_service_pb2.GetBuildRequest(id=54)
     self.call(self.api.GetBuild, req, expected_code=prpc.StatusCode.NOT_FOUND)
 
   def test_not_found_by_number(self):
-    builder_id = build_pb2.BuilderID(
+    builder_id = builder_pb2.BuilderID(
         project='chromium', bucket='try', builder='linux-try'
     )
-    req = rpc_pb2.GetBuildRequest(builder=builder_id, build_number=2)
+    req = builds_service_pb2.GetBuildRequest(builder=builder_id, build_number=2)
     self.call(self.api.GetBuild, req, expected_code=prpc.StatusCode.NOT_FOUND)
 
   def test_empty_request(self):
-    req = rpc_pb2.GetBuildRequest()
+    req = builds_service_pb2.GetBuildRequest()
     self.call(
         self.api.GetBuild, req, expected_code=prpc.StatusCode.INVALID_ARGUMENT
     )
 
   def test_id_with_number(self):
-    req = rpc_pb2.GetBuildRequest(id=1, build_number=1)
+    req = builds_service_pb2.GetBuildRequest(id=1, build_number=1)
     self.call(
         self.api.GetBuild, req, expected_code=prpc.StatusCode.INVALID_ARGUMENT
     )
@@ -196,7 +199,7 @@ class SearchTests(BaseTestCase):
     builds = [test_util.build(id=54), test_util.build(id=55)]
     search_async.return_value = future((builds, 'next page token'))
 
-    req = rpc_pb2.SearchBuildsRequest(
+    req = builds_service_pb2.SearchBuildsRequest(
         predicate=dict(
             builder=dict(project='chromium', bucket='try', builder='linux-try'),
         ),
@@ -239,7 +242,7 @@ class UpdateBuildTests(BaseTestCase):
     )
 
   def _mk_update_req(self, build, token='token', paths=None):
-    build_req = rpc_pb2.UpdateBuildRequest(
+    build_req = builds_service_pb2.UpdateBuildRequest(
         build=build,
         update_mask=dict(paths=paths or []),
     )
@@ -566,7 +569,7 @@ class ScheduleBuildTests(BaseTestCase):
             builder=dict(project='chromium', bucket='try', builder='linux'),
         ),
     )
-    req = rpc_pb2.ScheduleBuildRequest(
+    req = builds_service_pb2.ScheduleBuildRequest(
         builder=dict(project='chromium', bucket='try', builder='linux'),
     )
     res = self.call(self.api.ScheduleBuild, req)
@@ -649,7 +652,7 @@ class ScheduleBuildTests(BaseTestCase):
             ),
         ),
     )
-    req = rpc_pb2.ScheduleBuildRequest(
+    req = builds_service_pb2.ScheduleBuildRequest(
         template_build_id=44,
         builder=dict(project='chromium', bucket='try', builder='linux'),
         canary=common_pb2.NO,
@@ -670,7 +673,7 @@ class ScheduleBuildTests(BaseTestCase):
         ],
         critical=common_pb2.NO,
         exe=common_pb2.Executable(cipd_package=''),
-        swarming=rpc_pb2.ScheduleBuildRequest.Swarming(
+        swarming=builds_service_pb2.ScheduleBuildRequest.Swarming(
             parent_run_id='id_from_req'
         ),
         notify=notification_pb2.NotificationConfig(pubsub_topic='topic'),
@@ -747,7 +750,7 @@ class ScheduleBuildTests(BaseTestCase):
             ),
         ),
     )
-    req = rpc_pb2.ScheduleBuildRequest(template_build_id=44)
+    req = builds_service_pb2.ScheduleBuildRequest(template_build_id=44)
     res = self.call(self.api.ScheduleBuild, req)
     self.assertEqual(res.id, 54)
 
@@ -797,7 +800,7 @@ class ScheduleBuildTests(BaseTestCase):
             infra=build_pb2.BuildInfra(),
         ),
     )
-    req = rpc_pb2.ScheduleBuildRequest(template_build_id=44)
+    req = builds_service_pb2.ScheduleBuildRequest(template_build_id=44)
     self.call(self.api.ScheduleBuild, req)
     add_async.assert_called_once_with(mock.ANY)
     actual_req = add_async.mock_calls[0][1][0].schedule_build_request
@@ -808,7 +811,7 @@ class ScheduleBuildTests(BaseTestCase):
   @mock.patch('service.get_async', autospec=True)
   def test_schedule_with_template_build_id_not_found(self, get_async):
     get_async.return_value = future(None)
-    req = rpc_pb2.ScheduleBuildRequest(template_build_id=44,)
+    req = builds_service_pb2.ScheduleBuildRequest(template_build_id=44,)
     self.call(
         self.api.ScheduleBuild, req, expected_code=prpc.StatusCode.NOT_FOUND
     )
@@ -822,7 +825,7 @@ class ScheduleBuildTests(BaseTestCase):
             builder=dict(project='chromium', bucket='try', builder='linux'),
         ),
     )
-    req = rpc_pb2.ScheduleBuildRequest(template_build_id=44)
+    req = builds_service_pb2.ScheduleBuildRequest(template_build_id=44)
     self.call(
         self.api.ScheduleBuild,
         req,
@@ -831,7 +834,7 @@ class ScheduleBuildTests(BaseTestCase):
 
   def test_forbidden(self):
     user.can_async.return_value = future(False)
-    req = rpc_pb2.ScheduleBuildRequest(
+    req = builds_service_pb2.ScheduleBuildRequest(
         builder=dict(project='chromium', bucket='try', builder='linux'),
     )
     self.call(
@@ -848,7 +851,9 @@ class CancelBuildTests(BaseTestCase):
     cancel_async.return_value = future(
         test_util.build(id=54, status=common_pb2.CANCELED),
     )
-    req = rpc_pb2.CancelBuildRequest(id=54, summary_markdown='unnecesary')
+    req = builds_service_pb2.CancelBuildRequest(
+        id=54, summary_markdown='unnecesary'
+    )
     res = self.call(self.api.CancelBuild, req)
     self.assertEqual(res.id, 54)
     self.assertEqual(res.status, common_pb2.CANCELED)
@@ -865,7 +870,7 @@ class BatchTests(BaseTestCase):
     ], ''))
     get_async.return_value = future(test_util.build(id=3))
 
-    req = rpc_pb2.BatchRequest(
+    req = builds_service_pb2.BatchRequest(
         requests=[
             dict(
                 search_builds=dict(
@@ -903,7 +908,7 @@ class BatchTests(BaseTestCase):
   def test_errors(self, get_async):
     get_async.return_value = future(None)
 
-    req = rpc_pb2.BatchRequest(
+    req = builds_service_pb2.BatchRequest(
         requests=[
             dict(get_build=dict(id=1)),
             dict(),
@@ -911,7 +916,7 @@ class BatchTests(BaseTestCase):
     )
     self.assertEqual(
         self.call(self.api.Batch, req),
-        rpc_pb2.BatchResponse(
+        builds_service_pb2.BatchResponse(
             responses=[
                 dict(
                     error=dict(
@@ -952,7 +957,7 @@ class BatchTests(BaseTestCase):
         lambda bucket_id, _: future('forbidden' not in bucket_id)
     )
 
-    req = rpc_pb2.BatchRequest(
+    req = builds_service_pb2.BatchRequest(
         requests=[
             dict(schedule_build=dict(builder=linux_builder)),
             dict(
@@ -1007,14 +1012,16 @@ class BatchTests(BaseTestCase):
 class BuildPredicateToSearchQueryTests(BaseTestCase):
 
   def test_project(self):
-    predicate = rpc_pb2.BuildPredicate(builder=dict(project='chromium'),)
+    predicate = builds_service_pb2.BuildPredicate(
+        builder=dict(project='chromium'),
+    )
     q = api.build_predicate_to_search_query(predicate)
     self.assertEqual(q.project, 'chromium')
     self.assertFalse(q.bucket_ids)
     self.assertFalse(q.tags)
 
   def test_project_bucket(self):
-    predicate = rpc_pb2.BuildPredicate(
+    predicate = builds_service_pb2.BuildPredicate(
         builder=dict(project='chromium', bucket='try'),
     )
     q = api.build_predicate_to_search_query(predicate)
@@ -1023,7 +1030,7 @@ class BuildPredicateToSearchQueryTests(BaseTestCase):
     self.assertFalse(q.tags)
 
   def test_project_bucket_builder(self):
-    predicate = rpc_pb2.BuildPredicate(
+    predicate = builds_service_pb2.BuildPredicate(
         builder=dict(project='chromium', bucket='try', builder='linux-rel'),
     )
     q = api.build_predicate_to_search_query(predicate)
@@ -1032,7 +1039,7 @@ class BuildPredicateToSearchQueryTests(BaseTestCase):
     self.assertEqual(q.builder, 'linux-rel')
 
   def test_create_time(self):
-    predicate = rpc_pb2.BuildPredicate()
+    predicate = builds_service_pb2.BuildPredicate()
     predicate.create_time.start_time.FromDatetime(datetime.datetime(2018, 1, 1))
     predicate.create_time.end_time.FromDatetime(datetime.datetime(2018, 1, 2))
     q = api.build_predicate_to_search_query(predicate)
@@ -1040,19 +1047,21 @@ class BuildPredicateToSearchQueryTests(BaseTestCase):
     self.assertEqual(q.create_time_high, datetime.datetime(2018, 1, 2))
 
   def test_build_range(self):
-    predicate = rpc_pb2.BuildPredicate(
-        build=rpc_pb2.BuildRange(start_build_id=100, end_build_id=90),
+    predicate = builds_service_pb2.BuildPredicate(
+        build=builds_service_pb2.BuildRange(
+            start_build_id=100, end_build_id=90
+        ),
     )
     q = api.build_predicate_to_search_query(predicate)
     self.assertEqual(q.build_low, 89)
     self.assertEqual(q.build_high, 101)
 
   def test_canary(self):
-    predicate = rpc_pb2.BuildPredicate(canary=common_pb2.YES)
+    predicate = builds_service_pb2.BuildPredicate(canary=common_pb2.YES)
     q = api.build_predicate_to_search_query(predicate)
     self.assertEqual(q.canary, True)
 
   def test_non_canary(self):
-    predicate = rpc_pb2.BuildPredicate(canary=common_pb2.NO)
+    predicate = builds_service_pb2.BuildPredicate(canary=common_pb2.NO)
     q = api.build_predicate_to_search_query(predicate)
     self.assertEqual(q.canary, False)

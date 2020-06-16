@@ -9,7 +9,7 @@ builds. And also to differentiate from the data models in v1.
 
 from google.appengine.ext import ndb
 
-from go.chromium.org.luci.buildbucket.proto.build_pb2 import BuilderID
+from go.chromium.org.luci.buildbucket.proto.builder_pb2 import BuilderID
 
 from findit_v2.model.gitiles_commit import GitilesCommit
 from services import git
@@ -22,7 +22,7 @@ def ParseBuilderId(builder_id):
     builder_id (str): Builder id in the format project/bucket/builder.
 
   Returns:
-    build_pb2.BuilderID based on the str formatted builder_id.
+    builder_pb2.BuilderID based on the str formatted builder_id.
   """
   parts = builder_id.split('/')
 

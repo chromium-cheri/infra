@@ -18,8 +18,8 @@ from components import utils
 # Some of these imports are required to populate proto symbol db.
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import build_pb2  # pylint: disable=unused-import
-from go.chromium.org.luci.buildbucket.proto import rpc_pb2  # pylint: disable=unused-import
-from go.chromium.org.luci.buildbucket.proto import rpc_prpc_pb2
+from go.chromium.org.luci.buildbucket.proto import builds_service_pb2  # pylint: disable=unused-import
+from go.chromium.org.luci.buildbucket.proto import builds_service_prpc_pb2
 from go.chromium.org.luci.buildbucket.proto import step_pb2  # pylint: disable=unused-import
 
 import bbutil
@@ -70,8 +70,8 @@ def current_identity_cannot(action_format, *args):
 
 
 METHODS_BY_NAME = {
-    m.name: m
-    for m in rpc_prpc_pb2.BuildsServiceDescription['service_descriptor'].method
+    m.name: m for m in builds_service_prpc_pb2
+    .BuildsServiceDescription['service_descriptor'].method
 }
 
 
@@ -164,7 +164,7 @@ def build_to_proto_async(build, dest, build_mask=None):
 
 
 def build_predicate_to_search_query(predicate):
-  """Converts a rpc_pb2.BuildPredicate to search.Query.
+  """Converts a builds_service_pb2.BuildPredicate to search.Query.
 
   Assumes predicate is valid.
   """
@@ -245,7 +245,7 @@ def prepare_schedule_build_request_async(req):
   non_empty_or_none = lambda m: m if len(m.ListFields()) != 0 else None
 
   # First initialize the new request based on the build.
-  new_req = rpc_pb2.ScheduleBuildRequest(
+  new_req = builds_service_pb2.ScheduleBuildRequest(
       builder=bp.builder,
       canary=bp.canary,
       experimental=bp.input.experimental,
@@ -406,7 +406,7 @@ def update_build_async(req, _res, ctx, _mask):
   # Prepare a field mask to merge req.build into model.Build.proto.
   build_mask = protoutil.Mask.from_field_mask(
       field_mask_pb2.FieldMask(paths=list(update_paths)),
-      rpc_pb2.UpdateBuildRequest.DESCRIPTOR,
+      builds_service_pb2.UpdateBuildRequest.DESCRIPTOR,
       update_mask=True,
   ).submask('build')
 
@@ -508,8 +508,8 @@ def schedule_build_multi(batch):
 
   Args:
     batch: list of _ReqRes where
-      request is rpc_pb2.ScheduleBuildRequest and
-      response is rpc_pb2.BatchResponse.Response.
+      request is builds_service_pb2.ScheduleBuildRequest and
+      response is builds_service_pb2.BatchResponse.Response.
       Response objects will be mutated.
   """
   # Validate requests.
@@ -599,15 +599,15 @@ def cancel_build_async(req, res, _ctx, mask):
   yield build_to_proto_async(build, res, mask)
 
 
-# Maps an rpc_pb2.BatchRequest.Request field name to an async function
-#   (req, ctx) => ndb.Future of res.
+# Maps an builds_service_pb2.BatchRequest.Request field name to an async
+# function (req, ctx) => ndb.Future of res.
 BATCH_REQUEST_TYPE_TO_RPC_IMPL = {
     'get_build': get_build_async,
     'search_builds': search_builds_async,
     'cancel_build': cancel_build_async,
 }
 assert set(BATCH_REQUEST_TYPE_TO_RPC_IMPL) | {'schedule_build'} == set(
-    rpc_pb2.BatchRequest.Request.DESCRIPTOR.fields_by_name
+    builds_service_pb2.BatchRequest.Request.DESCRIPTOR.fields_by_name
 )
 
 
@@ -617,7 +617,7 @@ class BuildsApi(object):
   # "mask" parameter in RPC implementations is added by rpc_impl_async.
   # pylint: disable=no-value-for-parameter
 
-  DESCRIPTION = rpc_prpc_pb2.BuildsServiceDescription
+  DESCRIPTION = builds_service_prpc_pb2.BuildsServiceDescription
 
   def _res_if_ok(self, res, ctx):
     return res if ctx.code == prpc.StatusCode.OK else None
@@ -628,7 +628,7 @@ class BuildsApi(object):
     return self._res_if_ok(res, ctx)
 
   def SearchBuilds(self, req, ctx):
-    res = rpc_pb2.SearchBuildsResponse()
+    res = builds_service_pb2.SearchBuildsResponse()
     search_builds_async(req, res, ctx).get_result()
     return self._res_if_ok(res, ctx)
 
@@ -648,7 +648,7 @@ class BuildsApi(object):
     return self._res_if_ok(res, ctx)
 
   def Batch(self, req, ctx):
-    res = rpc_pb2.BatchResponse()
+    res = builds_service_pb2.BatchResponse()
     batch = [_ReqRes(req, res.responses.add()) for req in req.requests]
 
     # First, execute ScheduleBuild requests.

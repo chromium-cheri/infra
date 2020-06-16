@@ -13,9 +13,10 @@ from google.protobuf import text_format
 from parameterized import parameterized
 
 from go.chromium.org.luci.buildbucket.proto import build_pb2
+from go.chromium.org.luci.buildbucket.proto import builder_pb2
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import notification_pb2
-from go.chromium.org.luci.buildbucket.proto import rpc_pb2
+from go.chromium.org.luci.buildbucket.proto import builds_service_pb2
 from go.chromium.org.luci.buildbucket.proto import step_pb2
 
 import validation
@@ -146,23 +147,23 @@ class BuilderIDTests(BaseTestCase):
   func_name = 'validate_builder_id'
 
   def test_valid(self):
-    msg = build_pb2.BuilderID(
+    msg = builder_pb2.BuilderID(
         project='chromium', bucket='try', builder='linux-rel'
     )
     self.assert_valid(msg)
 
   def test_no_project(self):
-    msg = build_pb2.BuilderID(project='', bucket='try', builder='linux-rel')
+    msg = builder_pb2.BuilderID(project='', bucket='try', builder='linux-rel')
     self.assert_invalid(msg, r'project: required')
 
   def test_invalid_project(self):
-    msg = build_pb2.BuilderID(
+    msg = builder_pb2.BuilderID(
         project='Chromium', bucket='try', builder='linux-rel'
     )
     self.assert_invalid(msg, r'project: invalid')
 
   def test_invalid_bucket(self):
-    msg = build_pb2.BuilderID(
+    msg = builder_pb2.BuilderID(
         project='chromium', bucket='a b', builder='linux-rel'
     )
     self.assert_invalid(
@@ -170,7 +171,7 @@ class BuilderIDTests(BaseTestCase):
     )
 
   def test_v1_bucket(self):
-    msg = build_pb2.BuilderID(
+    msg = builder_pb2.BuilderID(
         project='chromium', bucket='luci.chromium.ci', builder='linux-rel'
     )
     self.assert_invalid(
@@ -182,7 +183,7 @@ class BuilderIDTests(BaseTestCase):
     )
 
   def test_invalid_builder(self):
-    msg = build_pb2.BuilderID(project='chromium', bucket='try', builder='#')
+    msg = builder_pb2.BuilderID(project='chromium', bucket='try', builder='#')
     self.assert_invalid(msg, r'builder: invalid char\(s\)')
 
 
@@ -194,16 +195,16 @@ class GetBuildRequestTests(BaseTestCase):
   func_name = 'validate_get_build_request'
 
   def test_valid_id(self):
-    msg = rpc_pb2.GetBuildRequest(id=1)
+    msg = builds_service_pb2.GetBuildRequest(id=1)
     self.assert_valid(msg)
 
   def test_empty(self):
-    msg = rpc_pb2.GetBuildRequest()
+    msg = builds_service_pb2.GetBuildRequest()
     self.assert_invalid(msg, r'id or \(builder and build_number\) are required')
 
   def test_valid_number(self):
-    msg = rpc_pb2.GetBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.GetBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         build_number=1,
@@ -211,9 +212,9 @@ class GetBuildRequestTests(BaseTestCase):
     self.assert_valid(msg)
 
   def test_id_and_builder(self):
-    msg = rpc_pb2.GetBuildRequest(
+    msg = builds_service_pb2.GetBuildRequest(
         id=1,
-        builder=build_pb2.BuilderID(project='chromium'),
+        builder=builder_pb2.BuilderID(project='chromium'),
     )
     self.assert_invalid(msg, r'mutually exclusive')
 
@@ -222,9 +223,9 @@ class SearchBuildsRequestTests(BaseTestCase):
   func_name = 'validate_search_builds_request'
 
   def test_valid(self):
-    msg = rpc_pb2.SearchBuildsRequest(
-        predicate=rpc_pb2.BuildPredicate(
-            builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.SearchBuildsRequest(
+        predicate=builds_service_pb2.BuildPredicate(
+            builder=builder_pb2.BuilderID(
                 project='chromium',
                 bucket='try',
                 builder='linux-rel',
@@ -234,13 +235,13 @@ class SearchBuildsRequestTests(BaseTestCase):
     self.assert_valid(msg)
 
   def test_empty(self):
-    msg = rpc_pb2.SearchBuildsRequest()
+    msg = builds_service_pb2.SearchBuildsRequest()
     self.assert_valid(msg)
 
   def test_bad_page_size(self):
-    msg = rpc_pb2.SearchBuildsRequest(
-        predicate=rpc_pb2.BuildPredicate(
-            builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.SearchBuildsRequest(
+        predicate=builds_service_pb2.BuildPredicate(
+            builder=builder_pb2.BuilderID(
                 project='chromium', bucket='try', builder='linux-rel'
             ),
         ),
@@ -253,7 +254,7 @@ class ScheduleBuildRequestTests(BaseTestCase):
   func_name = 'validate_schedule_build_request'
 
   def test_valid(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
+    msg = builds_service_pb2.ScheduleBuildRequest(
         builder=dict(project='chromium', bucket='try', builder='linux-rel'),
         gitiles_commit=dict(
             host='gerrit.example.com',
@@ -285,7 +286,7 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_valid(msg)
 
   def test_empty_property_value(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
+    msg = builds_service_pb2.ScheduleBuildRequest(
         builder=dict(project='chromium', bucket='try', builder='linux-rel'),
         properties=dict(fields=dict(a=struct_pb2.Value())),
     )
@@ -294,7 +295,7 @@ class ScheduleBuildRequestTests(BaseTestCase):
     )
 
   def test_repeating_dimension_key_and_expiration(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
+    msg = builds_service_pb2.ScheduleBuildRequest(
         builder=dict(project='chromium', bucket='try', builder='linux-rel'),
         dimensions=[
             dict(key='a', value='b'),
@@ -306,16 +307,16 @@ class ScheduleBuildRequestTests(BaseTestCase):
     )
 
   def test_no_builder_and_template_build_id(self):
-    msg = rpc_pb2.ScheduleBuildRequest()
+    msg = builds_service_pb2.ScheduleBuildRequest()
     self.assert_invalid(msg, 'builder or template_build_id is required')
 
   def test_no_builder_but_template_build_id(self):
-    msg = rpc_pb2.ScheduleBuildRequest(template_build_id=1)
+    msg = builds_service_pb2.ScheduleBuildRequest(template_build_id=1)
     self.assert_valid(msg)
 
   def test_incomplete_builder(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(project='chromium', bucket='try'),
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(project='chromium', bucket='try'),
     )
     self.assert_invalid(msg, 'builder.builder: required')
 
@@ -327,8 +328,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
         {'$recipe_engine/runtime': {'is_experimental': 1}},
     ]
     for p in properties:
-      msg = rpc_pb2.ScheduleBuildRequest(
-          builder=build_pb2.BuilderID(
+      msg = builds_service_pb2.ScheduleBuildRequest(
+          builder=builder_pb2.BuilderID(
               project='chromium', bucket='try', builder='linux-rel'
           ),
       )
@@ -336,8 +337,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
       self.assert_invalid(msg, r'property .+ is reserved')
 
   def test_gitiles_commit_incomplete(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         gitiles_commit=common_pb2.GitilesCommit(
@@ -347,8 +348,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'gitiles_commit\.ref: required')
 
   def test_gerrit_change(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         gerrit_changes=[
@@ -358,8 +359,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'gerrit_changes\[0\]\.patchset: required')
 
   def test_tags(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         tags=[dict()]
@@ -367,8 +368,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'tags: Invalid tag ":": starts with ":"')
 
   def test_dimensions(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         dimensions=[dict()]
@@ -376,8 +377,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'dimensions\[0\]\.key: required')
 
   def test_priority(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         priority=256,
@@ -385,8 +386,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'priority: must be in \[0, 255\]')
 
   def test_notify_pubsub_topic(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         notify=notification_pb2.NotificationConfig(),
@@ -394,8 +395,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'notify.pubsub_topic: required')
 
   def test_notify_user_data(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         notify=notification_pb2.NotificationConfig(
@@ -406,8 +407,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'notify.user_data: must be <= 4096 bytes')
 
   def test_cipd_version_latest(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         exe=dict(cipd_version='latest'),
@@ -415,8 +416,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_valid(msg)
 
   def test_cipd_version_invalid(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         exe=dict(cipd_version=':'),
@@ -424,8 +425,8 @@ class ScheduleBuildRequestTests(BaseTestCase):
     self.assert_invalid(msg, r'exe.cipd_version: invalid version ":"')
 
   def test_cipd_package(self):
-    msg = rpc_pb2.ScheduleBuildRequest(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.ScheduleBuildRequest(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         exe=dict(cipd_package='something'),
@@ -437,16 +438,18 @@ class CancelBuildRequestTests(BaseTestCase):
   func_name = 'validate_cancel_build_request'
 
   def test_valid(self):
-    msg = rpc_pb2.CancelBuildRequest(id=1, summary_markdown='unnecessary')
+    msg = builds_service_pb2.CancelBuildRequest(
+        id=1, summary_markdown='unnecessary'
+    )
     self.assert_valid(msg)
 
   def test_no_build(self):
-    msg = rpc_pb2.CancelBuildRequest(summary_markdown='unnecessary')
+    msg = builds_service_pb2.CancelBuildRequest(summary_markdown='unnecessary')
     self.assert_invalid(msg, 'id: required')
 
   @mock.patch('validation.MAX_BUILD_SUMMARY_MARKDOWN_SIZE', 10)
   def test_big_summary(self):
-    msg = rpc_pb2.CancelBuildRequest(
+    msg = builds_service_pb2.CancelBuildRequest(
         id=1, summary_markdown='a very long string'
     )
     self.assert_invalid(
@@ -460,7 +463,7 @@ class UpdateBuildRequestTests(BaseTestCase):
   @staticmethod
   def _mk_req(paths, **build_fields):
     build_fields.setdefault('id', 1)
-    return rpc_pb2.UpdateBuildRequest(
+    return builds_service_pb2.UpdateBuildRequest(
         build=build_fields, update_mask=field_mask_pb2.FieldMask(paths=paths)
     )
 
@@ -501,7 +504,7 @@ class UpdateBuildRequestTests(BaseTestCase):
     )
 
   def test_empty_property_value(self):
-    msg = rpc_pb2.UpdateBuildRequest(
+    msg = builds_service_pb2.UpdateBuildRequest(
         build=build_pb2.Build(
             id=1,
             output=dict(properties=dict(fields=dict(a=struct_pb2.Value()))),
@@ -515,7 +518,7 @@ class UpdateBuildRequestTests(BaseTestCase):
 
   @mock.patch('model.BuildSteps.MAX_STEPS_LEN', 10)
   def test_steps_too_big(self):
-    msg = rpc_pb2.UpdateBuildRequest(
+    msg = builds_service_pb2.UpdateBuildRequest(
         build=build_pb2.Build(
             id=1,
             steps=[
@@ -543,7 +546,7 @@ class UpdateBuildRequestTests(BaseTestCase):
     )
 
   def test_invalid_tags(self):
-    msg = rpc_pb2.UpdateBuildRequest(
+    msg = builds_service_pb2.UpdateBuildRequest(
         build=build_pb2.Build(
             id=1,
             tags=[
@@ -912,8 +915,8 @@ class BuildPredicateTests(BaseTestCase):
   func_name = 'validate_build_predicate'
 
   def test_valid(self):
-    msg = rpc_pb2.BuildPredicate(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.BuildPredicate(
+        builder=builder_pb2.BuilderID(
             project='chromium',
             bucket='try',
             builder='linux-rel',
@@ -922,38 +925,40 @@ class BuildPredicateTests(BaseTestCase):
     self.assert_valid(msg)
 
   def test_empty(self):
-    msg = rpc_pb2.BuildPredicate()
+    msg = builds_service_pb2.BuildPredicate()
     self.assert_valid(msg)
 
   def test_builder_empty(self):
-    msg = rpc_pb2.BuildPredicate(builder=build_pb2.BuilderID())
+    msg = builds_service_pb2.BuildPredicate(builder=builder_pb2.BuilderID())
     self.assert_invalid(msg, r'builder\.project: required')
 
   def test_builder_project(self):
-    msg = rpc_pb2.BuildPredicate(
-        builder=build_pb2.BuilderID(project='chromium')
+    msg = builds_service_pb2.BuildPredicate(
+        builder=builder_pb2.BuilderID(project='chromium')
     )
     self.assert_valid(msg)
 
   def test_builder_project_bucket(self):
-    msg = rpc_pb2.BuildPredicate(
-        builder=build_pb2.BuilderID(project='chromium', bucket='try')
+    msg = builds_service_pb2.BuildPredicate(
+        builder=builder_pb2.BuilderID(project='chromium', bucket='try')
     )
     self.assert_valid(msg)
 
   def test_builder_project_builder(self):
-    msg = rpc_pb2.BuildPredicate(
-        builder=build_pb2.BuilderID(project='chromium', builder='linux-rel')
+    msg = builds_service_pb2.BuildPredicate(
+        builder=builder_pb2.BuilderID(project='chromium', builder='linux-rel')
     )
     self.assert_invalid(msg, 'builder.bucket: required by .builder field')
 
   def test_gerrit_changes(self):
-    msg = rpc_pb2.BuildPredicate(gerrit_changes=[common_pb2.GerritChange()])
+    msg = builds_service_pb2.BuildPredicate(
+        gerrit_changes=[common_pb2.GerritChange()]
+    )
     self.assert_invalid(msg, r'gerrit_changes\[0\].host: required')
 
   def test_invalid_tags(self):
-    msg = rpc_pb2.BuildPredicate(
-        builder=build_pb2.BuilderID(
+    msg = builds_service_pb2.BuildPredicate(
+        builder=builder_pb2.BuilderID(
             project='chromium', bucket='try', builder='linux-rel'
         ),
         tags=[common_pb2.StringPair(key='', value='')],
@@ -961,14 +966,14 @@ class BuildPredicateTests(BaseTestCase):
     self.assert_invalid(msg, r'tags: Invalid tag')
 
   def test_two_ranges(self):
-    msg = rpc_pb2.BuildPredicate(
+    msg = builds_service_pb2.BuildPredicate(
         create_time=common_pb2.TimeRange(),
-        build=rpc_pb2.BuildRange(),
+        build=builds_service_pb2.BuildRange(),
     )
     self.assert_invalid(msg, r'create_time and build are mutually exclusive')
 
   def test_output_gitiles_commit(self):
-    msg = rpc_pb2.BuildPredicate(
+    msg = builds_service_pb2.BuildPredicate(
         output_gitiles_commit=common_pb2.GitilesCommit(
             host='gerrit.example.com',
             project='project',

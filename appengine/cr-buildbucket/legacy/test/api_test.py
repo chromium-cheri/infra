@@ -34,7 +34,7 @@ from legacy import api
 from legacy import api_common
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 from go.chromium.org.luci.buildbucket.proto import project_config_pb2
-from go.chromium.org.luci.buildbucket.proto import rpc_pb2
+from go.chromium.org.luci.buildbucket.proto import builds_service_pb2
 from test import test_util
 from test.test_util import future, future_exception
 import bbutil
@@ -131,7 +131,7 @@ class V1ApiTest(testing.EndpointsTestCase):
     resp = self.call_api('put', req).json_body
     add_async.assert_called_once_with(
         creation.BuildRequest(
-            schedule_build_request=rpc_pb2.ScheduleBuildRequest(
+            schedule_build_request=builds_service_pb2.ScheduleBuildRequest(
                 builder=dict(
                     project='chromium',
                     bucket='try',
@@ -187,7 +187,7 @@ class V1ApiTest(testing.EndpointsTestCase):
     resp = self.call_api('put', req).json_body
     add_async.assert_called_once_with(
         creation.BuildRequest(
-            schedule_build_request=rpc_pb2.ScheduleBuildRequest(
+            schedule_build_request=builds_service_pb2.ScheduleBuildRequest(
                 builder=dict(
                     project='chromium',
                     bucket='try',
@@ -212,7 +212,7 @@ class V1ApiTest(testing.EndpointsTestCase):
     buildset_tag = 'buildset:' + buildset
 
     props = {'patch_project': 'repo'}
-    expected_sbr = rpc_pb2.ScheduleBuildRequest(
+    expected_sbr = builds_service_pb2.ScheduleBuildRequest(
         builder=dict(
             project='chromium',
             bucket='try',
@@ -281,7 +281,7 @@ class V1ApiTest(testing.EndpointsTestCase):
             patchset=1,
         ),
     ]
-    expected_sbr = rpc_pb2.ScheduleBuildRequest(
+    expected_sbr = builds_service_pb2.ScheduleBuildRequest(
         builder=dict(
             project='chromium',
             bucket='try',
@@ -326,7 +326,7 @@ class V1ApiTest(testing.EndpointsTestCase):
     resp = self.call_api('put', req).json_body
     add_async.assert_called_once_with(
         creation.BuildRequest(
-            schedule_build_request=rpc_pb2.ScheduleBuildRequest(
+            schedule_build_request=builds_service_pb2.ScheduleBuildRequest(
                 builder=dict(
                     project='chromium',
                     bucket='try',
@@ -439,7 +439,7 @@ class V1ApiTest(testing.EndpointsTestCase):
 
     add_async.assert_called_once_with(
         creation.BuildRequest(
-            schedule_build_request=rpc_pb2.ScheduleBuildRequest(
+            schedule_build_request=builds_service_pb2.ScheduleBuildRequest(
                 builder=orig_build.proto.builder,
                 request_id='42',
                 notify=dict(
@@ -538,7 +538,7 @@ class V1ApiTest(testing.EndpointsTestCase):
     resp = self.call_api('put_batch', req).json_body
     add_many_async.assert_called_once_with([
         creation.BuildRequest(
-            schedule_build_request=rpc_pb2.ScheduleBuildRequest(
+            schedule_build_request=builds_service_pb2.ScheduleBuildRequest(
                 builder=dict(project='chromium', bucket='try'),
                 tags=[dict(key='a', value='b')],
                 request_id='0',
@@ -547,7 +547,7 @@ class V1ApiTest(testing.EndpointsTestCase):
             parameters={},
         ),
         creation.BuildRequest(
-            schedule_build_request=rpc_pb2.ScheduleBuildRequest(
+            schedule_build_request=builds_service_pb2.ScheduleBuildRequest(
                 builder=dict(project='chromium', bucket='try'),
                 request_id='1',
                 properties=dict(),
@@ -555,7 +555,7 @@ class V1ApiTest(testing.EndpointsTestCase):
             parameters={},
         ),
         creation.BuildRequest(
-            schedule_build_request=rpc_pb2.ScheduleBuildRequest(
+            schedule_build_request=builds_service_pb2.ScheduleBuildRequest(
                 builder=dict(project='chromium', bucket='try'),
                 request_id='3',
                 properties=dict(),
