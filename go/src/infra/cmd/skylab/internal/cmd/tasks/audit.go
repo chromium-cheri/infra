@@ -31,8 +31,8 @@ This command does not wait for the tasks to start running.`,
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.IntVar(&c.expirationMins, "expiration-mins", 10, "The expiration minutes of the repair request.")
-		c.Flags.BoolVar(&c.skipVerifyServoUSB, "skip-verify-servo-usb", false, "Do not run verifyer for servo usb drive.")
-		c.Flags.BoolVar(&c.skipVerifyDUTStorage, "skip-verify-dut-storage", false, "Do not run verifyer for DUT storage.")
+		c.Flags.BoolVar(&c.runOnlyVerifyServoUSB, "skip-verify-servo-usb", false, "Do not run verifyer for servo usb drive.")
+		c.Flags.BoolVar(&c.runOnlyVerifyDUTStorage, "skip-verify-dut-storage", false, "Do not run verifyer for DUT storage.")
 		return c
 	},
 }
@@ -42,9 +42,9 @@ type auditRun struct {
 	authFlags authcli.Flags
 	envFlags  skycmdlib.EnvFlags
 
-	expirationMins       int
-	skipVerifyServoUSB   bool
-	skipVerifyDUTStorage bool
+	expirationMins          int
+	runOnlyVerifyServoUSB   bool
+	runOnlyVerifyDUTStorage bool
 
 	actions string
 }
@@ -113,14 +113,15 @@ func (c *auditRun) validateArgs(args []string) error {
 
 func (c *auditRun) validateActions() error {
 	var a []string
-	if !c.skipVerifyDUTStorage {
+	if !(c.runOnlyVerifyDUTStorage || c.runOnlyVerifyServoUSB) {
+		c.runOnlyVerifyDUTStorage = true
+		c.runOnlyVerifyServoUSB = true
+	}
+	if c.runOnlyVerifyDUTStorage {
 		a = append(a, "verify-dut-storage")
 	}
-	if !c.skipVerifyServoUSB {
+	if c.runOnlyVerifyServoUSB {
 		a = append(a, "verify-servo-usb-drive")
-	}
-	if len(a) == 0 {
-		return errors.Reason("All actions were skiped! At least one action has to be allowed to run").Err()
 	}
 	c.actions = strings.Join(a, ",")
 	return nil
