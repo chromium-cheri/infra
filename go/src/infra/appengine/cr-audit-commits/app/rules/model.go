@@ -93,6 +93,8 @@ const (
 	NotificationRequired
 	// RulePending is the status when a rule's result cannot be decided.
 	RulePending
+	// RuleInvalid is an invalid value, for testing.
+	RuleInvalid
 )
 
 // ToString returns a human-readable version of this status.
