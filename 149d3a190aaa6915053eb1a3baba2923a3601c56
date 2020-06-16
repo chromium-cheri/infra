@@ -22,6 +22,30 @@
       "revId": "149d3a190aaa6915053eb1a3baba2923a3601c56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d97fbae_dd3a4cc5",
+        "filename": "appengine/monorail/static_src/shared/experiments.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-16T22:48:57Z",
+      "side": 1,
+      "message": "I agree I don\u0027t like passing queryParams in here. I also didn\u0027t like other files having to dig into queryParams to get/parse this data. Ideally client code could just call a method on a dependency with an experiment constant.\n\nWe need to think more about this, but I\u0027d propose we put that in the scope of the full experiment framework? \n\n(I think how we get the currentUser should also be rethought, and also your suggestion of considering using user groups).",
+      "parentUuid": "90303f6e_d30f0b8d",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "149d3a190aaa6915053eb1a3baba2923a3601c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
