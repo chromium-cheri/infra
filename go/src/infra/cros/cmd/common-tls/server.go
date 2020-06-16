@@ -101,17 +101,28 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
-	session.Stdout = &stdout
-	session.Stderr = &stderr
 
 	args := req.GetArgs()
 	if len(args) == 0 {
-		err = session.Run(req.GetCommand())
+		err = session.Start(req.GetCommand())
 	} else {
-		err = session.Run(req.GetCommand() + " " + strings.Join(args, " "))
+		err = session.Start(req.GetCommand() + " " + strings.Join(args, " "))
 	}
 
+	finish := 0
+
+	go func () {
+		err = session.Wait()
+		finish = 1
+	}()
+
 	resp.ExitInfo.Started = true
+
+	for finish == 0 {
+		session.Stdout.Write(resp.Stdout)
+		session.Stderr.Write(resp.Stderr)
+		_ = stream.Send(resp)
+	}
 
 	switch err := err.(type) {
 	case *ssh.ExitError:
@@ -129,8 +140,6 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		fmt.Fprintf(&stderr, "tls: unknown SSH session error: %s\n", err)
 	}
 
-	resp.Stdout = stdout.Bytes()
-	resp.Stderr = stderr.Bytes()
 	resp.ExitInfo.Status = 0
 	_ = stream.Send(resp)
 	return nil
