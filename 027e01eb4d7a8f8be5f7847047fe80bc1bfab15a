@@ -34,6 +34,24 @@
       "revId": "027e01eb4d7a8f8be5f7847047fe80bc1bfab15a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0c4862_04908ebc",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-16T17:10:07Z",
+      "side": 1,
+      "message": "We cannot move it to the 117 because it will cause issue for servo_v3 on line 122.\nMoved it to 128 to avoid load labstation.\nPrevious position was targeted to check if labsttion exist, due it coming first in config file.",
+      "parentUuid": "671aacf3_b89bf21a",
+      "revId": "027e01eb4d7a8f8be5f7847047fe80bc1bfab15a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
