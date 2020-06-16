@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03a184e9_3f11be0e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/event/event.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-16T19:11:00Z",
+      "side": 1,
+      "message": "These events should start with host_ like all of the other events here.  Have you already added these events to lucifer?",
+      "revId": "ae9ae1102b507644cac60a74e0cf701c80069b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
