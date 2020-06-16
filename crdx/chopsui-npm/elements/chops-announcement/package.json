@@ -1,0 +1,16 @@
+{
+  "name": "@chopsui/chops-announcement",
+  "version": "0.0.1",
+  "description": "A shared ChopsUI element for integrating with ChopsDash.",
+  "author": "The Chromium Authors",
+  "license": "BSD-3-Clause",
+  "main": "chops-announcement.js",
+  "module": "chops-announcement.js",
+  "repository": {
+    "type": "git",
+    "url": "https://chromium.googlesource.com/infra/infra/crdx/chopsui-npm.git"
+  },
+  "dependencies": {
+    "lit-element": "^2.0.0"
+  }
+}
