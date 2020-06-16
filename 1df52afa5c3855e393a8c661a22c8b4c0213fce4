@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6308933e_b8dbf3f0",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-16T07:28:55Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6602bd5_7bcfb69f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-16T07:28:55Z",
+      "side": 1,
+      "message": "nit: The name is misleading - it suggests that it\u0027s a type of error. IMO simply calling it \"state\" makes more sense: errors can be part of a state, successful state should not be part of an error.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34c346dc_e652e79c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-16T07:28:55Z",
+      "side": 1,
+      "message": "Do we actually want to allow no deadline whatsoever? (The answer may be \"yes\" - it\u0027s up to you.)",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb047d5_40e8d8a9",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-16T07:28:55Z",
+      "side": 1,
+      "message": "nit: Consider calling d.UTC() here to make sure the format is the same as deadline is not guaranteed to be in UTC.",
+      "range": {
+        "startLine": 73,
+        "startChar": 68,
+        "endLine": 73,
+        "endChar": 69
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0955927_2e1c878e",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/publish.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-16T07:28:55Z",
+      "side": 1,
+      "message": "loadPublishRequest",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 109,
+        "endChar": 39
+      },
+      "revId": "1df52afa5c3855e393a8c661a22c8b4c0213fce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
