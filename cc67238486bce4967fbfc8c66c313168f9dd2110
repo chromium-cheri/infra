@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10507069_ff182ef0",
+        "filename": "go/src/infra/cmd/shivas/files/assets_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-16T20:54:07Z",
+      "side": 1,
+      "message": "removed assets.",
+      "parentUuid": "4d78f5b5_5a9580d8",
+      "revId": "cc67238486bce4967fbfc8c66c313168f9dd2110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0431591_dcad7b05",
         "filename": "go/src/infra/cmd/shivas/files/machine.txt",
         "patchSetId": 2
@@ -51,6 +69,24 @@
       "revId": "cc67238486bce4967fbfc8c66c313168f9dd2110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bd4d48f_e87aa3fd",
+        "filename": "go/src/infra/cmd/shivas/files/machine.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2020-06-16T20:54:07Z",
+      "side": 1,
+      "message": "Done. Made a single go file with description text as variables.",
+      "parentUuid": "1dbe49d7_b568c207",
+      "revId": "cc67238486bce4967fbfc8c66c313168f9dd2110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
