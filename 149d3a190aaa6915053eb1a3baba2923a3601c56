@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90303f6e_d30f0b8d",
+        "filename": "appengine/monorail/static_src/shared/experiments.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-16T18:21:35Z",
+      "side": 1,
+      "message": "Passing queryParams to this function seems to break The Law of Demeter ( https://en.wikipedia.org/wiki/Law_of_Demeter ) - Would it make sense to instead have this function take in a flag for whether the experiment has been overridden? \n\n(Counterpoint might be if query params are planned to be used for more things)",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "149d3a190aaa6915053eb1a3baba2923a3601c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
