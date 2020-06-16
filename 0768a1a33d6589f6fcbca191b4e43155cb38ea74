@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e4fb8e32_b9d406d2",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-16T16:51:07Z",
+      "side": 1,
+      "message": "Agree. created bug to track it https://crbug.com/1095666",
+      "parentUuid": "8de7211b_9368f49b",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 54
+      },
+      "revId": "0768a1a33d6589f6fcbca191b4e43155cb38ea74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4630693_ce245f96",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/devices.go",
         "patchSetId": 5
