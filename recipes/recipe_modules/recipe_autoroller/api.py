@@ -117,7 +117,7 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
   def __init__(self, **kwargs):
     super(RecipeAutorollerApi, self).__init__(**kwargs)
 
-  def roll_projects(self, projects, db_gcs_bucket):
+  def roll_projects(self, projects, db_gcs_bucket, cc_authors):
     """Attempts to roll each project from the provided list.
 
     If rolling any of the projects leads to failures, other
@@ -129,6 +129,8 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
         project_url (string): Git repository URL of the project.
         db_gcs_bucket (string): The GCS bucket used as a database for previous
           roll attempts.
+        cc_authors (bool): Whether to CC owners of rolled CLs on CLs uploaded
+          here.
     """
     recipes_dir = self.m.path['cache'].join('builder', 'recipe_engine')
     self.m.file.rmtree('ensure recipe_dir gone', recipes_dir)
@@ -148,7 +150,7 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
         with self.m.step.nest(str(project_id)):
           results.append(
               self._roll_project(project_id, project_url, recipes_dir,
-                                 db_gcs_bucket))
+                                 db_gcs_bucket, cc_authors))
 
     # We need to unwrap |DeferredResult|s.
     results = [r.get_result() for r in results]
@@ -235,7 +237,8 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
         'autoroll_recipe_options', {}
     ).get('disable_reason')
 
-  def _roll_project(self, project_id, project_url, recipes_dir, db_gcs_bucket):
+  def _roll_project(self, project_id, project_url, recipes_dir, db_gcs_bucket,
+                    cc_authors):
     # Keep persistent checkout. Speeds up the roller for large repos
     # like chromium/src.
     workdir = self._prepare_checkout(project_id, project_url)
@@ -265,7 +268,7 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
 
     if roll_result['success'] and roll_result['picked_roll_details']:
       self._process_successful_roll(project_url, roll_step, workdir,
-                                    db_gcs_bucket)
+                                    db_gcs_bucket, cc_authors)
       return ROLL_SUCCESS
 
     num_rejected = roll_result['rejected_candidates_count']
@@ -280,7 +283,7 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
     return ROLL_FAILURE
 
   def _process_successful_roll(self, project_url, roll_step, workdir,
-                               db_gcs_bucket):
+                               db_gcs_bucket, cc_authors):
     """
     Args:
       roll_step - The StepResult of the actual roll command. This is used to
@@ -313,11 +316,12 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
       if s.set_autosubmit:
         upload_args.append('--enable-auto-submit')
 
-    cc_list = set()
-    for commits in picked_details['commit_infos'].itervalues():
-      for commit in commits:
-        cc_list.add(commit['author_email'])
-    upload_args.append('--cc=%s' % ','.join(sorted(cc_list)))
+    if cc_authors:
+      cc_list = set()
+      for commits in picked_details['commit_infos'].itervalues():
+        for commit in commits:
+          cc_list.add(commit['author_email'])
+      upload_args.append('--cc=%s' % ','.join(sorted(cc_list)))
     upload_args.extend(['--bypass-hooks', '-f'])
 
     commit_message = get_commit_message(roll_result)

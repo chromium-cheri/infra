@@ -26,11 +26,16 @@ PROPERTIES = {
             help=('GCS bucket in which to store metadata for historical roll '
                   'attempts'),
             default='recipe-mega-roller-crappy-db'),
+    'cc_authors':
+        recipe_api.Property(
+            kind=bool,
+            help='Whether to cc CL authors on roll CLs',
+            default=True),
 }
 
 
-def RunSteps(api, projects, db_gcs_bucket):
-  api.recipe_autoroller.roll_projects(projects, db_gcs_bucket)
+def RunSteps(api, projects, db_gcs_bucket, cc_authors):
+  api.recipe_autoroller.roll_projects(projects, db_gcs_bucket, cc_authors)
   return
 
 
@@ -157,3 +162,6 @@ def GenTests(api):
       api.recipe_autoroller.roll_data(
           'build', repo_spec(include_autoroll_options=False), trivial=False)
   )
+
+  yield (test('no_cc_authors') + api.properties(cc_authors=False) +
+         api.recipe_autoroller.roll_data('build'))
