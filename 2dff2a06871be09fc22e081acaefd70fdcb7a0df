@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e2cb4a2_f002ecdd",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-16T20:17:00Z",
+      "side": 1,
+      "message": "Move the runWithDeadline a function can be shared.",
+      "range": {
+        "startLine": 79,
+        "startChar": 21,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "2dff2a06871be09fc22e081acaefd70fdcb7a0df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
