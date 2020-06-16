@@ -31,8 +31,8 @@ This command does not wait for the tasks to start running.`,
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.IntVar(&c.expirationMins, "expiration-mins", 10, "The expiration minutes of the repair request.")
-		c.Flags.BoolVar(&c.skipVerifyServoUSB, "skip-verify-servo-usb", false, "Do not run verifyer for servo usb drive.")
-		c.Flags.BoolVar(&c.skipVerifyDUTStorage, "skip-verify-dut-storage", false, "Do not run verifyer for DUT storage.")
+		c.Flags.BoolVar(&c.runOnlyVerifyServoUSB, "run-verify-servo-usb", false, "Run only verifyer for servo usb drive.")
+		c.Flags.BoolVar(&c.runOnlyVerifyDUTStorage, "run-verify-dut-storage", false, "Run only verifyer for DUT storage.")
 		return c
 	},
 }
@@ -42,11 +42,9 @@ type auditRun struct {
 	authFlags authcli.Flags
 	envFlags  skycmdlib.EnvFlags
 
-	expirationMins       int
-	skipVerifyServoUSB   bool
-	skipVerifyDUTStorage bool
-
-	actions string
+	expirationMins          int
+	runOnlyVerifyServoUSB   bool
+	runOnlyVerifyDUTStorage bool
 }
 
 func (c *auditRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -70,12 +68,13 @@ func (c *auditRun) innerRun(a subcommands.Application, args []string, env subcom
 
 	successMap := make(map[string]utils.TaskInfo)
 	errorMap := make(map[string]error)
+	actions := c.actions()
 	for _, host := range args {
 		dutName := skycmdlib.FixSuspiciousHostname(host)
 		if dutName != host {
 			fmt.Fprintf(a.GetErr(), "correcting (%s) to (%s)\n", host, dutName)
 		}
-		task, err := creator.AuditTask(ctx, dutName, c.actions, c.expirationMins*60)
+		task, err := creator.AuditTask(ctx, dutName, actions, c.expirationMins*60)
 		if err != nil {
 			errorMap[dutName] = err
 		} else {
@@ -108,20 +107,20 @@ func (c *auditRun) validateArgs(args []string) error {
 	if len(args) == 0 {
 		return errors.Reason("at least one host has to provided").Err()
 	}
-	return c.validateActions()
+	return nil
 }
 
-func (c *auditRun) validateActions() error {
+func (c *auditRun) actions() string {
 	var a []string
-	if !c.skipVerifyDUTStorage {
+	if !(c.runOnlyVerifyDUTStorage || c.runOnlyVerifyServoUSB) {
+		c.runOnlyVerifyDUTStorage = true
+		c.runOnlyVerifyServoUSB = true
+	}
+	if c.runOnlyVerifyDUTStorage {
 		a = append(a, "verify-dut-storage")
 	}
-	if !c.skipVerifyServoUSB {
+	if c.runOnlyVerifyServoUSB {
 		a = append(a, "verify-servo-usb-drive")
 	}
-	if len(a) == 0 {
-		return errors.Reason("All actions were skiped! At least one action has to be allowed to run").Err()
-	}
-	c.actions = strings.Join(a, ",")
-	return nil
+	return strings.Join(a, ",")
 }
