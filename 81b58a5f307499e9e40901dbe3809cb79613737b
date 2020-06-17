@@ -70,6 +70,30 @@
       "revId": "81b58a5f307499e9e40901dbe3809cb79613737b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "854fbe7a_10367969",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-06-17T07:13:38Z",
+      "side": 0,
+      "message": "My point was that I want this CL to be small, like a flag flip, so it\u0027s easier to revert if necessary.",
+      "parentUuid": "45e3f6be_37795842",
+      "range": {
+        "startLine": 282,
+        "startChar": 35,
+        "endLine": 282,
+        "endChar": 51
+      },
+      "revId": "81b58a5f307499e9e40901dbe3809cb79613737b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
