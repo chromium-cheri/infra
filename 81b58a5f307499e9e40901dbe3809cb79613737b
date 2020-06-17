@@ -22,6 +22,30 @@
       "revId": "81b58a5f307499e9e40901dbe3809cb79613737b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d15e4da5_5f39a4f6",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2020-06-17T07:08:40Z",
+      "side": 0,
+      "message": "My plan was to leave the code there for now, in case someone contacts us and really really needs it.\n\nI intend to delete it in a separate CL (or just delete it with the rest of rota when the time comes).",
+      "parentUuid": "d1fba138_32e2ee64",
+      "range": {
+        "startLine": 282,
+        "startChar": 35,
+        "endLine": 282,
+        "endChar": 51
+      },
+      "revId": "81b58a5f307499e9e40901dbe3809cb79613737b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
