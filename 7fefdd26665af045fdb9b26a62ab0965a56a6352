@@ -22,6 +22,30 @@
       "revId": "7fefdd26665af045fdb9b26a62ab0965a56a6352",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff19a24_0c0e5366",
+        "filename": "appengine/cr-buildbucket/resultdb.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2020-06-17T07:36:41Z",
+      "side": 1,
+      "message": "I think we want to keep buckets and realms aligned for the long term.\n\nAt least that\u0027s what I understood.\n\nvadimsh and nodir, thougths?",
+      "parentUuid": "50e35641_3447fef0",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 14
+      },
+      "revId": "7fefdd26665af045fdb9b26a62ab0965a56a6352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
