@@ -5,7 +5,7 @@
 package main
 
 import (
-	"bytes"
+	"bufio"
 	"context"
 	"fmt"
 	"net"
@@ -97,12 +97,38 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		stream.Send(resp)
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
 	}
-	defer session.Close()
 
-	var stdout bytes.Buffer
-	var stderr bytes.Buffer
-	session.Stdout = &stdout
-	session.Stderr = &stderr
+	// Reading stdout of session and stream to client.
+	stdoutReader, err := session.StdoutPipe()
+	if err != nil {
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+	}
+	stdoutScanner := bufio.NewScanner(stdoutReader)
+	go func() {
+		for stdoutScanner.Scan() {
+			resp := &tls.ExecDutCommandResponse{
+				Stdout: stdoutScanner.Bytes(),
+			}
+			stream.Send(resp)
+		}
+	}()
+
+	// Reading stderr of session and stream to client.
+	stderrReader, err := session.StderrPipe()
+	if err != nil {
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+	}
+	stderrScanner := bufio.NewScanner(stderrReader)
+	go func() {
+		for stderrScanner.Scan() {
+			resp := &tls.ExecDutCommandResponse{
+				Stderr: stderrScanner.Bytes(),
+			}
+			stream.Send(resp)
+		}
+	}()
+
+	defer session.Close()
 
 	args := req.GetArgs()
 	if len(args) == 0 {
@@ -126,11 +152,8 @@ func (s *server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 		resp.ExitInfo.ErrorMessage = err.Error()
 	default:
 		resp.ExitInfo.ErrorMessage = err.Error()
-		fmt.Fprintf(&stderr, "tls: unknown SSH session error: %s\n", err)
 	}
 
-	resp.Stdout = stdout.Bytes()
-	resp.Stderr = stderr.Bytes()
 	resp.ExitInfo.Status = 0
 	_ = stream.Send(resp)
 	return nil
