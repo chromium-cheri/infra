@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e0111aee_f4e66774",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:35:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d2f112_43357be7",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed7b0268_02e32c62",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 4
@@ -68,6 +92,30 @@
       "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93e75f6_0f8343be",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:35:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7b0268_02e32c62",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 1
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e102fb5e_04582923",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:35:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85db4be3_85e93c92",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 3
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9170f4a4_1215c68d",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
         "patchSetId": 4
@@ -114,6 +186,30 @@
       "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad8e50a4_34d7267b",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:35:22Z",
+      "side": 1,
+      "message": "Reorg-ed the code, so there should be no nil cBuild.\n\nI checked nil in the func above(LoadRawBuildBucketResp).",
+      "parentUuid": "9170f4a4_1215c68d",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
