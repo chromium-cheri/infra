@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6acaa92_b3d06ee2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "Very unclear from the name what it\u0027s supposed to functionally represent, particularly, given that it\u0027s an int rather than a self-explanatory time.\nI recommend something like \"defaultTimeoutSec\".\nEven though the golang convention is to make 1-2 char vars whenever it\u0027s clear from the context what the var is, in this particular case IMO it\u0027s important to convey that\n- it\u0027s a count of sec (rather than min, h etc),\n- it\u0027s a timeout (rather than a deadline),\n- it\u0027s a default value (i.e. only used when the other value is not supplied).",
+      "range": {
+        "startLine": 75,
+        "startChar": 42,
+        "endLine": 75,
+        "endChar": 48
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12df759_68470998",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "set* conventionally means that one of the inputs is being modified in place.\ngetDeadline is better here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7445cc_3ab79c04",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/common.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "nit (feel free to ignore or change in a follow-up cl):\n1. This is a lot of boiler plate - all these verifiers do is check the presence of a certain fields.\n2. This not user-friendly to someone who doesn\u0027t know what fields are required. Say if someone create a request missing multiple fields and they relied on the binary output, they would have to discover the missing fields one by one.\n\nMy recommendation is to collect all the missing fields (e.g. if ps.GetProject() \u003d\u003d \"\" append \"Pubsub project\" to the missing fields list) and then combine them into a single error.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c286d2_85dcd401",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "Does this client not need to be closed anymore?",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27fb8073_9d40c396",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "Clients should not store contexts.\nFrom context.context godoc: \"The chain of function calls between [function calls] must propagate the Context [while potentially modifying it].\"\n\nOne reason is that users may want to set up a separate timeout for each time PullMessages is called using the context. The way to achieve that is to create a derived context with a timeout right before the function call and feed that into the function. That way the timeout applies to each function call rather than the entire lifetime of the client (which may be very long).",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f43a3a8_32978d2e",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "I would separate these two cases: the first one should include the original error for easier debugging and the second one is a value error (\"build ID cannot be 0\") rather than a parsing error.",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 123,
+        "endChar": 99
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a547ee8_70806244",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "nit: Since you\u0027re only testing the public interface, you could emphasize that by placing the test into a separate package \"message_test\".",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df2b43c_8e5cdcc2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "nit: technically it\u0027s a fakeConfig because it\u0027s an actual instance of PubSubConfig (rather than something that can pretend to be PubSubConfig in a sofisticated and configurable way), see go/mocks",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b66054eb_f03a71fa",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "nit: Perhaps call this \"got\" for consistency?",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33f875c5_d4188a36",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-17T07:22:28Z",
+      "side": 1,
+      "message": "nit: In tests \"setup\" is usually used instead of \"configure\" for such situations. The subtle difference is that \"setup\" emphasizes that the configuration is initial and complete for the purposes of the test.",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
