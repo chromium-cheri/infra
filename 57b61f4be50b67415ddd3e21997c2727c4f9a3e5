@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a608f262_68258cc4",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-17T00:33:25Z",
+      "side": 1,
+      "message": "In addition to rate limiting at the API level, should we consider also having the client prevent unnecessary extra API requests from being made? \n\nWe could do that by either disabling submit on the client until the last request finishes (which could help with preventing race conditions between multiple in flight submit states as well) or by adding debouncing.",
+      "parentUuid": "eb354fff_1fae765e",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df54e661_5a94f2b7",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
         "patchSetId": 4
@@ -163,6 +187,29 @@
       "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed30da9d_24569807",
+        "filename": "appengine/monorail/static_src/reducers/hotlists.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-17T00:33:25Z",
+      "side": 1,
+      "message": "Nit: File a bug for this TODO?",
+      "range": {
+        "startLine": 521,
+        "startChar": 9,
+        "endLine": 521,
+        "endChar": 16
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
