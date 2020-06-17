@@ -9,6 +9,23 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+
+class ErrorsManager():
+  """Class for holding errors and raising an exception for many."""
+
+  def __init__(self):
+    self.error_messages = []
+
+  def AddErrorMessage(self, message):
+    # type: (string) -> None
+    self.error_messages.append(message)
+
+  def TryRaiseException(self, exception):
+    # type: (Exception) -> None
+    if self.error_messages:
+      raise exception("\n".join(self.error_messages))
+
+
 class Error(Exception):
   """Base class for errors from this module."""
   pass
