@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3abc761a_b8acdfe2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:12:00Z",
+      "side": 1,
+      "message": "Original code is there...",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89d2f112_43357be7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:12:00Z",
+      "side": 1,
+      "message": "have a name for these parameters.\n\nMove retry to wrapper",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed7b0268_02e32c62",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:12:00Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 1
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85db4be3_85e93c92",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:12:00Z",
+      "side": 1,
+      "message": "to wrapper. make the error easier to read.\n\nis_transient()...",
+      "range": {
+        "startLine": 147,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 3
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9170f4a4_1215c68d",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-17T01:12:00Z",
+      "side": 1,
+      "message": "make it a different error check.",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "0b537a9fa136acf61802a93489c9da6a03ab3406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
