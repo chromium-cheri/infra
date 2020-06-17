@@ -53,6 +53,12 @@ service Inventory {
 
   // DeviceConfigsExists checks if the device_configs exists in the datastore
   rpc DeviceConfigsExists(DeviceConfigsExistsRequest) returns (DeviceConfigsExistsResponse);
+
+  // Get Dut info and combine with repair information if exists in datastore
+  rpc GetDutRepairInfo(GetDutRepairInfoRequest) returns (GetDutRepairInfoResponse);
+
+  // Update Dut repair action and state in datastore
+  rpc UpdateDutRepairInfo(UpdateDutRepairActionRequest) returns (UpdateDutRepairActionResponse);
 }
 
 message DeviceConfigsExistsRequest {
@@ -214,3 +220,66 @@ message AssetIDResponse {
   repeated AssetIDResult passed = 1;
   repeated AssetIDResult failed = 2;
 }
+
+message DutInventoryInfo {
+  string hostname = 1;
+
+  enum RepairType {
+    DUT = 0;
+    LABSTATION = 1;
+    SERVO = 2;
+  };
+  RepairType repair_type = 2;
+
+  string asset_tag = 3;
+  string servo = 4;
+  string servo_type = 5;
+  string labstation_type = 6;
+  string board = 7;
+  string model = 8;
+  string phase = 9;
+}
+
+message DutRepairInfo {
+  enum DutRepairState {
+    NOT_STARTED = 0;
+    IN_PROGRESS = 1;
+    COMPLETED = 2;
+  }
+  DutRepairState dut_repair_state = 1;
+
+  string buganizer_bug_url = 2;
+  string chromium_bug_url = 3;
+  string failure_description = 4;
+  string verifier_failure_description = 5;
+  string diagnosis = 6;
+
+  message RepairActions {
+    string procedure = 1;
+    bool fix_labstation = 2;
+    bool fix_servo = 3;
+    bool fix_yoshi_cable = 4;  // yoshi cable/servo_micro
+    bool visual_inspection = 5;
+    bool dut_power = 6;
+    bool troubleshoot_dut = 7;
+    bool reimage_dut = 8;  // reimage/reflash DUT
+  }
+  RepairActions repair_actions = 7;
+}
+
+message GetDutRepairInfoRequest {
+  string hostname = 1;
+}
+
+message GetDutRepairInfoResponse {
+  DutInventoryInfo dut_inventory_info = 1;
+  DutRepairInfo dut_repair_info = 2;
+  string repair_log_history_url = 3;
+}
+
+message UpdateDutRepairActionRequest {
+  string hostname = 1;
+  DutRepairInfo dut_repair_info = 2;
+}
+
+message UpdateDutRepairActionResponse {}
