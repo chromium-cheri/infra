@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "eb354fff_1fae765e",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-17T00:03:41Z",
+      "side": 1,
+      "message": "Agree, it sounds like it should be handled at the API level, which would also protect from API DoSing.",
+      "parentUuid": "d435c81a_989ce40e",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df54e661_5a94f2b7",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3c58f82f_cfa9aa5d",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-17T00:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df54e661_5a94f2b7",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 75
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58e364e6_054e6d57",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
         "patchSetId": 4
@@ -91,6 +139,30 @@
       "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de390045_924d5966",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-17T00:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e364e6_054e6d57",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
