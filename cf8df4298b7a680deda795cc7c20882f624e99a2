@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e1a907f_17cc5e79",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/audit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-06-17T16:01:18Z",
+      "side": 1,
+      "message": "please change the name of this variable to `runVerifyServoUSB`.",
+      "revId": "cf8df4298b7a680deda795cc7c20882f624e99a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ca5f61_9d3f18d0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/audit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-06-17T16:01:18Z",
+      "side": 1,
+      "message": "please change the name of this variable to `runVerifyServoUSB`.",
+      "revId": "cf8df4298b7a680deda795cc7c20882f624e99a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76ed937_297cd049",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/audit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-06-17T16:01:18Z",
+      "side": 1,
+      "message": "please add a comment documenting the function `actions` and point out that, by default, if no actions are specified, we run all the actions.",
+      "revId": "cf8df4298b7a680deda795cc7c20882f624e99a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

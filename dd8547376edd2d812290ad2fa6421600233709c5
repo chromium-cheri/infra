@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1520cc4_3c9286f5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/audit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2020-06-17T16:01:18Z",
+      "side": 0,
+      "message": "I think you should keep this check.",
+      "revId": "dd8547376edd2d812290ad2fa6421600233709c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
