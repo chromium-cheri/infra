@@ -76,6 +76,11 @@ class SomExamine extends Polymer.LegacyElementMixin(Polymer.Element) {
     }
   }
 
+  _shouldShowIframe(builder) {
+    // We only show iframes for the chromium project.
+    return builder.project === 'chromium';
+  }
+
   _tabId(builder) {
     return builder.name + ':' + builder.latest_failure;
   }
