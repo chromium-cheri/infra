@@ -143,7 +143,12 @@ luci.bucket(
 
 luci.notifier_template(
     name = 'default',
-    body = '{{ stepNames .MatchingFailedSteps }} on {{ buildUrl . }} {{ .Build.Builder.Builder }} from {{ .Build.Output.GitilesCommit.Id }}',
+    body = io.read_file('templates/default.template')
+)
+
+luci.notifier_template(
+    name = 'email',
+    body = io.read_file('templates/email.template')
 )
 
 
