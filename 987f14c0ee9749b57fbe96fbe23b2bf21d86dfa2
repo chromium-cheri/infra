@@ -209,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "786cd8ea_9687d04b",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:30:48Z",
+      "side": 1,
+      "message": "Never mind - saw the real next CL. :P",
+      "parentUuid": "2aa2f03e_35e76cdd",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "844d162d_b38671b0",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
         "patchSetId": 15
