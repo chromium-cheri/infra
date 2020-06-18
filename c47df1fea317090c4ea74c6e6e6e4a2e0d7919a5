@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e353f8e9_24f5d877",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae35cab_7aa16100",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c065eca5_008b0f6e",
         "filename": "appengine/monorail/framework/exceptions.py",
         "patchSetId": 2
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "4ca433f2_57b2c878",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d6ec0e_c9ea695e",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "293dc867_d2d380bc",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:07:30Z",
+      "side": 1,
+      "message": "Done. I think this works well with alternative #1 you gave.",
+      "parentUuid": "c065eca5_008b0f6e",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4893c22_e098be5d",
         "filename": "appengine/monorail/framework/exceptions.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d9c742_d92e5168",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4893c22_e098be5d",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
