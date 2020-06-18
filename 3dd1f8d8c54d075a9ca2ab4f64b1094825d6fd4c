@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5403cd56_4048eb92",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-18T19:26:15Z",
+      "side": 1,
+      "message": "I think it is only one labstation per time?",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc687227_5948082d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
         "patchSetId": 2
@@ -31,6 +48,24 @@
       "side": 1,
       "message": "I want to keep this tool for future use, make sense?",
       "parentUuid": "bc687227_5948082d",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0965f9ce_fe4d63d7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-18T19:26:15Z",
+      "side": 1,
+      "message": "if the servo deletion will stay as part of the future tool then yes.",
+      "parentUuid": "86ecf03a_dbc47992",
       "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -139,6 +174,24 @@
       "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe30953b_99fd9adc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-18T19:26:15Z",
+      "side": 1,
+      "message": "my bad I thought c.servoToDelete has to be array. we are good\n\nI missed go/src/infra/cmd/skylab/internal/inventory/inventoryclient.go",
+      "parentUuid": "233f1546_a60a01f6",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
