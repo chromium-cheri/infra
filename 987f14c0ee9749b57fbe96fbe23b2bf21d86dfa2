@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08eceb30_3f7c3d2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-18T23:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecc49f7c_aea71721",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c96b5a5b_1a594d6f",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
         "patchSetId": 15
