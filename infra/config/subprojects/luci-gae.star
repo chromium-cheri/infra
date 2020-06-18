@@ -32,7 +32,7 @@ def ci_builder(name, os):
           ),
       ],
       gatekeeper_group = 'chromium.infra',
-      notifies = [infra.tree_closer()],
+      notifies = [infra.tree_closer(), infra.tree_closing_notification()],
   )
   luci.console_view_entry(
       builder = name,

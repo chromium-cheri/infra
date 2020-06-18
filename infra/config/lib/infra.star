@@ -137,6 +137,14 @@ def _tree_closer():
       template = 'default',
   )
 
+def _tree_closing_notification():
+  return luci.notifier(
+    name = 'notify tandrii@',
+    on_new_status = ['FAILURE'],
+    notify_emails = ['tandrii+infra-continuous-self-appointed-gardener@google.com'],
+    template = 'default',
+  )
+
 
 _OS_TO_CATEGORY = {
     'Ubuntu': 'linux',
@@ -173,6 +181,7 @@ infra = struct(
     cq_group = cq_group,
     builder = builder,
     tree_closer = _tree_closer,
+    tree_closing_notification = _tree_closing_notification,
 
     category_from_os = category_from_os,
 )
