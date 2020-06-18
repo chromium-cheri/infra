@@ -16,6 +16,24 @@
       "revId": "3aa201f4c1b14b1f532c3d67d68ba51132290800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b3f324c_52e15af5",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2020-06-18T18:50:26Z",
+      "side": 1,
+      "message": "created https://crbug.com/monorail/7879",
+      "parentUuid": "8df81678_ea5468c7",
+      "revId": "3aa201f4c1b14b1f532c3d67d68ba51132290800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
