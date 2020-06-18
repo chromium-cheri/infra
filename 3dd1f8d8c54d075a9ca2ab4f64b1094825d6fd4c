@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "86ecf03a_dbc47992",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-18T19:07:52Z",
+      "side": 1,
+      "message": "I want to keep this tool for future use, make sense?",
+      "parentUuid": "bc687227_5948082d",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aebc85f4_cc4eab5f",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97ec31c3_6db191c5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-18T19:07:52Z",
+      "side": 1,
+      "message": "clean the shortDesc",
+      "parentUuid": "aebc85f4_cc4eab5f",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ff6807eb_fbbb084c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-18T19:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d993979d_02ec6884",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ac6f681_5d014cf1",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2020-06-18T17:31:04Z",
       "side": 1,
       "message": "I think it has to be the array or converted to array?\ncan we validate that we have servo SN before call this method?",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "233f1546_a60a01f6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-18T19:07:52Z",
+      "side": 1,
+      "message": "what needs to be an array?\n\nIf SN is not available, this call will do nothing and the below comments will help to show what\u0027s the serial number attached to this labstation",
+      "parentUuid": "2ac6f681_5d014cf1",
       "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7d54e22e_ad77dd7a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-18T19:07:52Z",
+      "side": 1,
+      "message": "add more logging here to make the logging more clear.",
+      "parentUuid": "099b783a_546d2051",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93df4abc_2f2a8a96",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "f62f9129_0a2bbd0f",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-18T19:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93df4abc_2f2a8a96",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "024bf4a5_87cfbf61",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "befe6229_2646aa99",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-18T19:07:52Z",
+      "side": 1,
+      "message": "oh, I should delete it...deleted",
+      "parentUuid": "024bf4a5_87cfbf61",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
