@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2d00607d_b7f3ad97",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:54:49Z",
+      "side": 1,
+      "message": "yeah this doens\u0027t need to be tackled during skeleton design. just wanted to make sure we were on the same page that\nrestricted field permission checking and apply filter rules are in the business logic category\n and that i wasn\u0027t missing any big reason as to why applyfilterrules needs to be in issue_svc.",
+      "parentUuid": "8af54b64_692b6719",
+      "range": {
+        "startLine": 750,
+        "startChar": 4,
+        "endLine": 752,
+        "endChar": 64
+      },
+      "revId": "5e5d3b7520774da3edb96b3aed4cdd57b05e2f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9e12e26_0c097663",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 1
@@ -63,6 +87,24 @@
       "revId": "5e5d3b7520774da3edb96b3aed4cdd57b05e2f7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86885941_1b6b453b",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:54:49Z",
+      "side": 1,
+      "message": "nope",
+      "parentUuid": "f9e12e26_0c097663",
+      "revId": "5e5d3b7520774da3edb96b3aed4cdd57b05e2f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
