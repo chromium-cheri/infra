@@ -67,6 +67,14 @@ const (
 	// NeedsDeploy indicates that the host fails the deploy task and needs
 	// to be deployed again.
 	HostNeedsDeploy Event = "host_needs_deploy"
+	// Device reserved for analysis or hold by lab
+	HostReserved Event = "host_reserved"
+	// Device under manual repair interaction by lab
+	HostManualRepair Event = "host_manual_repair"
+	// Device required manual attention to be fixed
+	HostNeedsManualRepair Event = "host_needs_manual_repair"
+	// Device is not fixable due issues with hardware and has to be replaced
+	HostNeedsReplacement Event = "host_needs_replacement"
 )
 
 // Handler is the type for valid functions to pass to Handle.
