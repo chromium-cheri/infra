@@ -8,6 +8,8 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"io/ioutil"
+	"log"
 	"os"
 	"path/filepath"
 
@@ -138,7 +140,10 @@ func runTask(ctx context.Context, ac *api.Client, m *atutil.MainJob, t *atutil.A
 		if err == nil {
 			e = te.pass
 		} else {
-			e = te.fail
+			e = repairDutState(t)
+			if e == "" {
+				e = te.fail
+			}
 		}
 		sendHostStatus(ctx, ac, []string{t.Host}, e)
 	}()
@@ -147,4 +152,45 @@ func runTask(ctx context.Context, ac *api.Client, m *atutil.MainJob, t *atutil.A
 		return fmt.Errorf("task %s failed: %s", t.Type, err)
 	}
 	return nil
+}
+
+// Check 'dut_state.repair' file existing and read dut_state from it.
+// The state in the file has Swarming presentation.
+func repairDutState(t *atutil.AdminTask) event.Event {
+	if t.ResultsDir == "" {
+		return ""
+	}
+	filename := "dut_state.repair"
+	filepath := filepath.Join(t.ResultsDir, filename)
+	if _, err := os.Stat(filepath); os.IsNotExist(err) {
+		log.Printf("File %q not exist", filename)
+		return ""
+	}
+	data, err := ioutil.ReadFile(filepath)
+	if err != nil {
+		log.Println(err)
+		return ""
+	}
+	state := string(data)
+	log.Printf("Read the file %q with content %q", filename, state)
+	return convertDutStateToEvent(state)
+}
+
+// list of events can be provided by 'dut_state.repair' file.
+var repairEvents = map[event.Event]bool{
+	event.HostNeedsManualRepair: true,
+	event.HostNeedsReplacement:  true,
+}
+
+// Convert dut_state to the Event.
+// To convert dut_state we prefix 'host_' and check it with expected Event's from repairEvents.
+func convertDutStateToEvent(state string) event.Event {
+	if state == "" {
+		return ""
+	}
+	e := event.Event("host_" + state)
+	if _, ok := repairEvents[e]; ok {
+		return e
+	}
+	return ""
 }
