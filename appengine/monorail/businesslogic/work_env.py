@@ -902,7 +902,8 @@ class WorkEnv(object):
       field_values, component_ids, marked_description, blocked_on=None,
       blocking=None, attachments=None, phases=None, approval_values=None,
       send_email=True, reporter_id=None, timestamp=None,
-      dangling_blocked_on=None, dangling_blocking=None):
+      dangling_blocked_on=None, dangling_blocking=None,
+      throw_filter_errors=False):
     """Create and store a new issue with all the given information.
 
     Args:
@@ -942,20 +943,19 @@ class WorkEnv(object):
       importer_id = None
 
     with self.mc.profiler.Phase('creating issue in project %r' % project_id):
-      new_local_id, comment = self.services.issue.CreateIssue(
+      new_issue, comment = self.services.issue.CreateIssue(
           self.mc.cnxn, self.services, project_id, summary, status,
           owner_id, cc_ids, labels, field_values, component_ids, reporter_id,
           marked_description, blocked_on=blocked_on, blocking=blocking,
           attachments=attachments, index_now=False, phases=phases,
           approval_values=approval_values, timestamp=timestamp,
           importer_id=importer_id, dangling_blocked_on=dangling_blocked_on,
-          dangling_blocking=dangling_blocking)
-      logging.info('created issue %r in project %r', new_local_id, project_id)
+          dangling_blocking=dangling_blocking,
+          throw_filter_errors=throw_filter_errors)
+      logging.info('created issue %r in project %r', new_issue.issue_id, project_id)
 
     with self.mc.profiler.Phase('following up after issue creation'):
       self.services.project.UpdateRecentActivity(self.mc.cnxn, project_id)
-      new_issue = self.services.issue.GetIssueByLocalID(
-          self.mc.cnxn, project_id, new_local_id)
 
     if send_email:
       with self.mc.profiler.Phase('queueing notification tasks'):

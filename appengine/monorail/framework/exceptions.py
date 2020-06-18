@@ -14,6 +14,11 @@ class Error(Exception):
   pass
 
 
+class FilterRuleException(Error):
+  """Violates a filter rule that triggers an error."""
+  pass
+
+
 class ActionNotSupported(Error):
   """The user is trying to do something we do not support yet."""
   pass
