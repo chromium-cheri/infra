@@ -73,6 +73,10 @@ const (
 	// NeedsDeploy indicates that the host fails the deploy task and needs
 	// to be deployed again.
 	HostNeedsDeploy Event = "host_needs_deploy"
+	// Device required manual attention to be fixed
+	HostNeedsManualRepair Event = "host_needs_manual_repair"
+	// Device is not fixable due issues with hardware and has to be replaced
+	HostNeedsReplacement Event = "host_needs_replacement"
 )
 
 // SendWithMsg sends an event with a message by printing to stdout.
