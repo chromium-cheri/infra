@@ -77,18 +77,18 @@ message OSVersion {
 }
 
 // ChromeOSMachineLSE refers to the entity in Chrome OS lab
-// which can be a DUT, test bed or a server
+// which can be a DUT, labstation, test bed or a server
 message ChromeOSMachineLSE {
    oneof chromeos_lse {
-       ChromeOSDeviceLSE dut = 1;
-       ChromeOSServerLSE server = 2;
+       ChromeOSDeviceLSE device_lse = 1;
+       ChromeOSServerLSE server_lse = 2;
    }
 }
 
 // ChromeOSDeviceLSE refers to the entity in Chrome OS lab
-// which is a DUT
+// which is a DUT/Labstation
 message ChromeOSDeviceLSE {
-   chromeos.lab.DeviceUnderTest config = 1;
+   chromeos.lab.ChromeOSDevice chromeos_device = 1;
    RPMInterface rpm_interface = 2;
    SwitchInterface network_device_interface = 3;
 }
