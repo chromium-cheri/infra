@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "dd0b93ae_62d3d0ed",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T05:57:01Z",
+      "side": 1,
+      "message": "nit: In the format of test_platform/analytics/TestPlanRun proto.\nOtherwise, it\u0027s not necessarily obvious what is being referred to.",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9c286d2_85dcd401",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
         "patchSetId": 20
