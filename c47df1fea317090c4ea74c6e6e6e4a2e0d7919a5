@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ae35cab_7aa16100",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-18T02:25:54Z",
+      "side": 1,
+      "message": "nit: ErrorAggregator?\n\n(I tend to see most anything with *Manager in the name as a good candidate for a more refined name)",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c065eca5_008b0f6e",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-18T02:25:54Z",
+      "side": 1,
+      "message": "upon reflection, I might suggest exception (renamed exception_type or exception_class) go in the constructor so that it\u0027s clear what type of exception we\u0027re gathering messages for.\n\nThe downside is not being able to instantiate it in the work_env constructor as you propose.",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d6ec0e_c9ea695e",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-18T02:25:54Z",
+      "side": 1,
+      "message": "Tiny nit on naming, it feels odd to me to say we\u0027re \"trying\" to raise an exception. A couple ideas\n\n- MaybeRaiseException\n- RaiseIfErrors",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4893c22_e098be5d",
+        "filename": "appengine/monorail/framework/exceptions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2020-06-18T02:25:54Z",
+      "side": 1,
+      "message": "I think the type here is actually \"type\"?\n\nPython 3.7.7 (default, May 19 2020, 21:59:03) \n\u003e\u003e\u003e type(Exception)\n\u003cclass \u0027type\u0027\u003e\n\u003e\u003e\u003e type(Exception())\n\u003cclass \u0027Exception\u0027\u003e",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "c47df1fea317090c4ea74c6e6e6e4a2e0d7919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
