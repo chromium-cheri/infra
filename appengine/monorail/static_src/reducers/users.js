@@ -22,22 +22,22 @@ import 'shared/typedef.js';
 /** @typedef {import('redux').AnyAction} AnyAction */
 
 // Actions
-export const LOG_IN = 'user/LOG_IN';
+export const LOG_IN = 'users/LOG_IN';
 
-export const BATCH_GET_START = 'user/BATCH_GET_START';
-export const BATCH_GET_SUCCESS = 'user/BATCH_GET_SUCCESS';
-export const BATCH_GET_FAILURE = 'user/BATCH_GET_FAILURE';
+export const BATCH_GET_START = 'users/BATCH_GET_START';
+export const BATCH_GET_SUCCESS = 'users/BATCH_GET_SUCCESS';
+export const BATCH_GET_FAILURE = 'users/BATCH_GET_FAILURE';
 
-export const FETCH_START = 'user/FETCH_START';
-export const FETCH_SUCCESS = 'user/FETCH_SUCCESS';
-export const FETCH_FAILURE = 'user/FETCH_FAILURE';
+export const FETCH_START = 'users/FETCH_START';
+export const FETCH_SUCCESS = 'users/FETCH_SUCCESS';
+export const FETCH_FAILURE = 'users/FETCH_FAILURE';
 
 export const GATHER_PROJECT_MEMBERSHIPS_START =
-  'user/GATHER_PROJECT_MEMBERSHIPS_START';
+  'users/GATHER_PROJECT_MEMBERSHIPS_START';
 export const GATHER_PROJECT_MEMBERSHIPS_SUCCESS =
-  'user/GATHER_PROJECT_MEMBERSHIPS_SUCCESS';
+  'users/GATHER_PROJECT_MEMBERSHIPS_SUCCESS';
 export const GATHER_PROJECT_MEMBERSHIPS_FAILURE =
-  'user/GATHER_PROJECT_MEMBERSHIPS_FAILURE';
+  'users/GATHER_PROJECT_MEMBERSHIPS_FAILURE';
 
 /* State Shape
 {
