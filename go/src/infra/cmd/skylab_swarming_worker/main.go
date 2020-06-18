@@ -55,6 +55,8 @@ const repairTaskName = "repair"
 const deployTaskName = "deploy"
 const auditTaskName = "audit"
 const setStateNeedsRepairTaskName = "set_needs_repair"
+const setStateReserved = "set_reserved"
+const setStateManualRepair = "set_manual_repair"
 
 const gcpProject = "chromeos-skylab"
 
@@ -138,6 +140,10 @@ func mainInner(a *args) error {
 	switch a.taskName {
 	case setStateNeedsRepairTaskName:
 		i.BotInfo.HostState = swmbot.HostNeedsRepair
+	case a.taskName == setStateReserved:
+		i.BotInfo.HostState = swmbot.HostReserved
+	case a.taskName == setStateManualRepair:
+		i.BotInfo.HostState = swmbot.HostManualRepair
 	default:
 		luciferErr = luciferFlow(ctx, a, i, annotWriter)
 	}
