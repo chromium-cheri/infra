@@ -663,7 +663,8 @@ class IssueService(object):
       owner_id, cc_ids, labels, field_values, component_ids, reporter_id,
       marked_description, blocked_on=None, blocking=None, attachments=None,
       timestamp=None, index_now=False, phases=None, approval_values=None,
-      importer_id=None, dangling_blocked_on=None, dangling_blocking=None):
+      importer_id=None, dangling_blocked_on=None, dangling_blocking=None,
+      throw_filter_errors=False):
     """Create and store a new issue with all the given information.
 
     Args:
@@ -692,8 +693,7 @@ class IssueService(object):
       dangling_blocking: a list of DanglingIssueRefs that this issue blocks.
 
     Returns:
-      A tuple (the integer local ID of the new issue, Comment PB for the
-      issue description).
+      A tuple (the new issue PB, Comment PB for the issue description).
     """
     config = self._config_service.GetProjectConfig(cnxn, project_id)
     iids_to_invalidate = set()
@@ -748,6 +748,8 @@ class IssueService(object):
         tracker_bizobj.GetStatus(issue), config):
       issue.closed_timestamp = timestamp
     filterrules_helpers.ApplyFilterRules(cnxn, services, issue, config)
+    if issue.derived_errors and throw_filter_errors:
+      raise exceptions.FilterRuleException(issue.derived_errors)
     if not tracker_helpers.MeansOpenInProject(
         tracker_bizobj.GetStatus(issue), config):
       issue.closed_timestamp = timestamp
@@ -839,7 +841,7 @@ class IssueService(object):
     else:
       self.EnqueueIssuesForIndexing(cnxn, [issue.issue_id])
 
-    return issue.local_id, comment
+    return issue, comment
 
   def AllocateNewLocalIDs(self, cnxn, issues):
     # Filter to just the issues that need new local IDs.

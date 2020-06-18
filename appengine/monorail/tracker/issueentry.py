@@ -399,6 +399,7 @@ class IssueEntry(servlet.Servlet):
           if approval_values:
             _AttachDefaultApprovers(config, approval_values)
 
+          # TODO throw on filter rule errors
           issue, _ = we.CreateIssue(
               mr.project_id, parsed.summary, parsed.status,
               parsed.users.owner_id, parsed.users.cc_ids, labels, field_values,
@@ -427,9 +428,11 @@ class IssueEntry(servlet.Servlet):
 
         except tracker_helpers.OverAttachmentQuota:
           mr.errors.attachments = 'Project attachment quota exceeded.'
+        # TODO catch filter rule errors
 
     mr.template_name = parsed.template_name
     if mr.errors.AnyErrors():
+      # TODO display filter rule errors on submission
       self.PleaseCorrect(
           mr, initial_summary=parsed.summary, initial_status=parsed.status,
           initial_owner=parsed.users.owner_username,
