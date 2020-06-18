@@ -22,6 +22,30 @@
       "revId": "3b35c674fe28106feabfee3d387e980d56e78434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff17aab_edd75b22",
+        "filename": "infra/config/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-06-18T05:16:51Z",
+      "side": 1,
+      "message": "Sure, I can remove it and just use the default instead.",
+      "parentUuid": "fb105f76_9e6bbec2",
+      "range": {
+        "startLine": 150,
+        "startChar": 12,
+        "endLine": 150,
+        "endChar": 17
+      },
+      "revId": "3b35c674fe28106feabfee3d387e980d56e78434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
