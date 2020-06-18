@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecc49f7c_aea71721",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "bucket",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96b5a5b_1a594d6f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "see comment on message.go",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 69
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f2ef9e_1f225bc2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "see comment on message.go",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bdecb54_3180758d",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "nit: I think simply \"NewClient\" is fine - everything else is in the context.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a6351f_7a778c89",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "This is where the discussion about auth would\u0027ve been useful. \"InteractiveLogin\" implies that binary will open a prompt for the user to enter credentials. It\u0027s useful for user-facing tools (e.g. the skylab tool) but not something that we want in an automated system that uses service accounts.\nYou want SilentLogin, e.g. https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/cros_test_platform/internal/execution/bb/bb.go;l\u003d83;drc\u003df3c6e958fae0ad5ece288d1067403851025f9a10",
+      "range": {
+        "startLine": 57,
+        "startChar": 52,
+        "endLine": 57,
+        "endChar": 68
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc44e93_6773940e",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "nit: Why not just return nil slice?",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53442337_8ef5650f",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "nit: Buildbucket",
+      "range": {
+        "startLine": 85,
+        "startChar": 29,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff5177f_94b98b62",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bb/bb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "State the error message for easier debugging - that\u0027s exactly why the error is among the inputs.",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa2f03e_35e76cdd",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "This *is* the next CL. 😊",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 17
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844d162d_b38671b0",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:29:25Z",
+      "side": 1,
+      "message": "nit: Adding more context via \"id %d, status %v\" could be helpful to someone who is reading the logs and is not familiar with the system.",
+      "range": {
+        "startLine": 124,
+        "startChar": 54,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "987f14c0ee9749b57fbe96fbe23b2bf21d86dfa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
