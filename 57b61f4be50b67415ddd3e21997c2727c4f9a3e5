@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07a8ee12_adb2609e",
+        "filename": "appengine/monorail/api/v3/test/hotlists_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-18T19:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4026eaa1_6916ec9c",
+      "range": {
+        "startLine": 308,
+        "startChar": 12,
+        "endLine": 309,
+        "endChar": 64
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d435c81a_989ce40e",
         "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea445182_b0ca3a98",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-people-page/mr-hotlist-people-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-18T19:45:17Z",
+      "side": 1,
+      "message": "Done. Added debouncing.",
+      "parentUuid": "a608f262_68258cc4",
+      "range": {
+        "startLine": 199,
+        "startChar": 1,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +258,30 @@
       "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f95f89_73af1f0c",
+        "filename": "appengine/monorail/static_src/reducers/hotlists.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-06-18T19:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed30da9d_24569807",
+      "range": {
+        "startLine": 521,
+        "startChar": 9,
+        "endLine": 521,
+        "endChar": 16
+      },
+      "revId": "57b61f4be50b67415ddd3e21997c2727c4f9a3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
