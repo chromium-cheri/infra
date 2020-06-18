@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2f5d7f85_c43b194f",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:43:18Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "edb35c2e_879902e3",
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a76aba29_5b7d558d",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-06-18T02:57:18Z",
       "side": 1,
       "message": "Another example to make sure I understand\n\nblocked_on_add {iid_1: [iid_2 iid_3]} means 2 and 3 are being updated to be blocked on 1",
+      "range": {
+        "startLine": 1324,
+        "startChar": 0,
+        "endLine": 1324,
+        "endChar": 67
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6259e95d_1ebb5bf2",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:43:18Z",
+      "side": 1,
+      "message": "i think no.\nblocked_on_add: {iid_1: [iid_2 iid_3]} means 2 and 3 are being updated to be blocking 1\nand therefore 1 is blocked_on 2 and 3\n\n# 2 and 3 are blocking 1\nissue_2.blocking_iids \u003d [iid_1]\nissue_3.blocking_iids \u003d [iid_1]\n\n# 1 is blocked_on 2 and 3\nissue_1.blocked_on_iids \u003d [iid_2, iid_3]",
+      "parentUuid": "a76aba29_5b7d558d",
       "range": {
         "startLine": 1324,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0d31ce28_8e7bdbdd",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f3d3d9_b282151d",
+      "range": {
+        "startLine": 1336,
+        "startChar": 39,
+        "endLine": 1336,
+        "endChar": 73
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "221cb149_bd89cf23",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "5db31ce6_7d140001",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "221cb149_bd89cf23",
+      "range": {
+        "startLine": 1340,
+        "startChar": 49,
+        "endLine": 1340,
+        "endChar": 54
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "464d0f00_5f3fd49d",
         "filename": "appengine/monorail/tracker/tracker_helpers.py",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2020-06-18T02:57:18Z",
       "side": 1,
       "message": "confirming my understanding again\n\nissue is now blocking impacted_iid\n\nblocked_on_add \u003d {impacted: [issue]}\n\nmeans that impacted will be updated to be blocked_on issue",
+      "range": {
+        "startLine": 1347,
+        "startChar": 5,
+        "endLine": 1347,
+        "endChar": 43
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8271af63_6c2743ab",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:43:18Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "464d0f00_5f3fd49d",
       "range": {
         "startLine": 1347,
         "startChar": 5,
@@ -131,6 +245,30 @@
       "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43fb097a_570cc5d8",
+        "filename": "appengine/monorail/tracker/tracker_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-18T23:43:18Z",
+      "side": 1,
+      "message": "yes, thanks for catching!",
+      "parentUuid": "0204fd80_98002a03",
+      "range": {
+        "startLine": 1355,
+        "startChar": 0,
+        "endLine": 1355,
+        "endChar": 27
+      },
+      "revId": "724bf2fa40c1d0df27d5383d7569a6349b6c660c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
