@@ -163,6 +163,29 @@
     },
     {
       "key": {
+        "uuid": "9fb5d219_1250ef47",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T06:16:03Z",
+      "side": 1,
+      "message": "I assume this will require auth using some service account?\n\nIf so this can be done by passing in the builder service account into the context via the luci context, e.g. https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go;l\u003d185;drc\u003d783fd6a62f57133775239bb6fd91cb3b93cbda6e\n\nThe builder service account is assigned when the builder is defined in infra/config.",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "4c32be82e1d531abc5008ac74e793152e696adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f43a3a8_32978d2e",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/message/message.go",
         "patchSetId": 20
