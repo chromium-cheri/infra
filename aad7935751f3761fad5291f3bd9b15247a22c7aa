@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45489c09_375f781b",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-18T05:32:18Z",
+      "side": 1,
+      "message": "qq: can this be combined? I think they are always used together, so i\u0027d just add spamming my email to the existing _tree_closer() func.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "aad7935751f3761fad5291f3bd9b15247a22c7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
