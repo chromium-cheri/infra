@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8af54b64_692b6719",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-18T21:46:46Z",
+      "side": 1,
+      "message": "Oh maybe I am remembering incorrectly. I thought we said we should move the Restricted-Field-Edit-Permission-checking to the work-env, which this does not tackle.\n\nIf we\u0027re talking about moving filter rule application to the work-env, I think that\u0027s fairly straight forward, not much in cost either. I see it as copy-pasting issue_svc\u0027s line 699 - 739 into work_env, and changing the interface to be passing the issue pb.\nTiming wise, either subjects should be tackled during the full implementation of MakeIssueFromTemplate, but not necessary for approval of implmentation proposal nor skeleton.",
+      "parentUuid": "c8bcaa97_acaef409",
+      "range": {
+        "startLine": 750,
+        "startChar": 4,
+        "endLine": 752,
+        "endChar": 64
+      },
+      "revId": "5e5d3b7520774da3edb96b3aed4cdd57b05e2f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9e12e26_0c097663",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 1
