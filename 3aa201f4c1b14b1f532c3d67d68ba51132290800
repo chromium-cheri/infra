@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8df81678_ea5468c7",
+        "filename": "appengine/monorail/static_src/elements/hotlist/mr-hotlist-issues-page/mr-hotlist-issues-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2020-06-18T18:43:42Z",
+      "side": 1,
+      "message": "Nit: Out of scope for this CL, but I think we should probably eventually move these permission constants outside of the hotlist Duck. It\u0027s not super Redux-related and permission names are globally scoped to all action, not just hotlists.",
+      "revId": "3aa201f4c1b14b1f532c3d67d68ba51132290800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
