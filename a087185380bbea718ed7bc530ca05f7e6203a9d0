@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc378f2_d2ab91cf",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/common.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "nit: The package itself doesn\u0027t transform anything, it contains tools for transforming.",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f858ad_0e6ac3f1",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "nit: IMO \"pb\" is a good name when there\u0027s one obvious \"main\" proto package associated with the binary (e.g. as is the case in \"bb.go\"). In this case, the ctp protos are more relevant than than the bb ones, so \"bbpb\" or \"buildbucketpb\" is clearer.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151a162e_ac0d21f7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "nit: \"restore\" is a somewhat strange choice of vocab for what it\u0027s doing.\n\"extract\" is more precise.",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 12
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f3b262_7d917bd7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "This is not necessary, as the whole point of Get* functions is to return default values on nil objects (as opposed to say out.Properties() which will panic if out is nil).\nAs a result the entire function should be inlined.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 2
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6a3ff7_aa173562",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "nit: IMO the goal of this function is clearer if it\u0027s just called \"decompress\".",
+      "range": {
+        "startLine": 227,
+        "startChar": 5,
+        "endLine": 227,
+        "endChar": 35
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93b78d7b_27820b1c",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "\"defaultStructValues\" sounds like it\u0027s returning a default set of values.\nIn contrast, \"setDefaultStructValues\" suggests that s is being modified.",
+      "range": {
+        "startLine": 261,
+        "startChar": 5,
+        "endLine": 261,
+        "endChar": 24
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431a4975_aa40237a",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "It\u0027s still pretty hard to get the functional difference between the tests given all the boilerplate and the current auxiliary functions don\u0027t add to readability that much.\n\nMy proposal is for the fake build generation is to have a single helper function\n\nfunc genFakeBuild(label string, finished bool) *pb.Build\n\nwith the two test cases looking like\n\ngenFakeBuild(\"foo\", false)\nand genFakeBuild(\"hoo\", true)\n\nThen it\u0027s pretty clear that the only difference between the two test cases is the label (which is inserted everywhere by genFakeBuild as necessary).\n\nIn this approach requestToInputField, responseToOutputField, genFakeTestPlatformRequest and genFakeTestPlatformResponses are not needed: all of that can be inlined in genFakeBuild. The only auxiliary function that helps readability in this case is \"compress\".\n\n\nSimilarly, the test plan run can be hidden away via\nfunc genFakeTestRun(label string, finished bool) []*analytics.TestPlanRun\nwith the test cases looking like\ngenFakeTestRun(\"foo\", false)\nand genFakeTestRun(\"hoo\", true)\n\nExplicitly showing \"hoo-release/R83-13020.67.0\" here is actually confusing for the user because the build is not part of the business logic being tested in the test case, so it\u0027s mysterious where it came from.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80b9396_b13e1ece",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-18T07:26:22Z",
+      "side": 1,
+      "message": "Would be helpful to wrap this into a handily named util function, e.g. \"checkEquality(results[i], c.out[i])\" since this is really what we are trying to convey here - mentioning each field by name in the top level function is not helpful to the user looking to understand that high level goal of the test case.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 63
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
