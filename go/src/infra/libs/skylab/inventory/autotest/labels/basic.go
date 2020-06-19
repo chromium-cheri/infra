@@ -5,6 +5,7 @@
 package labels
 
 import (
+	"fmt"
 	"strings"
 
 	"infra/libs/skylab/inventory"
@@ -117,5 +118,6 @@ func basicReverter(ls *inventory.SchedulableLabels, labels []string) []string {
 		labels = removeLabel(labels, i)
 		i--
 	}
+	fmt.Println(ls.GetHwidComponent())
 	return labels
 }
