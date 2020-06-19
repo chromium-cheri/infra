@@ -46,6 +46,30 @@
       "revId": "600ee2e7b652e7cafad20f5b3a9784b8cad3eed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51dfeb2c_274b9730",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-19T20:10:56Z",
+      "side": 1,
+      "message": "Yes, or vice versa: can work_env\u0027s AssertUserCanEditFieldsAndEnumKaskedLabels be removed in favor of field_helpers?",
+      "parentUuid": "f7545d08_1f608dc3",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "600ee2e7b652e7cafad20f5b3a9784b8cad3eed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
