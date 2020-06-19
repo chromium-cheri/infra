@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7d1363d_fe77c6a2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T07:50:15Z",
+      "side": 1,
+      "message": "nit: ramBufferedBQInserter",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78cad1a6_5d4e2b66",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T07:50:15Z",
+      "side": 1,
+      "message": "What\u0027s the plan on using this in a unittest? Right now there\u0027s no good way to inject an insertRPCMock into a ramBufferedBQInserter: NewInserter returns an inserter without insertRPCMock which is not modifiable because it is returned as an Inserter rather than ramBufferedBQInserter and creating newFakeInserter that uses send in the same way as NewInserter will require duplicating some non-trivial logic from NewInserter.\n\nMy recommendation is to use explicit dependency injection instead:\n- keep an insertRPC inside ramBufferedBQInserter (while perhaps renaming the current insertRPC to something like realInsertRPC),\n- change \"send\" to always use r.insertRPC (i.e. the variable inside the object),\n- introduce newInserter that does the same thing as NewInserter currently does but takes insertRPC as one of its arguments,\n- NewInserter calls newInserter with realInsertRPC as an argument,\n- in the tests newFakeInserter calls newInserter with some explicit mock (or more likely fake) of insertRPC as an argument.\n\nDoes this make sense?",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e24852ee_07e85fd9",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T07:50:15Z",
+      "side": 1,
+      "message": "see comment on an earlier CL about SilentLogin",
+      "range": {
+        "startLine": 158,
+        "startChar": 52,
+        "endLine": 158,
+        "endChar": 68
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9961066_fa261aee",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T07:50:15Z",
+      "side": 1,
+      "message": "nit: Perhaps, lucibq for clarity?",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409a2128_2edeeb4d",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T07:50:15Z",
+      "side": 1,
+      "message": "nit: \"to*\" can mean just transforming the data without side effects.\n\"insertIntoBigquery\" or even simply \"insert\" would better convey that the main goal of this function is side effects.",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 15
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
