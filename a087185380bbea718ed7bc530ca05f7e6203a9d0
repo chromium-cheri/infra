@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb3d8b24_b87edd2d",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/common.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc378f2_d2ab91cf",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79f858ad_0e6ac3f1",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a3146e_e440b013",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f858ad_0e6ac3f1",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "83a4f7cc_37d1fcfa",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151a162e_ac0d21f7",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 12
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1f3b262_7d917bd7",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
         "patchSetId": 16
@@ -91,6 +163,30 @@
       "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42fc46eb_f668f8e6",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1f3b262_7d917bd7",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 2
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d75917db_e467a8f9",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "These functions are mostly copied from \"infra/cmd/skylab/internal/bb/bb.go\". \nI am thinking to move them to \"src/infra/libs\", so leave its name here. It is better to rename them after the migration.",
+      "parentUuid": "8e6a3ff7_aa173562",
+      "range": {
+        "startLine": 227,
+        "startChar": 5,
+        "endLine": 227,
+        "endChar": 35
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93b78d7b_27820b1c",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
         "patchSetId": 16
@@ -137,6 +257,30 @@
       "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d7f8e1d_f04571ca",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b78d7b_27820b1c",
+      "range": {
+        "startLine": 261,
+        "startChar": 5,
+        "endLine": 261,
+        "endChar": 24
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "031bdc06_e62ab515",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "Done. So in the test, we only expose the label and boolean for finished.\nAll other fields were wrapped in helpers.",
+      "parentUuid": "431a4975_aa40237a",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 6
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f80b9396_b13e1ece",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
         "patchSetId": 16
@@ -183,6 +351,30 @@
       "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc36bba9_c5350163",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/transform/test_plan_run_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2020-06-19T17:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80b9396_b13e1ece",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 63
+      },
+      "revId": "a087185380bbea718ed7bc530ca05f7e6203a9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
