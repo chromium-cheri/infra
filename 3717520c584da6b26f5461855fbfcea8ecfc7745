@@ -16,6 +16,24 @@
       "revId": "3717520c584da6b26f5461855fbfcea8ecfc7745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a8d1ca_fdf541ba",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-19T07:30:34Z",
+      "side": 1,
+      "message": "To be clear, do you mean that  ca.luci_project \u003d \u0027chromium\u0027  will guarantee  change.project \u003d \u0027chromium/src\u0027? That\u0027s also what I feel when ran the query so I only checked ca.luci_project \u003d \u0027chromium\u0027 below.\n\nI\u0027m fine with hard coding it.",
+      "parentUuid": "d7f4307c_b694c44f",
+      "revId": "3717520c584da6b26f5461855fbfcea8ecfc7745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
