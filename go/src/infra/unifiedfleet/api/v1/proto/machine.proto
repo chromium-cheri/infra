@@ -75,6 +75,7 @@ message ChromeBrowserMachine {
     string deployment_ticket = 8;
     // Can be covered by deployment_ticket
     string description = 9;
+    
 }
 
 // ChromeOSMachine refers duts and servers in Chrome OS lab
