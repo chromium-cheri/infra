@@ -131,6 +131,52 @@
     },
     {
       "key": {
+        "uuid": "41de0420_5a136381",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T22:38:38Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c3ee47_868210a3",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T22:38:38Z",
+      "side": 1,
+      "message": "How is this used? Is it added to logged lines by the luci logging stack? If not, do we need it at all? If yes, I would rather add them explicitly.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 59
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c391c1b8_ec9f4223",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -177,6 +223,30 @@
     },
     {
       "key": {
+        "uuid": "aad218c1_19c563e0",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T22:38:38Z",
+      "side": 1,
+      "message": "Also, if we\u0027re doing the auth to BQ via the builder service account, we\u0027ll need to get it out of the luci context into the regular context before this, see https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go;l\u003d185;drc\u003d783fd6a62f57133775239bb6fd91cb3b93cbda6e",
+      "parentUuid": "e24852ee_07e85fd9",
+      "range": {
+        "startLine": 158,
+        "startChar": 52,
+        "endLine": 158,
+        "endChar": 68
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be6bc7ce_8c44050d",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -188,6 +258,24 @@
       "writtenOn": "2020-06-19T17:37:59Z",
       "side": 1,
       "message": "Why a new client on every insert vs creating the client on initialization and re-using it?",
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67917e9b_3a873493",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T22:38:38Z",
+      "side": 1,
+      "message": "+1 \nGood catch.",
+      "parentUuid": "be6bc7ce_8c44050d",
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -217,6 +305,29 @@
     },
     {
       "key": {
+        "uuid": "a638c9cd_04d420b2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T22:38:38Z",
+      "side": 1,
+      "message": "In general, it\u0027s better to put a client close in a defer immediately after the client is created (e.g. mClient.Close). This is because somebody may introduce an early return in the chunk of code between creation and closing in the future without realizing that it leads to an open client.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 28
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "409a2128_2edeeb4d",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
         "patchSetId": 10
@@ -228,6 +339,30 @@
       "writtenOn": "2020-06-19T07:50:15Z",
       "side": 1,
       "message": "nit: \"to*\" can mean just transforming the data without side effects.\n\"insertIntoBigquery\" or even simply \"insert\" would better convey that the main goal of this function is side effects.",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 15
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be893df1_a8589b24",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/cmd/ctp.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T22:38:38Z",
+      "side": 1,
+      "message": "Actually, even clearer to introduce a toRows func that only converts Build to []ValueSaver and then call bqClient.Insert inside pipelineRun.",
+      "parentUuid": "409a2128_2edeeb4d",
       "range": {
         "startLine": 169,
         "startChar": 5,
