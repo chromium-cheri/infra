@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "598f6ba1_57192507",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-19T01:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6b0101_1285104e",
+      "range": {
+        "startLine": 245,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 15
+      },
+      "revId": "a9b56d98501eb9e184ccca29b7472e3650f3a975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8c2d5cd_86e37b34",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fc4af4af_8c331d2e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-19T01:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c2d5cd_86e37b34",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 9
+      },
+      "revId": "a9b56d98501eb9e184ccca29b7472e3650f3a975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af891626_22ad3da5",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a9b56d98501eb9e184ccca29b7472e3650f3a975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26afaaf6_46dd1211",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2020-06-19T01:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af891626_22ad3da5",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 267,
+        "endChar": 15
+      },
+      "revId": "a9b56d98501eb9e184ccca29b7472e3650f3a975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
