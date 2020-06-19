@@ -158,6 +158,11 @@ def GenTests(api):
           'build', repo_spec(include_autoroll_options=False), trivial=False)
   )
 
-  yield (
-      test('no_cc_authors') +
-      api.recipe_autoroller.roll_data('build', repo_spec(no_cc_authors=True)))
+  yield (test('no_cc_authors') + api.recipe_autoroller.roll_data('build') +
+         api.override_step_data(
+             'build.get deps',
+             api.json.output({
+                 'recipe_engine':
+                     api.recipe_autoroller.repo_spec(
+                         include_autoroll_options=True, no_cc_authors=True)
+             })))
