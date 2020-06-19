@@ -34,6 +34,24 @@
       "revId": "3717520c584da6b26f5461855fbfcea8ecfc7745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "058b5a0d_5659de89",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-19T07:33:15Z",
+      "side": 1,
+      "message": "\u003e To be clear, do you mean that  ca.luci_project \u003d \u0027chromium\u0027  will guarantee  change.project \u003d \u0027chromium/src\u0027? \n\nYes, for now at least. In the future this may change, but then we are hoping this will be deprecated 😊",
+      "parentUuid": "72a8d1ca_fdf541ba",
+      "revId": "3717520c584da6b26f5461855fbfcea8ecfc7745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
