@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2e6fe6ec_4230a5d2",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T21:44:36Z",
+      "side": 1,
+      "message": "Yeah, ideally the caller defines the interface. The part that I\u0027ve been struggling with is what should NewInserter return in such a case? Should ramBufferedBQInserter be made public with all the field inside made private?",
+      "parentUuid": "6e192081_eacd22c6",
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7d1363d_fe77c6a2",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -82,6 +100,53 @@
         "startChar": 1,
         "endLine": 54,
         "endChar": 14
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a456cab8_123108e7",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T21:44:36Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a good idea. We do have many instances of wrapping multiple inputs of a function in a custom struct.\n\nMy main concern is to get the logic of whether to use the default insertRPC or not out of \"send\" into a more obvious place (NewInserter in Gary\u0027s suggestion).",
+      "parentUuid": "3111cbb8_cc230914",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c391c1b8_ec9f4223",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2020-06-19T21:44:36Z",
+      "side": 1,
+      "message": "Is there an advantage of using clock.WithTimeout over context.WithTimeout? I would rather use the built-in one rather than the LUCI one if there\u0027s not much of a difference.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 54
       },
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
