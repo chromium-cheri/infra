@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7909cbf0_59cc657b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-06-19T23:43:53Z",
+      "side": 1,
+      "message": "add a next-tag comment.",
+      "revId": "4381c7c83450a95ec60adf679aeb8a483622a521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed4077ea_5e6f55c4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-06-19T23:43:53Z",
+      "side": 1,
+      "message": "Is \"refs/head/master\" a branch? I know \"master\" is a branch, but I don\u0027t know what the kind of path that begins with \"refs/head/...\" is specifically called for git.",
+      "revId": "4381c7c83450a95ec60adf679aeb8a483622a521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8164df0_5269e0dc",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/deviceconfig.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-06-19T23:43:53Z",
+      "side": 1,
+      "message": "`gc` is not used, can you please add a comment explaining what parts of this function are going to be added in the future?",
+      "revId": "4381c7c83450a95ec60adf679aeb8a483622a521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
