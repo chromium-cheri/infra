@@ -22,6 +22,30 @@
       "revId": "550faaaac7a24875acb27467b19b167a55cb83bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b0efde_cd803a77",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-19T07:40:31Z",
+      "side": 1,
+      "message": "To my surprise this actually works without AS.\n\nhttps://pantheon.corp.google.com/bigquery?project\u003dluci-resultdb\u0026j\u003dbq:US:bquxjob_39815ed9_172cb774a46\u0026page\u003dqueryresults\n\nBut I\u0027ll add it to be consistent with the rest of lines.",
+      "parentUuid": "20e744dc_50fb5e4d",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "550faaaac7a24875acb27467b19b167a55cb83bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
