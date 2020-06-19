@@ -22,6 +22,30 @@
       "revId": "6482ae24b8179db47e34859b82154f0ea47aa7d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4eb9554_1d25ad1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2020-06-19T02:16:20Z",
+      "side": 1,
+      "message": "Yes, I think we could do so without too much disruption - you already can\u0027t refer to \"default\" explicitly without defining it yourself, as the node wouldn\u0027t exist.\n\nBut such a change would be in LUCI-Notify, not here.",
+      "parentUuid": "1320523f_ca821077",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "6482ae24b8179db47e34859b82154f0ea47aa7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
