@@ -70,6 +70,30 @@
       "revId": "600ee2e7b652e7cafad20f5b3a9784b8cad3eed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ea35a76_a00187f2",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-19T20:19:38Z",
+      "side": 1,
+      "message": "As AssertUserCanEditFieldsAndEnumMaskedLabels is method belonging to WorkEnv, it would be not ideal to all it in field_helpers.\n\n\nvice versa I don\u0027t want to remove work_env.AssertUserCanEditFieldsAndEnumMaskedLabels in favor of something in field_helpers (or anywhere else) because it\u0027s best for permission checking to exist and happen in one place. We want to keep permission checking/implementation as centralized and as consistent as possible.  This makes it easier for people(us or security reviewers) to spot bugs.\n\ni\u0027m not too miffed about the duplicate code. I\u0027d rather have clear and clean separation of to-be-deprecated code + new code.",
+      "parentUuid": "51dfeb2c_274b9730",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "600ee2e7b652e7cafad20f5b3a9784b8cad3eed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
