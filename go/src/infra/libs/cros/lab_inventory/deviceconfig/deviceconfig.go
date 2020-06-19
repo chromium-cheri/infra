@@ -88,18 +88,39 @@ func UpdateDatastore(ctx context.Context, client gitiles.GitilesClient, project,
 	return cfg2datastore.SyncProtoToDatastore(ctx, cfgs, newDevCfgEntity)
 }
 
+func getDLMConfigs(ctx context.Context, gsClient gs.ClientInterface, p string) (*Programs, error) {
+	s, err := gsClient.GetFile(ctx, p)
+	if err != nil {
+		return nil, err
+	}
+	var programs Programs
+	if err := unmarshaller.Unmarshal(strings.NewReader(s), &programs); err != nil {
+		return nil, err
+	}
+	return &programs, nil
+}
+
 // UpdateDatastoreFromBoxster updates datastore from boxster (go/boxster)
 func UpdateDatastoreFromBoxster(ctx context.Context, gc git.ClientInterface, gsClient gs.ClientInterface) error {
 	boxsterCfg := config.Get(ctx).GetBoxsterProjectSource()
-	programs, err := getProgramConfigs(ctx, gsClient, boxsterCfg.GetProgramConfigsGsPath())
+	programs, err := getDLMConfigs(ctx, gsClient, boxsterCfg.GetProgramConfigsGsPath())
 	if err != nil {
 		return err
 	}
-	_, err = parsePrograms(programs)
+	gitInfos, err := parsePrograms(programs)
 	if err != nil {
 		return errors.Annotate(err, "UpdateDatastoreFromBoxster: fail to parse programs").Err()
 	}
-	return nil
+	allDCs, err := getDeviceConfigs(ctx, gc, gitInfos)
+	if err != nil {
+		return errors.Annotate(err, "UpdateDatastoreFromBoxster: fail to read all device configs").Err()
+	}
+	cfgs := make([]proto.Message, len(allDCs))
+	for i, c := range allDCs {
+		cfgs[i] = c
+		logging.Debugf(ctx, "device config %#v", c)
+	}
+	return cfg2datastore.SyncProtoToDatastore(ctx, cfgs, newDevCfgEntity)
 }
 
 // GetCachedConfig gets the device config data from datastore.
