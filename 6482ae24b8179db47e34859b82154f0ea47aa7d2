@@ -46,6 +46,30 @@
       "revId": "6482ae24b8179db47e34859b82154f0ea47aa7d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "331ff482_c94c888c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2020-06-19T02:30:01Z",
+      "side": 1,
+      "message": "Looking forward to this then!",
+      "parentUuid": "b4eb9554_1d25ad1b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "6482ae24b8179db47e34859b82154f0ea47aa7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
