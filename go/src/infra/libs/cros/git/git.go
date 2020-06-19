@@ -76,10 +76,15 @@ func (c *Client) Init(ctx context.Context, hc *http.Client, gerritHost string, g
 	return nil
 }
 
+// SetProject sets the project with the given value
+func (c *Client) SetProject(project string) {
+	c.project = project
+}
+
 // GetFile returns the contents of the file located at a given path within the project
 func (c *Client) GetFile(ctx context.Context, path string) (string, error) {
 	if c.latestSHA1 == "" {
-		return "", fmt.Errorf("Client::GetFile: stableversion git client not initialized")
+		return "", fmt.Errorf("Client::GetFile: git client not initialized")
 	}
 	req := &gitilespb.DownloadFileRequest{
 		Project:    c.project,
@@ -87,6 +92,7 @@ func (c *Client) GetFile(ctx context.Context, path string) (string, error) {
 		Path:       path,
 		Format:     gitilespb.DownloadFileRequest_TEXT,
 	}
+	fmt.Println(req)
 	res, err := c.gitilesC.DownloadFile(ctx, req)
 	if err != nil {
 		return "", err

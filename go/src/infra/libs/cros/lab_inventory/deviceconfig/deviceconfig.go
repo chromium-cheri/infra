@@ -8,13 +8,19 @@ import (
 	"strings"
 	"time"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/config/go/payload"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/chromiumos/infra/proto/go/project_mgmt"
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/gitiles"
 	"golang.org/x/net/context"
 
+	"infra/appengine/cros/lab_inventory/app/config"
+	"infra/libs/cros/git"
 	"infra/libs/cros/lab_inventory/cfg2datastore"
 )
 
@@ -81,6 +87,63 @@ func UpdateDatastore(ctx context.Context, client gitiles.GitilesClient, project,
 		cfgs[i] = c
 	}
 
+	return cfg2datastore.SyncProtoToDatastore(ctx, cfgs, newDevCfgEntity)
+}
+
+func readPrograms(ctx context.Context, gc git.ClientInterface, path string) (*project_mgmt.Config, error) {
+	content, err := gc.GetFile(ctx, path)
+	if err != nil {
+		return nil, errors.Annotate(err, "read programs: fail to download program file").Err()
+	}
+	var programs project_mgmt.Config
+	err = proto.UnmarshalText(content, &programs)
+	if err != nil {
+		return nil, errors.Annotate(err, "read programs: fail to parse file %s", path).Err()
+	}
+	return &programs, nil
+}
+
+func readDCs(ctx context.Context, gc git.ClientInterface, gitInfos []*gitilesInfo) ([]*device.Config, error) {
+	var allCfgs []*device.Config
+	unmarshaller := jsonpb.Unmarshaler{AllowUnknownFields: true}
+	for _, gi := range gitInfos {
+		gc.SetProject(gi.project)
+		content, err := gc.GetFile(ctx, gi.path)
+		if err != nil {
+			return nil, err
+		}
+		var payload payload.ConfigBundle
+		if err := unmarshaller.Unmarshal(strings.NewReader(content), &payload); err != nil {
+			return nil, errors.Annotate(err, "fail to unmarshal %s", gi.path).Err()
+		}
+		dcs := parseConfigBundle(payload)
+		allCfgs = append(allCfgs, dcs...)
+	}
+	return allCfgs, nil
+}
+
+// UpdateDatastoreFromBoxter updates the datastore catch for device configs from boxter
+//
+// go/cros-boxster
+func UpdateDatastoreFromBoxter(ctx context.Context, gc git.ClientInterface) error {
+	logging.Infof(ctx, "Reading project configs")
+	bpCfg := config.Get(ctx).GetBoxsterProjectSource()
+	programs, err := readPrograms(ctx, gc, bpCfg.GetPath())
+	if err != nil {
+		return errors.Annotate(err, "UpdateDatastoreFromBoxter: fail to read programs").Err()
+	}
+	gitInfos, err := parsePrograms(programs, bpCfg.GetHost())
+	if err != nil {
+		return errors.Annotate(err, "UpdateDatastoreFromBoxter: fail to parse programs").Err()
+	}
+	allDCs, err := readDCs(ctx, gc, gitInfos)
+	if err != nil {
+		return errors.Annotate(err, "UpdateDatastoreFromBoxter: fail to read all device configs").Err()
+	}
+	cfgs := make([]proto.Message, len(allDCs))
+	for i, c := range allDCs {
+		cfgs[i] = c
+	}
 	return cfg2datastore.SyncProtoToDatastore(ctx, cfgs, newDevCfgEntity)
 }
 
