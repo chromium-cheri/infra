@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "676f23fd_360128f4",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-19T00:23:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25328dbb_d826bc2e",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc687227_5948082d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
         "patchSetId": 2
@@ -105,6 +123,24 @@
       "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcada29f_c361a845",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory/update-labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2020-06-19T00:23:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0330cd1f_caf12366",
+      "revId": "3dd1f8d8c54d075a9ca2ab4f64b1094825d6fd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
