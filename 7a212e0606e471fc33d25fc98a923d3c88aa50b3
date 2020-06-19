@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69217a62_d29bae32",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-19T21:09:11Z",
+      "side": 1,
+      "message": "Can you group these?\n\n const (\n  foo \u003d \"foo\"\n  bar \u003d \"bar\"\n )",
+      "revId": "7a212e0606e471fc33d25fc98a923d3c88aa50b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
