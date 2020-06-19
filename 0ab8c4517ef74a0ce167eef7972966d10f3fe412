@@ -134,6 +134,23 @@
     },
     {
       "key": {
+        "uuid": "f5cdf7e8_ca4a988f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2020-06-19T21:56:03Z",
+      "side": 1,
+      "message": "We want to record (repair)failure_description and verifier_failure_description for both servo and DUT, I\u0027d use below field:\nservo_repair_failure_description\nservo_verify_failure_description\ndut_repair_failure_description\ndut_verify_failure_description",
+      "revId": "0ab8c4517ef74a0ce167eef7972966d10f3fe412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72333949_0743f549",
         "filename": "go/src/infra/appengine/cros/lab_inventory/api/v1/service.proto",
         "patchSetId": 4
