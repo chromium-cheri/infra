@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b81625f_1d2cacf1",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-19T23:24:37Z",
+      "side": 1,
+      "message": "not sure which proto should be read. in DLM it\u0027s binaryproto, but in the repo, usually there\u0027s no binaryproto file. It varies.\n\nHow to read binaryproto?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 67
+      },
+      "revId": "4117a14609097fba811d2054d3b52a88d6d207a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
