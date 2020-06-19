@@ -22,6 +22,30 @@
       "revId": "cb0e7bed664a6a3dd0ebc8e49d18dfc099d30a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edde91e0_1fe2e8eb",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2020-06-19T02:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93724da0_5b543a62",
+      "range": {
+        "startLine": 331,
+        "startChar": 16,
+        "endLine": 331,
+        "endChar": 20
+      },
+      "revId": "cb0e7bed664a6a3dd0ebc8e49d18dfc099d30a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
