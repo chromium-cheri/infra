@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0c3062cd_84179726",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-19T22:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c2ff22_d51b7448",
+      "revId": "68dd90091d905ffd848cf671dbf728d5d54d05f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f9469a9_451ef574",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e9f9a4e7_4e85bed4",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-19T22:07:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f9469a9_451ef574",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "68dd90091d905ffd848cf671dbf728d5d54d05f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99c1c8bf_5d3f551f",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2020-06-19T14:47:44Z",
       "side": 1,
       "message": "Not sure if this is important, but were there plans to support projects other than Chromium?",
+      "revId": "68dd90091d905ffd848cf671dbf728d5d54d05f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d90eb36_b760ad4b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2020-06-19T22:07:01Z",
+      "side": 1,
+      "message": "Not right now, later, maybe",
+      "parentUuid": "99c1c8bf_5d3f551f",
       "revId": "68dd90091d905ffd848cf671dbf728d5d54d05f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
