@@ -34,6 +34,24 @@
       "revId": "7d85ab85f3a6298423ed8d8b396cd10d1025fd21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7261499a_48ad7d97",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2020-06-19T11:49:57Z",
+      "side": 1,
+      "message": "Yeah, if you are going to include information like core count, then you also would want to include RAM, Storage, etc. Doing VM slots/capacity is the simplest way to cap the number of VMs that can be put on a host. So, in an LSE, this kind of makes sense to me. Though, I fully understand the idea of listing out \"allocatable resources\" (e.g. cores, ram, storage) and limiting it that way plus providing flexibility of deployment.",
+      "parentUuid": "b80d968e_192585ba",
+      "revId": "7d85ab85f3a6298423ed8d8b396cd10d1025fd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
