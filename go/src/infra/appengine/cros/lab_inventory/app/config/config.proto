@@ -63,6 +63,8 @@ message Boxster {
   string project = 3;
   // The branch to get the config file, e.g. "refs/heads/master"
   string branch = 4;
+  // Indicate if boxster is fully enabled.
+  bool enable_boxster = 5;
 }
 
 message AdminService {
