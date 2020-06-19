@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e192081_eacd22c6",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-06-19T17:37:59Z",
+      "side": 1,
+      "message": "Why a separate interface here?  Generally I subscribe to the idea that packages should export structs when possible and interfaces should be defined in the callers.  See https://stackoverflow.com/questions/51031116/export-interfaces-instead-of-structs-from-golang-packages",
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7d1363d_fe77c6a2",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -48,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "3111cbb8_cc230914",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-06-19T17:37:59Z",
+      "side": 1,
+      "message": "Agree with the above.  One other thought is, instead of creating a separate newInserter function, create a Options object similar to what dispatcher uses:\n\ntype Options{\n  Target *result_flow.BigqueryConfig\n  AuthOpts auth.Options\n  Inserter func(...) // This can also be inserter if you want to expose it only for testing\n}\n\nAnd then in NewInserter you can check if there\u0027s a separate inserter function to use.  It removes one more level of delegation and makes thing a bit more readable.\n\nAlso would be interested in Alex\u0027s thoughts on this approach as I\u0027m still figuring out what Go conventions are used in our codebase.",
+      "parentUuid": "78cad1a6_5d4e2b66",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e24852ee_07e85fd9",
         "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
         "patchSetId": 10
@@ -65,6 +106,23 @@
         "endLine": 158,
         "endChar": 68
       },
+      "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6bc7ce_8c44050d",
+        "filename": "go/src/infra/cros/cmd/result_flow/internal/bq/inserter.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2020-06-19T17:37:59Z",
+      "side": 1,
+      "message": "Why a new client on every insert vs creating the client on initialization and re-using it?",
       "revId": "16b72fed98c466b771e791319ee4936e63d6850f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
