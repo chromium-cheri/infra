@@ -22,6 +22,30 @@
       "revId": "600ee2e7b652e7cafad20f5b3a9784b8cad3eed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7545d08_1f608dc3",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2020-06-19T19:56:42Z",
+      "side": 1,
+      "message": "Not sure i understand the question fully, can you rephrase?\n\nare you asking if \nfield_helpers.AssertCustomFieldsEditPerms can be refactored to use WorkEnv.AssertUserCanEditFieldsAndEnumMaskedLabels?",
+      "parentUuid": "743b7fb8_75db79cb",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "600ee2e7b652e7cafad20f5b3a9784b8cad3eed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
