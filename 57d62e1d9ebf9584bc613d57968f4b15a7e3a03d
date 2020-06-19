@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ae5202c_35cd8690",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-19T21:04:29Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#comment-sentences",
+      "revId": "57d62e1d9ebf9584bc613d57968f4b15a7e3a03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc16ca8_86e0fd30",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-19T21:04:29Z",
+      "side": 1,
+      "message": "function name is not informative enough.  What does this function do?  It checks the .repair file and reads state from it.  So the function should be named something like\n\nreadDUTStateFile",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 19
+      },
+      "revId": "57d62e1d9ebf9584bc613d57968f4b15a7e3a03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24dbb190_29dbd389",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-19T21:04:29Z",
+      "side": 1,
+      "message": "this can be constant",
+      "revId": "57d62e1d9ebf9584bc613d57968f4b15a7e3a03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686590f0_728b2b3d",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-19T21:04:29Z",
+      "side": 1,
+      "message": "better to not use the same name as the filepath package that is imported",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 9
+      },
+      "revId": "57d62e1d9ebf9584bc613d57968f4b15a7e3a03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab868612_74d80d5b",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-19T21:04:29Z",
+      "side": 1,
+      "message": "It would probably be useful to log when we see an unexpected dut state",
+      "revId": "57d62e1d9ebf9584bc613d57968f4b15a7e3a03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "febc3e51_4b4b7a31",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/event/event.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2020-06-19T21:04:29Z",
+      "side": 1,
+      "message": "Comments should be consistent with the others\n\nHostNeedsManualRepair indicates that ...\n\nCan you also fix the comment for HostNeedsDeploy",
+      "revId": "57d62e1d9ebf9584bc613d57968f4b15a7e3a03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
