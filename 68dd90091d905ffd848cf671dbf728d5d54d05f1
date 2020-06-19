@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81c2ff22_d51b7448",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-06-19T14:47:44Z",
+      "side": 1,
+      "message": "cq_name is now a legacy concept which only exists in legacy CQ. It might be used in flake portal UI now, so we may want to keep it as is here, at least for this change, but I think perhaps this literal string could be changed to something else without breaking things.\n\n(Optionally add a comment if you think it\u0027s worth noting.)",
+      "revId": "68dd90091d905ffd848cf671dbf728d5d54d05f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9469a9_451ef574",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-06-19T14:47:44Z",
+      "side": 1,
+      "message": "Style nit: Consider using AS in all UNNEST expressions for consistency.",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "68dd90091d905ffd848cf671dbf728d5d54d05f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99c1c8bf_5d3f551f",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retried_steps.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2020-06-19T14:47:44Z",
+      "side": 1,
+      "message": "Not sure if this is important, but were there plans to support projects other than Chromium?",
+      "revId": "68dd90091d905ffd848cf671dbf728d5d54d05f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
