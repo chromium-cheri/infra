@@ -308,6 +308,21 @@ Example OS Lab MachineLSE for Labstation:
 	]
 }
 
+Example OS Lab MachineLSE for Server:
+{
+	"name": "A-ChromeOS-Server",
+	"machineLsePrototype": "acs-lab:qwer",
+	"hostname": "DevServer-1",
+	"chromeosMachineLse": {
+		"serverLse": {
+			"supportedRestrictedVlan" : "vlan-1"
+		}
+	},
+	"machines": [
+		"machine-DellLinux-Server"
+	]
+}
+
 The protobuf definition of MachineLSE is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto#24`
 
