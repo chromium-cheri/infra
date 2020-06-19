@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "743b7fb8_75db79cb",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2020-06-19T19:44:45Z",
+      "side": 1,
+      "message": "I think Juan\u0027s method has significant overlap. Do you see a way to somehow either re-use or refactor his method to include enumMakedLabels? field_helpers.AssertCustomFieldsEditPerms\nIt\u0027s defined here: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/field_helpers.py;l\u003d326?q\u003dfield_helpers.py%20AssertCustomFieldsEditPerms\u0026ss\u003dchromium%2Finfra%2Finfra\nAnd it\u0027s used here: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/tracker/issueentry.py;l\u003d371?q\u003dissueentry.py\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "600ee2e7b652e7cafad20f5b3a9784b8cad3eed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
