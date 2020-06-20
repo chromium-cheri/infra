@@ -88,6 +88,24 @@
       "revId": "7d85ab85f3a6298423ed8d8b396cd10d1025fd21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d270256_9f9f74ab",
+        "filename": "go/src/infra/unifiedfleet/api/v1/proto/machine_lse.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-20T01:00:18Z",
+      "side": 1,
+      "message": "it\u0027s sth we can actively track and calculated based on RPC call/bigquery data right? additional fields add the maintenance cost.",
+      "parentUuid": "f35c0166_ac707e7f",
+      "revId": "7d85ab85f3a6298423ed8d8b396cd10d1025fd21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
