@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab16e94d_ecc037d4",
+        "filename": "go/src/infra/libs/cros/git/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-20T00:02:42Z",
+      "side": 1,
+      "message": "ahhh, how?",
+      "parentUuid": "04144222_8b423f74",
+      "revId": "da29b4c96ec8c0d394db3d8008218b907da63ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9906318d_51cc1971",
         "filename": "go/src/infra/libs/cros/git/git.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "da29b4c96ec8c0d394db3d8008218b907da63ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c8825f_5af99e30",
+        "filename": "go/src/infra/libs/cros/git/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-20T00:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9906318d_51cc1971",
+      "revId": "da29b4c96ec8c0d394db3d8008218b907da63ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
