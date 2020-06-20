@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e92aa19e_8fc1bbb6",
+        "filename": "go/src/infra/libs/cros/git/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-06-20T00:12:23Z",
+      "side": 1,
+      "message": "SetProject doesn\u0027t just set the project, it also gets the hash.\n\nCan we rename it to \"ChangeProject\" or \"SwitchProject\" since it is doing some more\nwork than just setting a field?",
+      "revId": "da29b4c96ec8c0d394db3d8008218b907da63ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04144222_8b423f74",
         "filename": "go/src/infra/libs/cros/git/git.go",
         "patchSetId": 2
@@ -34,6 +51,24 @@
       "revId": "da29b4c96ec8c0d394db3d8008218b907da63ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72675a9a_f1c29db4",
+        "filename": "go/src/infra/libs/cros/git/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351735
+      },
+      "writtenOn": "2020-06-20T00:12:23Z",
+      "side": 1,
+      "message": "I was going to say \"change http.Client in NewClient to an interface\", but there\u0027s too much stuff here that\u0027s untestable.",
+      "parentUuid": "ab16e94d_ecc037d4",
+      "revId": "da29b4c96ec8c0d394db3d8008218b907da63ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
