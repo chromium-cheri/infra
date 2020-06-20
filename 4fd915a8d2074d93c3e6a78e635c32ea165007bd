@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "874feb4c_63a5d573",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2020-06-20T03:41:46Z",
+      "side": 1,
+      "message": "it wanted me to add a doc string to update_submodules_mirror specifically, not sync_submodules, not chromium_genfiles https://bit.ly/2UYex2n\n\n(I think it uses number of arguments to decide?..)",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 40
+      },
+      "revId": "4fd915a8d2074d93c3e6a78e635c32ea165007bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
