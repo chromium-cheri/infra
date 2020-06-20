@@ -16,6 +16,24 @@
       "revId": "8643244ea368cdce05b717386c099e6043af4789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ed78e6_3064475c",
+        "filename": "go/src/infra/libs/cros/gs/gs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2020-06-20T00:08:40Z",
+      "side": 1,
+      "message": "kk, make sense, done",
+      "parentUuid": "9b468f76_f9b95df0",
+      "revId": "8643244ea368cdce05b717386c099e6043af4789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
