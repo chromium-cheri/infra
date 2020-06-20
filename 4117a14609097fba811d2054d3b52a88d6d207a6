@@ -22,6 +22,30 @@
       "revId": "4117a14609097fba811d2054d3b52a88d6d207a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0292f6_5afda655",
+        "filename": "go/src/infra/libs/cros/lab_inventory/deviceconfig/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2020-06-20T01:18:15Z",
+      "side": 1,
+      "message": "This is what star doctor is for: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/master:infra/recipes/recipes/star_doctor.py?q\u003dstar_doctor\u0026originalUrl\u003dhttps:%2F%2Fcodesearch.chromium.org%2F  It\u0027ll go through and make sure we have updated binary protos (to avoid merge conflicts constantly).  So you can read whatever\u0027s convenient for you.  They\u0027ll be the same data.",
+      "parentUuid": "5b81625f_1d2cacf1",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 67
+      },
+      "revId": "4117a14609097fba811d2054d3b52a88d6d207a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
