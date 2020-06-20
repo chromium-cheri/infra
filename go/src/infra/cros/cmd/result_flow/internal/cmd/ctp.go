@@ -6,16 +6,21 @@ package cmd
 
 import (
 	"context"
+
 	"time"
+
+	"cloud.google.com/go/bigquery"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
 	"go.chromium.org/luci/auth/client/authcli"
+	lbq "go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging"
 
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/cmd/result_flow/internal/bb"
+	"infra/cros/cmd/result_flow/internal/bq"
 	"infra/cros/cmd/result_flow/internal/message"
 	"infra/cros/cmd/result_flow/internal/site"
 	"infra/cros/cmd/result_flow/internal/transform"
@@ -119,15 +124,23 @@ func (c *ctpFlowRun) pipelineRun(ctx context.Context, ch chan state) {
 		return
 	}
 
+	bqClient, err := bq.NewInserter(ctx, c.target.GetBq(), authOpts)
+	if err != nil {
+		ch <- state{result_flow.State_FAILED, err}
+		return
+	}
+
 	for _, build := range builds {
 		cBuild, err := transform.LoadRawBuildBucketResp(ctx, build, c.source.GetBb())
 		if err != nil {
-			logging.Errorf(ctx, "Failed to extract data from build: %v", err)
+			logging.Errorf(ctx, "failed to extract data from build: %v", err)
+			continue
 		}
-		// TODO(linxinan): Next CL will insert the TestPlanRun to BQ.
-		logging.Infof(ctx, "Fetched Build from Buildbucket: %v", cBuild.ToTestPlanRuns(ctx))
+		if err := toBigquery(ctx, bqClient, cBuild); err != nil {
+			logging.Errorf(ctx, "failed to upload build data to Bigquery: %v", err)
+		}
 	}
-
+	bqClient.CloseAndDrain(ctx)
 	if err = mClient.AckMessages(ctx, msgs); err != nil {
 		ch <- state{result_flow.State_FAILED, err}
 		return
@@ -151,4 +164,12 @@ func (c *ctpFlowRun) loadCTPRequest() error {
 	}
 	c.deadline = getDeadline(r.GetDeadline(), site.DefaultDeadlineSeconds)
 	return nil
+}
+
+func toBigquery(ctx context.Context, c bq.Inserter, b transform.Build) error {
+	var rows []bigquery.ValueSaver
+	for _, t := range b.ToTestPlanRuns(ctx) {
+		rows = append(rows, &lbq.Row{Message: t, InsertID: t.GetUid()})
+	}
+	return c.Insert(ctx, rows...)
 }
